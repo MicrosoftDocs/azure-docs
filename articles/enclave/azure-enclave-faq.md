@@ -6,7 +6,7 @@ ms.author: aserfass
 ms.topic: concept-article
 ms.service: azure-enclave
 ai-usage: ai-assisted
-ms.date: 9/17/2026
+ms.date: 10/30/2026
 ---
 
 # Azure Enclave frequently asked questions
@@ -80,6 +80,24 @@ Residency covers the geography, not a single region. Customer-managed workloads 
 Azure Enclave includes roles to help you manage your environments with least privilege. Verified role names include Community Owner, Community Contributor, Community Reader, Enclave Owner, Enclave Contributor, Enclave Reader, and Enclave Approver. For more information, see [Role-based access controls](./role-based-access-controls.md).
 
 ## Using Azure Enclave
+
+### Why is a workload resource group linked to a workload resource?
+
+A workload provides the Azure Enclave control-plane link between your enclave and one or more workload resource groups. The link lets Azure Enclave apply and manage the workload-level guardrails at each linked resource-group scope while you continue to deploy and operate your own Azure resources inside those resource groups.
+
+For more information, see [What is a workload?](./what-workload.md#architecture-of-a-workload) and [Azure Enclave resource groups](./azure-enclave-resource-groups.md).
+
+### How does policy flowdown work in Azure Enclave?
+
+Policy assignments are applied directly at the scope of each linked workload resource group. The effective policy set comes from the enclave governed service list, or from the community governed service list when the enclave doesn't define one. This model gives all workloads in an enclave a consistent policy baseline while still evaluating compliance where resources are actually deployed.
+
+For more information, see [What is a workload?](./what-workload.md#why-use-a-workload), [What is Azure Enclave?](./what-azure-enclave.md), and [Policy compliance exemptions](./policy-compliance-exemptions.md).
+
+### What scopes can I customize the built-in Azure Policy guardrails?
+
+Guardrails are primarily enforced at linked workload resource-group scope, with baseline configuration and governance controlled from community and enclave settings. If you need an exception for a specific deployment, create a policy exemption at the affected workload resource-group scope and keep the rest of the enclave policy baseline unchanged.
+
+For more information, see [Policy compliance exemptions](./policy-compliance-exemptions.md), [What is a workload?](./what-workload.md), and [What is a community?](./what-community.md).
 
 ### Why use a dedicated hub?
 
