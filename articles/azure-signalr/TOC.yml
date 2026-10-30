@@ -123,6 +123,8 @@
       href: howto-enable-geo-replication.md
   - name: Secure
     items:
+    - name: Authentication refresh
+      href: signalr-howto-refresh-authentication.md
     - name: Access key rotation
       href: signalr-howto-key-rotation.md
     - name: Application firewall
