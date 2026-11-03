@@ -52,7 +52,7 @@ Update rollup 84 provides the following updates:
 **Update** | **Details**
 --- | ---
 **Mobility Agent** | Updates to Site Recovery Mobility Agent as detailed in the rollup KB article.
-**Issue fixes/improvements** | Many fixes and improvement as detailed in the rollup KB article.
+**Issue fixes and improvements** | Many fixes and improvements as detailed in the rollup KB article.
 **Azure VM disaster recovery** | New Linux distributions and kernel support as detailed in the rollup KB article.
 
 ## Updates (February 2026)
