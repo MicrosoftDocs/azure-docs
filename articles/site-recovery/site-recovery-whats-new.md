@@ -99,8 +99,8 @@ Update rollup 80 provides the following updates:
 --- | ---
 **Providers and agents** | Updates to Site Recovery agents and providers as detailed in the rollup KB article.
 **Issue fixes/improvements** | Many fixes and improvement as detailed in the rollup KB article.
-**Azure VM disaster recovery** | Added Distro support for Red Hat 9.6, Red Hat 10.0, Alma 10.0, Rocky 10.0, SLES15SP7.<br> Added kernel support for SLES 15, Debian 11, Debian 12, Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04, Ubuntu 24.04.
-**VMware VM/physical disaster recovery to Azure** | Added Distro support for Red Hat 9.6, Red Hat 10.0, Alma 10.0, Rocky 10.0, SLES15SP7.<br> Added kernel support for SLES 15, Debian 11, Debian 12, Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04, Ubuntu 24.04.
+**Azure VM disaster recovery** | Added distro support for Red Hat 9.6, Red Hat 10.0, Alma 10.0, Rocky 10.0, SLES15SP7.<br> Added kernel support for SLES 15, Debian 11, Debian 12, Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04, Ubuntu 24.04.
+**VMware VM/physical disaster recovery to Azure** | Added distro support for Red Hat 9.6, Red Hat 10.0, Alma 10.0, Rocky 10.0, SLES15SP7.<br> Added kernel support for SLES 15, Debian 11, Debian 12, Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04, Ubuntu 24.04.
 
 ## Updates (May 2025)
 
@@ -230,8 +230,7 @@ Update [rollup 75](https://support.microsoft.com/topic/update-rollup-75-for-azur
 ### Update Rollup 70
 
 > [!Note]
-> - The 9.58 version for mobility agent and configuration server was made live for Classic VMware/Physical to Azure scenario, during the 9.57 deployment. This version has not been released for any other scenario. The download links have been rolled back to 9.57 version for Classic VMware/Physical to Azure scenario. If you have already upgraded to 9.58 version then it is not recommended to set up replication on machines which are running on RHEL 9.1, Oracle Linux 9.1, Rocky Linux 9.1, RHEL 9.2, Oracle Linux 9.2 and Ubuntu-22.04 kernel 6.2.
-> - No OVF will be released for Classic VMware/Physical to Azure scenario from this release. Only Unified Setup will be made available.
+> - Version 9.58 for the mobility agent and configuration server went live for the Classic VMware/Physical to Azure scenario during the 9.57 deployment. This version isn't available for any other scenario. The download links rolled back to version 9.57 for the Classic VMware/Physical to Azure scenario. If you already upgraded to version 9.58, don't set up replication on machines that run RHEL 9.1, Oracle Linux 9.1, Rocky Linux 9.1, RHEL 9.2, Oracle Linux 9.2, or Ubuntu-22.04 kernel 6.2.
 
 [Update rollup 70](https://support.microsoft.com/topic/e94901f6-7624-4bb4-8d43-12483d2e1d50) provides the following updates:
 
@@ -281,8 +280,8 @@ Update [rollup 75](https://support.microsoft.com/topic/update-rollup-75-for-azur
 --- | ---
 **Providers and agents** | Updates to Site Recovery agents and providers as detailed in the rollup KB article.
 **Issue fixes/improvements** | Many fixes and improvements as detailed in the rollup KB article.
-**Azure VM disaster recovery** | Added support for Oracle Linux 8.7 with UEK7 kernel, RHEL 9 and CentOS 9 Linux distros.
-**VMware VM/physical disaster recovery to Azure** | Added support for Oracle Linux 8.7 with UEK7 kernel, RHEL 9, CentOS 9 and Oracle Linux 9 Linux distros. <br> <br/> Added support for Windows Server 2019 as the Azure Site Recovery replication appliance. <br> <br/> Added support for Microsoft Edge to be the default browser in Appliance Configuration Manager. <br> <br/> Added support to select an Availability set or a Proximity Placement group, after enabling replication using modernized VMware/Physical machine replication scenario.
+**Azure VM disaster recovery** | Added support for Oracle Linux 8.7 with UEK7 kernel, RHEL 9, and CentOS 9 Linux distros.
+**VMware VM/physical disaster recovery to Azure** | Added support for Oracle Linux 8.7 with UEK7 kernel, RHEL 9, CentOS 9 and Oracle Linux 9 Linux distros. <br> <br/> Added support for Windows Server 2019 as the Azure Site Recovery replication appliance. <br> <br/> Added support for Microsoft Edge to be the default browser in Appliance Configuration Manager. <br> <br/> Added support to select an availability set or a proximity placement group, after enabling replication by using the modernized VMware/Physical machine replication scenario.
 
 
 ## Next steps
