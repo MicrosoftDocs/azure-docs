@@ -7,7 +7,7 @@ ms.topic: upgrade-and-migration-article
 ms.custom: doc-kit-assisted
 author: RoseHJM
 ms.author: rosemalcolm
-ms.date: 09/04/2026
+ms.date: 11/06/2026
 # customer intent: As a platform engineer or business decision maker, I want to plan for Azure Deployment Environments retirement so that I can transition workflows and clean up resources before retirement.
 ---
 
@@ -17,6 +17,9 @@ Azure Deployment Environments retires on February 22, 2027. Start developing you
 
 [!INCLUDE [note-deployment-environments-retirement](includes/note-deployment-environments-retirement.md)]
 
+> [!NOTE]
+> Managed DevOps Pools isn't retiring and isn't affected by the retirement of Azure Deployment Environments or Microsoft Dev Box. These retirements don't require you to migrate away from Managed DevOps Pools.
+
 ## Call to action
 
 - Start establishing a retirement plan now. Inventory ADE environments, definitions, catalogs, environment types, projects, dev centers, deployment subscriptions, identities, and role assignments.
@@ -25,7 +28,7 @@ Azure Deployment Environments retires on February 22, 2027. Start developing you
 - Delete unused environments and customer-owned Azure resources to reduce costs and formally offboard from ADE.
 
 > [!IMPORTANT]
-> Microsoft Dev Box has a separate retirement date of September 18, 2028. Dev Center will continue to be supported until Microsoft Dev Box retires on September 18, 2028. Don't delete shared Dev Center resources until you confirm that they have no remaining Microsoft Dev Box dependency.
+> Microsoft Dev Box has a separate retirement date of September 18, 2028. Dev Center remains supported for Microsoft Dev Box until that date. Don't delete shared dev centers or projects until you confirm that they have no remaining dependencies, including Microsoft Dev Box resources or existing Managed DevOps Pools associations.
 
 ## Transition guidance overview
 
@@ -67,9 +70,13 @@ ADE create, deploy, redeploy, and other write operations are expected to be bloc
 
 No. Microsoft Dev Box has a separate retirement date of 18 September 2028. Dev Box definitions, images, pools, schedules, network connections, and user operations continue on the ADE retirement date.
 
+### Does ADE retirement affect Managed DevOps Pools?
+
+No. Managed DevOps Pools isn't retiring and isn't affected by ADE retirement. You don't need to migrate away from Managed DevOps Pools.
+
 ### Can I delete shared dev centers and projects?
 
-Only after you confirm they have no remaining Dev Box dependency. Map projects to their linked dev center and check for Dev Box pools or other Dev Box resources before deleting shared parent resources.
+Only after you confirm they have no remaining dependencies. Map projects to their linked dev center and check for Dev Box pools, other Dev Box resources, and existing Managed DevOps Pools associations before deleting shared parent resources.
 
 ### How do I identify affected resources?
 

@@ -6,7 +6,7 @@ ms.topic: concept-article
 ms.custom: doc-kit-assisted
 author: RoseHJM
 ms.author: rosemalcolm
-ms.date: 09/08/2026
+ms.date: 11/06/2026
 
 #customer intent: As a platform engineer or business decision maker, I want to plan for Microsoft Dev Box retirement and transition developer workflows.
 
@@ -19,6 +19,9 @@ Microsoft Dev Box retires at 17:00 UTC on 18 September 2028. Start planning your
 > [!NOTE]
 > Move your Microsoft Dev Box workflows to Windows 365 or another appropriate solution by 18 September 2028. Microsoft Dev Box retires on this date. The service starts its closing-down period at 16:00 UTC on 14 September 2026.
 
+> [!NOTE]
+> Managed DevOps Pools isn't retiring and isn't affected by the retirement of Azure Deployment Environments or Microsoft Dev Box. These retirements don't require you to migrate away from Managed DevOps Pools.
+
 ## Call to action
 
 Start creating a retirement plan now to check feature dependencies, confirm licensing and capacity, and validate the developer experience in the target environment.
@@ -26,6 +29,8 @@ Start creating a retirement plan now to check feature dependencies, confirm lice
 Keep using existing Microsoft Dev Box deployments as a temporary solution while you create and execute your long-term transition plan. Don't create new long-lived dependencies on the retiring service.
 
 Delete unused resources to reduce costs and formally offboard by reviewing dev centers, projects, pools, definitions, network connections, images, and active dev boxes.
+
+Before deleting shared dev centers or projects, confirm that they have no remaining dependencies, including existing Managed DevOps Pools associations.
 
 ## Transition guidance overview
 
