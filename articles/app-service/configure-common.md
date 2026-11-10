@@ -4,7 +4,8 @@ description: Learn how to configure common settings for an Azure App Service app
 keywords: azure app service, web app, app settings, environment variables
 ms.assetid: 9af8a367-7d39-4399-9941-b80cbc5f39a0
 ms.topic: how-to
-ms.date: 11/06/2026
+ms.date: 11/10/2026
+ai-usage: ai-assisted
 ms.devlang: azurecli
 author: cephalin
 ms.author: cephalin
@@ -79,6 +80,9 @@ az webapp config appsettings set --resource-group <group-name> --name <app-name>
 ```
 
 Replace `<setting-name>` with the name of the setting. Replace `<value>` with the value to assign to the setting.
+
+> [!NOTE]
+> The Azure CLI redacts app setting values in the output of `az webapp config appsettings set` and `az webapp config appsettings delete`, so they appear as `"value": null`. A `null` value in this output doesn't mean that the command failed. To see stored values, use the `list` command in the next step.
 
 Show all settings and their values by using [az webapp config appsettings list](/cli/azure/webapp/config/appsettings#az-webapp-config-appsettings-list):
 

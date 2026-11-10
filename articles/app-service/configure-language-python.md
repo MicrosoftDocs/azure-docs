@@ -2,7 +2,8 @@
 title: Configure Linux Python Apps
 description: Learn how to configure the Python container in which web apps are run by using both the Azure portal and the Azure CLI.
 ms.topic: quickstart
-ms.date: 10/08/2026
+ms.date: 11/10/2026
+ai-usage: ai-assisted
 ms.reviewer: astay
 ms.author: msangapu
 author: msangapu-msft
@@ -77,7 +78,7 @@ You can run an unsupported version of Python by building your own container imag
 > [!NOTE]
 > When Python applications are deployed with build automation, content is deployed to and served from `/tmp/<uid>`, not under `/home/site/wwwroot`. You can access this content directory by using the `APP_PATH` environment variable. You should write any additional files created at runtime to a location under `/home` or by using [Bring Your Own Storage](configure-connect-to-azure-storage.md) for persistence. For more information on this behavior, see [Python Build Changes](https://github.com/Azure-App-Service/KuduLite/wiki/Python-Build-Changes).
 
-The App Service build system, called Oryx, performs the following steps when you deploy your app, if the app setting `SCM_DO_BUILD_DURING_DEPLOYMENT` is set to `1`:
+The App Service build system, called Oryx, performs the following steps when you deploy your app, if the app setting `SCM_DO_BUILD_DURING_DEPLOYMENT` is set to `true` or `1`:
 
 1. Run a custom pre-build script, if that step is specified by the `PRE_BUILD_COMMAND` setting. (The script can itself run other Python and Node.js scripts, pip and npm commands, and Node-based tools like Yarn, for example, `yarn install` and `yarn build`.)
 
@@ -114,7 +115,7 @@ For more information on how App Service runs and builds Python apps in Linux, se
 > [!NOTE]
 > The `PRE_BUILD_SCRIPT_PATH` and `POST_BUILD_SCRIPT_PATH` settings are identical to `PRE_BUILD_COMMAND` and `POST_BUILD_COMMAND` and are supported for legacy purposes.
 >
-> A setting named `SCM_DO_BUILD_DURING_DEPLOYMENT`, if it contains `true` or `1`, triggers an Oryx build that happens during deployment. Set it to `true` before deploying a source archive with `az webapp deploy`. Git and Visual Studio Code deployments also enable it.
+> A setting named `SCM_DO_BUILD_DURING_DEPLOYMENT`, if it contains `true` or `1`, triggers an Oryx build that happens during deployment. Set it to `true` before deploying a source archive with `az webapp deploy`. Git and Visual Studio Code deployments also enable it. The Azure CLI redacts app setting values in the output of `az webapp config appsettings set`, so they appear as `"value": null`. To verify the stored `SCM_DO_BUILD_DURING_DEPLOYMENT` value, see [Configure app settings](configure-common.md#configure-app-settings).
 
 > [!NOTE]
 > Always use relative paths in all pre-build and post-build scripts because the build container in which Oryx runs is different from the runtime container in which the app runs. Never rely on the exact placement of your app project folder within the container (for example, that it's placed under *site/wwwroot*).
