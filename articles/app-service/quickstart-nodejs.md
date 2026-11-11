@@ -46,7 +46,7 @@ The steps in the video are also described in the following sections.
 
 - Have an Azure account with an active subscription. If you don't have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Install [Node.js LTS](https://nodejs.org). Run the command `node --version` to verify that Node.js is installed.
-- Install [Azure CLI](/cli/azure/install-azure-cli), which you can use to run commands in a shell to create and configure Azure resources.
+- Install the latest stable Azure CLI locally; use the [Azure CLI installation page](/cli/azure/install-azure-cli) to check your installed version and update it if needed.
 
 ::: zone-end
 
