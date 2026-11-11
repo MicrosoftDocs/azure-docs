@@ -194,7 +194,7 @@ Having issues? [Let us know](https://aka.ms/PythonAppServiceQuickstartFeedback).
 
 ## Prepare a Django app for packaging and deployment
 
-Before you package or deploy a Django app, activate its virtual environment and install its dependencies. In your Django settings, set [`STATIC_ROOT`](https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STATIC_ROOT) to a writable absolute path separate from your static source directories.
+Before you package or deploy a Django app, activate its virtual environment and install its dependencies. In your Django settings, set [`STATIC_ROOT`](https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STATIC_ROOT) to a writable absolute path that's separate from your static source directories.
 
 From the directory containing `manage.py`, run both commands and resolve any errors before packaging or deployment:
 
