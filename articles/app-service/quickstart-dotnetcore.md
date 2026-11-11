@@ -92,7 +92,7 @@ If you already installed Visual Studio 2026:
 <!-- markdownlint-enable MD044 -->
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- Install the latest stable Azure CLI locally; use the [Azure CLI installation page](/cli/azure/install-azure-cli) to check your installed version and update it if needed.
+- The latest stable Azure CLI installed locally. Use the [Azure CLI installation page](/cli/azure/install-azure-cli) to check your installed version and update it if needed.
 - <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">The latest .NET 10.0 SDK.</a>
 
 :::zone-end
