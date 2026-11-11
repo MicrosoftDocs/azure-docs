@@ -99,7 +99,7 @@ Secrets are defined as a set of name/value pairs. The value of each secret is sp
 
 ### Store secret value in Container Apps
 
-The maximum size of a secret value stored directly in Container Apps is 1 MiB (1,048,576 bytes).
+> The maximum allowed size of a secret value stored is 1 MiB.
 
 The following is used when you define secrets through the portal, or via different command line options.
 
