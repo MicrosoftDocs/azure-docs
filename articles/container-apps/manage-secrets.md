@@ -5,7 +5,7 @@ services: container-apps
 author: craigshoemaker
 ms.service: azure-container-apps
 ms.topic: how-to
-ms.date: 09/04/2026
+ms.date: 11/11/2026
 ms.author: cshoe
 ms.custom:
   - devx-track-azurecli
@@ -98,6 +98,8 @@ Secrets are defined as a set of name/value pairs. The value of each secret is sp
 > Avoid specifying the value of a secret directly in a production environment. Instead, use a reference to a secret stored in Azure Key Vault, as described in the [Store secret value in Container Apps section](#reference-secret-from-key-vault).
 
 ### Store secret value in Container Apps
+
+The maximum size of a secret value stored directly in Container Apps is 1 MiB (1,048,576 bytes).
 
 The following is used when you define secrets through the portal, or via different command line options.
 
