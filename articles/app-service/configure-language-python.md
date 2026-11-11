@@ -78,7 +78,7 @@ You can run an unsupported version of Python by building your own container imag
 > [!NOTE]
 > When Python applications are deployed with build automation, content is deployed to and served from `/tmp/<uid>`, not under `/home/site/wwwroot`. You can access this content directory by using the `APP_PATH` environment variable. You should write any additional files created at runtime to a location under `/home` or by using [Bring Your Own Storage](configure-connect-to-azure-storage.md) for persistence. For more information on this behavior, see [Python Build Changes](https://github.com/Azure-App-Service/KuduLite/wiki/Python-Build-Changes).
 
-The App Service build system, called Oryx, performs the following steps when you deploy your app, if the app setting `SCM_DO_BUILD_DURING_DEPLOYMENT` is set to `true` or `1`:
+The App Service build system, called Oryx, performs the following steps when you deploy your app, if `SCM_DO_BUILD_DURING_DEPLOYMENT` has a value of `true` or `1`:
 
 1. Run a custom pre-build script, if that step is specified by the `PRE_BUILD_COMMAND` setting. (The script can itself run other Python and Node.js scripts, pip and npm commands, and Node-based tools like Yarn, for example, `yarn install` and `yarn build`.)
 
