@@ -93,7 +93,7 @@ Policy assignments are applied directly at the scope of each linked workload res
 
 For more information, see [What is a workload?](./what-workload.md#why-use-a-workload), [What is Azure Enclave?](./what-azure-enclave.md), and [Policy compliance exemptions](./policy-compliance-exemptions.md).
 
-### What scopes can I customize the built-in Azure Policy guardrails?
+### At what scopes can I customize the built-in Azure Policy guardrails?
 
 Guardrails are primarily enforced at linked workload resource-group scope, with baseline configuration and governance controlled from community and enclave settings. If you need an exception for a specific deployment, create a policy exemption at the affected workload resource-group scope and keep the rest of the enclave policy baseline unchanged.
 
