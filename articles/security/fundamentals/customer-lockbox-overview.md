@@ -65,6 +65,7 @@ The following services are currently supported for Customer Lockbox for Microsof
 - Spring Cloud
 - Unified Vision Service
 - Virtual Machines in Azure
+- Microsoft Fabric
 
 ## Enable Customer Lockbox for Microsoft Azure
 
