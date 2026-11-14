@@ -18,19 +18,6 @@ az webapp config appsettings set \
     --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
 
-> [!NOTE]
-> The `az webapp config appsettings set` output shows `"value": null` for `SCM_DO_BUILD_DURING_DEPLOYMENT` because the Azure CLI redacts app setting values in its output. A `null` value doesn't mean that the setting failed to save.
-
-Optionally, to confirm the value of `SCM_DO_BUILD_DURING_DEPLOYMENT`, run the following command. If the read succeeds and the setting is stored as `true`, the command returns `true`.
-
-```azurecli
-az webapp config appsettings list \
-    --resource-group $RESOURCE_GROUP_NAME \
-    --name $APP_SERVICE_NAME \
-    --query "[?name=='SCM_DO_BUILD_DURING_DEPLOYMENT'].value | [0]" \
-    --output tsv
-```
-
 ##### [PowerShell terminal](#tab/terminal-powershell)
 
 ```azurecli
@@ -44,17 +31,7 @@ az webapp config appsettings set `
     --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
 
-> [!NOTE]
-> The `az webapp config appsettings set` output shows `"value": null` for `SCM_DO_BUILD_DURING_DEPLOYMENT` because the Azure CLI redacts app setting values in its output. A `null` value doesn't mean that the setting failed to save.
-
-Optionally, to confirm the value of `SCM_DO_BUILD_DURING_DEPLOYMENT`, run the following command. If the read succeeds and the setting is stored as `true`, the command returns `true`.
-
-```azurecli
-az webapp config appsettings list `
-    --resource-group $resourceGroupName `
-    --name $appServiceName `
-    --query "[?name=='SCM_DO_BUILD_DURING_DEPLOYMENT'].value | [0]" `
-    --output tsv
-```
-
 ---
+
+> [!NOTE]
+> The Azure CLI redacts app setting values, so the output shows `"value": null`. This doesn't mean the setting failed to save. To verify the stored value, see [Configure app settings](/azure/app-service/configure-common#configure-app-settings).
