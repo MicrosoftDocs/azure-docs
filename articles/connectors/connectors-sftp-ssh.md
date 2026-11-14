@@ -7,7 +7,7 @@ ms.reviewers: estfan, azla
 ms.topic: how-to
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
-ms.date: 05/11/2026
+ms.date: 11/13/2026
 #Customer intent: As an automation and integration developer who works with Azure Logic Apps, I want to connect and manage files on SFTP servers from my workflows by using Secure Shell (SSH) protocol.
 ---
 
@@ -67,6 +67,18 @@ Different SFTP connector versions offer different prebuilt operations. You can s
 - The workflow where you want to access your SFTP server.
 
   To start your workflow with an SFTP trigger, you need a blank workflow. To use an SFTP action, use any trigger that works best for your scenario. The example in this guide uses the **Recurrence** trigger.
+
+## Connection values that contain `@` (built-in SFTP only)
+
+In Standard logic apps, built-in SFTP connection parameter values, including passwords, use the same expression rules as other service provider connections. When the designer tests the connection, a string that starts with `@` or contains `@{` can be interpreted as a workflow expression.
+
+If your literal password starts with `@`, add one `@` at the beginning when you enter the password in the designer. For example, enter `@@sample@{!xyz` for a password whose literal value is `@sample@{!xyz`. The leading `@@` makes the entire remaining value literal, so don't also escape the later `@{`.
+
+If the literal value doesn't start with `@` but contains `@{`, escape that sequence as `@@{`. For example, enter `sample@@{text}` for the literal value `sample@{text}`.
+
+If you edit the app setting that stores the password directly, use the original literal value, not the escaped designer input. The runtime evaluates the `appsetting()` reference in **connections.json**, but doesn't evaluate the returned password as another expression.
+
+For the complete rules and examples, see [Escape literal connection parameter values](../logic-apps/devops-deployment-single-tenant-azure-logic-apps.md#escape-literal-connection-parameter-values). This guidance applies to the **built-in SFTP** connector in Standard workflows, not the **SFTP-SSH managed** connector.
 
 ## General limitations
 
