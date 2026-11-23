@@ -60,7 +60,7 @@ The following figure illustrates a two-tuple configuration. Notice how the two-t
 
 ## Use cases
 
-Source IP affinity with client IP and protocol (source IP affinity three-tuple), solves an incompatibility between Azure Load Balancer and Remote Desktop Gateway (RD Gateway). 
+Source IP affinity solves an incompatibility between Azure Load Balancer and Remote Desktop Gateway (RD Gateway). 
 
 Another use case scenario is media upload. The data upload happens through UDP, but the control plane is achieved through TCP:
 
