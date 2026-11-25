@@ -287,7 +287,7 @@ app.listen(8080, () => console.log("server started"));
 
 ## Refresh authentication
 
-Authentication refresh lets clients renew expiring credentials or update claims without reconnecting. Changing the connection's user ID during a refresh is not allowed.
+Authentication refresh lets clients renew expiring credentials or update claims without reconnecting. You can't change the connection's user ID during a refresh.
 
 Use a .NET 11 or later SignalR client. Connect to your application's hub URL and configure the client's token provider to return a valid application token for each refresh. For client setup and notifications, see [SignalR authentication refresh in .NET 11](/aspnet/core/release-notes/aspnetcore-11#signalr-authentication-refresh).
 
