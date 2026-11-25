@@ -317,6 +317,25 @@ With `Microsoft.Azure.SignalR.Management` version 1.34.0 or later, host both end
 1. In `POST {hubUrl}/negotiate`, authenticate the user and call `ServiceHubContext.NegotiateWithTokenLifetimeAsync` with the validated claims and authentication expiration. Set `CloseOnAuthenticationExpiration` to close connections when authentication expires. Return `url`, `accessToken`, and `tokenLifetimeSeconds`.
 1. In `POST {hubUrl}/refresh`, validate the new application credentials and read the private connection token from the `X-SignalR-Connection-Token` header. Call `ServiceHubContext.RefreshConnectionAuthenticationAsync` with that token and set `Claims` and `AuthenticationExpiresOn` from the newly validated authentication. Return `accessToken` and `tokenLifetimeSeconds` on success, or an appropriate HTTP error on failure.
 
+   The following ASP.NET Core example shows the success path after you validate the request and require the connection token header. `claims` and `expiresOn` come from the validated application credentials.
+
+   ```csharp
+   var result = await hubContext.RefreshConnectionAuthenticationAsync(
+       connectionToken,
+       new RefreshConnectionAuthenticationOptions
+       {
+           AuthenticationExpiresOn = expiresOn,
+           Claims = claims
+       },
+       cancellationToken);
+
+   return new OkObjectResult(new
+   {
+       accessToken = result.AccessToken,
+       tokenLifetimeSeconds = result.TokenLifetimeSeconds
+   });
+   ```
+
 For an additional refresh policy, check the validated identity before applying the refresh and return HTTP 403 if rejected. If the policy needs the connection's current claims, retrieve them with `ServiceHubContext.GetConnectionClaimsAsync`.
 
 For cross-origin browser clients in either mode, allow the trusted origin, POST, and the `Authorization` and `X-SignalR-Connection-Token` headers in your application's CORS policy.
