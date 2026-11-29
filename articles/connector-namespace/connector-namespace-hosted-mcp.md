@@ -2,7 +2,7 @@
 title: Hosted MCP Servers in Connector Namespace
 description: Get an overview of hosted MCP servers in Connector Namespace. 
 author: diberry
-ms.author: jiayma
+ms.author: diberry
 ms.reviewer: glenga
 ms.date: 06/02/2026
 ms.topic: concept-article

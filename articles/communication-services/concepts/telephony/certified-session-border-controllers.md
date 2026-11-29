@@ -5,7 +5,7 @@ author: diberry
 manager: nmurav
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 11/15/2023
 ms.topic: reference
 ms.service: azure-communication-services

@@ -1,5 +1,5 @@
 ---
-author: flapinski
+author: diberry
 ms.author: diberry
 ms.date: 05/26/2026
 ms.service: azure-vpn-gateway

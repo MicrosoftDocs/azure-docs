@@ -4,7 +4,7 @@ description: Learn how to configure and integrate the Grid Engine scheduler with
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # CycleCloud GridEngine Cluster

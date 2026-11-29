@@ -2,7 +2,7 @@
 title: Configure v2 custom rules using PowerShell
 titleSuffix: Azure Web Application Firewall
 description: Learn how to configure Web Application Firewall (WAF) v2 custom rules using Azure PowerShell. You can create your own rules evaluated for each request that passes through the firewall.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: how-to

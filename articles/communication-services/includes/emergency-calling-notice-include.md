@@ -4,7 +4,7 @@ ms.service: azure-communication-services
 ms.topic: include
 ms.date: 11/27/2023
 
-ms.author: bobazile
+ms.author: diberry
 ms.custom: emergency_calling
 ---
 > [!IMPORTANT]

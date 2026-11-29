@@ -4,7 +4,7 @@ description: Troubleshoot Chef exception errors in Azure CycleCloud, including t
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.update-cycle: 3650-days
-ms.author: adjohnso
+ms.author: mattmcinnes
 ms.topic: troubleshooting-general
 ms.service: azure-cyclecloud
 ms.custom: compute-evergreen

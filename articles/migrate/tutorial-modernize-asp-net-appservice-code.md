@@ -1,8 +1,8 @@
 ---
 title: Modernize ASP.NET web apps to Azure App Service code
 description: At-scale migration of ASP.NET web apps to Azure App Service using Azure Catalyst
-author: Jeronika-MS
-ms.author: nikitabajaj
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.topic: tutorial

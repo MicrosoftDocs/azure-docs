@@ -1,7 +1,7 @@
 ---
 title: Enable Web Application Firewall - Azure CLI
 description: Learn how to restrict web traffic with a Web Application Firewall on an application gateway using the Azure CLI.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: how-to 

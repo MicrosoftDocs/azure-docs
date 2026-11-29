@@ -7,7 +7,7 @@ ms.service: azure-communication-services
 ms.subservice: pstn
 ms.date: 06/01/2023
 ms.topic: include
-ms.author: nikuklic
+ms.author: diberry
 ms.custom:
   - include file
   - sfi-ropc-blocked

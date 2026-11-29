@@ -1,8 +1,8 @@
 ---
 title: Automate agentless VMware migrations in Azure Catalyst
 description: Describes how to use scripts to migrate a large number of VMware VMs in Azure Catalyst
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: kmadnani
 ms.service: azure-migrate
 ms.topic: how-to

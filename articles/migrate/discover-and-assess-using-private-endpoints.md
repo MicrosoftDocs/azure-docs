@@ -1,8 +1,8 @@
 ---
 title: Discover and assess using Azure Private Link
 description: Create an Azure Catalyst project, set up the Azure Catalyst appliance, and use it to discover and assess servers for migration.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: how-to
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika

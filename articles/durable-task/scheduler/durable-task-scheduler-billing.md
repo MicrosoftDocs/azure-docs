@@ -7,7 +7,7 @@ ms.topic: concept-article
 ms.service: durable-task
 ms.subservice: durable-task-scheduler
 ms.date: 11/23/2026
-ms.author: vyomnagrani
+ms.author: diberry
 ---
 # Durable Task Scheduler billing
 

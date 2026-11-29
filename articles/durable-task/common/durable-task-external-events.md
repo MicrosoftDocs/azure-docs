@@ -6,7 +6,7 @@ ms.topic: how-to
 ms.service: durable-task
 ms.date: 10/12/2026
 ai-usage: ai-assisted
-ms.author: azfuncdf
+ms.author: diberry
 # ms.devlang: csharp, javascript, powershell, python, java
 zone_pivot_groups: azure-durable-approach
 ---

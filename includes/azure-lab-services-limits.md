@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: rabououn
+ms.author: diberry
 ms.service: azure-lab-services
 ms.topic: include
 ms.date: 10/11/2022

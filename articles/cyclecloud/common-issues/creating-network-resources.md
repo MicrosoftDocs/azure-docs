@@ -4,7 +4,7 @@ description: Troubleshoot failures creating network resources or interfaces for 
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Creating network resources
 

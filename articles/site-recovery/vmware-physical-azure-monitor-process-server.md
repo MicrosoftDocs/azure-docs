@@ -4,9 +4,9 @@ description: This article describes how to monitor Azure Site Recovery process s
 ms.service: azure-site-recovery
 ms.topic: overview
 ms.date: 02/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: As an IT administrator managing disaster recovery for VMware VMs and physical servers, I want to monitor the health and performance of the Site Recovery process server, so that I can ensure optimal replication and minimize the risk of data loss during recovery operations.
 ---

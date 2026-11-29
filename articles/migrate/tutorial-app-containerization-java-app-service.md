@@ -1,8 +1,8 @@
 ---
 title: Containerization and migration of Java web applications to Azure App Service.
 description: Tutorial:Containerize & migrate Java web applications to Azure App Service.
-author: Jeronika-MS
-ms.author: nikitabajaj
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: tutorial
 ms.service: azure-migrate
 ms.date: 02/06/2025

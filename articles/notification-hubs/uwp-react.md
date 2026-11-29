@@ -2,7 +2,7 @@
 title: Send Azure Notification Hubs notifications to Android and iOS applications
 description: Learn about the cross-platform capabilities of Azure Notification Hubs. 
 author: diberry
-ms.author: dimatokar
+ms.author: diberry
 ms.service: azure-notification-hubs
 ms.topic: sample
 ms.date: 06/14/2021

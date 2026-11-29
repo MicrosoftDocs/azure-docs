@@ -4,7 +4,7 @@ description: Azure CycleCloud has built-in templates you can configure and edit 
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Cluster template downloads

@@ -2,8 +2,8 @@
 title: Discovery methods in Azure Catalyst
 description: Learn about the discovery methods in Azure Catalyst, including appliance, collector, import, and Arc-based discovery, and choose the approach that best fits your requirements.
 ms.topic: concept-article
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: molir
 ms.service: azure-migrate
 ms.date: 11/10/2026

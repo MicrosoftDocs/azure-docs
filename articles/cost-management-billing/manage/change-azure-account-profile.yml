@@ -4,7 +4,7 @@ metadata:
   title: Change contact information for an Azure billing account
   description: Describes how to change the contact information of your Azure billing account
   author: diberry
-  ms.author: jkinma
+  ms.author: diberry
   ms.reviewer: jkinma
   ms.date: 06/03/2026
   ms.service: cost-management-billing

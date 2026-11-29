@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 03/08/2026
-ms.author: souchak
+ms.author: diberry
 ---
 
 # View payment history

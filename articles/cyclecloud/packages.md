@@ -4,7 +4,7 @@ description: Find and download the Azure CycleCloud release packages and compone
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: reference
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # CycleCloud release packages

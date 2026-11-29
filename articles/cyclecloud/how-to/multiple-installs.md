@@ -4,7 +4,7 @@ description: How to install multiple instances of Azure CycleCloud on the same m
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Installing multiple instances of CycleCloud on the same machine

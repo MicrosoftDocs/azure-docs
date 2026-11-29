@@ -1,7 +1,7 @@
 ---
 title: Use Azure Log Analytics to examine Application Gateway Web Application Firewall logs
 description: This article shows you how you can use Azure Log Analytics to examine Application Gateway Web Application Firewall logs
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Use Azure Catalyst in Unsupported Regions
 description: Describes and lists the regions that Azure Catalyst doesn't support
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: ankitsurkar
 ms.service: azure-migrate
 ms.topic: troubleshooting

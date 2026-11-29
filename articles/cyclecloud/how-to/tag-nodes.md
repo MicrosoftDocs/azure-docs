@@ -4,7 +4,7 @@ description: Learn about tagging nodes in Azure CycleCloud. CycleCloud automatic
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Tag nodes

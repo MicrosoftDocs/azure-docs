@@ -2,7 +2,7 @@
 ms.service: azure-logic-apps
 ms.topic: include
 author: diberry
-ms.author: divswa
+ms.author: diberry
 ms.date: 08/02/2022
 ---
 

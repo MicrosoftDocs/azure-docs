@@ -1,8 +1,8 @@
 ---
 title: Migrate VMware servers to Azure by using Private Link
 description: Use Azure Catalyst with private endpoints to migrate on-premises VMware VMs to Azure.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: how-to
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika

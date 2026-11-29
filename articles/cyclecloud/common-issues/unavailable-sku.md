@@ -4,7 +4,7 @@ description: Troubleshoot 'requested VM size not available' (unavailable SKU) er
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Unavailable virtual machine SKU
 

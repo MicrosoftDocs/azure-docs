@@ -6,7 +6,7 @@ ms.update-cycle: 1095-days
 ms.custom: horz-monitor
 ms.topic: concept-article
 author: diberry
-ms.author: mkluck
+ms.author: diberry
 ms.service: azure-backup
 # Customer intent: As an IT administrator, I want to monitor Azure Backup using Azure Monitor, so that I can collect, analyze, and receive alerts on backup metrics and logs to ensure optimal data protection and recovery.
 ---

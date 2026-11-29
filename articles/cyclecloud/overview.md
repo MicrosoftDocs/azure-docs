@@ -5,7 +5,7 @@ ai-usage: ai-assisted
 author: mattmcinnes
 ms.date: 09/16/2026
 ms.topic: overview
-ms.author: anhoward
+ms.author: mattmcinnes
 ---
 
 # What is Azure CycleCloud?

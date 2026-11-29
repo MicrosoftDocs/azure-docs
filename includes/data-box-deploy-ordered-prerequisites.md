@@ -2,7 +2,7 @@
 title: Prerequisites include file shared by two tabs in the same file  | Microsoft Docs
 description: Prerequisites for Data Box service and device before deployment. 
 services: databox
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 03/25/2024

@@ -4,8 +4,8 @@ description: Overview of the architecture used when you set up disaster recovery
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 09/11/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: As a cloud architect, I want to configure Azure VM disaster recovery using Site Recovery, so that I can ensure business continuity and data integrity during regional outages.
 ---
 

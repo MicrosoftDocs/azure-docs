@@ -1,5 +1,5 @@
 ---
-author: cwatson-cat
+author: diberry
 ms.service: azure-iot-hub
 ms.topic: include
 ms.date: 04/24/2026

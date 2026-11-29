@@ -1,8 +1,8 @@
 --- 
 title: Overview of Azure Catalyst assessment types 
 description: Learn about types of assessments in Azure Catalyst and its prerequisites. 
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: concept-article 
 ms.date: 04/24/2024 

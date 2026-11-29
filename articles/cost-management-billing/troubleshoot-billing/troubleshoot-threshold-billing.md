@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: troubleshooting
 ms.date: 03/30/2026
-ms.author: Jkinma
+ms.author: diberry
 ---
 
 # Troubleshoot threshold billing

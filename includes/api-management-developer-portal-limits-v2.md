@@ -7,7 +7,7 @@ author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 10/21/2024
-ms.author: srthirth
+ms.author: diberry
 ms.custom: Include file
 ---
 

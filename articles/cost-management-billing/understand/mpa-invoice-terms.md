@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: reference
 ms.date: 01/20/2026
-ms.author: jkinma
+ms.author: diberry
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---
 

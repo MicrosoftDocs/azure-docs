@@ -1,10 +1,10 @@
 ---
 title: Add Azure Automation runbooks to Site Recovery recovery plans
 description: Learn how to extend recovery plans with Azure Automation for disaster recovery using Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
-ms.author: v-gajeronika
+ms.author: diberry
 ms.date: 08/14/2026
 ms.custom: sfi-image-nochange
 # Customer intent: As a disaster recovery manager, I want to integrate Azure Automation runbooks into my recovery plans, so that I can automate complex recovery processes and reduce manual intervention during failover and failback operations.

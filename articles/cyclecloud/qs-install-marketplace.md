@@ -4,7 +4,7 @@ description: Learn how to get CycleCloud running using the Marketplace image. Cr
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: quickstart
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Quickstart - Install CycleCloud using the Marketplace image

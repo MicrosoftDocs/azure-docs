@@ -1,8 +1,8 @@
 ---
 title: Azure Catalyst FAQ
 description: Get answers to common questions about the Azure Catalyst service.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: faq
 ms.date: 06/20/2024
 ms.update-cycle: 365-days

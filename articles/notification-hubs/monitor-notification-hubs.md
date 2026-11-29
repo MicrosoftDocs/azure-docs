@@ -5,7 +5,7 @@ ms.date: 03/21/2024
 ms.custom: horz-monitor
 ms.topic: how-to
 author: diberry
-ms.author: dimatokar
+ms.author: diberry
 ms.service: azure-notification-hubs
 ---
 

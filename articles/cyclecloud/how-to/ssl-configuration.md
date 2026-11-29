@@ -4,7 +4,7 @@ description: Enable SSL for secure transfers in Azure CycleCloud. Review self-ge
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # SSL configuration

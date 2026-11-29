@@ -2,11 +2,11 @@
 title: Set up disaster recovery for an IIS web app using Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: Learn how to replicate IIS web farm virtual machines using Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 12/08/2025
-ms.author: v-gajeronika
+ms.author: diberry
 ms.custom:
   - sfi-image-nochange
   - sfi-ropc-nochange

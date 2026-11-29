@@ -4,7 +4,7 @@ description: Learn how to disable or re-enable autoscaling on an Azure CycleClou
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Disabling Autoscaling

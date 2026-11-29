@@ -4,7 +4,7 @@ description: A checklist to help plan for your CycleCloud production deployment
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Plan your CycleCloud production deployment

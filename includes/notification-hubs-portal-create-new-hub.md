@@ -2,7 +2,7 @@
  title: include file
  description: include file
  services: notification-hubs
- author: sethmanheim
+ author: diberry
  ms.service: azure-notification-hubs
  ms.topic: include
  ms.date: 02/21/2024

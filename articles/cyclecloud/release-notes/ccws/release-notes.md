@@ -1,7 +1,7 @@
 ---
 title: Current Release Notes - Azure CycleCloud Workspace for Slurm
 description: Read the product release notes for the current Azure CycleCloud Workspace for Slurm release.
-author: abatallas
+author: mattmcinnes
 ms.date: 10/28/2026
 ms.topic: release-notes
 ms.author: mattmcinnes

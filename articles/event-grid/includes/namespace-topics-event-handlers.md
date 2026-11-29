@@ -1,7 +1,7 @@
 ---
  title: List of supported event handlers for Event Grid namespace topics
  description: This include file provides you with a list of supported event handlers for Azure Event Grid namespace topics.
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
 ms.custom:
   - build-2024

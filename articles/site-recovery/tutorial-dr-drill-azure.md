@@ -5,9 +5,9 @@ ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 02/13/2026
 ms.custom: MVC
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 
 # Customer intent: As an IT administrator, I want to conduct test failovers for on-premises machines to Azure, so that I can validate our disaster recovery strategy and ensure business continuity without data loss.
 ---

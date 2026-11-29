@@ -2,7 +2,7 @@
 title: Azure Notification Hubs encryption for data at rest
 description: Learn how data is encrypted at rest in Azure Notification Hubs. 
 author: diberry
-ms.author: dimatokar
+ms.author: diberry
 ms.service: azure-notification-hubs
 ms.topic: concept-article
 ms.date: 03/19/2022

@@ -1,8 +1,8 @@
 ---
 title: PostgreSQL Assessment Rules to Detect Blockers and Compatibility Issues
 description: Helps detect migration blockers and compatibility issues when moving PostgreSQL databases to Azure Database for PostgreSQL Flexible Server, ensuring a smooth and successful cloud transition.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: concept-article 
 ms.date: 09/19/2025

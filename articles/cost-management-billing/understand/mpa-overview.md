@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: concept-article
 ms.date: 03/30/2026
-ms.author: jkinma
+ms.author: diberry
 # customer intent: As a Partner billing administrator, I want manage and use my Microsoft Partner Agreement to manage my customer's billing accounts.
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---

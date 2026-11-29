@@ -2,11 +2,11 @@
 title: Set up Active Directory/DNS disaster recovery with Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: This article describes how to implement a disaster recovery solution for Active Directory and DNS with Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 10/15/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As an IT administrator, I want to implement a disaster recovery solution for Active Directory and DNS using cloud services, so that I can ensure business continuity and minimize downtime during disruptions."
 ---

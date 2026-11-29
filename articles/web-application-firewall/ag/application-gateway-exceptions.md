@@ -1,7 +1,7 @@
 ---
 title: Azure Application Gateway WAF Exceptions List
 description: This article provides an overview of Web Application Firewall (WAF) exceptions on Azure Application Gateway.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article

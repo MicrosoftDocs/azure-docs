@@ -1,5 +1,5 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box-heavy
 ms.topic: include
 ms.date: 05/28/2019

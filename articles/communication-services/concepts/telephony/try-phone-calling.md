@@ -5,7 +5,7 @@ author: diberry
 manager: dacarte
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 4/24/2024
 ms.topic: feature-guide
 ms.service: azure-communication-services

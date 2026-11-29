@@ -4,7 +4,7 @@ description: Learn to use Terraform to create a lab and a Windows virtual machin
 ms.topic: quickstart
 ms.date: 04/02/2025
 ms.custom: devx-track-terraform, UpdateFrequency2
-author: TomArcherMsft
+author: ramiMSFT
 ms.author: rabououn
 content_well_notification: 
   - AI-contribution

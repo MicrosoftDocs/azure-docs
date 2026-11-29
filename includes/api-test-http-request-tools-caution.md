@@ -1,7 +1,7 @@
 ---
 ms.service: azure
 author: diberry
-ms.author: divswa
+ms.author: diberry
 ms.topic: include
 ms.date: 04/08/2025
 # Caution portion of the generic text about tool options for API testing and sending HTTP requests.

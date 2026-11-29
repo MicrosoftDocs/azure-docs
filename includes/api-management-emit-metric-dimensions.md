@@ -5,7 +5,7 @@ ms.custom:
   - build-2024
 ms.topic: include
 ms.date: 10/31/2024
-ms.author: srthirth
+ms.author: diberry
 ---
 
 ### Default dimension names that may be used without value

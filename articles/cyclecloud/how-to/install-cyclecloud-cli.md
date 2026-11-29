@@ -4,7 +4,7 @@ description: Install the CycleCloud CLI, which provides console access to the Cy
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Install the CycleCloud CLI

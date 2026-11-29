@@ -1,8 +1,8 @@
 ---
 title: PostgreSQL least privilege configuration
 description: Learn how to securely set up a minimally privileged PostgreSQL account for Azure Catalyst without requiring superuser access, using a built-in utility to streamline configuration and enhance security.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: concept-article 
 ms.date: 08/01/2025

@@ -1,7 +1,7 @@
 ---
 title: Azure Web Application Firewall Sensitive Data Protection
 description: Learn about Azure Web Application Firewall Sensitive Data Protection.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article

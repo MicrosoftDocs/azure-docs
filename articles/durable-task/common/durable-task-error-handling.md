@@ -5,7 +5,7 @@ ms.topic: how-to
 ms.service: durable-task
 ms.date: 11/10/2026
 ai-usage: ai-assisted
-ms.author: vyomnagrani
+ms.author: diberry
 author: diberry
 ms.devlang: csharp
 # ms.devlang: csharp, javascript, powershell, python, java

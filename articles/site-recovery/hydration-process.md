@@ -1,8 +1,8 @@
 ---
 title: Prepare on-premises disks for Azure through hydration
 description: Learn how Azure Site Recovery prepares on-premises disks for failover to Azure through hydration.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-site-recovery
 ms.date: 10/15/2026

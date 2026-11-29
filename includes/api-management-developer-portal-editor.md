@@ -3,7 +3,7 @@ author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 08/16/2023
-ms.author: srthirth
+ms.author: diberry
 ---
 
 As an administrator, you can customize the content of the portal using the visual editor. 

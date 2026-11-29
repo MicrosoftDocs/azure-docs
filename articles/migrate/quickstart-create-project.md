@@ -2,7 +2,7 @@
 title: Quickstart to create an Azure Catalyst project using Portal
 description: In this quickstart, you'll learn how to create an Azure Catalyst project.
 author: ankitsurkar06
-ms.author: v-gajeronika
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.topic: how-to

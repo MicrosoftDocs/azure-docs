@@ -1,7 +1,7 @@
 --- 
 title: Overview of Azure Catalyst assessment report
 description: Learn about assessment report, Azure readiness, and recommendations. 
-author: Jeronika-MS
+author: ankitsurkar06
 ms.reviewer: v-gajeronika
 ms.service: azure-migrate 
 ms.topic: concept-article 

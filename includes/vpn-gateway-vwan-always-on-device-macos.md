@@ -1,6 +1,6 @@
 ---
  ms.topic: include
- author: flapinski
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 04/23/2026
  ms.author: diberry

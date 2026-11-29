@@ -5,7 +5,7 @@ author: mattmcinnes
 ai-usage: ai-assisted
 ms.date: 08/10/2026
 ms.topic: concept-article
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Azure CycleCloud and Cluster Connectivity

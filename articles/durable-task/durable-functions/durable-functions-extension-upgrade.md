@@ -7,7 +7,7 @@ ms.service: durable-task
 ms.subservice: durable-functions
 ms.custom: devx-track-dotnet
 ms.date: 05/20/2026
-ms.author: azfuncdf
+ms.author: diberry
 ---
 
 # Upgrade the Durable Functions extension version

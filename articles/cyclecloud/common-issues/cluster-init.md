@@ -4,7 +4,7 @@ description: Troubleshoot cluster-init initialization script errors in Azure Cyc
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.update-cycle: 3650-days
-ms.author: adjohnso
+ms.author: mattmcinnes
 ms.topic: troubleshooting-problem-resolution
 ms.service: azure-cyclecloud
 ms.custom: compute-evergreen

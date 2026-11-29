@@ -2,7 +2,7 @@
 title: Discover your Microsoft cloud footprint FAQ
 description: This article helps to answer frequently asked questions that customers have about their Microsoft cloud footprint.
 author: diberry
-ms.author: clodwig
+ms.author: diberry
 ms.reviewer: clodwig
 ms.date: 12/29/2025
 ms.topic: concept-article

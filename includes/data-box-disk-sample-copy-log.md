@@ -1,5 +1,5 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box-disk
 ms.topic: include
 ms.date: 12/16/2021

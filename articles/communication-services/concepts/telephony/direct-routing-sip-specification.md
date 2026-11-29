@@ -2,7 +2,7 @@
 title: "Azure Communication Services direct routing: SIP protocol details"
 description: SIP protocol details for Azure Communication Services direct routing
 author: diberry
-ms.author: bobazile
+ms.author: diberry
 manager: rcole
 ms.date: 06/15/2023
 ms.topic: article

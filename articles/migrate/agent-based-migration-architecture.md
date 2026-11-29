@@ -1,8 +1,8 @@
 ---
 title: Agent-based Migration in the Migration and Modernization Tool
 description: Provides an overview of agent-based VMware VM migration in Azure Catalyst.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: kmadnani
 ms.service: azure-migrate
 ms.topic: concept-article

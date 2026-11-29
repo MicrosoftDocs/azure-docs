@@ -2,7 +2,7 @@
 title: Create rate limiting custom rules for Application Gateway WAF v2
 titleSuffix: Azure Web Application Firewall
 description: Learn how to configure rate limit custom rules for Application Gateway WAF v2.
-author: joeolerich
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: how-to 

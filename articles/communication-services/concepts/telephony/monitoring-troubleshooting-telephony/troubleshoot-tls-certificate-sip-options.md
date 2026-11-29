@@ -1,6 +1,6 @@
 ---
 title: "Troubleshoot Azure Communication Services direct routing TLS certificate and SIP OPTIONS issues"
-ms.author: bobazile
+ms.author: diberry
 ms.date: 06/22/2023
 author: diberry
 manager: rcole

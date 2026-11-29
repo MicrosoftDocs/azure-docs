@@ -2,9 +2,9 @@
 title: New feature updates in Azure Site Recovery
 description: Provides a summary of new features updates in the Azure Site Recovery service.
 ms.topic: concept-article
-ms.author: v-gajeronika
+ms.author: diberry
 ms.service: azure-site-recovery
-author: Jeronika-MS
+author: diberry
 ms.date: 11/11/2026
 # Customer intent: "As a disaster recovery manager, I want to stay informed about the latest updates in Azure Site Recovery features, so that I can ensure optimal protection and monitoring of our critical workloads."
 ---

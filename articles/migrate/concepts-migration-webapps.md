@@ -1,8 +1,8 @@
 ---
 title: Support matrix for web apps migration
 description: Support matrix for web apps migration
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.date: 09/26/2024

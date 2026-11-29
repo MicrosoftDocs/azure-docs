@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: vyomnagrani
+ms.author: diberry
 title: Troubleshoot errors in Durable Task Scheduler
 titleSuffix: Durable Task
 description: Troubleshoot common error messages and issues in Durable Task Scheduler, including connection string problems, deployment failures, and gRPC runtime issues on ARM devices.

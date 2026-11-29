@@ -8,8 +8,8 @@ metadata:
   description: Find Azure migration tutorials, resources, and migration assessment tools. Learn how to use capabilities of Azure Catalyst (formerly Azure Migrate) to discover, assess, and migrate your on-premises environment to Azure.
   ms.service: azure-migrate
   ms.topic: landing-page
-  author: Jeronika-MS
-  ms.author: v-gajeronika
+  author: ankitsurkar06
+  ms.author: ankitsurkar
   ms.date: 03/15/2024
   ms.custom: seo-azure-migrate
   keywords: Azure Catalyst, azure migration, Azure Catalyst assessment tool, Azure Catalyst tool, Azure Catalyst documentation, azure migration documentation, azure catalyst

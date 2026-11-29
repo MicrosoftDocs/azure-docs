@@ -1,7 +1,7 @@
 ---
 title: Available Regions and SKUs for Nutanix Cloud Clusters on Azure
 author: diberry
-ms.author: rickyperez
+ms.author: diberry
 description: Learn about available regions and SKUs for NC2 Cloud Clusters on Azure.
 ms.topic: reference
 ms.custom: references_regions

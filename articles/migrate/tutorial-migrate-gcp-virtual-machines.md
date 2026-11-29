@@ -1,8 +1,8 @@
 ---
 title: Discover, assess, and migrate Google Cloud Platform (GCP) VMs to Azure
 description: This article describes how to migrate GCP VMs to Azure with Azure Catalyst.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: tutorial
 ms.date: 02/07/2025
 ms.service: azure-migrate

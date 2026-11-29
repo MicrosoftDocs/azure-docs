@@ -1,6 +1,6 @@
 ---
 title: "Monitor Azure Communication Services direct routing"
-ms.author: bobazile
+ms.author: diberry
 ms.date: 11/27/2023
 author: diberry
 manager: rcole

@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot web apps migration issues
 description: Troubleshoot web apps migration issues
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.date: 10/11/2023
 ms.topic: troubleshooting

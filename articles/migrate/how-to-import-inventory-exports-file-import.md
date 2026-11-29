@@ -4,7 +4,7 @@ description: Learn how to use file import in Azure Catalyst to upload inventory 
 ms.service: azure-migrate
 ms.topic: how-to
 ms.date: 11/10/2026
-author: anjalimishra
+author: ankitsurkar06
 ---
 
 # Discover servers and workloads by importing inventory exports (preview)

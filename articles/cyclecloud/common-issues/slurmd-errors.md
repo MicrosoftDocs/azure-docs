@@ -4,7 +4,7 @@ description: Troubleshoot Slurm (slurmd) configuration and startup errors on Azu
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Slurm configuration errors
 

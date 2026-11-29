@@ -3,7 +3,7 @@ author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 04/11/2025
-ms.author: scompton
+ms.author: diberry
 ---
 
 #### Disposal of waste batteries and waste electrical and electronic equipment

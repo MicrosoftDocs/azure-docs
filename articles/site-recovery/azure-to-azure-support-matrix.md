@@ -4,8 +4,8 @@ description: Summarizes support for Azure VMs disaster recovery to a secondary r
 ms.topic: concept-article
 ms.date: 11/23/2026
 ms.service: azure-site-recovery
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.custom: engagement-fy23, references_regions, linux-related-content
 # Customer intent: As an IT manager, I want to understand the disaster recovery support for Azure VMs by using Azure Site Recovery so that I can effectively plan my organization's resilience against data loss and ensure compliance with our recovery objectives.
 ---

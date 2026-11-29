@@ -2,7 +2,7 @@
 title:  Microsoft Azure Maps Weather service coverage
 description: Learn about Microsoft Azure Maps Weather service coverage
 author: diberry
-ms.author: fsiddiqui
+ms.author: diberry
 ms.date: 11/08/2022
 ms.topic: concept-article
 ms.service: azure-maps

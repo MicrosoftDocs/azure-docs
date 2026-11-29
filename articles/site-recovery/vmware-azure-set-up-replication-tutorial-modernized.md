@@ -4,8 +4,8 @@ description: Learn how to set up disaster recovery to Azure for on-premises VMwa
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 09/21/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 ms.custom:
   - MVC
   - sfi-ga-nochange

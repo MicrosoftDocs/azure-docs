@@ -1,7 +1,7 @@
 ---
 ms.service: azure-deployment-environments
 ms.topic: include
-author: RoseHJM
+author: ramiMSFT
 ms.author: rabououn
 ms.date: 01/10/2025
 ---

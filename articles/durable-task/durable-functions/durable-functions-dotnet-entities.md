@@ -6,7 +6,7 @@ ms.topic: concept-article
 ms.service: durable-task
 ms.subservice: durable-functions
 ms.date: 09/08/2026
-ms.author: azfuncdf
+ms.author: diberry
 ms.devlang: csharp
 ms.custom: devx-track-dotnet
 zone_pivot_groups: function-worker-process
