@@ -1,7 +1,7 @@
 ---
 title: WAF Policy Overview
 description: This article is an overview of Web Application Firewall (WAF) global, per-site, and per-URI policies.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article

@@ -1,7 +1,7 @@
 ---
 title: What Is Azure Web Application Firewall on Azure Application Gateway?
 description: Learn about deploying Azure Web Application Firewall on Azure Application Gateway.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: overview

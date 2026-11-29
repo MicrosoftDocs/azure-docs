@@ -1,7 +1,7 @@
 ---
 title: Web Application Firewall on Application Gateway for Containers
 description: Help protect your containerized applications with a web application firewall (WAF) on Azure Application Gateway.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: overview

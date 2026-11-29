@@ -1,7 +1,7 @@
 ---
 title: Upgrade to Azure Application Gateway WAF Policy
 description: Learn how to upgrade Azure Application Gateway WAF policy.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: how-to

@@ -1,7 +1,7 @@
 ---
 title: WAF Request Size Limits in Azure Application Gateway
 description: This article provides information on Web Application Firewall request size limits in Application Gateway with the Azure portal.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article

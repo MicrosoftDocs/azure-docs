@@ -1,7 +1,7 @@
 ---
 title: Configure bot protection for Azure Web Application Firewall (WAF)
 description: Learn how to configure bot protection for Web Application Firewall (WAF) on Azure Application Gateway.
-author: halkazwini
+author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: how-to
