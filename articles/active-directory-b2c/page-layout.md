@@ -10,7 +10,7 @@ ms.service: entra-id
 
 ms.topic: reference
 ms.date: 08/07/2025
-ms.author: bernaw
+ms.author: diberry
 ms.subservice: b2c
 
 
