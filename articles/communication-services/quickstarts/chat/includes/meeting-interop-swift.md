@@ -1,6 +1,6 @@
 ---
 title: Join a Teams meeting
-author: eboltonmaggs
+author: diberry
 ms.author: diberry
 ms.date: 05/03/2024
 ms.topic: include
