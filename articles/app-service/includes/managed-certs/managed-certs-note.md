@@ -1,5 +1,5 @@
 ---
-author: msangapu
+author: btardif
 ms.service: azure-app-service
 ms.topic: include
 ms.date: 07/18/2025
