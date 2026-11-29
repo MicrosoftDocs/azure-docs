@@ -4,7 +4,7 @@ description: Lists Azure Policy built-in policy definitions for Azure Catalyst. 
 ms.date: 02/06/2024
 ms.topic: reference
 ms.service: azure-migrate
-author: MaggiePucciEvans
+author: ankitsurkar06
 ms.reviewer: v-gajeronika
 ms.update-cycle: 365-days
 ms.custom: subject-policy-reference

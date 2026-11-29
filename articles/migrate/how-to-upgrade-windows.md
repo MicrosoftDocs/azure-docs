@@ -1,8 +1,8 @@
 ---
 title: Upgrade Windows Operating System
 description: Learn how to upgrade Windows OS during migration.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: vijain
 ms.topic: how-to
 ms.date: 05/08/2025

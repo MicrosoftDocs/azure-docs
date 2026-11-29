@@ -2,8 +2,8 @@
 title: Dependency analysis in Azure Catalyst Discovery and assessment
 description: Describes how to use dependency analysis for assessment using Azure Catalyst Discovery and assessment.
 ms.topic: concept-article
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: ankitsurkar06
+ms.author: ankitsurkar 
 ms.service: azure-migrate
 ms.date: 06/06/2025
 ms.reviewer: v-gajeronika

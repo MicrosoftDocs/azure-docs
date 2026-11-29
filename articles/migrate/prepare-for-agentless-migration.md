@@ -1,8 +1,8 @@
 ---
 title: Prepare machines for agentless migration with Azure Catalyst
 description: Learn how to prepare on-premises machines for agentless migration with Azure Catalyst.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
 ms.service: azure-migrate

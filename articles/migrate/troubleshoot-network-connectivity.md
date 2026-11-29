@@ -1,7 +1,7 @@
 ---
 title: Troubleshoot network connectivity issues | Microsoft Docs
 description: Provides troubleshooting tips for common errors in using Azure Catalyst with private endpoints.
-author: Jeronika-MS
+author: ankitsurkar06
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.topic: troubleshooting

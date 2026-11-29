@@ -1,8 +1,8 @@
 ---
 title: Migrate servers to Azure using Private Link through agent-based replications
 description: Use Azure Catalyst to migrate servers over a private network using Azure Private Link for agent-based replications.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: how-to
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika

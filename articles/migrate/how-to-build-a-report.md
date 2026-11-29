@@ -1,8 +1,8 @@
 ---
 title: Build an Azure Catalyst Report 
 description: Build Azure Catalyst reports to analyze discovered on-premises servers and workloads and generate insights for migration planning.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: how-to
 ms.service: azure-migrate
 ms.update-cycle: 365-days

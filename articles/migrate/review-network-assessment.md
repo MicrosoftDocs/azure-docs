@@ -1,11 +1,11 @@
 ---
 title: Review Azure Networking With Azure Catalyst Assessments
 description: Learn how to review Azure networking with Azure Catalyst assessments.
-ms.author: v-gajeronika
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: how-to
 ms.date: 08/31/2026
-author: Jeronika-MS
+author: ankitsurkar06
 ms.custom: engagement-fy25
 # Customer intent: As a cloud migration architect, I want to create a network assessment in Azure Catalyst, so that I can map on-premises VMware and NSX-T resources to Azure networking services.
 ---        

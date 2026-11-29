@@ -1,8 +1,8 @@
 ---
 title: Assessing On-Premises PostgreSQL for Migration to Azure Flexible Server
 description: Learn how to assess on-premises PostgreSQL workloads for Azure migration using Azure Catalyst, including how to run configuration-based assessments and analyze readiness, risks, and cost estimates.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: tutorial
 ms.date: 08/05/2025

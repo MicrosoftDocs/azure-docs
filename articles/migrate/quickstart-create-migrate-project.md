@@ -2,8 +2,8 @@
 title: Quickstart to create an Azure Catalyst project using an Azure Resource Manager template.
 description: In this quickstart, you learn how to create an Azure Catalyst project using an Azure Resource Manager template (ARM template).
 ms.date: 05/08/2025
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: kmadnani
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika

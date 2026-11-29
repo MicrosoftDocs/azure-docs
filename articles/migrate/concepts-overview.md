@@ -1,8 +1,8 @@
 --- 
 title: Overview Assessment 
 description: Learn about types of assessments in Azure Catalyst. 
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: concept-article 
 ms.date: 04/09/2025 

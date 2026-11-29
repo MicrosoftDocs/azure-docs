@@ -1,8 +1,8 @@
 ---
 title: Insights In Azure Catalyst - Assess, risks, and plan Cloud migration
 description: Discover how Azure Catalyst's Insights (preview) feature helps identify vulnerabilities, end-of-support software, and missing security tools in your datacenter. Plan secure and efficient cloud migrations with early risk visibility and actionable insights.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: how-to 
 ms.date: 09/19/2025

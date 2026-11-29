@@ -1,8 +1,8 @@
 ---
 title: View and enable Azure Arc for discovered servers in Azure Catalyst
 description: Learn how to view Arc status and enable Azure Arc for on-premises servers discovered via Azure Catalyst’s appliance-based discovery tool.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: how-to
 ms.date: 08/18/2024

@@ -1,8 +1,8 @@
 ---
 title: Prepare Windows Server 2003 servers for migration with Azure Catalyst
 description: Learn how to prepare Windows Server 2003 servers for migration with Azure Catalyst.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: kmadnani
 ms.topic: how-to
 ms.service: azure-migrate

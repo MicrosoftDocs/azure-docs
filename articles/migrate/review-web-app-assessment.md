@@ -2,7 +2,7 @@
 title: Tutorial to review web apps for migration
 description: Learn how to review assessment for web apps in Azure Catalyst
 author: ankitsurkar06
-ms.author: nikitabajaj
+ms.author: ankitsurkar
 ms.topic: how-to
 ms.date: 11/22/2026
 ms.service: azure-migrate

@@ -1,8 +1,8 @@
 ---
 title: Use Private Endpoints
 description: Use Azure Catalyst to discover, assess, and migrate servers by using Azure Private Link.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: concept-article
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika

@@ -1,8 +1,8 @@
 ---
 title: Support for physical server migration in Azure Catalyst
 description: Learn about support for physical server migration in Azure Catalyst.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: kmadnani
 ms.topic: concept-article
 ms.service: azure-migrate

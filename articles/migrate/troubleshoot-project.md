@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Azure Catalyst projects
 description: Helps you to troubleshoot issues with creating and managing Azure Catalyst projects.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: troubleshooting
 ms.date: 06/26/2024
 ms.update:cycle: 365-days

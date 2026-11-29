@@ -1,8 +1,8 @@
 ---
 title: Azure Catalyst Reports Overview 
 description: Learn how Azure Catalyst Reports help you create decision‑ready reports with insights into security, readiness, cost, ROI, and migration strategies for Azure planning
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: how-to
 ms.service: azure-migrate
 ms.date: 03/25/2026

@@ -2,7 +2,7 @@
 title: PostgreSQL Assessment properties
 description: Describes the components of a PostgreSQL assessment in Azure Catalyst
 author: ankitsurkar06
-ms.author: v-gajeronika
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.date: 08/11/2025

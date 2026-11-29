@@ -1,8 +1,8 @@
 ---
 title: Review SQL assessment with Azure Catalyst | Microsoft Docs
 description: Describes how to review SQL Azure assessment with the Azure Catalyst 
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.manager: abhemraj
 ms.service: azure-migrate
 ms.topic: how-to

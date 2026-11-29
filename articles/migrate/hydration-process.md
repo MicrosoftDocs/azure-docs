@@ -1,8 +1,8 @@
 ---
 title: Hydration process
 description: Learn about the hydration process in Azure Catalyst.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: concept-article
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika

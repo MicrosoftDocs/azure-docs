@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Azure Catalyst issues | Microsoft Docs
 description: Provides an overview of known issues in the Azure Catalyst service, and troubleshooting tips for common errors.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: troubleshooting
 ms.update:cycle: 365-days
