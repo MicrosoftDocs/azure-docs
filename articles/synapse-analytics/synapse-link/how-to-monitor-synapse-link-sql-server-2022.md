@@ -1,8 +1,8 @@
 ---
 title: Monitor Azure Synapse Link for SQL Server 2022 through Synapse Studio and Azure Monitor
 description: Learn how to monitor your Azure Synapse Link for SQL Server 2022 link connections.
-author: shaween18
-ms.author: sbahadur
+author: rakrish75
+ms.author: rakrish
 ms.reviewer: imotiwala, yexu
 ms.service: azure-synapse-analytics
 ms.topic: how-to
