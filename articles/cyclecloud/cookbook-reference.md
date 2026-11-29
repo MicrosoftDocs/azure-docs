@@ -4,7 +4,7 @@ description: See reference information for Chef Cookbooks in Azure CycleCloud. U
 author: mattmcinnes
 ms.topic: reference
 ms.date: 06/19/2026
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Common cookbooks reference

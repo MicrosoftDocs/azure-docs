@@ -4,7 +4,7 @@ description: Reference of common Azure CycleCloud error messages, what they mean
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: reference
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Error Messages

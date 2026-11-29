@@ -4,7 +4,7 @@ description: Troubleshoot the 'Unknown configuration status returned' error in A
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Unknown configuration status returned
 

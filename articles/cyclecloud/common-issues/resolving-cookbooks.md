@@ -4,7 +4,7 @@ description: Troubleshoot Chef cookbook resolution errors (RecipeNotFound) in Az
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Error resolving Chef cookbooks or Chef::Exceptions:RecipeNotFound
 

@@ -4,7 +4,7 @@ description: Read the Azure CycleCloud REST API Reference. Review commands for o
 author: mattmcinnes
 ms.topic: reference
 ms.date: 06/19/2026
-ms.author: adjohnso
+ms.author: mattmcinnes
 monikerRange: '>= cyclecloud-8'
 ---
 # Operations
