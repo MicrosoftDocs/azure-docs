@@ -5,7 +5,7 @@ author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: concept-article
 ms.update-cycle: 1095-days
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Cost and usage
 
