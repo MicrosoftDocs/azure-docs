@@ -6,7 +6,7 @@ author: diberry
 ms.service: security
 ms.topic: article
 ms.date: 04/30/2026
-ms.author: sgallagher
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 
