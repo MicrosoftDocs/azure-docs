@@ -1,11 +1,11 @@
 ---
 title: Access Azure Files from Windows 365 Cloud PCs
 description: Configure identity-based access to SMB Azure file shares from Microsoft Entra joined Windows 365 Cloud PCs and deploy drive mappings with Intune.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: how-to
 ms.date: 11/10/2026
-ms.author: kendownie
+ms.author: normesta
 # Customer intent: "As an endpoint and storage administrator, I want to give Windows 365 users identity-based access to shared files so that they can use a network drive without managing storage account credentials."
 ---
 
