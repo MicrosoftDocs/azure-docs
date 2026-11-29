@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: vyomnagrani
+ms.author: diberry
 title: "Configure Autoscaling for Durable Task SDK in Azure Container Apps"
 titleSuffix: Durable Task
 description: Learn how to configure autoscaling for Durable Task Scheduler apps in Azure Container Apps. Set replica ranges and scale rules to handle workload spikes automatically.

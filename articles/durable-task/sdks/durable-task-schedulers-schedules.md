@@ -6,7 +6,7 @@ ms.topic: concept-article
 ms.service: durable-task
 ms.subservice: durable-task-sdks
 ms.date: 11/23/2026
-ms.author: torosent
+ms.author: diberry
 ---
 
 # Automate recurring orchestrations with schedules
