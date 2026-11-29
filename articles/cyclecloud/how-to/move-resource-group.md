@@ -4,7 +4,7 @@ description: Learn how to move Azure resources in an Azure CycleCloud cluster to
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Moving resources in a cluster to another resource group

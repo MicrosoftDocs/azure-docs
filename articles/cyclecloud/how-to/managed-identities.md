@@ -4,7 +4,7 @@ description: Learn how to use Managed Identities with Azure CycleCloud. Assign r
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: rokeptne
+ms.author: mattmcinnes
 ---
 
 # Using managed identities

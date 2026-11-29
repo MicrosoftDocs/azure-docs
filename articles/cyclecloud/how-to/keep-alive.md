@@ -4,7 +4,7 @@ description: Learn how to prevent Azure CycleCloud from terminating cluster node
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Preventing node termination

@@ -4,7 +4,7 @@ description: Learn how to install Azure CycleCloud by using an Azure Resource Ma
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Running CycleCloud using an ARM template

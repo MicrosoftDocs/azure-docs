@@ -4,7 +4,7 @@ description: Customize alerts and notifications to help monitor Azure CycleCloud
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Monitoring CycleCloud clusters

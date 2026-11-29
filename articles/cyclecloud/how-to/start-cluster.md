@@ -4,7 +4,7 @@ description: Read about how to start a cluster in Azure CycleCloud using either 
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Start a cluster

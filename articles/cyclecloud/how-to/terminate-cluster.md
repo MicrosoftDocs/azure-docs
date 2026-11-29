@@ -4,7 +4,7 @@ description: Learn how to terminate a cluster in Azure CycleCloud. Cluster termi
 author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Terminate a cluster
