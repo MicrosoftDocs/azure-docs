@@ -5,7 +5,7 @@ description: "Learn how to set, query, and display custom orchestration status v
 ms.topic: how-to
 ms.date: 10/12/2026
 ai-usage: ai-assisted
-ms.author: azfuncdf
+ms.author: diberry
 reviewer: hhunter-ms
 ms.service: durable-task
 ms.devlang: csharp

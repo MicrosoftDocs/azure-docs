@@ -5,7 +5,7 @@ ms.topic: tutorial
 ms.custom: devx-track-js, devx-track-python
 ms.date: 11/23/2026
 ai-usage: ai-assisted
-ms.author: vyomnagrani
+ms.author: diberry
 author: diberry
 ms.service: durable-task
 zone_pivot_groups: azure-durable-approach
