@@ -2,7 +2,7 @@
 title: Troubleshoot Azure EA billing issues with usage file pivot tables
 description: This article helps you troubleshoot Enterprise Agreement (EA) billing issues using pivot tables created from your CSV usage files.
 author: diberry
-ms.author: jkinma
+ms.author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing

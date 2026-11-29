@@ -2,7 +2,7 @@
 title: Troubleshoot a declined card
 description: Resolve declined credit card problems in the Azure portal.
 author: diberry
-ms.author: souchak
+ms.author: diberry
 ms.reviewer: souchak
 ms.service: cost-management-billing
 ms.subservice: billing
