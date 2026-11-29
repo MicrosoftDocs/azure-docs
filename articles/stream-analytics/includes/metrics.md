@@ -1,7 +1,7 @@
 ---
 title: include file
 description: include file
-author: spelluru
+author: skommajo
 ms.service: azure-stream-analytics
 ms.topic: include
 ms.date: 07/10/2023
