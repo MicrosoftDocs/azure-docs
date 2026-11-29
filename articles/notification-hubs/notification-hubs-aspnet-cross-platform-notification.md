@@ -11,7 +11,7 @@ ms.tgt_pltfrm: mobile-windows
 ms.devlang: csharp
 ms.topic: article
 ms.date: 08/23/2021
-ms.author: dimatokar
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 10/02/2019
 ms.custom: devx-track-csharp

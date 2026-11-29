@@ -10,7 +10,7 @@ ms.tgt_pltfrm: php
 ms.devlang: php
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: dimatokar
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom: sfi-ropc-nochange

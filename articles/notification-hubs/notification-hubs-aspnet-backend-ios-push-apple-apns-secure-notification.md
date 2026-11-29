@@ -10,7 +10,7 @@ ms.tgt_pltfrm: ios
 ms.devlang: objective-c
 ms.topic: article
 ms.date: 08/17/2020
-ms.author: dimatokar
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ---

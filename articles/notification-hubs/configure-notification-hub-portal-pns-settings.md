@@ -7,7 +7,7 @@ manager: lizross
 ms.service: azure-notification-hubs
 ms.topic: quickstart
 ms.date: 05/01/2025
-ms.author: dimatokar
+ms.author: diberry
 ms.custom:
   - mode-ui
   - devx-track-azurecli

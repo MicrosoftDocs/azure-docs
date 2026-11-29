@@ -8,7 +8,7 @@ manager: lizross
 ms.service: azure-notification-hubs
 ms.topic: article
 ms.date: 05/08/2024
-ms.author: dimatokar
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 03/25/2019
 ---

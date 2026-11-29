@@ -3,7 +3,7 @@ title: Create an Azure notification hub using the Azure portal
 description: Learn how to create an Azure notification hub using the Azure portal.
 services: notification-hubs
 author: diberry
-ms.author: dimatokar
+ms.author: diberry
 manager: lizross
 ms.reviewer: rebpen
 ms.date: 05/01/2025
