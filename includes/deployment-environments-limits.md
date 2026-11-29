@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: rabououn
+ms.author: diberry
 ms.service: azure-deployment-environments
 ms.topic: include
 ms.date: 05/04/2023

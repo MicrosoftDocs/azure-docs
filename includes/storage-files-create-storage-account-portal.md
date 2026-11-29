@@ -2,7 +2,7 @@
  title: storage-files-create-storage-account-portal
  description: Create a standard storage account for Azure Files using the Azure portal.
  services: storage
- author: khdownie
+ author: diberry
  ms.service: azure-file-storage
  ms.topic: include
  ms.date: 04/08/2025

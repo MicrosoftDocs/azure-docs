@@ -5,7 +5,7 @@ ms.custom:
   - build-2024
 ms.topic: include
 ms.date: 05/06/2024
-ms.author: srthirth
+ms.author: diberry
 ---
 ## Import OData metadata
 

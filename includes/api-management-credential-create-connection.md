@@ -3,7 +3,7 @@ author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 10/02/2025
-ms.author: srthirth
+ms.author: diberry
 ---
 
 

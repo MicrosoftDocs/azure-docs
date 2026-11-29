@@ -7,7 +7,7 @@ author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 07/30/2024
-ms.author: srthirth
+ms.author: diberry
 ---
 
 <!-- Limits - API Management workspaces  -->

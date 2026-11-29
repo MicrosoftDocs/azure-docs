@@ -3,7 +3,7 @@ author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 02/15/2022
-ms.author: scompton
+ms.author: diberry
 ---
 
 ## Safety icon conventions

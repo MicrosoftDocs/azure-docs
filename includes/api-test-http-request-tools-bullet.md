@@ -1,7 +1,7 @@
 ---
 ms.service: azure
 author: diberry
-ms.author: divswa
+ms.author: diberry
 ms.topic: include
 ms.date: 07/18/2024
 # Generic text about tool options for API testing and sending HTTP requests.

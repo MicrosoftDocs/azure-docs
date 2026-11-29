@@ -2,7 +2,7 @@
 ms.service: azure-logic-apps
 ms.topic: include
 author: diberry
-ms.author: divswa
+ms.author: diberry
 ms.date: 09/27/2022
 ms.custom: engagement-fy23
 ---

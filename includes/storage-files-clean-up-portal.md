@@ -2,7 +2,7 @@
  title: storage-files-create-clean-up-portal
  description: Clean up after Azure Files quickstarts and tutorials.
  services: storage
- author: khdownie
+ author: diberry
  ms.service: azure-file-storage
  ms.topic: include
  ms.date: 07/18/2022

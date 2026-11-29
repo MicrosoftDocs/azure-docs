@@ -1,7 +1,7 @@
 ---
 author: diberry
 ms.service: azure-data-box
-ms.author: scompton
+ms.author: diberry
 ms.topic: "include"
 ms.date: 02/22/2021
 ---

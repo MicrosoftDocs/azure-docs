@@ -5,7 +5,7 @@ ms.custom:
   - build-2024
 ms.topic: include
 ms.date: 05/19/2026
-ms.author: srthirth
+ms.author: diberry
 ---
 
 ## Supported model APIs
