@@ -1,9 +1,9 @@
 ---
 title: Move resources from classic to modernized experience
 description: This article describes how to move from classic to modernized VMware disaster recovery.
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 09/21/2026

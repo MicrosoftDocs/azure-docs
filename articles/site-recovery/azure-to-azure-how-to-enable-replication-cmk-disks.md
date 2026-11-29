@@ -1,12 +1,12 @@
 ---
 title: Enable replication of encrypted Azure VMs in Azure Site Recovery
 description: This article describes how to configure replication for VMs with customer-managed key (CMK) enabled disks from one Azure region to another by using Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 # Customer intent: "As a cloud administrator, I want to configure replication for Azure VMs with customer-managed key enabled disks, so that I can ensure data protection and disaster recovery across regions."
 ---
 

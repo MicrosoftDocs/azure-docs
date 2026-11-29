@@ -1,11 +1,11 @@
 ---
 title: Enable Zone-to-Zone Disaster Recovery for Azure VMs
 description: Learn how to set up zone-to-zone disaster recovery to replicate, fail over, and fail back Azure VMs between availability zones in the same region.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 11/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.custom: references_regions
 # Customer intent: "As a cloud architect, I want to implement zone-to-zone disaster recovery for Azure virtual machines, so that I can enhance business continuity by minimizing downtime during regional outages."

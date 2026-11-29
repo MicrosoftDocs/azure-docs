@@ -4,8 +4,8 @@ description: Summarizes the supported components and requirements for Hyper-V VM
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 10/15/2026
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.custom: references_regions
 # Customer intent: As a IT admin managing on-premises Hyper-V VMs, I want to implement disaster recovery to Azure, so that I can ensure business continuity and data protection in case of on-premises failures.
 ---

@@ -3,8 +3,8 @@ title: Troubleshoot replication of Azure VMs with Azure Site Recovery
 description: Troubleshoot replication in Azure VM disaster recovery with Azure Site Recovery.
 ms.topic: troubleshooting
 ms.date: 10/15/2026
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 ms.service: azure-site-recovery
 ms.custom: engagement-fy23
 # Customer intent: "As a cloud administrator, I want to troubleshoot replication issues with Azure Site Recovery for VMs, so that I can ensure reliable disaster recovery and maintain business continuity."

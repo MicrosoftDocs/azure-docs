@@ -9,7 +9,7 @@ ms.subservice: pstn
 ms.date: 05/23/2024
 ms.topic: how-to
 ms.custom: include file
-ms.author: nikuklic
+ms.author: diberry
 ---
 
 # Validate a domain for direct routing

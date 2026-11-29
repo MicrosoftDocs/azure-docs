@@ -1,10 +1,10 @@
 ---
 title: About the Mobility service for disaster recovery of VMware VMs and physical servers with Azure Site Recovery | Microsoft Docs
 description: Learn about the Mobility service agent for disaster recovery of VMware VMs and physical servers to Azure using the Azure Site Recovery service.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
-ms.author: v-gajeronika
+ms.author: diberry
 ms.date: 10/15/2026
 ms.custom:
   - engagement-fy23

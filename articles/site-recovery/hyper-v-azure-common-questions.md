@@ -4,8 +4,8 @@ description: This article summarizes common questions about setting up disaster 
 ms.date: 10/15/2026
 ms.service: azure-site-recovery
 ms.topic: overview
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 ms.custom: engagement-fy23
 # Customer intent: "As an IT administrator managing on-premises Hyper-V VMs, I want to replicate my virtual machines to Azure for disaster recovery, so that I ensure business continuity and quick recovery in case of infrastructure failure."
 ---

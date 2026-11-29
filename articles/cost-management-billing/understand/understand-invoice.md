@@ -2,7 +2,7 @@
 title: Understand your Azure invoice
 description: Learn how to read and understand the usage and bill for your Azure subscription
 author: diberry
-ms.author: jkinma
+ms.author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing

@@ -4,8 +4,8 @@ description: This article describes ways to troubleshoot failback and reprotecti
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 10/15/2026
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 
 # Customer intent: As an IT administrator managing VMware VMs, I want to troubleshoot failback and reprotection issues during disaster recovery, so that I can ensure a seamless transition of virtual machines back to our on-premises infrastructure.
 ---

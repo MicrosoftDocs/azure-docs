@@ -4,9 +4,9 @@ description: Describes the workloads that can be protected using disaster recove
 ms.topic: concept-article
 ms.service: azure-site-recovery
 ms.date: 02/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: As a business continuity manager, I want to implement a disaster recovery strategy using a cloud-based replication service, so that I can ensure the availability and protection of critical on-premises applications during downtime events.
 ---
 
