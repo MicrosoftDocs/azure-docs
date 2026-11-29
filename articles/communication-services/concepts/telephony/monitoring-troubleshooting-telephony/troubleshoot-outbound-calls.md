@@ -3,7 +3,7 @@ title: Troubleshoot Azure Communication Services direct routing outbound calls i
 description: Learn how to troubleshoot Azure Communication Services direct routing potential issues that affect outbound calls.
 ms.date: 06/22/2023
 author: diberry
-ms.author: bobazile
+ms.author: diberry
 manager: rcole
 audience: ITPro
 ms.topic: troubleshooting

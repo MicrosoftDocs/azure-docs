@@ -5,7 +5,7 @@ author: diberry
 manager: nmurav
 services: azure-communication-services
 
-ms.author: henikaraa
+ms.author: diberry
 ms.date: 06/22/2026
 ms.topic: concept-article
 ms.service: azure-communication-services

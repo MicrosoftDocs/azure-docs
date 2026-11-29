@@ -4,7 +4,7 @@ description: Known limitations of direct routing in Azure Communication Services
 author: diberry
 manager: rcole
 services: azure-communication-services
-ms.author: bobazile
+ms.author: diberry
 ms.date: 04/03/2024
 ms.topic: reference
 ms.service: azure-communication-services

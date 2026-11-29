@@ -5,7 +5,7 @@ author: diberry
 manager: rcole
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 06/22/2023
 ms.topic: how-to
 ms.service: azure-communication-services
