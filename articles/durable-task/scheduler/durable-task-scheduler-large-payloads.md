@@ -4,7 +4,7 @@ title: Large payload support with Durable Task Scheduler (Preview)
 description: Learn how to use preview large payload support in Durable Functions and the Durable Task SDKs with Durable Task Scheduler and Azure Blob Storage.
 ms.topic: feature-guide
 ms.date: 11/23/2026
-ms.author: torosent
+ms.author: diberry
 ms.service: durable-task
 ms.subservice: durable-task-scheduler
 ms.devlang: csharp

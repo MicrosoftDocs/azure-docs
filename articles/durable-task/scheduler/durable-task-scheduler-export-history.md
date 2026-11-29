@@ -5,7 +5,7 @@ titleSuffix: Durable Task
 description: Learn about exporting Durable Task Scheduler orchestration histories to Azure Blob Storage with the .NET SDK, Java SDK, and Go SDK preview.
 ms.topic: feature-guide
 ms.date: 11/23/2026
-ms.author: torosent
+ms.author: diberry
 ms.service: durable-task
 ms.subservice: durable-task-scheduler
 ms.devlang: csharp

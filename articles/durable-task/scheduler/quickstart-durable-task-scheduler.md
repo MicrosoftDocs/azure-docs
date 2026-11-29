@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: vyomnagrani
+ms.author: diberry
 title: "Quickstart: Configure a Durable Functions app to use Durable Task Scheduler"
 titleSuffix: Durable Task
 description: Configure an existing Durable Functions app to use the Durable Task Scheduler backend and run locally with the emulator. Get started now.

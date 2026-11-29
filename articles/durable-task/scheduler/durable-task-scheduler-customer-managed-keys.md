@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: vyomnagrani
+ms.author: diberry
 ms.reviewer: wangbill
 title: "Configure customer-managed keys for Durable Task Scheduler"
 titleSuffix: Durable Task

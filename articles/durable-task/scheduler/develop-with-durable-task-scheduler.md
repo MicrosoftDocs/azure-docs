@@ -1,6 +1,6 @@
 ---
 author: diberry
-ms.author: vyomnagrani
+ms.author: diberry
 title: Develop with Durable Task Scheduler
 titleSuffix: Durable Task
 description: "Learn how to develop with Durable Task Scheduler: run the emulator, create and manage schedulers and task hubs using Azure CLI or Azure portal."
