@@ -7,7 +7,7 @@ manager: KumudD
 ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
-ms.author: yuajia 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 ROBOTS: NOINDEX
 # Customer intent: "As a CDN administrator, I want to set up and configure real-time monitoring and logging for Azure CDN, so that I can effectively troubleshoot performance issues and analyze traffic patterns for better resource management."
