@@ -6,7 +6,7 @@ ms.topic: overview
 ms.service: durable-task
 ms.subservice: durable-functions
 ms.date: 05/20/2026
-ms.author: dajusto
+ms.author: diberry
 ms.custom: devdivchpfy22, devx-track-extended-java, devx-track-dotnet
 ms.reviewer: azfuncdf
 #Customer intent: As a Durable Functions developer, I want to find the correct package for my language and hosting model so that I can set up Durable Functions quickly.
