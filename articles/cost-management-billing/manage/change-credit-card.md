@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 09/16/2026
-ms.author: souchak
+ms.author: diberry
 ms.custom:
 - references_regions
 - sfi-image-nochange

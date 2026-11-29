@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: concept-article
 ms.date: 10/05/2026
-ms.author: zainzaigham
+ms.author: diberry
 ms.custom:
 - build-2025
 ---

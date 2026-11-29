@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 08/26/2026
-ms.author: souchak
+ms.author: diberry
 ---
 
 # Pay for your Azure subscription by wire transfer

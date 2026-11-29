@@ -6,7 +6,7 @@ ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: reference
 ms.date: 06/25/2026
-ms.author: jkinma
+ms.author: diberry
 ms.reviewer: jkinma
 ms.custom:
 - build-2025
