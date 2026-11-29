@@ -3,7 +3,7 @@ title: Migrate Azure Maps Route service version 1.0 to Azure Maps Routing servic
 titleSuffix: Microsoft Azure Maps
 description: Learn how to migrate the Azure Maps Route service version 1.0 to Azure Maps Route service version 2025-01-01.
 author: diberry
-ms.author: fsiddiqui
+ms.author: diberry
 ms.date: 03/18/2025
 ms.topic: upgrade-and-migration-article
 ms.service: azure-maps

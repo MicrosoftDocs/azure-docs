@@ -3,7 +3,7 @@ title: Request real-time and forecasted weather data using Azure Maps Weather se
 titleSuffix: Microsoft Azure Maps
 description: Learn how to request real-time (current) and forecasted (minute, hourly, daily) weather data using Microsoft Azure Maps Weather service 
 author: diberry
-ms.author: fsiddiqui
+ms.author: diberry
 ms.date: 08/28/2026
 ms.topic: how-to
 ms.service: azure-maps
