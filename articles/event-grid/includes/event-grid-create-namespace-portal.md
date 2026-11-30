@@ -1,11 +1,11 @@
 ---
  title: Create Azure Event Grid namespace in the portal
  description: This article shows you how to create an Azure Event Grid namespace in the Azure portal. 
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 06/25/2025
- ms.author: spelluru
+ ms.author: seshanmugam
 ms.custom:
   - include file
   - ignite-2023

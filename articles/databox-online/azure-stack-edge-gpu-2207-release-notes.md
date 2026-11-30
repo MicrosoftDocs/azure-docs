@@ -2,12 +2,12 @@
 title: Azure Stack Edge 2207 release notes
 description: Describes critical open issues and resolutions for the Azure Stack Edge running 2207 release.
 services: databox
-author: sipastak
+author: scompton1045
  
 ms.service: azure-stack-edge
 ms.topic: article
 ms.date: 11/21/2022
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Azure Stack Edge 2207 release notes

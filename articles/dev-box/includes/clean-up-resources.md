@@ -1,6 +1,6 @@
 ---
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.date: 12/13/2023
 ms.topic: include
 ms.service: dev-box

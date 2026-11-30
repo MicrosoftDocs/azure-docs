@@ -1,7 +1,7 @@
 ---
-author: v-dalc
+author: diberry
 ms.service: azure-data-box
-ms.author: alkohli
+ms.author: diberry
 ms.topic: "include"
 ms.date: 02/22/2021
 ---

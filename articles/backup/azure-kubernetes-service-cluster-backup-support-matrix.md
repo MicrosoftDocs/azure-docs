@@ -66,6 +66,8 @@ You can use [Azure Backup](./backup-overview.md) to help protect Azure Kubernete
 
 - The storage account specified during the installation of the backup extension must be in the same region as the AKS cluster. Only General-purpose v2 storage accounts are supported; Premium storage accounts aren't supported.
 
+- AKS Backup extension does not support Storage Accounts with hierarchical namespace enabled.
+
 - If the AKS cluster is deployed within a private virtual network, a private endpoint must be configured to enable backup operations.
 
 - The Backup Extension can be installed on node pools with both x86-based and ARM64-based processors.
@@ -82,6 +84,8 @@ You can use [Azure Backup](./backup-overview.md) to help protect Azure Kubernete
   ```
 
 - Azure Backup for AKS provides alerts via Azure Monitor that enables you to have a consistent experience for alert management across different Azure services, including classic alerts, built-in Azure Monitor alerts, and custom log alerts for backup failure notifications. The supported backup alerts [are available here](monitoring-and-alerts-overview.md)
+
+- Microsoft does not recommend enabling logging analytics tool on the AKS Backup extension namespace `dataprotection-microsoft`. Customer should exclude this namespace if they have cluster wide logging enabled.
 
 - Azure Backup for AKS supports various backup-related reports. Currently, backup data can only be viewed by selecting “All” for workload type in the report filters. The supported backup reports [are available here](monitoring-and-alerts-overview.md)
 

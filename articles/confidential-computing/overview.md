@@ -2,11 +2,11 @@
 title: Azure Confidential Computing Overview
 description: Learn what confidential computing is, how Azure TEEs reduce risk, and where to start.
 services: virtual-machines
-author: iamwilliew
+author: vinfnet
 ms.service: azure-confidential-computing
 ms.topic: overview
 ms.date: 06/30/2026
-ms.author: wwilliams #ananyagarg #sgallagher #michamcr
+ms.author: sgallagher #ananyagarg #sgallagher #michamcr
 ms.custom: inspire-july-2022
 # Customer intent: "As a data security manager, I want to implement confidential computing in my cloud infrastructure, so that I can ensure the protection of sensitive data in use and minimize the risk of unauthorized access."
 ---

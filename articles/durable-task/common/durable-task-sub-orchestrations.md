@@ -1,12 +1,12 @@
 ---
-author: hhunter-ms
+author: diberry
 title: "Sub-orchestrations in Durable Task"
 description: Learn how to use sub-orchestrations to call orchestrator functions from parent orchestrators in Durable Functions and Durable Task SDKs. Get started now.
 ms.topic: concept-article
 ms.service: durable-task
 ms.date: 10/12/2026
 ai-usage: ai-assisted
-ms.author: azfuncdf
+ms.author: diberry
 zone_pivot_groups: azure-durable-approach
 ---
 

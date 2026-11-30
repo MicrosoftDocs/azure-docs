@@ -2,8 +2,8 @@
 title: Use Packet Capture to Troubleshoot Azure Firewall
 ms.reviewer: duau
 description: Learn how to use Azure Firewall's packet capture capability to capture and analyze network traffic. Configure filters, capture traffic, and analyze results for troubleshooting and debugging.
-author: varunkalyana
-ms.author: varunkalyana
+author: ashjain
+ms.author: ashishj
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 12/11/2025

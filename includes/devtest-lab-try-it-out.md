@@ -1,8 +1,8 @@
 ---
 ms.service: azure-devtest-labs
 ms.topic: include
-ms.author: rosemalcolm
-author: RoseHJM
+ms.author: diberry
+author: diberry
 ms.date: 05/26/2024
 
 ---

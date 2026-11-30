@@ -2,11 +2,11 @@
 title: Fortanix
 description: Confidential computing solutions from Fortanix on Azure
 services: virtual-machines
-author: ananyagarg
+author: vinfnet
 ms.service: azure-confidential-computing
 ms.topic: concept-article
 ms.date: 03/29/2023
-ms.author: ananyagarg
+ms.author: sgallagher
 # Customer intent: "As a security professional, I want to integrate Fortanix's confidential computing solutions with our Azure environment, so that I can ensure the security, privacy, and compliance of sensitive data across multiple platforms."
 ---
 

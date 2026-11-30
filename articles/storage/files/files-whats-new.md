@@ -1,11 +1,11 @@
 ---
 title: What's New in Azure Files and Azure File Sync
 description: Learn about new features and enhancements in Azure Files and Azure File Sync.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: concept-article
-ms.date: 10/27/2026
-ms.author: kendownie
+ms.date: 11/18/2026
+ms.author: normesta
 ms.custom:
   - build-2025
 # Customer intent: As a cloud storage administrator, I want to stay informed about the latest features and enhancements in Azure Files and Azure File Sync, so that I can leverage new capabilities for improved security, performance, and data management in my organization.
@@ -19,9 +19,21 @@ Azure Files and Azure File Sync are updated regularly to offer new features and 
 
 ### 2026 Quarter 4 (October, November, December)
 
+#### NFS Azure file shares on HDD are in preview
+
+NFS support for the HDD media tier is in preview for both Microsoft.FileShares and Microsoft.Storage resource providers. NFS HDD file shares use the provisioned v2 billing model and support only locally redundant storage (LRS). To learn more, see [NFS on HDD preview](create-file-share.md#nfs-on-hdd-preview).
+
+#### Simplified Azure File Sync onboarding for Arc-enabled Windows Servers (Preview)
+
+Azure File Sync now offers a guided Azure portal experience to simplify onboarding Arc-enabled Windows Servers. This streamlined workflow brings together agent installation, server registration, and synchronization with Azure Files, helping customers enable hybrid file access or migrate data to Azure while retaining their familiar Windows Server experience. [Learn more](../file-sync/file-sync-deployment-guide.md?tabs=azure-portal%2Cproactive-portal#install-on-azure-arc-enabled-servers).
+
 #### In place provisioned v1 to provisioned v2 storage account upgrade is now in limited public preview 
 
 Organizations can now upgrade their existing provisioned v1 storage accounts to provisioned v2 storage accounts without downtime, enabling access to the latest pricing and feature benefits. To learn more, read the instructions in the [documentation](./modify-file-share.md#change-the-billing-model-of-a-storage-account).
+
+#### Azure Files-to-Azure Files data copy and synchronization using Azure Storage Mover is now in public preview
+
+You can now copy and synchronize SMB file shares across storage accounts, Azure regions, and subscriptions within the same tenant using Azure Storage Mover. This capability enables scheduled, incremental transfers to maintain secondary copies for business continuity, consolidate file shares, and move data closer to applications and analytics workloads. To learn more, read [Get started with Azure Files-to-Azure Files data copy in Azure Storage Mover](../../storage-mover/azure-files-to-azure-files-copy.md).
 
 #### File shares using Microsoft.FileShares are now available in 12 additional regions
 
@@ -33,7 +45,7 @@ For details, see [Regional availability](./files-management-concepts.md#regional
 
 #### Microsoft Entra ID-based authentication for Azure Files on macOS is now in public preview
 
-Mac users can now access Azure file shares securely using their Entra ID credentials, with no storage account keys, no credential prompts, and no complex configuration. This brings MacOS to full parity with the traditional Windows SMB share experience, backed by the same identity governance that organizations apply across their environments. Organizations can extend a consistent, cloud-native file access model to every device in their fleet, with no on-premises AD infrastructure dependency.
+Mac users can now access Azure file shares securely using their Entra ID credentials, with no storage account keys, no credential prompts, and no complex configuration. This brings macOS to full parity with the traditional Windows SMB share experience, backed by the same identity governance that organizations apply across their environments. Organizations can extend a consistent, cloud-native file access model to every device in their fleet, with no on-premises AD infrastructure dependency.
 
 To learn more, read the [blog post](https://techcommunity.microsoft.com/blog/azurestorageblog/secure-modern-access-to-azure-files-on-macos-with-ms-entra-id/4524077).
 

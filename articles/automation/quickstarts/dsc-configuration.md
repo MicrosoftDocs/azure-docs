@@ -8,8 +8,8 @@ ms.date: 11/17/2025
 ms.topic: quickstart
 ms.custom: mvc, mode-other
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Configure a VM with Desired State Configuration

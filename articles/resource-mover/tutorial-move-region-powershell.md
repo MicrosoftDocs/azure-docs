@@ -3,8 +3,8 @@ title: Move resources across regions using PowerShell in Azure Resource Mover
 description: Learn how to move resources across regions using PowerShell in Azure Resource Mover.
 ms.service: azure-resource-mover
 ms.topic: tutorial
-author: RochakSingh-blr
-ms.author: v-rochak2
+author: bhavnaapp
+ms.author: bhappayy
 ms.date: 07/31/2025
 ms.update-cycle: 1095-days
 ms.custom:

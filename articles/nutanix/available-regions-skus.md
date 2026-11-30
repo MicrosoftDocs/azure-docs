@@ -1,7 +1,7 @@
 ---
 title: Available Regions and SKUs for Nutanix Cloud Clusters on Azure
-author: jjaygbay1
-ms.author: rickyperez
+author: diberry
+ms.author: diberry
 description: Learn about available regions and SKUs for NC2 Cloud Clusters on Azure.
 ms.topic: reference
 ms.custom: references_regions
@@ -52,7 +52,7 @@ When planning your NC2 on Azure design, use the following table to understand wh
 | Southeast Asia | AN36P |
 | South Central US | AN64 |
 | South India | AN36P |
-| UAE North | AN36P |
+| UAE North | AN36P, AN64 |
 | UK South | AN36P, AN64 |
 | West Europe | AN36P |
 | West US 2 | AN36 |

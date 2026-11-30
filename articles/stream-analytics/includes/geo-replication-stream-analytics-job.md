@@ -1,10 +1,10 @@
 ---
 title: Stream Analytics job with Event Hubs Geo-replication
 description: This article has important notes about the behavior of Azure Stream Analytics jobs that process events from Azure Event Hubs. 
-author: spelluru
+author: skommajo
 ms.topic: include
 ms.date: 04/29/2026
-ms.author: spelluru
+ms.author: skommajosula
 ---
 
 ## Considerations when using the Event Hubs Geo-replication feature

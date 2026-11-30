@@ -1,8 +1,8 @@
 ---
 title: Deploy and migrate HPC job schedulers on Azure
 description: Configure and migrate job schedulers (Slurm, PBS, LSF) to Azure using CycleCloud, including queue setup and autoscaling policies.
-author: tomvcassidy
-ms.author: tomcassidy
+author: mdosterjr
+ms.author: mdoster
 ms.date: 02/19/2026
 ms.topic: how-to
 ms.service: azure-virtual-machines

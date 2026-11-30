@@ -1,9 +1,9 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 10/16/2020
-ms.author: shaas
+ms.author: diberry
 ---
 
 You can also view the metrics to monitor the performance of the device and in some instances for troubleshooting device issues.

@@ -2,7 +2,7 @@
 title: Send localized push notifications to iOS using Azure Notification Hubs | Microsoft Docs
 description: Learn how to use push localized notifications to iOS devices by using Azure Notification Hubs.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -12,7 +12,7 @@ ms.tgt_pltfrm: ios
 ms.devlang: objective-c
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom:

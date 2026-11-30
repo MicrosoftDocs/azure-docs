@@ -1,12 +1,12 @@
 ---
 title: Best practices for Azure RBAC
 description: Best practices for using Azure role-based access control (Azure RBAC).
-author: rolyon
+author: diberry
 manager: pmwongera
 ms.service: role-based-access-control
 ms.topic: best-practice
 ms.date: 03/30/2025
-ms.author: rolyon
+ms.author: diberry
 #Customer intent: As a dev, devops, or it admin, I want to learn how to best use Azure RBAC.
 ---
 

@@ -1,10 +1,10 @@
 ---
 title: Enable VMware VMs (Modernized) for disaster recovery using Azure Site Recovery
 description: This article describes how to enable VMware VM replication for disaster recovery using the Azure Site Recovery service.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.date: 09/11/2026
 # Customer intent: As a system administrator, I want to enable VMware VM replication to Azure for disaster recovery, so that I can ensure business continuity and seamless recovery in the event of a disaster.

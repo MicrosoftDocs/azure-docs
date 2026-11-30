@@ -1,8 +1,8 @@
 ---
 title: Network Insights
 description: An overview of Azure Monitor Network Insights, which provides a comprehensive view of health and metrics for all deployed network resources without any configuration.
-author: halkazwini
-ms.author: halkazwini
+author: huzefafw
+ms.author: hufurnit
 ms.reviewer: saggupta
 ms.service: azure-network-watcher
 ms.topic: concept-article

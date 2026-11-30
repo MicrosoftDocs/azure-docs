@@ -10,8 +10,8 @@ ms.custom:
   - devx-track-python
   - build-2025
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Manage modules in Azure Automation

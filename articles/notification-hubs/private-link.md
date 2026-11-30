@@ -1,8 +1,8 @@
 ---
 title: Azure Notification Hubs Private Link (preview)
 description: Learn how to use the Private Link feature in Azure Notification Hubs. 
-author: sethmanheim
-ms.author: sethm
+author: diberry
+ms.author: diberry
 ms.date: 02/02/2024
 ms.service: azure-notification-hubs
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Configure HTTPS on an Azure Front Door Custom Domain
 description: Learn how to enable and disable HTTPS on an existing Azure Front Door (classic) custom domain by using your own certificate.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: how-to
 ms.date: 07/30/2026
@@ -72,6 +72,9 @@ Azure Front Door uses Server Name Indication (SNI) TLS/SSL. To enable HTTPS on a
 > Front Door doesn't support certificates with elliptic curve (EC) cryptography algorithms. The certificate must have a complete certificate chain with leaf and intermediate certificates, and root CA must be part of the [Microsoft Trusted CA list](https://ccadb.my.salesforce-sites.com/microsoft/IncludedCACertificateReportForMSFT).
 
 ### Register Azure Front Door
+
+> [!IMPORTANT]
+> Azure Front Door (classic) uses a service principal to access your key vault and doesn't support managed identities. Service principal access to Azure Key Vault retires on September 30, 2027, but Azure Front Door (classic) retires before that date. To keep using your own certificate, [migrate to Azure Front Door Standard or Premium](tier-migration.md) and use a managed identity.
 
 Register the Azure Front Door service principal in your Microsoft Entra ID by using Azure PowerShell or Azure CLI.
 

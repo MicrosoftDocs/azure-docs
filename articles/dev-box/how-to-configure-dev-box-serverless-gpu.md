@@ -4,8 +4,8 @@ description: Learn about serverless GPU compute in Microsoft Dev Box, how it wor
 ms.service: dev-box
 ms.topic: how-to
 ms.date: 05/05/2025
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ai-usage: ai-generated
 
 #customer intent: As a business decision-maker, I want to evaluate serverless GPU compute in Dev Box so that I can determine its value for my team's workflows.

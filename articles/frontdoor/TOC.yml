@@ -21,6 +21,8 @@
   items:
   - name: Routing architecture
     href: front-door-routing-architecture.md?pivots=front-door-standard-premium
+  - name: Unicast routing architecture
+    href: unicast-routing-architecture.md
   - name: Route matching
     href: front-door-route-matching.md?pivots=front-door-standard-premium
   - name: Routing limits
@@ -205,6 +207,8 @@
     href: tls-key-exchange-policy.md
   - name: Mutual TLS authentication
     href: mutual-tls.md
+  - name: Authentication policy (preview)
+    href: authentication-policy.md
   - name: Set up managed identity
     href: managed-identity.md
   - name: Protect sensitive data in logs

@@ -1,11 +1,11 @@
 ---
  title: Subscribe to events
  description: Shows how to subscribe to events using Azure Event Grid. 
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 02/14/2025
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

@@ -1,12 +1,12 @@
 ---
 title: Azure Synapse role-based access control
 description: An article that explains role-based access control in Azure Synapse Analytics
-author: meenalsri
+author: rakrish75
 ms.service: azure-synapse-analytics
 ms.topic: concept-article
 ms.subservice: security
 ms.date: 02/18/2025
-ms.author: mesrivas
+ms.author: rakrish
 
 ---
 # What is Synapse role-based access control (RBAC)?

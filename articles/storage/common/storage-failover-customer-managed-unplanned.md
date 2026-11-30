@@ -3,12 +3,12 @@ title: How Azure Storage account customer-managed unplanned failover works
 titleSuffix: Azure Storage
 description: Azure Storage supports failover for geo-redundant storage accounts to recover from a service endpoint outage. Learn what happens to your storage account and services during a customer-managed unplanned failover to the secondary region if the primary endpoint becomes unavailable.
 services: storage
-author: stevenmatthew
+author: normesta
 
 ms.service: azure-storage
 ms.topic: concept-article
 ms.date: 07/23/2024
-ms.author: shaas
+ms.author: normesta
 ms.subservice: storage-common-concepts
 # Customer intent: As a storage administrator, I want to execute a customer-managed failover for my geo-redundant storage account, so that I can maintain data accessibility during a primary endpoint outage and ensure a smooth transition to the secondary region.
 ---

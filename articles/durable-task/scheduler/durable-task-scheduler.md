@@ -1,13 +1,13 @@
 ---
-author: hhunter-ms
-ms.author: hannahhunter
+author: diberry
+ms.author: diberry
 title: Durable Task Scheduler
 titleSuffix: Durable Task
 description: "Discover how the Durable Task Scheduler provides durable execution in Azure with fault-tolerant orchestrations, automatic retries, and state persistence. Get started today."
 ms.topic: concept-article
 ms.service: durable-task
 ms.subservice: durable-task-scheduler
-ms.date: 10/13/2026
+ms.date: 11/10/2026
 ---
 
 # Durable Task Scheduler
@@ -86,6 +86,8 @@ The scheduler streams work items to the app by using a push model, which improve
 
 The Durable Task Scheduler manages the state of orchestrations and entities internally, without a separate storage account for state management. The internal state store is highly optimized for use with Durable Functions and the Durable Task SDKs, resulting in better durability and reliability and reduced latency.
 
+This durability covers workflow state, not cross-service ACID transactions or isolation for external business data. Recording an activity result doesn't itself reserve external resources. See [Coordinate changes to external business data](../common/durable-task-orchestrations.md#coordinate-changes-to-external-business-data).
+
 The scheduler uses a combination of in-memory and persistent internal storage to manage state. 
 - The in-memory store is used for short-lived state.
 - The persistent store is used for recovery and for multi-instance query operations. 
@@ -145,22 +147,22 @@ Stale orchestration data should be purged periodically to ensure efficient stora
 
 ## Limitations and considerations
 
-- **Scheduler quota:** 
+- **Scheduler limits:**
 
-    You're limited in how many schedulers you can create depending on your billing SKU.
-     - [When using the Dedicated SKU,](./durable-task-scheduler-billing.md#dedicated-sku-pricing-and-capacity) schedulers are limited to **25** per region per subscription. 
+    Scheduler limits depend on your billing SKU.
+     - [When using the Dedicated SKU,](./durable-task-scheduler-billing.md#dedicated-sku-pricing-and-capacity) there's no limit on the number of schedulers per subscription.
      - [When using the Consumption SKU,](./durable-task-scheduler-billing.md#consumption-sku) schedulers are limited to **10** per region per subscription. 
 
-    For more scheduler quota, [create an Azure support request](/azure/azure-portal/supportability/how-to-create-azure-support-request).
+    You can't increase the Consumption SKU scheduler limit.
 
-- **Task hub quota:**
+- **Task hub limits:**
 
     You're limited in how many task hubs you can use depending on your billing SKU. 
 
-     - [When using the Dedicated SKU,](./durable-task-scheduler-billing.md#dedicated-sku-pricing-and-capacity) task hubs are limited to **25** per region per subscription. 
-     - [When using the Consumption SKU,](./durable-task-scheduler-billing.md#consumption-sku) task hubs are limited to **five** per scheduler. 
+     - [When using the Dedicated SKU,](./durable-task-scheduler-billing.md#dedicated-sku-pricing-and-capacity) task hubs are limited to **25** per scheduler. 
+     - [When using the Consumption SKU,](./durable-task-scheduler-billing.md#consumption-sku) task hubs are limited to **5** per scheduler. 
 
-    You can't increase these task hub quotas.
+    You can't increase these task hub limits.
 
 - **Max payload size:** 
 

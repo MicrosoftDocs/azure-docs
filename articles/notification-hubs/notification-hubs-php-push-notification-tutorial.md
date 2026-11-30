@@ -2,7 +2,7 @@
 title: How to use Azure Notification Hubs with PHP
 description: Learn how to use Azure Notification Hubs from a PHP back-end.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 
 ms.service: azure-notification-hubs
@@ -10,7 +10,7 @@ ms.tgt_pltfrm: php
 ms.devlang: php
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom: sfi-ropc-nochange

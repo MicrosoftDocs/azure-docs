@@ -2,7 +2,7 @@
 title: Deploy and manage Notification Hubs using PowerShell
 description: How to create and manage Notification Hubs using PowerShell for Automation
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -11,7 +11,7 @@ ms.service: azure-notification-hubs
 ms.tgt_pltfrm: powershell
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom:

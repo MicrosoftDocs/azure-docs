@@ -1,10 +1,10 @@
 ---
 title: Common Issues - Cluster Init
 description: Troubleshoot cluster-init initialization script errors in Azure CycleCloud projects and how to resolve them.
-author: adriankjohnson
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.update-cycle: 3650-days
-ms.author: adjohnso
+ms.author: mattmcinnes
 ms.topic: troubleshooting-problem-resolution
 ms.service: azure-cyclecloud
 ms.custom: compute-evergreen

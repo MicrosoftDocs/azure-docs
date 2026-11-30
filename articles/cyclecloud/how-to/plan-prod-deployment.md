@@ -1,10 +1,10 @@
 ---
 title: Plan for CycleCloud Production Deployment
 description: A checklist to help plan for your CycleCloud production deployment
-author: adriankjohnson
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Plan your CycleCloud production deployment

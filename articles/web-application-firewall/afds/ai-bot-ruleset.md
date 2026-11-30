@@ -1,8 +1,8 @@
 ---
 title: AI Bot Ruleset (Preview) - Front Door WAF
 description: Learn how the AI bot ruleset (preview) in Azure Front Door WAF identifies AI crawlers and agents by category, and how to allow, block, log, or challenge them.
-author: joeolerich
-ms.author: joeolerich
+author: gunjanj
+ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
 ms.date: 11/06/2026

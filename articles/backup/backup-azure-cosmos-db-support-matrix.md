@@ -34,7 +34,7 @@ Azure Backup supports the following backup and restore scenarios for Azure Cosmo
 - Supports [Immutable vault](backup-azure-immutable-vault-concept.md) with WORM (Write Once, Read Many) storage, which helps protect your backup data by preventing operations that could result in the loss of recovery points.
 - Restore operation to an empty, single-region target Cosmos DB account is supported.
 - Restore operation to a target Cosmos DB account using the same API type as source Cosmos DB account is supported.
-- Cosmos DB accounts with partitions upto 2,500 are supported (approximately 125 TB). 
+- Recommended maximum size of supported Cosmos DB accounts is up to 2,000 partitions (approximately 100 TB). 
 - On-demand backups support full backups only. Incremental backups are always scheduled; on-demand (ad-hoc) incremental backups aren't supported.  
 
 ## Limitations
@@ -46,10 +46,9 @@ Azure Backup for Cosmos DB includes the following backup and restore limitations
 - A backup policy can't schedule more than one full backup per week, including custom policies created through Azure CLI or PowerShell. 
 - Backup isn’t supported if the Cosmos DB account’s primary write region differs from the Backup Vault region.
 - Backup isn’t supported if the Cosmos DB account’s primary write region differs from its deployment region.
-- Cosmos DB account with hierarchical partition keys isn't supported.
 - Cosmos DB account with Per-Partition Automatic Failover (PPAF) enabled isn't supported.
 - Item-level backup isn't supported. 
-- Restore operation isn't supported to a Serverless target Cosmos DB account. 
+- During restore operation, empty databases are not recovered.
 - Restore operation isn't supported to a target Cosmos DB account with throughput limit configured.
 - Auto-heal (automatic retry of a failed scheduled backup) applies to scheduled backups only, and only for specific transient errors. On-demand backups aren't auto-healed. 
 

@@ -4,8 +4,8 @@ description: Learn how to prepare for Microsoft Dev Box retirement, evaluate Win
 ms.service: dev-box
 ms.topic: concept-article
 ms.custom: doc-kit-assisted
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.date: 11/06/2026
 
 #customer intent: As a platform engineer or business decision maker, I want to plan for Microsoft Dev Box retirement and transition developer workflows.

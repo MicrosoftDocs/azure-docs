@@ -1,12 +1,12 @@
 ---
 title: Onboard to the Microsoft Customer Agreement (MCA)
 description: This guide helps customers who buy Microsoft software and services through a Microsoft account manager to set up an MCA contract.
-author: KennyDay
+author: diberry
 ms.service: cost-management-billing
 ms.subservice: microsoft-customer-agreement
 ms.topic: concept-article
 ms.date: 10/08/2025
-ms.author: kenday
+ms.author: diberry
 ms.reviewer: clionabolger
 ms.custom: sfi-ga-nochange
 ---

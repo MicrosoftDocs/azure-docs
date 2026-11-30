@@ -7,8 +7,8 @@ tags: buy-ssl-certificates
 ms.topic: tutorial
 ms.date: 06/04/2026
 ms.reviewer: yutlin
-ms.author: msangapu
-author: msangapu-msft
+ms.author: byvinyal
+author: btardif
 ms.service: azure-app-service
 ms.custom: sfi-image-nochange
 #customer intent: As an app developer or platform engineer, I want clear, step-by-step guidance for adding, importing, and renewing TLS/SSL certificates in Azure App Service so that I can secure custom domains, automate renewals, and avoid downtime.
@@ -360,6 +360,10 @@ After the certificate renews in your key vault, App Service automatically syncs 
 1. Under **Bring your own certificates (.pfx)**, select the **...** button for the imported key vault certificate, and then select **Sync**.
 
 ## Frequently asked questions
+
+### Do I need a post-quantum certificate to use post-quantum TLS key exchange?
+
+No. `X25519MLKEM768` combines classical and post-quantum key exchange to establish TLS keys. The certificate authenticates your app through a separate part of the TLS handshake. Hybrid key exchange supports custom domains when a compatible TLS 1.3 client and the App Service front end negotiate the group. It doesn't introduce post-quantum certificate signatures or require a post-quantum certificate. Existing certificate requirements, validation, and binding workflows remain unchanged. For more information, see [Post-quantum hybrid key exchange](overview-tls.md#post-quantum-hybrid-key-exchange).
 
 ### How can I automate the process of adding a bring-your-own certificate to an app?
 

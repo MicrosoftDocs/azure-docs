@@ -1,12 +1,12 @@
 ﻿---
 title: Terms in your Enterprise Agreement price sheet - Azure
 description: Learn how to read and understand your usage and bill for an Enterprise Agreement.
-author: jkinma39
+author: diberry
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: reference
 ms.date: 06/25/2026
-ms.author: jkinma
+ms.author: diberry
 ms.reviewer: jkinma
 ms.custom:
 - build-2025

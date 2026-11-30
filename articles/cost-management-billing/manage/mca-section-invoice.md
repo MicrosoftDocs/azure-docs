@@ -1,13 +1,13 @@
 ---
 title: Organize your invoice based on your needs - Azure
 description: Learn how to organize costs on your invoice. You can customize your billing account by creating billing profiles and invoice sections.
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 09/01/2026
-ms.author: jkinma
+ms.author: diberry
 ms.custom: sfi-image-nochange
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---
@@ -177,7 +177,7 @@ If you have existing Azure subscriptions or other products such as Azure Marketp
 
 ### View supplemental documents
 
-Purchase orders help align purchases with your organization's internal procurement processes. For information about creating and managing purchase orders, see [Purchase orders](https://learn.microsoft.com/marketplace/purchase-orders).
+Purchase orders help align purchases with your organization's internal procurement processes. For information about creating and managing purchase orders, see [Purchase orders](/marketplace/purchase-orders).
 
 After you configure purchase orders, you can enable **supplemental documents**. Supplemental documents provide purchase order-specific or invoice section-specific views of billed charges, helping you reconcile costs and distribute charges within your organization.
 

@@ -1,17 +1,25 @@
 ---
 title: Azure Site Recovery Deployment Planner Version History
 description: Known different Site Recovery Deployment Planner Versions fixes and known limitations along with their release dates.
-author: Jeronika-MS
+author: diberry
 ms.topic: overview
 ms.service: azure-site-recovery
 ms.date: 12/18/2025
-ms.author: v-gajeronika
+ms.author: diberry
 # Customer intent: "As a cloud administrator, I want to review the version history of the Azure Site Recovery Deployment Planner, so that I can understand the fixes, improvements, and limitations in each release for effective planning and deployment."
 ---
 
 # Azure Site Recovery Deployment Planner Version History
 
 This article provides history of all versions of Azure Site Recovery Deployment Planner along with the fixes, known limitations in each and their release dates.
+
+## Version 3.3
+
+**Release Date: November 16, 2026**
+
+**Fixes**
+- Misc bug fixes.
+
 
 ## Version 3.2
 

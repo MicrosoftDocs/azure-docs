@@ -3,14 +3,14 @@ title: Developer notes for user flows and custom policies
 titleSuffix: Azure AD B2C
 description: Notes for developers on configuring and maintaining Azure AD B2C with user flows and custom policies.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 10/10/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 
