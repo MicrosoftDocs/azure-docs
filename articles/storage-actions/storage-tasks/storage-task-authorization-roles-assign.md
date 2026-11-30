@@ -7,7 +7,7 @@ author: normesta
 ms.service: azure-storage-actions
 ms.custom: build-2023-metadata-update
 ms.topic: reference
-ms.date: 10/22/2026
+ms.date: 11/30/2026
 ms.author: normesta
 
 ---
@@ -16,9 +16,15 @@ ms.author: normesta
 
 This article describes the least privileged built-in Azure roles or RBAC actions required to manage a storage task assignment.
 
+> [!IMPORTANT]
+> The roles described below can be assigned to user principals as well as managed identities.
+
 ## Permission to manage storage task assignments
 
 To create a task assignment and to stop in-progress runs, your identity must be assigned either the **Storage Actions Task Assignment Contributor** as built-in role or a custom role that contains the following RBAC actions:
+
+> [!IMPORTANT]
+> This role includes the ability to assign RBAC roles to other principals. Users assigned this role can assign themselves other roles depending on any Conditional Access policies. You should carefully control principals assigned this role in your organization.
 
 - Microsoft.Authorization/roleAssignments/write
 - Microsoft.Authorization/roleAssignments/delete
