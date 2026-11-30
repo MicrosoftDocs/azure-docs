@@ -98,7 +98,7 @@ Managed HSM protects the TLS private key, while Application Gateway Confidential
 * **SKUs**: The Standard_v2 and WAF_v2 SKUs support the Confidential Compute add-on.
 * **Deployment method**: You must enable Confidential Compute when you create the Application Gateway. You can't enable Confidential Compute on an existing gateway.
 * **Deployment tier**: Confidential compute is supported only on the Standard and Network Isolated (private-only) deployment tiers. It isn't supported on the Accelerated (preview) tier.
-* **Regions**: Supported in limited regions. See [region list](#Regions).
+* **Regions**: Supported in limited regions. See [region list](#regions).
 
 ### Deployment guide
 
