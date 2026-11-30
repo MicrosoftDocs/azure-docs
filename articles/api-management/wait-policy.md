@@ -12,7 +12,7 @@ ms.date: 07/23/2024
 
 [!INCLUDE [api-management-availability-all-tiers](../../includes/api-management-availability-all-tiers.md)]
 
-The `wait` policy executes its immediate child policies in parallel, and waits for either all or one of its immediate child policies to complete before it completes. The `wait` policy can have as its immediate child policies one or more of the following: [`send-request`](send-request-policy.md), [`cache-lookup-value`](cache-lookup-value-policy.md), and [`choose`](choose-policy.md) policies.
+The `wait` policy executes its immediate child policies in parallel, and waits for either all or one of its immediate child policies to complete before it completes. The `wait` policy can have as its immediate child policies one or more of the following: [`send-request`](send-request-policy.md), [`forward-request`](forward-request-policy.md), [`cache-lookup-value`](cache-lookup-value-policy.md), [`cache-store-value`](cache-store-value-policy.md), [`authentication-managed-identity`](authentication-managed-identity-policy.md) and [`choose`](choose-policy.md) policies.
 
 [!INCLUDE [api-management-policy-generic-alert](../../includes/api-management-policy-generic-alert.md)]
 
