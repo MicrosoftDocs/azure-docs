@@ -147,6 +147,8 @@
       href: files-manage-namespaces.md
     - name: Disable SMB 1 on the Windows SMB client
       href: /windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3?toc=/azure/storage/files/toc.json
+    - name: IPv6 endpoints
+      href: ../common/storage-ipv6-endpoints.md
   - name: Encryption
     items:
     - name: Encryption at rest

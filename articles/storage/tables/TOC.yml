@@ -115,6 +115,8 @@
     href: ../common/storage-account-recover.md?toc=/azure/storage/tables/toc.json
   - name: Get account configuration properties
     href: ../common/storage-account-get-info.md?toc=/azure/storage/tables/toc.json
+  - name: IPv6 endpoints
+    href: ../common/storage-ipv6-endpoints.md
   - name: Use the storage emulator (deprecated)
     href: ../common/storage-use-emulator.md?toc=/azure/storage/tables/toc.json
     maintainContext: true

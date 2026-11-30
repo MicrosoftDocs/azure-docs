@@ -248,6 +248,8 @@
       href: /troubleshoot/azure/azure-storage/troubleshoot-storage-client-application-errors
     - name: Latency issues
       href: /troubleshoot/azure/azure-storage/troubleshoot-latency-storage-analytics-logs
+  - name: IPv6 endpoints
+    href: ../common/storage-ipv6-endpoints.md
 - name: Reference
   items:
   - name: APIs for data access
