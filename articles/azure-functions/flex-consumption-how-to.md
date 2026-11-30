@@ -347,7 +347,7 @@ You can use Maven to create a Flex Consumption hosted function app and the requi
 ::: zone pivot="programming-language-go"
 ## Create and deploy your Go app
 
-Go function apps are supported only on the Flex Consumption plan. To create, run, and deploy a Go function app, see [Create a Go function from the command line](how-to-create-function-azure-cli.md?pivots=programming-language-go). For Go-specific project structure and deployment details, see the [Go developer reference](functions-reference-go.md).
+Go support is generally available on Flex Consumption. Follow the [Go command line quickstart](how-to-create-function-azure-cli.md?pivots=programming-language-go) to create and deploy an app. For other hosting plans, including Linux Elastic Premium and Dedicated previews, see the [Go developer reference](functions-reference-go.md#hosting-plan-support).
 ::: zone-end
 
 ## Configure virtual network integration

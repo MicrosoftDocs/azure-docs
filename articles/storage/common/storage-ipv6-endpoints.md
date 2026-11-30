@@ -113,7 +113,7 @@ az storage account update --resource-group <resource-group> --name <storage-acco
 
 ---
 
-### Step 3: Secure access to your IPv6 public endpoints
+### Step 3 (optional): Secure access to your IPv6 public endpoints
 
 Secure access to your IPv6 public endpoints by using firewall rules (IP network rules, resource instance rules, and trusted service exceptions). To learn more, see [Azure Storage firewall rules and network access control](storage-network-security.md).
 

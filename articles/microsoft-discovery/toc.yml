@@ -507,6 +507,9 @@ items:
           - name: Code of conduct
             href: concept-code-of-conduct.md
             displayName: Microsoft Discovery, responsible AI, code of conduct
+          - name: Provenance and Watermarking
+            href: concept-provenance-and-watermarking.md
+            displayName: Microsoft Discovery, responsible AI, provenance, watermarking
       - name: Resource naming rules
         href: reference-resource-naming.md
       - name: Onboarding permissions by stage

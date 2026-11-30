@@ -106,7 +106,7 @@ The following table shows the Go versions supported by Azure Functions:
 <sup>1</sup> Each major Go release is supported until two newer major releases are available.
 
 > [!NOTE]
-> Go support is available only for function apps hosted in the Flex Consumption plan.
+> Go support is generally available on Flex Consumption and in preview on Linux Elastic Premium and Dedicated (App Service) plans. See [Go hosting plan support](../articles/azure-functions/functions-reference-go.md#hosting-plan-support).
 
 For more information, see [Azure Functions Go developer reference](../articles/azure-functions/functions-reference-go.md).
 ::: zone-end
