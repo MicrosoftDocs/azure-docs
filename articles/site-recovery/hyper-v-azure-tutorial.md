@@ -26,7 +26,7 @@ In this tutorial, you learn how to:
 > We design tutorials to show the simplest deployment path for a scenario. The tutorials use default options when possible, and they don't show all possible settings and paths. For more information about a scenario, see the *How-to Guides* section of the [Site Recovery documentation](./index.yml).
 
 > [!NOTE]
-> If you're protecting Hyper-V virtual machine workloads on Azure Local, see [Protect your Hyper-V Virtual Machine workloads on Azure Local with Azure Site Recovery](https://learn.microsoft.com/azure/azure-local/manage/azure-site-recovery). The configuration steps in this article don't apply to that scenario.
+> If you're protecting Hyper-V virtual machine workloads on Azure Local, see [Protect your Hyper-V Virtual Machine workloads on Azure Local with Azure Site Recovery](/azure/azure-local/manage/azure-site-recovery). The configuration steps in this article don't apply to that scenario.
 
 ## Prerequisites
 
