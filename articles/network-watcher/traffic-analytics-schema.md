@@ -236,6 +236,9 @@ The following table details public IP schema. For more information, see [NTAIpDe
 > 
 > - Traffic analytics can log any malicious FQDN associated to the IP for malicious flows. To filter out, use the port, URL, and domain fields as needed. 
 
+> [!NOTE]
+> Detailed threat intelligence attributes for malicious flows, such as **ThreatType** and **ThreatDescription**, aren't supported in Mooncake, UsSec, and UsNat.
+
 # [**Network security group flow logs**](#tab/nsg)
 
 The following table details public IP schema.
