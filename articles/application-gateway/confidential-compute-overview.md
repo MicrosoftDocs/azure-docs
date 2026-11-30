@@ -26,7 +26,7 @@ Application Gateway Confidential Compute runs the application gateway data plane
 Application Gateway on Confidential Compute is a managed offering that uses Trusted Execution Environments (TEE) to protect data.
 
 - **Hardware-based memory protection**: The hardware-based encryption protects the memory used by the Application Gateway data plane.
-- **Hardware-enforced isolation**: The confidential computing environment creates a hardware-enforced security boundary that isolates the workload from other virtual machines, the hypervisor, and host management code.
+- **Hardware-enforced isolation**: The confidential computing environment creates a hardware-enforced security boundary that protects the workload from other virtual machines, the hypervisor, and host management code.
 - **Data-in-use protection**: Sensitive data stays protected while Application Gateway processes application traffic, including during TLS termination, WAF inspection, and routing-policy evaluation.
 
 ## Comparison between Application Gateway types
