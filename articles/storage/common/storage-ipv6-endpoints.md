@@ -139,6 +139,7 @@ If you access your storage account by using a private endpoint, see [Configure A
 
 The IPv6 public preview has the following limitations:
 
+- IPv6 is only supported for general-purpose v2 storage accounts (StorageV2 account kind).
 - Azure Files doesn't support IPv6 when you use the SMB or NFS 4.1 protocols.
 - Azure Blob Storage doesn't support IPv6 when you use the NFS 3.0 or SFTP protocols.
 - [Service endpoints](/azure/virtual-network/virtual-network-service-endpoints-overview) don't currently support IPv6. If you configure a virtual network rule on your storage account, your IPv6 clients can't access the IPv6 public endpoint.
