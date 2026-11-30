@@ -393,6 +393,9 @@ items:
           - name: Visual Studio Code
             displayName: vscode,vs code,deployment pane
             href: visual-studio-code.md
+          - name: Bicep console
+            displayName: repl,console,expressions
+            href: bicep-console.md
           - name: Bicep MCP server
             href: bicep-mcp-server.md
           - name: Private module registry
@@ -698,7 +701,7 @@ items:
       - name: Resource reference
         href: /azure/templates/
       - name: Bicep CLI
-        displayName: build,console,decompile,decompile-params, format,generate-params,install,jsonrpc,lint,list-versions,list versions,publish,restore,upgrade,version,module,registry
+        displayName: build,build-params,console,decompile,decompile-params,format,generate-params,install,jsonrpc,lint,list-versions,list versions,publish,restore,snapshot,upgrade,version,module,registry,pattern,sarif
         href: bicep-cli.md
       - name: Azure CLI
         href: /cli/azure/resource
