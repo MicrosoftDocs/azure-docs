@@ -5,7 +5,7 @@ author: normesta
 ms.service: azure-file-storage
 ms.topic: how-to
 ms.date: 07/08/2026
-ms.author: kendownie, saimsh
+ms.author: normesta
 ms.custom:
   - linux-related-content
   - devx-track-azurecli
