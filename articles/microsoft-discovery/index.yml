@@ -214,5 +214,7 @@ landingContent:
             url: reference-resource-naming.md
           - text: .NET SDKs
             url: reference-dotnet-sdks.md
+          - text: Provenance and watermarking
+            url: concept-provenance-and-watermarking.md  
           - text: Frequently asked questions
             url: faq.yml
