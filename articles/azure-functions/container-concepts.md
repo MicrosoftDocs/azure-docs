@@ -4,7 +4,7 @@ description: Describes the options for and benefits of running your function cod
 ms.service: azure-functions
 ms.custom: build-2024, linux-related-content
 ms.topic: concept-article
-ms.date: 11/30/2026
+ms.date: 12/01/2026
 
 #CustomerIntent: As a developer, I want to understand the options that are available to me for hosting function apps in Linux containers so I can choose the best development and deployment options for containerized deployments of function code to Azure.
 ---
@@ -76,9 +76,11 @@ The degree to which various features and behaviors of Azure Functions are suppor
 
 ## FIPS considerations
 
-Azure Functions Linux container images don't support FIPS 140. This applies across language stacks and hosting environments.
+Azure Functions Linux container images don't support FIPS 140. This applies across language stacks and hosting environments. There's currently no documented, supported procedure for adding a FIPS-validated cryptographic provider to these images.
 
-FIPS 140 validates cryptographic modules, not entire containers. Running a Functions container on a node or operating system with FIPS mode enabled doesn't make the cryptography inside the container FIPS compliant. To meet FIPS requirements, the cryptographic operations performed by the Functions host, language worker, and your application code must use FIPS 140-validated cryptographic modules.
+FIPS 140 validates cryptographic modules, not entire containers. The Functions host, language worker, and your application can each use cryptographic libraries. Enabling FIPS mode on the node or operating system running a container doesn't make the container's cryptography FIPS-compliant. Functions containers might fail to start or encounter cryptographic errors in environments with FIPS mode enabled.
+
+Turning off FIPS mode to start a container, or falling back to a nonvalidated cryptographic provider, doesn't make the container FIPS-compliant.
 
 ## Maintaining custom containers
 
