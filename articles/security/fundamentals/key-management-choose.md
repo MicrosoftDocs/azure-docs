@@ -78,7 +78,7 @@ Use the following table to compare all the solutions side by side. Answer each q
 | What is your **budget**? | $ | $$ | $$$ | $$$ | $$$$ | N/A (free during preview) |
 
 > [!NOTE]
-> † For Azure Key Vault Premium, FIPS 140-3 Level 3, PCI DSS, and PCI 3DS apply to keys created on HSM Platform 2. Keys created on the older HSM Platform 1 are FIPS 140-2 Level 2. For details, see [About keys](/azure/key-vault/keys/about-keys#compliance).
+> † For Azure Key Vault Premium, FIPS 140-3 Level 3, PCI DSS, and PCI 3DS apply to keys created on HSM Platform 2. Keys created on the older HSM Platform 1 are FIPS 140-2 Level 2. For details about FIPS compliance, see [About keys](/azure/key-vault/keys/about-keys#compliance).
 
 ## Common key management solution uses by industry segments
 
