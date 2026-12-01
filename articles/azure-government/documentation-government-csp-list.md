@@ -205,7 +205,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Heartland Business Systems LLC](https://www.hbs.net/home)|
 |[Hendrix Corporation](https://www.hendrixcorp.com/)|
 |[Hewlett Packard Enterprise](https://www.hpe.com)|
-|[Hiscomp](http://www.hiscompllc.com/)|
+|[Hiscomp](https://www.navair.navy.mil/osbp/node/4216)|
 |[Hitachi Vantara](https://www.hitachivantara.com/content/hitachivantara/en_us/services/cloud-infrastructure-services.html)|
 |[HTS Voice & Data Systems, Inc.](https://www.hts-tx.com/)|
 |[HumanTouch LLC](https://www.humantouchllc.com/)|
