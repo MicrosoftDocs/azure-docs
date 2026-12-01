@@ -3,7 +3,7 @@ title: What Is TLS/SSL in Azure App Service?
 description: Learn how TLS and SSL work in App Service, including TLS version support, post-quantum hybrid key exchange, certificate management, bindings, and mutual authentication to protect web app traffic.
 keywords: Azure App Service, SSL, TLS, HTTPS, certificate management, TLS mutual authentication, secure bindings, SSL certificates, App Service Certificates, SSL in code, TLS versions, post-quantum cryptography, PQC, ML-KEM, hybrid key exchange, X25519MLKEM768
 ms.topic: overview
-ms.date: 09/08/2025
+ms.date: 12/01/2026
 ms.update-cycle: 180-days
 ms.author: byvinyal
 author: btardif
@@ -114,13 +114,11 @@ E2E TLS helps ensure full encryption of traffic between:
 - Clients and App Service front ends.
 - App Service front ends and worker processes hosting the application.
 
-This feature is available on:
+This feature is available on the following App Service plan pricing tiers:
 
-- Premium App Service plans (recommended for new deployments).
-- Legacy Standard App Service plans (existing deployments).
-
-> [!IMPORTANT]
-> Premium plans are recommended for new deployments that require E2E encryption and other advanced security features.
+- Standard
+- Premium
+- Isolated
 
 ### Enable end-to-end TLS encryption
 
