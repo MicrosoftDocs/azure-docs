@@ -2,15 +2,105 @@
 title: Bicep CLI commands 
 description: Learn about the commands that you can use in the Bicep CLI. These commands include building JSON Azure Resource Manager templates from Bicep.
 ms.topic: reference
-ms.date: 10/30/2026
+ms.date: 11/30/2026
 ms.custom: devx-track-azurecli, devx-track-bicep, devx-track-arm-template
 ---
 
 # Bicep CLI commands
 
-This article describes the commands you can use in the Bicep CLI. You can execute these commands by using the Azure CLI or by directly invoking Bicep CLI commands. Each method requires a distinct installation process. For more information about installations, see [Azure CLI](./install.md#azure-cli) and [Azure PowerShell](./install.md#azure-powershell).
+This article describes the commands you can use in the Bicep CLI.
 
-This guidance shows how to run the commands in the Azure CLI. When running commands in the Azure CLI, start them with `az`. If you're not using the Azure CLI, run the commands without `az` at the start of each. For example, `az bicep build` becomes `bicep build`, and `az bicep version` becomes `bicep --version`.
+You can run Bicep commands in two ways:
+
+- **Standalone Bicep CLI**: Run `bicep <command>`. You must [install the Bicep CLI manually](./install.md#install-manually). Azure PowerShell also uses the standalone Bicep CLI.
+- **Azure CLI**: Run `az bicep <command>`. The Azure CLI [installs and manages its own copy](./install.md#azure-cli) of the Bicep CLI, and doesn't add it to your `PATH`. For the full list of Azure CLI parameters, see [az bicep](/cli/azure/bicep).
+
+The two interfaces use different syntax. The standalone Bicep CLI takes the input file as a positional argument, while the Azure CLI requires the `--file` parameter:
+
+| Standalone Bicep CLI | Azure CLI |
+|---|---|
+| `bicep build main.bicep` | `az bicep build --file main.bicep` |
+| `bicep lint main.bicep` | `az bicep lint --file main.bicep` |
+| `bicep --version` | `az bicep version` |
+| Not available | `az bicep install`, `az bicep upgrade`, `az bicep list-versions`, `az bicep uninstall` |
+
+Some standalone options, such as `--pattern` and `--config`, don't have an `az bicep` equivalent. To use them from the Azure CLI, use [`az bicep run`](/cli/azure/bicep#az-bicep-run) (Azure CLI 2.88.0 or later) to pass the command directly to the Bicep CLI:
+
+```azurecli
+az bicep run --command "build main.bicep --config ./bicepconfig.prod.json"
+```
+
+## Common options
+
+### Global options
+
+The following options are available on the `bicep` command itself:
+
+| Option | Description |
+|---|---|
+| `--version`, `-v` | Shows the Bicep CLI version. |
+| `--help`, `-h`, `-?` | Shows help. Add it after any command to show help for that command, for example `bicep build --help`. |
+| `--license` | Prints license information. |
+| `--third-party-notices` | Prints third-party notices. |
+
+### Process multiple files
+
+The `build`, `build-params`, `format`, `lint`, and `restore` commands accept a `--pattern` option that processes every file matching a glob pattern instead of a single input file. Specify either an input file or `--pattern`, not both. Quote the pattern so that your shell doesn't expand it:
+
+```bicepcli
+bicep build --pattern './**/*.bicep'
+bicep lint --pattern './modules/*.bicep'
+```
+
+The pattern is resolved relative to the current directory. When you use `--pattern`:
+
+- `--stdout` and `--outfile` aren't supported.
+- `build` and `build-params` support `--outdir`, and preserve the relative folder structure of the matched files under the output directory.
+- `format` doesn't support `--outdir` and formats each matched file in place.
+
+The Azure CLI `az bicep` commands don't support `--pattern`. Use `az bicep run` instead.
+
+### Output diagnostics as SARIF
+
+The `build`, `build-params`, and `lint` commands accept `--diagnostics-format` with a value of `default` or `sarif`. Use `sarif` to produce diagnostics as a [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) log that code-scanning tools can consume:
+
+```bicepcli
+bicep lint main.bicep --diagnostics-format sarif > lint.sarif
+```
+
+The `lint` command writes the SARIF log to standard output. The `build` command writes the SARIF log to standard error.
+
+In the Azure CLI, only `az bicep lint` supports `--diagnostics-format`.
+
+### Use a specific configuration file
+
+Starting in Bicep CLI v0.49, most commands accept `--config <path>` to use a specific configuration file instead of automatic _bicepconfig.json_ discovery:
+
+```bicepcli
+bicep build main.bicep --config ./bicepconfig.prod.json
+```
+
+The `az bicep` commands don't support `--config`. Use `az bicep run` instead. For details about how the configuration file is applied, see [Specify a configuration file in the Bicep CLI](./bicep-config.md#specify-a-configuration-file-in-the-bicep-cli).
+
+### Control output location
+
+Commands that write files accept the following options. Unless noted otherwise, the output file is written next to the input file with the same base name.
+
+| Option | Description |
+|---|---|
+| `--outdir <dir>` | Writes the output file to the specified directory. |
+| `--outfile <path>` | Writes the output to the specified file path. |
+| `--stdout` | Prints the output to standard output instead of writing a file. |
+
+### Restore external modules
+
+Commands that compile Bicep files automatically [restore](#restore) modules that reference an external registry. Use `--no-restore` to skip the restore. The command fails if an external module isn't already in the local cache:
+
+```error
+The module with reference "br:exampleregistry.azurecr.io/bicep/modules/storage:v1" hasn't been restored.
+```
+
+When you get this error, either run the command without `--no-restore` or run `bicep restore` first.
 
 ## build
 
@@ -23,7 +113,19 @@ Using any of the following Bicep features automatically enables language version
 * [compile-time imports](../bicep/bicep-import.md)
 * [experimental features](../bicep/bicep-config.md#enable-experimental-features)
 
-The following example converts a Bicep file named *main.bicep* to an ARM template named *main.json*. The new file is created in the same directory as the Bicep file:
+```bicepcli
+bicep build [<bicep-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--outdir`, `--outfile`, `--stdout` | Control where the template is written. See [Control output location](#control-output-location). |
+| `--pattern <glob>` | Builds all files that match the pattern. See [Process multiple files](#process-multiple-files). |
+| `--no-restore` | Builds without restoring external modules. |
+| `--diagnostics-format <default\|sarif>` | Sets the diagnostics format. |
+| `--config <path>` | Uses the specified configuration file. |
+
+The following example converts a Bicep file named _main.bicep_ to an ARM template named _main.json_ in the same directory:
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -39,7 +141,7 @@ az bicep build --file main.bicep
 
 ---
 
-The next example saves *main.json* to a different directory:
+The next example saves _main.json_ to a different directory:
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -71,7 +173,7 @@ az bicep build --file main.bicep --outfile c:\jsontemplates\azuredeploy.json
 
 ---
 
-To print the file to `stdout`, use:
+To print the template to `stdout`, use:
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -87,60 +189,45 @@ az bicep build --file main.bicep --stdout
 
 ---
 
-To use a specific Bicep configuration file instead of automatic _bicepconfig.json_ discovery (Bicep CLI v0.49 or later), use `--config`:
+To build every Bicep file under the current directory and write the templates to a _build_ directory, use [`--pattern`](#process-multiple-files):
 
 # [Bicep CLI](#tab/bicep-cli)
 
 ```bicepcli
-bicep build main.bicep --config ./bicepconfig.prod.json
+bicep build --pattern './**/*.bicep' --outdir ./build
 ```
 
 # [Azure CLI](#tab/azure-cli)
 
-`az bicep build` doesn't support `--config` yet. Use [`az bicep run`](/cli/azure/bicep#az-bicep-run) (Azure CLI 2.88.0 or later) to pass the command directly to the Bicep CLI:
+`az bicep build` doesn't support `--pattern`. Use `az bicep run` to pass the command directly to the Bicep CLI:
 
 ```azurecli
-az bicep run --command "build main.bicep --config ./bicepconfig.prod.json"
+az bicep run --command "build --pattern './**/*.bicep' --outdir ./build"
 ```
 
 ---
 
-For more information and a list of all commands that support `--config`, see [Specify a configuration file in the Bicep CLI](./bicep-config.md#specify-a-configuration-file-in-the-bicep-cli).
-
-If your Bicep file includes a module that references an external registry, the `build` command automatically calls [`restore`](#restore). The `restore` command gets the file from the registry and stores it in the local cache.
-
-> [!NOTE]
-> The `restore` command doesn't refresh the cache. For more information, see [restore](#restore).
-
-To prevent automatic restore, use the `--no-restore` switch:
-
-# [Bicep CLI](#tab/bicep-cli)
-
-```bicepcli
-bicep build --no-restore <bicep-file>
-```
-
-To use the `--no-restore` switch, you must have [Bicep CLI](./install.md#visual-studio-code-and-bicep-extension) version 0.4.X or later.
-
-# [Azure CLI](#tab/azure-cli)
-
-```azurecli
-az bicep build --no-restore <bicep-file>
-```
-
----
-
-The build process with the `--no-restore` switch fails if one of the external modules isn't already cached:
-
-```error
-The module with reference "br:exampleregistry.azurecr.io/bicep/modules/storage:v1" hasn't been restored.
-```
-
-When you get this error, either run the `build` command without the `--no-restore` switch, or run `bicep restore` first.
+If your Bicep file includes a module that references an external registry, the `build` command automatically calls [`restore`](#restore). To prevent automatic restore, use `--no-restore`. For more information, see [Restore external modules](#restore-external-modules).
 
 ## build-params
 
-The `build-params` command builds a `.bicepparam` file into a JSON parameters file:
+The `build-params` command builds a `.bicepparam` file into a JSON parameters file.
+
+```bicepcli
+bicep build-params [<bicepparam-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--outdir`, `--outfile` | Control where the JSON parameters file is written. Only the parameters file is written; the referenced Bicep file isn't included. |
+| `--stdout` | Prints both the compiled parameters and the compiled template that the `using` declaration references. See [Standard output format](#standard-output-format). |
+| `--pattern <glob>` | Builds all files that match the pattern. See [Process multiple files](#process-multiple-files). |
+| `--bicep-file <path>` | Verifies that the specified Bicep file matches the file in the `using` declaration. The command fails if the files don't match. This option doesn't change which Bicep file is used. |
+| `--no-restore` | Builds without restoring external modules. |
+| `--diagnostics-format <default\|sarif>` | Sets the diagnostics format. |
+| `--config <path>` | Uses the specified configuration file. |
+
+The following example converts a _params.bicepparam_ parameters file into a _params.json_ JSON parameters file:
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -156,196 +243,71 @@ az bicep build-params --file params.bicepparam
 
 ---
 
-This command converts a _params.bicepparam_ parameters file into a _params.json_ JSON parameters file.
-
-## console
-
-The `console` command is available in Bicep CLI v0.42.1 or later. It provides an interactive Read-Eval-Print Loop (REPL) environment for Bicep expressions. It allows you to experiment with Bicep functions and expressions in an interactive console session, especially useful when authoring or testing Bicep logic such as expressions, functions, and user-defined functions.. It supports the following features:
-
-* **Interactive Expression Evaluation**: Enter Bicep expressions and see their evaluated results immediately
-* **Variable Declarations**: Define variables using `var name = expression syntax and reuse them in subsequent expressions
-* **Multi-line Input**: Support for complex multi-line expressions with automatic structural completion detection
-* **Syntax Highlighting**: Real-time syntax highlighting for input and output
-
-The `console` command has these limitations:
-
-* No support for expressions requiring Azure context, e.g. `resourceGroup()`
-* No persistent state between console sessions
-* No completions support
-
-Use the following command to start a Bicep console session:
+The following example writes the JSON parameters file to a specific path:
 
 # [Bicep CLI](#tab/bicep-cli)
 
-```powershell
-bicep console
+```bicepcli
+bicep build-params params.bicepparam --outfile ./out/params.json
 ```
 
 # [Azure CLI](#tab/azure-cli)
 
-N/A
+```azurecli
+az bicep build-params --file params.bicepparam --outfile ./out/params.json
+```
 
 ---
 
-To exit the console, press `ESC` or use the `exit` command.
+### Standard output format
 
-### Examples
-
-#### Simple Expressions
-
-```bicep
-> 1 + 2
-3
-
-> 'Hello, ${'World!'}'
-'Hello, World!'
-
-> length(['a', 'b', 'c'])
-3
-```
-
-#### Variable Declarations
-
-```bicep
-> var myName = 'John'
-> var greeting = 'Hello, ${myName}!'
-> greeting
-'Hello, John!'
-```
-
-#### Multi-line Expressions
-
-The console automatically detects when expressions are structurally complete:
-
-```bicep
-> var config = {
-  name: 'myApp'
-  version: '1.0.0'
-  settings: {
-    debug: true
-    timeout: 30
-  }
-}
-> config.settings.debug
-true
-```
-
-#### Complex Expressions
-
-##### Lambdas
-
-```bicep
-> var users = [
-  { name: 'Alice', age: 30 }
-  { name: 'Bob', age: 25 }
-]
-> map(users, user => user.name)
-['Alice', 'Bob']
-
-> filter(users, user => user.age > 26)
-[
-  {
-    age: 30
-    name: 'Alice'
-  }
-]
-```
-
-##### User-defined types and functions
-
-```bicep
-> type PersonType = {
-  name: string
-  age: int
-}
-> func sayHi(person PersonType) string => 'Hello ${person.name}, you are ${person.age} years old!'
-> var alice = {
-  name: 'Alice'
-  age: 30
-}
-> [ sayHi(alice), sayHi({ name: 'Bob', age: 25 })]
-[
-  'Hello Alice, you are 30 years old!'
-  'Hello Bob, you are 25 years old!'
-]
-```
-
-#### Loading content from files
-
-Bicep console also supports the [`load*()` functions](./bicep-functions-files.md#file-functions-for-bicep). The directory from which the `bicep console` command is run is used as the _current directory_ when evaluating the `load*()` functions
-
-The following example shows how to use [`loadDirectoryFileInfo()`](./bicep-functions-files.md#loaddirectoryfileinfo) to load information about all Bicep files in a directory:
-
-```bicep
-> loadDirectoryFileInfo('./modules/', '*.bicep')
-[
-  {
-    relativePath: 'C:/Bicep/modules/appService.bicep'
-    baseName: 'appService.bicep'
-    extension: '.bicep'
-  }
-]
-```
-
-#### Piping and standard input/output redirection
-
-The console command supports evaluating expressions provided through piping or redirected standard input, enabling scenarios like:
-
-* Passing expression text via echo
-* Composing scripts that feed expressions into the console
-* Rapid testing of generated or transformed Bicep snippets
-
-**Powershell**:
-
-```powershell
-# piped input
-"parseCidr('10.144.0.0/20')" | bicep console
-```
-
-**Bash**:
-
-```bash
-# piped input
-echo "parseCidr('10.144.0.0/20')" | bicep console
-# stdin redirection from file content
-bicep console < test.txt
-```
-
-Multi-line input is also supported:
-
-```powershell
-"{
-> foo: 'bar'
-> }.foo" | bicep console
-```
-
-The output is `'bar'`.
-
-Output redirection is also supported:
-
-```bash
-"toObject([{name:'Evie', age:4},{name:'Casper', age:3}], x => x.name)" | bicep console > output.json
-more output.json
-```
-
-The output is :
+With `--stdout`, the command prints a JSON object instead of a plain parameters file. Use this output when you need both the parameters and the template, for example in a deployment script:
 
 ```json
 {
-  Evie: {
-    name: 'Evie'
-    age: 4
-  }
-  Casper: {
-    name: 'Casper'
-    age: 3
-  }
+  "parametersJson": "{\"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#\", ...}",
+  "templateJson": "{\"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\", ...}",
+  "templateSpecId": null
 }
 ```
 
+| Property | Description |
+|---|---|
+| `parametersJson` | The compiled parameters file, serialized as a JSON string. |
+| `templateJson` | The compiled template that the `using` declaration references, serialized as a JSON string. |
+| `templateSpecId` | The resource ID of the template spec when the `using` declaration references one; otherwise `null`. |
+
+Because `parametersJson` and `templateJson` are strings, parse them separately. For example, in PowerShell:
+
+```powershell
+$output = bicep build-params params.bicepparam --stdout | ConvertFrom-Json
+$parameters = $output.parametersJson | ConvertFrom-Json
+```
+
+## console
+
+The `console` command is available in Bicep CLI v0.42.1 or later. It opens an interactive Read-Eval-Print Loop (REPL) where you can evaluate Bicep expressions, declare variables, and test functions and user-defined types without deploying. It also accepts piped or redirected input.
+
+```bicepcli
+bicep console [--config <path>]
+```
+
+To exit the console, press `ESC` or enter `exit`. The `console` command isn't available in the Azure CLI.
+
+For features, limitations, and examples, see [Evaluate expressions with the Bicep console](./bicep-console.md).
+
 ## decompile
 
-The `decompile` command converts a JSON ARM template to a Bicep file:
+The `decompile` command converts a JSON ARM template to a Bicep file.
+
+```bicepcli
+bicep decompile [<json-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--outdir`, `--outfile`, `--stdout` | Control where the Bicep file is written. See [Control output location](#control-output-location). |
+| `--force` | Overwrites the output file if it exists. Without this option, the command fails if the output file exists. |
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -363,11 +325,23 @@ az bicep decompile --file main.json
 
 This command creates a file named _main.bicep_ in the same directory as _main.json_. If _main.bicep_ exists in the same directory, use the `--force` switch to overwrite the existing Bicep file.
 
+`az bicep decompile` supports only `--force`. To use the output options from the Azure CLI, use `az bicep run`.
+
 For more information about using this command, see [Decompile JSON ARM template to Bicep](decompile.md).
 
 ## decompile-params
 
 The `decompile-params` command decompiles a JSON parameters file to a `.bicepparam` parameters file.
+
+```bicepcli
+bicep decompile-params <json-file> [options]
+```
+
+| Option | Description |
+|---|---|
+| `--bicep-file <path>` | The Bicep file, relative to the `.bicepparam` file, to reference in the `using` declaration. |
+| `--outdir`, `--outfile`, `--stdout` | Control where the `.bicepparam` file is written. See [Control output location](#control-output-location). |
+| `--force` | Overwrites the output file if it exists. |
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -383,11 +357,27 @@ az bicep decompile-params --file azuredeploy.parameters.json --bicep-file ./dir/
 
 ---
 
-This command decompiles an _azuredeploy.parameters.json_ parameters file into an _azuredeploy.parameters.bicepparam_ file. Use `--bicep-file` to specify the path to the Bicep file (relative to the `.bicepparam` file) that's referenced in the `using` declaration.
+This command decompiles an _azuredeploy.parameters.json_ parameters file into an _azuredeploy.parameters.bicepparam_ file.
 
 ## format
 
 The `format` command formats a Bicep file so that it follows the recommended style conventions. Think of it as a code formatter or "prettier" for your Bicep files. It has the same function as the `SHIFT+ALT+F` shortcut in Visual Studio Code.
+
+By default, the command formats the file in place.
+
+```bicepcli
+bicep format [<bicep-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--outdir`, `--outfile`, `--stdout` | Write the formatted file somewhere other than the input file. See [Control output location](#control-output-location). |
+| `--pattern <glob>` | Formats all matching files in place. See [Process multiple files](#process-multiple-files). |
+| `--newline-kind <LF\|CRLF\|CR>` | Sets the line-ending characters. |
+| `--indent-kind <Space\|Tab>` | Sets the indentation kind. |
+| `--indent-size <number>` | Sets the number of spaces for each indentation level. Valid only when `--indent-kind` is `Space`. |
+| `--insert-final-newline` | Inserts a final newline at the end of the file. |
+| `--config <path>` | Uses the specified configuration file. |
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -403,9 +393,47 @@ az bicep format --file main.bicep
 
 ---
 
+The following example formats a file with two-space indentation and LF line endings, and prints the result instead of changing the file:
+
+# [Bicep CLI](#tab/bicep-cli)
+
+```bicepcli
+bicep format main.bicep --indent-kind Space --indent-size 2 --newline-kind LF --stdout
+```
+
+# [Azure CLI](#tab/azure-cli)
+
+```azurecli
+az bicep format --file main.bicep --indent-kind Space --indent-size 2 --newline-kind LF --stdout
+```
+
+---
+
+To format every Bicep file under the current directory, use:
+
+```bicepcli
+bicep format --pattern './**/*.bicep'
+```
+
 ## generate-params
 
-The `generate-params` command builds a parameters file from the given Bicep file and updates it if there's an existing parameters file.
+The `generate-params` command builds a parameters file from the given Bicep file.
+
+```bicepcli
+bicep generate-params [<bicep-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--output-format <json\|bicepparam>` | Sets the format of the parameters file. The default is `json`. |
+| `--include-params <requiredonly\|all>` | Sets which parameters to include. `requiredonly`, the default, includes only parameters without a default value. `all` also includes parameters that have a default value. |
+| `--outdir`, `--outfile`, `--stdout` | Control where the parameters file is written. See [Control output location](#control-output-location). |
+| `--no-restore` | Generates the file without restoring external modules. |
+| `--config <path>` | Uses the specified configuration file. |
+
+By default, the output file is named _\<bicep-file-name>.parameters.json_ for JSON output, or _\<bicep-file-name>.bicepparam_ for `.bicepparam` output.
+
+If a JSON parameters file already exists at the output path, the command keeps the values that are already in the file. When the output format is `bicepparam`, the command regenerates the file, and values in an existing `.bicepparam` file aren't kept.
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -439,45 +467,34 @@ az bicep generate-params --file main.bicep --outfile main.parameters.json
 
 This command creates a parameters file named _main.parameters.json_. The parameters file only contains the parameters without default values configured in the Bicep file.
 
-## install
-
-The `install` command adds the Bicep CLI to your local environment, and it's only available through the Azure CLI. For more information, see [Install Bicep tools](install.md).
-
-To install the latest version, use:
-
-# [Bicep CLI](#tab/bicep-cli)
-
-N/A
-
-# [Azure CLI](#tab/azure-cli)
-
-```azurecli
-az bicep install
-```
-
----
-
-To install a specific version, use the following command:
-
-# [Bicep CLI](#tab/bicep-cli)
-
-N/A
-
-# [Azure CLI](#tab/azure-cli)
-
-```azurecli
-az bicep install --version v0.37.4
-```
-
----
-
 ## jsonrpc
 
-The `jsonrpc` command launches the Bicep CLI with a JSON-RPC interface, enabling fast programmatic interaction with Bicep files. For detailed usage, wire format, available methods, and connection options, see [Bicep CLI jsonrpc command](bicep-cli-jsonrpc.md).
+The `jsonrpc` command launches the Bicep CLI with a JSON-RPC interface, enabling fast programmatic interaction with Bicep files.
+
+```bicepcli
+bicep jsonrpc --pipe <named-pipe>
+bicep jsonrpc --socket <tcp-port>
+bicep jsonrpc --stdio
+```
+
+For the wire format, available methods, and connection options, see [Programmatic Bicep usage with JSON-RPC](bicep-cli-jsonrpc.md).
 
 ## lint
 
 The `lint` command returns the errors and [linter rule](./linter.md) violations of a Bicep file.
+
+```bicepcli
+bicep lint [<bicep-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--pattern <glob>` | Lints all files that match the pattern. See [Process multiple files](#process-multiple-files). |
+| `--no-restore` | Lints without restoring external modules. |
+| `--diagnostics-format <default\|sarif>` | Sets the diagnostics format. With `sarif`, the SARIF log is written to standard output. |
+| `--config <path>` | Uses the specified configuration file. |
+
+The command returns exit code `1` if any diagnostic has the `error` level, and `0` otherwise. To make a linter rule fail the command, set its level to `error` in the [linter configuration](./bicep-config-linter.md).
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -493,6 +510,40 @@ az bicep lint --file main.bicep
 
 ---
 
+To lint every Bicep file under the current directory, use [`--pattern`](#process-multiple-files):
+
+# [Bicep CLI](#tab/bicep-cli)
+
+```bicepcli
+bicep lint --pattern './**/*.bicep'
+```
+
+# [Azure CLI](#tab/azure-cli)
+
+`az bicep lint` doesn't support `--pattern`. Use `az bicep run` to pass the command directly to the Bicep CLI:
+
+```azurecli
+az bicep run --command "lint --pattern './**/*.bicep'"
+```
+
+---
+
+The following example saves the results as a SARIF log, for example to upload to a code-scanning tool in a CI pipeline:
+
+# [Bicep CLI](#tab/bicep-cli)
+
+```bicepcli
+bicep lint main.bicep --diagnostics-format sarif > lint.sarif
+```
+
+# [Azure CLI](#tab/azure-cli)
+
+```azurecli
+az bicep lint --file main.bicep --diagnostics-format sarif
+```
+
+---
+
 To lint a file with a specific Bicep configuration file (Bicep CLI v0.49 or later), use `--config`:
 
 # [Bicep CLI](#tab/bicep-cli)
@@ -503,162 +554,118 @@ bicep lint main.bicep --config ./eng/common/bicepconfig.json
 
 # [Azure CLI](#tab/azure-cli)
 
-`az bicep lint` doesn't support `--config` yet. Use [`az bicep run`](/cli/azure/bicep#az-bicep-run) (Azure CLI 2.88.0 or later) to pass the command directly to the Bicep CLI:
-
 ```azurecli
 az bicep run --command "lint main.bicep --config ./eng/common/bicepconfig.json"
 ```
 
 ---
 
-If your Bicep file includes a module that references an external registry, the `lint` command automatically calls [`restore`](#restore). The `restore` command gets the file from the registry and stores it in the local cache.
-
-> [!NOTE]
-> The `restore` command doesn't refresh the cache. For more information, see [restore](#restore).
-
-To prevent automatic restore, use the `--no-restore` switch:
-
-# [Bicep CLI](#tab/bicep-cli)
-
-```bicepcli
-bicep lint --no-restore <bicep-file>
-```
-
-# [Azure CLI](#tab/azure-cli)
-
-```azurecli
-az bicep lint --no-restore <bicep-file>
-```
-
----
-
-The lint process with the `--no-restore` switch fails if one of the external modules isn't already cached:
-
-```error
-The module with reference "br:exampleregistry.azurecr.io/bicep/modules/storage:v1" has not been restored.
-```
-
-When you get this error, either run the `lint` command without the `--no-restore` switch or run `bicep restore` first.
-
-## list-versions
-
-The `list-versions` command returns all available versions of the Bicep CLI. Use this command to see if you want to [upgrade](#upgrade) or [install](#install) a new version. This command is only available through the Azure CLI.
-
-# [Bicep CLI](#tab/bicep-cli)
-
-N/A
-
-# [Azure CLI](#tab/azure-cli)
-
-```azurecli
-az bicep list-versions
-```
-
-The command returns an array of available versions:
-
-```console
-[
-  "v0.37.4",
-  "v0.36.177",
-  "v0.36.1",
-  "v0.35.1",
-  "v0.34.44",
-  "v0.34.1",
-  "v0.33.93",
-  "v0.33.13",
-  "v0.32.4",
-  "v0.31.92",
-  "v0.31.34",
-  "v0.30.23",
-  "v0.30.3",
-  "v0.29.47",
-  "v0.29.45",
-  "v0.28.1",
-  "v0.27.1",
-  "v0.26.170",
-  "v0.26.54",
-  "v0.25.53",
-  "v0.25.3",
-  "v0.24.24",
-  "v0.23.1",
-  "v0.22.6",
-  "v0.21.1",
-  "v0.20.4",
-  "v0.19.5",
-  "v0.18.4",
-  "v0.17.1",
-  "v0.16.2"
-]
-```
-
----
+If your Bicep file includes a module that references an external registry, the `lint` command automatically calls [`restore`](#restore). To prevent automatic restore, use `--no-restore`. For more information, see [Restore external modules](#restore-external-modules).
 
 ## publish
 
-The `publish` command adds a module to a registry. The Azure container registry must exist, and the account publishing to the registry must have the correct permissions. For more information about setting up a module registry, see [Use private registry for Bicep modules](private-module-registry.md). To publish a module, the account must have the correct profile and permissions to access the registry. You can configure the profile and credential precedence for authenticating to the registry in the [Bicep config file](./bicep-config-modules.md#configure-profiles-and-credentials).
+The `publish` command adds a module to a registry. The Azure container registry must exist, and the account publishing to the registry must have the correct permissions. For more information about setting up a module registry, see [Use private registry for Bicep modules](private-module-registry.md). You can configure the profile and credential precedence for authenticating to the registry in the [Bicep config file](./bicep-config-modules.md#configure-profiles-and-credentials).
 
 After publishing the file to the registry, you can [reference it in a module](modules.md#file-in-registry).
 
-You must have [Bicep CLI](./install.md#visual-studio-code-and-bicep-extension) version 0.14.X or later to use the `publish` command and the `--documentationUri`/`-d` parameter.
+```bicepcli
+bicep publish <bicep-file> --target <module-reference> [options]
+```
+
+| Option | Description |
+|---|---|
+| `--target <module-reference>` | Required. The registry location to publish to, for example `br:<registry-name>.azurecr.io/<module-path>:<tag>`. |
+| `--documentation-uri <uri>` | A URI for the module's documentation. Must be an absolute URI. |
+| `--force` | Overwrites the module if the target tag already exists. |
+| `--no-restore` | Publishes without restoring external modules. |
+| `--config <path>` | Uses the specified configuration file. |
 
 To publish a module to a registry, use:
 
 # [Bicep CLI](#tab/bicep-cli)
 
-
 ```bicepcli
-bicep publish <bicep-file> --target br:<registry-name>.azurecr.io/<module-path>:<tag> --documentationUri <documentation-uri>
+bicep publish storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --documentation-uri https://www.contoso.com/exampleregistry.html
 ```
 
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-az bicep publish --file <bicep-file> --target br:<registry-name>.azurecr.io/<module-path>:<tag> --documentationUri <documentation-uri>
+az bicep publish --file storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --documentation-uri https://www.contoso.com/exampleregistry.html
 ```
 
 ---
 
-For example:
+If you define a [registry alias](bicep-config-modules.md#aliases-for-modules) in your _bicepconfig.json_ file, you can use the alias in the target:
+
+```bicepcli
+bicep publish storage.bicep --target br/CoreModules:storage:v1
+```
+
+If the target tag already exists, the command fails. To overwrite the existing module, use `--force`. Because the cached copy of a module isn't refreshed until a consumer forces a restore, different users can end up with different versions of an overwritten tag. Prefer publishing a new tag when you change a module.
 
 # [Bicep CLI](#tab/bicep-cli)
 
 ```bicepcli
-bicep publish storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --documentationUri https://www.contoso.com/exampleregistry.html
+bicep publish storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --force
 ```
 
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-az bicep publish --file storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --documentationUri https://www.contoso.com/exampleregistry.html
+az bicep publish --file storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --force
 ```
 
 ---
 
-The `publish` command doesn't recognize aliases specified in a [_bicepconfig.json_ file](bicep-config-modules.md). Provide the full module path.
-
-> [!WARNING]
-> Publishing to the same target overwrites the old module. Increment the version when updating.
-
 ## restore
 
-When your Bicep file uses modules that you publish to a registry, the `restore` command gets copies of all the required modules from the registry. It stores those copies in a local cache. A Bicep file can only be built when the external files are available in the local cache. Normally, running restore isn't necessary as it's automatically triggered by the build process.
+When your Bicep file uses modules that you publish to a registry, the `restore` command gets copies of all the required modules from the registry. It stores those copies in a local cache. A Bicep file can only be built when the external files are available in the local cache.
+
+You don't need to call `restore` explicitly. Commands that compile Bicep files, such as `build`, `build-params`, `lint`, and `publish`, restore any missing modules automatically, as do deployments from the Azure CLI and Azure PowerShell. Run `restore` explicitly when you want to download modules in a separate step, for example before running other commands with `--no-restore`, or to refresh cached modules with `--force`.
 
 To restore external modules to the local cache, the account must have the correct profile and permissions to access the registry. You can configure the [profile and credential precedence](./bicep-config-modules.md#configure-profiles-and-credentials) for authenticating to the registry in the Bicep config file.
 
-To use the `restore` command, you must have [Bicep CLI](./install.md#visual-studio-code-and-bicep-extension) version 0.14.X or later.
+```bicepcli
+bicep restore [<bicep-file>] [options]
+```
+
+| Option | Description |
+|---|---|
+| `--pattern <glob>` | Restores modules for all files that match the pattern. See [Process multiple files](#process-multiple-files). |
+| `--force` | Restores modules even if they're already cached, and retries modules that previously failed to restore. |
+| `--config <path>` | Uses the specified configuration file. |
 
 To manually restore the external modules for a file, use:
 
-### [Bicep CLI](#tab/bicep-cli)
+# [Bicep CLI](#tab/bicep-cli)
 
 ```bicepcli
-bicep restore <bicep-file>
+bicep restore main.bicep
 ```
 
-### [Azure CLI](#tab/azure-cli)
+# [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-az bicep restore --file <bicep-file> [--force]
+az bicep restore --file main.bicep
+```
+
+---
+
+To restore the modules for every Bicep file under the current directory, use [`--pattern`](#process-multiple-files):
+
+# [Bicep CLI](#tab/bicep-cli)
+
+```bicepcli
+bicep restore --pattern './**/*.bicep'
+```
+
+# [Azure CLI](#tab/azure-cli)
+
+`az bicep restore` doesn't support `--pattern`. Use `az bicep run` to pass the command directly to the Bicep CLI:
+
+```azurecli
+az bicep run --command "restore --pattern './**/*.bicep'"
 ```
 
 ---
@@ -679,7 +686,7 @@ You find the local cache in:
 * On Windows
 
     ```path
-    %USERPROFILE%\.bicep\br\<registry-name>.azurecr.io\<module-path\<tag>
+    %USERPROFILE%\.bicep\br\<registry-name>.azurecr.io\<module-path>\<tag>
     ```
 
 * On Linux
@@ -694,75 +701,81 @@ You find the local cache in:
     ~/.bicep
     ```
 
-The `restore` command doesn't refresh the cache if a module is already cached. To refresh the cache, you can either delete the module path from the cache or use the `--force` switch with the `restore` command.
+The `restore` command doesn't refresh the cache if a module is already cached. To refresh the cache, you can either delete the module path from the cache or use the `--force` switch:
 
-## snapshot
-
-For a practical walkthrough of creating baselines, testing refactors, and validating snapshots in CI, see [Test Bicep changes with snapshots](./snapshots.md).
-
-By using Bicep CLI v0.41.2 or newer, you can use the `snapshot` command to create a normalized, deterministic representation of a Bicep deployment from a `.bicepparam` file. You can compare this snapshot with later snapshots to understand what changes a refactor would cause, without deploying anything to Azure. This command is particularly useful for:
-
-* **Visual Diffs**: Seeing exactly how a refactor (like moving code into a module) changes the underlying resource definitions.
-* **Complex Expressions**: Understanding what a complex string or variable actually evaluates to before deployment.
-* **CI/CD Validation**: Automatically catching unintended changes in infrastructure logic during pull requests.
-
-### Create a snapshot
-
-This command generates a `.snapshot.json` file. This file is "normalized," meaning it removes noise like module boundaries so you can focus on the resources themselves.
-
-#### [Bicep CLI](#tab/bicep-cli)
+# [Bicep CLI](#tab/bicep-cli)
 
 ```bicepcli
-bicep snapshot --mode overwrite <bicep-param-file>
+bicep restore main.bicep --force
 ```
 
-#### [Azure CLI](#tab/azure-cli)
+# [Azure CLI](#tab/azure-cli)
 
-`az bicep snapshot` doesn't exist. You must run `bicep snapshot` directly.
+```azurecli
+az bicep restore --file main.bicep --force
+```
 
 ---
 
-The following JSON file shows a snapshot example:
+## snapshot
 
-```json
-{
-  "predictedResources": [
-    {
-      "id": "[format('/subscriptions/{0}/resourceGroups/{1}/providers/Microsoft.Storage/storageAccounts/stmyappstorage001', subscription().subscriptionId, resourceGroup().name)]",
-      "type": "Microsoft.Storage/storageAccounts",
-      "name": "stmyappstorage001",
-      "apiVersion": "2025-01-01",
-      "location": "eastus",
-      "sku": {
-        "name": "Standard_LRS"
-      },
-      "kind": "StorageV2"
-    }
-  ],
-  "diagnostics": []
-}
+The `snapshot` command, available in Bicep CLI v0.41.2 or later, creates a normalized, deterministic representation of the resources that a `.bicepparam` file deploys. You can compare the snapshot with later versions of your code to check what a refactor changes, without deploying anything to Azure. The evaluation runs locally, although restoring external modules can require network access.
+
+For a walkthrough of creating baselines, testing refactors, and validating snapshots in CI, see [Test Bicep changes with snapshots](./snapshots.md).
+
+```bicepcli
+bicep snapshot <bicepparam-file> [options]
 ```
+
+| Option | Description |
+|---|---|
+| `--mode <overwrite\|validate>` | `overwrite`, the default, writes the snapshot file. `validate` compares the current code with the existing snapshot file. |
+| `--subscription-id`, `--resource-group`, `--location`, `--tenant-id`, `--management-group-id`, `--deployment-name` | Provide deployment context. See [Provide context](#provide-context). |
+| `--config <path>` | Uses the specified configuration file. |
+
+### Create a snapshot
+
+The following command writes a `<bicepparam-file-name>.snapshot.json` file next to the `.bicepparam` file:
+
+# [Bicep CLI](#tab/bicep-cli)
+
+```bicepcli
+bicep snapshot main.bicepparam --mode overwrite
+```
+
+# [Azure CLI](#tab/azure-cli)
+
+Requires Azure CLI 2.90.0 or later.
+
+```azurecli
+az bicep snapshot --file main.bicepparam --mode Overwrite
+```
+
+---
 
 ### Validate changes
 
-After creating a snapshot, run the command in validate mode. It compares your current Bicep code against the saved snapshot and shows a visual diff, much like the [what-if](./deploy-what-if.md) command but entirely local.
+In validate mode, the command compares your current code with the saved snapshot and shows the differences. It returns exit code `1` if the snapshot file is missing or if the resources differ, so you can use it as a check in a CI pipeline.
 
-#### [Bicep CLI](#tab/bicep-cli)
+# [Bicep CLI](#tab/bicep-cli)
 
 ```bicepcli
-bicep snapshot --mode validate <bicep-param-file>
+bicep snapshot main.bicepparam --mode validate
 ```
 
-#### [Azure CLI](#tab/azure-cli)
+# [Azure CLI](#tab/azure-cli)
 
-`az bicep snapshot` doesn't exist. You must run `bicep snapshot` directly.
+Requires Azure CLI 2.90.0 or later.
+
+```azurecli
+az bicep snapshot --file main.bicepparam --mode Validate
+```
 
 ---
 
 A sample output looks like:
 
-```
-PS C:\bicep> bicep snapshot --mode validate main.bicepparam
+```output
 Snapshot validation failed. Expected no changes, but found the following:
 
 Scope: <unknown>
@@ -772,24 +785,11 @@ Scope: <unknown>
     ~ sku.name:   "Standard_LRS" => "Standard_GRS"
 ```
 
-"Snapshot validation failed" indicates differences between the two snapshots.
-
-Bicep CLI snapshot and What-if have these differences:
-
-| Feature | `bicep snapshot` | `az deployment group what-if` |
-| :--- | :--- | :--- |
-| **Execution** | **Local only** (Offline) | **Cloud-based** (Online) |
-| **Comparison** | Compares code vs. a saved file | Compares code vs. live Azure state |
-| **Speed** | Extremely fast | Slower (requires API calls) |
-| **Use Case** | Refactoring and logic testing | Final pre-deployment check |
+Snapshots compare your code with a saved baseline. To compare a deployment with the resources that currently exist in Azure, use [what-if](./deploy-what-if.md).
 
 ### Provide context
 
-When running Bicep snapshot, the CLI performs a local evaluation of your code. Since it doesn't talk to Azure, it cannot "ask" the cloud for your Subscription ID or the current Resource Group name.
-
-If your code uses environment functions (like `subscription().id`), the snapshot will fail or return placeholders unless you provide specific context via CLI arguments.
-
-To simulate a real deployment environment, you can pass the following flags:
+Because the snapshot command doesn't connect to Azure, it can't look up values such as your subscription ID or resource group name. If your code uses environment functions such as `subscription().id`, the snapshot contains unevaluated expressions unless you provide context through the following options:
 
 | Argument | Purpose | Example Value |
 | :--- | :--- | :--- |
@@ -800,7 +800,7 @@ To simulate a real deployment environment, you can pass the following flags:
 | `--management-group-id` | Replaces the value returned by `managementGroup().name` | `my-corp-mg` |
 | `--deployment-name` | Replaces the value returned by `deployment().name` | `snapshot-test` |
 
-#### [Bicep CLI](#tab/bicep-cli)
+# [Bicep CLI](#tab/bicep-cli)
 
 ```bicepcli
 bicep snapshot main.bicepparam \
@@ -810,31 +810,67 @@ bicep snapshot main.bicepparam \
   --mode overwrite
 ```
 
-#### [Azure CLI](#tab/azure-cli)
+# [Azure CLI](#tab/azure-cli)
 
-`az bicep snapshot` doesn't exist. You must run `bicep snapshot` directly.
+```azurecli
+az bicep snapshot --file main.bicepparam \
+  --subscription-id 00000000-0000-0000-0000-000000000000 \
+  --resource-group my-temp-rg \
+  --location eastus \
+  --mode Overwrite
+```
+
+The `--subscription-id` and `--tenant-id` values only provide context for the snapshot. They don't change the subscription that the Azure CLI uses.
 
 ---
 
-## upgrade
+## Azure CLI management commands
 
-The `upgrade` command updates your installed version with the latest version. This command is only available through the Azure CLI.
+The following commands manage the copy of the Bicep CLI that the Azure CLI uses. They're only available in the Azure CLI. For all parameters, see [az bicep](/cli/azure/bicep). For other installation methods, see [Install Bicep tools](install.md).
 
-# [Bicep CLI](#tab/bicep-cli)
+### install
 
-N/A
+The `install` command installs the Bicep CLI for use by the Azure CLI. To install the latest version, use:
 
-# [Azure CLI](#tab/azure-cli)
+```azurecli
+az bicep install
+```
+
+To install a specific version, use the following command:
+
+```azurecli
+az bicep install --version v0.49.2
+```
+
+### list-versions
+
+The `list-versions` command returns all available versions of the Bicep CLI. Use this command to see if you want to [upgrade](#upgrade) or [install](#install) a new version.
+
+```azurecli
+az bicep list-versions
+```
+
+The command returns an array of available versions, newest first:
+
+```output
+[
+  "v0.49.2",
+  "v0.48.1",
+  ...
+]
+```
+
+### upgrade
+
+The `upgrade` command updates the Bicep CLI that the Azure CLI uses to the latest version.
 
 ```azurecli
 az bicep upgrade
 ```
 
----
+### version
 
-## version
-
-The `version` command returns your installed version:
+To show the installed version, use:
 
 # [Bicep CLI](#tab/bicep-cli)
 
@@ -854,8 +890,8 @@ az bicep version
 
 The command shows the version number:
 
-```console
-Bicep CLI version 0.29.45 (57a44c0230)
+```output
+Bicep CLI version 0.49.2 (b34271ac51)
 ```
 
 ## Next steps

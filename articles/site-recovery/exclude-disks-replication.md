@@ -4,9 +4,9 @@ description: How to exclude disks from replication to Azure with Azure Site Reco
 ms.topic: how-to
 ms.date: 08/17/2026
 ms.service: azure-site-recovery
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: "As a cloud administrator, I want to exclude specific disks from replication during disaster recovery, so that I can optimize bandwidth and storage resources by preventing unnecessary data replication."
 ---
 # Exclude disks from disaster recovery

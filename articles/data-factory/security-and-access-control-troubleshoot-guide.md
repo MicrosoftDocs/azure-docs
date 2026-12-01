@@ -2,11 +2,11 @@
 title: Troubleshoot security and access control issues
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Learn how to troubleshoot security and access control issues in Azure Data Factory and Synapse Analytics. 
-author: kromerm
+author: dcstwh
 ms.subservice: integration-runtime
 ms.topic: troubleshooting
 ms.date: 01/05/2024
-ms.author: makromer
+ms.author: weetok
 ms.custom:
   - synapse
   - sfi-image-nochange

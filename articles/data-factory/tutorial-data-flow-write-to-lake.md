@@ -1,8 +1,8 @@
 ---
 title: Best practices for writing to files to data lake with data flows
 description:  This tutorial provides best practices for writing to files to data lake with data flows
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.subservice: data-flows
 ms.topic: tutorial
 ms.date: 05/15/2024

@@ -3,7 +3,7 @@ title: Configure network security for Microsoft Discovery workspaces
 description: Learn how to assign NSP roles, configure subnets, create private endpoints, and configure DNS for Microsoft Discovery workspaces.
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 11/18/2026
 ms.author: umamm
 author: umamm
 ms.custom: networking, private-link, nsp
@@ -28,7 +28,13 @@ This article walks you through the prerequisites for network hardening and how t
 
 ## Assign the NSP Perimeter Joiner role
 
-The Discovery control plane needs permission to associate managed resources with its Network Security Perimeter. Create the custom role and assign it to the **Discovery control-plane service App** service principal, together with subscription Reader. The join role doesn't grant arbitrary perimeter or access-rule administration. [Onboarding Stage 2](how-to-prepare-landing-zone.md) automates this preparation.
+For network-hardening preparation, the Discovery first-party service principal (**Discovery control-plane service App**) needs two role assignments on your subscription:
+
+[!INCLUDE [Control-plane network roles](includes/control-plane-network-roles.md)]
+
+**Discovery NSP Perimeter Joiner** grants the join permissions used by the Discovery control plane during network-hardening preparation. It doesn't grant arbitrary perimeter or access-rule administration. **Reader** allows the service principal to enumerate subscription resources for network configuration validation. If it already has **Owner** or **Contributor** assigned, a separate **Reader** assignment isn't needed.
+
+Create the custom role and assign these roles before creating network-hardened Discovery resources. [Onboarding Stage 2](how-to-prepare-landing-zone.md) automates this preparation.
 
 ### Verify the service principal
 
@@ -526,7 +532,11 @@ If DNS queries return a public IP instead of your private endpoint IP:
 1. Verify the private DNS zone exists: `privatelink.workspace.discovery.azure.com`
 2. Verify the DNS zone is linked to your virtual network.
 3. Verify the DNS zone group is configured on the private endpoint.
-4. If using custom DNS servers, ensure they forward to Azure DNS (`168.63.129.16`).
+4. If you use custom DNS servers, configure forwarding through a virtual network linked to the private DNS zone:
+   - An Azure-hosted DNS forwarder in that virtual network can forward queries to Azure DNS (`168.63.129.16`).
+   - On-premises DNS servers must forward queries to that Azure-hosted forwarder or an Azure DNS Private Resolver inbound endpoint in a zone-linked virtual network, not directly to `168.63.129.16`.
+
+   For configuration examples, see [Azure Private Endpoint DNS integration scenarios](/azure/private-link/private-endpoint-dns-integration#on-premises-workloads-using-a-dns-forwarder-without-azure-private-resolver).
 
 ## Next steps
 

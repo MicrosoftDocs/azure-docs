@@ -27,6 +27,8 @@ items:
           - name: Deployment planning
             href: deployment-plan/deployment-planning.md
             displayName: sizing, broker, MQTT, topology, memory, production
+          - name: Offline operation and recovery
+            href: deployment-plan/deployment-planning-offline-operation.md
           - name: Production deployment examples
             href: deploy-iot-ops/concept-production-examples.md
             displayName: benchmark, throughput, single-node, multi-node, scaling, performance
@@ -69,6 +71,9 @@ items:
           - name: Deploy to a production cluster
             href: deploy-iot-ops/howto-deploy-iot-operations.md
             displayName: Kubernetes, Arc-enable, secure settings
+          - name: Deploy using Azure CLI
+            href: deploy-iot-ops/howto-deploy-iot-operations-cli.md
+            displayName: Kubernetes, Arc-enable, init, create, schema registry, preview
           - name: Configure observability
             items:
               - name: Unified health status reporting
@@ -145,9 +150,15 @@ items:
               - name: Configure MCP authorization
                 href: manage-model-context-protocol/howto-configure-mcp-authorization.md
                 displayName: AI, authentication, policy, roles, service account token
+              - name: MCP tools overview
+                href: manage-model-context-protocol/overview-mcp-tools.md
+                displayName: AI, tools, broker metadata, MQTT, State Store, Edge Registry
               - name: Connect to MCP
                 href: manage-model-context-protocol/howto-connect-ai-agent.md
                 displayName: AI, agent, sample, Foundry Local, Helm, MQTT
+              - name: Query MQTT broker metadata
+                href: manage-model-context-protocol/howto-query-broker-metadata.md
+                displayName: AI, tools, MQTT, sessions, subscriptions, queue, retained topics
               - name: Expose MCP through Azure Relay
                 href: manage-model-context-protocol/howto-deploy-mcp-relay.md
                 displayName: AI, Relay, remote agent, API Management, Entra, Helm
@@ -165,6 +176,8 @@ items:
               - name: Deploy with private connectivity
                 href: manage-layered-network/howto-private-connectivity.md
                 displayName: Private Link, Arc Gateway, explicit proxy, private endpoints, storage, dataflow
+              - name: Configure network policies
+                href: manage-layered-network/howto-configure-network-policies.md
               - name: Troubleshoot private connectivity
                 href: manage-layered-network/howto-troubleshoot-private-connectivity.md
                 displayName: DNS, Private Endpoint, RBAC, SecretSync, Schema Registry, data flow, troubleshooting
@@ -208,6 +221,12 @@ items:
               - name: Configure OPC UA assets and devices
                 href: discover-manage-assets/howto-configure-opc-ua.md
                 displayName: operations, experience, device, data points, events, southbound
+              - name: Configure OPC UA WoT connectivity
+                href: discover-manage-assets/howto-configure-opc-ua-web-of-things-connectivity.md
+                displayName: Web of Things, WoT, Thing Description, TD, OPC 10100-1, mRPC, Modbus, southbound
+              - name: Configure declarative OPC UA WoT onboarding
+                href: discover-manage-assets/howto-configure-opc-ua-web-of-things-declarative-onboarding.md
+                displayName: Web of Things, WoT, Thing Description, TD, inline, declarative, materialize, reapplication, southbound
               - name: Configure OPC UA dataset heartbeats
                 href: discover-manage-assets/howto-configure-opc-ua-dataset-heartbeat.md
                 displayName: heartbeat, dataset heartbeat, watchdog, connector liveness, heartbeatDatasource, heartbeatInterval

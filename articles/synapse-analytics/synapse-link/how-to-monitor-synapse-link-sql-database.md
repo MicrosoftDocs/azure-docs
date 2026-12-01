@@ -1,8 +1,8 @@
 ---
 title: Monitor Azure Synapse Link for Azure SQL Database through Synapse Studio and Azure Monitor
 description: Learn how to monitor your Azure Synapse Link for Azure SQL Database link connections.
-author: shaween18
-ms.author: sbahadur
+author: rakrish75
+ms.author: rakrish
 ms.reviewer: imotiwala, yexu
 ms.service: azure-synapse-analytics
 ms.topic: how-to

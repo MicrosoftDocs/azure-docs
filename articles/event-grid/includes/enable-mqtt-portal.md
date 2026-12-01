@@ -1,11 +1,11 @@
 ---
  title: Enable MQTT broker for Event Grid namespace - portal
  description: This article shows you how to enable MQTT for an Event Grid namespace in the Azure portal.
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 06/25/2025
- ms.author: spelluru
+ ms.author: seshanmugam
 ms.custom: include file
 ---
 

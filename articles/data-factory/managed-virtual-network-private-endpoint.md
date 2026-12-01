@@ -1,8 +1,8 @@
 ---
 title: Managed virtual network and managed private endpoints
 description: Learn about managed virtual network and managed private endpoints in Azure Data Factory.
-ms.author: makromer
-author: kromerm
+ms.author: weetok
+author: dcstwh
 ms.subservice: integration-runtime
 ms.topic: concept-article
 ms.date: 07/29/2026

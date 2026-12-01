@@ -4,8 +4,8 @@ description: Resolve common issues that occur when you upgrade the Azure Site Re
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 # Customer intent: "As an IT administrator troubleshooting upgrade issues, I want to identify and resolve common errors during the Azure Site Recovery Provider upgrade so that I can ensure successful installation and maintain backup and disaster recovery capabilities."
 ---
 

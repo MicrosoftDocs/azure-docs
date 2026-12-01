@@ -6,8 +6,8 @@ ms.subservice: process-automation
 ms.date: 11/17/2025
 ms.topic: overview 
 ms.custom:
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Author graphical runbooks in Azure Automation

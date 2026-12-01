@@ -2,14 +2,14 @@
 title: Create a user account by using Azure AD B2C custom policy
 titleSuffix: Azure AD B2C
 description: Learn how to create and read user accounts in Azure AD B2C using custom policies. Store and retrieve user information from Microsoft Entra ID storage.
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: how-to
 ms.date: 03/21/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.reviewer: yoelh
 ms.subservice: b2c
 ms.custom:

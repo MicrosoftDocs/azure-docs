@@ -85,7 +85,7 @@ Use the following syntax to publish a Bicep file as a module to a private module
 ### [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-az bicep publish --file storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --documentationUri https://www.contoso.com/exampleregistry.html
+az bicep publish --file storage.bicep --target br:exampleregistry.azurecr.io/bicep/modules/storage:v1 --documentation-uri https://www.contoso.com/exampleregistry.html
 ```
 
 ### [Azure PowerShell](#tab/azure-powershell)

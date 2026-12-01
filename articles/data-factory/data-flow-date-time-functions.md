@@ -2,8 +2,8 @@
 title: Date and Time Functions in the Mapping Data Flow
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Learn about date and time functions in mapping data flow.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.subservice: data-flows
 ms.custom: synapse
 ms.topic: concept-article

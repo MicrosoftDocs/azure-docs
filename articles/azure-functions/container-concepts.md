@@ -4,7 +4,7 @@ description: Describes the options for and benefits of running your function cod
 ms.service: azure-functions
 ms.custom: build-2024, linux-related-content
 ms.topic: concept-article
-ms.date: 08/08/2026
+ms.date: 12/01/2026
 
 #CustomerIntent: As a developer, I want to understand the options that are available to me for hosting function apps in Linux containers so I can choose the best development and deployment options for containerized deployments of function code to Azure.
 ---
@@ -17,6 +17,8 @@ Functions also supports containerized function app deployments. In a containeriz
 
 [!INCLUDE [functions-linux-custom-container-note](../../includes/functions-linux-custom-container-note.md)]
 
+Flex Consumption also supports customer-provided container images for apps that need OS-level dependencies. Your image contains the application, one supported language worker, and its dependencies, while Azure supplies and operates the Functions host outside your image. This worker-only container model is different from the complete Function App containers described in this article. For more information, see [Use OS-level dependencies via containers with Azure Functions Flex Consumption](flex-consumption-os-level-dependencies.md).
+
 ## Container hosting options
 
 > [!TIP]
@@ -26,6 +28,7 @@ You have several options for hosting your containerized function apps in Azure:
 
 | Hosting option | Benefits |
 | --- | --- |  
+| **[Flex Consumption containers](flex-consumption-os-level-dependencies.md)** | Add OS-level dependencies to a Flex Consumption app while Azure continues to supply, operate, and patch the Functions host outside your container image. This option uses a worker-only container model rather than a complete Function App container. |
 | **[Azure Container Apps][Azure Container Apps v2] (Recommended)** | Azure Container Apps hosts and manages your function app containers natively by using the `Microsoft.App` resource provider. Run your functions in a fully managed, serverless Kubernetes-based environment with built-in support for open-source monitoring, mTLS, Dapr, and KEDA. Supports scale-to-zero, serverless pay-for-what-you-use billing, dedicated hardware, and GPUs via workload profiles. You benefit from the same Functions programming model and triggers while gaining the full feature set of Container Apps. _Recommended hosting option for containerized function apps in Azure._ |
 | **[Azure Container Apps][Azure Container Apps] (legacy)** | Azure Functions provides integrated support for deploying containerized function apps to a [Container Apps](../container-apps/overview.md) environment by using the `Microsoft.Web` resource provider. While currently supported, this option is planned for future deprecation. For new workloads, use the recommended Container Apps hosting option instead. |
 | **[Azure Functions]** | You can host your containerized function apps in Azure Functions by running the container in an [Elastic Premium](./functions-premium-plan.md) or an [App Service (Dedicated)](./dedicated-plan.md) plan. Premium plan hosting provides you with the benefits of dynamic scaling. You might want to use Dedicated plan hosting to take advantage of existing unused App Service plan resources. |  
@@ -70,6 +73,14 @@ The degree to which various features and behaviors of Azure Functions are suppor
 6. When the [minimum number of replicas](../container-apps/scale-app.md#scale-definition) is set to zero, the default timeout depends on the specific triggers used in the app.
 7. There's no maximum execution timeout duration enforced. However, the grace period given to a function execution is 60 minutes [during scale in](event-driven-scaling.md#scale-in-behaviors), and a grace period of 10 minutes is given during platform updates.
 8. Requires the App Service plan be set to [Always On](dedicated-plan.md#always-on). A grace period of 10 minutes is given during platform updates.
+
+## FIPS considerations
+
+Azure Functions Linux container images don't support FIPS 140. This applies across language stacks and hosting environments. There's currently no documented, supported procedure for adding a FIPS-validated cryptographic provider to these images.
+
+FIPS 140 validates cryptographic modules, not entire containers. The Functions host, language worker, and your application can each use cryptographic libraries. Enabling FIPS mode on the node or operating system running a container doesn't make the container's cryptography FIPS-compliant. Functions containers might fail to start or encounter cryptographic errors in environments with FIPS mode enabled.
+
+Turning off FIPS mode to start a container, or falling back to a nonvalidated cryptographic provider, doesn't make the container FIPS-compliant.
 
 ## Maintaining custom containers
 

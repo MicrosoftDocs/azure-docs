@@ -2,14 +2,14 @@
 title: Azure Communication Services direct routing domain validation
 description: Learn how to validate a domain for direct routing.
 services: azure-communication-services
-author: boris-bazilevskiy
+author: diberry
 
 ms.service: azure-communication-services
 ms.subservice: pstn
 ms.date: 05/23/2024
 ms.topic: how-to
 ms.custom: include file
-ms.author: nikuklic
+ms.author: diberry
 ---
 
 # Validate a domain for direct routing

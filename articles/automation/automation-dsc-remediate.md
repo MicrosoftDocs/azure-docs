@@ -7,8 +7,8 @@ ms.subservice: desired-state-config
 ms.custom: linux-related-content
 ms.topic: how-to
 ms.date: 11/17/2025
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Remediate noncompliant Azure Automation State Configuration servers

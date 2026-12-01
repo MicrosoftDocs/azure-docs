@@ -1,13 +1,13 @@
 ---
 title: Set up billing for Microsoft Customer Agreement - Azure
 description: Learn how to set up your billing account for a Microsoft Customer Agreement. See prerequisites for the setup and view other available resources.
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 03/31/2026
-ms.author: jkinma
+ms.author: diberry
 ms.custom:
 - sfi-image-nochange
 - sfi-ga-nochange

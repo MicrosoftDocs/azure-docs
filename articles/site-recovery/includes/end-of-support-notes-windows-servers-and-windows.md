@@ -2,8 +2,8 @@
 ms.assetid: 
 title: include file
 description: include file with notes on end of life information for Windows Servers and Windows.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2026
 ms.topic:  include
 ms.service: azure-site-recovery

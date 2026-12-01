@@ -1,12 +1,12 @@
 ---
 title: Backup Azure Elastic SAN volumes 
 description: Learn about snapshots for Azure Elastic SAN, including their best uses, how to create them, and how to use them to create new volumes or export to a managed disk.
-author: roygara
+author: normesta
 ms.service: azure-elastic-san
 ms.custom: devx-track-azurepowershell, devx-track-azurecli
 ms.topic: concept-article
 ms.date: 08/25/2026
-ms.author: rogarana
+ms.author: normesta
 # Customer intent: "As a cloud administrator, I want to create and manage snapshots of Azure Elastic SAN volumes, so that I can efficiently back up data and restore volumes as needed for development and testing without incurring extra costs."
 ---
 

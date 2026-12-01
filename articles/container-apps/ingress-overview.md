@@ -135,6 +135,9 @@ With TCP ingress enabled, your container app:
 In addition to the main HTTP/TCP port for your container apps, you might expose additional TCP ports to enable applications that accept TCP connections on multiple ports.
 
 > [!NOTE]
+> [Built-in authentication and authorization](authentication.md) (Easy Auth) only applies to the main HTTP ingress port and doesn't protect traffic on additional TCP ports. If traffic on additional ports requires authentication and authorization, handle it in your application.
+
+> [!NOTE]
 > To use this feature, you must have the container apps CLI extension. Run `az extension add -n containerapp` in order to install the latest version of the container apps CLI extension.
 
 The following apply to additional TCP ports:

@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Azure CSP billing issues with usage file pivot tables
 description: This article helps you troubleshoot Azure Cloud Solution Provider (CSP) billing issues using pivot tables created from your CSV usage files.
-author: jkinma39
-ms.author: jkinma
+author: diberry
+ms.author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing

@@ -1,11 +1,11 @@
 ---
 title: Data Protection Overview for Azure Files
 description: Learn how to protect your data in Azure Files. Understand the concepts and processes involved with backup and recovery of Azure file shares.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: overview
 ms.date: 07/25/2025
-ms.author: kendownie
+ms.author: normesta
 # Customer intent: "As a systems administrator, I want to implement data protection for Azure file shares, so that I can ensure recovery from accidental loss, protect against ransomware, and maintain business continuity."
 ---
 

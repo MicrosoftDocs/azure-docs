@@ -1,9 +1,9 @@
 ---
 title: Azure Notification Hubs iOS 13 updates | Microsoft Docs
 description: Learn about iOS 13 breaking changes in Azure Notification Hubs
-author: sethmanheim
+author: diberry
 
-ms.author: sethm
+ms.author: diberry
 ms.date: 10/16/2019
 ms.topic: article
 ms.service: azure-notification-hubs

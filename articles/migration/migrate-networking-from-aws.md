@@ -1,12 +1,13 @@
 ---
 title: Migrate Networking from Amazon Web Services (AWS) to Azure
 description: Learn about concepts, how-tos, and best practices for migrating networking services from Amazon Web Services (AWS) to Azure.
-author: mbender-ms
-ms.author: mbender
-ms.reviewer: rhackenberg, chkittel
+author: reginahack
+ms.author: rhackenberg
+ms.reviewer: rhackenberg
 ms.topic: concept-article
-ms.date: 10/28/2025
+ms.date: 12/01/2026
 ms.service: azure
+ms.subservice: azure-mig
 ms.collection:
  - migration
  - aws-to-azure
@@ -17,7 +18,7 @@ ms.custom: migration-hub
 
 The articles listed on this page outline scenarios for how to migrate networking services from Amazon Web Services (AWS) to Azure networking services.
 
-Networking services are foundational components of most enterprise workloads. The migration process moves these services while ensuring that they retain the same capabilities. Examples of networking services include virtual networks, load balancers, and firewalls that connect and protect critical data for various purposes. Whether it's to support custom applications, AI/ML training processes, business intelligence operations, or commercial off-the-shelf solutions, your networking infrastructure requires careful migration planning.
+Networking services are foundational components of most enterprise workloads. The migration process must account for differences between AWS and Azure services to meet your workload's required networking capabilities. Examples of networking services include virtual networks, load balancers, and firewalls that connect and protect critical data for various purposes. Whether it's to support custom applications, AI/ML training processes, business intelligence operations, or commercial off-the-shelf solutions, your networking infrastructure requires careful migration planning.
 
 ## Component comparison
 
@@ -32,9 +33,9 @@ Use the following migration guides as examples to help structure your migration 
 
 | Scenario | Key services | Description |
 |--|--|--|
-| [Connect AWS and Azure using a BGP-enabled VPN gateway](/azure/vpn-gateway/vpn-gateway-howto-aws-bgp) |  AWS virtual private gateway to Azure VPN gateway | Demonstrates how to set up a BGP-enabled connection between Azure and Amazon Web Services (AWS). |
+| [Connect AWS and Azure using a BGP-enabled VPN gateway](/azure/vpn-gateway/vpn-gateway-howto-aws-bgp) | AWS virtual private gateway and Azure VPN Gateway | Demonstrates how to set up a BGP-enabled VPN connection between AWS and Azure for workloads that require cross-cloud connectivity during migration. |
 | [Migrate Application Load Balancing from AWS to Azure](/azure/application-gateway/application-load-balancing-aws-to-azure-how-to) | AWS Application Load Balancer to Azure Application Gateway | Demonstrates how to migrate an AWS Application Load Balancer (ALB) to an Azure Application Gateway, including HTTP and HTTPS protocols. |
-| [Migrate Network Load Balancing from AWS to Azure](/azure/load-balancer/network-load-balancing-aws-to-azure-how-to) | AWS Network Load Balancer to Azure Standard Load Balancer | Demonstrates how to migrate an AWS Network Load balancer (NLB) to an Azure Load Balancer. |
+| [Migrate Network Load Balancing from AWS to Azure](/azure/load-balancer/network-load-balancing-aws-to-azure-how-to) | AWS Network Load Balancer to Azure Standard Load Balancer | Demonstrates how to migrate TCP and UDP workloads from an AWS Network Load Balancer (NLB) to a public Azure Standard Load Balancer. |
 | [Migrate Amazon API Gateway to Azure](/azure/api-management/migrate-amazon-api-gateway-to-api-management) | Amazon API Gateway to Azure API Management | Demonstrates how to migrate an Amazon API Gateway to Azure API Management, including APIs and API configurations. |
 
 ## Related workload components

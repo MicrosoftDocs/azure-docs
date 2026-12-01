@@ -1,13 +1,13 @@
 ---
 title: Overview of Azure Boost
 description: Learn more about how Azure Boost can Learn more about how Azure Boost can improve security and performance of your virtual machines.
-author: mattmcinnes
+author: diberry
 ms.service: azure-virtual-machines
 ms.topic: overview
 ms.custom:
   - ignite-2023
 ms.date: 03/18/2025
-ms.author: mattmcinnes
+ms.author: diberry
 ms.reviewer: mattmcinnes
 #Customer intent: I want to improve the security and performance of my Azure virtual machines
 # Customer intent: "As a cloud architect, I want to implement Azure Boost for my virtual machines, so that I can enhance their performance and security while optimizing resource usage."

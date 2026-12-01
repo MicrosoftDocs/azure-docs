@@ -2,8 +2,8 @@
 
 title: Send APNS VOIP notifications with Azure Notification Hubs
 description: Learn how to send APNS VOIP notifications through Azure Notification Hubs (not officially supported).
-author: sethmanheim
-ms.author: sethm
+author: diberry
+ms.author: diberry
 ms.date: 3/23/2020
 ms.topic: how-to
 ms.service: azure-notification-hubs

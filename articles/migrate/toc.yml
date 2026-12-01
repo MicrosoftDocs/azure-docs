@@ -1,11 +1,11 @@
 items:
-- name: Azure Migrate Documentation
+- name: Azure Catalyst Documentation
   href: index.yml
 - name: Overview
   items:
-  - name: What is Azure Migrate?
+  - name: What is Azure Catalyst?
     href: migrate-services-overview.md
-  - name: What is Azure Copilot Migration Agent?
+  - name: What is Azure Catalyst Agent?
     href: azure-copilot-migration-agent.md
   - name: What's new
     href: whats-new.md
@@ -111,14 +111,18 @@ items:
       href: how-to-manage-arc-resource-sync.md
     - name: Collect additional data about Arc enabled servers
       href: how-to-enable-additional-data-collection-for-arc-servers.md
-    - name: Azure Migrate VM Extension for Arc-enabled servers
+    - name: Azure Catalyst Collector VM extension for Arc-enabled servers
       href: migrate-virtual-machine-extension-reference.md
   - name: Discover using inventory import
     items:
+    - name: Inventory exports import (preview)
+      href: how-to-import-inventory-exports-file-import.md
     - name: CSV import
       href: tutorial-discover-import.md
     - name: RVTools import
       href: tutorial-import-vmware-using-rvtools-xlsx.md
+  - name: Discover Oracle databases (preview)
+    href: how-to-discover-oracle.md
 - name: Explore inventory
   items:
   - name: Discovered metadata
@@ -127,7 +131,7 @@ items:
     href: how-to-review-discovered-inventory.md
   - name: Insights
     href: insights-overview.md
-  - name: Tags in Azure Migrate
+  - name: Tags in Azure Catalyst
     href: resource-tagging.md
   - name: Create and manage tags
     href: how-to-create-manage-tags.md
@@ -245,6 +249,16 @@ items:
       href: wave-plan-overview.md
     - name: Configure a wave plan
       href: how-to-configure-wave-plan.md
+  - name: Oracle databases (preview)
+    items:
+    - name: Oracle migration overview
+      href: concepts-oracle-migration.md
+    - name: Create an Oracle assessment
+      href: tutorial-assess-oracle.md
+    - name: Review an Oracle assessment
+      href: tutorial-review-oracle-report.md
+    - name: Assessment rules for Oracle
+      href: assessment-rules-for-oracle.md
 - name: Execute migrations
   items:
   - name: Overview of migration execution
@@ -273,10 +287,10 @@ items:
         href: tutorial-migrate-vmware.md
       - name: Agent-based migration using portal
         href: tutorial-migrate-vmware-agent.md
-      - name: Redeploy servers using IaC
-        href: server-redeploy.md
   - name: Generate and deploy a platform landing zone
     href: platform-landing-zone.md
+  - name: Redeploy servers to Azure VMs with scoped data copy
+    href: server-redeploy.md
   - name: Support Matrix
     items:
     - name: Overview of server migration methods
@@ -347,7 +361,7 @@ items:
     href: discover-and-assess-using-private-endpoints.md
   - name: Migrate servers to Azure using Private Link
     href: migrate-servers-to-azure-using-private-link.md
-  - name: Simplified experience for Azure migrate
+  - name: Simplified experience for Azure Catalyst
     href: simplified-experience-for-azure-migrate.md
   - name: Discovery
     items:
@@ -395,7 +409,7 @@ items:
       href: how-to-upgrade-windows.md
     - name: Automate agent-based migrations using REST API
       href: how-to-automate-vmware-to-azure-migration-rest-api.md
-    - name: Migrate to Trusted Launch or Confidential Virtual Machines with Azure Migrate
+    - name: Migrate to Trusted Launch or Confidential Virtual Machines with Azure Catalyst
       href: migrate-to-trusted-launch-virtual-machines-with-azure-migrate.md
     - name: Scale migration
       items:
@@ -419,17 +433,17 @@ items:
     href: how-to-plan-analyze-migration-with-agent.md
 - name: Troubleshoot
   items:
-  - name: Azure Migrate project
+  - name: Azure Catalyst project
     items:
-    - name: Troubleshoot Azure Migrate projects
+    - name: Troubleshoot Azure Catalyst projects
       href: troubleshoot-project.md
-    - name: Azure Migrate in unsupported regions
+    - name: Azure Catalyst in unsupported regions
       href: azure-migrate-unsupported-regions.md
-    - name: Troubleshoot Azure Migrate
+    - name: Troubleshoot Azure Catalyst
       href: troubleshoot-general.md
   - name: Appliance configuration
     items:
-    - name: Troubleshoot Azure Migrate appliance
+    - name: Troubleshoot Azure Catalyst appliance
       href: troubleshoot-appliance.md
     - name: Troubleshoot with appliance diagnostics
       href: troubleshoot-appliance-diagnostic.md
@@ -467,7 +481,7 @@ items:
     href: resources-faq.md
   - name: RVTools XLSX import
     href: common-questions-import.md
-  - name: Azure Migrate appliance
+  - name: Azure Catalyst appliance
     href: common-questions-appliance.md
   - name: Discovery and dependency analysis
     href: common-questions-discovery-dependency-analysis.md
@@ -477,11 +491,13 @@ items:
     href: common-questions-discovery-assessment.md
   - name: Business case
     href: common-questions-business-case.md
+  - name: Oracle (preview)
+    href: common-questions-oracle.md
   - name: Wave planning
     href: common-questions-wave-planning.md
   - name: Migration and modernization tool
     href: common-questions-server-migration.md
-  - name: Responsible AI FAQ for Azure Copilot Migration Agent
+  - name: Responsible AI FAQ for Azure Catalyst agent
     href: common-questions-azure-copilot-migration-agent.md
 - name: Reference
   items:
@@ -514,8 +530,8 @@ items:
     href: /answers/topics/azure-migrate.html
   - name: Blog
     href: https://azure.microsoft.com/blog/product/azure-migrate/
-  - name: Azure Migrate
-    href: https://azure.microsoft.com/products/azure-migrate
+  - name: Azure Catalyst
+    href: https://go.microsoft.com/fwlink/?LinkId=2387766
   - name: Azure Roadmap
     href: https://azure.microsoft.com/updates/
   - name: Create an AVS assessment

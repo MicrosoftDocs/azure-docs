@@ -1,11 +1,11 @@
 ---
 title: Customize networking configurations for a failover VM  | Microsoft Docs
 description: Provides an overview of customize networking configurations for a failover VM in the replication of Azure VMs using Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 08/18/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.custom:
   - engagement-fy23
   - sfi-image-nochange

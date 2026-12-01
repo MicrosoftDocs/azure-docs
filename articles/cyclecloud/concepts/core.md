@@ -1,11 +1,11 @@
 ---
 title: CycleCloud Architecture Concepts
 description: Learn the core concepts of Azure CycleCloud, including clusters, nodes, schedulers, and how HPC resources fit together.
-author: jermth
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: concept-article
 ms.update-cycle: 1095-days
-ms.author: jechia
+ms.author: mattmcinnes
 ---
 
 # CycleCloud: Core concepts

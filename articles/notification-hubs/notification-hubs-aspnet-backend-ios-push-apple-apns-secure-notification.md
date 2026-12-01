@@ -1,7 +1,7 @@
 ---
 title: Azure Notification Hubs Secure Push for iOS
 description: Learn how to send secure push notifications to an iOS app from Azure. Code samples written in Objective-C and C#.
-author: sethmanheim
+author: diberry
 manager: lizross
 services: notification-hubs
 
@@ -10,7 +10,7 @@ ms.tgt_pltfrm: ios
 ms.devlang: objective-c
 ms.topic: article
 ms.date: 08/17/2020
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ---

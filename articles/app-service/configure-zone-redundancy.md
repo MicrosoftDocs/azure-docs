@@ -4,8 +4,8 @@ description: Learn how to configure an App Service plan for zone redundancy, see
 ms.topic: how-to
 ms.service: azure-app-service
 ms.date: 08/24/2026
-author: anaharris
-ms.author: anaharris
+author: btardif
+ms.author: byvinyal
 
 ---
 # Configure App Service plans for zone redundancy

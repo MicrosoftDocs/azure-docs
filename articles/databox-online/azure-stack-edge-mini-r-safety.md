@@ -2,12 +2,12 @@
 title: Azure Stack Edge Mini R safety guide | Microsoft Docs
 description: Describes safety conventions, guidelines, considerations, and explains how to safely install and operate your Azure Stack Edge Mini R device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: concept-article
 ms.date: 03/24/2025
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Azure Stack Edge Mini R safety instructions

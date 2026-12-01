@@ -7,8 +7,8 @@ ms.custom: devx-track-python
 ms.date: 11/17/2025
 ms.topic: how-to 
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Manage credentials in Azure Automation

@@ -1,11 +1,11 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.custom:
   - build-2024
 ms.topic: include
 ms.date: 05/19/2026
-ms.author: patricka
+ms.author: diberry
 ---
 
 ## Supported model APIs

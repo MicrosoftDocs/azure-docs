@@ -1,11 +1,11 @@
 ---
 title: Cluster Template Reference - Environment
 description: Environment reference for cluster templates for use with Azure CycleCloud
-author: adriankjohnson
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: reference
 ms.update-cycle: 3650-days
-ms.author: adjohnso
+ms.author: mattmcinnes
 ms.service: azure-cyclecloud
 ms.custom: compute-evergreen
 ---

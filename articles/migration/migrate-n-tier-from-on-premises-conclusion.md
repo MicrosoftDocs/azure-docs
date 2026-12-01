@@ -7,6 +7,7 @@ ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub
 ms.service: azure
+ms.subservice: azure-mig
 ms.collection:
   - migration
   - on-prem-to-azure
@@ -40,4 +41,4 @@ Migration requires effort, coordination, and cooperation across teams. After you
 
 ## Related content
 
-- [Azure Migrate documentation](/azure/migrate/)
+- [Azure Catalyst documentation](/azure/migrate/)

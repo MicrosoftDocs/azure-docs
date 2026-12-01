@@ -2,11 +2,11 @@
 title: VMware VM Multitenant Disaster Recovery with Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: Provides an overview of Azure Site Recovery support for VMware disaster recovery to Azure in a multitenant environment Cloud Solution Provider program.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 09/21/2026
-ms.author: v-gajeronika
+ms.author: diberry
 
 # Customer intent: "As a cloud service provider, I want to implement multitenant disaster recovery for VMware VMs to Azure so that I can ensure tenant isolation and efficient resource management while providing reliable failover and failback support."
 ---

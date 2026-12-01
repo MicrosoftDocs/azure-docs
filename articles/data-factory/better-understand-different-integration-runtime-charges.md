@@ -1,8 +1,8 @@
 ---
 title: Examples for better understanding pricing model under different integration runtime types
 description: Learn about pricing model under different integration runtime types from some examples.
-ms.author: makromer
-author: kromerm
+ms.author: weetok
+author: dcstwh
 ms.subservice: integration-runtime
 ms.topic: concept-article
 ms.date: 01/05/2024

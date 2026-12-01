@@ -73,7 +73,7 @@ The target flexible server or elastic cluster must meet all of the following cri
 
 - The server or cluster must be empty.
 - The server or cluster must not be on the Burstable compute tier.
-- The target server or cluster must use the same PostgreSQL major version as the source server when the backup was taken.The restore fails if the versions don't match.
+- The target server or cluster must use the same PostgreSQL major version as the source server when the backup was taken. The restore fails if the versions don't match.
 - The target server or cluster must have the same disk size as the source server. The restore fails if the target disk size is less than the source disk size, even though the recovery point requires lesser space on the target disk.
 - The server or cluster must not have high availability configured.
 - The server or cluster must not have a geo-replica configured, and it must not itself be a geo-replica.

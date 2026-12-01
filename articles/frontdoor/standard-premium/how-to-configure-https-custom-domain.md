@@ -2,11 +2,11 @@
 title: Configure HTTPS for your custom domain
 titleSuffix: Azure Front Door
 description: In this article, you learn how to configure HTTPS on an Azure Front Door custom domain using the Azure portal.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: how-to
-ms.date: 10/19/2026
+ms.date: 11/20/2026
 ms.custom: sfi-image-nochange
 
 #Customer intent: As a website owner, I want to add a custom domain to my Azure Front Door configuration so that my users can use my custom domain to access my content.
@@ -76,10 +76,15 @@ You can also choose to use your own TLS certificate. Your TLS certificate must m
 
 Create a separate Azure Key Vault instance in which you store your Azure Front Door TLS certificates. For more information, see [Create a Key Vault instance](/azure/key-vault/general/quick-create-portal). If you already have a certificate, you can upload it to your new Key Vault instance. Otherwise, you can create a new certificate through Key Vault from one of the certificate authority (CA) partners.
 
+For a cross-signed certificate, include the server certificate and its private key, all required intermediate CA certificates, and the cross-signed CA certificate needed for the intended trust path in the PFX. You can omit the self-signed root certificate when that root is already in Front Door's validator trust store. Review [cross-signed certificate chains](../domain.md#cross-signed-certificate-chains) before importing the certificate.
+
 Currently, two methods authenticate Azure Front Door to access your Key Vault:
 
 - **Managed identity**: Azure Front Door uses a managed identity to authenticate to your Key Vault. Use this method because it's more secure and doesn't require you to manage credentials. For more information, see [Use managed identities in Azure Front Door](../managed-identity.md). If you're using this method, see [Select the certificate for Azure Front Door to deploy](#select-the-certificate-for-azure-front-door-to-deploy).
 - **App registration**: Azure Front Door uses an app registration to authenticate to your Key Vault. This method is being deprecated and will be retired in the future. For more information, see [Use app registration in Azure Front Door](#register-azure-front-door).
+
+> [!IMPORTANT]
+> App registration (service principal) access to Azure Key Vault retires on September 30, 2027. New certificates already require a managed identity. If existing certificates on your profile use an app registration, enable a managed identity and grant it access to your key vault before September 30, 2027, to avoid certificate rotation failures.
 
 > [!WARNING]
 > - Azure Front Door currently only supports Key Vault in the same subscription. Selecting Key Vault under a different subscription results in a failure.

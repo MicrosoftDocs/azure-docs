@@ -1,11 +1,11 @@
 ---
 title: 'QuickStart: Create and configure Azure DDoS Network Protection using Terraform'
 description: In this article, you create and configure Azure DDoS Network Protection using Terraform
-author: TomArcherMsft
+author: amirdahan72
 ms.service: azure-ddos-protection
 ms.topic: quickstart
 ms.custom: devx-track-terraform
-ms.author: tarcher
+ms.author: amirdahan
 ms.date: 03/17/2026
 content_well_notification: 
   - AI-contribution

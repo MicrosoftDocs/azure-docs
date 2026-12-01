@@ -2,12 +2,12 @@
 title: Tutorial to provision Azure Data Box Gateway in VMware | Microsoft Docs
 description: Second tutorial to deploy Azure Data Box Gateway involves provisioning a virtual device in VMware.
 services: databox
-author: stevenmatthew
+author: Bapic
 
 ms.service: azure-data-box-gateway
 ms.topic: tutorial
 ms.date: 12/20/2023
-ms.author: shaas
+ms.author: bchakra
 ms.custom: sfi-image-nochange
 #Customer intent: As an IT admin, I need to understand how to provision a virtual device for Data Box Gateway in VMware so I can use it to transfer data to Azure. 
 #Initial doc score: 72 

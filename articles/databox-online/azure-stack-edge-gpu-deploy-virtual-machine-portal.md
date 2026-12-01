@@ -2,12 +2,12 @@
 title: Deploy VMs on your Azure Stack Edge Pro GPU via the Azure portal
 description: Learn how to create and manage VMs on your Azure Stack Edge Pro GPU via the Azure portal.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 06/12/2025
-ms.author: sipastak
+ms.author: scompton
 ms.custom:
   - linux-related-content
   - sfi-image-nochange

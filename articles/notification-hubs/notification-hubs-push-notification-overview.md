@@ -1,13 +1,13 @@
 ---
 title: What is Azure Notification Hubs?
 description: Learn how to add push notification capabilities with Azure Notification Hubs.
-author: sethmanheim
+author: diberry
 services: notification-hubs
 ms.service: azure-notification-hubs
 ms.tgt_pltfrm: multiple
 ms.topic: overview
 ms.date: 05/01/2025
-ms.author: sethm
+ms.author: diberry
 
 ---
 

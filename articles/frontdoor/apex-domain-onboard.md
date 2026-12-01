@@ -1,8 +1,8 @@
 ---
 title: Onboard a Root or Apex Domain to Azure Front Door
 description: Learn how to onboard a root or apex domain to an Azure Front Door Standard or Premium profile by using the Azure portal.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: how-to
 ms.date: 07/30/2026

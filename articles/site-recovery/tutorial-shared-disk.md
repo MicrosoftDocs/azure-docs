@@ -4,8 +4,8 @@ description: This article describes how to enable replication, failover, and fai
 ms.topic: concept-article
 ms.service: azure-site-recovery
 ms.date: 08/10/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 ms.custom:
   - build-2025
 # Customer intent: As a system administrator, I want to configure disaster recovery for Azure virtual machines using shared disks, so that I can ensure cluster consistency and enable efficient failover and failback processes during outages.

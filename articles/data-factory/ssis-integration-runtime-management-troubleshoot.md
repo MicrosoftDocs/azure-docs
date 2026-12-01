@@ -3,8 +3,8 @@ title: Troubleshoot SSIS Integration Runtime management
 description: "This article provides troubleshooting guidance for management issues of SSIS Integration Runtime (SSIS IR)"
 ms.subservice: integration-services
 ms.topic: troubleshooting-general
-author: whhender
-ms.author: whhender
+author: dcstwh
+ms.author: weetok
 ms.reviewer: chugugrace
 ms.date: 05/15/2024
 ---
