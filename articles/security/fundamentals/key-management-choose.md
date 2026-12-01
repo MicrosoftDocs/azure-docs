@@ -77,6 +77,9 @@ Use the following table to compare all the solutions side by side. Answer each q
 | Do you need **customer control of root of trust**? | No | No | Yes | Yes | Yes | Yes |
 | What is your **budget**? | $ | $$ | $$$ | $$$ | $$$$ | N/A (free during preview) |
 
+> [!NOTE]
+> † For Azure Key Vault Premium, FIPS 140-3 Level 3, PCI DSS, and PCI 3DS apply to keys created on HSM Platform 2. Keys created on the older HSM Platform 1 are FIPS 140-2 Level 2. For details, see [About keys](/azure/key-vault/keys/about-keys#compliance).
+
 ## Common key management solution uses by industry segments
 
 The following table lists common key management solutions by industry segment.
@@ -92,8 +95,6 @@ The following table lists common key management solutions by industry segment.
 
 > [!NOTE]
 > \* Azure Key Vault Premium allows the creation of both software-protected and HSM-protected keys. If you use Azure Key Vault Premium, verify that the key you create is HSM-protected.
->
-> † For Azure Key Vault Premium, FIPS 140-3 Level 3, PCI DSS, and PCI 3DS apply to keys created on HSM Platform 2. Keys created on the older HSM Platform 1 are FIPS 140-2 Level 2. For details, see [About keys](/azure/key-vault/keys/about-keys#compliance).
 >
 > ‡ Azure Key Vault Managed HSM stores cryptographic keys only. Unlike Key Vault vaults, it doesn't support secrets or certificates.
 
