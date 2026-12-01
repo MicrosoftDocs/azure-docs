@@ -121,6 +121,8 @@ items:
       href: tutorial-discover-import.md
     - name: RVTools import
       href: tutorial-import-vmware-using-rvtools-xlsx.md
+  - name: Discover Oracle databases (preview)
+    href: how-to-discover-oracle.md
 - name: Explore inventory
   items:
   - name: Discovered metadata
@@ -247,6 +249,16 @@ items:
       href: wave-plan-overview.md
     - name: Configure a wave plan
       href: how-to-configure-wave-plan.md
+  - name: Oracle databases (preview)
+    items:
+    - name: Oracle migration overview
+      href: concepts-oracle-migration.md
+    - name: Create an Oracle assessment
+      href: tutorial-assess-oracle.md
+    - name: Review an Oracle assessment
+      href: tutorial-review-oracle-report.md
+    - name: Assessment rules for Oracle
+      href: assessment-rules-for-oracle.md
 - name: Execute migrations
   items:
   - name: Overview of migration execution
@@ -479,6 +491,8 @@ items:
     href: common-questions-discovery-assessment.md
   - name: Business case
     href: common-questions-business-case.md
+  - name: Oracle (preview)
+    href: common-questions-oracle.md
   - name: Wave planning
     href: common-questions-wave-planning.md
   - name: Migration and modernization tool
