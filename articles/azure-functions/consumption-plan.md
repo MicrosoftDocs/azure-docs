@@ -1,7 +1,7 @@
 ---
 title: Azure Functions Consumption plan hosting (legacy)
 description: Learn about Azure Functions Consumption plan hosting, a legacy serverless hosting option. We recommend the Flex Consumption plan for new serverless function apps.
-ms.date: 11/10/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 ms.custom:
   - build-2024
@@ -41,6 +41,21 @@ If your app performs file operations, follow these steps to ensure it doesn't wr
 > The Linux Consumption plan retires on September 30, 2028. Migrate to the Flex Consumption plan to continue receiving new features. See [Migrate Consumption plan apps to Flex Consumption in Azure Functions](migration/migrate-plan-consumption-to-flex.md).
 >
 > Flex Consumption apps also [run from a read-only deployment package](deployment-zip-push.md?pivots=flex-consumption-plan#run-functions-from-the-deployment-package). Migration doesn't make `/home/site/wwwroot` writable, so these file operation changes also apply when preparing your app for migration.
+
+## PowerShell managed dependencies on Linux Consumption
+
+[Managed dependencies](functions-reference-powershell.md#managed-dependencies-feature) is no longer supported for PowerShell apps hosted on the Linux Consumption plan. Apps that rely on a `requirements.psd1` file to automatically download and update modules from the PowerShell Gallery might fail to load those modules, which can cause startup or execution errors.
+
+### Required action
+
+If your PowerShell app uses managed dependencies, [include the modules in your app content](functions-reference-powershell.md#including-modules-in-app-content) instead:
+
+1. **Identify the modules your app uses.** Review the entries in `requirements.psd1` and any `Import-Module` statements in `profile.ps1` and your functions.
+1. **Save the modules to the `Modules` folder.** Use `Save-Module` or `Save-PSResource` to download the specific module versions your app needs to a `Modules` folder at the root of your project.
+1. **Deploy the modules with your app.** Make sure your source control and build process don't exclude the `Modules` folder.
+1. **Validate your changes.** Test application startup and representative function executions in Azure. Review startup and execution errors by using [Application Insights monitoring](functions-monitoring.md).
+
+Flex Consumption also [doesn't support managed dependencies](flex-consumption-plan.md#considerations), so migrating to Flex Consumption doesn't remove the need to include modules in your app content.
 
 ## Billing
 
