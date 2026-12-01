@@ -6,7 +6,7 @@ services: security
 author: msmbaldwin
 ms.service: security
 ms.topic: article
-ms.date: 11/09/2026
+ms.date: 11/30/2026
 ms.author: mbaldwin
 ai-usage: ai-assisted
 ---
@@ -34,7 +34,7 @@ It also refers to these various key management use cases:
 - Azure IaaS, PaaS, and SaaS models typically enable _encryption at rest_. Applications such as Microsoft 365; Microsoft Purview Information Protection; platform services that use the cloud for storage, analytics, and service bus functionality; and infrastructure services that host and deploy operating systems and applications in the cloud use encryption at rest. Azure Storage and Microsoft Entra use _customer-managed keys for encryption at rest_. For the highest security, use HSM-backed, 3072-bit or 4096-bit RSA keys. For customer-managed key scenarios, use Azure Key Vault Premium as the recommended minimum. Use Azure Key Vault Managed HSM for key sovereignty. If regulatory or contractual requirements mandate that key encryption keys (KEKs) physically reside outside Microsoft infrastructure, Managed HSM external key management can delegate wrap and unwrap operations to a customer-run external key management (EKM) Proxy in front of a customer-owned, customer-operated HSM outside Azure. Use external key management only when physical key control outside Microsoft infrastructure is mandatory. External key management supports wrap and unwrap only, and the Managed HSM service-level agreement (SLA) doesn't cover it. For more information about encryption at rest, see [Azure Data Encryption at Rest](encryption-atrest.md).
 - Azure Key Vault Managed HSM and Azure Cloud HSM support _SSL/TLS offload_. Azure Cloud HSM supports traditional SSL/TLS offloading with Apache, NGINX, and F5 BIG-IP running in Azure Virtual Machines. Azure Key Vault Managed HSM provides high availability and security for Keyless TLS with F5 and NGINX.
 - _Lift and shift_ refers to scenarios where you migrate an on-premises PKCS#11 application to Azure Virtual Machines and run software such as Oracle transparent data encryption (TDE) in Azure Virtual Machines. Azure Payment HSM and Azure Payment HSM v2 (preview) support lift and shift that requires payment PIN processing. Azure Cloud HSM supports all other scenarios. Full native PKCS#11, JCA/JCE, and CNG/KSP support is available only with Azure Cloud HSM. Azure Key Vault Managed HSM offers [limited PKCS#11 support](/azure/key-vault/managed-hsm/tls-offload-library) for TLS offload scenarios with F5 and NGINX.
-- _Payment PIN processing_ includes allowing card and mobile payment authorization and 3D-Secure authentication; PIN generation, management, and validation; payment credential issuing for cards, wearables, and connected devices; securing keys and authentication data; and sensitive data protection for point-to-point encryption, security tokenization, and EMV payment tokenization. This also includes certifications such as PCI DSS, PCI 3DS, and PCI PIN. Only Azure Payment HSM and Azure Payment HSM v2 (preview) support these certifications.
+- _Payment PIN processing_ includes allowing card and mobile payment authorization and 3D-Secure authentication; PIN generation, management, and validation; payment credential issuing for cards, wearables, and connected devices; securing keys and authentication data; and sensitive data protection for point-to-point encryption, security tokenization, and EMV payment tokenization. This also includes certifications such as PCI DSS, PCI 3DS, and PCI PIN. Only Azure Payment HSM and Azure Payment HSM v2 (preview) support all these certifications.
 
 :::image type="content" source="./media/choosing-key-management-solutions/key-management-product-flow-chart.png" alt-text="Flowchart for choosing the right Azure key management solution based on requirements and use cases." lightbox="./media/choosing-key-management-solutions/key-management-product-flow-chart.png":::
 
@@ -67,7 +67,7 @@ Use the following table to compare all the solutions side by side. Answer each q
 
 |  | **Azure Key Vault Standard** | **Azure Key Vault Premium** | **Azure Key Vault Managed HSM** | **Azure Cloud HSM** | **Azure Payment HSM** | Azure Payment HSM v2 (preview) |
 | --- | --- | --- | --- | --- | --- | --- |
-| What level of **compliance** do you need? | FIPS 140-2 Level 1 | FIPS 140-3 Level 3† | FIPS 140-3 Level 3, PCI DSS, PCI 3DS | FIPS 140-3 Level 3 | FIPS 140-2 Level 3, PCI HSM v3, PCI PTS HSM v3, PCI DSS, PCI 3DS, PCI PIN | FIPS 140-3 Level 3, PCI DSS, PCI 3DS, PCI PIN |
+| What level of **compliance** do you need? | FIPS 140-2 Level 1 | FIPS 140-3 Level 3†, PCI DSS†, PCI 3DS† | FIPS 140-3 Level 3, PCI DSS, PCI 3DS | FIPS 140-3 Level 3 | FIPS 140-2 Level 3, PCI HSM v3, PCI PTS HSM v3, PCI DSS, PCI 3DS, PCI PIN | FIPS 140-3 Level 3, PCI DSS, PCI 3DS, PCI PIN |
 | Do you need **key sovereignty**? | No | No | Yes | Yes | Yes | Yes |
 | Do you need **single tenancy**? | No | No | Yes | Yes | Yes | Yes |
 | What are your **use cases**? | Encryption at rest, customer-managed keys, custom applications | Encryption at rest, customer-managed keys, custom applications | Encryption at rest, SSL/TLS offload, customer-managed keys, external key management (wrap/unwrap only), custom applications | Lift and shift, PKCS#11, SSL/TLS offload, TDE, code signing | Payment PIN processing, custom applications | Payment PIN processing, custom applications |
@@ -76,6 +76,11 @@ Use the following table to compare all the solutions side by side. Answer each q
 | Do you need **dedicated capacity**? | No | No | Yes | Yes | Yes | Yes |
 | Do you need **customer control of root of trust**? | No | No | Yes | Yes | Yes | Yes |
 | What is your **budget**? | $ | $$ | $$$ | $$$ | $$$$ | N/A (free during preview) |
+
+> [!NOTE]
+> † For Azure Key Vault Premium, FIPS 140-3 Level 3, PCI DSS, and PCI 3DS apply to keys created on HSM Platform 2. Keys created on the older HSM Platform 1 are FIPS 140-2 Level 2. For details about FIPS compliance, see [About keys](/azure/key-vault/keys/about-keys#compliance).
+>
+> ‡ Azure Key Vault Managed HSM stores cryptographic keys only. Unlike Key Vault vaults, it doesn't support secrets or certificates.
 
 ## Common key management solution uses by industry segments
 
@@ -92,10 +97,6 @@ The following table lists common key management solutions by industry segment.
 
 > [!NOTE]
 > \* Azure Key Vault Premium allows the creation of both software-protected and HSM-protected keys. If you use Azure Key Vault Premium, verify that the key you create is HSM-protected.
->
-> † Azure Key Vault Premium keys created on HSM Platform 2 are FIPS 140-3 Level 3. Keys created on the older HSM Platform 1 are FIPS 140-2 Level 2. For details, see [About keys](/azure/key-vault/keys/about-keys#compliance).
->
-> ‡ Azure Key Vault Managed HSM stores cryptographic keys only. Unlike Key Vault vaults, it doesn't support secrets or certificates.
 
 For detailed information about each Azure key management solution, including technical specifications and use cases, see [Key management in Azure](key-management.md).
 
