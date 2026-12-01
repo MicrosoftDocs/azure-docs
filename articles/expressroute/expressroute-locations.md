@@ -228,7 +228,7 @@ The following table shows locations by service provider. If you want to view ava
 
 |Service provider | Microsoft Azure | Microsoft 365  | Locations |
 | --- | --- | --- | --- |
-| **[`Tata Communications`](https://www.tatacommunications.com/solutions/network/cloud-ready-networks/)** | &check; | &check; | Amsterdam<br/>Amsterdam Metro<br/>Chennai<br/>Chicago<br/>Frankfurt2<br/>Hong Kong SAR<br/>Hyderabad Metro<br/>Kuala Lumpur<br/>London<br/>London2<br/>Mumbai<br/>Paris2<br/>Pune<br/>Sao Paulo<br/>Silicon Valley<br/>Singapore<br/>Singapore2<br/>Stockholm<br/>Tokyo<br/>Tokyo Metro<br/>Toronto<br/>Washington DC<br/>Zurich2 |
+| **[`Tata Communications`](https://www.tatacommunications.com/solutions/network/cloud-ready-networks/)** | &check; | &check; | Amsterdam<br/>Amsterdam Metro<br/>Chennai<br/>Chicago<br/>Frankfurt2<br/>Hong Kong SAR<br/>Hyderabad Metro<br/>Kuala Lumpur<br/>London<br/>London2<br/>Mumbai<br/>Paris2<br/>Pune<br/>Sao Paulo<br/>Silicon Valley<br/>Singapore<br/>Singapore2<br/>Stockholm<br/>Tokyo<br/>Toronto<br/>Washington DC<br/>Zurich2 |
 | **`Telecom Italia Sparkle`**| &check; | &check; | Amsterdam<br/>Milan<br/>Milan Metro |
 | **[`Telefonica`](https://www.telefonica.com/es/)** | &check; | &check; | Amsterdam<br/>Dallas<br/>Frankfurt2<br/>Hong Kong SAR<br/>London<br/>Madrid<br/>Madrid Metro<br/>Sao Paulo<br/>Singapore<br/>Washington DC |
 | **[`Telehouse - KDDI`](https://www.telehouse.net/solutions/cloud-services/cloud-link)** | &check; | &check; | London<br/>London2<br/>Singapore2 |
@@ -260,6 +260,7 @@ The following table shows locations by service provider. If you want to view ava
 | **`Zayo DynamicLink`** | &check; | &check; | Chicago Metro<br/>Dallas Metro<br/>Montreal<br/>Silicon Valley Metro<br/>Toronto Metro<br/>Washington DC Metro |
 | **[`Zenlayer`](https://www.zenlayer.com/)** | &check; | &check; | Frankfurt<br/>Frankfurt2<br/>Hong Kong SAR<br/>Hong Kong2<br/>Jakarta<br/>Jakarta2<br/>Kuala Lumpur<br/>Kuala Lumpur2<br/>Mumbai<br/>Seattle<br/>Silicon Valley<br/>Singapore<br/>Singapore2<br/>Tokyo<br/>Tokyo2<br/>Washington DC<br/>Washington DC2 |
 | **[`Ziply Fiber`](https://www.ziplyfiber.com/)** | &check; | &check; | Portland<br/>Quincy |
+
 ---
 
 ### National cloud environment
