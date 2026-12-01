@@ -1,7 +1,7 @@
 ---
 title: Onboard an SAP system as WVI (Preview) - Azure Workload Center for SAP
 description: Learn how to onboard an SAP system as a Workload Virtual Instance using API-based discovery, Azure Resource Graph queries, or manual mapping.
-ms.date: 11/06/2026
+ms.date: 11/27/2026
 ms.topic: how-to
 ms.service: sap-on-azure
 ms.subservice: center-sap-solutions
@@ -29,7 +29,7 @@ The discovery methods available during onboarding depend on the architecture and
 
 ## Prerequisites
 
-Before you begin, ensure that:
+Before you begin, complete the [preview access, resource provider registration, and permissions prerequisites](get-started-prerequisites-permissions.md). Then ensure that:
 
 - You have access to the Azure subscription and resource group where you want to create the SAP workload representation.
 

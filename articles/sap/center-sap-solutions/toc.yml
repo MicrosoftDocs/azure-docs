@@ -1,5 +1,5 @@
 items:
-- name: Azure Workload Center for SAP Overview
+- name: Overview
   href: azure-workloads-center-sap-overview.md
 - name: Virtual Instance for SAP Solutions
   items:
@@ -129,5 +129,7 @@ items:
         href: retrieve-remediate-configuration-drift-with-run-sap.md
       - name: Perform impact analysis
         href: perform-impact-analysis-with-azure-copilot-run-sap.md
+      - name: Transparency FAQ for Azure Copilot Run SAP Agent
+        href: transparency-faq-run-sap-agent.md
   - name: FAQs
     href: workload-virtual-instance-faq.md
