@@ -63,4 +63,4 @@ manager: radeltch
 
 [sapnote-1410736-tcpkeepalive]: https://me.sap.com/notes/1410736
 
-[azdoc-vm-linux-swap]: https://learn.microsoft.com/troubleshoot/azure/virtual-machines/linux/create-swap-file-linux-vm
+[azdoc-vm-linux-swap]: /troubleshoot/azure/virtual-machines/linux/create-swap-file-linux-vm

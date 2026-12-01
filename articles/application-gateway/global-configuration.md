@@ -25,7 +25,7 @@ The Tier setting determines the SKU of your Application Gateway resource. Select
 
 ### Autoscale
 
-Automatically adjusts the number of Application Gateway instances based on traffic demand. Specify the [minimum and maximum instance](https://learn.microsoft.com/azure/well-architected/service-guides/azure-application-gateway#configuration-recommendations-4) counts to control its scaling. 
+Automatically adjusts the number of Application Gateway instances based on traffic demand. Specify the [minimum and maximum instance](/azure/well-architected/service-guides/azure-application-gateway#configuration-recommendations-4) counts to control its scaling. 
 
 ### Manual
 
