@@ -386,7 +386,7 @@ After the locations in the cuOpt response are mapped to the corresponding coordi
 [Azure Maps Route Matrix API]: /rest/api/maps/route/post-route-matrix
 [Azure Maps]: /azure/azure-maps/
 [Azure Marketplace]: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/nvidia.nvidia-ai-enterprise?tab=Overview
-[cuOpt best practices]: https://docs.nvidia.com/cuopt/user-guide/latest/release-notes.html
+[cuOpt best practices]: https://docs.nvidia.com/cuopt/user-guide/latest/cuopt-server/examples/index.html
 [cuOpt Supported Features]: https://docs.nvidia.com/cuopt/user-guide/index.html
 [List of cuOpt supported features]: https://docs.nvidia.com/cuopt/user-guide/index.html
 [Multi Itinerary Optimization]: https://samples.azuremaps.com/rest-services/mio

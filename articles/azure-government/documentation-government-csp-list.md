@@ -142,7 +142,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Datastrong](https://www.datastrong.com)|
 |[Daymark Solutions Inc.](https://www.daymarksi.com/)|
 |[Deborgem Enterprises Incorporated](https://deborgem.com)|
-|[Dell Federal Services](https://www.dellemc.com/en-us/industry/federal/federal-government-it.htm#)|
+|[Dell Federal Services](https://www.dell.com/en-us/learn/it-infrastructure/lp/industry-solutions/industry-federal-government-it)|
 |[Dell Marketing LP](https://www.dell.com/)|
 |[Delphi Technology Solutions](https://delphi-ts.com/)|
 |Derek Coleman & Associates Corporation|
