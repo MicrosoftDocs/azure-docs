@@ -7,6 +7,7 @@ ms.author: dobett
 ms.service: azure-iot
 ms.topic: overview
 ms.date: 11/09/2026
+ms.custom: references_regions 
 ai-usage: ai-assisted
 #Customer intent: As an IoT solution architect, I want to understand what Azure Device Registry is and how it works across Azure IoT services so that I can manage my devices and assets through the Azure control plane.
 ---
@@ -86,22 +87,25 @@ Azure Device Registry is generally available (GA) for both Azure IoT Operations 
 
 ## Regional availability
 
-The following tables list regional availability for Azure Device Registry in IoT Hub and Azure IoT Operations scenarios. They don't describe the full regional availability of either service.
+The following table shows where Azure Device Registry is available for each integration. It doesn't describe the full regional availability of Azure IoT Operations or Azure IoT Hub. ✅ indicates available; ✗ indicates not available.
 
-### Azure Device Registry for IoT Hub
+| Azure region | Azure Device Registry for Azure IoT Operations | Azure Device Registry for IoT Hub |
+|---|:---:|:---:|
+| Australia East | ✗ | ✅ |
+| Central US | ✗ | ✅ |
+| East US | ✅ | ✅ |
+| East US 2 | ✅ | ✗ |
+| Germany West Central | ✅ | ✗ |
+| Japan East | ✗ | ✅ |
+| North Europe | ✅ | ✗ |
+| South Central US | ✅ | ✗ |
+| UK South | ✗ | ✅ |
+| West Europe | ✅ | ✅ |
+| West US | ✅ | ✅ |
+| West US 2 | ✅ | ✗ |
+| West US 3 | ✗ | ✅ |
 
-Azure Device Registry for IoT Hub, including certificate management, is available in the following regions. The preview capabilities for IoT Hub-connected devices&mdash;groups, jobs, and software updates&mdash;are also available in these regions:
-
-| Azure region |
-|---|
-| Australia East |
-| Central US |
-| East US |
-| Japan East |
-| UK South |
-| West Europe |
-| West US |
-| West US 3 |
+For IoT Hub, Azure Device Registry availability includes certificate management and the preview capabilities for groups, jobs, and software update.
 
 > [!IMPORTANT]
 > Azure Device Registry groups, jobs, and software updates are currently in preview.
@@ -109,21 +113,6 @@ Azure Device Registry for IoT Hub, including certificate management, is availabl
 
 > [!NOTE]
 > IoT Hub MQTT5 (preview) is available with Azure Device Registry only in Australia East, Central US, Japan East, UK South, and West US.
-
-### Azure Device Registry for Azure IoT Operations
-
-Azure Device Registry for Azure IoT Operations is available in the following regions:
-
-| Azure region |
-|---|
-| East US |
-| East US 2 |
-| Germany West Central |
-| North Europe |
-| South Central US |
-| West Europe |
-| West US |
-| West US 2 |
 
 ## How Azure Device Registry works with Azure IoT services
 
