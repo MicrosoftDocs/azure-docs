@@ -116,6 +116,7 @@ E2E TLS helps ensure full encryption of traffic between:
 
 This feature is available on the following App Service plan pricing tiers:
 
+- Basic
 - Standard
 - Premium
 - Isolated
