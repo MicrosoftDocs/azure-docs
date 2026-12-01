@@ -5,8 +5,8 @@ description: This article describes how to troubleshoot VMware vCenter discovery
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 
 # Customer intent: As a system administrator troubleshooting VMware vCenter discovery failures, I want to understand the common issues and resolutions so that I can ensure seamless connectivity and operation of Azure Site Recovery.
 ---

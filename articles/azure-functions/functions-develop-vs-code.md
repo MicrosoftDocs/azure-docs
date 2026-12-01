@@ -4,7 +4,7 @@ description: Learn how to develop and test Azure Functions by using the Azure Fu
 ms.topic: how-to
 ms.devlang: csharp
 # ms.devlang: csharp, java, javascript, powershell, python
-ms.date: 11/02/2025
+ms.date: 11/09/2026
 
 zone_pivot_groups: programming-languages-set-functions-no-go
 ms.custom:
@@ -78,6 +78,8 @@ You also need these prerequisites to [run and debug your functions locally](#run
 + The [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) for Visual Studio Code.
 
 + [.NET (CLI)](/dotnet/core/tools/), which is included in the .NET SDK.
+
+  Install the SDK for a [supported .NET version using the isolated worker model](dotnet-isolated-process-guide.md#supported-versions) and update the Azure Functions extension, Core Tools, and templates to support your target version. For project SDK and worker package requirements, see [Core SDK and package](dotnet-isolated-process-guide.md#core-sdk-and-package).
 ::: zone-end  
 ::: zone pivot="programming-language-java"  
 + [Debugger for Java extension](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-debug).
@@ -112,6 +114,9 @@ The Functions extension lets you create the required function app project at the
    You can either create a new folder or choose an empty folder for the project workspace, but don't choose a project folder that's already part of a workspace.   
 
    You can instead run the command `Azure Functions: Create New Containerized Project...` to also get a Dockerfile generated for the project.
+
+   > [!NOTE]
+   > This command generates a Dockerfile that uses the complete Function App image contract. It doesn't generate the worker-only Dockerfile used by Flex Consumption container images. For Flex Consumption, see [Use OS-level dependencies via containers with Azure Functions Flex Consumption](flex-consumption-os-level-dependencies.md).
 
 1. When prompted, **Select a language** for your project. If necessary, choose a specific language version.
 

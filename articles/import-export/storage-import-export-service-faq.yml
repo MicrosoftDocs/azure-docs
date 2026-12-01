@@ -2,12 +2,12 @@
 metadata:
   title: FAQ for Azure Import/Export service | Microsoft Docs
   description: Read answers to frequently asked questions about Azure Import Export service.
-  author: stevenmatthew
+  author: jeevanbalanmanoj
   services: storage
   ms.service: azure-import-export
   ms.topic: faq
   ms.date: 03/14/2022
-  ms.author: shaas
+  ms.author: jeevanm
 title: 'Azure Import/Export service: frequently asked questions'
 summary: |
   The following are questions and answers that you might have when you use your Azure Import/Export service to transfer data into Azure storage.

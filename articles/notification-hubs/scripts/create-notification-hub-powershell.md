@@ -2,7 +2,7 @@
 
 title: Create an Azure notification hub using PowerShell | Microsoft Docs
 description: Learn how to use a PowerShell script to create an Azure notification hub.
-author: sethmanheim
+author: diberry
 manager: lizross
 services: notification-hubs
 editor: sethmanheim
@@ -10,7 +10,7 @@ editor: sethmanheim
 ms.service: azure-notification-hubs
 ms.topic: article
 ms.date: 01/14/2020
-ms.author: sethm
+ms.author: diberry
 ms.custom: devx-track-azurepowershell
 ---
 

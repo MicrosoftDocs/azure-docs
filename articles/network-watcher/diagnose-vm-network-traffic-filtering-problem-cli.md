@@ -2,8 +2,8 @@
 title: 'Quickstart: Diagnose a VM Traffic Filter Problem - Azure CLI'
 titleSuffix: Azure Network Watcher
 description: In this quickstart, you learn how to diagnose a virtual machine network traffic filter problem using Azure Network Watcher IP flow verify in Azure CLI.
-author: halkazwini
-ms.author: halkazwini
+author: huzefafw
+ms.author: hufurnit
 ms.service: azure-network-watcher
 ms.topic: quickstart
 ms.date: 07/30/2026

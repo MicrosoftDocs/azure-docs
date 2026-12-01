@@ -3,14 +3,14 @@ title: Define a RESTful technical profile in a custom policy
 titleSuffix: Azure AD B2C
 description: Define a RESTful technical profile in a custom policy in Azure Active Directory B2C.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 01/22/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 

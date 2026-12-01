@@ -5,8 +5,8 @@ ms.date: 08/06/2026
 ms.subservice: monitoring
 ms.custom: horz-monitor
 ms.topic: concept-article
-author: whhender
-ms.author: whhender
+author: dcstwh
+ms.author: weetok
 ---
 
 # Monitor Azure Data Factory

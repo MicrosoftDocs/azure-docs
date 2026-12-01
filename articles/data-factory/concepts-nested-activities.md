@@ -2,8 +2,8 @@
 title: Nested activities
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Learn about nested activities in Azure Data Factory and Azure Synapse Analytics.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.subservice: orchestration
 ms.custom: synapse
 ms.topic: concept-article

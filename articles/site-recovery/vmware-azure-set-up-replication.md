@@ -2,10 +2,10 @@
 title: Set up replication policies for VMware disaster recovery with Azure Site Recovery| Microsoft Docs
 ms.reviewer: v-gajeronika
 description: Describes how to configure replication settings for VMware disaster recovery to Azure with Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
-ms.author: v-gajeronika
+ms.author: diberry
 ms.date: 09/11/2026
 
 # Customer intent: As a system administrator managing VMware environments, I want to set up and modify replication policies for disaster recovery to Azure, so that I can ensure efficient data protection and recovery for my virtual machines.

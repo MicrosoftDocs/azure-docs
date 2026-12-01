@@ -2,7 +2,7 @@
 title: Create an IoT Hub with Certificate Management in Azure Device Registry by using the Azure Portal
 description: This article explains how to create an IoT hub with Azure Device Registry and certificate management integration by using the Azure portal.
 author: sethmanheim
-ms.author: sethm
+ms.author: dimatokar
 ms.service: azure-iot-hub
 ms.topic: include
 ai-usage: ai-assisted
@@ -17,9 +17,6 @@ Before you begin, make sure that you have:
 - The [Contributor](/azure/role-based-access-control/built-in-roles/privileged#contributor) role assigned to Azure IoT Hub at the resource group level. When you select members during the role assignment, search for and select **Azure IoT Hub** from the list of service principals. For more information, see [Assign Azure roles by using the Azure portal](/azure/role-based-access-control/role-assignments-portal).
 
 ## Overview
-
-> [!NOTE]
-> To create an IoT Hub that is linked to an ADR namespace, you must [use the Azure CLI](/azure/iot-hub/iot-hub-device-registry-setup?pivots=azure-cli#create-an-iot-hub-with-device-registry-integration).
 
 Use the Azure portal to create an IoT hub with Device Registry and certificate management integration.
 
@@ -126,10 +123,6 @@ Create custom policies within your Device Registry namespace to define how certi
 
 1. Select **Next**, and then select **Review + create**.
 1. To review the policy, select **Credential policies** to see the policy name and validity period.
-
-### Create an IoT hub in the Azure portal
-
-To create an IoT Hub that is linked to an ADR namespace, you must [use the Azure CLI](/azure/iot-hub/iot-hub-device-registry-setup?pivots=azure-cli#create-an-iot-hub-with-device-registry-integration).
 
 ### Assign roles to the Device Registry namespace principal ID on your IoT hub
 

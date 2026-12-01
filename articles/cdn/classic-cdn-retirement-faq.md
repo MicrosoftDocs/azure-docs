@@ -4,8 +4,8 @@ title: Azure CDN Standard from Microsoft (classic) retirement FAQ
 titleSuffix:  Azure CDN Standard from Microsoft
 description: Common questions about the retirement of Azure CDN Standard from Microsoft (classic).
 services: front-door
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 ms.service: azure-content-delivery-network
 ms.topic: faq
 ms.date: 03/31/2026
@@ -82,6 +82,10 @@ Currently, Azure CDN Standard from Microsoft (classic) retirement affects the pu
 ### Can I make updates to Azure CDN Standard from Microsoft (classic) resources?
 
 You can still update your existing Azure CDN Standard from Microsoft (classic) resources by using the Azure portal, Terraform, and all command line tools until September 30, 2027. Starting August 15, 2025, Azure CDN from Microsoft (classic) no longer supports new resource creation, new domain onboarding, or managed certificates. Migrate to Azure Front Door Standard or Premium tier as soon as possible. 
+
+### What happens to certificates that use a service principal to access Azure Key Vault?
+
+Service principal (app registration) access to Azure Key Vault retires on September 30, 2027, the same day Azure CDN Standard from Microsoft (classic) retires. Until then, switch your profile to a managed identity to avoid certificate rotation failures, or migrate to Azure Front Door Standard or Premium. For steps, see [Use managed identities to access Azure Key Vault certificates](managed-identity.md).
 
 ### Can I roll back to Azure CDN Standard from Microsoft (classic) after migration?
 

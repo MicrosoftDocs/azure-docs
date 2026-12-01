@@ -1,10 +1,9 @@
 ---
-author: mcleanbyron
+author: diberry
 ms.service: service-connector
 ms.topic: include
 ms.date: 07/24/2025
-ms.author: malev
-author: maud-lv
+ms.author: diberry
 ---
 
 *Microsoft.ServiceLinker* is the name of Service Connector's resource provider.

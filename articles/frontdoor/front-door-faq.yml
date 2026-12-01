@@ -2,8 +2,8 @@
 metadata:
   title: Azure Front Door Frequently Asked Questions (FAQ)
   description: Get answers to frequently asked questions about Azure Front Door features, routing, origins, protocols, security, caching, billing, and diagnostics.
-  author: halkazwini
-  ms.author: halkazwini
+  author: dburkhardtmsft
+  ms.author: dburkhardt
   ms.service: azure-frontdoor
   ms.topic: faq
   ms.date: 11/02/2026
@@ -156,6 +156,13 @@ sections:
           Does Azure Front Door support managed identity with Azure Event Hubs?
         answer: |
           No. Azure Front Door doesn't currently support managed identity integration with Azure Event Hubs.
+
+      - question: |
+          Can Azure Front Door validate client JWTs at the edge?
+        answer: |
+          Yes. The authentication policy feature is available in public preview on Front Door Premium to validate Microsoft Entra ID JSON Web Tokens (JWTs) before requests reach the origin. This preview is provided without a service-level agreement and isn't recommended for production workloads. Clients must use the Bearer authentication scheme in the header configured in the policy, for example, `Authorization: Bearer <token>` or `Proxy-Authorization: Bearer <token>`.
+
+          Use Block mode to reject requests that don't meet the policy requirements, or Log mode to record validation results without blocking requests. Configure client-to-Front Door authentication separately from origin authentication. If you also use managed identity for origin authentication, use `Proxy-Authorization` for the client token and reserve `Authorization` for the origin authentication token. For preview terms and configuration guidance, see [Validate JSON Web Tokens with an authentication policy (preview)](authentication-policy.md).
 
       - question: |
           Does Azure Front Door support custom error pages?
@@ -325,7 +332,7 @@ sections:
     - question: | 
         What is happening with DigiCert's CNAME Delegation DCV workflow? 
       answer: |
-        Effective August 15, 2025, DigiCert transitioned to a new open-source software (OSS) domain control validation (DCV) platform designed to enhance transparency and accountability in domain validation processes. DigiCert no longer supports the legacy CNAME Delegation DCV workflow for domain control validation in the specified Azure services. [Learn more](https://learn.microsoft.com/en-us/azure/security/fundamentals/managed-tls-changes)
+        Effective August 15, 2025, DigiCert transitioned to a new open-source software (OSS) domain control validation (DCV) platform designed to enhance transparency and accountability in domain validation processes. DigiCert no longer supports the legacy CNAME Delegation DCV workflow for domain control validation in the specified Azure services. [Learn more](/azure/security/fundamentals/managed-tls-changes)
     
     - question: | 
         Which Azure Front Door tiers are affected by this change? 
@@ -351,7 +358,7 @@ sections:
        - If your domain doesn't meet these validation requirements or has HTTPS disabled, the certificate state changes to Pending revalidation, and you must revalidate domain ownership.
 
        To renew the certificate without waiting for automatic rotation, manually revalidate domain ownership by using either of the following methods:
-         - Adding the required DNS validation record following step 3 for [domains pending validation](https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-add-custom-domain#add-a-new-custom-domain)
+         - Adding the required DNS validation record following step 3 for [domains pending validation](standard-premium/how-to-add-custom-domain.md#add-a-new-custom-domain)
          - Triggering validation manually using PowerShell or Azure CLI (`RefreshValidation`).
 
     

@@ -2,13 +2,13 @@
 title: Configure Microsoft Push Notification Service in Azure Notification Hubs | Microsoft Docs
 description: Learn how to configure Microsoft Push Notification Service settings for an Azure notification hub.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 
 ms.service: azure-notification-hubs
 ms.topic: article
 ms.date: 08/23/2021
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 03/25/2019
 ms.custom: sfi-image-nochange

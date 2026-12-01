@@ -1,11 +1,11 @@
 ---
 title: Mount an Azure file share on macOS
 description: Learn how to mount an Azure file share over SMB with macOS using Finder or Terminal.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: how-to
 ms.date: 06/01/2026
-ms.author: kendownie
+ms.author: normesta
 # Customer intent: As a macOS user, I want to mount an Azure file share using SMB, so that I can easily access and manage my cloud storage directly through Finder or Terminal.
 ---
 

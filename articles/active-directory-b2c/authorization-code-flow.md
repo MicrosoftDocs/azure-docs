@@ -1,12 +1,12 @@
 ---
 title: Authorization code flow - Azure Active Directory B2C  
 description: Learn how to implement OAuth 2.0 authorization code flow in Azure AD B2C for web, mobile, and desktop apps, including setup and HTTP request examples.
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 ms.service: entra-id
 ms.topic: concept-article
 ms.date: 02/17/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom:
   - fasttrack-edit

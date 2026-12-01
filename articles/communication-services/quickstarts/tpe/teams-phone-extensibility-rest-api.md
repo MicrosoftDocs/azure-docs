@@ -2,10 +2,10 @@
 title: REST API for Teams Phone extensibility
 titleSuffix: An Azure Communication Services article
 description: This article describes the REST API structure for Teams Phone Extensibility.
-author: sofiar
+author: diberry
 manager: miguelher
 services: azure-communication-services
-ms.author: sofiar
+ms.author: diberry
 ms.date: 09/01/2025
 ms.topic: reference
 ms.service: azure-communication-services
@@ -67,7 +67,7 @@ A successful request returns `201 Created` (or `200 OK` when it updates an exist
 
 ```json
 {
-  "objectId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+  "objectId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
   "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
   "principalType": "user",
   "clientIds": ["00001111-aaaa-2222-bbbb-3333cccc4444"]
@@ -107,7 +107,7 @@ A successful request returns `200 OK`:
 
 ```json
 {
-  "objectId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+  "objectId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
   "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
   "principalType": "user",
   "clientIds": ["00001111-aaaa-2222-bbbb-3333cccc4444"]

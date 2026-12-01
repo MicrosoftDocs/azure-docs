@@ -1,12 +1,12 @@
 ---
 title: Introduction to Containers for Java Applications
 description: Learn the basics of using containers for Java applications.
-author: KarlErickson
+author: vyomnagrani
 ms.reviewer: craigshoemaker
 ms.service: azure-container-apps
 ms.topic: get-started
 ms.date: 04/23/2025
-ms.author: karler
+ms.author: vyomnagrani
 ms.custom: devx-track-java
 ai-usage: ai-generated
 ---

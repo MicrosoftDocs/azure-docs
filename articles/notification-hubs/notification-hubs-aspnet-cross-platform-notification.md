@@ -2,7 +2,7 @@
 title: Send cross-platform notifications to users with Azure Notification Hubs (ASP.NET)
 description: Learn how to use Notification Hubs templates to send, in a single request, a platform-agnostic notification that targets all platforms.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: thsomasu
 
@@ -11,7 +11,7 @@ ms.tgt_pltfrm: mobile-windows
 ms.devlang: csharp
 ms.topic: article
 ms.date: 08/23/2021
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 10/02/2019
 ms.custom: devx-track-csharp

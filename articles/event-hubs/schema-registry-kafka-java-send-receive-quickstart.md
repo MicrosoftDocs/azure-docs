@@ -6,8 +6,8 @@ ms.date: 04/26/2023
 ms.devlang: java
 ms.custom: devx-track-extended-java
 ms.subservice: kafka
-author: spelluru
-ms.author: spelluru
+author: axisc
+ms.author: aschhabria
 ---
 
 # Validate schemas for Apache Kafka applications using Avro (Java)

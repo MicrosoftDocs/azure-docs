@@ -3,11 +3,11 @@ title: About Azure Site Recovery deployment planner
 ms.reviewer: v-gajeronika
 description: This guide outlines the features and capabilities of the Azure Site Recovery deployment planner.
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 01/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ---
 
 # About Azure Site Recovery deployment planner

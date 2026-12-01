@@ -1,12 +1,12 @@
 ---
 title: Redundancy support for SSD Azure file shares
 description: SSD (premium) file storage is provided for Azure file shares through the FileStorage storage account kind. Determine the Azure regions in which locally redundant storage (LRS) and zone redundant storage (ZRS) are supported for SSD file shares.
-author: khdownie
+author: normesta
 services: storage
 ms.service: azure-file-storage
 ms.topic: reference
 ms.date: 06/23/2026
-ms.author: kendownie
+ms.author: normesta
 ms.custom: references_regions
 # Customer intent: "As a cloud storage administrator, I want to identify Azure regions that support locally redundant storage (LRS) and zone redundant storage (ZRS) for SSD file shares, so that I can ensure optimal data redundancy and availability for my organization's storage needs."
 ---

@@ -1,11 +1,11 @@
 ---
 title: Query Language in Azure Stream Analytics and Microsoft Fabric Eventstream
 description: This file includes a note staging that Fabric Eventstream Query Language and Azure Stream Analytics Query Language are the same, and links to the built-in functions article.
-author: spelluru
+author: skommajo
 ms.service: azure-stream-analytics
 ms.topic: include
 ms.date: 03/09/2026
-ms.author: spelluru
+ms.author: skommajosula
 ms.custom: "include file"
 ---
 

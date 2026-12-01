@@ -3,8 +3,8 @@ title: Azure Government developer guide
 description: Provides guidance on developing applications for Azure Government
 ms.service: azure-government
 ms.topic: article
-ms.author: eliotgra
-author: EliotSeattle
+ms.author: diberry
+author: diberry
 recommendations: false
 ms.date: 03/07/2022
 ---

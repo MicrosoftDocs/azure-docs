@@ -1,8 +1,8 @@
 ---
 title: Enable Azure Site Recovery for your VMs by using Azure Policy
 description: Learn how to enable policy support to help protect your VMs by using Azure Site Recovery.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.topic: how-to
 ms.date: 09/21/2026

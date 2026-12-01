@@ -2,11 +2,11 @@
 title: Trusted launch VMs with Azure Site Recovery 
 description: Describes how to use trusted launch virtual machines with Azure Site Recovery for disaster recovery and migration.
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 
 # Customer intent: As a cloud architect, I want to implement Azure Site Recovery for trusted launch virtual machines, so that I can ensure robust disaster recovery and migrate existing VMs securely against persistent threats.
 ---

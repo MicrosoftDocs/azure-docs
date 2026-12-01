@@ -1,8 +1,8 @@
 ---
 title: Migrate SQL Server Failover cluster to Azure VMware Solution
 description: Learn how to migrate SQL Server Failover cluster to Azure VMware Solution
-author: jjaygbay1
-ms.author: jacobjaygbay
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.topic: how-to
 ms.service: azure-vmware
 ms.date: 05/28/2026

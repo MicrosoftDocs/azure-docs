@@ -1,10 +1,10 @@
 ---
 title: Common Issues - Marketplace Images
 description: Troubleshoot Azure Marketplace image errors in Azure CycleCloud, including purchase validation failures.
-author: adriankjohnson
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Marketplace images
 

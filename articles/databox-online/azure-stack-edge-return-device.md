@@ -2,12 +2,12 @@
 title: Azure Stack Edge device return 
 description: Learn how to wipe the data and return your Azure Stack Edge device, and then delete the resource associated with the device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 03/20/2025
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Return your Azure Stack Edge device

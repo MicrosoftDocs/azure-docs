@@ -6,8 +6,8 @@ ms.assetid: 9af8a367-7d39-4399-9941-b80cbc5f39a0
 ms.topic: how-to
 ms.date: 11/06/2026
 ms.devlang: azurecli
-author: cephalin
-ms.author: cephalin
+author: btardif
+ms.author: byvinyal
 #customer intent: As an app developer, I want to understand how to configure settings in Azure App Service, including command line options.
 ms.service: azure-app-service
 ms.custom:
@@ -461,6 +461,9 @@ Here, you can configure some common settings for the app. Some settings require 
   - **Session affinity proxy**: Turn on if your app is behind a reverse proxy (like Azure Application Gateway or Azure Front Door) and you're using the default host name. The domain for the session affinity cookie aligns with the forwarded host name from the reverse proxy.
   - **HTTPS Only**: Enable if you want to redirect all HTTP traffic to HTTPS.
   - **Minimum TLS version**: Select the minimum TLS encryption version that your app requires.
+
+    > [!NOTE]
+    > [Post-quantum hybrid key exchange](overview-tls.md#post-quantum-hybrid-key-exchange) is managed by the platform and has no app-level setting. Setting the minimum TLS version to 1.3 doesn't require the hybrid group `X25519MLKEM768`. Neither the minimum TLS version nor the minimum cipher-suite setting enables, disables, or requires this group.
 
 - **Debugging**: Enable remote debugging for [ASP.NET](/visualstudio/debugger/remote-debugging-azure-app-service#remotedebug), [ASP.NET Core](/visualstudio/debugger/remote-debugging-azure), or [Node.js](configure-language-nodejs.md#debug-remotely) apps. This option turns off automatically after 48 hours.
 - **Incoming client certificates**: Require client certificates in [mutual authentication](app-service-web-configure-tls-mutual-auth.md).

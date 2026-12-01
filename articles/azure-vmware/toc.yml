@@ -395,8 +395,8 @@ items:
     items:
     - name: Deploy Arc-enabled VMware vSphere for Azure VMware Solution private cloud
       href: deploy-arc-for-azure-vmware-solution.md
-    - name: Enable guest management and install extensions on Arc-enabled VMs
-      href: arc-enable-guest-management.md
+    - name: Install Arc agent and extensions on discovered VMs
+      href: arc-onboard-vms.md
     - name: Manage Arc-enabled Azure VMware Solution
       href: manage-arc-enabled-azure-vmware-solution.md
     - name: Remove Arc-enabled Azure VMware Solution vSphere resources from Azure
@@ -493,5 +493,7 @@ items:
       href: https://kb.vmware.com/s/article/2129927
   - name: FAQ
     href: ./faq.yml
+  - name: Azure Migration & Modernization Blog
+    href: https://techcommunity.microsoft.com/category/azure/blog/azuremigrationblog
   - name: Azure VMware Solution Master Diagrams File
     href: https://github.com/Azure/azure-vmware-solution/blob/main/azure-vmware-master-diagrams

@@ -6,8 +6,8 @@ ms.subservice: process-automation
 ms.date: 04/15/2026
 ms.topic: how-to
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 # Use existing runbooks and modules
 

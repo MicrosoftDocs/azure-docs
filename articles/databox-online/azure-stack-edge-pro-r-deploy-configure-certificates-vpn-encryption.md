@@ -2,12 +2,12 @@
 title: Tutorial to configure certificates for Azure Stack Edge Pro R device in Azure portal | Microsoft Docs
 description: Tutorial to deploy Azure Stack Edge Pro R instructs you to configure certificates on your physical device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: tutorial
 ms.date: 11/07/2022
-ms.author: sipastak
+ms.author: scompton
 ms.custom: sfi-image-nochange
 # Customer intent: As an IT admin, I need to understand how to configure certificates for Azure Stack Edge Pro R so I can use it to transfer data to Azure. 
 ---

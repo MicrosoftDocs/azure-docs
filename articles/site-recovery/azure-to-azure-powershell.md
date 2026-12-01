@@ -2,9 +2,9 @@
 title: Disaster recovery for Azure VMs using Azure PowerShell and Azure Site Recovery
 description: Learn how to set up disaster recovery for Azure virtual machines with Azure Site Recovery using Azure PowerShell.
 ms.service: azure-site-recovery
-author: Jeronika-MS
+author: diberry
 ms.topic: how-to
-ms.author: v-gajeronika 
+ms.author: diberry 
 ms.date: 09/11/2026
 ms.custom: devx-track-azurepowershell
 # Customer intent: "As an IT administrator, I want to set up and manage disaster recovery for Azure virtual machines using PowerShell, so that I can ensure business continuity during unexpected outages."

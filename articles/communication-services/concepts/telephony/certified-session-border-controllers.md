@@ -1,11 +1,11 @@
 ---
 title: Azure direct routing certified Session Border Controllers - Azure Communication Services
 description: The list of Session Border Controllers certified for Azure Communication Services direct routing, and known limitations
-author: boris-bazilevskiy
+author: diberry
 manager: nmurav
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 11/15/2023
 ms.topic: reference
 ms.service: azure-communication-services

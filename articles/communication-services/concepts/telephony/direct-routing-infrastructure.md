@@ -1,10 +1,10 @@
 ---
 title: Azure direct routing infrastructure requirements—Azure Communication Services
 description: Familiarize yourself with the infrastructure requirements for Azure Communication Services direct routing configuration
-author: boris-bazilevskiy
+author: diberry
 manager: nmurav
 services: azure-communication-services
-ms.author: bobazile
+ms.author: diberry
 ms.date: 12/05/2023
 ms.topic: concept-article
 ms.service: azure-communication-services

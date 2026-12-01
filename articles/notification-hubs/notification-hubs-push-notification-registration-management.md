@@ -2,14 +2,14 @@
 title: Registration Management
 description: This topic explains how to register devices with Notification Hubs in order to receive push notifications.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 ms.service: azure-notification-hubs
 ms.tgt_pltfrm: mobile-multiple
 ms.devlang: csharp
 ms.topic: article
 ms.date: 05/01/2025
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 04/08/2019
 ms.custom:

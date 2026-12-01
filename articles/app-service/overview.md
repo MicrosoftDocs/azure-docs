@@ -7,8 +7,8 @@ ms.topic: overview
 ms.date: 08/18/2026
 ms.update-cycle: 1095-days
 ms.custom: UpdateFrequency3, linux-related-content
-ms.author: msangapu
-author: msangapu-msft
+ms.author: byvinyal
+author: btardif
 ms.service: azure-app-service
 #customer intent: As a developer or IT decision maker, I want a clear overview of Azure App Service features and supported workloads so that I can evaluate its fit for hosting my web applications, APIs, and back ends with minimal infrastructure management.
 ---
@@ -18,6 +18,13 @@ ms.service: azure-app-service
 Azure App Service is a platform that lets you run web applications, mobile back ends, and RESTful APIs without worrying about managing the underlying infrastructure. Think of it as a powerful web hosting service that takes care of all the heavy lifting for you, so you can focus on creating great applications.
 
 App Service supports a variety of web stacks: .NET, Java (in Java SE, Tomcat, and JBoss flavors), Node.js, Python, and PHP, and can run them on both Windows and Linux. Or, if your app is containerized, you can just deploy it as a custom container.
+
+## App Service Builder (preview)
+
+For an introduction to App Service Builder, see the [App Service Builder overview](app-service-builder-overview.md).
+
+> [!IMPORTANT]
+> App Service Builder public preview is for development and test workloads. It has no financially backed SLA and isn't recommended for production workloads. The standard App Service capabilities and service guarantees that this article describes don't automatically apply to Builder.
 
 ## Why Use Azure App Service?
 

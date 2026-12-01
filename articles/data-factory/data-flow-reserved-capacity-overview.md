@@ -2,8 +2,8 @@
 title: Save compute costs with reserved capacity
 description: Learn how to buy Azure Data Factory data flow reserved capacity to save on your compute costs.
 ms.topic: concept-article
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.subservice: data-flows
 ms.date: 05/15/2024
 ---

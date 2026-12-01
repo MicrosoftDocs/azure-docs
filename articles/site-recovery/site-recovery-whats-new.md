@@ -2,9 +2,9 @@
 title: What's new in Azure Site Recovery
 description: Provides a summary of the latest updates in the Azure Site Recovery service.
 ms.topic: overview
-ms.author: v-gajeronika
+ms.author: diberry
 ms.service: azure-site-recovery
-author: Jeronika-MS
+author: diberry
 ms.date: 10/30/2026
 ms.custom:
   - engagement-fy23

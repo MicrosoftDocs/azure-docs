@@ -2,12 +2,12 @@
 title: include file
 description: Learn how to use the Number Management Java SDK to configure direct routing.
 services: azure-communication-services
-author: boris-bazilevskiy
+author: diberry
 ms.service: azure-communication-services
 ms.subservice: pstn
 ms.date: 06/01/2023
 ms.topic: include
-ms.author: nikuklic
+ms.author: diberry
 ms.custom:
   - include file
   - sfi-ropc-blocked

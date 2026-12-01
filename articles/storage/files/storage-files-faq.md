@@ -1,11 +1,11 @@
 ---
 title: Azure Files frequently asked questions (FAQ)
 description: Get answers to frequently asked questions (FAQ) about Azure Files and Azure File Sync. You can mount Azure file shares concurrently on cloud or on-premises Windows, Linux, or macOS deployments.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.custom: linux-related-content
 ms.date: 09/30/2025
-ms.author: kendownie
+ms.author: normesta
 ms.topic: faq
 # Customer intent: As a cloud storage administrator, I want to understand the capabilities of Azure Files and Azure File Sync, so that I can effectively manage file shares and ensure data consistency across multiple platforms.
 ---

@@ -3,7 +3,7 @@ title: Send push notifications with Azure Notification Hubs and Bing Spatial Dat
 description: In this tutorial, you learn how to deliver location-based push notifications with Azure Notification Hubs and Bing Spatial Data.
 services: notification-hubs
 keywords: push notifications,push notifications
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -12,7 +12,7 @@ ms.tgt_pltfrm: mobile-windows-phone
 ms.devlang: csharp
 ms.topic: tutorial
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom:

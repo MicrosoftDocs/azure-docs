@@ -1,11 +1,11 @@
 ---
 title: Network Connectivity Configuration
 description: Learn how to configure network connectivity so Azure CycleCloud can access the virtual machines in your clusters.
-author: adriankjohnson
+author: mattmcinnes
 ai-usage: ai-assisted
 ms.date: 08/10/2026
 ms.topic: concept-article
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 
 # Azure CycleCloud and Cluster Connectivity

@@ -1,8 +1,8 @@
 ---
 title: Deploy Azure Monitor for SAP solutions by using Azure PowerShell
 description: Learn how to deploy Azure Monitor for SAP solutions and create provider instances by using Azure PowerShell.
-author: sameeksha91
-ms.author: sakhare
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.topic: how-to
 ms.service: sap-on-azure
 ms.subservice: sap-monitor

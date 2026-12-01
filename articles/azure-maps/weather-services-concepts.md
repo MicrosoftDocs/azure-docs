@@ -1,8 +1,8 @@
 ---
 title: Weather service concepts in Microsoft Azure Maps
 description: Learn about the concepts that apply to Microsoft Azure Maps Weather service.
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 09/10/2020
 ms.topic: concept-article
 ms.service: azure-maps

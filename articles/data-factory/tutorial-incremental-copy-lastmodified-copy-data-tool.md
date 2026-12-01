@@ -1,8 +1,8 @@
 ---
 title: Data tool to copy new and updated files incrementally
 description: Create an Azure data factory and then use the Copy Data tool to incrementally load new files based on LastModifiedDate.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.topic: tutorial
 ms.date: 10/03/2024
 ms.subservice: data-movement

@@ -3,14 +3,14 @@ title: Define a technical profile for a JWT issuer in a custom policy
 titleSuffix: Azure AD B2C
 description: Define a technical profile for a JSON web token (JWT) issuer in a custom policy in Azure Active Directory B2C.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 02/19/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 

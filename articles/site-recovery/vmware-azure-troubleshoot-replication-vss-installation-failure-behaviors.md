@@ -4,8 +4,8 @@ description: This article provides troubleshooting information for error ID 7814
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 
 # Customer intent: As a cloud operations manager, I want to troubleshoot replication issues of VMware VMs and physical servers to Azure, so that I can ensure consistent disaster recovery performance and maintain business continuity.
 ---

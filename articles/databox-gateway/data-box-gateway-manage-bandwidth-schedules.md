@@ -2,12 +2,12 @@
 title: Manage bandwidth schedules on Azure Data Box Gateway  | Microsoft Docs 
 description: Describes how to use the Azure portal to manage bandwidth schedules on your Azure Data Box Gateway.
 services: databox
-author: stevenmatthew
+author: Bapic
 
 ms.service: azure-data-box-gateway
 ms.topic: how-to
 ms.date: 10/14/2020
-ms.author: shaas
+ms.author: bchakra
 # Customer intent: "As a data administrator, I want to manage bandwidth schedules on my Data Box Gateway, so that I can optimize network usage for uploads and downloads per defined time periods."
 ---
 # Use the Azure portal to manage bandwidth schedules on your Azure Data Box Gateway  
