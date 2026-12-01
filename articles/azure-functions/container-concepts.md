@@ -4,7 +4,7 @@ description: Describes the options for and benefits of running your function cod
 ms.service: azure-functions
 ms.custom: build-2024, linux-related-content
 ms.topic: concept-article
-ms.date: 08/08/2026
+ms.date: 12/01/2026
 
 #CustomerIntent: As a developer, I want to understand the options that are available to me for hosting function apps in Linux containers so I can choose the best development and deployment options for containerized deployments of function code to Azure.
 ---
@@ -73,6 +73,14 @@ The degree to which various features and behaviors of Azure Functions are suppor
 6. When the [minimum number of replicas](../container-apps/scale-app.md#scale-definition) is set to zero, the default timeout depends on the specific triggers used in the app.
 7. There's no maximum execution timeout duration enforced. However, the grace period given to a function execution is 60 minutes [during scale in](event-driven-scaling.md#scale-in-behaviors), and a grace period of 10 minutes is given during platform updates.
 8. Requires the App Service plan be set to [Always On](dedicated-plan.md#always-on). A grace period of 10 minutes is given during platform updates.
+
+## FIPS considerations
+
+Azure Functions Linux container images don't support FIPS 140. This applies across language stacks and hosting environments. There's currently no documented, supported procedure for adding a FIPS-validated cryptographic provider to these images.
+
+FIPS 140 validates cryptographic modules, not entire containers. The Functions host, language worker, and your application can each use cryptographic libraries. Enabling FIPS mode on the node or operating system running a container doesn't make the container's cryptography FIPS-compliant. Functions containers might fail to start or encounter cryptographic errors in environments with FIPS mode enabled.
+
+Turning off FIPS mode to start a container, or falling back to a nonvalidated cryptographic provider, doesn't make the container FIPS-compliant.
 
 ## Maintaining custom containers
 
