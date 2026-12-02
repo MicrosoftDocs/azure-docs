@@ -473,7 +473,7 @@ Managing modules in Azure Functions written in PowerShell can be approached in t
 ### Managed Dependencies feature
 
 > [!IMPORTANT]
-> Managed dependencies is no longer supported on the Linux Consumption plan. Instead, [include modules in your app content](#including-modules-in-app-content). For more information, see [PowerShell managed dependencies on Linux Consumption](consumption-plan.md#powershell-managed-dependencies-on-linux-consumption).
+> Managed dependencies is not supported on the Linux Consumption plan. Instead, [include modules in your app content](#including-modules-in-app-content). For more information, see [PowerShell managed dependencies on Linux Consumption](consumption-plan.md#powershell-managed-dependencies-on-linux-consumption).
 
 The Managed Dependencies feature allows Azure Functions to automatically download and manage PowerShell modules specified in the `requirements.psd1` file. This feature is enabled by default in new PowerShell function apps.
 
