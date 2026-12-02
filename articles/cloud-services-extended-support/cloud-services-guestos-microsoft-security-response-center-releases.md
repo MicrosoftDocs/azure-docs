@@ -5287,7 +5287,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 | N/A |[3012712] |New data blocks initialize incorrectly when a differencing VHD is expanded |4.15, 3.22, 2.34 |Jan 13 201 |
 | N/A |[3004905] |Windows Hyper-V improvement for Linux virtual machines that have file systems that are larger than 2 TB |4.15, 3.22, 2.34 |Jan 13 2015 |
 | N/A |[3004394] |December 2014 update for Windows Root Certificate Program in Windows |4.15, 3.22, 2.34 |Jan 13 2015 |
-| N/A |[2999323] |The text for event ID 17 is changed |4.15, 3.22, 2.34 |Jan 13 2015 |
+| N/A |2999323 |The text for event ID 17 is changed |4.15, 3.22, 2.34 |Jan 13 2015 |
 | N/A |[3013488] |Long wait to reset WSUS server when you import CSA files in Windows Server 2012 R2 or Windows Server 2012 |4.15, 3.22, 2.34 |Jan 13 2015 |
 | N/A |[3012325] |Windows APN database entries update for DIGI, Vodafone, and Telekom mobile operators in Windows 8.1 and Windows 8 |4.15, 3.22, 2.34 |Jan 13 2015 |
 | N/A |[3007054] |PIN-protected printing option always shows when you print a document within a Windows Store application in Windows |4.15, 3.22, 2.34 |Jan 13 2015 |
@@ -5911,7 +5911,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [3012712]: https://support.microsoft.com/kb/3012712
 [3004905]: https://support.microsoft.com/kb/3004905
 [3004394]: https://support.microsoft.com/kb/3004394
-[2999323]: https://support.microsoft.com/kb/2999323
 [3013488]: https://support.microsoft.com/kb/3013488
 [3012325]: https://support.microsoft.com/kb/3012325
 [3007054]: https://support.microsoft.com/kb/3007054
