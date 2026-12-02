@@ -2,7 +2,7 @@
 title: Storage considerations for Azure Functions
 description: Learn about the storage requirements of Azure Functions and about encrypting stored data, including important considerations for your function app instances.
 ms.topic: concept-article
-ms.date: 11/09/2026
+ms.date: 12/02/2026
 ms.custom:
   - ignite-2024
   - sfi-ropc-nochange
@@ -269,7 +269,7 @@ _This functionality is available only when running on Linux._
 
 You can mount Azure Files shares to your Linux function apps, which you can use to access existing files, machine learning models, or large binaries in your functions. For conceptual guidance on choosing between storage mounts, bindings, and external databases, see [Choose a file access strategy for Azure Functions](./concept-file-access-options.md).
 
-Flex Consumption supports only Server Message Block (SMB) Azure Files mounts.
+Flex Consumption supports Server Message Block (SMB) and Network File System (NFS) Azure Files mounts.
 
 Use the following command to mount an existing share to your Linux function app.
 
