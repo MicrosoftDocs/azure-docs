@@ -165,7 +165,7 @@ resource roleAssignmentContributor 'Microsoft.Authorization/roleAssignments@2020
 A single UAMI can only be referenced by a single SNS/NF instance. To manage multiple SNS/NF instances, repeat the process to create multiple UAMI, one for each SNS/NF instance. 
 
 > [!NOTE]
-> Attempts to share a single UAMI across multiple SNS/NF instances will result in a deployment error. That error will return:  
+> Attempts to share a single UAMI across multiple SNS/NF instances may result in a deployment error. That error will return:  
 > ``Status = Failed ; Code = InternalServerError ; Message = Invalid IdentityUrl.``
 
 ### NF template considerations
