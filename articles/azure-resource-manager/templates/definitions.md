@@ -17,6 +17,8 @@ This article describes how to create and use definitions in your Azure Resource 
 
 At a minimum, every type definition needs a name and either a `type` or a [`$ref`](#use-definition).
 
+Unless shown as a complete template, the JSON examples in this article are fragments to place in a template that uses `languageVersion` 2.0.
+
 ```json
 "definitions": {
   "demoStringType": {
@@ -114,7 +116,7 @@ The following example would accept `{"foo": "string", "bar": 1}`, but reject `{"
 },
 "parameters": {
   "objectParameter": {
-    "$ref": "#/definitions/objectDefinition",
+    "$ref": "#/definitions/objectDefinition"
   }
 }
 ```
@@ -140,6 +142,18 @@ All properties are required unless the property's type definition has the ["null
   }
 }
 ```
+
+For the optional version of `objectDefinition`, the following values illustrate the difference between omission and `null`:
+
+| Value | Accepted? | Reason |
+| ---- | ---- | ---- |
+| `{}` | Yes | Both properties permit omission. |
+| `{"foo": null, "bar": null}` | Yes | Both properties permit explicit `null`. |
+| `{"foo": "abc", "bar": 0}` | Yes | Non-null values satisfy their constraints. |
+| `{"foo": "", "bar": 0}` | No | A non-null `foo` must have at least three characters. |
+| `null` | No | The object itself isn't nullable. |
+
+Making an object's properties nullable doesn't make the top-level parameter optional. A parameter without a `defaultValue` must still be supplied.
 
 ### additionalProperties
 
@@ -309,9 +323,9 @@ If the value is `false`, the validated array must be the exact same length as th
     "prefixItems": [
       {"type": "int"},
       {"type": "bool"}
-    ]
-  },
-  "items": false
+    ],
+    "items": false
+  }
 }
 ```
 
@@ -336,11 +350,13 @@ If the value is true, elements of the array whose index is greater than the larg
     "prefixItems": [
       {"type": "int"},
       {"type": "bool"}
-    ]
-  },
-  "items": true
+    ],
+    "items": true
+  }
 }
 ```
+
+Unlike JSON Schema's `prefixItems`, ARM requires every declared prefix element to be present. A nullable prefix element can contain `null`, but can't be omitted.
 
 ## nullable constraint
 
@@ -387,7 +403,7 @@ The following example shows how to reference a type definition from parameters a
   "parameters": {
     "numberParam": {
       "$ref": "#/definitions/naturalNumber",
-      "defaultValue": 0
+      "defaultValue": 1
     }
   },
   "resources": {},
