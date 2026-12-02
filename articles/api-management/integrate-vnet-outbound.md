@@ -3,7 +3,7 @@ title: Integrate API Management in private network
 description: Learn how to integrate an Azure API Management instance in the Standard v2 or Premium v2 tier with a virtual network to access backend APIs in the network.
 ms.service: azure-api-management
 ms.topic: how-to 
-ms.date: 10/28/2026
+ms.date: 12/01/2026
 ---
 
 # Integrate an Azure API Management instance with a private virtual network for outbound connections 
@@ -49,7 +49,7 @@ If you want to inject a Premium v2 API Management instance into a virtual networ
 [!INCLUDE [api-management-virtual-network-v2-nsg-rules](../../includes/api-management-virtual-network-v2-nsg-rules.md)]
 
 > [!IMPORTANT]
-> * Inbound NSG rules do not apply when a v2 tier instance is integrated in a virtual network for private outbound access. To enforce inbound NSG rules, use virtual network injection instead of integration.
+> * Inbound NSG rules apply to Premium v2 instances using virtual network integration or injection. They don't apply to Standard v2 instances using virtual network integration.
 > * This differs from networking in the classic Premium tier, where inbound NSG rules are enforced in both external and internal virtual network injection modes. [Learn more](virtual-network-injection-resources.md)
 
 ### Subnet delegation - Premium v2 
