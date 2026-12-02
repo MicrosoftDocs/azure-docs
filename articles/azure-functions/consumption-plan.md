@@ -44,7 +44,7 @@ If your app performs file operations, follow these steps to ensure it doesn't wr
 
 ## PowerShell managed dependencies on Linux Consumption
 
-[Managed dependencies](functions-reference-powershell.md#managed-dependencies-feature) is no longer supported for PowerShell apps hosted on the Linux Consumption plan. Apps that rely on a `requirements.psd1` file to automatically download and update modules from the PowerShell Gallery might fail to load those modules, which can cause startup or execution errors.
+[Managed dependencies](functions-reference-powershell.md#managed-dependencies-feature) is not supported for PowerShell apps hosted on the Linux Consumption plan. Apps that rely on a `requirements.psd1` file to automatically download and update modules from the PowerShell Gallery will fail to load those modules, which can cause startup or execution errors.
 
 ### Required action
 
