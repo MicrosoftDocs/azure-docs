@@ -14,6 +14,7 @@ The following are the supported Azure Policy definition effects:
 - [addToNetworkGroup](./effect-add-to-network-group.md)
 - [append](./effect-append.md)
 - [audit](./effect-audit.md)
+- [auditAction](./effect-deny-action.md#auditaction)
 - [auditIfNotExists](./effect-audit-if-not-exists.md)
 - [deny](./effect-deny.md)
 - [denyAction](./effect-deny-action.md)
