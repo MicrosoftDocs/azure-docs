@@ -110,10 +110,14 @@ If the property name has a hyphen, use brackets around the name instead of dot n
 }
 ```
 
-You can't use the `reference` function in the **outputs** section of a [nested template](linked-templates.md#nested-template). To return the values for a deployed resource in a nested template, convert your nested template to a linked template.
-
 - The [public-IP-address template](https://github.com/Azure/azure-docs-json-samples/blob/master/azure-resource-manager/linkedtemplates/public-ip.json) creates a public IP address and outputs the resource ID.
 - The [load-balancer template](https://github.com/Azure/azure-docs-json-samples/blob/master/azure-resource-manager/linkedtemplates/public-ip-parentloadbalancer.json) links to the preceding template. It uses the resource ID in the output when creating the load balancer.
+
+## Nested templates
+
+A [nested template](linked-templates.md#nested-template) can use the `reference` function in its **outputs** section for a resource that it deploys only when the nested deployment uses `inner` [expression evaluation scope](linked-templates.md#expression-evaluation-scope-in-nested-templates). With `outer` scope, which is the default unless the template uses languageVersion 2.0, the expression is evaluated in the parent template before the nested resource exists. To return such a value, set the scope to `inner` and pass the values that the nested template needs as parameters, or convert the nested template to a [linked template](linked-templates.md#linked-template).
+
+In Bicep, use [modules](../bicep/modules.md) instead of nested templates. Module outputs can return values from the resources that the module deploys.
 
 ## Example template
 
