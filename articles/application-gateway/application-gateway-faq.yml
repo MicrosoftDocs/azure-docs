@@ -6,7 +6,7 @@ metadata:
   author: mbender-ms
   ms.service: azure-application-gateway
   ms.topic: faq
-  ms.date: 08/29/2026
+  ms.date: 12/02/2026
   ms.author: mbender
   ms.custom: references_regions, devx-track-azurepowershell
 title: Frequently asked questions about Application Gateway
@@ -164,6 +164,18 @@ sections:
           
           - If your SKU name is `Standard_v2` or `WAF_v2`, you're running Application Gateway v2 with all v2 capabilities — regardless of what **SKU family** shows.
           - **SKU family** is assigned automatically by Azure. You can't change it in the portal, ARM, Bicep, or CLI, and you don't need to. It has no impact on functionality, performance, features, or billing.
+
+  - name: Security
+    questions:
+      - question: How does Azure Application Gateway assess and remediate security vulnerabilities, and when are customers notified?
+        answer: |
+          Azure Application Gateway is a fully managed service, and Microsoft monitors and evaluates relevant disclosed security vulnerabilities. 
+          
+          Our engineering teams assess reported vulnerabilities for applicability and potential impact, considering the service's architecture, configuration, and existing security mitigations.
+          
+          When remediation is required, Microsoft prioritizes and deploys security updates based on vulnerability, severity, exploitability, and potential customer impact. These updates are managed by Microsoft, and in rare cases where customer action is necessary, the relevant guidance is communicated as appropriate.
+          
+          As a general security practice, Microsoft limits the disclosure of internal implementation details and component-level vulnerability assessments to help protect the security of the service.
           
   - name: Performance
     questions:
