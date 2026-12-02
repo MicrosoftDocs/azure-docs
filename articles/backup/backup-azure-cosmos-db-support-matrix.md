@@ -29,7 +29,7 @@ Azure Backup supports the following backup and restore scenarios for Azure Cosmo
 - Cosmos DB accounts on [continuous (PITR) backup mode](/azure/cosmos-db/continuous-backup-restore-introduction) are only supported.
 - Cross-subscription restore of backups to a target Cosmos DB account in a different Azure subscription is supported.
 - Cross-region restore of backups to a target Cosmos DB account in Azure paired region is supported.
-- Item-level restore of individual databases and containers from a backup isn't supported.
+- Item-level restore of individual databases and containers from a backup is supported via Azure CLI and PowerShell.
 - Backups are supported to Backup Vault with geo-redundant storage enabled.
 - Supports [Immutable vault](backup-azure-immutable-vault-concept.md) with WORM (Write Once, Read Many) storage, which helps protect your backup data by preventing operations that could result in the loss of recovery points.
 - Restore operation to an empty, single-region target Cosmos DB account is supported.
