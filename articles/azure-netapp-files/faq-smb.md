@@ -51,7 +51,8 @@ For environments that use Windows Server 2025 domain controllers, enable LDAP si
 > After installing the October 2026 (and later) Windows security updates on Active Directory domain controllers, some environments might lose access to Azure NetApp Files SMB shares and related operations might fail (for example, “Invalid credentials” errors).
 >For the latest workaround and detailed guidance, see [KB5134907: Access to NetApp SMB shares might fail after installing the October 2026 Windows security update](https://support.microsoft.com/servicing/os/windows/docs/2026/10/access-to-netapp-smb-shares-might).
 
-Note: The October 2026 Windows security update guidance in this FAQ also applies to Microsoft Entra Domain Services deployments. Microsoft Entra Domain Services is affected by these updates in the same manner as self-managed Active Directory Domain Services environments. The recommended mitigation is to enable LDAP signing on the Azure NetApp Files Active Directory connection.
+> [!NOTE]
+> The October 2026 Windows security update guidance in this FAQ also applies to Microsoft Entra Domain Services deployments. Microsoft Entra Domain Services is affected by these updates in the same manner as self-managed Active Directory Domain Services environments. The recommended mitigation is to enable LDAP signing on the Azure NetApp Files Active Directory connection.
 
 ## What SMB minimum version should be configured on Windows Server 2025 domain controllers for Azure NetApp Files?
 
