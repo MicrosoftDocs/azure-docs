@@ -3,7 +3,7 @@ title: "Durable Task Programming Model: Orchestrators, Activities, and Entities"
 description: Explore the Durable Task programming model, including orchestrators, activities, entities, and client APIs. Build stateful, fault-tolerant workflows with Durable Functions or Durable Task SDKs. Get started today.
 author: cgillum
 ms.topic: concept-article
-ms.date: 04/22/2026
+ms.date: 11/23/2026
 ms.author: azfuncdf
 ms.reviewer: hannahhunter
 ms.service: durable-task
@@ -15,7 +15,7 @@ zone_pivot_groups: azure-durable-approach
 
 ::: zone pivot="durable-functions"
 
-Durable Functions is an extension of [Azure Functions](../../azure-functions/functions-overview.md) that adds stateful orchestration capabilities to your function app. A Durable Functions app is made up of different Azure functions, each playing a specific role: orchestrator, activity, entity, or client. These roles correspond to specialized [trigger and binding types](../../azure-functions/durable-functions/durable-functions-bindings.md) that the Durable Functions extension provides.
+Durable Functions is an extension of [Azure Functions](../../azure-functions/functions-overview.md) that adds stateful orchestration capabilities to your function app. A Durable Functions app is made up of different Azure functions, each playing a specific role: orchestrator, activity, entity, or client. These roles correspond to specialized [trigger and binding types](../durable-functions/durable-functions-bindings.md) that the Durable Functions extension provides.
 
 ::: zone-end
 
@@ -31,10 +31,10 @@ The following table summarizes the core programming components and their roles:
 
 | Component | Role | Defined by |
 | - | - | - |
-| [Orchestrator](#orchestrators) | Coordinates workflow logic | [Orchestration trigger](../../azure-functions/durable-functions/durable-functions-bindings.md#orchestration-trigger) |
-| [Activity](#activities) | Performs a single unit of work | [Activity trigger](../../azure-functions/durable-functions/durable-functions-bindings.md#activity-trigger) |
-| [Entity](#entities) | Manages a small piece of state | [Entity trigger](../../azure-functions/durable-functions/durable-functions-bindings.md#entity-trigger) |
-| [Client](#client) | Starts and manages orchestrations and entities | [Durable client binding](../../azure-functions/durable-functions/durable-functions-bindings.md#orchestration-client) |
+| [Orchestrator](#orchestrators) | Coordinates workflow logic | [Orchestration trigger](../durable-functions/durable-functions-bindings.md#orchestration-trigger) |
+| [Activity](#activities) | Performs a single unit of work | [Activity trigger](../durable-functions/durable-functions-bindings.md#activity-trigger) |
+| [Entity](#entities) | Manages a small piece of state | [Entity trigger](../durable-functions/durable-functions-bindings.md#entity-trigger) |
+| [Client](#client) | Starts and manages orchestrations and entities | [Durable client binding](../durable-functions/durable-functions-bindings.md#orchestration-client) |
 
 ::: zone-end
 
@@ -44,8 +44,8 @@ The following table summarizes the core programming components and their roles:
 | - | - | - |
 | [Orchestrator](#orchestrators) | Coordinates workflow logic | A class or function registered with the worker |
 | [Activity](#activities) | Performs a single unit of work | A class or function registered with the worker |
-| [Entity](#entities) | Manages a small piece of state | A class registered with the worker |
-| [Client](#client) | Starts and manages orchestrations and entities | `DurableTaskClient` API |
+| [Entity](#entities) | Manages a small piece of state | A class or function registered with the worker |
+| [Client](#client) | Starts and manages orchestrations and entities | The SDK's client API |
 
 ::: zone-end
 
@@ -64,7 +64,7 @@ Orchestrators can also interact with [entities](#entities).
 
 ::: zone pivot="durable-functions"
 
-In Durable Functions, you define an orchestrator by using the [orchestration trigger binding](../../azure-functions/durable-functions/durable-functions-bindings.md#orchestration-trigger). The trigger provides a context object that you use to schedule tasks and receive results.
+In Durable Functions, you define an orchestrator by using the [orchestration trigger binding](../durable-functions/durable-functions-bindings.md#orchestration-trigger). The trigger provides a context object that you use to schedule tasks and receive results.
 
 ::: zone-end
 
@@ -91,7 +91,7 @@ Activities differ from orchestrators in key ways:
 
 ::: zone pivot="durable-functions"
 
-You define an activity function by using the [activity trigger binding](../../azure-functions/durable-functions/durable-functions-bindings.md#activity-trigger). The trigger provides the input that the orchestrator passed when scheduling the activity.
+You define an activity function by using the [activity trigger binding](../durable-functions/durable-functions-bindings.md#activity-trigger). The trigger provides the input that the orchestrator passed when scheduling the activity.
 
 ::: zone-end
 
@@ -102,7 +102,9 @@ You define an activity by implementing a class or function and registering it wi
 ::: zone-end
 
 > [!NOTE]
-> Because activities guarantee only at-least-once execution, make your activity logic [idempotent](https://en.wikipedia.org/wiki/Idempotence) whenever possible. For example, use "upserts" instead of inserts, or check for existing results before creating new resources.
+> Because activities guarantee only at-least-once execution, make your activity logic [idempotent](https://en.wikipedia.org/wiki/Idempotence). Use stable, operation-specific idempotency keys and atomic service-side deduplication for external changes. A separate check for an existing result before writing isn't sufficient to prevent concurrent duplicates.
+
+A successfully recorded activity result is reused during orchestrator replay; replay doesn't rerun that activity to refresh external data. For example, a recorded stock-availability result isn't a stock reservation. See [Coordinate changes to external business data](durable-task-orchestrations.md#coordinate-changes-to-external-business-data).
 
 Activities can run [serially](durable-task-sequence.md), in [parallel](durable-task-fan-in-fan-out.md), or in a combination of both.
 
@@ -120,7 +122,7 @@ Entities run operations serially: only one operation runs at a time for a given 
 
 ::: zone pivot="durable-functions"
 
-You define an entity function by using the [entity trigger binding](../../azure-functions/durable-functions/durable-functions-bindings.md#entity-trigger).
+You define an entity function by using the [entity trigger binding](../durable-functions/durable-functions-bindings.md#entity-trigger).
 
 > [!NOTE]
 > Entity functions are supported in .NET, JavaScript/TypeScript, Python, and Java, but not in PowerShell.
@@ -129,10 +131,10 @@ You define an entity function by using the [entity trigger binding](../../azure-
 
 ::: zone pivot="durable-task-sdks"
 
-You define an entity by implementing a class and registering it with the Durable Task worker.
+You define an entity by implementing a class or function and registering it with the Durable Task worker. The Go SDK supports function-based entities through `task.EntityContext`.
 
 > [!NOTE]
-> Entity support is available in the .NET, JavaScript/TypeScript, and Python SDKs. The Java SDK doesn't currently support entities.
+> Entity support is available in the .NET, JavaScript/TypeScript, Python, Java, and Go (preview) SDKs.
 
 ::: zone-end
 
@@ -151,15 +153,15 @@ The client component is how you interact with orchestrations and entities from o
 
 ::: zone pivot="durable-functions"
 
-Any non-orchestrator function can act as a client function. What makes it a client is the use of the [durable client output binding](../../azure-functions/durable-functions/durable-functions-bindings.md#orchestration-client). For example, you can start an orchestration from an HTTP-triggered function, a queue-triggered function, or a timer-triggered function.
+Any non-orchestrator function can act as a client function. What makes it a client is the use of the [durable client output binding](../durable-functions/durable-functions-bindings.md#orchestration-client). For example, you can start an orchestration from an HTTP-triggered function, a queue-triggered function, or a timer-triggered function.
 
-The durable client binding also provides APIs for interacting with [entities](durable-task-entities.md), including signaling entity operations and reading entity state. For more information, see the [entity client binding](../../azure-functions/durable-functions/durable-functions-bindings.md#entity-client).
+The durable client binding also provides APIs for interacting with [entities](durable-task-entities.md), including signaling entity operations and reading entity state. For more information, see the [entity client binding](../durable-functions/durable-functions-bindings.md#entity-client).
 
 ::: zone-end
 
 ::: zone pivot="durable-task-sdks"
 
-In the Durable Task SDKs, you interact with orchestrations and entities through the `DurableTaskClient` class. You create a client instance in your application code and call its methods to start, query, or manage orchestration and entity instances. The client can be used from any part of your application — an HTTP endpoint, a background service, a console app, or any other code.
+In the Durable Task SDKs, you create a client instance in your application code and call its methods to start, query, or manage orchestration and entity instances. For example, .NET uses `DurableTaskClient`, and Go uses `durabletaskscheduler.NewClient`. You can use the client from any part of your application — an HTTP endpoint, a background service, a console app, or any other code.
 
 ::: zone-end
 
@@ -171,12 +173,12 @@ For detailed information on all instance management operations, including code s
 
 Get started by creating your first Durable Function app:
 
-- [C#](../../azure-functions/durable-functions/durable-functions-isolated-create-first-csharp.md)
-- [JavaScript](../../azure-functions/durable-functions/quickstart-js-vscode.md)
-- [Python](../../azure-functions/durable-functions/quickstart-python-vscode.md)
-- [TypeScript](../../azure-functions/durable-functions/quickstart-ts-vscode.md)
-- [PowerShell](../../azure-functions/durable-functions/quickstart-powershell-vscode.md)
-- [Java](../../azure-functions/durable-functions/quickstart-java.md)
+- [C#](../durable-functions/durable-functions-isolated-create-first-csharp.md)
+- [JavaScript](../durable-functions/quickstart-js-vscode.md)
+- [Python](../durable-functions/quickstart-python-vscode.md)
+- [TypeScript](../durable-functions/quickstart-ts-vscode.md)
+- [PowerShell](../durable-functions/quickstart-powershell-vscode.md)
+- [Java](../durable-functions/quickstart-java.md)
 
 > [!div class="nextstepaction"]
 > [Learn more about durable orchestrations](durable-task-orchestrations.md)
@@ -188,6 +190,7 @@ Get started by creating your first Durable Function app:
 Get started with the Durable Task SDKs:
 
 - [Durable Task SDK quickstart](../sdks/quickstart-portable-durable-task-sdks.md)
+- [Develop with the Durable Task SDK for Go](../sdks/durable-task-go.md)
 - [Host a Durable Task SDK app on Azure Container Apps](../sdks/quickstart-container-apps-durable-task-sdk.md)
 
 > [!div class="nextstepaction"]

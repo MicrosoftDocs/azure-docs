@@ -1,9 +1,10 @@
 ---
 title: Common Issues - Unknown Config Status
-description: Azure CycleCloud common issue - Unknown Config Status
-author: adriankjohnson
-ms.date: 06/30/2025
-ms.author: adjohnso
+description: Troubleshoot the 'Unknown configuration status returned' error in Azure CycleCloud and how to resolve it.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: troubleshooting-problem-resolution
+ms.author: mattmcinnes
 ---
 # Common issues: Unknown configuration status returned
 

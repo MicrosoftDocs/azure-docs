@@ -2,8 +2,8 @@
 title: Transfer Azure product billing ownership to a Microsoft Customer Agreement
 description: Learn how to transfer billing ownership of Azure subscriptions, reservations, and savings plans.
 ms.topic: how-to
-ms.date: 12/29/2025
-author: Nicholak-MS
+ms.date: 10/30/2026
+author: ChrisLodwig
 ms.author: clodwig
 ms.reviewer: clodwig
 ms.service: cost-management-billing
@@ -46,9 +46,9 @@ Before you transfer billing products, read [Supplemental information about trans
 ## Prerequisites
 
 >[!IMPORTANT]
-> - If your enrollment transfer (e.g. EA to MCA, EA to EA, etc.) involves a change in pricing currency (e.g. EUR to USD), savings plans from the source enrollment will not be transferred to the destination enrollment. To learn about your options, see [Transfer reservations and savings plans with currency change](subscription-transfer.md#transfer-reservations-and-savings-plans-with-currency-change).
+> - Confirm that your source agreement, destination agreement, and transfer method support the reservation or Savings Plan transfer in the [product transfer support table](subscription-transfer.md#product-transfer-support).
+> - An individual product-transfer request can't transfer a non-USD-priced Savings Plan. If you select one, the request displays a warning directing you to contact Azure support. For currency outcomes after confirming transfer eligibility, use the [currency-change guidance in the Azure product transfer hub](subscription-transfer.md#transfer-reservations-and-savings-plans-with-currency-change). The EA-to-MCA enrollment migration has separate Savings Plan replacement options; don't apply either migration option to an individual product-transfer request.
 > - When you transfer subscriptions, cost and usage data for your Azure products aren't accessible after the transfer. We recommend that you [download your cost and usage data](../understand/download-azure-daily-usage.md) and invoices before you transfer subscriptions.
-> - When there's a currency change during or after transfer, reservations paid for monthly are canceled. Cancellation happens at the time of the next monthly payment for an individual reservation. The cancellation is intentional and only affects monthly, not up front, reservation purchases. For more information, see [Transfer Azure Enterprise enrollment accounts and subscriptions](ea-transfers.md#prerequisites-1).
 
 Before you begin, make sure that the people involved in the product transfer have the required permissions.
 
@@ -82,6 +82,7 @@ When you transfer a subscription from an Enterprise Agreement to a Microsoft Cus
 - The Marketplace purchase must pass all eligibility checks before transfer. For example, the purchase must be available for use in the target agreement.
 - All other assets in the source subscription must also be able to successfully be transferred. Otherwise, the transfer fails.
 
+Software as a service (SaaS) products are an exception. A SaaS subscription is billed through the Azure subscription but doesn't move with it, so you transfer SaaS billing ownership separately. For more information, see [Software as a Service (SaaS) transfer](mpa-request-ownership.md#software-as-a-service-saas-transfer).
 
 ## Create the product transfer request
 
@@ -192,7 +193,7 @@ You can request billing ownership of products for the following subscription typ
 - [Action pack](https://azure.microsoft.com/offers/ms-azr-0025p/)¹
 - [Azure Pass Sponsorship](https://azure.microsoft.com/offers/azure-pass/)¹
 - [Enterprise Dev/Test](https://azure.microsoft.com/offers/ms-azr-0148p/)
-- [Pay-As-You-Go](https://azure.microsoft.com/offers/ms-azr-0003p/)
+- [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn)
 - [Pay-As-You-Go Dev/Test](https://azure.microsoft.com/offers/ms-azr-0023p/)
 - [Microsoft Azure Plan](https://azure.microsoft.com/offers/ms-azr-0017g/)²
 - [Microsoft Azure Sponsored Offer](https://azure.microsoft.com/offers/ms-azr-0036p/)¹

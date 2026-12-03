@@ -5,7 +5,7 @@ services: application-gateway
 author: mbender-ms
 ms.service: azure-application-gateway
 ms.topic: concept-article
-ms.date: 04/30/2026
+ms.date: 09/04/2026
 ms.author: mbender
 ms.custom:
   - build-2025
@@ -46,7 +46,7 @@ The default affinity cookie name is *ApplicationGatewayAffinity* and you can cha
 
 ### Connection draining
 
-Connection draining helps you gracefully remove backend pool members during planned service updates. It applies to backend instances that are explicitly removed from the backend pool.
+Connection draining helps you gracefully remove backend pool members during planned service updates, rolling deployments, scale-in events, or gateway configuration updates. Use connection draining to reduce intermittent 502 errors and connection loss when backend instances are explicitly removed from the backend pool.
 
 You can apply this setting to all backend pool members by enabling Connection Draining in the Backend Setting. It ensures that all deregistering instances in a backend pool don't receive any new requests/connections while maintaining the existing connections until the configured timeout value. This process is also true for WebSocket connections.
 
@@ -59,6 +59,12 @@ The only exception to this process are requests bound for deregistering instance
 
 > [!NOTE]
 > There's a limitation where a configuration update will terminate ongoing connections after the connection draining timeout. To address this limitation, you must increase the connection draining timeout in the backend settings to a value higher than the max expected client download time. 
+
+To update the connection draining timeout with Azure CLI, run `az network application-gateway http-settings update` and set `--connection-draining-timeout` on the backend HTTP settings. A value of 0 disables connection draining, and values from 1 to 3,600 seconds enable it.
+
+
+> [!NOTE]
+> If you observe intermittent 502 errors during deployments, rolling updates, or scale-in events, the connection draining timeout might be too short. Increase `--connection-draining-timeout` to a value greater than your maximum expected client transfer time.
 
 ### Protocol
 
@@ -103,7 +109,9 @@ The default validation settings ensure secure TLS communication between the gate
 
 ### Request timeout
 
-This setting is the number of seconds that the application gateway waits to receive a response from the backend server. The default value is 20 seconds. However, you can wish to adjust this setting to the needs of your application. Acceptable values are from 1 second to 86400 seconds (24 hours).
+The request timeout specifies how long, in seconds, Application Gateway waits for a response from the backend server. The default is 20 seconds. For a private backend, the supported range is 1 to 86,400 seconds (24 hours). For an external backend, the supported range is 1 to 240 seconds (4 minutes). For more information, see [Azure Application Gateway limits](../azure-resource-manager/management/azure-subscription-service-limits.md#azure-application-gateway-limits).
+
+If a backend server doesn't respond before the request timeout expires, the request can fail. In Application Gateway v1, the client can receive an HTTP 502 (Bad Gateway) response. For SKU-specific response behavior and remediation guidance, see [Backend request time-out is exceeded](/troubleshoot/azure/application-gateway/application-gateway-troubleshooting-502#backend-request-time-out-is-exceeded).
 
 ### Override backend path
 

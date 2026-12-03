@@ -6,7 +6,7 @@ ms.service: azure-virtual-network
 ms.topic: how-to
 ms.tgt_pltfrm: vm-linux
 ms.custom: linux-related-content
-ms.date: 04/18/2023
+ms.date: 07/16/2026
 ms.author: steveesp
 # Customer intent: "As a system administrator managing Linux and FreeBSD VMs, I want to configure and monitor Accelerated Networking so that I can optimize network performance and reduce latency for my applications running in Azure."
 ---
@@ -15,13 +15,13 @@ ms.author: steveesp
 
 When a virtual machine (VM) is created in Azure, a synthetic network interface is created for each virtual NIC in its configuration. The synthetic interface is a VMbus device and uses the netvsc driver. Network packets that use this synthetic interface flow through the virtual switch in the Azure host and onto the datacenter's physical network.
 
-If the VM is configured with Accelerated Networking, a second network interface is created for each virtual NIC that's configured. The second interface is an SR-IOV virtual function (VF) offered by the physical network's NIC in the Azure host. The VF interface shows up in the Linux guest as a PCI device. It uses the Mellanox mlx4 or mlx5 driver in Linux, because Azure hosts use physical NICs from Mellanox.
+If you configure the VM with Accelerated Networking, the platform creates a second network interface for each virtual NIC. This second interface is an SR-IOV virtual function (VF) offered by the physical network's NIC in the Azure host. The VF interface appears in the Linux guest as a PCI device. Depending on the underlying host hardware, the VF is backed by either an NVIDIA/Mellanox ConnectX NIC, which uses the `mlx4` or `mlx5` driver, or a Microsoft Azure Network Adapter (MANA), which uses the MANA driver. For more information about MANA, see [Microsoft Azure Network Adapter (MANA) overview](accelerated-networking-mana-overview.md).
 
 Most network packets go directly between the Linux guest and the physical NIC without traversing the virtual switch or any other software that runs on the host. Because of the direct access to the hardware, network latency is lower and less CPU time is used to process network packets, when compared with the synthetic interface.
 
-Different Azure hosts use different models of Mellanox physical NIC. Linux automatically determines whether to use the mlx4 or mlx5 driver. The Azure infrastructure controls the placement of the VM on the Azure host. With no customer option to specify which physical NIC a VM deployment uses, the VMs must include both drivers. If a VM is stopped or deallocated and then restarted, it might be redeployed on hardware with a different model of Mellanox physical NIC. Therefore, it might use the other Mellanox driver.
+Different Azure hosts use different NIC hardware. On NVIDIA/Mellanox-backed hosts, Linux automatically determines whether to use the `mlx4` or `mlx5` driver. MANA-backed hosts use the MANA driver. The Azure infrastructure controls the placement of the VM on the Azure host. You can't specify which physical NIC a VM deployment uses. The VMs must include the drivers for all supported NIC types. If you stop or deallocate and then restart a VM, the VM might be redeployed on hardware with a different NIC model. Therefore, it might use a different driver.
 
-If a VM image doesn't include a driver for the Mellanox physical NIC, networking capabilities continue to work at the slower speeds of the virtual NIC. The portal, the Azure CLI, and Azure PowerShell display the Accelerated Networking feature as _enabled_.
+If a VM image doesn't include a driver for the host's physical NIC, networking continues to work through the virtual NIC, and the portal, the Azure CLI, and Azure PowerShell continue to display Accelerated Networking as _enabled_. The performance impact depends on the host hardware. On NVIDIA/Mellanox-backed hosts, networking runs at the slower speeds of the virtual NIC. On MANA-backed hosts, the VM keeps networking connectivity and near-line-rate performance through the virtual NIC. To achieve the networking performance specified for the VM size, install the MANA driver in the guest operating system.
 
 FreeBSD provides the same support for Accelerated Networking as Linux when it's running in Azure. The remainder of this article describes Linux and uses Linux examples, but the same functionality is available in FreeBSD.
 
@@ -32,7 +32,7 @@ FreeBSD provides the same support for Accelerated Networking as Linux when it's 
 
 The synthetic network interface and VF interface are automatically paired and act as a single interface in most aspects used by applications. The netvsc driver does the bonding. Depending on the Linux distribution, udev rules and scripts might help in naming the VF interface and in configuring the network.
 
-If the VM is configured with multiple virtual NICs, the Azure host provides a unique serial number for each one. It allows Linux to do the proper pairing of synthetic and VF interfaces for each virtual NIC.
+If you configure the VM with multiple virtual NICs, the Azure host provides a unique serial number for each one. This serial number allows Linux to properly pair the synthetic and VF interfaces for each virtual NIC.
 
 The synthetic and VF interfaces have the same MAC address. Together, they constitute a single NIC from the standpoint of other network entities that exchange packets with the virtual NIC in the VM. Other entities don't take any special action because of the existence of both the synthetic interface and the VF interface.
 
@@ -59,13 +59,13 @@ TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 The synthetic interface always has a name in the form `eth\<n\>`. Depending on the Linux distribution, the VF interface might have a name in the form `eth\<n\>`. Or it might have a different name in the form of `enP\<n\>` because of a udev rule that does renaming.
 
-You can determine whether a particular interface is the synthetic interface or the VF interface by using the shell command line that shows the device driver that the interface uses:
+You can determine whether a particular interface is synthetic or VF by using a shell command that shows which device driver the interface uses:
 
 ```output
 $ ethtool -i <interface name> | grep driver
 ```
 
-If the driver is `hv_netvsc`, it's the synthetic interface. The VF interface has a driver name that contains "mlx." The VF interface is also identifiable because its `flags` field includes `SLAVE`. This flag indicates that it's under the control of the synthetic interface that has the same MAC address.
+If the driver is `hv_netvsc`, it's the synthetic interface. The VF interface uses a hardware-specific driver: an NVIDIA/Mellanox VF has a driver name that contains "mlx," and a MANA VF uses the "mana" driver. The VF interface is also identifiable because its `flags` field includes `SLAVE`. This flag indicates that it's under the control of the synthetic interface that has the same MAC address.
 
 IP addresses are assigned only to the synthetic interface. The output of `ifconfig` or `ip addr` also shows this distinction.
 
@@ -86,9 +86,9 @@ U1804:~# ethtool -S eth0 | grep ' vf_'
  vf_tx_dropped: 0
 ```
 
-If these counters are incrementing on successive execution of the `ethtool` command, network traffic is flowing over the VF interface.
+If these counters increment on successive executions of the `ethtool` command, network traffic flows over the VF interface.
 
-You can verify the existence of the VF interface as a PCI device by using the `lspci` command. For example, on the Generation 1 VM, you might get output similar to the following output. (Generation 2 VMs don't have the legacy PCI devices.)
+You can verify the existence of the VF interface as a PCI device by using the `lspci` command. For example, on the Generation 1 VM, you might get output similar to the following. (Generation 2 VMs don't have the legacy PCI devices.)
 
 ```output
 U1804:~# lspci
@@ -100,15 +100,62 @@ U1804:~# lspci
 cf63:00:02.0 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx Virtual Function] (rev 80)
 ```
 
-In this example, the last line of output identifies a VF from the Mellanox ConnectX-4 physical NIC.
+In this example, the last line of output identifies a VF from an NVIDIA/Mellanox ConnectX-4 physical NIC. On MANA-backed hardware, the `lspci` output instead identifies a Microsoft Azure Network Adapter VF.
 
 The `ethtool -l` or `ethtool -L` command (to get and set the number of transmit and receive queues) is an exception to the guidance to interact with the `eth<n>` interface. You can use this command directly against the VF interface to control the number of queues for the VF interface. The number of queues for the VF interface is independent of the number of queues for the synthetic interface.
+
+## Linux `rp_filter` setting when using Accelerated Networking
+
+When you enable Accelerated Networking, the VM can receive traffic on the VF interface while Linux routing state and IP configuration are associated with the synthetic interface. During normal operation and host servicing events (when traffic can switch between VF and synthetic paths), this behavior can appear asymmetric to reverse path filtering.
+
+If you set `rp_filter` to strict mode (`1`), Linux might drop legitimate packets if the incoming interface isn't the interface Linux considers the best reverse path. To reduce unexpected packet drops while retaining source validation, set `rp_filter` to loose mode (`2`).
+
+In Linux, `rp_filter` values are:
+
+* `0`: Disabled
+* `1`: Strict mode
+* `2`: Loose mode
+
+To check current values:
+
+```output
+$ sysctl net.ipv4.conf.all.rp_filter
+$ sysctl net.ipv4.conf.default.rp_filter
+$ sysctl net.ipv4.conf.eth0.rp_filter
+```
+
+Replace `eth0` with your synthetic interface name if your VM uses a different naming scheme.
+
+To set loose mode immediately:
+
+```output
+$ sudo sysctl -w net.ipv4.conf.all.rp_filter=2
+$ sudo sysctl -w net.ipv4.conf.default.rp_filter=2
+```
+
+To persist the setting across reboots, add this content to a sysctl configuration file (for example, `/etc/sysctl.d/99-azure-an-rpfilter.conf`):
+
+```output
+net.ipv4.conf.all.rp_filter=2
+net.ipv4.conf.default.rp_filter=2
+```
+
+Then apply the persisted settings:
+
+```output
+$ sudo sysctl --system
+```
+
+For detailed `rp_filter` semantics, see:
+
+* Linux kernel IP sysctl reference (`rp_filter`): [https://docs.kernel.org/networking/ip-sysctl.html](https://docs.kernel.org/networking/ip-sysctl.html)
+* RFC 3704 (Strict and Loose Reverse Path Forwarding): [https://www.rfc-editor.org/rfc/rfc3704](https://www.rfc-editor.org/rfc/rfc3704)
 
 ## Interpreting startup messages
 
 During startup, Linux shows many messages related to the initialization and configuration of the VF interface. It also shows information about the bonding with the synthetic interface. Understanding these messages can be helpful in identifying any problems in the process.
 
-Here's example output from the `dmesg` command, trimmed to just the lines that are relevant to the VF interface. Depending on the Linux kernel version and distribution in your VM, the messages might vary slightly, but the overall flow is the same.
+Here's an example output from the `dmesg` command, trimmed to just the lines that are relevant to the VF interface. Depending on the Linux kernel version and distribution in your VM, the messages might vary slightly, but the overall flow is the same.
 
 ```output
 [    2.327663] hv_vmbus: registering driver hv_netvsc
@@ -191,7 +238,7 @@ In this context, Azure host servicing might include updating the components of t
 
 The automatic switching between the VF interface and the synthetic interface ensures that servicing events don't disturb workloads if applications interact only with the synthetic interface. Latencies and CPU load might be higher during these periods because of the use of the synthetic interface. The duration of such periods is typically about 30 seconds but sometimes might be as long as a few minutes.
 
-The removal and readd of the VF interface during a servicing event is visible in the `dmesg` output in the VM.  Here's typical output:
+The `dmesg` output in the VM shows the removal and re-addition of the VF interface during a servicing event. Here's typical output:
 
 ```output
 [   8160.911509] hv_netvsc 000d3af5-76bd-000d-3af5-76bd000d3af5 eth0: Data path switched from VF: enP53091s1np0
@@ -213,7 +260,7 @@ The data path has been switched away from the VF interface, and the VF interface
 [   8225.667978] pci cf63:00:02.0: BAR 0: assigned [mem 0xfe0000000-0xfe00fffff 64bit pref]
 ```
 
-When the VF interface is re-added after servicing is complete, a new PCI device with the specified GUID is detected. It's assigned the same PCI domain ID (0xcf63) as before. The handling of the readd VF interface is like the handling during the initial startup.
+When the process re-adds the VF interface after servicing is complete, it detects a new PCI device with the specified GUID. It assigns the same PCI domain ID (0xcf63) as before. The handling of the re-added VF interface is similar to handling during the initial startup.
 
 ```output
 [   8225.679672] mlx5_core cf63:00:02.0: firmware version: 14.25.8362

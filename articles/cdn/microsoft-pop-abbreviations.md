@@ -3,9 +3,9 @@ ROBOTS: NOINDEX
 title: Microsoft POP locations by abbreviation for Azure CDN
 description: This article lists Microsoft POP locations, sorted by POP abbreviation, for Azure CDN.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
-ms.service: azure-cdn
+author: diberry
+ms.author: diberry
+ms.service: azure-content-delivery-network
 ms.topic: concept-article
 ms.date: 02/28/2026
 ms.custom: references_regions

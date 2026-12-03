@@ -3,9 +3,9 @@ ROBOTS: NOINDEX
 title: Onboard a root or apex domain to an existing Azure CDN endpoint - Azure portal
 description: Learn how to onboard a root or apex domain to an existing Azure CDN endpoint using the Azure portal.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
-ms.service: azure-cdn
+author: diberry
+ms.author: diberry
+ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
 # Customer intent: As a domain owner, I want to onboard my root or apex domain to an existing CDN endpoint, so that I can ensure proper DNS configuration and HTTPS support for my web applications.

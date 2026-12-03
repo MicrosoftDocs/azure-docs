@@ -1,8 +1,8 @@
 ---
 title: Create Azure Service Bus namespace and queue using Azure template
 description: 'Quickstart: Create a Service Bus namespace and a queue using Azure Resource Manager template'
-author: spelluru
-ms.author: spelluru
+author: EldertGrootenboer
+ms.author: egrootenboer
 ms.date: 08/25/2022
 ms.topic: quickstart
 ms.tgt_pltfrm: dotnet
@@ -47,6 +47,9 @@ The resources defined in the template include:
 > - [Create a Service Bus namespace with topic, subscription, and rule](service-bus-resource-manager-namespace-topic-with-rule.md)
 
 You can find more template from [Azure Quickstart Templates](https://azure.microsoft.com/resources/templates/?resourceType=Microsoft.Servicebus&pageNumber=1&sort=Popular)
+
+> [!NOTE]
+> If your queue name contains forward slashes (`/`), use `~` (tilde) in place of `/` in the template resource name. For example, to create a queue named `orders/us/west`, specify the name as `orders~us~west`. For details, see [Entity names with forward slashes](service-bus-resource-manager-exceptions.md#error-entity-names-with-forward-slashes).
 
 ## Deploy the template
 

@@ -3,7 +3,7 @@ title: How to create, assign, and use a User Assigned Managed Identity in Azure 
 description: Learn how to create, assign, and use a User Assigned Managed Identity in Azure Operator Service Manager.
 author: msftadam
 ms.author: adamdor
-ms.date: 6/9/2025
+ms.date: 12/1/2026
 ms.topic: how-to
 ms.service: azure-operator-service-manager
 ms.custom: sfi-image-nochange
@@ -159,6 +159,14 @@ resource roleAssignmentContributor 'Microsoft.Authorization/roleAssignments@2020
 ```
 
 ## Use a UAMI with NF and SNS operations
+
+### Usage considerations
+
+A single UAMI can only be referenced by a single SNS/NF instance. To manage multiple SNS/NF instances, repeat the process to create multiple UAMI, one for each SNS/NF instance. 
+
+> [!NOTE]
+> Attempts to share a single UAMI across multiple SNS/NF instances may result in a deployment error. That error will return:  
+> ``Status = Failed ; Code = InternalServerError ; Message = Invalid IdentityUrl.``
 
 ### NF template considerations
 

@@ -1,9 +1,10 @@
 ---
 title: Common Issues - Unavailable SKU| Microsoft Docs
-description: Azure CycleCloud common issue - Unavailable SKU
-author: adriankjohnson
-ms.date: 06/30/2025
-ms.author: adjohnso
+description: Troubleshoot 'requested VM size not available' (unavailable SKU) errors in Azure CycleCloud.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: troubleshooting-problem-resolution
+ms.author: mattmcinnes
 ---
 # Common issues: Unavailable virtual machine SKU
 

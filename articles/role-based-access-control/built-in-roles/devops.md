@@ -4,10 +4,10 @@ description: This article lists the Azure built-in roles for Azure role-based ac
 ms.service: role-based-access-control
 ms.topic: generated-reference
 ms.workload: identity
-author: rolyon
+author: diberry
 manager: pmwongera
-ms.author: rolyon
-ms.date: 04/09/2026
+ms.author: diberry
+ms.date: 07/01/2026
 ms.custom: generated
 ---
 
@@ -360,7 +360,7 @@ Provides access to manage environment resources.
 
 Provides access to create and manage dev boxes.
 
-[Learn more](/azure/dev-box/how-to-dev-box-user)
+[Learn more](/azure/dev-box/how-to-manage-dev-center)
 
 > [!div class="mx-tableFixed"]
 > | Actions | Description |

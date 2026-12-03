@@ -1,9 +1,10 @@
 ---
 title: Using Event Grid
-description: Process CycleCloud events through Event Grid
-author: dougclayton
-ms.date: 07/01/2025
-ms.author: doclayto
+description: Learn how to process Azure CycleCloud cluster and node events through Azure Event Grid and route them to destinations like Storage queues.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: how-to
+ms.author: mattmcinnes
 monikerRange: '>= cyclecloud-8'
 ---
 

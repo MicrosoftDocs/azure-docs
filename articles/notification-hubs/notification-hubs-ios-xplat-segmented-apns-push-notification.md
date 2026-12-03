@@ -2,7 +2,7 @@
 title: Send push notifications to specific iOS devices using Azure Notification Hubs | Microsoft Docs
 description: In this tutorial, you learn how to use Azure Notification Hubs to send push notifications to specific iOS devices.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 
 ms.service: azure-notification-hubs
@@ -10,7 +10,7 @@ ms.tgt_pltfrm: mobile-ios
 ms.devlang: objective-c
 ms.topic: article
 ms.date: 11/07/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 11/07/2019
 ms.custom: sfi-ropc-nochange

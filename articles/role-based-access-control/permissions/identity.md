@@ -3,10 +3,10 @@ title: Azure permissions for Identity - Azure RBAC
 description: Lists the permissions for the Azure resource providers in the Identity category.
 ms.service: role-based-access-control
 ms.topic: generated-reference
-author: rolyon
+author: diberry
 manager: pmwongera
-ms.author: rolyon
-ms.date: 04/09/2026
+ms.author: diberry
+ms.date: 07/01/2026
 ms.custom: generated
 ---
 
@@ -181,6 +181,9 @@ Azure service: [Azure Active Directory B2C](/azure/active-directory-b2c/)
 > | `Microsoft.AzureActiveDirectory/directories/write` | Create or update Directory resource |
 > | `Microsoft.AzureActiveDirectory/directories/read` | View Directory resource |
 > | `Microsoft.AzureActiveDirectory/directories/delete` | Delete Directory resource |
+> | `Microsoft.AzureActiveDirectory/entraTenants/write` | Create or update Entra Tenant resource |
+> | `Microsoft.AzureActiveDirectory/entraTenants/read` | View Entra Tenant resource |
+> | `Microsoft.AzureActiveDirectory/entraTenants/delete` | Delete Entra Tenant resource |
 > | `Microsoft.AzureActiveDirectory/guestUsages/write` | Create or update Guest Usages resource |
 > | `Microsoft.AzureActiveDirectory/guestUsages/read` | View Guest Usages resource |
 > | `Microsoft.AzureActiveDirectory/guestUsages/delete` | Delete Guest Usages resource |

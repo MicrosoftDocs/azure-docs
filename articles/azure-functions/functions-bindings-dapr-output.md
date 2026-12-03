@@ -2,7 +2,7 @@
 title: Dapr Binding output binding for Azure Functions
 description: Learn how to provide Dapr Binding output binding data during a function execution in Azure Functions.
 ms.topic: reference
-ms.date: 05/10/2024
+ms.date: 10/13/2026
 ms.author: nigreenf
 ms.reviewer: hannahhunter
 ms.subservice: dapr
@@ -13,6 +13,8 @@ zone_pivot_groups: programming-languages-set-functions-lang-workers
 ---
 
 # Dapr Binding output binding for Azure Functions
+
+[!INCLUDE [dapr-support](../../includes/functions-dapr-support-limitations.md)]
 
 The Dapr output binding allows you to send a value to a Dapr output binding during a function execution.
 
@@ -46,9 +48,9 @@ public static async Task Run(
 # [Isolated process](#tab/isolated-process)
 
 More samples for the Dapr output invoke binding are available in the [GitHub repository](https://github.com/Azure/azure-functions-dapr-extension/blob/master/samples/dotnet-isolated-azurefunction/OutputBinding).
-
+<!--
 :::code language="csharp" source="~/azure-functions-dapr-extension/samples/dotnet-isolated-azurefunction/OutputBinding/SendMessageToKafka.cs" range="16-25"::: 
-
+-->
 ---
 
 ::: zone-end 

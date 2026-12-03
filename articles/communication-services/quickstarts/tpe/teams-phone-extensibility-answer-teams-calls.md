@@ -2,10 +2,10 @@
 title: Answer Teams Phone calls from Call Automation
 titleSuffix: An Azure Communication Services article
 description: This article describes how to receive and answer incoming Teams Phone Extensibility calls on Azure Communication Services.
-author: sofiar
+author: diberry
 manager: miguelher
 services: azure-communication-services
-ms.author: sofiar
+ms.author: diberry
 ms.date: 09/01/2025
 ms.topic: quickstart
 ms.service: azure-communication-services
@@ -42,13 +42,13 @@ For more details, follow this guide: [Associate your Azure Communication Service
 
 Send a request to the Microsoft Teams Extension access assignments API to allow receiving calls for the Teams resource account. For more details on how to authenticate the web request, follow this guide: [Authentication](/rest/api/communication/authentication)
 
-The following example shows a request for a Teams Tenant with identifier `87d349ed-44d7-43e1-9a83-5f2406dee5bd` and a Teams resource account oid with identifier `e5b7f628-ea94-4fdc-b3d9-1af1fe231111`.
+The following example shows a request for a Teams Tenant with identifier `aaaabbbb-0000-cccc-1111-dddd2222eeee` and a Teams resource account oid with identifier `aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb`.
 
 ```http
-PUT {endpoint}/access/teamsExtension/tenants/87d349ed-44d7-43e1-9a83-5f2406dee5bd/assignments/e5b7f628-ea94-4fdc-b3d9-1af1fe231111?api-version=2025-06-30
+PUT {endpoint}/access/teamsExtension/tenants/aaaabbbb-0000-cccc-1111-dddd2222eeee/assignments/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb?api-version=2025-06-30
 
 {
-    "principalType" : "teamsResourceAccount",
+    "principalType" : "teamsResourceAccount"
 }
 ```
 
@@ -63,9 +63,9 @@ HTTP/1.1 201 Created
 Content-type: application/json
 
 {
-    "objectId": "e5b7f628-ea94-4fdc-b3d9-1af1fe231111",
-    "tenantId": "87d349ed-44d7-43e1-9a83-5f2406dee5bd",
-    "principalType" : "teamsResourceAccount",
+    "objectId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+    "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
+    "principalType" : "teamsResourceAccount"
 }
 ```
 
@@ -74,7 +74,7 @@ Content-type: application/json
 Send a request to the Microsoft Teams Extension access assignments API to delete the entry for your Teams resource account.
 
 ```http
-DELETE {endpoint}/access/teamsExtension/assignments/e5b7f628-ea94-4fdc-b3d9-1af1fe231111?api-version=2025-06-30
+DELETE {endpoint}/access/teamsExtension/assignments/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb?api-version=2025-06-30
 ```
 
 ### Response
@@ -89,12 +89,12 @@ Content-type: application/json
 To verify that the Teams resource account is no longer linked with the Communication Services resource, you can send a GET request to the Microsoft Teams Extension access assignments API. Verify that its response status code is 404. 
 
 ```http
-GET {endpoint}/access/teamsExtension/assignments/e5b7f628-ea94-4fdc-b3d9-1af1fe231111?api-version=2025-06-30
+GET {endpoint}/access/teamsExtension/assignments/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb?api-version=2025-06-30
 ```
 
 ## Receive and answer incoming calls
 
-### Setup and host your Azure DevTunnel
+### Set up and host your Azure DevTunnel
 
 DevTunnels create a persistent endpoint URL which allows anonymous access. We use this endpoint to notify your application of calling events from the Azure Communication Services Call Automation service.
 
@@ -113,37 +113,41 @@ app.MapPost("/api/incomingCall", async (
     [FromBody] EventGridEvent[] eventGridEvents,
     ILogger<Program> logger) =>
 {
-    if (eventGridEvent.TryGetSystemEventData(out object systemEvent))
+    foreach (var eventGridEvent in eventGridEvents)
     {
-        switch (systemEvent)
+        if (eventGridEvent.TryGetSystemEventData(out object systemEvent))
         {
-            case SubscriptionValidationEventData subscriptionValidated:
-               var responseData = new SubscriptionValidationResponse
-                {
-                    ValidationResponse = subscriptionValidationEventData.ValidationCode
-                };
-                return Results.Ok(responseData);
+            switch (systemEvent)
+            {
+                case SubscriptionValidationEventData subscriptionValidated:
+                    var responseData = new SubscriptionValidationResponse
+                    {
+                        ValidationResponse = subscriptionValidated.ValidationCode
+                    };
+                    return Results.Ok(responseData);
 
-            case AcsIncomingCallEventData incomingCall:
-                var callbackUri = new Uri(new Uri(devTunnelUri), $"/api/callbacks");
-                var options = new AnswerCallOptions(incomingCallContext, callbackUri);
+                case AcsIncomingCallEventData incomingCall:
+                    var incomingCallContext = incomingCall.IncomingCallContext;
+                    var callbackUri = new Uri(new Uri(devTunnelUri), $"/api/callbacks");
+                    var options = new AnswerCallOptions(incomingCallContext, callbackUri);
 
-                AnswerCallResult answerCallResult = await callAutomationClient.AnswerCallAsync(options);
-                logger.LogInformation($"Answered call for connection id: {answerCallResult.CallConnection.CallConnectionId}");
+                    AnswerCallResult answerCallResult = await callAutomationClient.AnswerCallAsync(options);
+                    logger.LogInformation($"Answered call for connection id: {answerCallResult.CallConnection.CallConnectionId}");
 
-                //Use EventProcessor to process CallConnected event
+                    //Use EventProcessor to process CallConnected event
 
-                var answerResult =  await answerCallResult.WaitForEventProcessorAsync();
-                if (answerResult.IsSuccess)
-                {
-                   logger.LogInformation($"Call connected event received for connection id: {answerResult.SuccessResult.CallConnectionId}");
-                   var callConnectionMedia = answerCallResult.CallConnection.GetCallMedia();
-                }
-                return Results.Ok();
+                    var answerResult = await answerCallResult.WaitForEventProcessorAsync();
+                    if (answerResult.IsSuccess)
+                    {
+                        logger.LogInformation($"Call connected event received for connection id: {answerResult.SuccessResult.CallConnectionId}");
+                        var callConnectionMedia = answerCallResult.CallConnection.GetCallMedia();
+                    }
+                    return Results.Ok();
 
-            default:
-                logger.LogInformation($"Received unexpected event of type {eventGridEvent.EventType}");
-                return Results.BadRequest();
+                default:
+                    logger.LogInformation($"Received unexpected event of type {eventGridEvent.EventType}");
+                    return Results.BadRequest();
+            }
         }
     }
     return Results.Ok();
@@ -174,14 +178,14 @@ app.MapPost("/api/incomingCall", async (
     },
   },
   "incomingCallContext": "<CALL_CONTEXT VALUE>",
-  "correlationId": "2e0fa6fe-bf3e-4351-9beb-568add4f5315"
+  "correlationId": "aaaa0000-bb11-2222-33cc-444444dddddd"
 }
 ```
 
 ## Next steps
   
 > [!div class="nextstepaction"]
-> [REST API for Teams Phone extensibility](./teams-phone-extensiblity-rest-api.md)
+> [REST API for Teams Phone extensibility](./teams-phone-extensibility-rest-api.md)
 
 ## Related articles
 

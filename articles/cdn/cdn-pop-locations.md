@@ -2,10 +2,10 @@
 title: Azure Content Delivery Network POP locations by region
 description: This article lists Azure Content Delivery Network POP locations, sorted by region, for Azure Content Delivery Network products.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumud
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: concept-article
 ms.date: 02/28/2026
 ms.custom: references_regions

@@ -5,7 +5,7 @@ author: bharathim
 ms.author: bselvaraj
 ms.service: azure-data-manager-energy
 ms.topic: article
-ms.date: 09/20/2022
+ms.date: 11/14/2026
 ms.custom: template-concept
 ---
 
@@ -21,6 +21,71 @@ Azure Data Manager for Energy is updated on an ongoing basis. To stay up to date
 
 This page is updated with the details about the upcoming release approximately a week before the actual deployment.
 <hr width = 100%>
+
+## November 2026
+
+### Analytics Consumption Zone (ACZ) - Generally Available
+
+Analytics Consumption Zone (ACZ) is now generally available on Developer and Standard tier instances of Azure Data Manager for Energy. ACZ synchronizes OSDU&reg; data into your Azure Data Lake Storage Gen2 account in open Delta Parquet format, so you can use the data with Microsoft Fabric, Azure Databricks, Snowflake, and other analytics platforms without building and maintaining custom data pipelines.
+
+With this release:
+
+- **Catalog metadata synchronization (GA)**: Synchronize [all catalog data or only the kinds you select](tutorial-analytics-consumption-zone-apis.md). Supported on Developer and Standard tier instances.
+- **Historical snapshot and incremental synchronization**: Each [ACZ instance](concepts-analytics-consumption-zone.md) takes a historical snapshot, then incrementally synchronizes changes to your Azure Data Lake Storage Gen2 account in Delta Parquet format.
+- **Analytics platform integration**: Follow step-by-step guidance to connect ACZ data to [Microsoft Fabric](how-to-connect-analytics-consumption-zone-to-fabric.md), [Azure Databricks](how-to-connect-analytics-consumption-zone-to-databricks.md), and [Snowflake](how-to-connect-analytics-consumption-zone-to-snowflake.md).
+- **Self-service enablement**: [Enable ACZ](how-to-enable-analytics-consumption-zone.md) on your Azure Data Manager for Energy resource in the Azure portal. You no longer need an allow list. Then create and manage ACZ instances by using the [ACZ APIs](tutorial-analytics-consumption-zone-apis.md).
+- **In preview**: [Wellbore DDMS synchronization](concepts-analytics-consumption-zone.md), which uses a new `wellboreDDMS` folder layout, and [entitlements export](concepts-analytics-consumption-zone-entitlements.md) to a Delta table for entitlement-aware filtering in your analytics platform. To enable entitlements export, [create a support request](https://portal.azure.com/#view/Microsoft_Azure_Support/HelpAndSupportBlade).
+
+Starting in early November 2026, Azure Data Manager for Energy bills ACZ as an add-on. Charges apply to Azure Data Manager for Energy resources that have ACZ enabled, including resources where ACZ was enabled during the preview. Pricing details will be available on the [Azure Data Manager for Energy pricing page](https://azure.microsoft.com/pricing/details/energy-data-services/).
+
+For more information, see [Analytics Consumption Zone concepts](concepts-analytics-consumption-zone.md).
+
+## October 2026
+
+### Azure Data Manager for Energy MCP tools - Preview
+
+Azure Data Manager for Energy Model Context Protocol (MCP) tools are now available in preview as part of the Azure MCP Server package. For more information, see [Azure Data Manager for Energy MCP tools](/azure/developer/azure-mcp-server/tools/azure-data-manager-for-energy?tabs=azure-mcp-cli).
+
+To get started, see [Get started with the Azure MCP Server](/azure/developer/azure-mcp-server/get-started).
+
+## September 2026
+### Apache Airflow 3 upgrade
+
+Azure Data Manager for Energy Workflow Service orchestration engine was upgraded from Apache Airflow 2 to Apache Airflow 3. This upgrade provides improved security, scalability, and performance for ingestion workloads, while keeping existing Workflow Service APIs unchanged. No customer action is required.
+
+### External Data Services ingestion performance and reliability improvements
+
+External Data Services (EDS) now supports larger metadata ingestion workloads with improved reliability and operational visibility. Memory-based batching distributes processing across available workers, reducing peak memory use and memory-related ingestion failures while increasing throughput through horizontal scaling.
+
+Interrupted ingestion jobs can make a best-effort recovery from checkpoints, reducing repeated work and duplicate ingestion attempts. Failed jobs automatically retry after recoverable service interruptions. EDS also tracks ingestion jobs until completion instead of relying on a fixed wait period, so workflows can finish as soon as all ingestion jobs complete. Enhanced status tracking, telemetry, and logging provide clearer insight into failures and workflow state at key processing milestones.
+
+## August 2026
+### Seismic single file restore - Preview
+
+Azure Data Manager for Energy now supports point-in-time restore of an individual Seismic dataset as a preview feature. You can recover a single Seismic dataset to a prior state by using a timestamp, without performing a full data partition restore and without maintaining your own external backups before modifying datasets. To trigger a restore, call the restore API by using the dataset path and target restore timestamp. The operation restores both the dataset metadata and its underlying files. It runs asynchronously so you can track progress by using the returned operation ID. For more information, see [Restore a seismic dataset](tutorial-seismic-restore-dataset.md). This feature is available on request on the Standard SKU. To enable it, raise a support request in the Azure portal.
+
+## July 2026
+### Manifest Ingestion by Reference DAG - Generally Available
+Manifest Ingestion by Reference DAG is now generally available on Azure Data Manager for Energy. This capability supports ingestion of a large number of records by referencing a large manifest uploaded to the Dataset service for processing.
+
+### Platform metrics support (Preview)
+Azure Data Manager for Energy now supports platform metrics in Azure Monitor. Two new metrics are available in preview - **Total HTTP Requests (Preview)** which tracks the total number of HTTP requests to your Azure Data Manager for Energy instance and **Data Volume (Preview)** which represents the total data volume on the instance. 
+
+The metrics are available by default on all Azure Data Manager for Energy instances. For more information, see [Monitor Azure Data Manager for Energy](how-to-monitor-data-manager-energy.md) and [Monitoring data reference](concepts-monitor-data-reference.md).
+
+## June 2026
+### Compliant with M26 OSDU® release
+Azure Data Manager for Energy has now been upgraded with the supported set of services with the M26 OSDU® milestone release. With this release, you can take advantage of the key improvements made in the OSDU® latest community features and capabilities available in the [OSDU® M26](https://community.opengroup.org/osdu/governance/project-management-committee/-/wikis/M26-Release-Notes). The upgrade with the OSDU® M26 release is limited to the services available and supported and you can refer [here](osdu-services-on-adme.md) for a detailed list of services available and unavailable on Azure Data Manager for Energy. See the [updated API Swaggers here](https://microsoft.github.io/adme-samples/).
+
+### Analytics Consumption Zone (ACZ) - Preview
+Analytics Consumption Zone (ACZ) exports selected entity data from your Azure Data Manager for Energy instance to your Azure Data Lake Storage (ADLS) Gen2 account. ACZ writes data in open Delta Parquet format that analytics engines like Microsoft Fabric and Azure Databricks can read directly. This feature is available as a preview on Developer Tier. For more information, see [How to enable the Analytics Consumption Zone (ACZ)](how-to-enable-analytics-consumption-zone.md).
+
+## May 2026
+### External Data Services (EDS) - Generally Available
+External Data Services (EDS) is now generally available on Azure Data Manager for Energy. EDS ingests metadata from registered external OSDU compliant sources into Azure Data Manager for Energy for discovery via the Search API, while leaving associated files at the external source for on-demand retrieval. To enable EDS, see [Enable External Data Services (EDS) in Azure Data Manager for Energy](how-to-enable-external-data-services.md).
+
+### Manifest Ingestion by Reference DAG - Preview
+Manifest Ingestion by Reference DAG supports ingestion of a large number of records by referencing a large manifest uploaded to the Dataset service for processing. This DAG is available as a preview feature in the Azure Data Manager for Energy Developer SKU.
 
 ## March 2026
 ### Manage OSDU milestone upgrade settings
@@ -219,7 +284,7 @@ Airflow logs from your Azure Data Manager for Energy Preview resource now includ
 
 ### Support for Private Links during instance provisioning
 
-Azure Private link enables access to Azure Data Manager for Energy Preview instance over a private endpoint in your virtual network, which ensures restricted access to the service. With this feature, you can now configure private endpoints to your Azure Data Manager for Energy instance during the instance creation. Your service instance can now have private connectivity from the very beginning. Learn more about [how to set up private links](how-to-set-up-private-links.md).
+Azure Private Link enables access to Azure Data Manager for Energy Preview instance over a private endpoint in your virtual network, which ensures restricted access to the service. With this feature, you can now configure private endpoints to your Azure Data Manager for Energy instance during the instance creation. Your service instance can now have private connectivity from the very beginning. Learn more about [how to set up private links](how-to-set-up-private-links.md).
 
 ### Enabled Monitoring of OSDU Service Logs
 
@@ -323,5 +388,3 @@ Azure Data Manager for Energy supports diagnostic settings for [Airflow logs](ho
 Currently, Azure Data Manager for Energy is available in the following regions - South Central US, East US, West Europe, and North Europe.
 
 ---
-
- 

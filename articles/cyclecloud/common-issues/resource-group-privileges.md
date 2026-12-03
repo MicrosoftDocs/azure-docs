@@ -1,9 +1,10 @@
 ---
 title: Common Issues - Resource Group Privilege
-description: Azure CycleCloud common issue - Resource Group Privilege
-author: adriankjohnson
-ms.date: 06/30/2025
-ms.author: adjohnso
+description: Troubleshoot Azure resource group privilege errors for restricted credentials in Azure CycleCloud.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: troubleshooting-problem-resolution
+ms.author: mattmcinnes
 ---
 # Common issues: Azure resource group privileges
 

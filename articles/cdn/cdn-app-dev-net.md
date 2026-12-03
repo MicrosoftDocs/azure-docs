@@ -2,10 +2,10 @@
 title: Get started with the Azure CDN Library for .NET
 description: Learn how to write .NET applications to manage Azure CDN using Visual Studio.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumudd
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
 ms.custom: has-adal-ref, devx-track-csharp, devx-track-dotnet

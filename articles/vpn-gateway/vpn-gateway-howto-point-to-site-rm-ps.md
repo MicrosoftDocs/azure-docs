@@ -2,11 +2,11 @@
 title: 'Configure P2S server configuration - certificate authentication: PowerShell'
 description: Learn how to connect Windows and macOS clients securely to Azure virtual network using P2S and self-signed or CA issued certificates.
 titleSuffix: Azure VPN Gateway
-author: cherylmc
+author: duongau
 ms.service: azure-vpn-gateway
 ms.topic: how-to
-ms.date: 05/15/2024
-ms.author: cherylmc 
+ms.date: 06/10/2026
+ms.author: duau
 ms.custom: devx-track-azurepowershell
 
 # Customer intent: "As a network administrator, I want to configure a point-to-site VPN using certificate authentication, so that I can securely connect remote clients to our Azure virtual network."
@@ -103,17 +103,17 @@ In this step, you configure and create the virtual network gateway for your VNet
 
 * The -GatewayType must be **Vpn** and the -VpnType must be **RouteBased**.
 * The -VpnClientProtocol is used to specify the types of tunnels that you would like to enable. The  tunnel options are **OpenVPN, SSTP**, and **IKEv2**. You can choose to enable one of them or any supported combination. If you want to enable multiple types, then specify the names separated by a comma. OpenVPN and SSTP can't be enabled together. The strongSwan client on Android and Linux and the native IKEv2 VPN client on iOS and macOS will use only the IKEv2 tunnel to connect. Windows clients try IKEv2 first and if that doesn’t connect, they fall back to SSTP. You can use the OpenVPN client to connect to OpenVPN tunnel type.
-* The virtual network gateway 'Basic' SKU doesn't support IKEv2, OpenVPN, or RADIUS authentication. If you're planning on having Mac clients connect to your virtual network, don't use the Basic SKU.
+* The Basic SKU supports IKEv2 with certificate authentication, including connections from macOS clients, but doesn't support OpenVPN or RADIUS authentication. The example in this article uses IKEv2 and OpenVPN, so it requires a different gateway SKU. For existing Basic SKU gateways that use SSTP only, see [SSTP protocol retirement and connections migration](ikev2-openvpn-from-sstp.md).
 * A VPN gateway can take 45 minutes or more to build, depending on the [Gateway SKU](about-gateway-skus.md) you select.
 
 1. Create the virtual network gateway with the gateway type "Vpn" using [New-AzVirtualNetworkGateway](/powershell/module/az.network/new-azvirtualnetworkgateway).
 
-   In this example, we use the VpnGw2, Generation 2 SKU. If you see ValidateSet errors regarding the GatewaySKU value and are running these commands locally, verify that you have installed the [latest version of the PowerShell cmdlets](/powershell/azure/). The latest version contains the new validated values for the latest Gateway SKUs.
+   In this example, we use the VpnGw2AZ, Generation 2 SKU. If you see ValidateSet errors regarding the GatewaySKU value and are running these commands locally, verify that you have installed the [latest version of the PowerShell cmdlets](/powershell/azure/). The latest version contains the new validated values for the latest Gateway SKUs.
 
    ```azurepowershell-interactive
    New-AzVirtualNetworkGateway -Name "VNet1GW" -ResourceGroupName "TestRG1" `
    -Location "EastUS" -IpConfigurations $gwipconfig -GatewayType Vpn `
-   -VpnType RouteBased -EnableBgp $false -GatewaySku VpnGw2 -VpnGatewayGeneration "Generation2" -VpnClientProtocol IkeV2,OpenVPN
+   -VpnType RouteBased -EnableBgp $false -GatewaySku VpnGw2AZ -VpnGatewayGeneration "Generation2" -VpnClientProtocol IkeV2,OpenVPN
    ```
 
 1. Once your gateway is created, you can view it using the following example.
@@ -207,7 +207,7 @@ Make sure the client certificate was exported as a .pfx along with the entire ce
 
 Each VPN client is configured using the files in a VPN client profile configuration package that you generate and download. The configuration package contains settings that are specific to the VPN gateway that you created. If you make changes to the gateway, such as changing a tunnel type, certificate, or authentication type, you must generate another VPN client profile configuration package and install it on each client. Otherwise, your VPN clients may not be able to connect.
 
-[!INCLUDE [Generate profile configuration files - PowerShell](../../includes/vpn-gateway-generate-profile-powershell.md)]
+[!INCLUDE [Generate profile configuration files - PowerShell](../networking/includes/vpn-gateway/generate-profile-powershell.md)]
 
 ## <a name="connect"></a>Configure VPN clients and connect to Azure
 

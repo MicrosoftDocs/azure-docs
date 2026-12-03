@@ -2,12 +2,10 @@
 title: Tutorial - Access and customize the developer portal - Azure API Management | Microsoft Docs
 description: Follow this tutorial to learn how to customize the API Management developer portal, an automatically generated, fully customizable website with the documentation of your APIs. 
 services: api-management
-author: dlepow
 
 ms.service: azure-api-management
 ms.topic: tutorial
-ms.date: 05/28/2025
-ms.author: danlep
+ms.date: 11/25/2026
 ms.custom: engagement-fy23
 ---
 
@@ -42,7 +40,7 @@ For more information about developer portal features and options, see [Azure API
 Follow these steps to access the managed version of the developer portal.
 
 1. In the [Azure portal](https://portal.azure.com), navigate to your API Management instance.
-1. If you created your instance in a v2 service tier, first enable the developer portal. 
+1. Once you create your instance, enable the developer portal. 
     1. In the left menu, under **Developer portal**, select **Portal settings**. 
     1. In the **Portal settings** window, select **Enabled**. Select **Save**. 
     

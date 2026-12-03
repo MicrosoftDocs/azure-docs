@@ -1,6 +1,6 @@
 ---
-author: SoniaLopezBravo
-ms.author: sonialopez
+author: sethmanheim
+ms.author: dimatokar
 ms.service: azure-iot-hub
 services: iot-hub
 ms.devlang: java

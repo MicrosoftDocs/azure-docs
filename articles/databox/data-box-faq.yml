@@ -3,12 +3,12 @@ metadata:
   title: Azure Data Box, Azure Data Box Next Gen, and Azure Data Box Heavy FAQ   
   description: Contains frequently asked questions and answers for Azure Data Box, Data Box Next Gen, and Data Box Heavy, a cloud solution that enables you to transfer large amounts of data into Azure.
   services: databox
-  author: v-dalc
+  author: diberry
     
-  ms.service: azure-databox
+  ms.service: azure-data-box
   ms.topic: faq
   ms.date: 03/06/2025
-  ms.author: shaas
+  ms.author: diberry
   ms.custom: references_regions
   zone_pivot_groups: data-box-sku
 
@@ -282,7 +282,7 @@ sections:
 
           If using an SMB client, you can use an SMB copy tool such as `Robocopy`, `Diskboss`, or even Windows File Explorer drag-and-drop to copy data onto the device.
 
-          If using an NFS client, you can use [rsync](https://rsync.samba.org/), [FreeFileSync](https://www.freefilesync.org/), [Unison](https://www.cis.upenn.edu/~bcpierce/unison/), or [Ultracopier](https://ultracopier.first-world.info/).
+          If using an NFS client, you can use [rsync](https://rsync.samba.org/), [FreeFileSync](https://www.freefilesync.org/), [Unison](https://www.cis.upenn.edu/~bcpierce/unison/), or [Ultracopier](https://ultracopier.herman-brule.com/).
 
           For more information, go to [Tutorial: Copy data to Azure Data Box](data-box-deploy-copy-data.md) or [Tutorial: Copy data to Azure Data Box Heavy](data-box-heavy-deploy-copy-data.md).
 

@@ -4,9 +4,9 @@ description: Describes how to set up network mapping for disaster recovery of Hy
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 02/13/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: As a cloud administrator, I want to configure network mapping for Hyper-V VM disaster recovery to Azure, so that I can ensure seamless VM connectivity during failover.
 ---
 

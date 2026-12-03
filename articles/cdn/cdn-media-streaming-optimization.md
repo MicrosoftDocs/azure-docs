@@ -3,10 +3,10 @@ ROBOTS: NOINDEX
 title: Media streaming optimization with Azure Content Delivery Network
 description: Learn about options to optimize streaming media in Azure Content Delivery Network, such as partial cache sharing and cache fill wait time.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumudd
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
 # Customer intent: As a media content manager, I want to optimize media streaming delivery through a content delivery network, so that I can ensure smooth playback and minimize latency for live and on-demand viewers worldwide.

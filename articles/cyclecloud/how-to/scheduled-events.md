@@ -1,9 +1,10 @@
 ---
 title: Using Scheduled Events
-description: Handle VM events on a node
-author: dougclayton
-ms.date: 07/01/2025
-ms.author: doclayto
+description: Learn how to use Azure Scheduled Events in Azure CycleCloud to run scripts automatically when VM maintenance events occur on a node.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: how-to
+ms.author: mattmcinnes
 monikerRange: '>= cyclecloud-8'
 ---
 

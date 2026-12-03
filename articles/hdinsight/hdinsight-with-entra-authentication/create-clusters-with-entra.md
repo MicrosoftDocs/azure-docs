@@ -3,8 +3,8 @@ title: Create and Manage Azure HDInsight Clusters with Microsoft Entra ID Authen
 description: Learn how to create Azure HDInsight clusters with Microsoft Entra ID authentication.
 ms.service: azure-hdinsight
 ms.topic: how-to
-author: apurbasroy
-ms.author: apsinhar
+author: yeturis
+ms.author: sairamyeturi
 ms.reviewer: nijelsf
 ms.date: 10/02/2025
 ---
@@ -74,7 +74,7 @@ This operation allows users to change the cluster gateway HTTP credentials.
 		{ 
 		"restAuthEntraUsers": [ 
 			{ 
-				"objectId": "0d7c4bd6-d042-45ec-9ae5-1ed7871c38e0", 
+				"objectId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb", 
 						"displayName": "Hemant Gupta", 
 						"upn": "john@contoso.com" 
 					} 

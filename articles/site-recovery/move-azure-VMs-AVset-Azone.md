@@ -2,11 +2,11 @@
 title: Move virtual machines to an Azure region with availability zones using Azure Site Recovery
 description: Learn how to move virtual machines to an availability zone in a different region with Site Recovery
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 02/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.custom: MVC
 # Customer intent: As a cloud architect, I want to migrate virtual machines to an availability zone in a different region using recovery solutions, so that I can enhance system resiliency and ensure high availability of applications and data.

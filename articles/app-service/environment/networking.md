@@ -1,7 +1,7 @@
 ---
 title: App Service Environment networking
 description: App Service Environment networking details
-author: seligj95
+author: btardif
 ms.topic: overview
 ms.date: 03/30/2026
 ms.author: jordanselig
@@ -124,6 +124,10 @@ The normal app access ports inbound are as follows:
 You can set route tables without restriction. You can tunnel all of the outbound application traffic from your App Service Environment to an egress firewall device, such as Azure Firewall. In this scenario, the only thing you have to worry about is your application dependencies.
 
 Application dependencies include endpoints that your app needs during runtime. Besides APIs and services the app is calling, dependencies could also be derived endpoints like certificate revocation list (CRL) check endpoints and identity/authentication endpoint, for example Microsoft Entra ID. If you're using [continuous deployment in App Service](../deploy-continuous-deployment.md), you might also need to allow endpoints depending on type and language. Specifically for [Linux continuous deployment](https://github.com/microsoft/Oryx/blob/main/doc/hosts/appservice.md#network-dependencies), you need to allow `oryx-cdn.microsoft.io:443`.
+
+> [!NOTE]
+> The `inboundNetworkDependenciesEndpoints` and `outboundNetworkDependenciesEndpoints` APIs aren't supported on App Service Environment v3. Calling these APIs against a `Microsoft.Web/hostingEnvironments` resource with kind `ASEV3` returns the error `Bad Request "Operation not supported for resource type Microsoft.Web/hostingEnvironments with kind ASEV3"`. App Service Environment v3 has [significantly simplified networking dependencies](#ports-and-network-restrictions) compared to earlier versions, so these endpoint discovery APIs are no longer required. Use the inbound and outbound port and address information documented in this article instead.
+>
 
 You can put your web application firewall devices, such as Azure Application Gateway, in front of inbound traffic. Doing so allows you to expose specific apps on that App Service Environment.
 

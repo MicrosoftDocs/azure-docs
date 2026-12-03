@@ -2,8 +2,8 @@
 title: Monitor Network Connectivity Using Azure Monitor Agent
 titleSuffix: Azure Network Watcher
 description: Learn how to use Azure Monitor agent to monitor network connectivity with Network Watcher connection monitor.
-author: halkazwini
-ms.author: halkazwini
+author: huzefafw
+ms.author: hufurnit
 ms.service: azure-network-watcher
 ms.topic: how-to
 ms.date: 03/12/2024
@@ -54,6 +54,9 @@ To make connection monitor recognize your on-premises machines as sources for mo
 * [Install Azure Monitor agent](/azure/azure-monitor/agents/agents-overview) to enable the Network Watcher extension.
 
   The agent collects monitoring logs and data from the hybrid sources and delivers them to Azure Monitor.
+
+> [!NOTE]
+> On-premises machines onboarded via Azure Arc and monitored using Azure Monitor Agent (AMA) with a Data Collection Rule (DCR) don't currently support Data Collection Endpoints (DCE) or Azure Monitor Private Link Scope (AMPLS).
 
 ### Enable the Network Performance Monitor solution for on-premises machines 
 

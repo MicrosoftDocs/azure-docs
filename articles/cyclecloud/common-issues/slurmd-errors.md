@@ -1,9 +1,10 @@
 ---
 title: Common Issues - Slurm Configuration| Microsoft Docs
-description: Azure CycleCloud common issue - Slurm Configuration
-author: adriankjohnson
-ms.date: 06/30/2025
-ms.author: adjohnso
+description: Troubleshoot Slurm (slurmd) configuration and startup errors on Azure CycleCloud clusters.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: troubleshooting-problem-resolution
+ms.author: mattmcinnes
 ---
 # Common issues: Slurm configuration errors
 

@@ -1,11 +1,11 @@
 ---
 title: Delete an Azure Site Recovery vault
 description: Learn how to delete a Recovery Services vault configured for Azure Site Recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 02/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 
 # Customer intent: As a cloud administrator, I want to understand the steps for deleting a Recovery Services vault in Azure, so that I can successfully remove associated resources and manage my cloud environment effectively.
@@ -28,7 +28,7 @@ Before you can delete a vault, you must remove registered servers and items in t
 
 ## Delete a vault-Azure VM to Azure
 
-1. Follow [these instructions](site-recovery-manage-registration-and-protection.md#disable-protection-for-a-azure-vm-azure-to-azure) to delete all protected VMs.
+1. Follow [these instructions](site-recovery-manage-registration-and-protection.md) to delete all protected VMs.
 1. Delete the vault.
 
 ## Delete a vault-VMware VM to Azure

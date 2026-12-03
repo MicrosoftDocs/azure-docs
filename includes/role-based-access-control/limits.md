@@ -1,18 +1,18 @@
 ---
  title: Include file
  description: Include file
- author: rolyon
+ author: diberry
  ms.service: role-based-access-control
  ms.topic: include
  ms.date: 04/24/2025
- ms.author: rolyon
+ ms.author: diberry
  ms.custom: include file
 ---
 
 | Area | Resource | Limit |
 | --- | --- | --- |
 | [Azure role assignments](../../articles/role-based-access-control/overview.md) |  |  |
-|  | Number of Azure role assignments per Azure subscription | 4,000 |
+|  | Number of Azure role assignments per Azure subscription | 5,000 |
 |  | Number of Azure role assignments per management group | 500 |
 |  | Size of description for Azure role assignments | Recommended maximum: 512 chars<br/>Maximum: 2,048 chars |
 |  | Size of [condition](../../articles/role-based-access-control/conditions-overview.md) for Azure role assignments | 8 KB |

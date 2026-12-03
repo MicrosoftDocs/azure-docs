@@ -1,8 +1,8 @@
 ---
 ms.service: azure-logic-apps
 ms.topic: include
-author: ecfan
-ms.author: estfan
+author: diberry
+ms.author: diberry
 ms.date: 10/15/2022
 ---
 

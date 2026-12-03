@@ -2,10 +2,10 @@
 title: Azure Content Delivery Network DDoS Protection capabilities
 description: Azure Content Delivery Network from Microsoft is protected by DDoS Protection Basic for no extra cost
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumudd
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: concept-article
 ms.date: 02/28/2026
 ROBOTS: NOINDEX

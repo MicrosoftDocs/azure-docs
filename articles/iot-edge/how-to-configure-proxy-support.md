@@ -1,9 +1,9 @@
 ---
 title: Configure devices for network proxies for Azure IoT Edge
 description: Learn how to configure Azure IoT Edge devices to communicate through a proxy server.
-author: sethmanheim
-ms.author: sethm
-ms.date: 04/01/2026
+author: dimatx
+ms.author: dimatokar
+ms.date: 07/16/2026
 ms.topic: how-to
 ms.service: azure-iot-edge
 services: iot-edge
@@ -65,7 +65,7 @@ Whether your IoT Edge device runs on Windows or Linux, access the installation p
 
 ### Linux devices
 
-If you're installing the IoT Edge runtime on a Linux device, set up the package manager to use your proxy server to access the installation package. For example, [Set up apt-get to use a http-proxy](https://help.ubuntu.com/community/AptGet/Howto/#Setting_up_apt-get_to_use_a_http-proxy). After setting up your package manager, follow the instructions in [Install Azure IoT Edge runtime](how-to-provision-single-device-linux-symmetric.md).
+If you're installing the IoT Edge runtime on a Linux device, set up the package manager to use your proxy server to access the installation package. For example, [Set up apt-get to use a http-proxy](https://askubuntu.com/questions/257290/configure-proxy-for-apt). After setting up your package manager, follow the instructions in [Install Azure IoT Edge runtime](how-to-provision-single-device-linux-symmetric.md).
 
 ### Windows devices using IoT Edge for Linux on Windows
 
@@ -167,7 +167,7 @@ This step takes place once on the IoT Edge device during initial device setup.
     type = "docker"
     
     [agent.config]
-    image = "mcr.microsoft.com/azureiotedge-agent:1.5"
+    image = "mcr.microsoft.com/azureiotedge-agent:1.6"
     
     [agent.env]
     # RuntimeLogLevel = "debug"
@@ -179,7 +179,7 @@ This step takes place once on the IoT Edge device during initial device setup.
 
     ```toml
     [agent.config]
-    image = "mcr.microsoft.com/azureiotedge-agent:1.5"
+    image = "mcr.microsoft.com/azureiotedge-agent:1.6"
     
     [agent.env]
     # RuntimeLogLevel = "debug"
@@ -243,7 +243,7 @@ With the environment variables included, the module definition looks like the fo
 "edgeHub": {
     "type": "docker",
     "settings": {
-        "image": "mcr.microsoft.com/azureiotedge-hub:1.5",
+        "image": "mcr.microsoft.com/azureiotedge-hub:1.6",
         "createOptions": "{}"
     },
     "env": {

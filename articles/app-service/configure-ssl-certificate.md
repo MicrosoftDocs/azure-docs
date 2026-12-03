@@ -5,10 +5,10 @@ keywords: TLS/SSL certificate installation, Azure security, HTTPS setup, custom 
 tags: buy-ssl-certificates
 
 ms.topic: tutorial
-ms.date: 04/15/2026
+ms.date: 06/04/2026
 ms.reviewer: yutlin
-ms.author: msangapu
-author: msangapu-msft
+ms.author: byvinyal
+author: btardif
 ms.service: azure-app-service
 ms.custom: sfi-image-nochange
 #customer intent: As an app developer or platform engineer, I want clear, step-by-step guidance for adding, importing, and renewing TLS/SSL certificates in Azure App Service so that I can secure custom domains, automate renewals, and avoid downtime.
@@ -50,9 +50,6 @@ If you want to help secure a custom domain in a TLS binding, the certificate mus
 
 * Contain an [extended key usage](https://en.wikipedia.org/w/index.php?title=X.509&section=4#Extensions_informing_a_specific_usage_of_a_certificate) for server authentication (OID = 1.3.6.1.5.5.7.3.1).
 * Be signed by a trusted certificate authority.
-
-> [!NOTE]
-> **Elliptic Curve Cryptography (ECC) certificates** work with App Service when uploaded as a PFX, but currently can't be imported from Key Vault. They aren't covered by this article. For the exact steps to create ECC certificates, work with your certificate authority.
 
 After you add a private certificate to an app, the certificate is stored in a deployment unit that's bound to the App Service plan's resource group, region, and operating system (OS) combination. Internally, it's called a *webspace*. That way, the certificate is accessible to other apps in the same resource group, region, and OS combination. Private certificates uploaded or imported to App Service are shared with app services in the same deployment unit.
 
@@ -145,13 +142,13 @@ If you use Key Vault to manage your certificates, you can import a PKCS12 certif
 By default, the App Service resource provider doesn't have access to your key vault. To use a key vault for a certificate deployment, you must authorize read access for the resource provider (App Service) to the key vault. You can grant access with an access policy or role-based access control (RBAC).
 
 > [!NOTE]
-> In Azure Resource Manager and RBAC role definitions, App Service is represented by the resource provider namespace `Microsoft.Web`. In automation scripts and some APIs, the service principal might be referenced as `Microsoft.Azure.WebSites`.
+> In Azure Resource Manager and RBAC role definitions, App Service is represented by the resource provider namespace `Microsoft.Web`. In automation scripts and some APIs, the service principal might be referenced as `Microsoft.Azure.WebSites`. Use the sample Azure CLI command or Azure PowerShell script below to grant the required permission to the Key Vault.
 
 ### [RBAC permissions](#tab/rbac)
 
 | Resource provider | Service principal app ID / assignee | Key Vault RBAC role |
 |--|--|--|
-| Azure App Service or `Microsoft.Azure.WebSites` | - `abfa0a7c-a6b6-4736-8310-5855508787cd` for Azure Cloud Services <br><br>- `6a02c803-dafd-4136-b4c3-5a6f318b4714` for Azure Cloud Services for Government | Certificate User |
+| Microsoft Azure App Service, Azure App Service or `Microsoft.Azure.WebSites` | - `abfa0a7c-a6b6-4736-8310-5855508787cd` for Azure Cloud Services <br><br>- `6a02c803-dafd-4136-b4c3-5a6f318b4714` for Azure Cloud Services for Government | Certificate User |
 
 The service principal app ID or assignee value is the application (client) ID for the App Service resource provider.
 
@@ -159,7 +156,7 @@ The service principal app ID or assignee value is the application (client) ID fo
 
 | Resource provider | Service principal app ID | Key Vault secret permissions | Key Vault certificate permissions |
 |--|--|--|--|
-| Azure App Service or `Microsoft.Azure.WebSites` | - `abfa0a7c-a6b6-4736-8310-5855508787cd` for Azure Cloud Services <br><br>- `6a02c803-dafd-4136-b4c3-5a6f318b4714` for Azure Cloud Services for Government | Get | Get |
+| Microsoft Azure App Service, Azure App Service or `Microsoft.Azure.WebSites` | - `abfa0a7c-a6b6-4736-8310-5855508787cd` for Azure Cloud Services <br><br>- `6a02c803-dafd-4136-b4c3-5a6f318b4714` for Azure Cloud Services for Government | Get | Get |
 
 The service principal app ID or assignee value is the ID for the App Service resource provider. To learn how to authorize Key Vault permissions for the App Service resource provider by using an access policy, see [Assign a Key Vault access policy](/azure/key-vault/general/assign-access-policy?tabs=azure-portal).
 
@@ -364,6 +361,10 @@ After the certificate renews in your key vault, App Service automatically syncs 
 
 ## Frequently asked questions
 
+### Do I need a post-quantum certificate to use post-quantum TLS key exchange?
+
+No. `X25519MLKEM768` combines classical and post-quantum key exchange to establish TLS keys. The certificate authenticates your app through a separate part of the TLS handshake. Hybrid key exchange supports custom domains when a compatible TLS 1.3 client and the App Service front end negotiate the group. It doesn't introduce post-quantum certificate signatures or require a post-quantum certificate. Existing certificate requirements, validation, and binding workflows remain unchanged. For more information, see [Post-quantum hybrid key exchange](overview-tls.md#post-quantum-hybrid-key-exchange).
+
 ### How can I automate the process of adding a bring-your-own certificate to an app?
 
 - [Azure CLI: Bind a custom TLS/SSL certificate to a web app](scripts/cli-configure-ssl-certificate.md)
@@ -379,7 +380,11 @@ This capability is supported for Windows container apps only in multitenant App 
 
 ### Can I load a private CA certificate in my App Service trusted root store?
 
-You can load your own CA certificate into the trusted root store in [App Service Environment version 3](./environment/overview-certificates.md). You can't modify the list of trusted root certificates in App Service (multitenant). For more information on App Service multitenant versus single tenant, see [App Service Environment v3 and App Service public multitenant comparison](./environment/ase-multi-tenant-comparison.md).
+In App Service (multitenant), uploading a private CA certificate as a public certificate does not add it to the platform-managed trusted root store. 
+
+If you need to load a CA certificate into the App Service trusted root store, you can do that in App Service Environment version 3 (ASE v3). For more information, see [App Service Environment v3 certificates](./environment/overview-certificates.md).
+
+For a comparison of multitenant App Service and ASE, see [App Service Environment v3 and App Service public multitenant comparison](./environment/ase-multi-tenant-comparison.md).
 
 ### Can App Service certificates be used for other services?
 

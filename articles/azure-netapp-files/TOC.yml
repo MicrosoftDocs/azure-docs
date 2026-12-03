@@ -19,14 +19,18 @@
   items:
   - name: Volumes as a service 
     items: 
+      - name: Understand Azure NetApp Files Volumes as a Service
+        href: understand-volumes-as-service.md
       - name: Understand NAS
-        href: network-attached-storage-concept.md 
-      - name: Understand NAS protocols
-        href: network-attached-storage-protocols.md
-      - name: Understand SMB support 
-        href: sever-message-block-support.md
-      - name: Understand Object REST API 
-        href: object-rest-api-introduction.md
+        items:
+        - name: Understand NAS concepts
+          href: network-attached-storage-concept.md 
+        - name: Understand NAS protocols
+          href: network-attached-storage-protocols.md
+        - name: Understand Server Message Block (SMB) support
+          href: sever-message-block-support.md
+        - name: Understand object REST API 
+          href: object-rest-api-introduction.md
       - name: Understand NAS permissions 
         items:
         - name: Understand NAS share permissions 
@@ -43,44 +47,44 @@
             href: auxiliary-groups.md
           - name: Understand NFSv4.x access control lists
             href: nfs-access-control-lists.md
-      - name: Understand dual-protocol security style and permission behaviors
-        href: dual-protocol-permission-behaviors.md
-      - name: Understand data encryption 
-        href: understand-data-encryption.md
-      - name: Understand Kerberos
-        href: kerberos.md 
-      - name: Understand guidelines for Active Directory Domain Services
-        href: understand-guidelines-active-directory-domain-service-site.md
-      - name: Understand DNS 
-        href: domain-name-system-concept.md
-      - name: Understand LDAP
+        - name: Understand dual-protocol security style and permission behaviors
+          href: dual-protocol-permission-behaviors.md
+      - name: Understand Kerberos, Entra ID, Active Directory, LDAP and DNS 
+        items: 
+        - name: Understand Kerberos
+          href: kerberos.md 
+        - name: Understand Active Directory Domain Services and guidelines for site design and planning
+          href: understand-guidelines-active-directory-domain-service-site.md
+        - name: Understand Microsoft Entra ID hybrid and cloud-only identities
+          href: understand-entra-id.md
+        - name: Understand LDAP
+          items:
+          - name: Understand LDAP basics
+            href: lightweight-directory-access-protocol.md
+          - name: Understand name mapping using LDAP
+            href: lightweight-directory-access-protocol-name-mapping.md
+          - name: Understand the allow local NFS users with LDAP option
+            href: lightweight-directory-access-protocol-local-users.md
+          - name: Understand LDAP schemas
+            href: lightweight-directory-access-protocol-schemas.md
+          - name: Understand NFS group memberships and supplemental groups
+            href: network-file-system-group-memberships.md
+        - name: Understand DNS 
+          href: domain-name-system-concept.md
+      - name: Understand volume characteristics 
         items:
-        - name: Understand LDAP basics
-          href: lightweight-directory-access-protocol.md
-        - name: Understand name mapping using LDAP
-          href: lightweight-directory-access-protocol-name-mapping.md
-        - name: Understand the allow local NFS users with LDAP option
-          href: lightweight-directory-access-protocol-local-users.md
-        - name: Understand LDAP schemas
-          href: lightweight-directory-access-protocol-schemas.md
-      - name: Understand NFS group memberships and supplemental groups
-        href: network-file-system-group-memberships.md
-      - name: Understand file locking
-        href: understand-file-locks.md  
-      - name: Understand volume languages
-        href: understand-volume-languages.md
-      - name: Understand file path lengths 
-        href: understand-path-lengths.md 
+        - name: Understand file locking and lock types
+          href: understand-file-locks.md  
+        - name: Understand volume languages
+          href: understand-volume-languages.md
+        - name: Understand path lengths 
+          href: understand-path-lengths.md 
   - name: Azure NetApp Files essentials 
     items:
     - name: Storage hierarchy of Azure NetApp Files
       href: azure-netapp-files-understand-storage-hierarchy.md
     - name: Service levels for Azure NetApp Files
-      items: 
-        - name: Understand service levels 
-          href: azure-netapp-files-service-levels.md
-        - name: Understand Elastic zone-redundant storage 
-          href: elastic-zone-redundant-concept.md
+      href: azure-netapp-files-service-levels.md
     - name: Guidelines for Azure NetApp Files network planning 
       href: azure-netapp-files-network-topologies.md
     - name: Resource limits for Azure NetApp Files
@@ -97,16 +101,32 @@
           href: maxfiles-concept.md
         - name: Understand maximum directory sizes 
           href: directory-sizes-concept.md
+        - name: Understand asynchronous directory deletion
+          href: asynchronous-directory-deletion-concept.md
     - name: Ways to monitor Azure NetApp Files
       href: monitor-azure-netapp-files.md
     - name: Metrics for Azure NetApp Files
       href: azure-netapp-files-metrics.md
-    - name: Metrics for Elastic zone-redundant Storage
-      href: elastic-metrics.md
     - name: Azure Policy definitions for Azure NetApp Files
       href: azure-policy-definitions.md
     - name: Storage service add-ons
       href: storage-service-add-ons.md
+  - name: Quotas 
+    items:
+      - name: Understand capacity quotas
+        items: 
+          - name: Understand regional capacity quota
+            href: regional-capacity-quota.md
+      - name: Understand volume quotas
+        items:
+          - name: Understand volume quota
+            href: volume-quota-introduction.md
+          - name: Understand volume hard quotas
+            href: volume-hard-quota-guidelines.md
+      - name: Understand user and group quotas
+        items:      
+          - name: Understand default and individual user and group quotas
+            href: default-individual-user-group-quotas-introduction.md
   - name: Cost optimization 
     items:
     - name: Cost model for Azure NetApp Files
@@ -115,16 +135,6 @@
       href: cool-access-introduction.md
     - name: Azure NetApp Files reserved capacity
       href: reservations.md
-  - name: Quotas 
-    items:
-    - name: Understand volume quota
-      href: volume-quota-introduction.md
-    - name: Understand volume hard quota
-      href: volume-hard-quota-guidelines.md
-    - name: Regional capacity quota
-      href: regional-capacity-quota.md
-    - name: Understand default and individual user and group quotas
-      href: default-individual-user-group-quotas-introduction.md
   - name: Performance
     items:
     - name: Best practices and considerations
@@ -273,6 +283,22 @@
         href: advanced-ransomware-protection.md
       - name: Requirements and considerations for Azure NetApp Files advanced ransomware protection
         href: ransomware-protection-requirements.md    
+  - name: Security and data encryption
+    items:
+    - name: Understand Azure NetApp Files security and encryption
+      items:
+      - name: Understand Azure NetApp Files data plane security
+        href: data-plane-security.md
+      - name: Understand Azure NetApp Files control plane security
+        href: control-plane-security.md
+      - name: Understand data encryption in Azure NetApp Files
+        href: understand-data-encryption.md
+      - name: Understand AES in Azure NetApp Files
+        href: understand-advanced-encryption-standard.md  
+      - name: Understand double encryption at rest
+        href: double-encryption-at-rest.md    
+    - name: Security baseline
+      href: /security/benchmark/azure/baselines/azure-netapp-files-security-baseline?toc=/azure/azure-netapp-files/TOC.json
   - name: Solutions and benefits
     items:
     - name: Solution architectures using Azure NetApp Files
@@ -287,16 +313,6 @@
         href: solutions-windows-virtual-desktop.md
       - name: Benefits of using Azure NetApp Files for SQL Server deployment
         href: solutions-benefits-azure-netapp-files-sql-server.md
-  - name: Security
-    items:
-    - name: Understand Azure NetApp Files security
-      items:
-      - name: Understand data plane security 
-        href: data-plane-security.md
-      - name: Understand control plane security 
-        href: control-plane-security.md
-      - name: Security baseline
-        href: /security/benchmark/azure/baselines/azure-netapp-files-security-baseline?toc=/azure/azure-netapp-files/TOC.json
 - name: How-to guides
   items: 
   - name: Register and set up
@@ -309,30 +325,6 @@
         href: azure-netapp-files-delegate-subnet.md
       - name: Request region access
         href: request-region-access.md
-  - name: Manage Elastic service level
-    items:
-      - name: Create a NetApp Elastic account
-        href: elastic-account.md 
-      - name: Manage Active Directory 
-        items:         
-        - name: Create an Active Directory connection 
-          href: elastic-active-directory.md
-      - name: Manage capacity pools 
-        items:
-          - name: Create an Elastic capacity pool
-            href: elastic-capacity-pool-task.md
-          - name: Change zones for Elastic capacity pools 
-            href: elastic-change-zones.md
-      - name: Manage volumes
-        items: 
-          - name: Create an NFS volume 
-            href: elastic-volume.md
-          - name: Create an SMB volume 
-            href: elastic-volume-server-message-block.md
-          - name: Manage volume encryption 
-            items:
-              - name: Configure customer-managed keys
-                href: elastic-customer-managed-keys.md
   - name: Manage Flexible, Standard, Premium, and Ultra service levels
     items: 
     - name: Manage Active Directory 
@@ -345,10 +337,16 @@
         href: configure-ldap-over-tls.md
       - name: Join a Linux VM to an Active Directory Domain
         href: join-active-directory-domain.md
+    - name: Manage Entra ID 
+      items:
+      - name: Manage Microsoft Entra Kerberos authentication 
+        href: configure-entra-kerberos-authentication-for-hybrid-cloud-identities.md
     - name: Manage capacity pools
       items:
       - name: Set up a capacity pool
         href: azure-netapp-files-set-up-capacity-pool.md
+      - name: Migrate volumes to the Flexible service level
+        href: migrate-volumes-flexible-service-level.md
       - name: Manage a manual QoS capacity pool
         href: manage-manual-qos-capacity-pool.md
       - name: Manage billing by using tags
@@ -357,6 +355,8 @@
       items:
       - name: Manage availability zone volume placement
         href: manage-availability-zone-volume-placement.md
+      - name: Configure asynchronous directory deletion
+        href: configure-asynchronous-directory-deletion.md
       - name: Manage NFS volumes
         items:
         - name: Create an NFS volume
@@ -513,6 +513,10 @@
         href: restore-single-file-backup.md
       - name: Delete backups 
         href: backup-delete.md 	
+    - name: Manage restores
+      items:
+      - name: Manage data restores
+        href: azure-netapp-files-manage-data-restores.md
     - name: Manage replication
       items:
       - name: Create cross-region replication
@@ -535,6 +539,12 @@
       items: 
         - name: Manage cache volumes 
           href: configure-cache-volumes.md
+        - name: Change the service level of an Azure NetApp Files cache volume
+          href: change-cache-volume-service-level.md
+        - name: Break file locks for an Azure NetApp Files cache volume 
+          href: break-file-locks-cache-volume.md
+        - name: Reset SMB password for an Azure NetApp Files cache volume
+          href: reset-password-cache-volumes.md
     - name: Manage ransomware protection 
       items: 
       - name: Manage advanced ransomware protection 
@@ -547,6 +557,8 @@
     items:
     - name: REST API
       href: azure-netapp-files-develop-with-rest-api.md
+    - name: API 2026-07-01 update
+      href: api-2026-07-01-update.md
     - name: REST API using PowerShell
       href: develop-rest-api-powershell.md
     - name: SDKs, CLI tools, and ARM templates
@@ -559,6 +571,8 @@
       href: troubleshoot-capacity-pools.md
     - name: Troubleshoot volume errors
       href: troubleshoot-volumes.md
+    - name: Troubleshoot cache volume errors
+      href: troubleshoot-cache-volumes.md
     - name: Troubleshoot application volume group errors
       href: troubleshoot-application-volume-groups.md
     - name: Troubleshoot snapshot policy errors
@@ -573,6 +587,14 @@
       href: troubleshoot-user-access-ldap.md
     - name: Troubleshoot file locks
       href: troubleshoot-file-locks.md
+    - name: Troubleshoot asynchronous directory deletion
+      href: troubleshoot-asynchronous-directory-deletion.md
+    - name: Troubleshoot Microsoft Entra Kerberos authentication 
+      href: troubleshoot-entra-kerberos-authentication.md
+    - name: Troubleshoot SMB authentication and CIFS password reset failures
+      href: troubleshoot-authentication-password-reset-failure.md
+    - name: Troubleshoot latency issues
+      href: troubleshoot-latency-issues.md
 - name: FAQs
   items:
   - name: Networking FAQs
@@ -585,6 +607,8 @@
     href: faq-smb.md
   - name: Performance FAQs
     href: faq-performance.md
+  - name: Cloning FAQs
+    href: faq-clone.md
   - name: Application resilience FAQs
     href: faq-application-resilience.md
   - name: Data migration and protection FAQs
@@ -597,6 +621,8 @@
     href: faq-security.md
   - name: Integration FAQs
     href: faq-integration.md
+  - name: AES FAQs
+    href: faq-advanced-encryption-standard.md  
 - name: Reference
   items:
   - name: REST

@@ -2,10 +2,10 @@
 title: Create an Azure Content Delivery Network endpoint
 description: This article shows how to create a new Azure Content Delivery Network endpoint, including advanced settings.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumudd
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
 ms.custom: mvc

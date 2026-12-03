@@ -1,11 +1,11 @@
 ---
  title: Create an Azure Service Bus topic
  description: Shows you how to create an Azure Service Bus topic in the Azure portal. 
- author: spelluru
+ author: EldertGrootenboer
  ms.service: azure-service-bus
  ms.topic: include
  ms.date: 01/16/2025
- ms.author: spelluru
+ ms.author: egrootenboer
  ms.custom: include file
 ---
 

@@ -3,10 +3,10 @@ ROBOTS: NOINDEX
 title: Large file download optimization with Azure Content Delivery Network
 description: Learn how large file downloads can be optimized in Azure Content Delivery Network. This article includes several scenarios.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumudd
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
 # Customer intent: "As a content delivery manager, I want to optimize the delivery of large files using a content delivery network, so that I can improve download efficiency and user experience while minimizing load on the origin server."

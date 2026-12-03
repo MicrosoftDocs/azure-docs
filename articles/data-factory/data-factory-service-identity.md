@@ -17,6 +17,8 @@ ms.custom:
 
 [!INCLUDE[appliesto-adf-xxx-md](includes/appliesto-adf-xxx-md.md)]
 
+[!INCLUDE [Migrate to Data Factory in Microsoft Fabric](includes/migrate-to-fabric.md)]
+
 This article helps you understand managed identity (formerly known as Managed Service Identity/MSI) and how it works in Azure Data Factory.
 
 [!INCLUDE [updated-for-az](~/reusable-content/ce-skilling/azure/includes/updated-for-az.md)]
@@ -53,6 +55,7 @@ To effectively use managed identities in Azure Data Factory, specific roles must
 
 > [!NOTE]
 > - Users with the Data Factory Contributor role can create and run pipelines that use both the System‑assigned Managed Identity (SAMI) and any User‑assigned Managed Identities (UAMI) attached to the data factory. Those identities inherit all permissions already granted to them on external resources (for example, storage accounts, SQL databases, Key Vault, Fabric Lakehouse).
+> - Principals granted pipeline execution permissions (such as `Microsoft.DataFactory/factories/pipelines/createRun/action` in a [custom role](concepts-roles-permissions.md#custom-scenarios-and-custom-roles)) can likewise run published pipelines—including any author-exposed query or connection parameters—using the permissions of the configured managed identity.
 > - Please assign the Contributor role only to trusted principals and on the narrowest scope possible. Review and limit the permissions granted to the data factory’s managed identities, use least‑privilege RBAC on downstream resources, and regularly audit role assignments and activity logs.
 
 ## System-assigned managed identity 

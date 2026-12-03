@@ -4,8 +4,8 @@ description: Get answers to common questions about Azure Data Manager for Agricu
 ms.service: azure-data-manager-agriculture
 ms.topic: faq
 ms.date: 10/03/2023
-ms.author: akhatri
-author: akhatri
+ms.author: diberry
+author: diberry
 ---
 
 # Common questions about Azure Data Manager for Agriculture

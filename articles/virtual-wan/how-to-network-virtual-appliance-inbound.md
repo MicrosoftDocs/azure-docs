@@ -1,11 +1,11 @@
 ---
 title: 'Azure Virtual WAN: Configure Destination NAT for Network Virtual Appliance (NVA) in the hub'
 description: Learn how to use Destination NAT with a Network Virtual Appliance in the Virtual WAN hub.
-author: wellee
+author: Ajitbhu
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 12/11/2024
-ms.author: cherylmc
+ms.author: duau
 ms.custom: sfi-image-nochange
 # Customer intent: As someone with a networking background, I want to create a Network Virtual Appliance (NVA) in my Virtual WAN hub and leverage destination NAT.
 ---
@@ -125,7 +125,7 @@ The following section contains NVA provider-specific instructions on configuring
 
 |Partner| Instructions|
 |--|--|
-|checkpoint|[Check Point documentation](https://aka.ms/ckptDNAT)|
+|checkpoint|[Check Point documentation](https://sc1.checkpoint.com/documents/Cloud_Firewall/Azure/VWAN/deploying_new_cgns_nva/step-9-configure-ingress-traffic.html)|
 |fortinet-sdwan-and-ngfw| [Fortinet SD-WAN and NGFW documentation](https://aka.ms/fortinethybriddnat)|
 |fortinet-ngfw| [Fortinet NGFW documentation](https://aka.ms/fortinetngfwdnat) |
 

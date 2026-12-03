@@ -3,9 +3,9 @@ ROBOTS: NOINDEX
 title: 'Tutorial: Access storage blobs using an Azure Content Delivery Network custom domain over HTTPS'
 description: Learn how to add an Azure Content Delivery Network custom domain and enable HTTPS on that domain for your custom blob storage endpoint.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
-ms.service: azure-cdn
+author: diberry
+ms.author: diberry
+ms.service: azure-content-delivery-network
 ms.topic: tutorial
 ms.date: 02/28/2026
 ms.custom: mvc

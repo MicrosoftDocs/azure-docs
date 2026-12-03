@@ -1,11 +1,11 @@
 ---
 title: Fortanix Confidential Computing Manager in an Azure managed application
 description: Learn how to deploy Fortanix Confidential Computing Manager (CCM) in a managed application in the Azure portal.
-author: cynthn
+author: vinfnet
 ms.service: azure-confidential-computing
 ms.topic: how-to
 ms.date: 02/03/2021
-ms.author: cynthn
+ms.author: sgallagher
 ms.custom: sfi-image-nochange
 # Customer intent: As a cloud administrator, I want to deploy Fortanix Confidential Computing Manager in an Azure managed application, so that I can secure and manage confidential workloads effectively in the cloud environment.
 ---
@@ -14,7 +14,7 @@ ms.custom: sfi-image-nochange
 
 This article shows you how to deploy an application that's managed by Fortanix Confidential Computing Manager in the Azure portal.
 
-Fortanix is a third-party software vendor with products and services built on top of Azure infrastructure. There are other third-party providers offering similar confidential computing services on Azure.
+Fortanix is a third-party software vendor with products and services built on top of Azure infrastructure. Other third-party providers offer similar confidential computing services on Azure.
 
 > [!NOTE]
 >The products referenced in this document are not under the control of Microsoft. Microsoft is providing this information to you only as a convenience, and the reference to these non-Microsoft products do not imply endorsement by Microsoft.
@@ -22,7 +22,7 @@ Fortanix is a third-party software vendor with products and services built on to
 ## Prerequisites
 
 - A private Docker registry to push converted application images.
-- If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/pay-as-you-go/) before you begin.
+- If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Deploy a Confidential Computing Manager through an Azure managed application
 
@@ -116,4 +116,4 @@ In this quickstart, you enrolled a node using an Azure managed app to Fortanix's
 
 To learn more about Azure's confidential computing offerings, see [Azure confidential computing](overview.md).
 
-Learn how to complete similar tasks using other third-party offerings on Azure, like [Anjuna](https://azuremarketplace.microsoft.com/marketplace/apps/anjuna1646713490052.anjuna_cc_saas?tab=Overview) and [Scone](https://sconedocs.github.io).
+Learn how to complete similar tasks by using other third-party offerings on Azure, like [Anjuna](https://azuremarketplace.microsoft.com/marketplace/apps/anjuna1646713490052.anjuna_cc_saas?tab=Overview).

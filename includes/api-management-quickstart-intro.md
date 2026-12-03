@@ -1,8 +1,8 @@
 ---
 ms.service: azure-api-management
 ms.topic: include
-author: dlepow
-ms.author: danlep
+author: diberry
+ms.author: diberry
 ms.date: 12/11/2023
 ---
 

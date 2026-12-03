@@ -2,7 +2,7 @@
 title: Data types in Bicep
 description: This article describes the data types that are available in Bicep.
 ms.topic: reference
-ms.date: 01/27/2026
+ms.date: 08/10/2026
 ms.custom: devx-track-bicep
 ---
 
@@ -27,9 +27,11 @@ Using `any` makes Bicep less predictable and can lead to runtime errors. When po
 
 ## Arrays
 
-A **array** in Bicep is an ordered collection of values—such as strings, integers, objects, or even other arrays—commonly used to group related items like resource names, configuration settings, or parameters. Arrays are helpful for organizing deployment data, passing lists to resources, and iterating over multiple values.
+A **array** in Bicep is an ordered collection of values, such as strings, integers, objects, or even other arrays, commonly used to group related items like resource names, configuration settings, or parameters. Arrays are helpful for organizing deployment data, passing lists to resources, and iterating over multiple values.
 
 Arrays in Bicep are immutable. Once declared, their contents can't be changed. To "modify" an array, create a new array using functions like [`concat`](./bicep-functions-array.md#concat), [`map`](./bicep-functions-lambda.md#map), or [`filter`](./bicep-functions-lambda.md#filter).
+
+The [use-user-defined-types](./linter-rule-use-user-defined-types.md) linter rule encourages the use of [user-defined data types](./user-defined-data-types.md) instead of the generic [`object`](./data-types.md#objects) or [`array`](./data-types.md#arrays) types.
 
 ```bicep
 param usLocations array = [
@@ -169,7 +171,7 @@ Bicep supports an integer literal type that refers to a specific value that's an
 output foo 1 = 1
 ```
 
-You can declare an integer literal type either inline, as shown in the preceding example, or in a [`type` statement](./user-defined-data-types.md).  
+You can declare an integer literal type either inline, as shown in the preceding example, or in a [`type` statement](./user-defined-data-types.md).
 
 ```bicep
 type oneType = 1
@@ -199,7 +201,9 @@ See [Numeric functions](./bicep-functions-numeric.md).
 
 ## Objects
 
-Objects start with a left brace (`{`) and end with a right brace (`}`). In Bicep, you can declare an object in a single line or in multiple lines. Each property in an object consists of a key and a value. The key and value are separated by a colon (`:`). An object allows any property of any type. Commas (`,`) are used between properties for single-line declarations, but they aren't used between properties for multiple-line declarations. You can mix and match single-line and multiple-line declarations. The multiple-line declaration requires [Bicep CLI](./install.md#visual-studio-code-and-bicep-extension) version 0.7.X or later.
+Objects start with a left brace (`{`) and end with a right brace (`}`). In Bicep, you can declare an object in a single line or in multiple lines. You can mix and match single-line and multiple-line declarations. The multiple-line declaration requires [Bicep CLI](./install.md#visual-studio-code-and-bicep-extension) version 0.7.X or later. Each property in an object consists of a key and a value. The key and value are separated by a colon (`:`). An object allows any property of any type. Commas (`,`) are used between properties for single-line declarations, but they aren't used between properties for multiple-line declarations.
+
+The [use-user-defined-types](./linter-rule-use-user-defined-types.md) linter rule encourages the use of [user-defined data types](./user-defined-data-types.md) instead of the generic [`object`](./data-types.md#objects) or [`array`](./data-types.md#arrays) types.
 
 ```bicep
 param singleLineObject object = {name: 'test name', id: '123-abc', isCurrent: true, tier: 1}
@@ -470,7 +474,7 @@ The parameter value is validated based on the discriminated property value. For 
 The union type has some limitations:
 
 - Union types must be reducible to a single Azure Resource Manager type. The following definition is invalid:
-  
+
   ```bicep
   type foo = 'a' | 1
   ```
@@ -494,7 +498,7 @@ output optionalValue int? = null
 
 Secure strings use the same format as string, and secure objects use the same format as object. With Bicep, you add the `@secure()` [decorator](./parameters.md#use-decorators) to a string or object.
 
-When you set a parameter (or an output) to a secure string or secure object, the value of the parameter (or the output) isn't saved to the deployment history or logged. However, when using the `--debug` flag during deployment, secure values are logged in clear text. If you set that secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets.
+When you set a parameter (or an output) to a secure string or secure object, the value of the parameter (or the output) isn't saved to the deployment history or logged. Redaction isn't guaranteed for transformed or derived variants of that value. When using the `--debug` flag during deployment, secure values are logged in clear text. If you set that secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets. For the full redaction guidance, see [Secure parameters](./parameters.md#secure-parameters).
 
 The following example shows two secure parameters:
 
@@ -512,22 +516,22 @@ For more information, see [Secure parameters](./parameters.md#secure-parameters)
 
 In Bicep, you can assign a value of one type (source type) to another type (target type). The following table shows which source type (listed horizontally) you can or can't assign to which target type (listed vertically). In the table, _X_ means assignable, an empty space means not assignable, and _?_ means only if the types are compatible.
 
-| Types | `any` | `error` | `string` | `number` | `int` | `bool` | `null` | `object` | `array` | Named resource | Named module | `scope` |
-|-|-|-|-|-|-|-|-|-|-|-|-|-|
-| `any`          |X| |X|X|X|X|X|X|X|X|X|X|
-| `error`        | | | | | | | | | | | | |
-| `string`       |X| |X| | | | | | | | | |
-| `number`       |X| | |X|X| | | | | | | |
-| `int`          |X| | | |X| | | | | | | |
-| `bool`         |X| | | | |X| | | | | | |
-| `null`         |X| | | | | |X| | | | | |
-| `object`       |X| | | | | | |X| | | | |
-| `array`        |X| | | | | | | |X| | | |
-| `resource`     |X| | | | | | | | |X| | |
-| `module`       |X| | | | | | | | | |X| |
-| `scope`        | | | | | | | | | | | |?|
-| Named resource |X| | | | | | |?| |?| | |
-| Named module   |X| | | | | | |?| | |?| |
+|     Types      | `any` | `error` | `string` | `number` | `int` | `bool` | `null` | `object` | `array` | Named resource | Named module | `scope` |
+| -------------- | ----- | ------- | -------- | -------- | ----- | ------ | ------ | -------- | ------- | -------------- | ------------ | ------- |
+| `any`          | X     |         | X        | X        | X     | X      | X      | X        | X       | X              | X            | X       |
+| `error`        |       |         |          |          |       |        |        |          |         |                |              |         |
+| `string`       | X     |         | X        |          |       |        |        |          |         |                |              |         |
+| `number`       | X     |         |          | X        | X     |        |        |          |         |                |              |         |
+| `int`          | X     |         |          |          | X     |        |        |          |         |                |              |         |
+| `bool`         | X     |         |          |          |       | X      |        |          |         |                |              |         |
+| `null`         | X     |         |          |          |       |        | X      |          |         |                |              |         |
+| `object`       | X     |         |          |          |       |        |        | X        |         |                |              |         |
+| `array`        | X     |         |          |          |       |        |        |          | X       |                |              |         |
+| `resource`     | X     |         |          |          |       |        |        |          |         | X              |              |         |
+| `module`       | X     |         |          |          |       |        |        |          |         |                | X            |         |
+| `scope`        |       |         |          |          |       |        |        |          |         |                |              | ?       |
+| Named resource | X     |         |          |          |       |        |        | ?        |         | ?              |              |         |
+| Named module   | X     |         |          |          |       |        |        | ?        |         |                | ?            |         |
 
 ## Next steps
 

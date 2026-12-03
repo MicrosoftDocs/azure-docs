@@ -1,8 +1,8 @@
 ---
 title: How to deploy an Azure Storage Mover agent.
 description: Learn how to deploy an Azure Mover agent
-author: stevenmatthew
-ms.author: shaas
+author: rajsinghmsa
+ms.author: singra
 ms.service: azure-storage-mover
 ms.topic: how-to
 ms.date: 05/29/2025

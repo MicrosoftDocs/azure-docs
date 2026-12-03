@@ -1,15 +1,15 @@
 ---
- author: cherylmc
+ author: duongau
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 05/04/2023
- ms.author: cherylmc
+ ms.author: duau
 
 #Customer intent: this file is used for both virtual wan and vpn gateway articles.
 ---
 
 > [!IMPORTANT]
-> Only macOS 10.13 and above is supported with OpenVPN protocol.
+> Only macOS 13.0 and later supports the OpenVPN protocol.
 
 [!INCLUDE [OpenVPN client version 2.6 not supported](./vpn-gateway-vwan-open-vpn-client-version-unsupported.md)]
 

@@ -5,7 +5,7 @@ metadata:
   ms.topic: faq
   ms.service: azure-resource-manager
   ms.subservice: templates
-  ms.date: 10/29/2025
+  ms.date: 11/12/2026
 
 title: Frequently asked questions about ARM templates
 summary: This article answers frequently asked questions about Azure Resource Manager templates (ARM templates).
@@ -24,7 +24,9 @@ sections:
       - question: |
           How do I get started with templates?
         answer: |
-            To simplify authoring ARM templates, you need the right tools. We recommend installing [Visual Studio Code](https://code.visualstudio.com/) and the [Azure Resource Manager tools extension](https://marketplace.visualstudio.com/items?itemName=msazurermtools.azurerm-vscode-tools). For a quick introduction to these tools, see [Quickstart: Create ARM templates with Visual Studio Code](quickstart-create-templates-use-visual-studio-code.md).
+            We recommend [Bicep](../bicep/overview.md) for new infrastructure as code, and [migrating existing JSON templates to Bicep](../bicep/migrate.md). Bicep has a supported Visual Studio Code extension and compiles to ARM templates. The Azure Resource Manager Tools extension for Visual Studio Code is deprecated and no longer supported.
+
+            If you continue to maintain JSON templates, see [Quickstart: Create ARM templates with Visual Studio Code](quickstart-create-templates-use-visual-studio-code.md).
 
             When you're ready to learn about creating ARM templates, start the [beginner tutorial series on ARM templates](template-tutorial-create-first-template.md). These tutorials take you step by step through the process of constructing an ARM template. You learn about the different sections of the template and how to they work together. This content is also available as a [Learn module](/training/modules/authoring-arm-templates/).
 
@@ -69,7 +71,7 @@ sections:
       - question: |
           Where can I find information about the properties that are available for each resource type?
         answer: |
-            VS Code provides intellisense for working with the resource properties. You can also view the [template reference](/azure/templates/) for properties and descriptions.
+            Use the [template reference](/azure/templates/) for the properties, descriptions, and API versions of each resource type. The Bicep extension for Visual Studio Code provides IntelliSense for resource properties.
 
       - question: |
           I need to create multiple instances of a resource type. How do I create an iterator in my template?
@@ -100,7 +102,7 @@ sections:
     questions:
       - question: |
           How are template specs and Azure Blueprints related?
-        answer:   On July 11, 2026, Blueprints (Preview) will be deprecated. Migrate your existing blueprint definitions and assignments to [Template Specs](../bicep/template-specs.md) and [Deployment Stacks](../bicep/deployment-stacks.md). Blueprint artifacts are to be converted to ARM JSON templates or Bicep files used to define deployment stacks. For more information, see [Migrate blueprints to deployment stacks](../bicep/migrate-blueprint.md).
+        answer:   Azure Blueprints (Preview) will be retired on January 31, 2027, with a phased retirement that began July 31, 2026. Migrate your existing blueprint definitions and assignments to [Template Specs](../bicep/template-specs.md) and [Deployment Stacks](../bicep/deployment-stacks.md). Blueprint artifacts are to be converted to ARM JSON templates or Bicep files used to define deployment stacks. For more information, see [Azure Blueprints retirement](../../governance/blueprints/blueprint-retirement.md) and [Migrate blueprints to deployment stacks](../bicep/migrate-blueprint.md).
 
       - question: |
           Do template specs replace linked templates?

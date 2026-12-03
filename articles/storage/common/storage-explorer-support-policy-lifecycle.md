@@ -2,12 +2,12 @@
 title: Azure Storage Explorer support lifecycle
 description: Overview of the support policy and lifecycle for Azure Storage Explorer
 services: storage
-author: jinglouMSFT
+author: normesta
 ms.service: azure-storage
 ms.subservice: storage-common-concepts
 ms.topic: article
-ms.date: 04/07/2026
-ms.author: jinglou
+ms.date: 11/06/2026
+ms.author: normesta
 ms.reviewer: cralvord,richardgao
 # Customer intent: "As a cloud storage user, I want to understand the support lifecycle and update policy for my storage management tool, so that I can ensure I am using a supported version with the latest features and security enhancements."
 ---
@@ -38,6 +38,11 @@ This table describes the release date and the end of support date for each relea
 
 | Storage Explorer version | Release date       | End of support date |
 |:------------------------:|:------------------:|:-------------------:|
+| 1.47.1                   | November 6, 2026   | October 30, 2027    |
+| 1.47.0                   | October 30, 2026   | October 30, 2027    |
+| 1.46.0                   | August 31, 2026    | August 31, 2027     |
+| 1.45.0                   | July 30, 2026      | July 30, 2027       |
+| 1.44.0                   | June 26, 2026      | June 26, 2027       |
 | 1.43.0                   | April 7, 2026      | April 7, 2027       |
 | 1.42.0                   | March 17, 2026     | March 17, 2027      |
 | 1.41.1                   | February 17, 2026  | February 2, 2027    |

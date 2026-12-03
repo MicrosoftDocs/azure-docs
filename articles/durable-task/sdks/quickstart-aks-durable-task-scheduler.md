@@ -1,13 +1,13 @@
 ---
 title: "Quickstart: Host a .NET Durable Task SDK App on AKS"
 description: Deploy a .NET Durable Task SDK app with Durable Task Scheduler to Azure Kubernetes Service (AKS) using Azure Developer CLI. Follow this quickstart to get started.
-author: hhunter-ms
-ms.author: hannahhunter
+author: diberry
+ms.author: diberry
 ms.reviewer: azfuncdf
 ms.service: durable-task
 ms.subservice: durable-task-sdks
 ms.topic: quickstart
-ms.date: 05/05/2026
+ms.date: 05/26/2026
 ---
 
 # Quickstart: Host a .NET Durable Task SDK app on Azure Kubernetes Service

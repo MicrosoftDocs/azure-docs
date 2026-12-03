@@ -1,7 +1,7 @@
 ---
 title: Azure Container Storage Release Notes
 description: Release notes for Azure Container Storage
-author: khdownie
+author: schoag-msft
 ms.service: azure-container-storage
 ms.topic: release-notes
 ms.date: 12/2/2026
@@ -24,13 +24,12 @@ The following Azure Container Storage versions are supported:
 |2.0.1 - Patch Release | Supported |
 |2.0.0 - Major Release | Supported |
 |1.4.0 - Minor Release | Supported |
-|1.3.2 - Patch Release | Supported |
-|1.3.1 - Patch Release | Supported |
-|1.3.0 - Minor Release | Supported |
 
 ## Unsupported versions
 
-The following Azure Container Storage versions are no longer supported: 1.0.6-preview, 1.0.3-preview, 1.0.2-preview, 1.0.1-preview, 1.0.0-preview. See [Upgrade a preview installation to GA](#upgrade-a-preview-installation-to-ga) for upgrading guidance.
+The following Azure Container Storage persistent-volume releases are no longer supported: 1.0.6-preview, 1.0.3-preview, 1.0.2-preview, 1.0.1-preview, 1.0.0-preview and any persistent-volume release below 1.4.0. See [Upgrade a preview installation to GA](#upgrade-a-preview-installation-to-ga) for upgrading guidance.
+
+DACS uses a separate extension and version sequence. These persistent-volume version thresholds don't apply to DACS. Check the installed extension's `currentVersion` and `releaseTrain` by following [Verify the extension](distributed-accelerator-for-cloud-storage-quickstart.md#verify-the-extension). The product's preview status doesn't require the extension's release train to be named `preview`.
 
 ## Major vs. minor vs. patch releases
 

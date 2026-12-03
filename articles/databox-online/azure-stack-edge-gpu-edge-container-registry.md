@@ -1,11 +1,11 @@
 ---
 title: Enable an Edge container registry on Azure Stack Edge Pro GPU device
 description: Describes how to enable a local Edge container registry on Azure Stack Edge Pro GPU device.
-author: sipastak
+author: scompton1045
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 02/22/2021
-ms.author: sipastak
+ms.author: scompton
 ms.custom:
   - sfi-image-nochange
   - sfi-ropc-nochange

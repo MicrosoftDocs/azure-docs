@@ -10,7 +10,7 @@ metadata:
   ms.topic: landing-page
   author: maud-lv
   ms.author: malev
-  ms.date: 11/21/2025
+  ms.date: 05/28/2026
 
 landingContent:
   - title: About Azure Managed Grafana
@@ -67,11 +67,11 @@ landingContent:
     linkLists:
       - linkListType: how-to-guide
         links:
-          - text: Configure Grafana resource authentication and permissions
+          - text: Configure Grafana authentication
             url: how-to-authentication-permissions.md
-          - text: Modify access to Azure Monitor
+          - text: Grant access to Azure Monitor data
             url: how-to-permissions.md
-          - text: Manage access and permissions for users and identities
+          - text: Grant access to Grafana
             url: how-to-manage-access-permissions-users-identities.md
           - text: Connect to a data source privately
             url: how-to-connect-to-data-source-privately.md
@@ -79,6 +79,8 @@ landingContent:
             url: how-to-set-up-private-access.md
           - text: Use service accounts
             url: how-to-service-accounts.md
+          - text: Authenticate data plane APIs with Microsoft Entra ID
+            url: how-to-authenticate-data-plane-api.md
           - text: Configure Grafana settings
             url: grafana-settings.md
           - text: Use deterministic outbound IPs

@@ -3,7 +3,7 @@ title: Create and deploy Azure deployment stacks in Bicep
 description: Understand how to create deployment stacks in Bicep.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep
-ms.date: 12/22/2025
+ms.date: 11/24/2026
 ---
 
 # Create and deploy Azure deployment stacks in Bicep
@@ -29,23 +29,9 @@ Deployment stacks provide the following benefits:
 - Efficient environment cleanup using delete flags during deployment stack updates.
 - Use of standard templates such as Bicep, ARM templates, or template specs for your deployment stacks.
 
-### Known limitations
+### Known issues and limitations
 
-- There is a limit of 800 deployment stacks that can be created within a single scope.
-- A maximum of 2,000 Deny Assignments can exist at any given scope.
-- The deployment stack doesn't manage implicitly created resources. Therefore, you can't use [deny-assignments](../../role-based-access-control/deny-assignments.md) or cleanup for these resources.
-- Deny-assignments don't support tags.
-- Deny-assignments aren't supported at the management group scope. However, they're supported in a management group stack if the deployment is pointed at the subscription scope.
-- Deployment stacks can't delete Key vault secrets. If you're removing key vault secrets from a template, make sure to also execute the deployment stack update/delete command with detach mode.
-
-### Known issues
-
-- Deleting resource groups currently bypasses deny-assignments. When you create a deployment stack in the resource group scope, the Bicep file doesn't contain the definition for the resource group. Despite the deny-assignment setting, you can delete the resource group and its contained stack. However, if a [lock](../management/lock-resources.md) is active on any resource within the group, the delete operation fails.
-- The [What-if](./deploy-what-if.md) support isn't yet available.
-- A management group-scoped stack can't deploy to another management group. It can only deploy to the management group of the stack itself or to a child subscription.
-- The Azure PowerShell command help lists a `DeleteResourcesAndResourcesGroups` value for the `ActionOnUnmanage` switch. When you use this value, the command detaches the managed resources and the resource groups. This value is removed in the next update. Don't use this value.
-- In some cases, the New and Set Azure PowerShell cmdlets might return a generic template validation error that isn't clearly actionable. This bug will be fixed in the next release. If the error isn't clear, run the cmdlet in debug mode to see a more detailed error in the raw response.
-- [Microsoft Graph provider](https://aka.ms/graphbicep) doesn't support deploy stacks.
+For known limitations, known issues, and recommended workarounds, see [Known issues for deployment stacks](./deployment-stacks-known-issues.md).
 
 ## Built-in roles
 
@@ -675,6 +661,8 @@ The deny setting only applies to the [control plane operations](../management/co
 
 The deny setting only applies to explicitly created resources, not implicitly created ones. For example, a managed AKS cluster creates multiple other services to support it, such as a virtual machine. In this case, since the virtual machine isn't defined in the Bicep file and is an implicitly created resource, it isn't subject to the deployment stack deny settings.
 
+By default, the deny settings don't apply to child resources that the stack doesn't manage, such as a security rule that someone adds to a managed network security group. To learn how deny settings apply to child resources and how to protect them, see [Manage child resources with deployment stacks](./deployment-stacks-child-resources.md).
+
 > [!NOTE]
 > The latest release requires specific permissions at the stack scope to:
 >
@@ -688,8 +676,7 @@ The deny setting only applies to explicitly created resources, not implicitly cr
 The Azure PowerShell includes these parameters to customize the deny-assignment:
 
 - `DenySettingsMode`: Defines the operations that are prohibited on the managed resources to safeguard against unauthorized security principals attempting to delete or update them. This restriction applies to everyone unless you explicitly grant access. The values include: `None`, `DenyDelete`, and `DenyWriteAndDelete`.
-- `DenySettingsApplyToChildScopes`: When specified, the deny setting mode configuration also applies to the child scope of the managed resources. For example, a
-Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.Sql/servers/databases_ resource (child). If you create a deployment stack using the Bicep file with the `DenySettingsApplyToChildScopes` setting enabled and the `DenySettingsMode` set to `DenyWriteAndDelete`, you can't add any additional child resources to either the _Microsoft.Sql/servers_ resource or the _Microsoft.Sql/servers/databases_ resource.
+- `DenySettingsApplyToChildScopes`: When specified, the deny setting mode configuration also applies to the child scope of the managed resources, which includes child resources that the stack doesn't manage. Without this switch, the deny settings don't apply to those child resources. For example, a Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.Sql/servers/databases_ resource (child). If you create a deployment stack by using the Bicep file with the `DenySettingsApplyToChildScopes` setting enabled and the `DenySettingsMode` set to `DenyWriteAndDelete`, you can't add any extra child resources to either the _Microsoft.Sql/servers_ resource or the _Microsoft.Sql/servers/databases_ resource. This setting doesn't apply to a resource group that the stack manages. For more information, see [Deny settings on managed resource groups](#deny-settings-on-managed-resource-groups).
 - `DenySettingsExcludedAction`: List of role-based management operations that are excluded from the deny settings. Up to 200 actions are permitted.
 - `DenySettingsExcludedPrincipal`: List of Microsoft Entra principal IDs excluded from the lock. Up to five principals are permitted.
 
@@ -698,7 +685,7 @@ Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.
 The Azure CLI includes these parameters to customize the deny-assignment:
 
 - `deny-settings-mode`: Defines the operations that are prohibited on the managed resources to safeguard against unauthorized security principals attempting to delete or update them. This restriction applies to everyone unless they're explicitly granted access. The values include: `none`, `denyDelete`, and `denyWriteAndDelete`.
-- `deny-settings-apply-to-child-scopes`: When specified, the deny setting mode configuration also applies to the child scope of the managed resources. For example, a Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.Sql/servers/databases_ resource (child). If you create a deployment stack using the Bicep file with the `deny-settings-apply-to-child-scopes` setting enabled and the `deny-settings-mode` set to `denyWriteAndDelete`, you can't add any extra child resources to either the _Microsoft.Sql/servers_ resource or the _Microsoft.Sql/servers/databases_ resource.
+- `deny-settings-apply-to-child-scopes`: When specified, the deny setting mode configuration also applies to the child scope of the managed resources, which includes child resources that the stack doesn't manage. Without this parameter, the deny settings don't apply to those child resources. For example, a Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.Sql/servers/databases_ resource (child). If you create a deployment stack by using the Bicep file with the `deny-settings-apply-to-child-scopes` setting enabled and the `deny-settings-mode` set to `denyWriteAndDelete`, you can't add any extra child resources to either the _Microsoft.Sql/servers_ resource or the _Microsoft.Sql/servers/databases_ resource. This setting doesn't apply to a resource group that the stack manages. For more information, see [Deny settings on managed resource groups](#deny-settings-on-managed-resource-groups).
 - `deny-settings-excluded-actions`: List of RBAC management operations excluded from the deny settings. Up to 200 actions are allowed.
 - `deny-settings-excluded-principals`: List of Microsoft Entra principal IDs excluded from the lock. Up to five principals are allowed.
 
@@ -707,6 +694,37 @@ The Azure CLI includes these parameters to customize the deny-assignment:
 This feature isn't implemented at this time.
 
 ---
+
+### Deny settings on managed resource groups
+
+When a deployment stack manages a resource group, the deny settings on the resource group never apply to its child scopes, even if you apply deny settings to child scopes by using `DenySettingsApplyToChildScopes` in Azure PowerShell, `deny-settings-apply-to-child-scopes` in Azure CLI, or `denySettings.applyToChildScopes` in the REST API. The stack still applies that setting to every other resource that it manages. A stack manages a resource group when the resource group is defined in the stack's template. For example, a subscription-scoped stack can define a resource group and the resources in it.
+
+As a result, the deny settings block changes to the managed resource group and to the resources that the stack manages in it. They don't block creating, updating, or deleting resources in the resource group that the stack doesn't manage.
+
+This behavior is by design. Deny settings protect the individual resources that a stack manages. They don't lock the whole resource group, so you can deploy resources to the same resource group from more than one stack or deployment. To protect a resource in the resource group, define it in the stack's template so that the stack manages it. To control who can create resources in the resource group, use [Azure RBAC](/azure/role-based-access-control/overview).
+
+When you preview a stack that manages a resource group and applies deny settings to child scopes, [what-if](./deployment-stacks-what-if.md) returns the following diagnostic:
+
+```output
+INFO: [RGDenyAssignmentNeverAppliesToChildScopes]
+  Message: Even though the deny setting `ApplyToChildScopes` was set to true, child scopes will not be applied to any resource group with a deny assignment.
+```
+
+### Exclude principals from deny settings
+
+Use the excluded principals setting (`DenySettingsExcludedPrincipal` in Azure PowerShell, `deny-settings-excluded-principals` in Azure CLI) to exempt specific identities from the deny setting. The setting accepts the [Microsoft Entra object ID](/azure/role-based-access-control/deny-assignments#deny-assignment-properties) of any principal type, including:
+
+- Users
+- **Microsoft Entra groups** (for example, security groups)
+- Service principals
+- Managed identities
+
+When you exclude a group, the deny setting doesn't apply to the principals in that group. Managing exclusions through group membership is the recommended approach, because you can change who's excluded by updating the group rather than updating the deployment stack. Identities that are commonly excluded include CI/CD service connections and workload identities, platform team or break-glass administrator groups, and policy remediation identities.
+
+> [!IMPORTANT]
+> You can exclude a maximum of **five** principals. Specifying more than five principals doesn't return an error, so confirm that the list contains no more than five entries. To exclude more identities than the limit allows, consolidate them into one or more Microsoft Entra **groups** and exclude the groups instead of the individual principals.
+
+When you exclude a group, the deny setting is evaluated against that group's membership. If you use nested groups, test the configuration to confirm that the principals you intend to exclude are exempted before you rely on the deny setting.
 
 To apply deny settings at the resource group scope:
 

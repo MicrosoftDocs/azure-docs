@@ -2,10 +2,10 @@
 title: How caching works in Azure Content Delivery Network
 description: Caching is the process of storing data locally so that future requests for that data can be accessed more quickly.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumud
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: concept-article
 ms.date: 02/28/2026
 ROBOTS: NOINDEX

@@ -2,10 +2,8 @@
 title: Set up inbound private endpoint for Azure API Management
 description: Learn how to restrict inbound access to an Azure API Management instance by using an Azure private endpoint and Azure Private Link.
 ms.service: azure-api-management
-author: dlepow
-ms.author: danlep
 ms.topic: how-to
-ms.date: 03/17/2026
+ms.date: 06/09/2026
 ms.custom:
   - build-2025
   - sfi-image-nochange
@@ -34,7 +32,7 @@ You can configure an inbound [private endpoint](../private-link/private-endpoint
 * Connections aren't supported on the [self-hosted gateway](self-hosted-gateway-overview.md) or on a [workspace gateway](workspaces-overview.md#workspace-gateway). 
 * In the classic API Management tiers, private endpoints aren't supported in instances injected in an internal or external virtual network. 
     > [!NOTE]
-    > In the Standard v2 and Premium v2 tiers, private endpoints are supported in instances with any supported virtual network configuration when fronted with [Azure Front Door Premium](../frontdoor/standard-premium/how-to-enable-private-link-apim.md).
+    > When fronted with [Azure Front Door Premium](../frontdoor/standard-premium/how-to-enable-private-link-apim.md), in the Standard v2 and Premium v2 tiers, private endpoints are supported in instances with any supported virtual network configuration.
 
 ## Typical scenarios
 
@@ -426,5 +424,5 @@ To connect to 'Microsoft.ApiManagement/service/my-apim-service', please use the 
 * Use [policy expressions](api-management-policy-expressions.md#ref-context-request) with the `context.request` variable to identify traffic from the private endpoint.
 * Learn more about [private endpoints](../private-link/private-endpoint-overview.md) and [Private Link](../private-link/private-link-overview.md), including [Private Link pricing](https://azure.microsoft.com/pricing/details/private-link/).
 * [Manage private endpoint connections](../private-link/manage-private-endpoint.md).
-* [Troubleshoot Azure private endpoint connectivity problems](../private-link/troubleshoot-private-endpoint-connectivity.md).
+* [Troubleshoot Azure private endpoint connectivity problems](/troubleshoot/azure/private-link/troubleshoot-private-endpoint-connectivity-problems).
 * Use a [Resource Manager template](https://azure.microsoft.com/resources/templates/api-management-private-endpoint/) to create a classic API Management instance and a private endpoint.

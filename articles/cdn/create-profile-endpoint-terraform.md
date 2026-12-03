@@ -4,12 +4,12 @@ title: 'Quickstart: Create an Azure CDN profile and endpoint using Terraform'
 titleSuffix: Azure Content Delivery Network
 description: In this article, you create an Azure CDN profile and endpoint using Terraform
 services: cdn
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: quickstart
 ms.date: 02/28/2026
 ms.custom: devx-track-terraform
-author: TomArcherMsft
-ms.author: tarcher
+author: diberry
+ms.author: diberry
 content_well_notification:
   - AI-contribution
 ai-usage: ai-assisted

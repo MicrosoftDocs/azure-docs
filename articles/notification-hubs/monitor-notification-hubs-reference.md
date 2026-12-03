@@ -4,8 +4,8 @@ description: This article contains important reference material you need when yo
 ms.date: 03/21/2024
 ms.custom: horz-monitor
 ms.topic: reference
-author: sethmanheim
-ms.author: sethm
+author: diberry
+ms.author: diberry
 ms.service: azure-notification-hubs
 ---
 

@@ -1,9 +1,10 @@
 ---
 title: How to connect to a Login Node through Bastion
 description: How to securely connect using SSH to a Sign-In Node through Bastion
-author: xpillons
-ms.date: 07/01/2025
-ms.author: padmalathas
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: how-to
+ms.author: mattmcinnes
 ---
 
 # How to connect to an authentication node through Bastion

@@ -2,12 +2,12 @@
 title: Use Windows PowerShell to connect to and manage Azure Data Box Gateway device
 description: Describes how to connect to and then manage Data Box Gateway via the Windows PowerShell interface.
 services: databox
-author: stevenmatthew
+author: Bapic
 
 ms.service: azure-data-box-gateway
 ms.topic: how-to
 ms.date: 10/20/2020
-ms.author: shaas
+ms.author: bchakra
 # Customer intent: "As a data administrator, I want to manage my Azure Data Box Gateway device using PowerShell commands, so that I can efficiently configure and monitor its operations without relying solely on the Azure portal."
 ---
 # Manage an Azure Data Box Gateway device via Windows PowerShell

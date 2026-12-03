@@ -9,7 +9,7 @@ ms.collection:
   - ce-skilling-ai-copilot
 ms.custom:
   - ignite-2025
-zone_pivot_groups: programming-languages-set-functions
+zone_pivot_groups: programming-languages-set-functions-no-go
 #Customer intent: As a developer, I need to know how to host server built with official MCP SDKs on Azure Functions to benefit from serverless scale and security features.
 ---
 
@@ -32,7 +32,7 @@ Because the new server runs in a Flex Consumption plan, which follows a _pay-for
 ## Prerequisites
 ::: zone-end  
 ::: zone pivot="programming-language-csharp"  
-+ [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
++ The [.NET SDK](https://dotnet.microsoft.com/download) that matches your template's target framework. Use a [supported .NET version using the isolated worker model](dotnet-isolated-process-guide.md#supported-versions).
 ::: zone-end  
 <!--- replace after Java gets added:
 ::: zone pivot="programming-language-java"  
@@ -237,6 +237,7 @@ azd down
 ```
 
 ::: zone-end  
+
 <!--- Re-add this when the new tutorial gets published
 ## Next steps
 

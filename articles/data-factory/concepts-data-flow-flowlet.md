@@ -2,8 +2,8 @@
 title: Flowlets in mapping data flows
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Learn the concepts of Flowlets in mapping data flow.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.subservice: data-flows
 ms.custom: synapse
 ms.topic: concept-article

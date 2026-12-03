@@ -1,13 +1,13 @@
 ---
 title: Azure classic subscription administrators
 description: Describes the retirement of the Co-Administrator and Service Administrator roles.
-author: rolyon
+author: diberry
 manager: pmwongera
 
 ms.service: role-based-access-control
 ms.topic: how-to
 ms.date: 05/06/2026
-ms.author: rolyon
+ms.author: diberry
 ms.reviewer: bagovind
 ms.custom: sfi-image-nochange
 ---

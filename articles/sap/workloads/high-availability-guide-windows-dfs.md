@@ -1,12 +1,12 @@
 ---
 title: Use Windows DFS-N to support flexible SAPMNT share creation for SMB-based file shares
-description: Learn how to use Windows DFS-N to overcome SAP-related SAPMNT naming limitations for Azure NetApp Files SMB or Azure Files Premium SMB.
+description: Learn how to use Windows DFS-N to overcome SAP-related SAPMNT naming limitations for Azure NetApp Files SMB or Azure Files SSD SMB.
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: how-to
 ms.date: 04/07/2026
-ms.author: stmuelle
-author: stmuelle
+ms.author: mattmcinnes
+author: mattmcinnes
 # Customer intent: As a system administrator managing SAP deployments, I want to configure Windows DFS-N for flexible share creation, so that I can overcome SAPMNT naming limitations and enhance the management of SMB-based file shares in Azure.
 ---
 

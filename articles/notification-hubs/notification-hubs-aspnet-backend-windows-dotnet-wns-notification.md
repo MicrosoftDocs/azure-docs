@@ -1,7 +1,7 @@
 ---
 title: Send notifications to specific users using Azure Notification Hubs | Microsoft Docs
 description: Learn how to send notifications to specific users using Universal Windows Platform (UWP) applications.
-author: sethmanheim
+author: diberry
 manager: lizross
 services: notification-hubs
 
@@ -11,7 +11,7 @@ ms.devlang: csharp
 ms.topic: tutorial
 ms.custom: mvc, devx-track-dotnet
 ms.date: 08/17/2020
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 03/22/2019
 ---

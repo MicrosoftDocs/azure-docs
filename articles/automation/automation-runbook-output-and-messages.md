@@ -7,8 +7,8 @@ ms.date: 04/15/2026
 ms.topic: overview 
 ms.custom:
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Configure runbook output and message streams

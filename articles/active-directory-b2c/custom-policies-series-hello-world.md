@@ -3,15 +3,15 @@ title: Write your first Azure AD B2C custom policy - Hello World!
 titleSuffix: Azure AD B2C
 description: Learn how to write your first Azure AD B2C custom policy. Configure keys, build the policy file, upload it to Azure, and test the custom policy.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
-ms.service: azure-active-directory
+ms.service: entra-id
 
 ms.topic: how-to
 ms.custom: b2c-docs-improvements
 ms.date: 03/21/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.reviewer: yoelh
 ms.subservice: b2c
 

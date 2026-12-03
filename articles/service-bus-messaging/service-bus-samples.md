@@ -2,11 +2,11 @@
 title: Azure Service Bus Code Samples and Examples
 description: Explore Azure Service Bus messaging samples to learn key features and implementation for .NET, Java, Python, JavaScript, and more. Start building today!
 #customer intent: As a developer using SDKs, I want to find examples for Service Bus packages so that I can maintain my existing applications.
-author: spelluru
+author: EldertGrootenboer
 ms.topic: article
 ms.custom: devx-track-dotnet, devx-track-extended-java, devx-track-js, devx-track-python, devx-track-ts
-ms.date: 02/10/2026
-ms.author: spelluru
+ms.date: 10/06/2026
+ms.author: egrootenboer
 ---
 
 # Service Bus messaging samples or examples
@@ -19,13 +19,11 @@ The Service Bus messaging samples demonstrate key features in [Service Bus messa
 | Package | Samples location | 
 | ------- | ---------------- | 
 | `Azure.Messaging.ServiceBus` (latest) | [Code samples](/samples/azure/azure-sdk-for-net/azuremessagingservicebus-samples/) | 
-| `Microsoft.Azure.ServiceBus` (legacy) | [GitHub location](https://github.com/Azure/azure-service-bus/tree/master/samples/DotNet/Microsoft.Azure.ServiceBus) |
 
 ## Java samples
 | Package | Samples location | 
 | ------- | ---------------- | 
 | `azure-messaging-servicebus` (latest) | [Code samples](/samples/azure/azure-sdk-for-java/servicebus-samples/) |
-| `azure-servicebus` (legacy) | [GitHub location](https://github.com/Azure/azure-service-bus/tree/master/samples/Java) |
 
 ## Spring samples
 | Package                                           | Samples location                                                                                                                                                          | 

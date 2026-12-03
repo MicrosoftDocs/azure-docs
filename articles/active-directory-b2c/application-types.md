@@ -2,10 +2,10 @@
 title: Application types supported by Azure AD B2C
 titleSuffix: Azure AD B2C
 description: Learn about the types of applications you can use with Azure Active Directory B2C.
-author: kengaderdus
-ms.author: kengaderdus
+author: diberry
+ms.author: diberry
 manager: CelesteDG
-ms.service: azure-active-directory
+ms.service: entra-id
 ms.topic: concept-article
 ms.date: 10/11/2024
 ms.subservice: b2c

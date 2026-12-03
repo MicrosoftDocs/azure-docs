@@ -1,12 +1,12 @@
 ---
 title: Create a workspace with data exfiltration protection enabled
 description: This article will explain how to create a workspace with data exfiltration protection in Azure Synapse Analytics
-author: meenalsri
+author: rakrish75
 ms.service: azure-synapse-analytics
 ms.topic: how-to
 ms.subservice: security 
 ms.date: 09/19/2022 
-ms.author: mesrivas
+ms.author: rakrish
 ms.custom: sfi-image-nochange
 ---
 
