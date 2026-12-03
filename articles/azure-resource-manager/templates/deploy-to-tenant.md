@@ -75,23 +75,21 @@ The schema for a parameter file is the same for all deployment scopes. For param
 
 ## Required access
 
-The principal deploying the template must have permissions to create resources at the tenant scope. The principal must have permission to execute the deployment actions (`Microsoft.Resources/deployments/*`) and to create the resources defined in the template. For example, to create a management group, the principal must have Contributor permission at the tenant scope. To create role assignments, the principal must have Owner permission.
+The deployment principal needs `Microsoft.Resources/deployments/*` at root scope (`/`) and permission to create the resources in the template. Owner isn't required.
 
-The Global Administrator for the Microsoft Entra ID doesn't automatically have permission to assign roles. To enable template deployments at the tenant scope, the Global Administrator must do the following steps:
+- To create management groups, the principal needs `Microsoft.Management/managementGroups/write` and any permissions required for the parent group.
+- To create role assignments, the principal also needs `Microsoft.Authorization/roleAssignments/write` at the assignment scope. [Contributor](../../role-based-access-control/built-in-roles/privileged.md#contributor) doesn't grant this action; add an appropriate role such as [Role Based Access Control Administrator](../../role-based-access-control/built-in-roles/privileged.md#role-based-access-control-administrator), subject to its assignment conditions.
+- For nested deployments, the principal needs deployment and resource permissions at each target scope.
 
-1. Elevate account access so the Global Administrator can assign roles. For more information, see [Elevate access to manage all Azure subscriptions and management groups](../../role-based-access-control/elevate-access-global-admin.md).
+> [!WARNING]
+> Roles assigned at `/` are inherited throughout the tenant, including all management groups and subscriptions. This scope differs from the tenant root management group. Prefer a lower scope when possible.
 
-1. Assign Owner or Contributor to the principal that needs to deploy the templates.
+A Microsoft Entra Global Administrator doesn't automatically have Azure resource permissions. If elevation is needed to grant deployment access:
 
-   ```azurepowershell-interactive
-   New-AzRoleAssignment -SignInName "[userId]" -Scope "/" -RoleDefinitionName "Owner"
-   ```
-
-   ```azurecli-interactive
-   az role assignment create --assignee "[userId]" --scope "/" --role "Owner"
-   ```
-
-The principal now has the required permissions to deploy the template.
+1. [Elevate access](../../role-based-access-control/elevate-access-global-admin.md) to obtain **User Access Administrator** at `/`.
+1. [Assign the required Azure roles](../../role-based-access-control/role-assignments-portal.md) to the deployment principal.
+1. As the same administrator, set **Access management for Azure resources** back to **No** before deactivating any Privileged Identity Management role.
+1. After deployment, have an authorized administrator remove any temporary role assignments. Removing elevation doesn't remove those assignments.
 
 ## Deployment commands
 
@@ -285,7 +283,44 @@ If your account doesn't have permission to deploy to the tenant, you can still c
 
 The following template assigns a role at the tenant scope.
 
-:::code language="json" source="~/quickstart-templates/tenant-deployments/tenant-role-assignment/azuredeploy.json":::
+> [!WARNING]
+> This example defaults to **Owner at `/`**, not Contributor on a resource group. The assignment is inherited throughout the tenant. Use it only when that level of access is intended, or supply a different role definition GUID and use a narrower deployment scope.
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-08-01/tenantDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "principalId": {
+      "type": "string",
+      "metadata": {
+        "description": "Object ID of the principal that receives the role at tenant root scope (/)."
+      }
+    },
+    "roleDefinitionId": {
+      "type": "string",
+      "defaultValue": "8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+      "metadata": {
+        "description": "Built-in role definition GUID for the tenant-wide assignment. Defaults to Owner."
+      }
+    }
+  },
+  "variables": {
+    "roleAssignmentName": "[guid('/', parameters('principalId'), parameters('roleDefinitionId'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[variables('roleAssignmentName')]",
+      "properties": {
+        "roleDefinitionId": "[tenantResourceId('Microsoft.Authorization/roleDefinitions', parameters('roleDefinitionId'))]",
+        "principalId": "[parameters('principalId')]"
+      }
+    }
+  ]
+}
+```
 
 ## Next steps
 

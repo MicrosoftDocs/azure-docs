@@ -327,7 +327,7 @@ Set minimum and maximum values for the integer type. You can set one or both con
 ```bicep
 @minValue(1)
 @maxValue(12)
-type month int
+type month = int
 ```
 
 ### Length constraints
@@ -339,11 +339,11 @@ The following example declares two types. One type is for a storage account name
 ```bicep
 @minLength(3)
 @maxLength(24)
-type storageAccountName string
+type storageAccountName = string
 
 @minLength(1)
 @maxLength(5)
-type appNames array
+type appNames = array
 ```
 
 ### Metadata
@@ -358,7 +358,7 @@ Use this decorator to track information about the data type that doesn't make se
   source: 'database'
   contact: 'Web team'
 })
-type settings object
+type settings = object
 ```
 
 When you provide a `@metadata()` decorator with a property that conflicts with another decorator, the conflicting property within the `@metadata()` value is redundant and replaced. For more information, see [No conflicting metadata](./linter-rule-no-conflicting-metadata.md).
@@ -373,10 +373,10 @@ You can mark a string or object user-defined data type as secure. The value of a
 
 ```bicep
 @secure()
-type demoPassword string
+type demoPassword = string
 
 @secure()
-type demoSecretObject object
+type demoSecretObject = object
 ```
 
 ## Elevate error level
@@ -403,7 +403,7 @@ To escalate these warnings to errors, apply the `@sealed()` decorator to the obj
 @sealed()
 type anObject = {
   property: string
-  optionalProperty?: string
+  optionalProperty: string?
 }
 ```
 

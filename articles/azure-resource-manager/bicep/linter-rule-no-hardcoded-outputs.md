@@ -107,6 +107,19 @@ output objectWithExpression object = {
 
 Use **Quick Fix** to automatically create an exported variable with the same name and remove the hard-coded output. If the variable name conflicts with an existing declaration, the quick fix appends a number to the variable name.
 
+### Preserve existing output contracts
+
+Replacing an output with an exported variable changes the file's public contract. An export is available to Bicep consumers through a compile-time `import`; it isn't an output in the deployed ARM template. Existing callers that use `module.outputs.apiVersion`, Azure CLI, Azure PowerShell, or pipeline deployment outputs can't retrieve the export through those mechanisms.
+
+Before removing an output, migrate its Bicep consumers to imports and update any deployment-time consumers. If the output is an intentional public contract, keep it and suppress this rule for that declaration:
+
+```bicep
+#disable-next-line no-hardcoded-outputs
+output apiVersion string = '2024-01-01'
+```
+
+Don't replace a constant with a redundant function call just to avoid the diagnostic.
+
 ## Import exported constants from other files
 
 Once you convert a hard-coded output to an exported variable, other Bicep files can import it directly using the [`import`](./bicep-import.md) statement. This avoids deploying the module just to read a constant value.
