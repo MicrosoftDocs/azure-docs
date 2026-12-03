@@ -98,9 +98,6 @@ An Automation Contributor can manage all resources in the Automation account exc
 
 An Automation Operator is able to create and manage jobs, and read runbook names and properties for all runbooks in an Automation account.
 
->[!NOTE]
->If you want to control operator access to individual runbooks then don’t set this role. Instead use the **Automation Job Operator** and **Automation Runbook Operator** roles in combination.
-
 The following table shows the permissions granted for the role:
 
 |**Actions**  |**Description**  |
