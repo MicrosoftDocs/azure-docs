@@ -4,7 +4,7 @@ description: Compare Azure confidential computing offerings across virtual machi
 author: sgallagher
 ms.service: azure-confidential-computing
 ms.topic: overview
-ms.date: 11/23/2026
+ms.date: 12/03/2026
 ms.author: sgallagher
 # Customer intent: As an IT security professional, I want to evaluate Azure's confidential computing offerings, so that I can ensure robust data protection and compliance for sensitive workloads in the cloud.
 ---
@@ -80,6 +80,7 @@ Azure also provides first-party platform and software services built on confiden
 - **Azure Service Bus Premium (generally available)**: [Confidential computing for Azure Service Bus](/azure/service-bus-messaging/confidential-computing) protects messaging data in use for queues, topics, and subscriptions. Enable it when creating a Premium namespace without changing application code. For more information, see the [Service Bus Premium general availability announcement](https://techcommunity.microsoft.com/blog/messagingonazureblog/announcing-general-availability-of-confidential-computing-for-azure-service-bus-/4517931).
 - **Azure Event Hubs Dedicated (generally available)**: [Confidential computing for Azure Event Hubs](/azure/event-hubs/confidential-computing) protects event data in use with hardware-based isolation. Enable it when creating a Dedicated namespace without changing application code. For more information, see the [Event Hubs Dedicated announcement](https://techcommunity.microsoft.com/blog/messagingonazureblog/protect-your-streaming-data-in-use-confidential-computing-for-azure-event-hubs-d/4515219).
 - **Updated: Azure Event Grid (public preview)**: Confidential computing support for [Azure Event Grid](/azure/event-grid/overview) brings data-in-use protection to event distribution. The linked product overview describes Event Grid; confidential computing support is in public preview.
+- **Azure Application Gateway Confidential Compute (public preview)**: [Confidential computing for Azure Application Gateway](/azure/application-gateway/confidential-compute-overview) extends confidential computing protection to the application delivery layer, helping protect sensitive data while the gateway processes traffic. It retains key Application Gateway capabilities, including TLS termination, Web Application Firewall (WAF) inspection, and request routing.
 
 Availability varies by service, tier, and region. Check the linked product documentation for supported configurations and limitations.
 
