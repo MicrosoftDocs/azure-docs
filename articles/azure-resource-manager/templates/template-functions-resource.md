@@ -1494,7 +1494,7 @@ The following template creates and assigns a policy definition. It uses the `man
         }
       }
     },
-    "location_lock": {
+    {
       "type": "Microsoft.Authorization/policyAssignments",
       "apiVersion": "2025-03-01",
       "name": "location-lock",

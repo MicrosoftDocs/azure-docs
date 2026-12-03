@@ -153,6 +153,7 @@ To preview the changes a deployment stack makes before you apply them, set `oper
 
     variables:
       vmImageName: 'ubuntu-latest'
+      subscriptionId: '<your-subscription-id>'
       resourceGroupName: 'exampleRG'
       location: '<your-resource-group-location>'
       templateFile: './main.bicep'
@@ -165,19 +166,19 @@ To preview the changes a deployment stack makes before you apply them, set `oper
     - task: AzureResourceManagerTemplateDeployment@3
       inputs:
         deploymentScope: 'Resource Group'
+        subscriptionId: '$(subscriptionId)'
         action: 'Create Or Update Resource Group'
         resourceGroupName: '$(resourceGroupName)'
         location: '$(location)'
         templateLocation: 'Linked artifact'
         csmFile: '$(templateFile)'
         csmParametersFile: '$(csmParametersFile)'
-        overrideParameters: '-storageAccountType Standard_LRS'
         deploymentMode: 'Incremental'
         deploymentName: 'DeployPipelineTemplate'
-        connectedServiceName: '${{ parameters.azureServiceConnection }}'
+        azureResourceManagerConnection: '${{ parameters.azureServiceConnection }}'
     ```
 
-1. Update the values of `azureServiceConnection` and `location`.
+1. Update the values of `azureServiceConnection`, `subscriptionId`, and `location`.
 1. Verify you have a valid `main.bicep` file in your repo.
 1. Verify you have a valid `main.bicepparam` file in your repo that contains a [`using`](/azure/azure-resource-manager/bicep/bicep-using) statement.
 1. Select **Save**. The build pipeline runs automatically. Go back to the summary for your build pipeline, and watch the status.
@@ -185,7 +186,7 @@ To preview the changes a deployment stack makes before you apply them, set `oper
 ### Use Azure CLI task
 
 > [!NOTE]
-> The [`az deployment group create`](/cli/azure/deployment/group?view=azure-cli-latest#az-deployment-group-create&preserve-view=true) command requires only a `bicepparam.` file. The `using` statement in the `.bicepparam` file can target any supported location to reference the Bicep file. A Bicep file is only required in your repository when `using` from a local disk path with the Azure CLI.
+> The [`az deployment group create`](/cli/azure/deployment/group?view=azure-cli-latest#az-deployment-group-create&preserve-view=true) command requires only a `.bicepparam` file. The `using` statement in the `.bicepparam` file can target any supported location to reference the Bicep file. A Bicep file is only required in your repository when `using` from a local disk path with the Azure CLI.
 
 > [!NOTE]
 > When you use a [`.bicepparam`](/azure/azure-resource-manager/bicep/parameter-files) file with the [`az deployment group create`](/cli/azure/deployment/group?view=azure-cli-latest#az-deployment-group-create&preserve-view=true) command, you can't override parameters.
@@ -199,7 +200,9 @@ To preview the changes a deployment stack makes before you apply them, set `oper
     name: Deploy Bicep files
 
     parameters:
-      azureServiceConnection: '<your-connection-name>'
+    - name: azureServiceConnection
+      type: string
+      default: '<your-connection-name>'
 
     variables:
       vmImageName: 'ubuntu-latest'
@@ -218,11 +221,12 @@ To preview the changes a deployment stack makes before you apply them, set `oper
         scriptLocation: inlineScript
         useGlobalConfig: false
         inlineScript: |
+          set -euo pipefail
           az --version
-          az group create --name $(resourceGroupName) --location $(location)
-          az deployment group create `
-            --resource-group $(resourceGroupName) `
-            --parameters $(bicepParamFile) `
+          az group create --name "$(resourceGroupName)" --location "$(location)"
+          az deployment group create \
+            --resource-group "$(resourceGroupName)" \
+            --parameters "$(bicepParamFile)" \
             --name DeployPipelineTemplate
     ```
 

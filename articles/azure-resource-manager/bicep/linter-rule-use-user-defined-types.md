@@ -29,14 +29,14 @@ param subnets array
 param appSettings object
 ```
 
-Instead, use user-define data types as shown in the following example:
+Instead, use user-defined data types as shown in the following example. These types assume that `storageConfig` and `appSettings` are objects and `subnets` is an array of objects:
 
 ```bicep
 type StorageConfig = {
   name: string
   sku: string
   kind: 'StorageV2' | 'FileStorage'
-  tags?: object
+  tags: { *: string }?
 }
 
 type Subnet = {
@@ -51,8 +51,10 @@ type AppSettings = {
 
 param storageConfig StorageConfig
 param subnets Subnet[]
-param appSettings AppSettings[]
+param appSettings AppSettings
 ```
+
+Check existing parameter files and callers before introducing a type. Preserve the object or array shape and make properties optional where the existing contract permits omission. A more restrictive type can reject previously accepted values; changing `appSettings` from an object to `AppSettings[]` would also require callers to supply an array.
 
 ## Next steps
 
