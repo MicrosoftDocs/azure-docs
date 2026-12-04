@@ -1,13 +1,13 @@
 ---
 title: Learn about Azure Elastic SAN and VM performance
 description: Learn how your workload's performance is handled by Azure Elastic SAN and Azure Virtual Machines. Understand IOPS, throughput allocation, and throttling scenarios.
-author: roygara
+author: normesta
 ms.service: azure-elastic-san
 ms.custom:
   - ignite-2023-elastic-SAN
 ms.topic: concept-article
 ms.date: 01/08/2026
-ms.author: rogarana
+ms.author: normesta
 # Customer intent: As a cloud architect, I want to understand how Azure Elastic SAN performance metrics interact with virtual machine limits, so that I can optimize workload performance and prevent throttling during peak usage.
 ---
 

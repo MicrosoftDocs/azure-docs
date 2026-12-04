@@ -1,12 +1,12 @@
 ---
 title: Azure Event Hubs - .NET exceptions
 description: This article provides a list of Azure Event Hubs .NET messaging exceptions and suggested actions.
-author: spelluru
+author: axisc
 ms.devlang: csharp
 ms.topic: article
 ms.custom: devx-track-dotnet
 ms.date: 09/23/2021
-ms.author: spelluru
+ms.author: aschhabria
 ---
 
 # EventHubsException - .NET

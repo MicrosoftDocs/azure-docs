@@ -1,5 +1,5 @@
 ---
-author: hhunter-ms
+author: diberry
 title: "Durable Functions Triggers and Bindings - Azure"
 description: "Learn how to use triggers and bindings for the Durable Functions extension in Azure Functions, including orchestration, activity, and entity triggers with code samples."
 ms.topic: concept-article
@@ -7,7 +7,7 @@ ms.service: durable-task
 ms.subservice: durable-functions
 ms.custom: devx-track-extended-java, devx-track-js, devx-track-python
 ms.date: 05/20/2026
-ms.author: azfuncdf
+ms.author: diberry
 zone_pivot_groups: programming-languages-set-functions-lang-workers
 # Customer intent: As a developer, I want to become familiar with Durable Functions triggers and bindings so that I can use them to control the execution of orchestrator, entity, activity, and client functions in my function apps.
 ---

@@ -2,8 +2,8 @@
 title: Traffic Analytics Schema and Data Aggregation
 titleSuffix: Azure Network Watcher
 description: Learn about schema and data aggregation in Azure Network Watcher traffic analytics to analyze flow logs.
-author: halkazwini
-ms.author: halkazwini
+author: huzefafw
+ms.author: hufurnit
 ms.service: azure-network-watcher
 ms.topic: concept-article
 ms.date: 08/20/2025
@@ -235,6 +235,9 @@ The following table details public IP schema. For more information, see [NTAIpDe
 > - *NTAIPDetails* in virtual network flow logs replaces *AzureNetworkAnalyticsIPDetails_CL* used in network security group flow logs.
 > 
 > - Traffic analytics can log any malicious FQDN associated to the IP for malicious flows. To filter out, use the port, URL, and domain fields as needed. 
+
+> [!NOTE]
+> Detailed threat intelligence attributes for malicious flows, such as **ThreatType** and **ThreatDescription**, aren't supported in Mooncake, UsSec, and UsNat.
 
 # [**Network security group flow logs**](#tab/nsg)
 

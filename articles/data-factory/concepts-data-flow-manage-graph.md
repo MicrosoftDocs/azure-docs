@@ -2,8 +2,8 @@
 title: Managing the mapping data flow graph
 titleSuffix: Azure Data Factory & Azure Synapse
 description: How to effectively manage and edit the mapping data flow graph
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: daperlov
 ms.subservice: data-flows
 ms.topic: how-to

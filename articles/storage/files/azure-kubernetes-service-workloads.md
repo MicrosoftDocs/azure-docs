@@ -1,11 +1,11 @@
 ---
 title: Use Azure Files for Azure Kubernetes Workloads
 description: Learn how to use Azure file shares for Azure Kubernetes Service (AKS) workloads, including how to use the Azure Files CSI driver.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: concept-article
 ms.date: 03/18/2026
-ms.author: kendownie
+ms.author: normesta
 ai-usage: ai-generated
 # Customer intent: "As a Kubernetes administrator, I want to implement Azure Files for my Azure Kubernetes Service (AKS) workloads requiring persistent, shared storage, so that I can better support my organization's containerized applications."
 ---

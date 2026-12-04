@@ -1,11 +1,11 @@
 ---
 title: Enable accelerated networking for Azure VM disaster recovery with Azure Site Recovery
 description: Describes how to enable Accelerated Networking with Azure Site Recovery for Azure virtual machine disaster recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.custom: engagement-fy23, linux-related-content
 # Customer intent: As a cloud administrator, I want to enable Accelerated Networking for Azure VMs during disaster recovery, so that I can improve network performance and minimize latency for critical workloads in Azure Site Recovery.

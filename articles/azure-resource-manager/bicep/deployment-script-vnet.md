@@ -28,13 +28,16 @@ With `Microsoft.Resources/deploymentScripts` version `2023-08-01`, you can run d
 
     :::image type="content" source="./media/deployment-script-vnet/bicep-deployment-script-access-vnet-config-storage.png" alt-text="Screenshot of selections for configuring a storage account for accessing a private network.":::
 
-The following Bicep file shows how to configure the environment for running a deployment script:
+The following Bicep file shows how to configure the environment for running a deployment script. Use only lowercase letters and digits in `prefix` and any custom `storageAccountName`.
 
 ```bicep
-@maxLength(10) // Required maximum length, because the storage account has a maximum of 26 characters
+@description('Prefix containing up to 8 lowercase letters or digits.')
+@maxLength(8)
 param prefix string
 param location string = resourceGroup().location
 param userAssignedIdentityName string = '${prefix}Identity'
+@minLength(3)
+@maxLength(24)
 param storageAccountName string = '${prefix}stg${uniqueString(resourceGroup().id)}'
 param vnetName string = '${prefix}Vnet'
 param subnetName string = '${prefix}Subnet'

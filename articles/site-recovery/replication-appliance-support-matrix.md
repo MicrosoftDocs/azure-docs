@@ -4,8 +4,8 @@ description: This article describes support and requirements when you deploy the
 ms.service: azure-site-recovery
 ms.topic: faq
 ms.date: 10/15/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: "As a VMware administrator, I want to deploy the Azure Site Recovery replication appliance so that I can ensure effective disaster recovery of my virtual machines to Azure."
 ---
 

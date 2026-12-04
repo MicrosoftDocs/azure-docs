@@ -2,14 +2,14 @@
 title: Manage user data in Azure Active Directory B2C  
 description: Learn how to delete or export user data in Azure AD B2C.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: how-to
 ms.date: 01/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: fasttrack-edit
 

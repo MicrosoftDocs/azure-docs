@@ -4,8 +4,8 @@ description: Troubleshoot issues with the Azure VM extension for disaster recove
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 # Customer intent: As an IT administrator, I want to troubleshoot Azure VM extension issues for disaster recovery, so that I can ensure successful protection and minimize downtime during failures.
 ---
 

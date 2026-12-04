@@ -4,8 +4,8 @@ description: Troubleshoot protection errors when replicating Azure virtual machi
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 ms.custom:
   - engagement-fy23
   - sfi-image-nochange

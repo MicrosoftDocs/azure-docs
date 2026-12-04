@@ -1,11 +1,11 @@
 ---
 title: What's new in Azure Bastion?
 description: Learn what's new with Azure Bastion, such as the latest release notes, known issues, bug fixes, deprecated functionality, and upcoming changes.
-author: aatsang
+author: mialdrid
 ms.service: azure-bastion
 ms.topic: concept-article
 ms.date: 03/13/2025
-ms.author: aarontsang
+ms.author: mialdridge
 # Customer intent: As a cloud administrator, I want to review the latest updates and features of Azure Bastion, so that I can effectively implement and manage secure remote access solutions for my organization.
 ---
 

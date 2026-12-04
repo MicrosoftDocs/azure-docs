@@ -2,10 +2,10 @@
 title: Automate Mobility Service for disaster recovery of installation in Azure Site Recovery
 description: How to automatically install the Mobility Service for VMware /physical server disaster recovery with Azure Site Recovery.
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
-ms.author: v-gajeronika
+ms.author: diberry
 ms.date: 05/02/2022
 # Customer intent: As a system administrator, I want to automate the installation of the Mobility Service for disaster recovery, so that I can efficiently manage multiple server installations in accordance with company policies and reduce manual intervention during the process.
 ---

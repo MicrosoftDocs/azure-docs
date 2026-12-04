@@ -4,8 +4,8 @@ description: Learn how to estimate the cost of Azure Files usage across differen
 ms.date: 10/23/2026
 ms.custom: horz-monitor
 ms.topic: concept-article
-author: khdownie
-ms.author: kendownie
+author: normesta
+ms.author: normesta
 ms.service: azure-file-storage
 ---
 

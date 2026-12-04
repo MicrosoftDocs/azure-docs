@@ -2,11 +2,11 @@
 title: "include file"
 description: "include file"
 services: app-service
-author: msangapu
+author: diberry
 ms.service: azure-app-service
 ms.topic: "include"
 ms.date: 09/14/2021
-ms.author: msangapu
+ms.author: diberry
 ms.custom: "include file"
 ---
 

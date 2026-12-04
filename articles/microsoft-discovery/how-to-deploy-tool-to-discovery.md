@@ -257,6 +257,9 @@ az resource show \
 
 The `provisioningState` should be `Succeeded`. Creating this resource doesn't automatically add it to every project or grant access to it. In each project that needs the tool, add the existing tool through **AI Capabilities** > **Tools** and ensure the invoking identities have the required permissions.
 
+## Create the agent to run the tool
+You need to create an agent and associate the tool so that it can be executed. Follow the steps at [Create a prompt agent in Discovery Studio](https://learn.microsoft.com/azure/microsoft-discovery/how-to-agent-creation#create-a-prompt-agent-in-discovery-studio) and make sure that you attach the tool as described in step 9.
+
 ## Update an existing tool
 
 To publish a new version of a tool, repeat [Step 1](#step-1-convert-the-tool-definition-yaml-to-json) with your updated YAML, then re-run [Step 3](#step-3-create-the-tool-resource) using the same tool name. Always increment **Definition content version** so that downstream consumers can detect the change.

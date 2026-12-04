@@ -3,8 +3,8 @@ title: Create MCP Connectors for Agents and Azure Integration
 titleSuffix: Connector Namespace
 description: Create MCP server connectors from prebuilt connectors for services, systems, MCP servers, and other components by using connector namespaces. Call your MCP server tools from agents and Azure service integrations.
 ms.service: connector-namespace
-author: wsilveiranz
-ms.author: wsilveira
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.update-cycle: 180-days

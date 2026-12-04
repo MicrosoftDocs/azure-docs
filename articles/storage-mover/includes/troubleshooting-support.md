@@ -1,6 +1,6 @@
 ---
-author: stevenmatthew
-ms.author: shaas
+author: rajsinghmsa
+ms.author: singra
 ms.topic: include
 ms.date: 09/15/2026
 ms.service: azure-storage-mover

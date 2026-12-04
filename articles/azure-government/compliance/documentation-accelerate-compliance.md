@@ -4,9 +4,9 @@ description: Provides an overview of resources for Development, Automation, and 
 titleSuffix: Azure Government
 services: azure-government
 cloud: gov
-author: todorgb
+author: diberry
 manager: vernonw
-ms.author: eliotgra
+ms.author: diberry
 ms.service: azure-government
 ms.topic: article
 ms.date: 05/30/2023

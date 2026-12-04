@@ -5,8 +5,8 @@ ms.service: entra-id
 ms.subservice: b2c
 ms.topic: overview
 ms.date: 06/12/2025
-ms.author: kengaderdus
-author: kengaderdus
+ms.author: diberry
+author: diberry
 manager: mwongerapk
 ms.collection: M365-identity-device-management
 ms.custom: sfi-ropc-nochange

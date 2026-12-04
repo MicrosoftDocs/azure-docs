@@ -3,8 +3,8 @@ title: Azure PowerShell Samples for Azure Data Share
 description: Learn about Azure PowerShell Sample scripts to help you create and manage data shares in Azure Data Share. 
 ms.service: azure-data-share
 ms.custom: devx-track-azurepowershell, msecd-doc-authoring-1030
-author: chvukosw
-ms.author: chvukosw
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.date: 10/13/2026
 ai-usage: ai-assisted

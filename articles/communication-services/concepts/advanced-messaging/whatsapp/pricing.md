@@ -2,10 +2,10 @@
 title: Pricing for Advanced Messaging
 titleSuffix: An Azure Communication Services article
 description: Learn about pricing for Advanced Messaging in Azure Communication Services.
-author: darmour
+author: diberry
 manager: sundraman
 services: azure-communication-services
-ms.author: darmour
+ms.author: diberry
 ms.date: 02/12/2024
 ms.topic: concept-article
 ms.service: azure-communication-services

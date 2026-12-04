@@ -1,12 +1,12 @@
 ---
 title: Extract SAP data to Microsoft Fabric | Microsoft Docs
 description: Learn how to Extract SAP data to Microsoft Fabric.
-author: suzuber
+author: mattmcinnes
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: how-to
 ms.date: 07/25/2025
-ms.author: ritikeshvali
+ms.author: mattmcinnes
 ---
 
 # Extract SAP data to Microsoft Fabric

@@ -5,8 +5,8 @@ ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 05/05/2026
 ms.custom: MVC, engagement-fy23, references_regions
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: "As a system administrator managing on-premises Hyper-V VMs, I want to configure Azure-based disaster recovery, so that I can ensure business continuity and minimize downtime in case of an unexpected failure."
 ---
 # Set up disaster recovery of on-premises Hyper-V VMs to Azure
@@ -24,6 +24,9 @@ In this tutorial, you learn how to:
 
 > [!NOTE]
 > We design tutorials to show the simplest deployment path for a scenario. The tutorials use default options when possible, and they don't show all possible settings and paths. For more information about a scenario, see the *How-to Guides* section of the [Site Recovery documentation](./index.yml).
+
+> [!NOTE]
+> If you're protecting Hyper-V virtual machine workloads on Azure Local, see [Protect your Hyper-V Virtual Machine workloads on Azure Local with Azure Site Recovery](/azure/azure-local/manage/azure-site-recovery). The configuration steps in this article don't apply to that scenario.
 
 ## Prerequisites
 

@@ -1,7 +1,7 @@
 ---
 title: Send push notifications to specific users using Azure Notification Hubs | Microsoft Docs
 description: Learn how to send push notifications to specific iOS users by using Azure Notification Hubs.
-author: sethmanheim
+author: diberry
 manager: lizross
 services: notification-hubs
 ms.service: azure-notification-hubs
@@ -10,7 +10,7 @@ ms.devlang: objective-c
 ms.custom: devx-track-dotnet
 ms.topic: article
 ms.date: 08/07/2020
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ---

@@ -767,6 +767,11 @@
       "redirect_document_id": false
     },
     {
+      "source_path": "articles/app-testing/playwright-workspaces/quickstart-advanced-diagnostic-with-playwright-workspaces-reporting.md",
+      "redirect_url": "/azure/app-testing/playwright-workspaces/quickstart-observability-with-playwright-workspaces",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "articles/healthcare-apis/iot/concepts-machine-learning.md",
       "redirect_url": "/previous-versions/azure/healthcare-apis/iot/concepts-machine-learning",
       "redirect_document_id": false
@@ -8408,6 +8413,11 @@
     "source_path": "articles/virtual-wan/customer-controlled-gateway-maintenance.md",
     "redirect_url": "/azure/virtual-wan/customer-controlled-maintenance",
     "redirect_document_id": true 
-}
+},
+    {
+      "source_path": "articles/logic-apps/estimate-storage-costs.md",
+      "redirect_url": "/azure/logic-apps/plan-manage-costs",
+      "redirect_document_id": false
+    }
   ]
 }

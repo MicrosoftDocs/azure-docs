@@ -5,8 +5,8 @@ description: Learn how to create Azure integration runtime in Azure Data Factory
 ms.subservice: integration-runtime
 ms.topic: how-to
 ms.date: 02/13/2025
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.custom:
   - synapse
   - sfi-ropc-nochange

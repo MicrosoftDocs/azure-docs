@@ -4,9 +4,9 @@ description: This article contains important reference material you need when yo
 ms.date: 02/12/2026
 ms.custom: horz-monitor
 ms.topic: reference
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 # Customer intent: As an IT administrator, I want to access monitoring data for Azure Site Recovery, so that I can effectively track replication status, job details, and performance metrics to ensure reliable disaster recovery processes.
 ---

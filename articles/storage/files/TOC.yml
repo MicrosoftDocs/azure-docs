@@ -61,6 +61,8 @@
       href: storage-files-identity-auth-hybrid-cloud-trust.md
     - name: Enable authentication on macOS with Platform SSO
       href: identity-kerberos-authentication-macos.md
+    - name: Microsoft Entra Kerberos for Linux clients
+      href: identity-kerberos-authentication-linux.md
   - name: Authorization and access control
     items:
     - name: Overview of authorization and access control
@@ -145,6 +147,8 @@
       href: files-manage-namespaces.md
     - name: Disable SMB 1 on the Windows SMB client
       href: /windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3?toc=/azure/storage/files/toc.json
+    - name: IPv6 endpoints
+      href: ../common/storage-ipv6-endpoints.md
   - name: Encryption
     items:
     - name: Encryption at rest
@@ -246,6 +250,8 @@
     items:
     - name: AVD Hybrid
       href: azure-virtual-desktop-hybrid.md
+  - name: W365 Cloud PC
+    href: windows-365-cloud-pc-workloads.md
   - name: Azure Kubernetes Service
     href: azure-kubernetes-service-workloads.md    
   - name: SAP

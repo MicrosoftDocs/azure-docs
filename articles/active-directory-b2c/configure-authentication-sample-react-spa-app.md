@@ -2,13 +2,13 @@
 title: Configure authentication in a sample React SPA by using Azure AD B2C
 description: Learn how to use Azure AD B2C to sign in and sign up users in a React SPA. Securely call a protected web API with MSAL React.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 ms.service: entra-id
 
 ms.topic: how-to
 ms.date: 02/19/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom:
   - "b2c-support"

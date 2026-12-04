@@ -1,8 +1,8 @@
 ---
 title: "PowerShell script: Create new Azure Data Share account"
 description: This PowerShell script creates a new Data Share account.
-author: chvukosw
-ms.author: sidontha 
+author: diberry
+ms.author: diberry 
 ms.service: azure-data-share
 ms.topic: article
 ms.date: 10/13/2026

@@ -1,10 +1,10 @@
 ---
 title: Common Issues - Software Configuration
 description: Troubleshoot 'Unable to execute command' software configuration errors in Azure CycleCloud.
-author: adriankjohnson
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Software configuration - unable to execute command
 

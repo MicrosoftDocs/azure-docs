@@ -8,4 +8,4 @@ ms.author: kesheth
 ---
 
 > [!IMPORTANT]
-> Microsoft deprecated Azure API for FHIR on **September 30, 2026**. For questions or assistance, create an Azure support request by using **Azure API for FHIR Extension Request**.
+> Azure API for FHIR is retired and no longer available, except in Azure Government, where it will be retired on **October 29, 2027**. To avoid service disruption, transition your workloads off Azure API for FHIR and export any data you need to retain before the retirement date.

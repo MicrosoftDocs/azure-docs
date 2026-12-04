@@ -7,8 +7,8 @@ ms.service: azure-automation
 ms.subservice: desired-state-config
 ms.date: 05/05/2026
 ms.topic: overview
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Azure Automation State Configuration overview

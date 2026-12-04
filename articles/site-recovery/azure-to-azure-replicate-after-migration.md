@@ -6,8 +6,8 @@ ms.service: azure-site-recovery
 ms.custom:
 ms.topic: how-to
 ms.date: 12/08/2025
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: As a cloud administrator, I want to set up disaster recovery for Azure VMs after migration, so that I can ensure business continuity and data protection in case of an outage.
 ---
 

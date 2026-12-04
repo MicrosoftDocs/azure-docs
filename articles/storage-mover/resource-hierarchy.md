@@ -1,8 +1,8 @@
 ---
 title: Understanding the Azure Storage Mover resource hierarchy
 description: Understanding the Azure Storage Mover resource hierarchy
-author: stevenmatthew
-ms.author: shaas
+author: rajsinghmsa
+ms.author: singra
 ms.service: azure-storage-mover
 ms.topic: article
 ms.date: 06/23/2026

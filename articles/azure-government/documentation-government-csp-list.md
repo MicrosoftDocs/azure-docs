@@ -3,8 +3,8 @@ title: Azure Government authorized reseller list
 description: Comprehensive list of all the authorized Azure Government cloud solution providers, resellers, and distributors.
 ms.service: azure-government
 ms.topic: article
-author: todorgb
-ms.author: eliotgra
+author: diberry
+ms.author: diberry
 ms.date: 10/31/2023
 ---
 
@@ -142,7 +142,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Datastrong](https://www.datastrong.com)|
 |[Daymark Solutions Inc.](https://www.daymarksi.com/)|
 |[Deborgem Enterprises Incorporated](https://deborgem.com)|
-|[Dell Federal Services](https://www.dellemc.com/en-us/industry/federal/federal-government-it.htm#)|
+|[Dell Federal Services](https://www.dell.com/en-us/learn/it-infrastructure/lp/industry-solutions/industry-federal-government-it)|
 |[Dell Marketing LP](https://www.dell.com/)|
 |[Delphi Technology Solutions](https://delphi-ts.com/)|
 |Derek Coleman & Associates Corporation|
@@ -205,7 +205,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Heartland Business Systems LLC](https://www.hbs.net/home)|
 |[Hendrix Corporation](https://www.hendrixcorp.com/)|
 |[Hewlett Packard Enterprise](https://www.hpe.com)|
-|[Hiscomp](http://www.hiscompllc.com/)|
+|[Hiscomp](https://www.navair.navy.mil/osbp/node/4216)|
 |[Hitachi Vantara](https://www.hitachivantara.com/content/hitachivantara/en_us/services/cloud-infrastructure-services.html)|
 |[HTS Voice & Data Systems, Inc.](https://www.hts-tx.com/)|
 |[HumanTouch LLC](https://www.humantouchllc.com/)|

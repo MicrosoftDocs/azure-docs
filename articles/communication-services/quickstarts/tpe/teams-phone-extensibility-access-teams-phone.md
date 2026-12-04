@@ -2,10 +2,10 @@
 title: Access a user's Teams Phone separate from their Teams client
 titleSuffix: An Azure Communication Services article
 description: This article describes how to use Teams Phone Extensibility features with Azure Communication Services.
-author: sofiar
+author: diberry
 manager: miguelher
 services: azure-communication-services
-ms.author: sofiar
+ms.author: diberry
 ms.date: 09/01/2025
 ms.topic: tutorial
 ms.service: azure-communication-services
@@ -13,8 +13,6 @@ ms.subservice: identity
 ---
 
 # Access Teams Phone without going through the Teams client
-
-[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 
 This article describes how to grant consent to a server to receive calls directed to a Teams Resource Account. Following sections also describe how to use a client to answer and place calls on behalf of Teams Resource Accounts.
 

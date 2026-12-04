@@ -1,12 +1,12 @@
 ---
 title: Azure Notification Hubs and the Google Firebase Cloud Messaging (FCM) Migration Using SDKs
 description: Learn how Azure Notification Hubs addresses the Google Cloud Messaging (GCM) to FCM migration using the Azure SDKs.
-author: sethmanheim
+author: diberry
 manager: lizross
 ms.service: azure-notification-hubs
 ms.topic: article
 ms.date: 05/01/2025
-ms.author: sethm
+ms.author: diberry
 ms.custom: sfi-ropc-nochange
 
 ---

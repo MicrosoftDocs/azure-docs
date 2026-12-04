@@ -4,8 +4,8 @@ description: Secure Azure Database for PostgreSQL connectivity with managed iden
 ms.devlang: java
 ms.topic: tutorial
 ms.date: 03/26/2026
-author: KarlErickson
-ms.author: karler
+author: btardif
+ms.author: byvinyal
 ms.reviewer: edburns
 ms.service: azure-app-service
 ms.custom:

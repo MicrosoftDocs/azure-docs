@@ -1,13 +1,13 @@
 ---
 title: Authorization actions and attributes
 description: Supported actions and attributes for Azure role assignment conditions and Azure attribute-based access control (Azure ABAC) in authorization
-author: rolyon
+author: diberry
 manager: pmwongera
 ms.service: role-based-access-control
 ms.subservice: conditions
 ms.topic: reference
 ms.date: 03/30/2026
-ms.author: rolyon
+ms.author: diberry
 #Customer intent: As a dev, devops, or it admin, I want to
 ---
 

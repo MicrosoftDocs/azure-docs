@@ -1,12 +1,12 @@
 ---
 title: Linux VMs with the Microsoft Azure Network Adapter
 description: Learn how the Microsoft Azure Network Adapter can improve the networking performance of Linux VMs in Azure.
-author: mattmcinnes
+author: diberry
 ms.service: azure-virtual-network
 ms.custom: linux-related-content
 ms.topic: how-to
 ms.date: 02/02/2026
-ms.author: mattmcinnes
+ms.author: diberry
 # Customer intent: As a Linux VM administrator, I want to implement the Microsoft Azure Network Adapter, so that I can enhance the networking performance and availability of my virtual machines in Azure.
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: Introduction to Azure Elastic SAN Next Generation Preview
 description: Learn how Azure Elastic SAN Next Generation provides flexible performance, capacity pooling, and storage management for enterprise workloads.
-author: roygara
+author: normesta
 ms.service: azure-elastic-san
 ms.topic: overview
 ms.date: 09/15/2026
-ms.author: rogarana
+ms.author: normesta
 # Customer intent: "As a cloud architect, I want to understand Azure Elastic SAN Next Generation so that I can evaluate it for enterprise-scale workloads."
 ---
 

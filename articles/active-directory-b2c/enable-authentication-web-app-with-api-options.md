@@ -2,13 +2,13 @@
 title: Enable a web application that calls web API options by using Azure Active Directory B2C
 description:  This article discusses how to enable the use of a web application that calls web API options in several ways.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 01/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: "b2c-support"
 

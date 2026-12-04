@@ -4,8 +4,8 @@ description: This article provides an overview of components and architecture us
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 10/15/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: As a system administrator, I want to deploy disaster recovery for on-premises Hyper-V virtual machines to Azure, so that I can ensure business continuity and minimize downtime in case of failures.
 ---
 

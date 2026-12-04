@@ -5,7 +5,7 @@ author: mialdrid
 ms.author: allensu
 ms.service: azure-bastion
 ms.topic: how-to
-ms.date: 11/03/2026
+ms.date: 12/01/2026
 ms.custom: references_regions, ignite-2026
 # Customer intent: "As a cloud administrator, I want to use AI to analyze recorded Bastion RDP sessions and SSH command logs, so that I can quickly find potentially risky activity and validate it against the original session evidence."
 ---
@@ -51,6 +51,7 @@ RDP Vision and SSH Vision analyze sessions after they end. They don't block acti
 * This feature requires the Premium SKU.
 * Analysis runs after a session ends. RDP Vision and SSH Vision don't block activity or end sessions while they're in progress.
 * Only sessions recorded after you enable RDP Vision or SSH Vision are analyzed. Sessions recorded earlier aren't analyzed.
+* RDP Vision and SSH Vision analyze only sessions that are less than 1 GB in size. Sessions that are 1 GB or larger aren't analyzed.
 * Insights are AI-generated and might not identify all risky activity. Use insights to prioritize your investigation, and validate each insight against the original recording or command log.
 * You can't currently customize the behaviors that RDP Vision and SSH Vision detect.
 * Session recording applies to RDP and SSH connections together. You can't enable session recording for only one protocol.
@@ -123,7 +124,7 @@ If you already deployed Bastion, ensure that the [storage container and storage 
    1. Select **SSH Vision (Preview)**.
 1. Select **Apply**. Bastion immediately begins updating the settings for your bastion host. Updates take about 10 minutes.
 
-After you enable RDP Vision or SSH Vision, Bastion analyzes each new session after it ends. Bastions don't analyze sessions recorded before you enabled RDP Vision or SSH Vision.
+After you enable RDP Vision or SSH Vision, Bastion analyzes each new session that's less than 1 GB in size after it ends. Bastions don't analyze sessions recorded before you enabled RDP Vision or SSH Vision.
 
 > [!NOTE]
 > The time it takes RDP Vision and SSH Vision to process RDP recordings and SSH command logs varies.
@@ -139,7 +140,7 @@ You can view AI analysis results on the **Session recordings** page of your bast
 
 1. For the session that you want to review, select **View AI analysis**. The **Protocol** column shows whether a session is RDP or SSH. For RDP sessions, **View AI analysis** opens the RDP Vision insights. For SSH sessions, it opens the SSH Vision insights.
 
-   If **View AI analysis** isn't shown for a session, the session was recorded before RDP Vision or SSH Vision was enabled, or the analysis is still processing. To check for new results, select **Refresh**.
+   If **View AI analysis** isn't shown for a session, the session was recorded before RDP Vision or SSH Vision was enabled, the session is 1 GB or larger, or the analysis is still processing. To check for new results, select **Refresh**.
 
 Each analysis opens with an overview of the session:
 

@@ -1,11 +1,11 @@
 ---
 title: Azure Traffic Manager with Azure Site Recovery | Microsoft Docs
 description: Describes how to use Azure Traffic Manager with Azure Site Recovery for disaster recovery and migration
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 
 # Customer intent: "As an IT operations manager, I want to implement Azure Traffic Manager with Azure Site Recovery, so that I can ensure seamless traffic redirection and minimize downtime during disasters or migrations across on-premises and cloud environments."
 ---

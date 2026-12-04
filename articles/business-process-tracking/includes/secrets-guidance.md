@@ -1,7 +1,7 @@
 ---
 ms.service: azure-logic-apps
-author: ecfan
-ms.author: estfan
+author: divyaswarnkar
+ms.author: divswa
 ms.topic: include
 ms.date: 06/09/2025
 ---

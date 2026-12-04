@@ -1,9 +1,9 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 10/26/2021
-ms.author: shaas
+ms.author: diberry
 ---
 
 Take the following steps if you're returning the device in UK.

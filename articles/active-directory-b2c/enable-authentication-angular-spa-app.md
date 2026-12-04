@@ -2,13 +2,13 @@
 title: Enable authentication in an Angular application by using Azure Active Directory B2C building blocks
 description:  Use the building blocks of Azure Active Directory B2C to sign in and sign up users in an Angular application.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 ms.service: entra-id
 
 ms.topic: how-to
 ms.date: 01/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: "b2c-support"
 

@@ -17,6 +17,10 @@ items:
     href: ../sdks/durable-agents-patterns.md
   - name: Microsoft Agent Framework extension (Preview)
     href: ../sdks/durable-agents-microsoft-agent-framework.md
+  - name: Pydantic AI integration
+    href: ../sdks/durable-agents-pydantic-ai.md
+  - name: LangGraph integration (Preview)
+    href: ../sdks/durable-agents-langgraph.md
 - name: Get started
   items:
   - name: Durable Task SDKs
@@ -263,7 +267,7 @@ items:
         href: ../scheduler/durable-task-scheduler-dashboard.md
       - name: OpenTelemetry and distributed tracing
         href: ../sdks/durable-task-scheduler-opentelemetry-tracing.md
-      - name: Action metrics
+      - name: Metrics
         href: durable-task-metrics.md
     - name: Debug
       items:

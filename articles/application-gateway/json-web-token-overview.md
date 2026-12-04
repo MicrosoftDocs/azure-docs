@@ -10,7 +10,7 @@ ms.date: 11/13/2026
 
 # JSON Web Token (JWT) validation in Azure Application Gateway (preview)
 
-[Azure Application Gateway](/azure/application-gateway/overview) can validate JSON Web Tokens (JWTs) issued by Microsoft Entra ID before requests reach your backend application. Use JWT validation for API, service-to-service, and machine-to-machine traffic in which the client gets a token from Microsoft Entra ID and sends it in the `Authorization` header of every request.
+[Azure Application Gateway](/azure/application-gateway/overview) can validate JSON Web Tokens (JWTs) issued by Microsoft Entra ID before requests reach your backend application. Use JWT validation for requests to applications and APIs where the client obtains an access token from Microsoft Entra ID and includes it in the `Authorization` header of each request. Examples include API calls from single-page applications (SPAs), service-to-service traffic, and machine-to-machine traffic.
 
 Configure JWT validation through a centralized authentication policy. You can associate one policy with routing rules on multiple Application Gateway instances, which helps you apply the same issuer, audience, and unauthenticated-request behavior consistently across applications and environments. The authentication policy is a regional resource, so it must be in the same region as the Application Gateway instances that use it.
 

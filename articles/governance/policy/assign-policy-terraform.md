@@ -54,11 +54,13 @@ The sample code for this article is located in the [Azure Terraform GitHub repo]
 
 ## Specify scope
 
-A scope determines what resources or grouping of resources the policy assignment gets enforced on. It could range from a management group to an individual resource. To use any of the following scopes, update the `scope` variable in the `variables.tf` file. If you leave the `scope` variable value blank, the "subscription" scope is used.
+This quickstart creates a policy assignment at subscription scope. Leave the `scope` variable empty in `variables.tf` to use the subscription configured for the AzureRM provider. To specify the assignment scope explicitly, set `scope` to `/subscriptions/<subscription_id>`.
 
-- Subscription: `/subscriptions/<subscription_id>`
-- Resource group: `/subscriptions/<subscription_id>/resourceGroups/<resource_group_name>`
-- Resource: `/subscriptions/<subscription_id>/resourceGroups/<resource_group_name>/providers/<resource_provider_namespace>/[{parentResourcePath}/]`
+For other assignment scopes, use the corresponding AzureRM resource:
+
+- Management group: [`azurerm_management_group_policy_assignment`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/management_group_policy_assignment)
+- Resource group: [`azurerm_resource_group_policy_assignment`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group_policy_assignment)
+- Individual resource: [`azurerm_resource_policy_assignment`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_policy_assignment)
 
 ## Initialize Terraform
 

@@ -4,9 +4,9 @@ description: Get answers to common questions about disaster recovery of on-premi
 ms.date: 09/11/2026
 ms.topic: faq
 ms.service: azure-site-recovery
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.custom: engagement-fy23
 # Customer intent: "As an IT administrator managing on-premises VMware VMs, I want to understand how to set up disaster recovery to Azure, so that I can ensure the continuity of services in case of a failure."
 ---
