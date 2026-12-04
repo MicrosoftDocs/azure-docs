@@ -2,7 +2,7 @@
 title: Persist job and task output to a data store
 description: Learn how to persist output data from Azure Batch tasks and jobs to Azure Storage or other stores.
 ms.topic: how-to
-ms.date: 06/16/2026
+ms.date: 09/14/2026
 ms.custom: H1Hack27Feb2017
 # Customer intent: As a developer using Azure Batch, I want to persist task and job output data to a data store, so that I can ensure long-term availability and manageability of output files for future analysis and reporting.
 ---
@@ -70,7 +70,12 @@ Compute nodes are often transient, especially in Batch pools with autoscaling en
 
 When you view a Batch task in the Azure portal, and select **Files on node**, you see all files for that task, not just the output files. To retrieve task output directly from the compute nodes in your pool, you need the file name and its output location on the node.
 
+> [!IMPORTANT]
+> To view or download task files from a compute node in the Azure portal, you must have the `Microsoft.Batch/batchAccounts/jobs/write` DataAction permission. The `Microsoft.Batch/batchAccounts/jobs/read` DataAction permission allows you to view job and task metadata, but it doesn't allow access to task files in the Azure portal. This portal-specific requirement doesn't currently change the authorization requirements for Azure Batch service API operations or Azure CLI file operations. Azure Batch might apply the same task file access restriction to these operations in a future release. For more information, see [Role-based access control for Azure Batch service](batch-role-based-access-control.md).
+
 If you want to keep task output data longer, configure the task to upload its output files to a data store. It's recommended to use Azure storage as the data store. There's integration for writing task output data to Azure Storage in the Batch service API. You can use other durable storage options to keep your data. However, you need to write the application logic for other storage options yourself. 
+
+Storing output files in customer-controlled storage helps you separate operational access from data access. Use the storage service's authorization controls to grant access to output files, instead of assigning Azure Batch job write permissions to users who only need to read the files.
 
 To view your output data in Azure Storage, use the [Azure portal](https://portal.azure.com) or an Azure Storage client application, such as [Azure Storage Explorer](https://storageexplorer.com/). Note your output file's location, and go to that location directly.
 
