@@ -1,6 +1,11 @@
 {
   "redirections": [
     {
+      "source_path_from_root": "/articles/vpn-gateway/modern-authentication-methods-for-azure-vpn-client-macos.md",
+      "redirect_url": "/azure/vpn-gateway/modern-authentication-methods-for-azure-vpn-client",
+      "redirect_document_id": true
+    },
+    {
       "source_path": "articles/communication-services/quickstarts/identity/microsoft-entra-id-authentication-integration.md",
       "redirect_url": "/azure/communication-services/quickstarts/identity/access-tokens",
       "redirect_document_id": false

@@ -472,6 +472,9 @@ Managing modules in Azure Functions written in PowerShell can be approached in t
 
 ### Managed Dependencies feature
 
+> [!IMPORTANT]
+> Managed dependencies is not supported on the Linux Consumption plan. Instead, [include modules in your app content](#including-modules-in-app-content). For more information, see [PowerShell managed dependencies on Linux Consumption](consumption-plan.md#powershell-managed-dependencies-on-linux-consumption).
+
 The Managed Dependencies feature allows Azure Functions to automatically download and manage PowerShell modules specified in the `requirements.psd1` file. This feature is enabled by default in new PowerShell function apps.
 
 #### Configuring requirements.psd1
@@ -599,6 +602,7 @@ You can configure how Managed Dependencies are downloaded and installed using th
 - **Internet Access**: Managed Dependencies require access to `https://www.powershellgallery.com` to download modules. Ensure that your environment allows this access, including modifying firewall/VNet rules as needed. The required endpoints are described in [Troubleshooting Cmdlets](/powershell/gallery/how-to/getting-support/troubleshooting-cmdlets#required-network-endpoints). These endpoints can be added to the allow list, as required.
 - **License Acceptance**: Managed Dependencies doesn't support modules that require license acceptance.
 - **Flex Consumption Plan**: The Managed Dependencies feature isn't supported in the Flex Consumption plan. Use custom modules instead.
+- **Linux Consumption Plan**: The Managed Dependencies feature isn't supported in the Linux Consumption plan. Use custom modules instead.
 - **Module Locations**: On your local computer, modules are typically installed in one of the globally available folders in your `$env:PSModulePath`. When running in Azure, the `$env:PSModulePath` for a PowerShell function app differs from `$env:PSModulePath` in a regular PowerShell script and contains both the `Modules` folder uploaded with your app contents and a separate location managed by Managed Dependencies.
 
 ## Environment variables
