@@ -1,7 +1,7 @@
 ---
 title: 'Quickstart: Use the Azure portal to create a Batch account and run a job'
 description: Follow this quickstart to use the Azure portal to create a Batch account, a pool of compute nodes, and a job that runs basic tasks on the pool.
-ms.date: 06/16/2026
+ms.date: 09/14/2026
 ms.service: azure-batch
 ms.topic: quickstart
 ms.custom: mvc, mode-ui
@@ -109,6 +109,9 @@ After you create each task, Batch queues it to run on the pool. When a node is a
 ## View task output
 
 The tasks should complete in a couple of minutes. To update task status, select **Refresh** at the top of the **Tasks** page.
+
+> [!IMPORTANT]
+> To view or download task files from a compute node in the Azure portal, you must have the `Microsoft.Batch/batchAccounts/jobs/write` DataAction permission. The `Microsoft.Batch/batchAccounts/jobs/read` DataAction permission allows you to view job and task metadata, but it doesn't allow access to task files in the Azure portal. This portal-specific requirement doesn't currently change the authorization requirements for Azure Batch service API operations or Azure CLI file operations. Azure Batch might apply the same task file access restriction to these operations in a future release. For more information, see [Role-based access control for Azure Batch service](batch-role-based-access-control.md).
 
 To view the output of a completed task, you can select the task from the **Tasks** page. On the **myTask1** page, select the *stdout.txt* file to view the standard output of the task.
 

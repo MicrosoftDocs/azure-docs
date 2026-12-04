@@ -2,7 +2,7 @@
 title: Role-based access control for Azure Batch service
 description: Learn how to use Azure role-based access control for managing individual access to Azure Batch account.
 ms.topic: how-to
-ms.date: 06/16/2026
+ms.date: 09/14/2026
 # Customer intent: As a cloud administrator, I want to manage role-based access to the Azure Batch service, so that I can control user permissions and ensure secure and efficient operation of batch processing tasks.
 ---
 
@@ -12,6 +12,9 @@ Azure Batch Service supports a set of [built-in Azure roles](#azure-batch-built-
 
 > [!NOTE]
 > All RBAC (both built-in and custom) roles are for users authenticated by Microsoft Entra ID, not for the Batch shared key credentials. The Batch shared key credentials give full permission to the Batch account. 
+
+> [!IMPORTANT]
+> To view or download task files from a compute node in the Azure portal, you must have the `Microsoft.Batch/batchAccounts/jobs/write` DataAction permission. The `Microsoft.Batch/batchAccounts/jobs/read` DataAction permission allows you to view job and task metadata, but it doesn't allow access to task files in the Azure portal. This portal-specific requirement doesn't currently change the authorization requirements for Azure Batch service API operations or Azure CLI file operations. Azure Batch might apply the same task file access restriction to these operations in a future release.
 
 ## Assign Azure RBAC
 
@@ -58,6 +61,7 @@ Azure Batch has some predefined roles to address common user scenarios, ensuring
 > | Create, update or delete pools on a Batch account | ✓ | | ✓ | |
 > | List or view properties of jobs on a Batch account | ✓ | ✓ | ✓ | ✓ |
 > | Create, update or delete jobs on a Batch account | ✓ | | ✓ | ✓ |
+> | View or download task files from a compute node in the Azure portal | ✓ | | ✓ | ✓ |
 > | List or view properties of job schedules on a Batch account | ✓ | ✓ | ✓ | ✓ |
 > | Create, update or delete job schedules on a Batch account | ✓ | | ✓ | ✓ |
 
