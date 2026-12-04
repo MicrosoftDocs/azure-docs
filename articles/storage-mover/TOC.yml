@@ -11,6 +11,8 @@ items:
     href: resource-hierarchy.md
   - name: Migration costs
     href: billing.md
+  - name: Data residency
+    href: data-residency.md
   expanded: true
 - name: On-premises to Azure
   items:
