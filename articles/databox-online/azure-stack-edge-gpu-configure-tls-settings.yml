@@ -3,14 +3,14 @@
 metadata:
   title: Configure TLS 1.2 on Windows clients that access Azure Stack Edge Pro GPU devices
   description: Describes how to configure TLS 1.2 on Windows clients accessing Azure Stack Edge Pro GPU devices.
-  author: sipastak
+  author: scompton1045
   ms.custom:
     - ge-structured-content-pilot
 
   ms.service: azure-stack-edge
   ms.topic: how-to
   ms.date: 04/28/2025
-  ms.author: sipastak
+  ms.author: scompton
 title: |
   Configure TLS 1.2 on Windows clients that access Azure Stack Edge Pro device
 introduction: |

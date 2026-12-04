@@ -4,8 +4,8 @@ description: This article describes how to Access your EA billing account in the
 services: azure-government
 cloud: gov
 ms.service: azure-government
-author: KennyDay
-ms.author: kenday
+author: diberry
+ms.author: diberry
 ms.reviewer: sapnakeshari
 ms.topic: article
 ms.date: 11/18/2024

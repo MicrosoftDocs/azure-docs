@@ -1,11 +1,11 @@
 ---
  title: Create a topic and three subscriptions
  description: Provides instructions to create a topic and three subscriptions to the topic. 
- author: spelluru
+ author: EldertGrootenboer
  ms.service: azure-service-bus
  ms.topic: include
  ms.date: 02/13/2026
- ms.author: spelluru
+ ms.author: egrootenboer
  ms.custom: include file
 ---
 

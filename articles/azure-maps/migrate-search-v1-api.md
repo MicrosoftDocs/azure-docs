@@ -2,8 +2,8 @@
 title: Migrate Azure Maps Search 1.0 APIs
 titleSuffix: Microsoft Azure Maps
 description: Learn how to migrate from Azure Maps Search service version 1 to the latest version.
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 09/30/2026
 ms.topic: upgrade-and-migration-article
 ms.service: azure-maps

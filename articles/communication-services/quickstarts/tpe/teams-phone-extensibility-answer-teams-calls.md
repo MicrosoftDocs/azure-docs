@@ -2,10 +2,10 @@
 title: Answer Teams Phone calls from Call Automation
 titleSuffix: An Azure Communication Services article
 description: This article describes how to receive and answer incoming Teams Phone Extensibility calls on Azure Communication Services.
-author: sofiar
+author: diberry
 manager: miguelher
 services: azure-communication-services
-ms.author: sofiar
+ms.author: diberry
 ms.date: 09/01/2025
 ms.topic: quickstart
 ms.service: azure-communication-services
@@ -13,8 +13,6 @@ ms.subservice: identity
 ---
 
 # Answer Teams Phone calls from Call Automation
-
-[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 
 Use Azure Communication Services Call Automation to receive and answer calls for a Teams resource account.
 

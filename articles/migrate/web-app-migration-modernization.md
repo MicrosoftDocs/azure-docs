@@ -1,8 +1,8 @@
 ---
 title: Web App Migration and Modernization - Move and Upgrade Apps for Scalability and Performance
 description: Learn what web app migration and modernization means—moving apps to the cloud and upgrading them with modern architectures for better scalability, performance, and security.
-author: Jeronika-MS
-ms.author: nikitabajaj
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.update-cycle: 1095-days
@@ -20,7 +20,7 @@ Explore articles that explain how to migrate and modernize ASP.NET and Java web 
 
 Migrate your applications to Azure Kubernetes Service (AKS) for scalable, secure, and containerized deployment.
 
-- **ASP.NET app containerization and migration to AKS**: Use Azure Migrate: App Containerization to package ASP.NET apps without code access and deploy them on Azure Kubernetes Service. [Learn more](tutorial-app-containerization-aspnet-kubernetes.md).
+- **ASP.NET app containerization and migration to AKS**: Use Azure Catalyst: App Containerization to package ASP.NET apps without code access and deploy them on Azure Kubernetes Service. [Learn more](tutorial-app-containerization-aspnet-kubernetes.md).
 
 
 - **Java web app containerization and migration to Azure Kubernetes Service**: App Containerization to package Java apps running on Apache Tomcat without code access and deploy them on Azure Kubernetes Service. [Learn more](tutorial-app-containerization-java-kubernetes.md).

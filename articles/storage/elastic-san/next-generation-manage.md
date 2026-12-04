@@ -1,11 +1,11 @@
 ---
 title: Manage your Azure Elastic SAN Next Generation and its resources
 description: Learn how to resize Azure Elastic SAN Next Generation, manage performance and autoscaling, expand volumes, and delete volumes, volume groups, or a SAN.
-author: roygara
+author: normesta
 ms.service: azure-elastic-san
 ms.topic: how-to
 ms.date: 11/06/2026
-ms.author: rogarana
+ms.author: normesta
 ms.custom: devx-track-azurecli, devx-track-azurepowershell
 # Customer intent: "As a storage administrator, I want to manage capacity and performance and safely delete Elastic SAN Next Generation resources that I no longer need."
 ---

@@ -4,8 +4,8 @@ description: Explore the July 2025 release notes for Azure Arc-enabled VM extens
 ms.service: azure-update-manager
 ms.date: 07/09/2025
 ms.topic: overview
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.update-cycle: 1095-days
 ---
 

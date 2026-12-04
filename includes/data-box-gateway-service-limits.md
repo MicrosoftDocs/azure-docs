@@ -1,9 +1,9 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 10/15/2020
-ms.author: shaas
+ms.author: diberry
 ---
 
 - The storage account should be physically closest to the region where the device is deployed (it can be different from where the service is deployed).

@@ -4,8 +4,8 @@ description: Learn about the architecture, necessary infrastructure, and FAQs ab
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 09/21/2026
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.custom: engagement-fy23
 # Customer intent: "As an IT administrator managing VMware environments, I want to migrate existing machine replications from classic to modernized disaster recovery architecture, so that I can leverage improved protection and efficiency without the need for complete reinitialization of data."
 ---

@@ -2,13 +2,13 @@
 title: Configure Google Firebase Cloud Messaging in Azure Notification Hubs | Microsoft Docs
 description: Learn how to configure an Azure notification hub with Google Firebase Cloud Messaging settings.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 
 ms.service: azure-notification-hubs
 ms.topic: article
 ms.date: 05/08/2024
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 03/25/2019
 ---

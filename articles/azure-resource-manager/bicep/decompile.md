@@ -17,7 +17,7 @@ This article describes how to decompile Azure Resource Manager templates (ARM te
 
 Decompiling an ARM template helps you get started with Bicep development. If you have a library of ARM templates and want to use Bicep for future development, you can decompile them to Bicep. However, you might need to revise the Bicep file to implement best practices.
 
-This article shows how to run the `decompile` command in Azure CLI. If you're not using Azure CLI, run the command without `az` at the start of the command. For example, `az bicep decompile` becomes ``bicep decompile``.
+This article shows how to run the `decompile` command in Azure CLI. If you're using the standalone Bicep CLI, pass the file as a positional argument instead of using `--file`. For example, `az bicep decompile --file main.json` becomes `bicep decompile main.json`. For more information, see [Bicep CLI commands](./bicep-cli.md#decompile).
 
 ## Decompile from JSON to Bicep
 

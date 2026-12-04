@@ -2,12 +2,12 @@
 title: Deploy VMs on your Azure Stack Edge device via Azure PowerShell
 description: Describes how to create and manage virtual machines on an Azure Stack Edge device by using Azure PowerShell.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 06/06/2024
-ms.author: sipastak
+ms.author: scompton
 ms.custom: devx-track-azurepowershell, linux-related-content
 #Customer intent: As an IT admin, I need to understand how to create and manage virtual machines (VMs) on my Azure Stack Edge Pro device. I want to use APIs so that I can efficiently manage my VMs.
 ---

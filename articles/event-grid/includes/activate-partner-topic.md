@@ -1,11 +1,11 @@
 ---
  title: Activate a partner topic
  description: Shows how to activate a partner topic. 
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 02/14/2025
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

@@ -4,8 +4,8 @@ description: This article explains how to subscribe to events published by Micro
 ms.topic: how-to
 ms.custom: build-2024
 ms.date: 05/08/2024
-author: spelluru
-ms.author: spelluru
+author: Connected-Seth
+ms.author: seshanmugam
 ---
 
 # Subscribe to events published by Microsoft Entra ID using the Azure portal

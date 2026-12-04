@@ -5,7 +5,7 @@ services: application-gateway
 author: jaesoni
 ms.service: azure-application-gateway
 ms.topic: concept-article
-ms.date: 11/11/2026
+ms.date: 11/30/2026
 ms.author: jaysoni
 ms.custom: references_regions
 
@@ -26,7 +26,7 @@ Application Gateway Confidential Compute runs the application gateway data plane
 Application Gateway on Confidential Compute is a managed offering that uses Trusted Execution Environments (TEE) to protect data.
 
 - **Hardware-based memory protection**: The hardware-based encryption protects the memory used by the Application Gateway data plane.
-- **Hardware-enforced isolation**: The confidential computing environment creates a hardware-enforced security boundary that isolates the workload from other virtual machines, the hypervisor, and host management code.
+- **Hardware-enforced isolation**: The confidential computing environment creates a hardware-enforced security boundary that protects the workload from other virtual machines, the hypervisor, and host management code.
 - **Data-in-use protection**: Sensitive data stays protected while Application Gateway processes application traffic, including during TLS termination, WAF inspection, and routing-policy evaluation.
 
 ## Comparison between Application Gateway types
@@ -96,8 +96,9 @@ Managed HSM protects the TLS private key, while Application Gateway Confidential
 ## Configurations
 
 * **SKUs**: The Standard_v2 and WAF_v2 SKUs support the Confidential Compute add-on.
-* **Deployment type**: You must enable Confidential Compute when you create the Application Gateway. You can't enable Confidential Compute on an existing gateway.
-* **Regions**: Available in selected Azure regions that support the required Confidential VM SKUs.
+* **Deployment method**: You must enable Confidential Compute when you create the Application Gateway. You can't enable Confidential Compute on an existing gateway.
+* **Deployment tier**: Confidential compute is supported only on the Standard and Network Isolated (private-only) deployment tiers. It isn't supported on the Accelerated (preview) tier.
+* **Regions**: Supported in limited regions. See [region list](#regions).
 
 ### Deployment guide
 

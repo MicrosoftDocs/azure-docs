@@ -1,11 +1,11 @@
 ---
 title: Metrics for Azure Elastic SAN Next Generation Preview
 description: Learn about Azure Elastic SAN Next Generation capacity and performance metrics, how to view them, and how to calculate IOPS and throughput.
-author: roygara
+author: normesta
 ms.service: azure-elastic-san
 ms.topic: concept-article
 ms.date: 10/28/2026
-ms.author: rogarana
+ms.author: normesta
 # Customer intent: As a cloud storage administrator, I want to monitor Azure Elastic SAN Next Generation capacity and performance metrics, so that I can manage resource usage and monitor workload availability.
 ---
 

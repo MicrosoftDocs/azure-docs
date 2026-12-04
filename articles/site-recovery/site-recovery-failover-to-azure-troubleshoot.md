@@ -5,8 +5,8 @@ ms.service: azure-site-recovery
 services: site-recovery
 ms.topic: article
 ms.date: 09/11/2026
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 ms.custom:
   - linux-related-content
   - sfi-image-nochange

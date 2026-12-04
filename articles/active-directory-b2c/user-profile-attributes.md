@@ -1,12 +1,12 @@
 ---
 title: User profile attributes in Azure Active Directory B2C
 description: Learn about the user resource type attributes that Azure AD B2C directory user profile supports. Find out about built-in attributes, extensions, and how attributes map to Microsoft Graph.
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 ms.service: entra-id
 ms.topic: concept-article
 ms.date: 02/17/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: b2c-support
 

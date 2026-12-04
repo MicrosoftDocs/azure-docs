@@ -1,12 +1,12 @@
 ---
 title: Repairing an Azure Import/Export export job - v1 | Microsoft Docs
 description: Learn how to repair an export job that was created and run using the Azure Import/Export service.
-author: stevenmatthew
+author: jeevanbalanmanoj
 services: storage
 ms.service: azure-import-export
 ms.topic: how-to
 ms.date: 03/14/2022
-ms.author: shaas
+ms.author: jeevanm
 
 # Customer intent: "As a data engineer, I want to repair an Azure export job using the Import/Export Tool, so that I can ensure all files are successfully exported and validate the integrity of the data transferred to Azure storage."
 ---

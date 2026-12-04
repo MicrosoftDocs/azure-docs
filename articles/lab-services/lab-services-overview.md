@@ -3,8 +3,8 @@ title: What is Azure Lab Services?
 description: Learn how Azure Lab Services can make it easy to create, manage, and secure labs with VMs for educators and students.
 services: lab-services
 ms.service: azure-lab-services
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.topic: overview
 ms.date: 03/12/2024
 #customer intent: As an administrator or educator, I want to understand Azure Lab Services in order to plan and create labs for education and training.

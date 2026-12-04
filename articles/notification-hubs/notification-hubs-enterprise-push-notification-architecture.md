@@ -2,7 +2,7 @@
 title: Notification Hubs enterprise push architecture
 description: Learn about using Azure Notification Hubs in an enterprise environment
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -12,7 +12,7 @@ ms.tgt_pltfrm: mobile-windows
 ms.devlang: csharp
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom:

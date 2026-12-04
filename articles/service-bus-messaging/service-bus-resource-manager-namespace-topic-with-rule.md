@@ -1,11 +1,11 @@
 ---
 title: Create Service Bus topic subscription and rule using Azure template
 description: Create a Service Bus namespace with topic, subscription, and rule using Azure Resource Manager template
-author: spelluru
+author: EldertGrootenboer
 ms.topic: article
 ms.tgt_pltfrm: dotnet
 ms.date: 09/27/2021
-ms.author: spelluru
+ms.author: egrootenboer
 ms.custom: devx-track-azurecli, devx-track-arm-template
 ms.devlang: azurecli
 ---

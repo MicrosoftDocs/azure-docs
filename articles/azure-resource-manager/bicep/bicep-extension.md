@@ -35,7 +35,7 @@ Your deployment might fail with a 401 AuthenticationFailed error when you attemp
 This limitation occurs specifically when the nested module meets one of the following criteria:
 
 - It is configured as a Template Spec.
-- It utilizes [templateLink](), where the parent template is authored manually rather than generated via Bicep.
+- It utilizes [templateLink](/java/api/com.azure.resourcemanager.resources.models.templatelink), where the parent template is authored manually rather than generated via Bicep.
 
 In these scenarios, the required authentication handshake for the extension can't be completed, leading to the deployment failure.
 

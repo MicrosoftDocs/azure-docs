@@ -8,8 +8,8 @@ ms.topic: how-to
 ms.custom: devx-track-azurepowershell, subject-rbac-steps
 #Customer intent: As an administrator, I want to understand permissions so that I use the least necessary set of permissions.
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Manage role permissions and security in Azure Automation
@@ -97,9 +97,6 @@ An Automation Contributor can manage all resources in the Automation account exc
 ### Automation Operator
 
 An Automation Operator is able to create and manage jobs, and read runbook names and properties for all runbooks in an Automation account.
-
->[!NOTE]
->If you want to control operator access to individual runbooks then don’t set this role. Instead use the **Automation Job Operator** and **Automation Runbook Operator** roles in combination.
 
 The following table shows the permissions granted for the role:
 

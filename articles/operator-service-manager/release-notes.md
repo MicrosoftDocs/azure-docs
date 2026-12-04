@@ -3,7 +3,7 @@ title: Release notes for Azure Operator Service Manager
 description: Official tracking of Azure Operator Service Manager available releases and regions.
 author: msftadam
 ms.author: adamdor
-ms.date: 6/16/2026
+ms.date: 12/1/2026
 ms.topic: release-notes
 ms.service: azure-operator-service-manager
 ms.custom: references_regions
@@ -33,55 +33,72 @@ All releases are produced compliant with Microsoft’s Secure Development Lifecy
 ## Release notes for the latest release
 The following release is the latest generally available release.
 
-## Release 2609.01
-This 2609.01 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
+## Release 2611.01
+This 2611.01 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
 
 ### Release details
-* Release date: 2026-09-30
-* R2D Approvals: 29.1622
-* NFO Release Version: 3.0.3553-263
-* RP Release Version: 1.0.3464-580
+* Release date: 2026-11-12
+* R2D Approvals: 29.2229
+* NFO Release Version: 3.0.3601-268 
+* RP Release Version: 1.0.3585-601
 * CLI Extension Release Version: [2.0.0b6](https://github.com/Azure/azure-cli-extensions/blob/main/src/aosm/HISTORY.rst)
 * Is NFO update required: YES, Update only
-* Dependency Versions: Go/1.26.6 - Helm/3.18.4 - Azure Linux 3.0 (Latest)
+* Dependency Versions: Go/1.27.3 - Helm/3.18.4 - Azure Linux 3.0 (Latest)
 
 ### Release updates to improve quality
 The following bug fixes, defect resolutions, or usability improvements are delivered with this release, for either Network Function Operator (NFO) or resource provider (RP) components.
-* NFO - [549059] Fix EOL annotation to target superseded digest after push.
-* NFO - [570239] Retry transient ACR errors during helm chart download.
-* NFO - [585024] Summarize and truncate error messages.
-* NFO - [551756] Improve NFO component lifecycle logs.
-* NFO - [561226] Standardize webhook logging keys and add durationMs.
-* NFO - [564360] Improve artifact controller event logging.
-* NFO - [571918] Use Info log level for transient ACR retry attempts.
-* NFO - [545020] Add S360 monthly vuln triage skill for NFO.
-  
-### Release updates to improve security
-* NFO - [543143] Upgrade containerd to 1.7.33.
-* NFO - [552634] Update Geneva MCR image versions.
-* NFO - [565450] Resolve container registry vulns.
-* NFO - [584007] Resolve redeploy mar container image.
-* CVE	- Address a total of twenty-seven CVEs in this release.
+* NFO - [639925] Fix hourly Helm 401s by refreshing the service account token
+* RP - [3055108] Fix OpenTelemetry audit drops for CallerIpAddress and CallerIdentities
 
-## Release 2609.02
-This 2609.02 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
+### Release updates to improve security
+* NFO - [632111] Fix eMudhra CA vuln - hotfix on NFO 3.0.3462-255
+* CVE	- Addresses a total of 17 CVEs in this release.
+
+## Release 2611.02
+This 2611.02 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
 
 ### Release details
-* Release date: 2026-09-30
-* R2D approvals: 29.1630
-* NFO release version: 3.0.3557-264
-* RP release version: 1.0.3464-580
-* CLI extension release version: [2.0.0b6](https://github.com/Azure/azure-cli-extensions/blob/main/src/aosm/HISTORY.rst)
-* Is NFO update required: Yes, update only
-* Dependency versions: Go/1.26.6 - Helm/4.1.4 - Azure Linux 3.0 (Latest)
+* Release date: 2026-11-12
+* R2D Approvals: 29.2227
+* NFO Release Version: 3.0.3602-269
+* RP Release Version: 1.0.3585-601
+* CLI Extension Release Version: [2.0.0b6](https://github.com/Azure/azure-cli-extensions/blob/main/src/aosm/HISTORY.rst)
+* Is NFO update required: YES, Update only
+* Dependency Versions: Go/1.27.3 - Helm/3.21.4 - Azure Linux 3.0 (Latest)
 
 ### Release updates to improve quality
-This release delivers the following bug fixes, defect resolutions, and usability improvements for Network Function Operator (NFO) and resource provider (RP) components.
-* NFO - [585024] Summarize and truncate error messages.
-
+The following bug fixes, defect resolutions, or usability improvements are delivered with this release, for either Network Function Operator (NFO) or resource provider (RP) components.
+* NFO - [640185] Refresh service account token for Helm clients
+* RP - [3055108] Fix OpenTelemetry audit drops for CallerIpAddress and CallerIdentities
+  
 ### Release updates to improve security
-* NFO - [584007] Resolve redeploy mar container image.
-* CVE - Address a total of seven CVEs in this release.
+* NFO - [633059] Fix eMudhra vulnerability for hotfix NFO 3.0.3582-266
+* NFO - [638076] Migrate TELEGRAF_IMAGE_COMMON to Azure Linux MCR image
+* CVE	- Addresses a total of 7 CVEs in this release.
+
+## Release 2611.03
+This 2611.03 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
+
+### Release details
+* Release date: 2026-11-19
+* R2D Approvals: 29.1622
+* NFO Release Version: 3.0.3609-270
+* RP Release Version: 1.0.3585-601
+* CLI Extension Release Version: [2.0.0b6](https://github.com/Azure/azure-cli-extensions/blob/main/src/aosm/HISTORY.rst)
+* Is NFO update required: YES, Update only
+* Dependency Versions: Go/1.27.3 - Helm/4.3.1 - Azure Linux 3.0 (Latest)
+
+### Release updates to improve quality
+The following bug fixes, defect resolutions, or usability improvements are delivered with this release, for either Network Function Operator (NFO) or resource provider (RP) components.
+* NFO - [640202] Refresh service account token for Helm clients
+* NFO - [645136] Upgrade Helm to v4.3.1
+* RP - [3055108] Fix OpenTelemetry audit drops for CallerIpAddress and CallerIdentities
+  
+### Release updates to improve security
+* NFO - [633972] Fix eMudhra vulnerability for hotfix NFO 3.0.3582-266
+* NFO - [635318] Migrate TELEGRAF_IMAGE_COMMON to Azure Linux MCR image
+* NFO - [628917] Upgrade go deps + stdlib to close container-image vuln rollup
+* CVE	- Addresses a total of 19 CVEs in this release.
 
 ## Release notes for all releases 
 The following generally available releases are listed in order from oldest to newest.
@@ -650,3 +667,53 @@ This release delivers the following bug fixes, defect resolutions, and usability
 * RP - [2879109] SFI: MSRC vulnerability fix.
 * RP - [2825307] SFI: 1ES open source vulnerabilities.
 * CVE - A total of 17 direct CVEs are resolved.
+
+## Release 2609.01
+This 2609.01 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
+
+### Release details
+* Release date: 2026-09-30
+* R2D Approvals: 29.1622
+* NFO Release Version: 3.0.3553-263
+* RP Release Version: 1.0.3464-580
+* CLI Extension Release Version: [2.0.0b6](https://github.com/Azure/azure-cli-extensions/blob/main/src/aosm/HISTORY.rst)
+* Is NFO update required: YES, Update only
+* Dependency Versions: Go/1.26.6 - Helm/3.18.4 - Azure Linux 3.0 (Latest)
+
+### Release updates to improve quality
+The following bug fixes, defect resolutions, or usability improvements are delivered with this release, for either Network Function Operator (NFO) or resource provider (RP) components.
+* NFO - [549059] Fix EOL annotation to target superseded digest after push.
+* NFO - [570239] Retry transient ACR errors during helm chart download.
+* NFO - [585024] Summarize and truncate error messages.
+* NFO - [551756] Improve NFO component lifecycle logs.
+* NFO - [561226] Standardize webhook logging keys and add durationMs.
+* NFO - [564360] Improve artifact controller event logging.
+* NFO - [571918] Use Info log level for transient ACR retry attempts.
+* NFO - [545020] Add S360 monthly vuln triage skill for NFO.
+  
+### Release updates to improve security
+* NFO - [543143] Upgrade containerd to 1.7.33.
+* NFO - [552634] Update Geneva MCR image versions.
+* NFO - [565450] Resolve container registry vulns.
+* NFO - [584007] Resolve redeploy mar container image.
+* CVE	- Address a total of twenty-seven CVEs in this release.
+
+## Release 2609.02
+This 2609.02 Azure Operator Service Manager release bundles together changes across RP, NFO, CLI, and GitHub product components.
+
+### Release details
+* Release date: 2026-09-30
+* R2D approvals: 29.1630
+* NFO release version: 3.0.3557-264
+* RP release version: 1.0.3464-580
+* CLI extension release version: [2.0.0b6](https://github.com/Azure/azure-cli-extensions/blob/main/src/aosm/HISTORY.rst)
+* Is NFO update required: Yes, update only
+* Dependency versions: Go/1.26.6 - Helm/4.1.4 - Azure Linux 3.0 (Latest)
+
+### Release updates to improve quality
+This release delivers the following bug fixes, defect resolutions, and usability improvements for Network Function Operator (NFO) and resource provider (RP) components.
+* NFO - [585024] Summarize and truncate error messages.
+
+### Release updates to improve security
+* NFO - [584007] Resolve redeploy mar container image.
+* CVE - Address a total of seven CVEs in this release.

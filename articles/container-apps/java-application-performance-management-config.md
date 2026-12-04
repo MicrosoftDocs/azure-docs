@@ -7,8 +7,8 @@ services: container-apps
 ms.service: azure-container-apps
 ms.topic: tutorial
 ms.date: 02/03/2025
-author: KarlErickson
-ms.author: karler
+author: vyomnagrani
+ms.author: vyomnagrani
 ms.reviewer: kuzhong
 ms.custom:
   - devx-track-azurecli

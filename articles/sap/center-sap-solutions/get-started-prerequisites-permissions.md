@@ -1,7 +1,7 @@
 ---
 title: Permissions and prerequisites - Azure Workload Center for SAP
 description: Learn the permissions and prerequisites required to onboard SAP workloads to Azure Workload Center for SAP. Get started today.
-ms.date: 11/06/2026
+ms.date: 11/27/2026
 ms.topic: get-started
 ms.service: sap-on-azure
 ms.subservice: center-sap-solutions
@@ -81,9 +81,9 @@ Or:
   Create a **user-assigned managed identity** with  
 **read** permission on resources which form part of your workloads and **Run Command Write permission** for running the OS configuration checks with the following permissions:
 
-  - Microsoft.Compute/virtualMachines/runCommand/write
+  - Microsoft.Compute/virtualMachines/runCommands/write
 
-  - Microsoft.Compute/virtualMachines/runCommand/read
+  - Microsoft.Compute/virtualMachines/runCommands/read
 
 <!-- -->
 

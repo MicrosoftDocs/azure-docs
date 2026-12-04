@@ -2,12 +2,12 @@
 title: Tutorial to prepare Azure portal, datacenter environment to deploy Azure Stack Edge Pro 2
 description: The first tutorial about deploying Azure Stack Edge Pro 2 involves preparing the Azure portal.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: tutorial
 ms.date: 06/02/2023
-ms.author: sipastak
+ms.author: scompton
 # Customer intent: As an IT admin, I need to understand how to prepare the portal to deploy Azure Stack Edge Pro 2 so I can use it to transfer data to Azure. 
 ---
 # Tutorial: Prepare to deploy Azure Stack Edge Pro 2 

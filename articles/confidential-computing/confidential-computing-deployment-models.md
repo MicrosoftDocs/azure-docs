@@ -1,11 +1,11 @@
 ---
 title: Choose Between Deployment Models
 description: Compare AMD SEV-SNP and Intel TDX VM deployments with confidential container options on Azure.
-author: iamwilliew
+author: vinfnet
 ms.service: azure-confidential-computing
 ms.topic: concept-article
 ms.date: 06/30/2026
-ms.author: wwilliams
+ms.author: sgallagher
 # Customer intent: "As an IT manager, I want to compare deployment models for confidential computing, so that I can choose the most suitable option for my organization's security and operational requirements."
 ---
 

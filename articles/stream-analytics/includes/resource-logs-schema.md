@@ -1,11 +1,11 @@
 ---
 title: Azure Event Grid resource logs schema
 description: This article provides schema information for resources logs in Azure Event Grid. 
-author: spelluru
+author: skommajo
 ms.service: azure-stream-analytics
 ms.topic: include
 ms.date: 03/20/2024
-ms.author: spelluru
+ms.author: skommajosula
 ms.custom: "include file"
 
 ---

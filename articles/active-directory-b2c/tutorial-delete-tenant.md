@@ -2,14 +2,14 @@
 title: Clean up resources and delete a tenant - Azure Active Directory B2C
 description: Steps describing how to delete an Azure AD B2C tenant. Learn how to delete all tenant resources, and then delete the tenant.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: tutorial
 ms.date: 09/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom:
   - sfi-image-nochange

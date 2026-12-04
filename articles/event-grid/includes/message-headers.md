@@ -1,11 +1,11 @@
 ---
  title: include file
  description: include file
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 09/15/2021
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

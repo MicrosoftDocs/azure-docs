@@ -7,8 +7,8 @@ ms.custom: devx-track-azurepowershell
 ms.date: 04/14/2026
 ms.topic: how-to 
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Using a user-assigned managed identity for an Azure Automation account

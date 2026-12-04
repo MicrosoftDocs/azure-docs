@@ -3,14 +3,14 @@ title: Find help and open a support ticket for Azure Active Directory B2C
 titleSuffix: Azure AD B2C
 description: Learn how to find technical, pre-sales, billing, and subscription help and open a support ticket for Azure Active Directory B2C 
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: troubleshooting
 ms.date: 05/20/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: sfi-image-nochange
 

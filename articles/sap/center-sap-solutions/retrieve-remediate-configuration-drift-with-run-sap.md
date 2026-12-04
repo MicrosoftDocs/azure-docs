@@ -1,7 +1,7 @@
 ---
 title: Retrieve and remediate configuration drift with Azure Copilot
 description: Retrieve and remediate SAP configuration drift using the Run SAP Agent in Azure Copilot. Learn how to query settings and generate safe fixes.
-ms.date: 11/06/2026
+ms.date: 11/27/2026
 ms.topic: how-to
 ms.service: sap-on-azure
 ms.subservice: center-sap-solutions
@@ -35,9 +35,9 @@ Configuration validation tells you where your systems deviate from best practice
 
 ### Using Configuration Retrieval
 
-1. Open the Azure portal, select **Workloads Hub for SAP**, and open **Copilot** from the top bar.
+1. Open the Azure portal, select **Azure Workload Center for SAP**, and open **Copilot** from the top bar.
 
-1. Select **Run SAP Agent** from the dropdown.
+1. Select **Run SAP Agent** from the agent picker.
 
    > [!NOTE]
    > Select the agent each time you start a new conversation. Otherwise, general Azure Copilot answers your question instead of Azure Copilot Run SAP Agent.

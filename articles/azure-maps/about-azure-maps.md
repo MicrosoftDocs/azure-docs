@@ -30,7 +30,7 @@ The following video explains Azure Maps in depth:
 
 </br>
 
-> [!VIDEO https://learn.microsoft.com/Shows/Internet-of-Things-Show/Azure-Maps/player?format=ny]
+> [!VIDEO https://aka.ms/docs/player?show=internet-of-things-show&ep=azure-maps]
 
 ## Maps in Microsoft Fabric
 
@@ -221,7 +221,7 @@ Stay up to date on Azure Maps:
 
 <!---------   External Links     --------------->
 [Azure Maps account]: https://azure.microsoft.com/services/azure-maps/
-[Azure Maps blog]: https://learn.microsoft.com/azure/azure-maps/
+[Azure Maps blog]: /azure/azure-maps/
 [Azure portal]: https://portal.azure.com
 [IANA ID]: https://www.iana.org/
 [Microsoft Trust Center]: https://www.microsoft.com/trust-center/privacy

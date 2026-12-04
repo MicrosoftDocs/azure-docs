@@ -99,7 +99,7 @@ Difference between the variable property being checked and accessed:
 param foo object
 param target string
 param notTarget string
-var test = contains(foo, target) ? bar[notTarget] : 'baz'
+var test = contains(foo, target) ? foo[notTarget] : 'baz'
 ```
 
 ## Next steps

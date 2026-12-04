@@ -2,14 +2,14 @@
 title: "ClaimsSchema: Azure Active Directory B2C"
 description: Specify the ClaimsSchema element of a custom policy in Azure AD B2C. Define and manage claim types for user attributes and input controls.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 03/21/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom:
   - "b2c-support"

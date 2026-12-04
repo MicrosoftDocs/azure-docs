@@ -1,12 +1,12 @@
 ---
 title: Configure SAP HANA provider for Azure Monitor for SAP solutions
 description: Learn how to configure the SAP HANA provider for Azure Monitor for SAP solutions through the Azure portal.
-author: MightySuz
+author: mattmcinnes
 ms.service: sap-on-azure
 ms.subservice: sap-monitor
 ms.topic: how-to
 ms.date: 03/13/2026
-ms.author: jacobjaygbay
+ms.author: mattmcinnes
 ms.custom: sfi-image-nochange
 #Customer intent: As a developer, I want to create an SAP HANA provider so that I can use the resource with Azure Monitor for SAP solutions.
 # Customer intent: As an IT administrator, I want to configure an SAP HANA provider in Azure Monitor for SAP solutions, so that I can effectively monitor my SAP HANA database performance and ensure secure communication.

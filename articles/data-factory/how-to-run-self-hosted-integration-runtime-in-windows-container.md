@@ -1,8 +1,8 @@
 ---
 title: How to run Self-Hosted Integration Runtime in Windows container
 description: Learn about how to run Self-Hosted Integration Runtime in Windows container.
-ms.author: makromer
-author: kromerm
+ms.author: weetok
+author: dcstwh
 ms.subservice: integration-runtime
 ms.topic: how-to
 ms.date: 05/15/2024

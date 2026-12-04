@@ -21,7 +21,7 @@ A fault domain is a logical grouping of underlying hardware in an Azure data cen
 Each Azure region has a specific number of fault domains. For a list of domains and the number of fault domains they contain, see the [Availability sets](/azure/virtual-machines/availability#availability-sets) documentation.
 
 > [!IMPORTANT]  
-> Kafka is not aware of fault domains. When you create a topic in Kafka, it may store all partition replicas in the same fault domain. To solve this problem, HDInsight provides the [Kafka partition rebalance tool](https://github.com/hdinsight/hdinsight-kafka-tools).
+> Kafka is not aware of fault domains. When you create a topic in Kafka, it may store all partition replicas in the same fault domain. Use the built-in Apache Kafka partition reassignment tool, `kafka-reassign-partitions.sh`, to reassign replicas across fault domains.
 
 ## When to rebalance partition replicas
 
@@ -42,7 +42,7 @@ For an example of creating topics and setting the replication factor, see the [S
 
 ## How to rebalance partition replicas
 
-Use the [Apache Kafka partition rebalance tool](https://github.com/hdinsight/hdinsight-kafka-tools) to rebalance selected topics. This tool must be ran from an SSH session to the head node of your Kafka cluster.
+Use the built-in Apache Kafka partition reassignment tool, `kafka-reassign-partitions.sh`, to rebalance selected topics. Ensure that the reassignment plan distributes replicas across different fault domains. Run this tool from an SSH session to the head node of your Kafka cluster.
 
 For more information on connecting to HDInsight using SSH, see the
 [Use SSH with HDInsight](../hdinsight-hadoop-linux-use-ssh-unix.md) document.

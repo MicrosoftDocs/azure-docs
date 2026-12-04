@@ -1,6 +1,6 @@
 ---
-author: flapinski
-ms.author: flapinski
+author: diberry
+ms.author: diberry
 ms.date: 09/12/2025
 ms.service: azure-virtual-wan
 ms.topic: include

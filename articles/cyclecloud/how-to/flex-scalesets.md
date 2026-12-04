@@ -1,10 +1,10 @@
 ---
 title: Using Flex ScaleSets
 description: Learn how to create virtual machines in Azure CycleCloud using Virtual Machine Scale Sets (VMSS) Flex orchestration.
-author: dougclayton
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: how-to
-ms.author: doclayto
+ms.author: mattmcinnes
 monikerRange: '>= cyclecloud-8'
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: 'Share outside your org (Bicep) - Azure Data Share quickstart'
 description: Learn how to share data with customers and partners using Azure Data Share and Bicep.
-author: chvukosw 
-ms.author: chvukosw 
+author: diberry 
+ms.author: diberry 
 ms.service: azure-data-share
 ms.topic: quickstart
 ms.date: 10/13/2026

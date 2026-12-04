@@ -3,14 +3,14 @@ title: StringCollection claims transformation examples for custom policies
 titleSuffix: Azure AD B2C
 description: StringCollection claims transformation examples for the Identity Experience Framework (IEF) schema of Azure Active Directory B2C.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 01/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 
@@ -161,7 +161,7 @@ Following example checks whether the `roles` stringCollection claim type contain
 
 ## StringCollectionContainsClaim
 
-Checks if a StringCollection claim type contains a claim value. Check out the [Live demo]() of this claims transformation.
+Checks if a StringCollection claim type contains a claim value. Check out the [Live demo](https://github.com/azure-ad-b2c/unit-tests/tree/main/claims-transformation/stringCollection#stringcollectioncontainsclaim) of this claims transformation.
 
 | Element | TransformationClaimType | Data Type | Notes |
 | ---- | ----------------------- | --------- | ----- |

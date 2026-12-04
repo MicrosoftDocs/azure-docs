@@ -3,8 +3,8 @@ title: Azure API Center as Event Grid source
 description: Describes the properties that are provided for Azure API Center events with Azure Event Grid
 ms.topic: reference
 ms.date: 03/05/2024
-author: spelluru
-ms.author: spelluru
+author: Connected-Seth
+ms.author: seshanmugam
 ---
 
 # Azure API Center as an Event Grid source (Preview)

@@ -4,8 +4,8 @@ description: This article describes the global disaster recovery feature in Azur
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 09/11/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: "As a cloud administrator managing global applications, I want to enable disaster recovery across Azure regions so that I can ensure business continuity during outages in any region."
 ---
 

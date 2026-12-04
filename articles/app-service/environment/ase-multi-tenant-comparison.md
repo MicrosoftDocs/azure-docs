@@ -1,8 +1,8 @@
 ---
 title: App Service Environment v3 and App Service Public Multitenant Comparison
 description: This article provides an overview of the differences between App Service Environment v3 and the public multitenant offering of App Service.
-author: seligj95
-ms.date: 07/24/2026
+author: btardif
+ms.date: 12/01/2026
 ms.author: jordanselig
 ms.topic: concept-article
 ms.custom:
@@ -54,7 +54,7 @@ However, App Service Environment v3 is a dedicated environment. Even though it c
 |App Service managed certificates|[Not supported](overview-certificates.md#limitations)|[Supported](../../app-service/configure-ssl-app-service-certificate.md)|
 |Certificates shared across apps|Yes.|No. You must upload the certificate to every app.|
 |Public certificate limit|1,000 public certificates per App Service plan|1,000 public certificates per App Service plan|
-|End-to-end TLS encryption for inbound calls|Supported |Supported on Premium App Service plans and existing Standard App Service deployments. For configuration details, see [End-to-end TLS encryption](../overview-tls.md#end-to-end-tls-encryption). |
+|End-to-end TLS encryption for inbound calls|Supported |Supported on Basic, Standard, and Premium App Service plans. For configuration details, see [End-to-end TLS encryption](../overview-tls.md#end-to-end-tls-encryption). |
 |Changing TLS cipher suite order|[Supported](app-service-app-service-environment-custom-settings.md#change-tls-cipher-suite-order)|[Supported with the minimum TLS cipher suite feature](../../app-service/configure-ssl-bindings.md#enforce-tls-versions)|
 
 ### Post-quantum TLS 1.3 hybrid key exchange

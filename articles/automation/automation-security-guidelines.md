@@ -6,8 +6,8 @@ ms.subservice: shared-capabilities
 ms.date: 11/17/2025
 ms.topic: overview 
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Security best practices in Azure Automation

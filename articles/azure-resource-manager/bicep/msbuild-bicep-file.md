@@ -51,7 +51,7 @@ These links show the latest NuGet package version. The following screenshot show
 
   ```
   
-  The package transforms the output of the Bicep CLI into MSBuild errors and imports the `BicepCompile` target to streamline how the Bicep task is used. By default, the `BicepCompile` runs after the `Build` target, compiling all @(Bicep) and @(BicepParam) items. Then, it deposits the output in `$(OutputPath)` with the same file name and a `.json` extension.
+  The package transforms the output of the Bicep CLI into MSBuild errors and imports the `BicepCompile` and `BicepParamCompile` targets. By default, these targets run after `CoreCompile`, compiling `@(Bicep)` and `@(BicepParam)` items, respectively. They write template `.json` and parameter `.parameters.json` files to `$(OutputPath)`.
 
   The following example shows the project file setting for compiling _main.bicep_ and _main.bicepparam_ files in the same directory as the project file and placing the compiled _main.json_ and _main.parameters.json_ in the `$(OutputPath)` directory.
 
@@ -75,12 +75,14 @@ These links show the latest NuGet package version. The following screenshot show
 
   | Property Name | Default Value | Description |
   | ----  |---- | ---- |
-  | `BicepCompileAfterTargets` | `Build` | Used as `AfterTargets` value for the `BicepCompile` target. Change the value to override the scheduling of the `BicepCompile` target in your project. |
+  | `BicepCompileAfterTargets` | `CoreCompile` | Used as `AfterTargets` value for the `BicepCompile` target. Change the value to override the scheduling of the `BicepCompile` target in your project. |
   | `BicepCompileDependsOn` | None | Used as `DependsOnTargets` value for the `BicepCompile` target. This property can be set to targets on which you want `BicepCompile` target to depend. |
   | `BicepCompileBeforeTargets` | None | Used as `BeforeTargets` value for the `BicepCompile` target. |
   | `BicepOutputPath` | `$(OutputPath)` | Set this property to override the default output path for the compiled ARM template. `OutputFile` metadata on `Bicep` items takes precedence over this value. |
 
-  For the `Azure.Bicep.MSBuild` to operate, it's required to set a `BicepPath` environment variable. See the next bullet item for configuring `BicepPath`.
+  The `BicepParamCompileAfterTargets`, `BicepParamCompileDependsOn`, and `BicepParamCompileBeforeTargets` properties control the corresponding parameter-file target.
+
+  `Azure.Bicep.MSBuild` requires the `BicepPath` MSBuild property. The command-line package can set it automatically, or you can set it explicitly as described in the next bullet.
 
 - **Azure.Bicep.CommandLine**
 
@@ -390,10 +392,10 @@ To create a Bicep file and a BicepParam file before converting them to JSON:
     ```bicep
     using './main.bicep'
 
-    param prefix = '{prefix}'
+    param storageAccountType = 'Standard_LRS'
     ```
 
-    Replace `{prefix}` with a string value used as a prefix for the storage account name.
+    This sets the declared `storageAccountType` parameter. The template derives the storage account name from the resource group ID; it doesn't declare a `prefix` parameter.
 
 ### Run MSBuild
 
@@ -407,18 +409,19 @@ Run MSBuild to convert the Bicep file and the Bicep parameters file to JSON:
     MSBuild.exe -restore .\msBuildDemo.csproj
     ```
 
-    The `restore` parameter creates dependencies needed to compile the Bicep file during the initial build. The parameter is optional after the initial build.
+    The `-restore` switch restores NuGet dependencies before MSBuild runs the build targets. The Bicep tasks then compile the source files and write the JSON artifacts. Restore alone doesn't compile Bicep files.
 
-    To use the .NET Core, run:
+    To use the .NET CLI, run:
 
     ```powershell
     dotnet build .\msBuildDemo.csproj
     ```
 
-    or
+    `dotnet build` restores dependencies automatically. To restore and build as separate steps instead, run both commands:
 
     ```powershell
     dotnet restore .\msBuildDemo.csproj
+    dotnet build .\msBuildDemo.csproj --no-restore
     ```
 
 1. Go to the output directory, and open the _main.json_ file that should look like the following example.
@@ -498,14 +501,16 @@ Run MSBuild to convert the Bicep file and the Bicep parameters file to JSON:
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
-    "prefix": {
-      "value": "mystore"
+    "storageAccountType": {
+      "value": "Standard_LRS"
     }
   }
 }
 ```
 
-If you make changes or want to rerun the build, delete the output directory so that new files can be created.
+The generated parameters file must contain only parameters declared by the generated template. Verify that both JSON files exist and that the parameter name and value match the source. These build steps don't deploy resources or validate Azure permissions, policy, or provider behavior.
+
+After changing a source file, rerun the build. To force all build outputs to be regenerated, use `dotnet build --no-incremental` or `MSBuild.exe -t:Rebuild`. To deploy the generated artifacts, follow [Deploy resources with ARM templates and Azure CLI](../templates/deploy-cli.md).
 
 ## Clean up resources
 

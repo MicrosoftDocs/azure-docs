@@ -1,12 +1,12 @@
 ---
-author: hhunter-ms
+author: diberry
 title: "Handle External Events in Durable Orchestrations"
 description: "Learn how to handle external events in durable orchestrations. Discover how to wait for, send, and process external events like human approvals using the Durable Task framework."
 ms.topic: how-to
 ms.service: durable-task
 ms.date: 10/12/2026
 ai-usage: ai-assisted
-ms.author: azfuncdf
+ms.author: diberry
 # ms.devlang: csharp, javascript, powershell, python, java
 zone_pivot_groups: azure-durable-approach
 ---

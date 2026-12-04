@@ -2,12 +2,12 @@
 title: GPU sharing on Azure Stack Edge Pro GPU device
 description: Describes the approaches to sharing GPUs on Azure Stack Edge Pro GPU device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 07/01/2021
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # GPU sharing on your Azure Stack Edge Pro GPU device

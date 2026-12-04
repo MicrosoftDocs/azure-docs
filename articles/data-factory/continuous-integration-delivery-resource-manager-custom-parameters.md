@@ -2,8 +2,8 @@
 title: Custom parameters in a Resource Manager template 
 description: Learn how to use custom parameters in a Resource Manager template with continuous integration and delivery in Azure Data Factory.
 ms.subservice: ci-cd
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.topic: how-to
 ms.date: 01/29/2025

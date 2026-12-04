@@ -2,11 +2,11 @@
 title: About networking in Azure VM disaster recovery with Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: Provides an overview of networking for replication of Azure VMs using Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.custom: engagement-fy23
 # Customer intent: "As an IT administrator managing disaster recovery for Azure VMs, I want to configure networking settings using network security groups and service tags, so that I can ensure reliable replication and connectivity during failover scenarios."
 ---

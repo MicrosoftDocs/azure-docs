@@ -1,9 +1,9 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 01/28/2026
-ms.author: patricka
+ms.author: diberry
 ---
 > [!IMPORTANT]
 > - API Management no longer supports subscriptions for tracing or the **Ocp-Apim-Trace** header.

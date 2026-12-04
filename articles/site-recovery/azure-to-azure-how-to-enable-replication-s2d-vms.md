@@ -1,9 +1,9 @@
 ---
 title: Replicate Azure virtual machines running Storage Spaces Direct with Azure Site Recovery
 description: Learn how to replicate Azure virtual machines running Storage Spaces Direct using Azure Site Recovery.
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.topic: how-to
 ms.date: 02/12/2026
 ms.service: azure-site-recovery

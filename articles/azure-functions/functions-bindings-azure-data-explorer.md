@@ -1,11 +1,11 @@
 ---
 title: Azure Data Explorer bindings for Azure Functions overview (preview)
 description: Learn how to use Azure Data Explorer bindings in Azure Functions.
-author: ramacg
+author: nzthiago
 ms.topic: reference
 ms.custom: build-2023, devx-track-extended-java, devx-track-js, devx-track-python
 ms.date: 05/04/2023
-ms.author: spelluru
+ms.author: thalme
 ms.reviewer: ramacg
 zone_pivot_groups: programming-languages-set-functions-data-explorer
 ---

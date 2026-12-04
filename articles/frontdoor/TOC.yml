@@ -21,6 +21,8 @@
   items:
   - name: Routing architecture
     href: front-door-routing-architecture.md?pivots=front-door-standard-premium
+  - name: Unicast routing architecture
+    href: unicast-routing-architecture.md
   - name: Route matching
     href: front-door-route-matching.md?pivots=front-door-standard-premium
   - name: Routing limits
@@ -235,6 +237,8 @@
     href: https://techcommunity.microsoft.com/category/azure-network-security/blog/azurenetworksecurityblog
 - name: Operational excellence
   items:
+  - name: Reliability
+    href: /azure/reliability/reliability-front-door?toc=/azure/frontdoor/toc.json
   - name: High availability implementation guide
     href: high-availability.md
   - name: Video on-demand and live streaming

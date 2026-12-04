@@ -5,9 +5,9 @@ summary: >
   Choose your target language to learn how to sign in users in your web apps with our quickstarts and how-to guides.
 
 metadata:
-  author: kengaderdus
+  author: diberry
   manager: CelesteDG
-  ms.author: kengaderdus
+  ms.author: diberry
   ms.date: 02/21/2024
   ms.service: entra-id
   ms.subservice: b2c

@@ -1,8 +1,8 @@
 ---
 title: HTTP DDoS Ruleset (Preview) - Application Gateway WAF
 description: Learn about HTTP DDoS Ruleset in Application Gateway Azure Web Application Firewall (WAF).
-author: joeolerich
-ms.author: joeolerich
+author: gunjanj
+ms.author: gunjanj
 ms.reviewer: halkazwini
 ms.service: azure-web-application-firewall
 ms.topic: concept-article

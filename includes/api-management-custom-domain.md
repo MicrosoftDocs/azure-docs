@@ -1,9 +1,9 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 12/08/2021
-ms.author: patricka
+ms.author: diberry
 ---
 ## How API Management proxy server responds with SSL certificates in the TLS handshake
 
