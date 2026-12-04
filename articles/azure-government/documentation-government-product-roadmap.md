@@ -6,7 +6,7 @@ ms.topic: article
 ms.author: russellkirk
 author: krussell09
 recommendations: false
-ms.date: 11/19/2026
+ms.date: 12/03/2026
 ---
 # Microsoft Azure Government Product General Availability(GA) Roadmap
 
@@ -178,7 +178,7 @@ Products with only n/a or blank entries across all four certification columns ar
 | **Redis Cache** | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: |
 | &emsp;&emsp;&emsp;Redis Enterprise | In progress | In progress | In progress | n/a |
 | **Storage** | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: |
-| &emsp;&emsp;&emsp;Archive Storage | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | Awaiting review |
+| &emsp;&emsp;&emsp;Archive Storage | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: |
 | &emsp;&emsp;&emsp;Azure Data Lake Storage Gen2 | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: |
 | &emsp;&emsp;&emsp;Azure Data Lake Storage Gen2 \| Premium tier for Azure Data Lake Storage | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: |
 | &emsp;&emsp;&emsp;Azure File Sync | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: |
@@ -305,7 +305,7 @@ Products with only n/a or blank entries across all four certification columns ar
 | **Azure Arc Enabled Servers** | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | In progress |
 | **Azure Arc-Enabled SQL Server** | :::image type="icon" source="media/check-mark.svg" border="false"::: | Awaiting review | Awaiting review | In progress |
 | **Azure Automanage Machine Configuration** | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | :::image type="icon" source="media/check-mark.svg" border="false"::: | In progress |
-| **Azure Cloud HSM** | In progress | In progress | In progress | In progress |
+| **Azure Cloud HSM** | Awaiting review | In progress | In progress | In progress |
 | **Azure Data Transfer** | In progress | In progress | In progress | :::image type="icon" source="media/check-mark.svg" border="false"::: |
 | &emsp;&emsp;&emsp;Batch Transfer \| Commercial to USSec |  |  |  | :::image type="icon" source="media/check-mark.svg" border="false"::: |
 | &emsp;&emsp;&emsp;Batch Transfer \| Fairfax to USSec |  |  |  | :::image type="icon" source="media/check-mark.svg" border="false"::: |
