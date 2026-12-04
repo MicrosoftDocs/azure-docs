@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a tool publisher, I want to write a tool definition YAML file so that Microsoft Discovery can correctly deploy, configure, and invoke my containerized tool within investigations.
 ---
@@ -149,7 +149,7 @@ actions:
 
 | Field | Required | Description |
 |---|---|---|
-| `name` | Yes | Unique identifier for the action within the tool. |
+| `name` | Yes | Unique identifier for the action within the tool. Use an identifier without spaces, such as `identify_functional_groups`. |
 | `description` | Yes | Explains what the action does, what inputs it expects, and what outputs it produces. Agents use this description to decide when to invoke the action. |
 | `infra_node` | Yes | Which infrastructure node runs this action. Must match a `name` in the `infra` section. |
 | `timeout_minutes` | No | Maximum execution time for this action, in minutes. Overrides the tool-level `timeout_minutes` value. Must be a positive integer. |
@@ -172,9 +172,11 @@ actions:
 
 Add a `code_environments` section so agents can write and run custom scripts by using your container's installed libraries.
 
+Use `python3`, not `python`, for the Python language identifier used during agent binding.
+
 ```yaml
 code_environments:
-  - language: python
+  - language: python3
     command: "python \"/{{scriptName}}\""
     description: >
       Python 3.11 environment with RDKit, ASE, pandas, NumPy, SciPy, and
@@ -341,7 +343,7 @@ infra:
       pool_size: 1
 
 code_environments:
-  - language: python
+  - language: python3
     command: "python \"/{{scriptName}}\""
     description: >
       Python 3.11 environment with RDKit, ASE, Biopython, MDAnalysis,
