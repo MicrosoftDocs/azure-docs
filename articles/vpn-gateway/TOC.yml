@@ -226,8 +226,8 @@
               href: openvpn-azure-ad-mfa.md
         - name: Configure Azure VPN Client
           href: point-to-site-entra-vpn-client.md
-        - name: Modern Authentication for Azure VPN Client on macOS
-          href: modern-authentication-methods-for-azure-vpn-client-macos.md
+        - name: Modern Authentication for Azure VPN Client
+          href: modern-authentication-methods-for-azure-vpn-client.md
         - name: Configure device SSO for Windows
           href: point-to-site-entra-vpn-client-windows-device-sso.md
         - name: Generate VPN client profile configuration files
