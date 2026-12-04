@@ -258,7 +258,7 @@ az resource show \
 The `provisioningState` should be `Succeeded`. Creating this resource doesn't automatically add it to every project or grant access to it. In each project that needs the tool, add the existing tool through **AI Capabilities** > **Tools** and ensure the invoking identities have the required permissions.
 
 ## Create the agent to run the tool
-You need to create an agent and associate the tool so that it can be executed. Follow the steps at [Create a prompt agent in Discovery Studio](/azure/microsoft-discovery/how-to-agent-creation#create-a-prompt-agent-in-discovery-studio) and make sure that you attach the tool as described in step 9.
+You need to create an agent and associate the tool so that it can be executed. Follow the steps at [Create a prompt agent in Discovery Studio](how-to-agent-creation.md#create-a-prompt-agent-in-discovery-studio) and make sure that you attach the tool as described in step 9.
 
 ## Update an existing tool
 
