@@ -32,6 +32,7 @@ The following list is some general guidance around interchangeable effects:
 
 - `audit`, `deny`, and either `modify` or `append` are often interchangeable.
 - `auditIfNotExists` and `deployIfNotExists` are often interchangeable.
+- `auditAction` and `denyAction` are often interchangeable.
 - `manual` isn't interchangeable.
 - `disabled` is interchangeable with any effect.
 
@@ -46,6 +47,8 @@ Azure Policy's first evaluation is for requests to create or update a resource. 
 - `manual` is evaluated.
 - `auditIfNotExists` is evaluated.
 - `denyAction` is evaluated last.
+
+`auditAction` evaluates the same action requests as `denyAction`, but it doesn't block them. For more information, see [auditAction](./effect-deny-action.md#auditaction).
 
 After the Resource Provider returns a success code on a Resource Manager mode request, `auditIfNotExists` and `deployIfNotExists` evaluate to determine whether more compliance logging or action is required.
 
