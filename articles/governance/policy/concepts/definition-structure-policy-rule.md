@@ -19,7 +19,7 @@ In the `then` block, you define the effect that happens when the `if` conditions
       <condition> | <logical operator>
   },
   "then": {
-    "effect": "deny | audit | modify | denyAction | append | auditIfNotExists | deployIfNotExists | disabled"
+    "effect": "deny | audit | modify | denyAction | auditAction | append | auditIfNotExists | deployIfNotExists | disabled"
   }
 }
 ```
