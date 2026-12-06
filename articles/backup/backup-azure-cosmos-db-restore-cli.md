@@ -46,42 +46,42 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
 
 ::: zone pivot="client-cli"
 
-To restore all databases and containers in the account, use the [az dataprotection backup-instance restore initialize-for-data-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-data-recovery) command.
+    To restore all databases and containers in the account, use the [az dataprotection backup-instance restore initialize-for-data-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-data-recovery) command.
 
-   ```azurecli-interactive
-   targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
+       ```azurecli-interactive
+       targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
 
-   az dataprotection backup-instance restore initialize-for-data-recovery \
-     --datasource-type AzureCosmosDB \
-     --source-datastore VaultStore \
-     --restore-location westus \
-     --target-resource-id $targetCosmosDBAccountId \
-     --recovery-point-id <recoveryPointId> > cosmosdb_restore.json
-   ```    
+       az dataprotection backup-instance restore initialize-for-data-recovery \
+         --datasource-type AzureCosmosDB \
+         --source-datastore VaultStore \
+         --restore-location westus \
+         --target-resource-id $targetCosmosDBAccountId \
+         --recovery-point-id <recoveryPointId> > cosmosdb_restore.json
+       ```    
 
 ::: zone-end
 
 ::: zone pivot="client-powershell"
 
-To restore only selected databases and containers, first create a restore configuration that lists them by using the [az dataprotection backup-instance initialize-restoreconfig](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-initialize-restoreconfig) command. Specify each item as `<database>` to restore a database with all its containers, or as `<database>/<container>` to restore a single container. Then prepare the restore request by using the [az dataprotection backup-instance restore initialize-for-item-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-item-recovery) command, and pass the restore configuration with `--restore-configuration`. 
+    To restore only selected databases and containers, first create a restore configuration that lists them by using the [az dataprotection backup-instance initialize-restoreconfig](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-initialize-restoreconfig) command. Specify each item as `<database>` to restore a database with all its containers, or as `<database>/<container>` to restore a single container. Then prepare the restore request by using the [az dataprotection backup-instance restore initialize-for-item-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-item-recovery) command, and pass the restore configuration with `--restore-configuration`. 
 
-   ```azurecli-interactive
-    targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount" 
+       ```azurecli-interactive
+        targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount" 
 
-    az dataprotection backup-instance initialize-restoreconfig \ 
-    --datasource-type AzureCosmosDB \ 
-    --resource-identifiers db1/container1 db2 > cosmosdb_restore_config.json 
+        az dataprotection backup-instance initialize-restoreconfig \ 
+        --datasource-type AzureCosmosDB \ 
+        --resource-identifiers db1/container1 db2 > cosmosdb_restore_config.json 
 
-    az dataprotection backup-instance restore initialize-for-item-recovery \ 
-    --datasource-type AzureCosmosDB \ 
-    --source-datastore VaultStore \ 
-    --restore-location westus \ 
-    --target-resource-id $targetCosmosDBAccountId \ 
-    --recovery-point-id <recoveryPointId> \ 
-    --restore-configuration cosmosdb_restore_config.json \ 
-    --mi-system-assigned true > cosmosdb_restore.json 
+        az dataprotection backup-instance restore initialize-for-item-recovery \ 
+        --datasource-type AzureCosmosDB \ 
+        --source-datastore VaultStore \ 
+        --restore-location westus \ 
+        --target-resource-id $targetCosmosDBAccountId \ 
+        --recovery-point-id <recoveryPointId> \ 
+        --restore-configuration cosmosdb_restore_config.json \ 
+        --mi-system-assigned true > cosmosdb_restore.json 
 
-In this example, container1 in database db1 and the whole db2 database are restored to the target account.
+    In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account.
 
 ::: zone-end
 
