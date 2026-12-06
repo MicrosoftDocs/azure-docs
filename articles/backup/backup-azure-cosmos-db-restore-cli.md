@@ -43,9 +43,9 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
 
 3. Prepare the restore request, providing the ARM ID of the target Azure Cosmos DB account, and save the output to a JSON file. Select the tab for the type of restore you want. 
 
-# [Full account restore](#tab/full-account-restore)
+    # [Full account restore](#tab/full-account-restore)
 
-    To restore all databases and containers in the account, use the [az dataprotection backup-instance restore initialize-for-data-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-data-recovery) command.
+      To restore all databases and containers in the account, use the [az dataprotection backup-instance restore initialize-for-data-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-data-recovery) command.
 
        ```azurecli-interactive
        targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
