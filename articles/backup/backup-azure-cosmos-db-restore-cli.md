@@ -138,6 +138,7 @@ To trigger restore for an Azure Cosmos DB account to the secondary region, run t
 
     >[!NOTE]
     >The deployment region and the primary write region of the target Azure Cosmos DB account must be same as the secondary region of the Backup vault.
+    >
     >Item-level restore is supported while restoring backups to the secondary region.
 
 4. (Optional) Validate the restore request by using the [az dataprotection backup-instance validate-for-restore](/cli/azure/dataprotection/backup-instance#az-dataprotection-backup-instance-validate-for-restore) command and adding `--use-secondary-region true`.
