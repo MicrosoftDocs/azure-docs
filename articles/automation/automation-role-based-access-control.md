@@ -148,7 +148,7 @@ The following table shows the permissions granted for the role:
 
 ### Automation Runbook Operator
 
-An Automation Runbook Operator role is granted at the Runbook scope. An Automation Runbook Operator can view the runbook's name and properties. This role combined with the **Automation Job Operator** role enables the operator to also create and manage jobs for the runbook. The following table shows the permissions granted for the role:
+An Automation Runbook Operator role is granted at the Runbook scope. An Automation Runbook Operator can view the runbook's name and properties. The following table shows the permissions granted for the role:
 
 |**Actions**  |**Description**  |
 |---------|---------|
