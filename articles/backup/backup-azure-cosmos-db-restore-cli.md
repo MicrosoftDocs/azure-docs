@@ -78,6 +78,7 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
         --recovery-point-id <recoveryPointId> \ 
         --restore-configuration cosmosdb_restore_config.json \ 
         --mi-system-assigned true > cosmosdb_restore.json 
+      ```  
 
     In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account.
 
