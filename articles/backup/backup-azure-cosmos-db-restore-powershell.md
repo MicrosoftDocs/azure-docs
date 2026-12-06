@@ -48,37 +48,37 @@ To trigger restore for the Azure Cosmos DB account, run the following cmdlets:
 
 3. Prepare the restore request using the [Initialize-AzDataProtectionRestoreRequest](/powershell/module/az.dataprotection/initialize-azdataprotectionrestorerequest) cmdlet. Provide the ARM ID of the target Azure Cosmos DB account. Select the tab for the type of restore you want. 
 
-# [Full account restore](#tab/full-account-restore)
+    # [Full account restore](#tab/full-account-restore)
 
-   To restore all databases and containers in the account, run the following cmdlets: 
+      To restore all databases and containers in the account, run the following cmdlets: 
 
-   ```azurepowershell-interactive
-   $targetCosmosDBAccountId = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
+       ```azurepowershell-interactive
+       $targetCosmosDBAccountId = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
 
-   $restoreRequest = Initialize-AzDataProtectionRestoreRequest -DatasourceType AzureCosmosDB -SourceDataStore VaultStore -RestoreLocation $TestBkpVault.Location -RestoreType AlternateLocation -RecoveryPoint $rp[0].Property.RecoveryPointId -TargetResourceId $targetCosmosDBAccountId
-   ```
+       $restoreRequest = Initialize-AzDataProtectionRestoreRequest -DatasourceType AzureCosmosDB -SourceDataStore VaultStore -RestoreLocation $TestBkpVault.Location -RestoreType AlternateLocation -RecoveryPoint $rp[0].Property.RecoveryPointId -TargetResourceId $targetCosmosDBAccountId
+       ```
 
-# [Item-level restore](#tab/item-level-restore)
+    # [Item-level restore](#tab/item-level-restore)
 
-    To restore only selected databases and containers, first create a restore configuration that lists them by using the [New-AzDataProtectionRestoreConfigurationClientObject](/powershell/module/az.dataprotection/new-azdataprotectionrestoreconfigurationclientobject) cmdlet. Specify each item as `<database>` to restore a database with all its containers, or as `<database>/<container>` to restore a single container. Then prepare the restore request and add the `-ItemLevelRecovery` and `-RestoreConfiguration` parameters.
+      To restore only selected databases and containers, first create a restore configuration that lists them by using the [New-AzDataProtectionRestoreConfigurationClientObject](/powershell/module/az.dataprotection/new-azdataprotectionrestoreconfigurationclientobject) cmdlet. Specify each item as `<database>` to restore a database with all its containers, or as `<database>/<container>` to restore a single container. Then prepare the restore request and add the `-ItemLevelRecovery` and `-RestoreConfiguration` parameters.
 
-   ```azurepowershell-interactive
-    $targetCosmosDBAccountId = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount" 
+       ```azurepowershell-interactive
+        $targetCosmosDBAccountId = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount" 
 
-    $restoreConfig = New-AzDataProtectionRestoreConfigurationClientObject -DatasourceType AzureCosmosDB -ResourceIdentifier @("db1/container1", "db2") 
+        $restoreConfig = New-AzDataProtectionRestoreConfigurationClientObject -DatasourceType AzureCosmosDB -ResourceIdentifier @("db1/container1", "db2") 
 
-    $restoreRequest = Initialize-AzDataProtectionRestoreRequest ` 
-    -DatasourceType AzureCosmosDB ` 
-    -SourceDataStore VaultStore ` 
-    -RestoreLocation $TestBkpVault.Location ` 
-    -RestoreType AlternateLocation ` 
-    -RecoveryPoint $rp[0].Property.RecoveryPointId ` 
-    -TargetResourceId $targetCosmosDBAccountId ` 
-    -ItemLevelRecovery ` 
-    -RestoreConfiguration $restoreConfig 
-   ```
+        $restoreRequest = Initialize-AzDataProtectionRestoreRequest ` 
+        -DatasourceType AzureCosmosDB ` 
+        -SourceDataStore VaultStore ` 
+        -RestoreLocation $TestBkpVault.Location ` 
+        -RestoreType AlternateLocation ` 
+        -RecoveryPoint $rp[0].Property.RecoveryPointId ` 
+        -TargetResourceId $targetCosmosDBAccountId ` 
+        -ItemLevelRecovery ` 
+        -RestoreConfiguration $restoreConfig 
+       ```
 
-    In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account. 
+      In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account. 
 
 ---
 
