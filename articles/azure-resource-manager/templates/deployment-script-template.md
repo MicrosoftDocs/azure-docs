@@ -31,19 +31,7 @@ The benefits of deployment script:
 - Allow passing command-line arguments to the script.
 - Can specify script outputs and pass them back to the deployment.
 
-The deployment script resource is only available in the regions where Azure Container Instance is available. See [Resource availability for Azure Container Instances in Azure regions](/azure/container-instances/container-instances-region-availability).
-
-The following table summarizes the capabilities of the `Microsoft.Resources/deploymentScripts` resource:
-
-| Capability | Details |
-| ---------- | ------- |
-| Script language (`kind`) | `AzurePowerShell` (Azure PowerShell) or `AzureCLI` (Azure CLI with Bash). Scripts run on Linux. |
-| Where the script runs | In a new Azure Container Instance that the script service creates for each run. |
-| Identity (`identity`) | Optional for API version 2020-10-01 or later. Specify a user-assigned managed identity when the script needs to access Azure resources. System-assigned managed identities aren't supported. See [Identity](#identity). |
-| Networking | Public networking by default. Private networking is supported with API version 2023-08-01 or later by setting `containerSettings.subnetIds`. See [Access private virtual network](#access-private-virtual-network). |
-| Storage account (`storageAccountSettings`) | The script service creates a storage account automatically, or you can specify an existing storage account. See [Use existing storage account](#use-existing-storage-account). |
-| Cleanup (`cleanupPreference`, `retentionInterval`) | `cleanupPreference` is `Always` (default), `OnSuccess`, or `OnExpiration`. `retentionInterval` is required and sets how long the deployment script resource is kept after the script reaches a terminal state. See [Clean up deployment script resources](#clean-up-deployment-script-resources). |
-| Maximum run time (`timeout`) | ISO 8601 duration. The default value is `P1D` (one day). |
+The deployment script resource is only available in the regions where Azure Container Instance is available. See [Resource availability for Azure Container Instances in Azure regions](/azure/container-instances/container-instances-region-availability). By default, deployment scripts use public networking. With API version 2023-08-01 or later, you can also run them in a private virtual network. See [Access private virtual network](#access-private-virtual-network).
 
 
 The deployment script service creates two supporting resources - a storage account and a container instance - to run and troubleshoot scripts. The names of these resources are generated using a deterministic hash of the deployment script's resource ID, with the suffix azscripts appended (for example, *jgczqtxom5oreazscripts*). As a result, repeated executions of the same deployment script may reuse the same storage account.
