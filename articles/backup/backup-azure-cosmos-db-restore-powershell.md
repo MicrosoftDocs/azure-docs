@@ -80,7 +80,7 @@ To trigger restore for the Azure Cosmos DB account, run the following cmdlets:
 
       In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account. 
 
----
+   ---
 
 4. (Optional) Validate the restore request before triggering it, using the [Test-AzDataProtectionBackupInstanceRestore](/powershell/module/az.dataprotection/test-azdataprotectionbackupinstancerestore) cmdlet.
 
