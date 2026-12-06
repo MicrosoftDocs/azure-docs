@@ -83,7 +83,7 @@ Compared to the Dedicated offering, the Premium tier provides the following bene
 When compared to the Dedicated tier, the Premium tier is often a more cost-effective option for event streaming workloads up to 160 MB/sec (per namespace), especially with changing loads throughout the day or week.
 
 > [!NOTE]
-> For the extra robustness gained by availability zone support, the minimal deployment scale for the Dedicated tier is eight capacity units (CUs). You have availability zone support in the Premium tier from the first PU in all availability zone regions.
+> For the extra robustness gained by availability zone support, the minimal deployment scale for the Dedicated tier is three capacity units (CUs). You have availability zone support in the Premium tier from the first PU in all availability zone regions.
 
 ## Pricing
 
