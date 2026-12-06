@@ -80,6 +80,8 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
 
     In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account.
 
+---
+
 4. (Optional) Validate the restore request by using the [az dataprotection backup-instance validate-for-restore](/cli/azure/dataprotection/backup-instance#az-dataprotection-backup-instance-validate-for-restore) command.
 
    ```azurecli-interactive
