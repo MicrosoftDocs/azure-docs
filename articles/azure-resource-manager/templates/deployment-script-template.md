@@ -5,7 +5,7 @@ ms.custom:
   - devx-track-arm-template
   - build-2025
 ms.topic: article
-ms.date: 08/18/2026
+ms.date: 12/06/2026
 ---
 
 # Use deployment scripts in Azure Resource Manager templates
@@ -31,7 +31,19 @@ The benefits of deployment script:
 - Allow passing command-line arguments to the script.
 - Can specify script outputs and pass them back to the deployment.
 
-The deployment script resource is only available in the regions where Azure Container Instance is available. See [Resource availability for Azure Container Instances in Azure regions](/azure/container-instances/container-instances-region-availability). Currently, deployment script only uses public networking.
+The deployment script resource is only available in the regions where Azure Container Instance is available. See [Resource availability for Azure Container Instances in Azure regions](/azure/container-instances/container-instances-region-availability).
+
+The following table summarizes the capabilities of the `Microsoft.Resources/deploymentScripts` resource:
+
+| Capability | Details |
+| ---------- | ------- |
+| Script language (`kind`) | `AzurePowerShell` (Azure PowerShell) or `AzureCLI` (Azure CLI with Bash). Scripts run on Linux. |
+| Where the script runs | In a new Azure Container Instance that the script service creates for each run. You can't use an existing container instance. |
+| Identity (`identity`) | Optional for API version 2020-10-01 or later. Specify a user-assigned managed identity when the script needs to access Azure resources. System-assigned managed identities aren't supported. See [Identity](#identity). |
+| Networking | Public networking by default. Private networking is supported with API version 2023-08-01 or later by setting `containerSettings.subnetIds`. See [Access private virtual network](#access-private-virtual-network). |
+| Storage account (`storageAccountSettings`) | The script service creates a storage account automatically, or you can specify an existing storage account. See [Use existing storage account](#use-existing-storage-account). |
+| Cleanup (`cleanupPreference`, `retentionInterval`) | `cleanupPreference` is `Always` (default), `OnSuccess`, or `OnExpiration`. `retentionInterval` is required and sets how long the deployment script resource is kept after the script reaches a terminal state. See [Clean up deployment script resources](#clean-up-deployment-script-resources). |
+| Maximum run time (`timeout`) | ISO 8601 duration. The default value is `P1D` (one day). |
 
 
 The deployment script service creates two supporting resources - a storage account and a container instance - to run and troubleshoot scripts. The names of these resources are generated using a deterministic hash of the deployment script's resource ID, with the suffix azscripts appended (for example, *jgczqtxom5oreazscripts*). As a result, repeated executions of the same deployment script may reuse the same storage account.
@@ -475,7 +487,7 @@ A storage account and a container instance are needed for script execution and t
 
     These combinations support file shares. For more information, see [Create an Azure file share](../../storage/files/storage-how-to-create-file-share.md) and [Types of storage accounts](../../storage/common/storage-account-overview.md).
 
-- Storage account firewall rules aren't supported yet. For more information, see [Configure Azure Storage firewalls and virtual networks](../../storage/common/storage-network-security.md).
+- If the storage account restricts network access with firewall rules, you must run the deployment script in a virtual network that the storage account allows. For more information, see [Access private virtual network](#access-private-virtual-network) and [Configure Azure Storage firewalls and virtual networks](../../storage/common/storage-network-security.md).
 - Deployment principal must have permissions to manage the storage account, which includes read, create, delete file shares.
 - The `allowSharedKeyAccess` property of the storage account must be set to `true`. The only way to mount a storage account in Azure Container Instance(ACI) is via an access key.
 
@@ -843,8 +855,9 @@ The identity that your deployment script uses needs to be authorized to work wit
 
 ## Access private virtual network
 
-With Microsoft.Resources/deploymentScripts version 2023-08-01, you can run deployment scripts in private networks with some additional configurations.
+With Microsoft.Resources/deploymentScripts version 2023-08-01 or later, you can run deployment scripts in private networks with some additional configurations. This section shows how to allow the container instance to reach the storage account through a service endpoint. To reach the storage account through a private endpoint instead, see [Run Bicep deployment script privately over a private endpoint](../bicep/deployment-script-vnet-private-endpoint.md).
 
+- Create a subnet with a `Microsoft.ContainerInstance/containerGroups` delegation and a `Microsoft.Storage` service endpoint, and specify the subnet ID in the `containerSettings.subnetIds` property of the deployment script.
 - Create a user-assigned managed identity, and specify it in the `identity` property. To assign the identity, see [Identity](#identity).
 - Create a storage account with [`allowSharedKeyAccess`](/azure/templates/microsoft.storage/storageaccounts) set to `true` , and specify the deployment script to use the existing storage account. To specify an existing storage account, see [Use existing storage account](#use-existing-storage-account). Some additional configuration is required for the storage account.
 
