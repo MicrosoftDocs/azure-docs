@@ -47,16 +47,16 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
 
       To restore all databases and containers in the account, use the [az dataprotection backup-instance restore initialize-for-data-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-data-recovery) command.
 
-       ```azurecli-interactive
-       targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
+      ```azurecli-interactive
+      targetCosmosDBAccountId="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/targetcosmosrg/providers/Microsoft.DocumentDB/databaseAccounts/targetcosmosaccount"
 
-       az dataprotection backup-instance restore initialize-for-data-recovery \
-         --datasource-type AzureCosmosDB \
-         --source-datastore VaultStore \
-         --restore-location westus \
-         --target-resource-id $targetCosmosDBAccountId \
-         --recovery-point-id <recoveryPointId> > cosmosdb_restore.json
-       ```    
+      az dataprotection backup-instance restore initialize-for-data-recovery \
+        --datasource-type AzureCosmosDB \
+        --source-datastore VaultStore \
+        --restore-location westus \
+        --target-resource-id $targetCosmosDBAccountId \
+        --recovery-point-id <recoveryPointId> > cosmosdb_restore.json
+      ```    
 
     # [Item-level restore](#tab/item-level-restore)
 
