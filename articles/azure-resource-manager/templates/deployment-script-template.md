@@ -38,7 +38,7 @@ The following table summarizes the capabilities of the `Microsoft.Resources/depl
 | Capability | Details |
 | ---------- | ------- |
 | Script language (`kind`) | `AzurePowerShell` (Azure PowerShell) or `AzureCLI` (Azure CLI with Bash). Scripts run on Linux. |
-| Where the script runs | In a new Azure Container Instance that the script service creates for each run. You can't use an existing container instance. |
+| Where the script runs | In a new Azure Container Instance that the script service creates for each run. |
 | Identity (`identity`) | Optional for API version 2020-10-01 or later. Specify a user-assigned managed identity when the script needs to access Azure resources. System-assigned managed identities aren't supported. See [Identity](#identity). |
 | Networking | Public networking by default. Private networking is supported with API version 2023-08-01 or later by setting `containerSettings.subnetIds`. See [Access private virtual network](#access-private-virtual-network). |
 | Storage account (`storageAccountSettings`) | The script service creates a storage account automatically, or you can specify an existing storage account. See [Use existing storage account](#use-existing-storage-account). |
