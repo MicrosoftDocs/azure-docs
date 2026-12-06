@@ -6,7 +6,6 @@ ms.date: 12/06/2026
 ms.service: azure-backup
 ms.custom: devx-track-azurecli, ignite-2026
 author: AbhishekMallick-MS
-zone_pivot_groups: backup-client-portal-powershell-cli
 ms.author: v-mallicka
 # Customer intent: As a database administrator, I want to restore an Azure Cosmos DB using Azure CLI, so that I can recover data from backups to a specified storage account safely and efficiently.
 ---
@@ -44,7 +43,7 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
 
 3. Prepare the restore request, providing the ARM ID of the target Azure Cosmos DB account, and save the output to a JSON file. Select the tab for the type of restore you want. 
 
-::: zone pivot="client-cli"
+# [Full account restore](#tab/full-account-restore)
 
     To restore all databases and containers in the account, use the [az dataprotection backup-instance restore initialize-for-data-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-data-recovery) command.
 
@@ -59,9 +58,7 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
          --recovery-point-id <recoveryPointId> > cosmosdb_restore.json
        ```    
 
-::: zone-end
-
-::: zone pivot="client-powershell"
+# [Item-level restore](#tab/item-level-restore)
 
     To restore only selected databases and containers, first create a restore configuration that lists them by using the [az dataprotection backup-instance initialize-restoreconfig](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-initialize-restoreconfig) command. Specify each item as `<database>` to restore a database with all its containers, or as `<database>/<container>` to restore a single container. Then prepare the restore request by using the [az dataprotection backup-instance restore initialize-for-item-recovery](/cli/azure/dataprotection/backup-instance/restore#az-dataprotection-backup-instance-restore-initialize-for-item-recovery) command, and pass the restore configuration with `--restore-configuration`. 
 
@@ -82,8 +79,6 @@ To trigger restore for an Azure Cosmos DB account, run the following commands:
         --mi-system-assigned true > cosmosdb_restore.json 
 
     In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account.
-
-::: zone-end
 
 4. (Optional) Validate the restore request by using the [az dataprotection backup-instance validate-for-restore](/cli/azure/dataprotection/backup-instance#az-dataprotection-backup-instance-validate-for-restore) command.
 

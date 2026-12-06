@@ -6,7 +6,6 @@ ms.date: 12/06/2026
 ms.service: azure-backup
 ms.custom: devx-track-azurepowershell, ignite-2026
 author: AbhishekMallick-MS
-zone_pivot_groups: backup-client-portal-powershell-cli
 ms.author: v-mallicka
 # Customer intent: As a database administrator, I want to restore an Azure Cosmos DB using PowerShell, so that I can recover data from backup while adhering to necessary permissions and configurations.
 ---
@@ -49,7 +48,7 @@ To trigger restore for the Azure Cosmos DB account, run the following cmdlets:
 
 3. Prepare the restore request using the [Initialize-AzDataProtectionRestoreRequest](/powershell/module/az.dataprotection/initialize-azdataprotectionrestorerequest) cmdlet. Provide the ARM ID of the target Azure Cosmos DB account. Select the tab for the type of restore you want. 
 
-::: zone pivot="client-cli"
+# [Full account restore](#tab/full-account-restore)
 
    To restore all databases and containers in the account, run the following cmdlets: 
 
@@ -59,9 +58,7 @@ To trigger restore for the Azure Cosmos DB account, run the following cmdlets:
    $restoreRequest = Initialize-AzDataProtectionRestoreRequest -DatasourceType AzureCosmosDB -SourceDataStore VaultStore -RestoreLocation $TestBkpVault.Location -RestoreType AlternateLocation -RecoveryPoint $rp[0].Property.RecoveryPointId -TargetResourceId $targetCosmosDBAccountId
    ```
 
-::: zone-end
-
-::: zone pivot="client-powershell"
+# [Item-level restore](#tab/item-level-restore)
 
     To restore only selected databases and containers, first create a restore configuration that lists them by using the [New-AzDataProtectionRestoreConfigurationClientObject]((/powershell/module/az.dataprotection/new-azdataprotectionrestoreconfigurationclientobject) cmdlet. Specify each item as `<database>` to restore a database with all its containers, or as `<database>/<container>` to restore a single container. Then prepare the restore request and add the `-ItemLevelRecovery` and `-RestoreConfiguration` parameters.
 
@@ -82,8 +79,6 @@ To trigger restore for the Azure Cosmos DB account, run the following cmdlets:
    ```
 
     In this example, `container1` in database `db1` and the whole `db2` database are restored to the target account. 
-
-::: zone-end
 
 4. (Optional) Validate the restore request before triggering it, using the [Test-AzDataProtectionBackupInstanceRestore](/powershell/module/az.dataprotection/test-azdataprotectionbackupinstancerestore) cmdlet.
 
