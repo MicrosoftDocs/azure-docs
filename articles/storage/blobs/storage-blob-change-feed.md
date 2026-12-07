@@ -651,6 +651,7 @@ The following example shows a change event record in JSON format that uses event
 ```
 
 - <a id="conditions"></a>If event publishing remains blocked for over six months due to customer configuration errors (such as `KeyVaultNotFound` or authentication failures), the events are automatically deleted and garbage‑collected.
+- After you disable Change Feed, the service may run a few background operations for some time afterward to finalize and clean up. These operations include List Blobs calls on the `$blobchangefeed` container. You aren't billed for them.
 
 ## Conditions and known issues
 
