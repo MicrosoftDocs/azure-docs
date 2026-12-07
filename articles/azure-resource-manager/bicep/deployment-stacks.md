@@ -235,6 +235,9 @@ To update a deployment stack, which might involve adding or deleting a managed r
 
 The infrastructure-as-code design pattern gives you full control over the list of managed resources.
 
+> [!TIP]
+> Before you update a stack, preview the changes by using the what-if operation. What-if shows you which resources are created or modified, and which resources are detached or deleted based on the `actionOnUnmanage` setting. For more information, see [Preview deployment stack changes with what-if](./deployment-stacks-what-if.md).
+
 ### Use the Set command
 
 To update a deployment stack at the resource group scope:
