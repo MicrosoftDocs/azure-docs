@@ -172,6 +172,54 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
   1. Select **Browse**, then open the `.cloudconsole` directory.
   1. Locate your Cloud Shell disk image, named `acc_<user>.img`. If the
      directory contains multiple images, confirm which image belongs to you before proceeding.
+  1. Optional: Recover files from the image before deleting it.
+
+     <details>
+     <summary>Recover files from the Cloud Shell disk image</summary>
+
+     Any files in the `$HOME` directory but outside of `clouddrive` will be lost when deleting
+     the `.img` file. To preserve them, follow these steps:
+
+     1. Download the `.img` file from the Azure portal to an Ubuntu/Debian environment, including
+        a VM or WSL.
+     1. Run the following commands to install the recovery tools, set the image path, and create
+        a recovery directory:
+
+        ```bash
+        sudo apt-get install e2fsprogs
+
+        # Set the absolute path to your downloaded image.
+        # WSL example: /mnt/c/Users/<windows-user>/Downloads/acc_user.img
+        image='/absolute/path/to/acc_user.img'
+        recovery=$(mktemp -d "$HOME/cloudshell-recovery.XXXXXX")
+        ```
+
+     1. Repair the downloaded image. Review each prompt; stop if errors remain uncorrected.
+        Alternatively, use `-y` to accept all repairs automatically.
+
+        ```bash
+        /usr/sbin/e2fsck -f "$image"
+        ```
+
+     1. Extract all recoverable files and assign them to your local user:
+
+        ```bash
+        mkdir "$recovery/files"
+        (
+            cd "$recovery/files" &&
+            sudo /usr/sbin/debugfs -R 'rdump / .' "$image"
+        )
+        sudo chown -R "$(id -u):$(id -g)" "$recovery/files"
+
+        printf 'Recovered files: %s/files\n' "$recovery"
+        ```
+
+     1. Use [Azure Storage Explorer](https://azure.microsoft.com/products/storage/storage-explorer/)
+        to upload the recovered files to a `recovered-home` folder in your Cloud Shell file share.
+        These will now appear in your `clouddrive` directory in your Cloud Shell sessions.
+
+     </details>
+
   1. Select only your `.img` file, select **Delete**, and confirm the deletion.
   1. Open Cloud Shell. From the toolbar, select **Settings** > **Reset user settings**,
      then select **Reset** to confirm.
