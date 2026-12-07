@@ -584,13 +584,23 @@ The preceding sections show code snippets, not a complete class library. Before 
 
 The DLL is an individual connector assembly, not an extension bundle. The NuGet package lists its package dependencies; it doesn't necessarily contain those dependencies. If your connector references other projects, package them separately and make their packages available to NuGet. When you change and rebuild the connector, increment the package version so that NuGet doesn't reuse a cached package with the same version. For more information, review [Create a NuGet package with the dotnet CLI](/nuget/create-packages/creating-a-package-dotnet-cli).
 
+### Host your NuGet package
+
+For local development, you can use the directory containing the **.nupkg** file as a NuGet source, as shown in the next section. To share the connector with your team or restore it in a build pipeline, publish the package to a NuGet feed. Options include:
+
+* **Azure Artifacts**: Host the package in an Azure DevOps feed. For setup and publishing instructions, see [Publish NuGet packages with Azure Artifacts](/azure/devops/artifacts/nuget/publish).
+* **GitHub Packages**: Host the package in GitHub's NuGet registry. GitHub Actions artifacts aren't a NuGet feed. For publishing, authentication, and restore instructions, see [Working with the NuGet registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry).
+* **NuGet.org**: Publish the package publicly if you intend to make the connector available to everyone. For more information, see [Publish NuGet packages](/nuget/nuget-org/publish-a-package).
+
+For a hosted feed, use its NuGet source URL instead of the local directory in the following installation steps. Configure authentication for developers and any build pipelines that restore the package by following the feed provider's guidance. Don't commit credentials or access tokens to source control.
+
 ## Install your connector
 
 Add the connector's NuGet package to your Standard logic app project. The Azure Functions host also needs extension metadata that identifies the startup class and access to the connector DLL. For local development, this metadata can be in the workflow extension bundle's **extensions.json** file.
 
 1. In Visual Studio Code, create a Standard logic app project.
 
-   By default, Visual Studio Code creates an extension bundle-based (Node.js) project. To use your own built-in connector, you need a NuGet package-based (.NET) project, so [convert your project to a NuGet package-based project](create-standard-workflows-visual-studio-code.md#convert-project-nuget).
+   By default, Visual Studio Code creates an extension bundle-based (Node.js) project. To use your own built-in connector, you need a NuGet package-based (.NET) project. For conversion steps, see [Convert your project to NuGet package-based (.NET)](create-standard-workflows-visual-studio-code.md#convert-project-nuget).
 
    > [!IMPORTANT]
    >
