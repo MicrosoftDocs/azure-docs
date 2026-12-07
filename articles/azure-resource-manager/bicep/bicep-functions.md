@@ -2,7 +2,7 @@
 title: Bicep functions overview
 description: Learn about the functions that can be used in a Bicep file to retrieve values, work with strings and numerics, and retrieve deployment information.
 ms.topic: reference
-ms.date: 10/26/2026
+ms.date: 12/06/2026
 ms.custom:
   - devx-track-bicep
   - build-2025
@@ -16,7 +16,7 @@ Most functions work the same when deployed to a resource group, subscription, ma
 
 ## Namespaces for functions
 
-All Bicep functions are contained within two namespaces - `az` and `sys`. Typically, you don't need to specify the namespace when you use the function. You specify the namespace only when the function name is the same as another item you've defined in the Bicep file. For example, if you create a parameter named `range`, you need to differentiate the `range` function by adding the `sys` namespace.
+Bicep imports two namespaces by default: `az` and `sys`. The functions in this article are in these namespaces unless noted otherwise. Typically, you don't need to specify the namespace when you use the function. You specify the namespace only when the function name is the same as another item you've defined in the Bicep file. For example, if you create a parameter named `range`, you need to differentiate the `range` function by adding the `sys` namespace.
 
 ```bicep
 // Parameter contains the same name as a function
@@ -87,6 +87,7 @@ The following functions are available for getting values related to the deployme
 
 The following functions are available for loading the content from external files into your Bicep file. All of these functions are in the `sys` namespace:
 
+* [loadDirectoryFileInfo](bicep-functions-files.md#loaddirectoryfileinfo)
 * [loadFileAsBase64](bicep-functions-files.md#loadfileasbase64)
 * [loadJsonContent](bicep-functions-files.md#loadjsoncontent)
 * [loadYamlContent](bicep-functions-files.md#loadyamlcontent)
@@ -140,15 +141,15 @@ The following functions are available for working with objects. All of these fun
 
 ## Parameters file functions
 
-The following functions are available to be used in Bicep parameters files. All of these functions are in the `sys` namespace:
+The following functions are available to be used in Bicep parameters files. `getSecret` is in the `az` namespace. The other functions are in the `sys` namespace:
 
 * [externalInput](./bicep-functions-parameters-file.md#externalinput)
-* [getSecret](./bicep-functions-parameters-file.md)
-* [readEnvironmentVariable](./bicep-functions-parameters-file.md)
+* [getSecret](./bicep-functions-parameters-file.md#getsecret)
+* [readEnvironmentVariable](./bicep-functions-parameters-file.md#readenvironmentvariable)
 
 ## Resource functions
 
-The following functions are available for getting resource values. Most of these functions are in the `az` namespace. `exist` and `existingResource` are in the [`this`](./bicep-functions-resource.md#the-this-namespace) namespace. The `list` and `getSecret` functions don't have namespace qualifiers since they're named directly in the resource type:
+The following functions are available for getting resource values. Most of these functions are in the `az` namespace. `exists` and `existingResource` are in the [`this`](./bicep-functions-resource.md#the-this-namespace) namespace. The `list*` and `getSecret` functions in this list don't take a namespace qualifier because you call them on a resource symbol, such as `stg.listKeys()` or `kv.getSecret('name')`:
 
 * [exists](./bicep-functions-resource.md#exists)
 * [existingResource](./bicep-functions-resource.md#existingresource)
