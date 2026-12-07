@@ -192,14 +192,193 @@ The metadata properties describe how the designer identifies, displays, and conf
 
 #### GetOperations()
 
-The designer requires the following method to get the operations implemented by your service. This operations list is based on Swagger schema.
+The designer calls **GetOperations()** to retrieve the operations that the connector provides. In this example, the connector has one trigger operation, `receiveDocument`. The provider's constructor creates two collections: one with the operation's basic metadata and another with its operation manifest.
+
+The following code belongs in the same service operation provider class as **GetService()**. The helper methods and collections are specific to this example, not interface requirements:
 
 ```csharp
+private readonly List<ServiceOperation> serviceOperationsList;
+private readonly InsensitiveDictionary<ServiceOperation> apiOperationsList;
+
+public CosmosDBServiceOperationProvider()
+{
+   this.serviceOperationsList = new List<ServiceOperation>();
+   this.apiOperationsList = new InsensitiveDictionary<ServiceOperation>();
+
+   this.apiOperationsList.AddRange(new InsensitiveDictionary<ServiceOperation>
+   {
+      { "receiveDocument", this.GetReceiveDocumentServiceOperation() },
+   });
+
+   this.serviceOperationsList.AddRange(new List<ServiceOperation>
+   {
+      { this.GetReceiveDocumentServiceOperation().CloneWithManifest(this.GetServiceOperationManifest()) },
+   });
+}
+
 public IEnumerable<ServiceOperation> GetOperations(bool expandManifest)
 {
-   return expandManifest ? serviceOperationsList : GetApiOperations();
+   return expandManifest ? this.serviceOperationsList : this.GetApiOperations();
+}
+
+private IEnumerable<ServiceOperation> GetApiOperations()
+{
+   return this.apiOperationsList.Values;
+}
+
+private ServiceOperation GetReceiveDocumentServiceOperation()
+{
+   return new ServiceOperation
+   {
+      Name = "receiveDocument",
+      Id = "receiveDocument",
+      Type = "receiveDocument",
+      Properties = new ServiceOperationProperties
+      {
+         Api = this.GetServiceOperationApi().GetFlattenedApi(),
+         Summary = "Receive document",
+         Description = "Receive document from Azure Cosmos DB",
+         Visibility = Visibility.Important,
+         OperationType = OperationType.ServiceProvider,
+         BrandColor = "#0078D4", // Blue
+         IconUri = new Uri("https://raw.githubusercontent.com/Azure/logicapps-connector-extensions/CosmosDB/src/CosmosDB/icon.png"),
+         Trigger = TriggerType.Batch,
+      },
+   };
 }
 ```
+
+The example uses these parts to describe and return the operation:
+
+* **apiOperationsList** stores the basic operation metadata by operation ID. **GetApiOperations()** returns the values in this collection.
+* **serviceOperationsList** stores a copy of the operation with its manifest attached by **CloneWithManifest()**.
+* **expandManifest** determines which collection **GetOperations()** returns: the manifest-expanded list when `true`, or the basic operations when `false`.
+* **GetReceiveDocumentServiceOperation()** creates the trigger's metadata. **Name**, **Id**, and **Type** identify the operation; **Summary** and **Description** describe it in the designer.
+* **Api** links the operation to the connector that owns it. Each operation carries a reference to its parent connector's metadata, such as the connector's name, ID, display name, icon, and connection parameters. The designer uses this information to show the operation under the correct connector and to determine which connection the operation needs. Because this metadata is the same metadata that **GetService()** returns, the example reuses **GetServiceOperationApi()** instead of defining it again, which keeps the connector and its operations consistent.
+* **OperationType** identifies the operation as a service provider operation. **Visibility**, **BrandColor**, and **IconUri** describe its presentation in the designer. **Trigger** identifies it as a batch trigger.
+
+The example's **GetServiceOperationManifest()** helper defines the trigger's connection reference, settings, and input and output schemas:
+
+```csharp
+private ServiceOperationManifest GetServiceOperationManifest()
+{
+   return new ServiceOperationManifest
+   {
+      ConnectionReference = new ConnectionReferenceFormat
+      {
+         ReferenceKeyFormat = ConnectionReferenceKeyFormat.ServiceProvider,
+      },
+      Settings = new OperationManifestSettings
+      {
+         SecureData = new OperationManifestSettingWithOptions<SecureDataOptions>(),
+         TrackedProperties = new OperationManifestSetting
+         {
+            Scopes = new OperationScope[] { OperationScope.Trigger },
+         },
+      },
+      InputsLocation = new InputsLocation[]
+      {
+         InputsLocation.Inputs,
+         InputsLocation.Parameters,
+      },
+      Outputs = new SwaggerSchema
+      {
+         Type = SwaggerSchemaType.Object,
+         Properties = new OrdinalDictionary<SwaggerSchema>
+         {
+            {
+               "body", new SwaggerSchema
+               {
+                  Type = SwaggerSchemaType.Array,
+                  Title = "Receive document",
+                  Description = "Receive document from Azure Cosmos DB",
+                  Items = new SwaggerSchema
+                  {
+                     Type = SwaggerSchemaType.Object,
+                     Properties = new OrdinalDictionary<SwaggerSchema>
+                     {
+                        {
+                           "contentData", new SwaggerSchema
+                           {
+                              Type = SwaggerSchemaType.String,
+                              Title = "Content",
+                              Format = "byte",
+                              Description = "content",
+                           }
+                        },
+                        {
+                           "Properties", new SwaggerSchema
+                           {
+                              Type = SwaggerSchemaType.Object,
+                              Title = "documentProperties",
+                              AdditionalProperties = new JObject
+                              {
+                                 { "type", "object" },
+                                 { "properties", new JObject { } },
+                              },
+                              Description = "Document DB data properties",
+                           }
+                        },
+                     },
+                  },
+               }
+            },
+         },
+      },
+      Inputs = new SwaggerSchema
+      {
+         Type = SwaggerSchemaType.Object,
+         Properties = new OrdinalDictionary<SwaggerSchema>
+         {
+            {
+               "databaseName", new SwaggerSchema
+               {
+                  Type = SwaggerSchemaType.String,
+                  Title = "Database name",
+                  Description = "Database name",
+               }
+            },
+            {
+               "collectionName", new SwaggerSchema
+               {
+                  Type = SwaggerSchemaType.String,
+                  Title = "Collection name",
+                  Description = "Collection name",
+               }
+            },
+            {
+               "connectionStringSetting", new SwaggerSchema
+               {
+                  Type = SwaggerSchemaType.String,
+                  Title = "Connection String",
+                  Default = "CosmosDB-connectionString",
+                  Description = "Connection-string",
+               }
+            },
+         },
+         Required = new string[]
+         {
+            "databaseName",
+            "collectionName",
+         },
+      },
+      Connector = this.GetServiceOperationApi(),
+      Trigger = TriggerType.Batch,
+      Recurrence = new RecurrenceSetting
+      {
+         Type = RecurrenceType.None,
+      },
+   };
+}
+```
+
+The manifest includes the following metadata:
+
+* **ConnectionReference** specifies that the operation uses a service provider connection.
+* **Settings** describes secure data and tracked properties for the trigger. **InputsLocation** identifies where the operation's inputs appear.
+* **Inputs** defines the database name, collection name, and connection-string setting. The database and collection names are required.
+* **Outputs** defines an object with a `body` array of documents. The designer uses the schema to offer output properties as dynamic content.
+* **Connector** reuses the service metadata. **Trigger** marks this operation as a batch trigger, and **Recurrence** specifies no recurrence.
 
 #### GetBindingConnectionInformation()
 
@@ -465,7 +644,7 @@ To add the NuGet reference from the previous section, in the extension bundle na
                   },
                   "serviceProviderConfiguration": {
                      "connectionName": "cosmosDb",
-                     "operationId": "whenADocumentIsReceived",
+                     "operationId": "receiveDocument",
                      "serviceProviderId": "/serviceProviders/CosmosDb"
                   },
                   "splitOn": "@triggerOutputs()?['body']",
