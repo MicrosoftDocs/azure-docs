@@ -380,6 +380,10 @@ The manifest includes the following metadata:
 * **Outputs** defines an object with a `body` array of documents. The designer uses the schema to offer output properties as dynamic content.
 * **Connector** reuses the service metadata. **Trigger** marks this operation as a batch trigger, and **Recurrence** specifies no recurrence.
 
+> [!TIP]
+>
+> The **Inputs** and **Outputs** properties use **SwaggerSchema** objects, which follow the OpenAPI (Swagger) schema format. Before you write these schemas in code, create or generate an OpenAPI definition that describes your operation's inputs and outputs. You can then use that definition as a reference for building the corresponding **SwaggerSchema** objects, which makes the schemas easier to design, review, and keep consistent.
+
 #### GetBindingConnectionInformation()
 
 To use the Azure Functions-based trigger type, the following method provides the required connection parameters information to the Azure Functions trigger binding.
