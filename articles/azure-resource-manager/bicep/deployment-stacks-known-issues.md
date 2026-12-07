@@ -3,7 +3,7 @@ title: Known issues for deployment stacks
 description: Learn about the known limitations and known issues for Azure deployment stacks, and the recommended workarounds.
 ms.topic: troubleshooting-known-issue
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep
-ms.date: 11/24/2026
+ms.date: 12/07/2026
 ---
 
 # Known issues for deployment stacks
@@ -48,9 +48,15 @@ along with recommended workarounds when available.
   it's moved. The moved resource is no longer protected by the stack and can be managed outside its
   original boundary. As an interim mitigation, apply a read-only
   [lock](/azure/azure-resource-manager/management/lock-resources) on the resource group to block
-  Move operations. Deployment stack operations continue to work with the read-only lock in place -
-  for example, reading the stack and the stack's deny-delete protection still function. To update
-  the stack, temporarily remove the lock for the duration of the change and reapply it afterward.
+  Move operations. While the read-only lock is on the resource group, the stack's existing deny
+  assignments continue to protect managed resources and you can still read the stack. However,
+  unlike stack deny settings, Azure resource locks apply to all callers, including stack deployments
+  and identities in [excluded principals](./deployment-stacks.md#exclude-principals-from-deny-settings)
+  (`excludedPrincipals`). Redeploying or updating the stack (including a subscription-scoped stack
+  that deploys to that resource group), deleting the stack, or creating a
+  [what-if](./deployment-stacks-what-if.md) result resource in that resource group fails with
+  `ScopeLocked`. Remove the lock before you run what-if, update, or delete the stack, and reapply it
+  afterward.
 - **Deny settings don't apply to child scopes by default.** Deny settings protect the resources
   that a deployment stack manages. By default, they don't apply to child resources, so they don't
   protect a child resource that the stack doesn't manage. For example, if a stack manages a network
