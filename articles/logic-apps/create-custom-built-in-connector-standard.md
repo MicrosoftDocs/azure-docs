@@ -86,7 +86,7 @@ To provide the operations for the sample built-in connector, in the **Microsoft.
 
 ### IServiceOperationsProvider
 
-This interface includes methods that provide the operation manifest and enable your service provider to perform connector-specific tasks or business logic. An operation manifest describes an operation's inputs, outputs, and other metadata that the Logic Apps designer uses to display configuration fields and dynamic content. For more information, review [IServiceOperationsProvider](custom-connector-overview.md#iserviceoperationsprovider).
+This interface includes methods that provide the operation manifest and enable your service provider to perform connector-specific tasks or business logic, such as running actions with the [**InvokeOperation()**](#invokeoperation) method. An operation manifest describes an operation's inputs, outputs, and other metadata that the Logic Apps designer uses to display configuration fields and dynamic content. For more information, review [IServiceOperationsProvider](custom-connector-overview.md#iserviceoperationsprovider).
 
 * [**GetService()**](#getservice)
 
@@ -110,7 +110,7 @@ For more information about these methods and their implementation, review these 
 
 ### IServiceOperationsTriggerProvider
 
-You can add or expose an [Azure Functions trigger or action](../azure-functions/functions-bindings-example.md) as a service provider trigger in your custom built-in connector. To use the Azure Functions-based trigger type and the same Azure Functions binding as the Azure managed connector trigger, implement the following methods to provide the connection information and trigger bindings as required by Azure Functions. For more information, review [IServiceOperationsTriggerProvider](custom-connector-overview.md#iserviceoperationstriggerprovider).
+To expose an [Azure Functions trigger](../azure-functions/functions-bindings-example.md) as a trigger in your custom built-in connector, implement this interface. Your trigger then uses the same Azure Functions binding as the corresponding Azure Functions trigger. Implement the following methods to provide the connection information and trigger bindings that Azure Functions requires. For more information, review [IServiceOperationsTriggerProvider](custom-connector-overview.md#iserviceoperationstriggerprovider).
 
 * The [**GetFunctionTriggerType()**](#getfunctiontriggertype) method is required to return the string that's the same as the **type** parameter in the Azure Functions trigger binding.
 
