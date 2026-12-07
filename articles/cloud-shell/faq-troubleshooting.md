@@ -170,7 +170,7 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
   1. In the [Azure portal][08], open the storage account that Cloud Shell uses.
   1. Under **Data storage**, select **File shares**, then select the file share used by Cloud Shell.
   1. Select **Browse**, then open the `.cloudconsole` directory.
-  1. Locate your Cloud Shell disk image, named `acc_<user>.img`, such as `acc_user.img`. If the
+  1. Locate your Cloud Shell disk image, named `acc_<user>.img`. If the
      directory contains multiple images, confirm which image belongs to you before proceeding.
   1. Select only your `.img` file, select **Delete**, and confirm the deletion. Don't delete the
      `.cloudconsole` directory, the file share, or the storage account.
