@@ -1,6 +1,6 @@
 ---
 description: This article answers common questions and explains how to troubleshoot Cloud Shell issues.
-ms.date: 11/09/2026
+ms.date: 12/07/2026
 ms.topic: troubleshooting
 tags: azure-resource-manager
 ms.custom: has-azure-ad-ps-ref
@@ -151,6 +151,36 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
   - `*.console.azure.com`
   - `*.servicebus.windows.net`
   - `*.servicebus.usgovcloudapi.net` for Azure Government Cloud
+
+### Failed to mount storage - Corrupted Cloud Shell disk image
+
+- **Details**: If Cloud Shell reports a failure to mount storage, the disk image that persists your
+  `$HOME` directory might be corrupted. Use this recovery procedure only if other troubleshooting
+  steps don't resolve the issue, including checking storage permissions, network access, and file
+  share capacity.
+- **Resolution**: Delete only your Cloud Shell disk image from the file share, reset your user
+  settings, then reconnect to Cloud Shell to create a new image.
+
+  > [!WARNING]
+  > Deleting the disk image removes all data persisted in your `$HOME` directory, including SSH
+  > keys, installed tools, and shell configuration. Files stored directly in the file share,
+  > accessible through `clouddrive`, aren't deleted.
+
+  1. End any active Cloud Shell sessions that use the file share.
+  1. In the [Azure portal][08], open the storage account that Cloud Shell uses.
+  1. Under **Data storage**, select **File shares**, then select the file share used by Cloud Shell.
+  1. Select **Browse**, then open the `.cloudconsole` directory.
+  1. Locate your Cloud Shell disk image, named `acc_<user>.img`, such as `acc_user.img`. If the
+     directory contains multiple images, confirm which image belongs to you before proceeding.
+  1. Select only your `.img` file, select **Delete**, and confirm the deletion. Don't delete the
+     `.cloudconsole` directory, the file share, or the storage account.
+  1. Open Cloud Shell. From the toolbar, select **Settings** (gear icon) > **Reset user settings**,
+     then select **Reset** to confirm.
+  1. Reconnect to Cloud Shell. When prompted to attach storage, select the same storage account
+     and file share. Cloud Shell creates a new disk image with a fresh `$HOME` directory.
+
+  For more information about the disk image and file share, see [Persist files in Azure Cloud
+  Shell][09].
 
 ### Failed to request a terminal - Accessing Cloud Shell from a network that uses a private DNS resolver
 
@@ -316,3 +346,5 @@ Use the following steps to delete your user settings.
 [05]: https://code.visualstudio.com/docs/azure/vscodeforweb
 [06]: media/faq-troubleshooting/devtools-small.png
 [07]: media/faq-troubleshooting/devtools-large.png#lightbox
+[08]: https://portal.azure.com/
+[09]: persisting-shell-storage.md#how-cloud-shell-storage-works
