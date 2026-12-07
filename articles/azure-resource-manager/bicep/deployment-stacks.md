@@ -3,7 +3,7 @@ title: Create and deploy Azure deployment stacks in Bicep
 description: Understand how to create deployment stacks in Bicep.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep
-ms.date: 11/24/2026
+ms.date: 12/07/2026
 ---
 
 # Create and deploy Azure deployment stacks in Bicep
@@ -565,7 +565,10 @@ This feature isn't implemented at this time.
 
 ## View managed resources in deployment stack
 
-The deployment stack service doesn't yet have an Azure portal graphical user interface (GUI). To view the managed resources inside a deployment stack, use the following Azure PowerShell/Azure CLI commands:
+To view the managed resources in a deployment stack, use Azure PowerShell, Azure CLI, or the Azure portal (for resource group and subscription scopes).
+
+> [!NOTE]
+> While a deployment stack is actively deploying, its `resources` list (including **Overview** > **Resources** in the Azure portal) is empty until the deployment finishes, even if the stack already manages resources. The list repopulates when the stack deployment finishes, including when it fails. To monitor individual resource operations while the deployment is running, inspect the underlying `Microsoft.Resources/deployments` resource identified by the stack's `deploymentId` property (for example, by selecting **Deployment** from the stack's left menu in the Azure portal or by listing [deployment operations](../templates/deployment-history.md)). For more information, see [Known issues for deployment stacks](./deployment-stacks-known-issues.md#known-issues).
 
 To view managed resources at the resource group scope:
 
