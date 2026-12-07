@@ -81,9 +81,9 @@ A service principal is the representation of an application in your Microsoft En
     ```json
     {
       "accountEnabled": true,
-      "appId": "f914857f-af79-4a22-8a37-85e772c01b7f",
+      "appId": "00001111-aaaa-2222-bbbb-3333cccc4444",
       "displayName": "Partner Geospatial App",
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "id": "aaaaaaaa-bbbb-cccc-1111-222222222222",
       ...
     }
     ```
@@ -128,11 +128,11 @@ Admin consent authorizes the partner application to use the requested permission
     {
       "value": [
         {
-          "clientId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
           "consentType": "AllPrincipals",
           "id": "abc123def456",
           "principalId": null,
-          "resourceId": "98765432-abcd-ef12-3456-7890abcdef12",
+          "resourceId": "a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1",
           "scope": "User.Read"
         }
       ]
@@ -206,7 +206,7 @@ The service principal for your data or service provider needs the appropriate ro
     ```json
     {
       "id": "/subscriptions/.../providers/Microsoft.Authorization/roleAssignments/...",
-      "principalId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
       "roleDefinitionName": "GeoCatalog Administrator",
       "scope": "/subscriptions/.../resourceGroups/.../providers/Microsoft.Orbital/geoCatalogs/...",
       ...
@@ -258,7 +258,7 @@ The service principal for your data or service provider needs the appropriate ro
     ```json
     {
       "id": "/subscriptions/.../providers/Microsoft.Authorization/roleAssignments/...",
-      "principalId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
       "roleDefinitionName": "GeoCatalog Reader",
       "scope": "/subscriptions/.../resourceGroups/.../providers/Microsoft.Orbital/geoCatalogs/...",
       ...

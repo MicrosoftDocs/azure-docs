@@ -110,7 +110,7 @@ The following sanitized examples show the main response differences:
     "type": "Microsoft.ApiManagement/aigateways",
     "location": "westus2",
     "identity": {
-        "principalId": "99999999-9999-9999-9999-999999999999",
+        "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
         "tenantId": "22222222-2222-2222-2222-222222222222",
         "type": "SystemAssigned"
     },
