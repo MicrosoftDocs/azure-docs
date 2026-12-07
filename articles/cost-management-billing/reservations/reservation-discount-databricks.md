@@ -1,13 +1,13 @@
 ---
 title: How an Azure Databricks pre-purchase discount is applied
 description: Learn how an Azure Databricks pre-purchase discount applies to your usage. You can use Databricks prepurchased units at any time during the purchase term.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # How Azure Databricks pre-purchase discount is applied

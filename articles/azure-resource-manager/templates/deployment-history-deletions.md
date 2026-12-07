@@ -2,35 +2,48 @@
 title: Deployment history deletions
 description: Describes how Azure Resource Manager automatically deletes deployments from the deployment history. Deployments are deleted when the history is close to exceeding the limit of 800.
 ms.topic: article
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ms.custom: devx-track-azurecli, devx-track-arm-template
 ---
 
 # Automatic deletions from deployment history
 
-When you deploy resources to Azure, the deployment details are recorded in the deployment history at the scope where the deployment occurs. Each scope-whether it's a [resource group](./deploy-to-resource-group.md), [subscription](./deploy-to-subscription.md), [management group](./deploy-to-management-group.md), [tenant](./deploy-to-tenant.md)-can store up to **800 deployments** in its history. Once this limit is reached, Azure **automatically deletes the oldest deployments** to make space for new ones. This automatic cleanup process was implemented on **August 6, 2020**.
+When you deploy resources to Azure, the deployment details are recorded in the deployment history at the scope where the deployment occurs. Each scope, whether it's a [resource group](./deploy-to-resource-group.md), [subscription](./deploy-to-subscription.md), [management group](./deploy-to-management-group.md), or [tenant](./deploy-to-tenant.md), can store up to **800 deployments** in its history. The 800 limit is a hard limit: a deployment that would exceed it fails.
+
+To keep you below that limit, Azure Resource Manager **automatically deletes the oldest deployments** from the history before the limit is reached. This automatic cleanup process was implemented on **August 6, 2020**.
 
 > [!NOTE]
-> Deleting a deployment from the history doesn't affect any of the resources that were deployed.
+> Deleting a deployment from the history only removes the deployment record: its template, parameters, outputs, and operation details. It doesn't delete, change, or roll back any of the resources that the deployment created or updated. Because the record is removed, you can no longer view that deployment's details.
 
 ## Overview of automatic deployment history deletions
 
-Deployments are deleted from your history when you exceed 700 deployments. Azure Resource Manager deletes deployments until the history is down to 600. The oldest deployments are always deleted first.
+Two thresholds control the cleanup, and both are below the 800 limit:
+
+| Threshold | What happens |
+| --- | --- |
+| More than **700** deployments | Resource Manager starts deleting deployments from the history, oldest first. |
+| **600** deployments | Resource Manager stops deleting. The cleanup reduces the history to 600 so that there's room for new deployments before the next cleanup. |
+| **800** deployments | Hard limit. A deployment that would exceed it fails with a [deployment quota error](../troubleshooting/deployment-quota-exceeded.md). |
 
 :::image type="content" border="false" source="./media/deployment-history-deletions/deployment-history.png" alt-text="Diagram of deployment history deletion.":::
 
-> [!IMPORTANT]
-> If your scope is already at the 800 limit, your next deployment fails with an error. The automatic deletion process starts immediately. You can try your deployment again after a short wait.
+Deployments, [what-if operations](./deploy-what-if.md), and validation requests trigger the cleanup. The cleanup runs asynchronously, separately from the operation that triggered it, so the history can briefly stay above 700. Your history can reach 800 only if the cleanup can't run or can't keep up. For example:
 
-In addition to deployments, you also trigger deletions when you run the [what-if operation](./deploy-what-if.md) or validate a deployment.
+- The identity that runs the deployment doesn't have permission to delete deployments. See [Permissions required for automatic deletions](#permissions-required-for-automatic-deletions).
+- A `CanNotDelete` lock prevents deletions. See [Handling resource locks](#handling-resource-locks).
+- You [opted out of automatic deletions](#opting-out-of-automatic-deletions).
+- Many deployments run concurrently, and new records are added faster than the cleanup removes old ones.
+
+> [!IMPORTANT]
+> If your scope is already at the 800 limit, your next deployment fails with an error. The failed attempt triggers the automatic deletion process. If the cleanup can run, retry your deployment after a short wait. If it fails again, fix the cause from the preceding list or [delete deployments from the history manually](../troubleshooting/deployment-quota-exceeded.md).
 
 When you give a deployment the same name as one in the history, you reset its place in the history. The deployment moves to the most recent place in the history. You also reset a deployment's place when you [roll back to that deployment](rollback-on-error.md) after an error.
 
 ## Permissions required for automatic deletions
 
-The deletions are requested under the identity of the user who deployed the template. To delete deployments, the user must have access to the **Microsoft.Resources/deployments/delete** action. If the user doesn't have the required permissions, deployments aren't deleted from the history.
+The deletions are requested under the identity that started the deployment: a user, service principal, or managed identity. To delete deployments, that identity must have access to the **Microsoft.Resources/deployments/delete** action at the deployment scope. If the identity doesn't have the required permissions, deployments aren't deleted from the history.
 
-If the current user doesn't have the required permissions, automatic deletion is attempted again during the next deployment.
+Automatic deletion is attempted again during the next deployment, what-if operation, or validation request, so cleanup resumes after an identity with the required permission runs one of these operations.
 
 ## Handling resource locks
 
@@ -44,8 +57,6 @@ To delete a resource group lock, run the following commands:
 $lockId = (Get-AzResourceLock -ResourceGroupName lockedRG).LockId
 Remove-AzResourceLock -LockId $lockId
 ```
-
-To delete a resource group lock, run the following commands:
 
 ### [Azure CLI](#tab/azure-cli)
 

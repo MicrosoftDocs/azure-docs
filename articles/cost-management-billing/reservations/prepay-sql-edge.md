@@ -1,13 +1,13 @@
 ---
 title: Prepay for Azure SQL Edge reservations
 description: Learn how you can prepay for Azure SQL Edge to save money over your pay-as-you-go costs.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # Prepay for Azure SQL Edge reservations

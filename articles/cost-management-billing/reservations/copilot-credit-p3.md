@@ -1,13 +1,13 @@
 ---
 title: Copilot Credit P3
 description: Learn about Copilot Credit P3 in Azure reservations.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 12/02/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # Optimize Copilot Credit costs with a pre-purchase plan

@@ -1,13 +1,13 @@
 ---
 title: Optimize Azure Databricks costs with a prepurchase
 description: Learn how you can prepay for Azure Databricks charges with reserved capacity to save money.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # Optimize Azure Databricks costs with a prepurchase
