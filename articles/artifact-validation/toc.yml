@@ -1,0 +1,40 @@
+- name: Azure Artifact Validation Service documentation
+  href: index.yml
+- name: Azure Artifact Validation Service overview
+  href: overview.md
+- name: Prerequisites
+  href: setup.md
+- name: "Quickstart: Validate a Linux VHD"
+  href: quickstart.md
+- name: Learn the workflow
+  items:
+  - name: How Azure Artifact Validation Service works
+    href: concepts.md
+  - name: Data residency
+    href: data-residency.md
+  - name: VM image publisher lifecycle
+    href: publisher-workflow.md
+- name: Build a REST workflow and choose an SDK
+  items:
+  - name: Build the workflow with REST
+    href: how-to-rest.md
+  - name: Follow the complete REST workflow
+    href: end-to-end-rest.md
+  - name: Choose an SDK
+    href: sdk-overview.md
+- name: API reference
+  items:
+  - name: REST operations and examples
+    href: rest-api-examples.md
+  - name: Resource fields and mutability
+    href: api-fields-reference.md
+  - name: Service behavior and limits
+    href: reference.md
+  - name: SDK documentation and API reference
+    href: sdk-overview.md#sdk-documentation-and-api-reference
+  - name: Azure Resource Manager and Bicep resource reference
+    href: https://learn.microsoft.com/azure/templates/microsoft.platformvalidation/allversions
+- name: Troubleshooting
+  href: troubleshoot.md
+- name: FAQ and preview boundaries
+  href: faq.md
