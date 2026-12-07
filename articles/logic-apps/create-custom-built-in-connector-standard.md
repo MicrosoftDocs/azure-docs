@@ -137,14 +137,58 @@ The following sections describe the methods that the example connector implement
 
 #### GetService()
 
-The designer requires the following method to get the high-level description for your service:
+The designer calls **GetService()** to retrieve metadata for your service, including its name, identifier, display name, description, icon, capabilities, and connection parameters. In this example, **GetService()** calls the custom helper method **GetServiceOperationApi()** to return the metadata. The example also uses this helper when defining operations and the operation manifest, avoiding duplication. The interface doesn't require this helper method.
 
 ```csharp
 public ServiceOperationApi GetService()
 {
-   return this.CosmosDBApis.ServiceOperationServiceApi();
+   return this.GetServiceOperationApi();
+}
+
+private ServiceOperationApi GetServiceOperationApi()
+{
+   return new ServiceOperationApi
+   {
+      Name = "cosmosdb",
+      Id = ServiceId,
+      Type = DesignerApiType.ServiceProvider,
+      Properties = new ServiceOperationApiProperties
+      {
+         BrandColor = "#0078D4", // Blue
+         Description = "Connect to Azure Cosmos DB to receive documents.",
+         DisplayName = "Cosmos DB",
+         IconUri = new Uri("https://raw.githubusercontent.com/Azure/logicapps-connector-extensions/CosmosDB/src/CosmosDB/icon.png"),
+         Capabilities = new ApiCapability[] { ApiCapability.Triggers },
+         ConnectionParameters = new ConnectionParameters
+         {
+            ConnectionString = new ConnectionStringParameters
+            {
+               Type = ConnectionStringType.SecureString,
+               ParameterSource = ConnectionParameterSource.AppConfiguration,
+               UIDefinition = new UIDefinition
+               {
+                  DisplayName = "Connection string",
+                  Description = "Azure Cosmos DB connection string",
+                  Tooltip = "Provide the Azure Cosmos DB connection string.",
+                  Constraints = new Constraints
+                  {
+                     Required = "true",
+                  },
+               },
+            },
+         },
+      },
+   };
 }
 ```
+
+The metadata properties describe how the designer identifies, displays, and configures the connector:
+
+* **Name** and **Id** identify the service provider. The **Id** associates workflow operations with this provider.
+* **Type** identifies this API as a service provider.
+* **BrandColor**, **Description**, **DisplayName**, and **IconUri** provide the connector's brand color, summary, display name, and icon. The brand color is blue (`#0078D4`).
+* **Capabilities** declares the operation type that the connector supports. This example declares a trigger.
+* **ConnectionParameters** describes the connection information the designer collects. **Type** marks the connection string as sensitive, **ParameterSource** specifies app configuration as its source, and **UIDefinition** supplies the label, description, tooltip, and required-field constraint shown in the designer.
 
 #### GetOperations()
 
