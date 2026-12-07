@@ -55,6 +55,9 @@ For environments that use Windows Server 2025 domain controllers, enable LDAP si
 > [!IMPORTANT] 
 > If you use Windows Server 2016, Windows Server 2019, Windows Server 2022, or Windows Server 2025 domain controllers with Azure NetApp Files, don't install Windows updates KB5126655 or KB5126651 at this time. Installing either update prevents Azure NetApp Files from using the LDAP signing fallback mechanism and can cause new SMB volume creation to fail when LDAP signing isn't enabled on the Active Directory connection. If either update is already installed, signing becomes immediately required and must be checked in the Active Directory connector. For more details, contact Microsoft Support for assistance.
 
+> [!NOTE]
+> The October 2026 Windows security update guidance in this FAQ also applies to Microsoft Entra Domain Services deployments. Microsoft Entra Domain Services is affected by these updates in the same manner as self-managed Active Directory Domain Services environments. The recommended mitigation is to enable LDAP signing on the Azure NetApp Files Active Directory connection.
+
 ## How do I enable root squashing?
 
 You can specify whether the root account can access the volume or not by using the volume’s export policy. See [Configure export policy for an NFS volume](azure-netapp-files-configure-export-policy.md) for details.
