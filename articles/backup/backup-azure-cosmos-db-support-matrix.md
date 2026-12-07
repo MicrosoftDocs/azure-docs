@@ -29,7 +29,7 @@ Azure Backup supports the following backup and restore scenarios for Azure Cosmo
 - Cosmos DB accounts on [continuous (PITR) backup mode](/azure/cosmos-db/continuous-backup-restore-introduction) are supported.
 - Cross-subscription restore of backups to a target Cosmos DB account in a different Azure subscription is supported.
 - Cross-region restore of backups to a target Cosmos DB account in Azure paired region is supported.
-- Item-level restore of individual databases and containers from a backup is supported via Azure CLI and PowerShell.
+- Item-level recovery lets you restore selected databases or containers from a vaulted recovery point using Azure CLI or PowerShell. Restore goes to a separate, empty Cosmos DB account. Item means a database or container, not an individual document.
 - Backups are supported to Backup Vault with geo-redundant storage enabled.
 - Cosmos DB account with hierarchical partition keys and multi-hash partitioning is supported.
 - Supports [Immutable vault](backup-azure-immutable-vault-concept.md) with WORM (Write Once, Read Many) storage, which helps protect your backup data by preventing operations that could result in the loss of recovery points.
@@ -48,7 +48,7 @@ Azure Backup for Cosmos DB includes the following backup and restore limitations
 - A backup policy can't schedule more than one full backup per week, including custom policies created through Azure CLI or PowerShell. 
 - Backup isn’t supported if the Cosmos DB account’s primary write region differs from its deployment region or the Backup Vault region.
 - Cosmos DB account with Per-Partition Automatic Failover (PPAF) enabled isn't supported.
-- Item-level backup isn't supported. 
+- Item-level backup isn't supported. Item-level recovery doesn't restore individual documents; you can only restore databases or containers.
 - During restore operation, empty databases are not recovered.
 - Restore operation isn't supported to a target Cosmos DB account with throughput limit configured.
 - Auto-heal (automatic retry of a failed scheduled backup) applies to scheduled backups only, and only for specific transient errors. On-demand backups aren't auto-healed. 
