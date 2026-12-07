@@ -194,7 +194,7 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
         recovery=$(mktemp -d "$HOME/cloudshell-recovery.XXXXXX")
         ```
 
-     1. Repair the downloaded image. Review each prompt; stop if errors remain uncorrected.
+     1. Repair the downloaded image. Review each prompt.
         Alternatively, use `-y` to accept all repairs automatically.
 
         ```bash
