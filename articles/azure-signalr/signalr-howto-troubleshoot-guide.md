@@ -72,7 +72,7 @@ services.MapAzureSignalR(GetType().FullName, options =>
 
 ### Root cause
 
-Azure SignalR Service supports TLS 1.2 and TLS 1.3, with TLS 1.2 as the minimum required version for security reasons and the default protocol. With .NET framework, it's possible that TLS 1.2 isn't the default protocol. As a result, the server connections to ASRS can't be successfully established.
+Azure SignalR Service supports TLS 1.2 and TLS 1.3, with TLS 1.2 as the minimum required version for security reasons. With .NET framework, it's possible that TLS 1.2 isn't the default protocol. As a result, the server connections to ASRS can't be successfully established.
 
 ### Troubleshooting guide
 
