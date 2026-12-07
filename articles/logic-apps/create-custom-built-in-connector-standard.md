@@ -86,7 +86,7 @@ To provide the operations for the sample built-in connector, in the **Microsoft.
 
 ### IServiceOperationsProvider
 
-This interface includes the following methods that provide the operation manifest and performs your service provider's specific tasks or actual business logic in your custom built-in connector. For more information, review [IServiceOperationsProvider](custom-connector-overview.md#iserviceoperationsprovider).
+This interface includes methods that provide the operation manifest and enable your service provider to perform connector-specific tasks or business logic. An operation manifest describes an operation's inputs, outputs, and other metadata that the Logic Apps designer uses to display configuration fields and dynamic content. For more information, review [IServiceOperationsProvider](custom-connector-overview.md#iserviceoperationsprovider).
 
 * [**GetService()**](#getservice)
 
