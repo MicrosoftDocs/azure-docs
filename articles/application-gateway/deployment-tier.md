@@ -6,7 +6,7 @@ author: reyjordi
 ms.author: reyjordi
 ms.service: azure-application-gateway
 ms.topic: concept-article
-ms.date: 11/25/2026
+ms.date: 12/07/2026
 ---
 
 # Application Gateway deployment tiers
@@ -46,13 +46,13 @@ During preview, Accelerated is available in these regions:
 
 | Region | Region | Region |
 | --- | --- | --- |
-| Australia Central | Australia Southeast | Canada Central |
-| Canada East | Central India | East Asia |
-| India South Central | Indonesia Central | Israel Central |
-| Japan West | Jio India West | Korea Central |
-| Malaysia West | New Zealand North | Poland Central |
-| South Africa North | Southeast Asia | Spain Central |
-| Sweden Central | West Central US | West US 2 |
+| Australia Central | Australia Southeast | Canada East |
+| Central India | East Asia | India South Central |
+| Indonesia Central | Israel Central | Japan West |
+| Jio India West | Korea Central | Malaysia West |
+| New Zealand North | Poland Central | South Africa North |
+| Southeast Asia | Spain Central | Sweden Central |
+| West Central US | West US 2 | |
 
 > [!NOTE]
 > These limitations apply only during preview. Microsoft is working to add support for these features before general availability. For legal terms that apply to Azure preview features, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
