@@ -6,7 +6,7 @@ ms.subservice: reservations
 author: BenShy
 ms.reviewer: primittal
 ms.topic: how-to
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ms.author: benshy
 ---
 # Manage Reservations for Azure resources

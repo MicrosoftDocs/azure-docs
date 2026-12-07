@@ -5,7 +5,7 @@ author: BenShy
 ms.author: benshy
 ms.service: cost-management-billing
 ms.topic: article
-ms.date: 05/01/2026
+ms.date: 12/07/2026
 ---
 
 # Transition guide for retired Azure Reserved VM Instances

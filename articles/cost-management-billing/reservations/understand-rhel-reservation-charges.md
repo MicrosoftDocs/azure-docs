@@ -7,7 +7,7 @@ ms.service: cost-management-billing
 ms.subservice: reservations
 ms.custom: linux-related-content
 ms.topic: concept-article
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ms.author: benshy
 ---
 # Understand how the Red Hat Linux Enterprise software reservation plan discount is applied for Azure

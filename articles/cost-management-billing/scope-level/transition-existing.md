@@ -3,7 +3,7 @@ title: Transition to centrally managed Azure Hybrid Benefit
 description: This article describes the changes and several transition scenarios to illustrate transitioning to centrally managed Azure Hybrid Benefit.
 author: BenShy
 ms.author: benshy
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ms.topic: how-to
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit

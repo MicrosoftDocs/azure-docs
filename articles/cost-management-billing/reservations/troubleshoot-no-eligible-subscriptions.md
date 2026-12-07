@@ -7,7 +7,7 @@ ms.subservice: reservations
 ms.author: benshy
 ms.reviewer: primittal
 ms.topic: troubleshooting
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ---
 
 # Troubleshoot no eligible subscriptions

@@ -6,7 +6,7 @@ ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/22/2026
+ms.date: 12/07/2026
 ms.author: benshy
 # customer intent: As a reservation purchaser, I want to learn how to exchange or refund Azure reservations.
 ---

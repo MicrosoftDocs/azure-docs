@@ -5,7 +5,7 @@ author: BenShy
 ms.author: benshy
 ms.service: cost-management-billing
 ms.topic: concept-article
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ---
 # Understand how the reservation discount is applied to Azure Cosmos DB
 

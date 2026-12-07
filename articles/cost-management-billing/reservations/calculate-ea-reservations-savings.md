@@ -7,7 +7,7 @@ ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ms.author: benshy
 #customer intent: As an Enterprise Agreement user, I want to learn about manually calculating my reservations savings.
 ---

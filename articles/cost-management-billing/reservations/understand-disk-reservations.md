@@ -6,7 +6,7 @@ ms.author: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ---
 
 # Understand how your reservation discount is applied to Azure disk storage
