@@ -215,8 +215,9 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
         ```
 
      1. Use [Azure Storage Explorer](https://azure.microsoft.com/products/storage/storage-explorer/)
-        to upload the recovered files to a `recovered-home` folder in your Cloud Shell file share.
-        These will now appear in your `clouddrive` directory in your Cloud Shell sessions.
+        to create a folder in your Cloud Shell file share, for example `recovered-home`, and upload
+        the recovered files into it. In Cloud Shell, the files will be available under
+        `~/clouddrive/recovered-home` if you use that folder name.
 
      </details>
 
