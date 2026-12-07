@@ -1,13 +1,13 @@
 ---
 title: Save on JBoss EAP Integrated Support on Azure App Service with reservations
 description: Learn how you can save on your JBoss EAP Integrated Support fee on Azure App Service.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ms.custom: references_regions
 ---
 

@@ -180,7 +180,7 @@ output foo oneType = 1
 output bar oneType = 2
 ```
 
-In the preceding example, assigning `2` to `bar` results in a [BCP033](./bicep-error-bcp033.md) error: "Expected a value of type `1` but the provided value is of type `2`."
+In the preceding example, assigning `2` to `bar` results in a [BCP033](./diagnostics/bcp033.md) error: "Expected a value of type `1` but the provided value is of type `2`."
 
 The following example uses an integer literal type with a [union type](#union-types):
 
@@ -340,7 +340,7 @@ output colorRed redColor = 'red'
 output colorBlue redColor = 'blue'
 ```
 
-In the preceding example, assigning `blue` to `colorBlue` results in a [BCP033](./bicep-error-bcp033.md) error: "Expected a value of type `red` but the provided value is of type `blue`."
+In the preceding example, assigning `blue` to `colorBlue` results in a [BCP033](./diagnostics/bcp033.md) error: "Expected a value of type `red` but the provided value is of type `blue`."
 
 The following example shows a string literal type used with a [union type](#union-types):
 

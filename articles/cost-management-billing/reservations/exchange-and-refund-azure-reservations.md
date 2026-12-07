@@ -1,13 +1,13 @@
 ---
 title: Self-service exchanges and refunds for Azure Reservations
 description: Learn how you can exchange or refund Azure Reservations. You must have owner access to the Reservation Order to exchange or cancel/refund reservations.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/22/2026
-ms.author: onwokolo
+ms.date: 12/07/2026
+ms.author: benshy
 # customer intent: As a reservation purchaser, I want to learn how to exchange or refund Azure reservations.
 ---
 

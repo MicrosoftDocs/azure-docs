@@ -3,7 +3,7 @@ title: Create parameter file
 description: Create parameter file for passing in values during deployment of an Azure Resource Manager template
 ms.topic: how-to
 ms.custom: devx-track-arm-template
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ---
 
 # Create Resource Manager parameter file
@@ -113,7 +113,7 @@ Notice the parameter type. The parameter types in your parameter file must use t
 }
 ```
 
-Check the template for parameters with a default value. If a parameter has a default value, you can provide a value in the parameter file but it's not required. The parameter file value overrides the template's default value.
+Check the template for parameters with a default value. If a parameter has a default value, you can provide a value in the parameter file but it's not required. To use the template's default value, leave the parameter out of the parameter file. In the following example, `storageAccountType` is omitted, so the deployment uses its default value, `Standard_LRS`. `storagePrefix` doesn't have a default value, so the parameter file must provide it.
 
 ```json
 {
@@ -121,14 +121,22 @@ Check the template for parameters with a default value. If a parameter has a def
   "contentVersion": "1.0.0.0",
   "parameters": {
     "storagePrefix": {
-      "value": "" // This value must be provided.
-    },
-    "storageAccountType": {
-      "value": "" // This value is optional. Template will use default value if not provided.
+      "value": "storage"
     }
   }
 }
 ```
+
+A value that you provide in the parameter file, including an empty value, overrides the default value. The following table shows how Resource Manager resolves `storageAccountType` for different entries in the parameter file:
+
+| Parameter file entry | Value used in the deployment |
+| --- | --- |
+| Parameter omitted | The default value, `Standard_LRS`. |
+| `"value": "Standard_GRS"` | `Standard_GRS`. The provided value overrides the default value. |
+| `"value": ""` | An empty string. The default value isn't used. In this example, the deployment fails validation because `""` isn't one of the allowed values. |
+| `"value": null` | In templates that don't set `languageVersion`, the deployment fails validation because `null` isn't a string. In templates that set [`"languageVersion": "2.0"`](./syntax.md#languageversion-20), the default value is used. |
+
+To make sure that the default value is used, omit the parameter rather than passing an empty string or `null`.
 
 Check the template's allowed values and any restrictions such as maximum length. Those values specify the range of values you can provide for a parameter. In this example, `storagePrefix` can have a maximum of 11 characters and `storageAccountType` must specify an allowed value.
 

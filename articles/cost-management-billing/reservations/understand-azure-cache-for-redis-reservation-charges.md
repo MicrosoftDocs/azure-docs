@@ -4,10 +4,10 @@ description: Learn how reservation discount is applied to Azure Cache for Redis 
 ms.topic: concept-article
 ms.service: cost-management-billing
 ms.subservice: reservations
-ms.author: primittal
+ms.author: benshy
 ms.reviewer: primittal
-author: pri-mittal
-ms.date: 07/17/2026
+author: BenShy
+ms.date: 12/07/2026
 
 ---
 
