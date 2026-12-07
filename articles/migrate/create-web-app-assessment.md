@@ -121,6 +121,12 @@ To create an assessment, follow these steps:
    |-|-|-|
    | Isolation required | The Isolated plan allows you to run your apps in a private, dedicated environment in an Azure datacenter using Dv2-series VMs with faster processors, SSD storage, and double the memory-to-core ratio compared to Standard.| - No   <br> - Yes   |
 
+   **Container Apps settings**
+   
+   | **Setting** | **Description** | **Possible Values** |
+   |-|-|-|
+   | Workload profile type | Workload profile determines the type and amount of compute and memory resources available to Container apps | - Consumption   <br> - Dedicated   <br> - Any   |
+
 8. Review and create the assessment. 
 
    :::image type="content" source="./media/create-web-app-assessment/review-and-create.png" alt-text="Screenshot shows how to review and create the assessment." lightbox="./media/create-web-app-assessment/review-and-create.png" :::
