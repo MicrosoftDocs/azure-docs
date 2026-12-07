@@ -1,9 +1,9 @@
 ---
 title: How Azure applies centrally assigned SQL licenses to hourly usage
 description: This article provides a detailed explanation about how Azure applies centrally assigned SQL licenses to hourly usage with Azure Hybrid Benefit.
-author: pri-mittal
-ms.author: primittal
-ms.date: 12/02/2026
+author: BenShy
+ms.author: benshy
+ms.date: 12/07/2026
 ms.topic: concept-article
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit

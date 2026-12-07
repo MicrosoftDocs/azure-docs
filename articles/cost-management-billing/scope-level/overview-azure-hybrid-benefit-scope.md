@@ -1,9 +1,9 @@
 ---
 title: What is centrally managed Azure Hybrid Benefit for SQL Server?
 description: Azure Hybrid Benefit an Azure discount that lets you allocate your on-premises core-based Windows Server and SQL Server licenses with active Software Assurance (or subscription) to Azure.
-author: pri-mittal
-ms.author: primittal
-ms.date: 07/17/2026
+author: BenShy
+ms.author: benshy
+ms.date: 12/07/2026
 ms.topic: overview
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit
