@@ -403,7 +403,15 @@ public string GetBindingConnectionInformation(string operationId, InsensitiveDic
 
 #### InvokeOperation()
 
-The example Azure Cosmos DB custom built-in connector doesn't have actions, but the following method is included for completeness:
+The Azure Logic Apps runtime calls this method each time one of your connector's actions runs in a workflow. In this method, you implement the action's business logic, such as calling a service by using an HTTP client, an SDK, or another client that your connector requires. The method has the following parameters:
+
+* **operationId** identifies the action to run. If your connector has multiple actions, use this value to decide which logic to run. The value matches the operation ID that **GetOperations()** returns.
+* **connectionParameters** contains the connection values that the workflow provides, such as the connection string defined by **ConnectionParameters** in **GetServiceOperationApi()**.
+* **serviceOperationRequest** contains the action's input values, which match the **Inputs** schema in the operation manifest.
+
+The method returns a **ServiceOperationResponse** that contains the action's result. The workflow can use this result in later steps, based on the **Outputs** schema in the operation manifest.
+
+The example Azure Cosmos DB custom built-in connector has only a trigger and no actions. The runtime doesn't call **InvokeOperation()** for triggers, so the example throws a **NotImplementedException**. The method is still required because it's part of the **IServiceOperationsProvider** interface:
 
 ```csharp
 public Task<ServiceOperationResponse> InvokeOperation(string operationId, InsensitiveDictionary<JToken> connectionParameters, ServiceOperationRequest serviceOperationRequest)
@@ -411,6 +419,8 @@ public Task<ServiceOperationResponse> InvokeOperation(string operationId, Insens
    throw new NotImplementedException();
 }
 ```
+
+For an example that implements an action, review [InvokeOperation()](custom-connector-overview.md#invokeoperation).
 
 #### GetFunctionTriggerType()
 
