@@ -6,7 +6,7 @@ ms.suite: integration
 ms.reviewer: estfan, daviburg, apseth, psrivas, azla
 ms.topic: how-to
 ms.update-cycle: 1095-days
-ms.date: 07/10/2026
+ms.date: 12/07/2026
 ms.custom: sfi-image-nochange
 #Customer intent: As an automation and integration developer who works in Azure Logic Apps, I want to create my built-in connector for use in Standard workflows.
 ---
@@ -66,9 +66,17 @@ The following outline describes the high-level steps to build the example connec
 
 ## Create your class library project
 
-1. In Visual Studio Code, create a .NET Core 3.1 class library project.
+1. In Visual Studio Code, create a .NET 8 class library project. For example, from a terminal, run the following command:
 
-1. In your project, add the NuGet package named **Microsoft.Azure.Workflows.WebJobs.Extension** as a NuGet reference.
+   ```bash
+   dotnet new classlib --framework net8.0 --name CosmosDbConnector
+   ```
+
+1. In your project, add the **Microsoft.Azure.Workflows.WebJobs.Extension** NuGet package:
+
+   ```bash
+   dotnet add package Microsoft.Azure.Workflows.WebJobs.Extension
+   ```
 
 ## Implement the service provider interface
 
@@ -339,9 +347,9 @@ To add the NuGet reference from the previous section, in the extension bundle na
    C:\Users\{your-user-name}\Desktop\demoproj\cdbproj>powershell -file C:\myrepo\github\logicapps-connector-extensions\src\Common\tools\add-extension.ps1 C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\CosmosDB
 
    Nuget extension path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\
-   Extension dll path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\netcoreapp3.1\Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll
-   Extension bundle module path is C:\Users\{your-user-name}\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows1.1.9
-   EXTENSION PATH is C:\Users\{your-user-name}\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows\1.1.9\bin\extensions.json and dll Path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\netcoreapp3.1\Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll
+   Extension dll path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\net8.0\Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll
+   Extension bundle module path is C:\Users\{your-user-name}\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows{version}
+   EXTENSION PATH is C:\Users\{your-user-name}\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows\{version}\bin\extensions.json and dll Path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\net8.0\Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll
    SUCCESS: The process "func.exe" with PID 26692 has been terminated.
       Determining projects to restore...
       Writing C:\Users\{your-user-name}\AppData\Local\Temp\tmpD343.tmp`<br>
