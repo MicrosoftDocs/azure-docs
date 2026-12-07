@@ -172,14 +172,13 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
   1. Select **Browse**, then open the `.cloudconsole` directory.
   1. Locate your Cloud Shell disk image, named `acc_<user>.img`. If the
      directory contains multiple images, confirm which image belongs to you before proceeding.
-  1. Select only your `.img` file, select **Delete**, and confirm the deletion. Don't delete the
-     `.cloudconsole` directory, the file share, or the storage account.
+  1. Select only your `.img` file, select **Delete**, and confirm the deletion.
   1. Open Cloud Shell. From the toolbar, select **Settings** > **Reset user settings**,
      then select **Reset** to confirm.
   1. Reconnect to Cloud Shell. When prompted to attach storage, select the same storage account
      and file share. Cloud Shell creates a new disk image with a fresh `$HOME` directory.
 
-  For more information about the disk image and file share, see [Persist files in Azure Cloud
+  For more information about how Cloud Shell mounts the file share, see [Persist files in Azure Cloud
   Shell][09].
 
 ### Failed to request a terminal - Accessing Cloud Shell from a network that uses a private DNS resolver
