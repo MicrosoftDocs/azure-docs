@@ -120,7 +120,7 @@ To expose an [Azure Functions trigger](../azure-functions/functions-bindings-exa
 
 ### Methods to implement
 
-The following sections describe the methods that the example connector implements. For the complete sample, review [Sample CosmosDbServiceOperationProvider.cs](https://github.com/Azure/logicapps-connector-extensions/blob/CosmosDB/src/CosmosDB/Providers/CosmosDbServiceOperationProvider.cs).
+The following sections describe the methods that the example connector implements in **CosmosDbServiceOperationsProvider**. For the complete sample, review [Sample CosmosDbServiceOperationProvider.cs](https://github.com/Azure/logicapps-connector-extensions/blob/CosmosDB/src/CosmosDB/Providers/CosmosDbServiceOperationProvider.cs), where the class is named **CosmosDBServiceOperationProvider**.
 
 > [!IMPORTANT]
 >
@@ -202,7 +202,7 @@ The following code belongs in the same service operation provider class as **Get
 private readonly List<ServiceOperation> serviceOperationsList;
 private readonly InsensitiveDictionary<ServiceOperation> apiOperationsList;
 
-public CosmosDBServiceOperationProvider()
+public CosmosDbServiceOperationsProvider()
 {
    this.serviceOperationsList = new List<ServiceOperation>();
    this.apiOperationsList = new InsensitiveDictionary<ServiceOperation>();
@@ -445,69 +445,34 @@ This method has a default implementation, so you don't need to explicitly implem
 
 ## Register your connector
 
-To load your custom built-in connector extension during the Azure Functions runtime start process, you have to add the Azure Functions extension registration as a startup job and register your connector as a service provider in the service provider list. Based on the type of data that your built-in trigger needs as inputs, optionally add the converter. This example converts the **Document** data type for Azure Cosmos DB documents to a **JObject** array.
+To register your custom built-in connector as an Azure Functions extension, first create an extension class that registers the service operation provider. If your trigger requires a data conversion, register a converter in the extension. Then create a startup class that adds the extension and service operation provider to the Azure Functions host.
 
 The following sections show how to register your custom built-in connector as an Azure Functions extension.
 
-### Create the startup job
-
-1. Create a startup class using the assembly attribute named **[assembly:WebJobsStartup]**.
-
-1. Implement the **IWebJobsStartup** interface. In the **Configure()** method, register the extension and inject the service provider.
-
-   For example, the following code snippet shows the startup class implementation for the sample custom built-in Azure Cosmos DB connector:
-
-   ```csharp
-   using Microsoft.Azure.WebJobs;
-   using Microsoft.Azure.WebJobs.Hosting;
-   using Microsoft.Extensions.DependencyInjection.Extensions;
-
-   [assembly: Microsoft.Azure.WebJobs.Hosting.WebJobsStartup(typeof(ServiceProviders.CosmosDb.Extensions.CosmosDbTriggerStartup))]
-
-   namespace ServiceProviders.CosmosDb.Extensions
-   {
-      public class CosmosDbServiceProviderStartup : IWebJobsStartup
-      {
-         // Initialize the workflow service.
-         public void Configure(IWebJobsBuilder builder)
-         {
-               // Register the extension.
-               builder.AddExtension<CosmosDbServiceProvider>();
-
-               // Use dependency injection (DI) for the trigger service operation provider.
-               builder.Services.TryAddSingleton<CosmosDbTriggerServiceOperationsProvider>();
-         }
-      }
-   }
-   ```
-
-   For more information, review [Register services - Use dependency injection in .NET Azure Functions](../azure-functions/functions-dotnet-dependency-injection.md#register-services).
-
 ### Register the service provider
 
-Now, register the service provider implementation as an Azure Functions extension with the Azure Logic Apps engine. This example uses the built-in [Azure Cosmos DB trigger for Azure Functions](../azure-functions/functions-bindings-cosmosdb-v2-trigger.md?tabs=in-process%2Cfunctionsv2&pivots=programming-language-csharp) as a new trigger. This example also registers the new Azure Cosmos DB service provider for an existing list of service providers, which is already part of the Azure Logic Apps extension. For more information, review [Register Azure Functions binding extensions](../azure-functions/functions-bindings-register.md).
+Create the **CosmosDbServiceProvider** Azure Functions extension class, which implements the **IExtensionConfigProvider** interface. Its constructor registers the **CosmosDbServiceOperationsProvider** from the preceding section with the Azure Logic Apps service operations provider. For more information, review [Register Azure Functions binding extensions](../azure-functions/functions-bindings-register.md).
+
+The Azure Functions host calls **Initialize()** when it initializes the extension. Use this method to register any binding rules or converters that the extension needs. In this example, the method registers a converter that changes documents from the built-in [Azure Cosmos DB trigger for Azure Functions](../azure-functions/functions-bindings-cosmosdb-v2-trigger.md?tabs=in-process%2Cfunctionsv2&pivots=programming-language-csharp) into a **JObject** array. The **IExtensionConfigProvider** interface requires **Initialize()**, but you can leave the method empty if your extension doesn't need any initialization.
 
 ```csharp
 using Microsoft.Azure.Documents;
 using Microsoft.Azure.WebJobs.Description;
 using Microsoft.Azure.WebJobs.Host.Config;
 using Microsoft.Azure.Workflows.ServiceProviders.Abstractions;
-using Microsoft.WindowsAzure.ResourceStack.Common.Extensions;
 using Microsoft.WindowsAzure.ResourceStack.Common.Json;
-using Microsoft.WindowsAzure.ResourceStack.Common.Storage.Cosmos;
 using Newtonsoft.Json.Linq;
-using System;
 using System.Collections.Generic;
 
-namespace ServiceProviders.CosmosDb.Extensions
+namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB
 {
    [Extension("CosmosDbServiceProvider", configurationSection: "CosmosDbServiceProvider")]
    public class CosmosDbServiceProvider : IExtensionConfigProvider
    {
       // Initialize a new instance for the CosmosDbServiceProvider class.
-      public CosmosDbServiceProvider(ServiceOperationsProvider serviceOperationsProvider, CosmosDbTriggerServiceOperationsProvider operationsProvider)
+      public CosmosDbServiceProvider(ServiceOperationsProvider serviceOperationsProvider, CosmosDbServiceOperationsProvider operationsProvider)
       {
-         serviceOperationsProvider.RegisterService(serviceName: CosmosDBServiceOperationsProvider.ServiceName, serviceOperationsProviderId: CosmosDBServiceOperationsProvider.ServiceId, serviceOperationsProviderInstance: operationsProvider);
+         serviceOperationsProvider.RegisterService(serviceName: CosmosDbServiceOperationsProvider.ServiceName, serviceOperationsProviderId: CosmosDbServiceOperationsProvider.ServiceId, serviceOperationsProviderInstance: operationsProvider);
       }
 
       // Convert the Azure Cosmos DB Document array to a generic JObject array.
@@ -541,6 +506,38 @@ Azure Logic Apps has a generic way to handle any Azure Functions built-in trigge
 // Convert the Azure Cosmos DB  document list to a JObject array.
 context.AddConverter<IReadOnlyList<Document>, JObject[]>(ConvertDocumentToJObject);
 ```
+
+### Create the startup job
+
+Create a startup class to load **CosmosDbServiceProvider** and make **CosmosDbServiceOperationsProvider** available through dependency injection. This registration is required because the **CosmosDbServiceProvider** constructor takes a **CosmosDbServiceOperationsProvider** instance, which the Azure Functions host supplies through dependency injection.
+
+1. Apply the **[assembly:WebJobsStartup]** attribute to identify the startup class.
+
+1. Implement the **IWebJobsStartup** interface. In the **Configure()** method, register the extension and the service operation provider.
+
+   For example, the following code snippet shows the startup class implementation for the sample custom built-in Azure Cosmos DB connector:
+
+   ```csharp
+   using Microsoft.Azure.WebJobs;
+   using Microsoft.Azure.WebJobs.Hosting;
+   using Microsoft.Extensions.DependencyInjection.Extensions;
+
+   [assembly: Microsoft.Azure.WebJobs.Hosting.WebJobsStartup(typeof(Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.CosmosDbServiceProviderStartup))]
+
+   namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB
+   {
+      public class CosmosDbServiceProviderStartup : IWebJobsStartup
+      {
+         public void Configure(IWebJobsBuilder builder)
+         {
+            builder.AddExtension<CosmosDbServiceProvider>();
+            builder.Services.TryAddSingleton<CosmosDbServiceOperationsProvider>();
+         }
+      }
+   }
+   ```
+
+   For more information, review [Register services - Use dependency injection in .NET Azure Functions](../azure-functions/functions-dotnet-dependency-injection.md#register-services).
 
 ### Class library diagram for implemented classes
 
