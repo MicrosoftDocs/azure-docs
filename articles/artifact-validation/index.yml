@@ -1,0 +1,77 @@
+### YamlMime:Landing
+
+title: Azure Artifact Validation Service documentation
+summary: Validate VHD-backed virtual machine images with Azure Artifact Validation Service (preview). Define reusable plans, run validations, and inspect results. Validation evidence is not a certification badge or a substitute for Marketplace publishing requirements.
+
+metadata:
+  ms.author: vvarshney
+  author: vishalvms06
+  title: Azure Artifact Validation Service documentation
+  description: Learn to validate VHD-backed virtual machine images with inline Azure Artifact Validation Service REST workflows, concepts, and references.
+  ms.topic: landing-page
+  ms.service: azure-resource-manager
+  ms.date: 11/16/2026
+
+landingContent:
+  - title: About Azure Artifact Validation Service
+    linkLists:
+      - linkListType: overview
+        links:
+          - text: What is Azure Artifact Validation Service?
+            url: overview.md
+      - linkListType: concept
+        links:
+          - text: Resources, execution states, and results
+            url: concepts.md
+  - title: Get started
+    linkLists:
+      - linkListType: how-to-guide
+        links:
+          - text: Prepare permissions, tools, and VHD access
+            url: setup.md
+      - linkListType: quickstart
+        links:
+          - text: Validate a Linux VHD
+            url: quickstart.md
+  - title: Follow the publisher workflow
+    linkLists:
+      - linkListType: tutorial
+        links:
+          - text: Prepare, validate, correct, and rerun an image
+            url: publisher-workflow.md
+          - text: Follow the complete REST workflow
+            url: end-to-end-rest.md
+  - title: REST workflows and SDK references
+    linkLists:
+      - linkListType: how-to-guide
+        links:
+          - text: Build the workflow with REST
+            url: how-to-rest.md
+      - linkListType: overview
+        links:
+          - text: Choose a JavaScript, Python, Java, Go, or .NET SDK
+            url: sdk-overview.md
+  - title: Reference
+    linkLists:
+      - linkListType: reference
+        links:
+          - text: REST operations and examples
+            url: rest-api-examples.md
+          - text: Resource fields and mutability
+            url: api-fields-reference.md
+          - text: Service behavior and limits
+            url: reference.md
+          - text: SDK documentation and API reference
+            url: sdk-overview.md#sdk-documentation-and-api-reference
+          - text: Azure Resource Manager and Bicep resource reference
+            url: /azure/templates/microsoft.platformvalidation/allversions
+  - title: Help and preview scope
+    linkLists:
+      - linkListType: how-to-guide
+        links:
+          - text: Troubleshoot validation failures
+            url: troubleshoot.md
+      - linkListType: reference
+        links:
+          - text: Preview frequently asked questions
+            url: faq.md

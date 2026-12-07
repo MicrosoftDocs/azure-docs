@@ -280,7 +280,25 @@ In the following example of virtual network flow logs, multiple records follow t
 
 ## Log tuple and bandwidth calculation
 
-:::image type="content" source="media/vnet-flow-logs-overview/vnet-flow-log-format.png" alt-text="Table that shows the format of a virtual network flow log."lightbox="media/vnet-flow-logs-overview/vnet-flow-log-format.png"
+---
+
+# [**Version 2**](#tab/version2)
+
+| Timestamp (Unix epoch) | Source IP address | Destination IP address | Source port | Destination port | Protocol number (IANA) | Traffic flow | Flow state | Flow encryption status | Packets from source to destination | Bytes from source to destination | Packets from destination to source | Bytes from destination to source |
+|---|---|---|---:|---:|---:|---|---|---|---:|---:|---:|---:|
+| 1708978215 | 203.0.113.105 | 10.0.0.5 | 35370 | 23 | 6 | I | B | NX |  |  |  |  |
+| 1708978215 | 203.0.113.105 | 10.0.0.5 | 35370 | 23 | 6 | I | C | NX | 1021 | 588096 | 8005 | 4610880 |
+| 1708978215 | 203.0.113.105 | 10.0.0.5 | 35370 | 23 | 6 | I | E | NX | 52 | 29952 | 47 | 27072 |
+
+# [**Version 5**](#tab/version5)
+
+| Timestamp (Unix epoch) | Source IP address | Destination IP address | Source port | Destination port | Protocol number (IANA) | Traffic flow | Flow state | Flow encryption status | Packets from source to destination | Bytes from source to destination | Packets from destination to source | Bytes from destination to source | Private Link Service link identifier | Source network address translation IP address | Source network address translation port |
+|---|---|---|---:|---:|---:|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 1708978215 | 10.10.1.4 | 192.168.2.4 | 35370 | 443 | 6 | I | B | NX |  |  |  |  | 536871234 | 192.168.1.100 | 6047 |
+| 1708978215 | 10.10.1.4 | 192.168.2.4 | 35370 | 443 | 6 | I | C | NX | 1021 | 588096 | 8005 | 4610880 | 536871234 | 192.168.1.100 | 6047 |
+| 1708978215 | 10.10.1.4 | 192.168.2.4 | 35370 | 443 | 6 | I | E | NX | 52 | 29952 | 47 | 27072 | 536871234 | 192.168.1.100 | 6047 |
+
+---
 
 Here's an example bandwidth calculation for flow tuples from a TCP conversation between `203.0.113.105:35370` and `10.0.0.5:23`:
 
