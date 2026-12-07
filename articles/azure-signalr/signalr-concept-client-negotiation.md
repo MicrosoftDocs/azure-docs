@@ -310,6 +310,8 @@ To apply a custom refresh policy, configure the `OnAuthenticationRefresh` callba
 > [!NOTE]
 > For security, Azure SignalR Service doesn't expose the public connection ID to `OnAuthenticationRefresh`. In this callback, `context.ConnectionId` is always an empty string.
 
+For a complete example of cookie and JWT authentication refresh, see the [Advanced Chat Room sample](https://github.com/aspnet/AzureSignalR-samples/tree/main/samples/AdvancedChatRoom).
+
 ### Serverless mode
 
 With `Microsoft.Azure.SignalR.Management` version 1.34.0 or later, host both endpoints in your application:
@@ -337,6 +339,8 @@ With `Microsoft.Azure.SignalR.Management` version 1.34.0 or later, host both end
    ```
 
 For an additional refresh policy, check the validated identity before applying the refresh and return HTTP 403 if rejected. If the policy needs the connection's current claims, retrieve them with `ServiceHubContext.GetConnectionClaimsAsync`.
+
+For a complete example of negotiation and refresh endpoints using the Management SDK, see the [Negotiation Server sample](https://github.com/aspnet/AzureSignalR-samples/tree/main/samples/Management/NegotiationServer).
 
 For cross-origin browser clients in either mode, allow the trusted origin, POST, and the `Authorization` and `X-SignalR-Connection-Token` headers in your application's CORS policy.
 
