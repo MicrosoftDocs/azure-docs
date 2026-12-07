@@ -300,7 +300,7 @@ public class Startup
                 // - The certificate isn't expired and is active for the current time on the server.
                 // - The subject name of the certificate has the common name nildevecc.
                 // - The issuer name of the certificate has the common name nildevecc and the organization name Microsoft Corp.
-                // - The thumbprint of the certificate is 30757A2E831977D8BD9C8496E4C99AB26CB9622B.
+                // - The thumbprint of the certificate is AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00.
                 //
                 // This example doesn't test that the certificate is chained to a trusted root authority (or revoked) on the server. 
                 // It allows self-signed certificates.
@@ -345,7 +345,7 @@ public class Startup
                 if (!foundIssuerCN || !foundIssuerO) return false;
 
                 // 4. Check the thumbprint of the certificate.
-                if (String.Compare(certificate.Thumbprint.Trim().ToUpper(), "30757A2E831977D8BD9C8496E4C99AB26CB9622B") != 0) return false;
+                if (String.Compare(certificate.Thumbprint.Trim().ToUpper(), "AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00") != 0) return false;
 
                 return true;
             }
