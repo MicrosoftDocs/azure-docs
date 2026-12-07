@@ -1,13 +1,13 @@
 ---
 title: Understand Azure Reserved VM Instances discount
 description: Learn how Azure Reserved VM Instance discount is applied to running virtual machines.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # How the Azure reservation discount is applied to virtual machines

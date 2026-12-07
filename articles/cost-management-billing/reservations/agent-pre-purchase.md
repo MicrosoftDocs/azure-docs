@@ -1,13 +1,13 @@
 ---
 title: Microsoft Agent Prepurchase Plan
 description: Learn about Microsoft Agent Prepurchase Plan in Azure reservations.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 12/02/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Optimize Microsoft Foundry, Microsoft Copilot Studio, Microsoft Fabric, and GitHub costs with Microsoft Agent prepurchase plan

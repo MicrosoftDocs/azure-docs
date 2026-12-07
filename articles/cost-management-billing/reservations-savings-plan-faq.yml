@@ -3,13 +3,13 @@ metadata:
   title: Azure Reservations and Savings Plan frequently asked questions (FAQ)
   titleSuffix: Microsoft Cost Management
   description: Frequently asked questions and answers.
-  author: pri-mittal
+  author: BenShy
   ms.reviewer: primittal, onwokolo
   ms.service: cost-management-billing
   ms.subservice: reservations
   ms.topic: faq
   ms.date: 07/17/2026
-  ms.author: primittal
+  ms.author: benshy
 title: Azure Reservations and Savings Plan frequently asked questions (FAQ)
 summary: |
 sections:

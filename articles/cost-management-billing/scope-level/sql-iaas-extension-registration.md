@@ -1,8 +1,8 @@
 ---
 title: SQL IaaS extension registration options for Cost Management administrators
 description: This article explains the SQL IaaS extension registration options available to Cost Management administrators.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.date: 07/17/2026
 ms.topic: how-to
 ms.service: cost-management-billing

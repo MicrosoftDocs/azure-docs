@@ -1,10 +1,10 @@
 ---
 title: Troubleshoot Azure reservation recommendations
 description: This article helps you understand and troubleshoot Azure reservation recommendations shown in the Azure portal.
-author: pri-mittal
+author: BenShy
 ms.service: cost-management-billing
 ms.subservice: reservations
-ms.author: primittal
+ms.author: benshy
 ms.reviewer: primittal
 ms.topic: troubleshooting
 ms.date: 07/17/2026

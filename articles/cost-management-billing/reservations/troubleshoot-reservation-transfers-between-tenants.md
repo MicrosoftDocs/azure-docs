@@ -1,10 +1,10 @@
 ---
 title: Change an Azure reservation directory
 description: This article helps reservation owners transfer a reservation order from one Microsoft Entra tenant (directory) to another.
-author: pri-mittal
+author: BenShy
 ms.service: cost-management-billing
 ms.subservice: reservations
-ms.author: primittal
+ms.author: benshy
 ms.reviewer: primittal
 ms.topic: troubleshooting
 ms.date: 07/17/2026

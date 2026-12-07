@@ -1,13 +1,13 @@
 ---
 title: Understand Azure reservations usage for Enterprise Agreement and Microsoft Customer Agreement
 description: Learn how to read your usage information to understand how an Azure reservation applies to Enterprise Agreement and Microsoft Customer Agreement usage.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Get Enterprise Agreement and Microsoft Customer Agreement reservation costs and usage

@@ -1,13 +1,13 @@
 ---
 title: Understand reservations discount for Azure SQL Database
 description: Learn how a reservation discount is applied to running Azure SQL databases. The discount is applied to these databases on an hourly basis.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # How a reservation discount is applied to Azure SQL Database

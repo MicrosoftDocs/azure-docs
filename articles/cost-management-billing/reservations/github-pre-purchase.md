@@ -1,13 +1,13 @@
 ---
 title: GitHub Pre-Purchase Plan
 description: Learn about GitHub Pre-Purchase Plan in Azure reservations.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 12/02/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Optimize GitHub costs with a Pre-Purchase plan

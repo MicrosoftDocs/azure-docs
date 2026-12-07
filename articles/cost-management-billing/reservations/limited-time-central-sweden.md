@@ -1,13 +1,13 @@
 ---
 title: Save on select Linux VMs in Sweden Central for a limited time
 description: Learn about how to save up to 50% on select Linux VMs in Sweden Central for a limited time.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: article
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ms.custom: references_regions, linux-related-content
 ---
 

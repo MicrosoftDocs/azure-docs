@@ -1,13 +1,13 @@
 ---
 title: Troubleshoot Not available due to conflict error
 description: Provides the solutions for a problem where you can't select a management group for a reservation or a savings plan.
-author: pri-mittal
+author: BenShy
 ms.reviewer: onwokolo
 ms.service: cost-management-billing
 ms.subservice: common
 ms.topic: troubleshooting
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Troubleshoot Not available due to conflict error

@@ -1,8 +1,8 @@
 ---
 title: Understand reservations discount for Azure disk storage
 description: Learn how an Azure reserved disks discount is applied to your Azure Premium SSD managed disks.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

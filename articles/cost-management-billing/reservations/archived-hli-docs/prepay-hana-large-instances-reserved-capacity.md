@@ -1,13 +1,13 @@
 ---
 title: Save on SAP HANA Large Instances with an Azure reservation
 description: Understand the things you need to know before you buy a HANA Large Instance reservation and how to make the purchase.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Save on SAP HANA Large Instances with an Azure reservation

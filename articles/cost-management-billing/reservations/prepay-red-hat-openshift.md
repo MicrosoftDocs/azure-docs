@@ -1,13 +1,13 @@
 ---
 title: Prepay for Azure Red Hat OpenShift to save costs
 description: Learn how to save on Azure Red Hat OpenShift by prepaying. This guide covers purchasing plans, required roles, permissions, and subscription details.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 #customer intent: As an Azure billing administrator, I want to understand what Azure Red Hat OpenShift reservations are and how buying one can help me save money.
 ---
 

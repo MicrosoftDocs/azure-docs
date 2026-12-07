@@ -1,8 +1,8 @@
 ---
 title: Reservation discount for Azure Data Explorer
 description: Learn how the reservation discount is applied to Azure Data Explorer markup meter.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.topic: concept-article

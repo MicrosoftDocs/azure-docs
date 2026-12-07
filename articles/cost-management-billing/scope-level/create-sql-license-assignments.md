@@ -1,8 +1,8 @@
 ---
 title: Create SQL Server license assignments for Azure Hybrid Benefit
 description: This article explains how to create SQL Server license assignments for Azure Hybrid Benefit.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.date: 07/17/2026
 ms.topic: how-to
 ms.service: cost-management-billing

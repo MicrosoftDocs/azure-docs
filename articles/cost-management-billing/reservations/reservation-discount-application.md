@@ -1,13 +1,13 @@
 ---
 title: How an Azure reservation discount is applied
 description: This article helps you understand how reserved instance discounts are applied.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # How a reservation discount is applied

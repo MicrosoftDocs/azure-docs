@@ -1,10 +1,10 @@
 ---
 title: Troubleshoot Azure reservation download usage details
 description: This article helps you understand and troubleshoot why the reserved instance usage details download is unavailable in the Azure portal.
-author: pri-mittal
+author: BenShy
 ms.service: cost-management-billing
 ms.subservice: reservations
-ms.author: primittal
+ms.author: benshy
 ms.reviewer: primittal
 ms.topic: troubleshooting
 ms.date: 07/17/2026

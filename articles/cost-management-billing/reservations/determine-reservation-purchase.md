@@ -1,13 +1,13 @@
 ---
 title: Determine what Azure reservation you should purchase
 description: This article helps you determine which reservation you should purchase.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Determine what reservation to purchase

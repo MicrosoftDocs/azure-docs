@@ -1,13 +1,13 @@
 ---
 title: Understand reservations discount for Azure SQL Edge
 description: Learn how a reservation discount is applied to Azure SQL Edge.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # How a reservation discount is applied to Azure SQL Edge

@@ -3,11 +3,11 @@ title: Manage Azure Reservations
 description: Learn how to manage Azure Reservations. See steps to change the reservation scope, split a reservation, and optimize reservation use.
 ms.service: cost-management-billing
 ms.subservice: reservations
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 # Manage Reservations for Azure resources
 

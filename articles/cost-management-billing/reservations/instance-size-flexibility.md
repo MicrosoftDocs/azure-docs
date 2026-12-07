@@ -1,8 +1,8 @@
 ---
 title: Instance size flexibility for Azure Reservations
 description: Learn how instance size flexibility works for reservations and how discount matching is calculated.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations

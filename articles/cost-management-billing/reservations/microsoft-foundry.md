@@ -1,13 +1,13 @@
 ---
 title: Save costs with Microsoft Foundry Provisioned Throughput Reservations
 description: Save costs with Microsoft Foundry Provisioned Throughput Reservations by committing to a reservation for your provisioned throughput units.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 # customer intent: As a billing administrator, I want to learn about saving costs with Microsoft Foundry Provisioned Throughput Reservations and buy one.
 service.tree.id: cf90d1aa-e8ca-47a9-a6d0-bc69c7db1d52
 ---

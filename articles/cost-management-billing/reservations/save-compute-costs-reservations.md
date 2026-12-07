@@ -1,13 +1,13 @@
 ---
 title: What are Azure Reservations?
 description: Learn about Azure Reservations and pricing to save on your reserved instances for virtual machines, SQL databases, Azure Cosmos DB, and other resource costs.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: overview
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # What are Azure Reservations?

@@ -1,13 +1,13 @@
 ---
 title: APIs for Azure reservation automation
 description: Learn about the Azure APIs that you can use to programmatically get reservation information.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: reference
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # APIs for Azure reservation automation

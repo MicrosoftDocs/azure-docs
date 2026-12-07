@@ -1,13 +1,13 @@
 ---
 title: Save for Azure App Service with reserved capacity
 description: Learn how you can save costs for Azure App Service Premium plan and Isolated plan reserved instances.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ms.custom: references_regions
 ---
 

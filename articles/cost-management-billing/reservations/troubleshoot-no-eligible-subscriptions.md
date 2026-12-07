@@ -1,10 +1,10 @@
 ---
 title: Troubleshoot no eligible subscriptions in the Azure portal
 description: This article helps you troubleshoot the No eligible subscriptions error message in the Azure portal when you try to purchase a reservation.
-author: pri-mittal
+author: BenShy
 ms.service: cost-management-billing
 ms.subservice: reservations
-ms.author: primittal
+ms.author: benshy
 ms.reviewer: primittal
 ms.topic: troubleshooting
 ms.date: 07/17/2026

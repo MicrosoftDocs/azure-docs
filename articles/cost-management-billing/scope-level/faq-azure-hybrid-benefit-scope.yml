@@ -3,13 +3,13 @@ metadata:
   title: Centrally managed Azure Hybrid Benefit FAQ
   titleSuffix: Cost Management + Billing
   description: Frequently asked questions and answers.
-  author: pri-mittal
+  author: BenShy
   ms.reviewer: primittal
   ms.service: cost-management-billing
   ms.subservice: azure-hybrid-benefit
   ms.topic: faq
   ms.date: 07/17/2026
-  ms.author: primittal
+  ms.author: benshy
 title: Centrally managed Azure Hybrid Benefit FAQ
 summary: |
 sections:

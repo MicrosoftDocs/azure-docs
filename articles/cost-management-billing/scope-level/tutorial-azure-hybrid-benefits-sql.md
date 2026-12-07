@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Optimize centrally managed Azure Hybrid Benefit for SQL Server
 description: This tutorial guides you through proactively assigning SQL Server licenses in Azure to manage and optimize Azure Hybrid Benefit.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.date: 07/17/2026
 ms.topic: tutorial
 ms.service: cost-management-billing

@@ -1,8 +1,8 @@
 ---
 title: Azure reservation recommendations
 description: Learn about Azure reservation recommendations.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations

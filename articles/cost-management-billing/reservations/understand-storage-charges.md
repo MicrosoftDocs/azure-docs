@@ -1,12 +1,12 @@
 ---
 title: Understand how reservation discounts are applied to Azure storage services | Microsoft Docs
 description: Learn about how reserved capacity discounts are applied to Azure Blob storage, Azure Files, and Azure Data Lake Storage Gen2 resources.
-author: pri-mittal
+author: BenShy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
 ms.date: 07/17/2026
-ms.author: primittal
+ms.author: benshy
 ---
 
 # Understand how reservation discounts are applied to Azure storage services 

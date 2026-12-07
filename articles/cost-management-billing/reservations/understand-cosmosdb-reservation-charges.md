@@ -1,8 +1,8 @@
 ---
 title: Understand reservation discount in Azure Cosmos DB
 description: Learn how reservation discount is applied to provisioned throughput (RU/s) in Azure Cosmos DB.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.service: cost-management-billing
 ms.topic: concept-article
 ms.date: 07/17/2026
