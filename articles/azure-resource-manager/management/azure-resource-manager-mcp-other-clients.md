@@ -31,7 +31,7 @@ Use the following endpoint when configuring your client and app registration. Th
 | --- | --- |
 | Endpoint | `https://mcp.management.azure.com` |
 | Resource application ID | `00001111-aaaa-2222-bbbb-3333cccc4444` |
-| Delegated scope | `api://00001111-aaaa-2222-bbbb-3333cccc4444/MCP.Access` |
+| Delegated scope | `api://aaaabbbb-0000-cccc-1111-dddd2222eeee/MCP.Access` |
 | Permission ID (`MCP.Access`) | `11112222-bbbb-3333-cccc-4444dddd5555` |
 
 ## 1. Create a client app registration
