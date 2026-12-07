@@ -138,8 +138,8 @@ Create a test gateway or select an existing `Microsoft.ApiManagement/aigateways`
    {
       "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-resource-group/aigw-microsoft-learn-docs/providers/Microsoft.ApiManagement/aigateways/aigw-demo-learn",
       "identity": {
-        "principalId": "00000000-1111-1111-1111-000000000000",
-        "tenantId": "00000000-1111-1111-1111-000000000000",
+        "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+        "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
         "type": "SystemAssigned"
       },
       "location": "eastus2",
