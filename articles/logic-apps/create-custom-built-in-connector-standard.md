@@ -62,6 +62,8 @@ The following outline describes the high-level steps to build the example connec
 
 1. Register your custom built-in connector with the Azure Functions runtime extension.
 
+1. Package the connector class library as a NuGet package.
+
 1. Install the connector for use.
 
 ## Create your class library project
@@ -541,7 +543,7 @@ Create a startup class to load **CosmosDbServiceProvider** and make **CosmosDbSe
 
 ### Class library diagram for implemented classes
 
-When you're done, review the following class diagram that shows the implementation for all the classes in the **Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll** extension bundle:
+When you're done, review the following class diagram that shows the connector classes in the compiled assembly:
 
 * **CosmosDbServiceOperationsProvider**
 * **CosmosDbServiceProvider**
@@ -549,61 +551,95 @@ When you're done, review the following class diagram that shows the implementati
 
 ![Conceptual code map diagram that shows complete class implementation.](./media/create-custom-built-in-connector-standard/methods-implementation-code-map-diagram.png)
 
-## Install your connector
+## Package your connector
 
-To add the NuGet reference from the previous section, in the extension bundle named **Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll**, update the **extensions.json** file. For more information, go to the **Azure/logicapps-connector-extensions** repo, and review the PowerShell script named [**add-extension.ps1**](https://github.com/Azure/logicapps-connector-extensions/blob/main/src/Common/tools/add-extension.ps1).
+The preceding sections show code snippets, not a complete class library. Before you package the connector, make sure your project includes the complete implementation and its dependencies.
 
-1. Update the extension bundle to include the custom built-in connector.
+> [!NOTE]
+>
+> The linked sample project targets .NET Core 3.1 and uses different class names. Adapt and test the sample before using it with the .NET 8 project described in this article.
 
-1. In Visual Studio Code, which should have the **Azure Logic Apps (Standard) for Visual Studio Code** extension installed, create a logic app project, and install the extension package using the following PowerShell command:
+1. In the connector project's **CosmosDbConnector.csproj** file, add the following property group inside the `Project` element. If these properties already exist, update their values instead.
 
-   **PowerShell**
-
-   ```powershell
-   dotnet add package "Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB" --version 1.0.0  --source $extensionPath
+   ```xml
+   <PropertyGroup>
+     <AssemblyName>Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB</AssemblyName>
+     <PackageId>Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB</PackageId>
+     <Version>1.0.0</Version>
+   </PropertyGroup>
    ```
 
-   Alternatively, from your logic app project's directory using a PowerShell prompt, run the PowerShell script named [**add-extension.ps1**](https://github.com/Azure/logicapps-connector-extensions/blob/main/src/Common/tools/add-extension.ps1):
+   **AssemblyName** determines the compiled DLL's name. **PackageId** and **Version** identify the NuGet package. For your own connector, choose a unique package ID and adjust the names in the following steps.
 
-   ```powershell
-   .\add-extension.ps1 {Cosmos-DB-output-bin-NuGet-folder-path} CosmosDB
-   ```
-
-   **Bash**
-
-   To use Bash instead, from your logic app project's directory, run the PowerShell script with the following command:
+1. From the connector project directory, build and package the class library:
 
    ```bash
-   powershell -file add-extension.ps1 {Cosmos-DB-output-bin-NuGet-folder-path} CosmosDB
+   dotnet pack --configuration Release --output ./bin/Release
    ```
 
-   If the extension for your custom built-in connector was successfully installed, you get output that looks similar to the following example:
+   The command produces these files:
 
-   ```output
-   C:\Users\{your-user-name}\Desktop\demoproj\cdbproj>powershell -file C:\myrepo\github\logicapps-connector-extensions\src\Common\tools\add-extension.ps1 C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\CosmosDB
+   * **bin/Release/net8.0/Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll**: The compiled connector assembly, containing the connector classes.
+   * **bin/Release/Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.1.0.0.nupkg**: The NuGet package, containing the DLL and package metadata.
 
-   Nuget extension path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\
-   Extension dll path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\net8.0\Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll
-   Extension bundle module path is C:\Users\{your-user-name}\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows{version}
-   EXTENSION PATH is C:\Users\{your-user-name}\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows\{version}\bin\extensions.json and dll Path is C:\myrepo\github\logicapps-connector-extensions\src\CosmosDB\bin\Debug\net8.0\Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.dll
-   SUCCESS: The process "func.exe" with PID 26692 has been terminated.
-      Determining projects to restore...
-      Writing C:\Users\{your-user-name}\AppData\Local\Temp\tmpD343.tmp`<br>
-   info : Adding PackageReference for package 'Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB' into project 'C:\Users\{your-user-name}\Desktop\demoproj\cdbproj.csproj'.
-   info : Restoring packages for C:\Users\{your-user-name}\Desktop\demoproj\cdbproj.csproj...
-   info : Package 'Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB' is compatible with all the specified frameworks in project 'C:\Users\{your-user-name}\Desktop\demoproj\cdbproj.csproj'.
-   info : PackageReference for package 'Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB' version '1.0.0' updated in file 'C:\Users\{your-user-name}\Desktop\demoproj\cdbproj.csproj'.
-   info : Committing restore...
-   info : Generating MSBuild file C:\Users\{your-user-name}\Desktop\demoproj\cdbproj\obj\cdbproj.csproj.nuget.g.props.
-   info : Generating MSBuild file C:\Users\{your-user-name}\Desktop\demoproj\cdbproj\obj\cdbproj.csproj.nuget.g.targets.
-   info : Writing assets file to disk. Path: C:\Users\{your-user-name}\Desktop\demoproj\cdbproj\obj\project.assets.json.
-   log : Restored C:\Users\{your-user-name}\Desktop\demoproj\cdbproj\cdbproj.csproj (in 1.5 sec).
-   Extension CosmosDB is successfully added.
+The DLL is an individual connector assembly, not an extension bundle. The NuGet package lists its package dependencies; it doesn't necessarily contain those dependencies. If your connector references other projects, package them separately and make their packages available to NuGet. When you change and rebuild the connector, increment the package version so that NuGet doesn't reuse a cached package with the same version. For more information, review [Create a NuGet package with the dotnet CLI](/nuget/create-packages/creating-a-package-dotnet-cli).
 
-   C:\Users\{your-user-name}\Desktop\demoproj\cdbproj\>
+## Install your connector
+
+Add the connector's NuGet package to your Standard logic app project. The Azure Functions host also needs extension metadata that identifies the startup class and access to the connector DLL. For local development, this metadata can be in the workflow extension bundle's **extensions.json** file.
+
+1. In Visual Studio Code, create a Standard logic app project.
+
+   By default, Visual Studio Code creates an extension bundle-based (Node.js) project. To use your own built-in connector, you need a NuGet package-based (.NET) project, so [convert your project to a NuGet package-based project](create-standard-workflows-visual-studio-code.md#convert-project-nuget).
+
+   > [!IMPORTANT]
+   >
+   > You can't undo the conversion.
+
+1. Configure a NuGet source for the connector package and sources for its dependencies. For example, if the connector and logic app project directories are siblings, add these entries to a **NuGet.Config** file in the logic app project directory:
+
+   ```xml
+   <?xml version="1.0" encoding="utf-8"?>
+   <configuration>
+     <packageSources>
+       <add key="localConnector" value="../CosmosDbConnector/bin/Release" />
+       <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+     </packageSources>
+   </configuration>
    ```
 
-1. If any **func.exe** process is running, make sure to close or exit that process before you continue to the next step.
+   Adjust the local path to the directory containing the **.nupkg** file. If you already have a **NuGet.Config** file, add any missing sources without replacing your existing configuration. Include any other feeds needed to restore your dependencies.
+
+1. From the logic app project directory, add the package reference:
+
+   ```bash
+   dotnet add package Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB --version 1.0.0
+   ```
+
+For local development, if the host loads extensions from the workflow extension bundle, register the startup class in that bundle:
+
+> [!IMPORTANT]
+>
+> Changes to a cached bundle can affect other projects that use the same bundle version and can be lost when the bundle is updated. Preserve existing extension registrations and avoid overwriting bundled assemblies.
+
+1. Stop the local logic app host. Locate the `bin` directory for the workflow extension bundle version that your host uses. For example, the default location on Windows is under `%USERPROFILE%\.azure-functions-core-tools\Functions\ExtensionBundles\Microsoft.Azure.Functions.ExtensionBundle.Workflows\<bundle-version>\bin`. On macOS or Linux, the equivalent location is under `~/.azure-functions-core-tools/Functions/ExtensionBundles/Microsoft.Azure.Functions.ExtensionBundle.Workflows/<bundle-version>/bin`.
+
+1. Copy the connector DLL from **bin/Release/net8.0** in the connector project to the bundle's `bin` directory. The host must also be able to resolve the connector's dependencies. If required dependencies aren't already available to the host, make compatible assemblies available without overwriting existing bundle assemblies.
+
+1. In that directory's **extensions.json** file, add the following object to the existing `extensions` array. The `typeName` value identifies the startup class and the assembly containing it. Keep the existing entries and use a unique `name` for your connector.
+
+   ```json
+   {
+     "name": "CustomCosmosDbConnector",
+     "typeName": "Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.CosmosDbServiceProviderStartup, Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB"
+   }
+   ```
+
+1. Restart the local logic app host.
+
+If your project uses generated project-level extension metadata instead of a bundle, check that its **extensions.json** identifies your startup class and that the host can resolve the connector assembly and dependencies.
+
+The sample repository's [**add-extension.ps1**](https://github.com/Azure/logicapps-connector-extensions/blob/main/src/Common/tools/add-extension.ps1) illustrates package and bundle registration for an older sample. It uses a `netcoreapp3.1` output path and a different startup class name, so don't use it unchanged with this article's .NET 8 example.
 
 ## Test your connector
 
