@@ -2,12 +2,12 @@
 title: Troubleshoot Flex Plan
 titleSuffix: Microsoft Cost Management
 description: Resolve common Flex Plan discovery, purchase, benefit application, billing, utilization, and scope issues.
-author: pri-mittal
+author: uj-san
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
-ms.date: 11/10/2026
-ms.author: primittal
+ms.date: 12/08/2026
+ms.author: samut
 ---
 
 # Troubleshoot Flex Plan
