@@ -48,6 +48,8 @@ For more information, review the following documentation:
   >
   > This authoring capability is currently available only in Visual Studio Code.
 
+* Azure Functions Core Tools to run and test the logic app locally. The Azure Logic Apps (Standard) extension downloads Core Tools as a managed dependency. If you use a separate installation, [download and install Core Tools](../azure-functions/functions-run-local.md#install-the-azure-functions-core-tools). For a .NET 10 host, use Core Tools 4.16.0 or later. Run `func --version` to check the command-line installation; Visual Studio Code might use a different managed copy.
+
 * An Azure Cosmos DB account, database, and container or collection. For more information, review [Quickstart: Create an Azure Cosmos DB account, database, container and items from the Azure portal](/azure/cosmos-db/sql/create-cosmosdb-resources-portal).
 
 ## High-level steps
@@ -67,6 +69,14 @@ The following outline describes the high-level steps to build the example connec
 1. Install the connector for use.
 
 ## Create your class library project
+
+> [!IMPORTANT]
+>
+> This example targets .NET 8. The legacy in-process Logic Apps host runs on .NET 8 and can't load a connector built for .NET 10. [.NET 8 reached end of support on November 10, 2026](/lifecycle/products/microsoft-net-and-net-core), so plan to migrate.
+>
+> The newer out-of-process Logic Apps host supports .NET 10. For a NuGet-based app, follow [Migrate NuGet-based Logic Apps Standard apps and custom built-in connectors to .NET 10](https://techcommunity.microsoft.com/blog/integrationsonazureblog/migrate-nuget-based-logic-apps-standard-apps-and-custom-built-in-connectors-to-n/4573057) to update and test the connector, dependencies, project, and deployment settings. The migration guide validates an action connector, not a trigger or converter like those in this example. Test this example separately before using it on .NET 10.
+>
+> If an existing app uses `LOGICAPP_INPROC_REDIRECT=1`, preserve that setting until the .NET 10 build is validated and the deployment is ready. A .NET 10 host can also use compatible .NET 8-targeted packages, but their dependencies still require validation.
 
 1. In Visual Studio Code, create a .NET 8 class library project. For example, from a terminal, run the following command:
 
@@ -713,6 +723,8 @@ Add the connector's NuGet package to your Standard logic app project. The Azure 
    ```bash
    dotnet add package Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB --version 1.0.0
    ```
+
+For a .NET 10 NuGet-based project, use project-level extension metadata instead of editing the bundle. Follow the migration guidance in [Create your class library project](#create-your-class-library-project).
 
 For local development, if the host loads extensions from the workflow extension bundle, register the startup class in that bundle:
 
