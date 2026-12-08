@@ -180,14 +180,13 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
      Any files in the `$HOME` directory but outside of `clouddrive` will be lost when deleting
      the `.img` file. To preserve them, follow these steps:
 
-     1. Download the `.img` file from the Azure portal to an Ubuntu/Debian environment, including
-        a VM or WSL.
-     1. Run the following commands to install the recovery tools, set the image path, and create
-        a recovery directory:
+     1. Download the `.img` file from the Azure portal to a Linux environment, such as a VM or WSL,
+        with `sudo` access.
+     1. Install `e2fsprogs`: use `sudo apt-get install e2fsprogs` on Ubuntu/Debian,
+        `sudo tdnf install e2fsprogs` on Azure Linux 3.0, or `sudo dnf install e2fsprogs`
+        on Azure Linux 4.0. Then set the image path and create a recovery directory:
 
         ```bash
-        sudo apt-get install e2fsprogs
-
         # Set the absolute path to your downloaded image.
         # WSL example: /mnt/c/Users/<windows-user>/Downloads/acc_user.img
         image='/absolute/path/to/acc_user.img'
