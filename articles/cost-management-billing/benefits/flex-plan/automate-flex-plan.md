@@ -2,7 +2,7 @@
 title: Automate Flex Plan operations
 titleSuffix: Microsoft Cost Management
 description: Learn how to automate Flex Plan discovery, purchasing, management, monitoring, and cost-data retrieval.
-author: saMut
+author: uj-san
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to

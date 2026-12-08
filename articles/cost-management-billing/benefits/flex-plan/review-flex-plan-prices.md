@@ -2,7 +2,7 @@
 title: Review Flex Plan prices in your price sheet
 titleSuffix: Microsoft Cost Management
 description: Learn how to find Flex Plan prices in your price sheet, compare them with on-demand prices, and identify the Flex Plan offer for each price.
-author: saMut
+author: uj-san
 ms.author: samut
 ms.reviewer: vikdesai
 ms.service: cost-management-billing

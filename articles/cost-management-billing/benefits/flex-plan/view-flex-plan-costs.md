@@ -2,7 +2,7 @@
 title: View Flex Plan costs and usage in Cost Management
 titleSuffix: Microsoft Cost Management
 description: Learn how to see Flex Plan purchases, the usage a Flex Plan covers, and the products and resources that use it in cost analysis, budgets, exports, and downloads.
-author: saMut
+author: uj-san
 ms.author: samut
 ms.reviewer: vikdesai
 ms.service: cost-management-billing

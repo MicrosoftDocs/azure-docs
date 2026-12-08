@@ -2,7 +2,7 @@
 title: Buy a Flex Plan
 titleSuffix: Microsoft Cost Management
 description: Learn the permissions, commitment considerations, and Azure portal steps for purchasing a Flex Plan.
-author: saMut
+author: uj-san
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to

@@ -2,7 +2,7 @@
 title: Understand Flex Plan billing and charges
 titleSuffix: Microsoft Cost Management
 description: Learn how upfront and monthly Flex Plan commitments, usage, invoices, and amortized costs work.
-author: saMut
+author: uj-san
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: concept-article
