@@ -289,7 +289,7 @@ sections:
 
           When remediation is required, Microsoft prioritizes and deploys security updates based on vulnerability, severity, exploitability, and potential customer impact. These updates are managed by Microsoft, and in rare cases where customer action is necessary, the relevant guidance is communicated as appropriate.
 
-As a general security practice, Microsoft limits the disclosure of internal implementation details and component-level vulnerability assessments to help protect the security of the service.
+          As a general security practice, Microsoft limits the disclosure of internal implementation details and component-level vulnerability assessments to help protect the security of the service.
 
   - name: Performance
     questions:
