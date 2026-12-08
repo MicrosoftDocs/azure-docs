@@ -40,7 +40,7 @@ In an [Azure landing zone](/azure/cloud-adoption-framework/ready/landing-zone/),
 
 ## Select outbound connectivity
 
-Select `network.outboundType` independently of `network.model`. Both onboarding workbooks preselect `UserDefinedRouting`, which is also the tool's fallback when no value is supplied. This differs from a direct ARM create request, which defaults to `LoadBalancer` when you omit `properties.outboundType`.
+Select `network.outboundType` independently of `network.model`. Both onboarding workbooks preselect `UserDefinedRouting`, which is also the tool's fallback when you don't supply a value. This selection differs from a direct ARM create request, which defaults to `LoadBalancer` when you omit `properties.outboundType`.
 
 1. For **`UserDefinedRouting`**, record the actual reachable firewall or NVA private IP in `network.nvaNextHop`. Assign ownership for peering and connectivity, forwarding, firewall allow rules, and SNAT. A NAT Gateway public IP isn't an NVA next hop.
 1. For **`LoadBalancer`**, select AKS load-balancer-based egress. No NVA IP is required and Stage 2 doesn't create UDR tables. This option doesn't create a NAT Gateway or override customer network controls.

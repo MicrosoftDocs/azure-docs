@@ -74,7 +74,7 @@ By default, the management plane has a public IP. If it must be private, follow 
    - Select the virtual network created during prerequisites.
    - Select the `aksSubnet` subnet.
    - To route outbound traffic through your own firewall or network virtual appliance, select user-defined routing.
-   - For user-defined routing, select a separate management subnet delegated to `Microsoft.ContainerService/managedClusters`. This keeps node-to-API-server traffic inside your virtual network; it doesn't remove the management plane's public IP.
+   - For user-defined routing, select a separate management subnet delegated to `Microsoft.ContainerService/managedClusters`. This configuration keeps node-to-API-server traffic inside your virtual network. It doesn't remove the management plane's public IP.
 
 2. Select **Next**.
 
