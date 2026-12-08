@@ -70,6 +70,10 @@ Consider these inputs:
 - Expected warm-hit ratio and Blob-fallback rate.
 - Failure tolerance when a cache node is replaced.
 
+Use the [DACS Azure VM explorer](https://github.com/Azure-Samples/azure-container-storage-samples/blob/main/dacs/azure_vm_configs/AGENT.md) to compare candidate VM sizes by vCPU count, memory, local NVMe capacity and disk count, and documented outbound network bandwidth. Filter by region and hardware requirements to shortlist sizes for your cache node pool.
+
+The explorer provides hardware specifications, not a DACS support matrix. Confirm that your selected size meets the [DACS preview support requirements](distributed-accelerator-for-cloud-storage-quickstart.md#dacs-preview-support-requirements) and is available to your subscription. Documented network bandwidth doesn't guarantee application throughput. Validate your configuration with representative workloads.
+
 Distributed accelerator for cloud storage supports up to 100 nodes. More cache servers increase aggregate capacity and can increase fan-in bandwidth to a reader. The client and cluster network can become the limiting factors before NVMe throughput is exhausted.
 
 > [!NOTE]
