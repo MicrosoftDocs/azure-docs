@@ -200,15 +200,17 @@ You can change a domain between using an Azure Front Door-managed certificate an
 
 #### Renew Azure Front Door-managed certificates
 
+This section describes renewal of existing managed certificates. It doesn't change the requirements for initial domain validation.
+
 Azure Front Door starts renewing managed certificates 45 days before they expire. Front Door supports HTTP file-token validation to automatically revalidate domain ownership during renewal. When automatic validation succeeds, you don't need to update a DNS TXT record for that renewal.
 
 Automatic renewal can work through an indirect CNAME chain, including Azure Traffic Manager, when traffic reaches Front Door and the Front Door endpoint is within the first three CNAME hops.
 
 Automatic validation can fail if traffic is routed to another service instead of Front Door. For example, a validation attempt can fail while Traffic Manager routes traffic to a failover endpoint. Front Door retries periodically and can complete renewal after traffic returns to Front Door. For production deployments with indirect CNAMEs, we recommend customer-managed certificates (BYOC) for more predictable certificate lifecycle management.
 
-**Limitations:** HTTP file-token validation doesn't support wildcard domains. Use DNS TXT revalidation for wildcard managed certificates. For apex domains and CNAME flattening, follow the existing [apex-domain certificate renewal guidance](apex-domain.md#azure-front-door-managed-tls-certificate-rotation).
-
-This section describes renewal of existing managed certificates. It doesn't change the requirements for initial domain validation.
+> [!NOTE]
+> - HTTP file-token validation doesn't support wildcard domains. Use DNS TXT revalidation for wildcard managed certificates.
+> - For apex domains and CNAME flattening, follow the existing [apex-domain certificate renewal guidance](apex-domain.md#azure-front-door-managed-tls-certificate-rotation).
 
 If automatic validation doesn't complete, you can revalidate domain ownership by using a DNS TXT record. When the domain shows **Pending revalidation**, select that status and then select **Regenerate**. Update the corresponding DNS TXT record with the new validation value. Use the newly generated value rather than a value from a previous renewal. You can use this method even while traffic is routed to another service.
 
