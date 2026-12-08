@@ -194,6 +194,94 @@ The metadata properties describe how the designer identifies, displays, and conf
 * **Capabilities** declares the operation type that the connector supports. This example declares a trigger.
 * **ConnectionParameters** describes the connection information the designer collects. **Type** marks the connection string as sensitive, **ParameterSource** specifies app configuration as its source, and **UIDefinition** supplies the label, description, tooltip, and required-field constraint shown in the designer.
 
+##### Define multiple connection fields or options with ConnectionParameterSets
+
+> [!NOTE]
+>
+> The Azure Cosmos DB example in this article doesn't use **ConnectionParameterSets**. The example uses **ConnectionParameters** because it needs only a connection string. This section is for reference if your own connector needs a different connection model.
+
+Instead of **ConnectionParameters**, you can set the **ConnectionParameterSets** property on **ServiceOperationApiProperties**. Use parameter sets when your connector needs several connection fields, such as a server URL, username, and password, or when you want to offer different connection options, such as different authentication types. Each **ConnectionParameterSet** represents one option. If you define multiple sets, the designer lets you select a set and shows the parameters for that set. Define either **ConnectionParameters** or **ConnectionParameterSets**, not both.
+
+The following example shows a connector for a hypothetical FTP service that uses one parameter set with three fields. In the service metadata, set **ConnectionParameterSets** instead of **ConnectionParameters**:
+
+```csharp
+Properties = new ServiceOperationApiProperties
+{
+   // Other properties omitted for brevity.
+   ConnectionParameterSets = GetConnectionParameterSets(),
+},
+```
+
+The helper method creates the parameter set and its fields:
+
+```csharp
+private static ConnectionParameterSets GetConnectionParameterSets()
+{
+   var parameterSet = new ConnectionParameterSet
+   {
+      Name = "serverCredentials",
+      UIDefinition = new UIDefinition
+      {
+         DisplayName = "Server credentials",
+         Description = "Connect by using a server URL, username, and password.",
+      },
+   };
+
+   parameterSet.Parameters.Add("serverUrl", new ConnectionStringParameters
+   {
+      Type = ConnectionStringType.StringType,
+      ParameterSource = ConnectionParameterSource.AppConfiguration,
+      UIDefinition = new UIDefinition
+      {
+         DisplayName = "Server URL",
+         Description = "The URL of the FTP server, for example ftp://host:21.",
+         Constraints = new Constraints { Required = "true" },
+      },
+   });
+
+   parameterSet.Parameters.Add("username", new ConnectionStringParameters
+   {
+      Type = ConnectionStringType.StringType,
+      ParameterSource = ConnectionParameterSource.AppConfiguration,
+      UIDefinition = new UIDefinition
+      {
+         DisplayName = "Username",
+         Description = "The username for the FTP server.",
+         Constraints = new Constraints { Required = "true" },
+      },
+   });
+
+   parameterSet.Parameters.Add("password", new ConnectionStringParameters
+   {
+      Type = ConnectionStringType.SecureString,
+      ParameterSource = ConnectionParameterSource.AppConfiguration,
+      UIDefinition = new UIDefinition
+      {
+         DisplayName = "Password",
+         Description = "The password for the FTP server.",
+         Constraints = new Constraints { Required = "true" },
+      },
+   });
+
+   return new ConnectionParameterSets
+   {
+      UIDefinition = new UIDefinition
+      {
+         DisplayName = "Connection",
+         Description = "FTP server connection.",
+      },
+      Values = new[] { parameterSet },
+   };
+}
+```
+
+* **ConnectionParameterSets** contains the available sets in **Values**. Its **UIDefinition** describes the connection options in the designer.
+* **ConnectionParameterSet** defines one connection option. **Name** identifies the set, and **UIDefinition** supplies the option's display name and description.
+* **Parameters** contains the fields for a set. Each dictionary key, such as `serverUrl`, is the parameter name. Your connector uses this name to read the value from the connection parameters at runtime, for example, in **InvokeOperation()** or **GetBindingConnectionInformation()**.
+* Each **ConnectionStringParameters** object works like the connection string in the Azure Cosmos DB example. **Type** set to **SecureString** marks sensitive values such as passwords, **ParameterSource** specifies app configuration as the value source, and **UIDefinition** supplies the field's label, description, and constraints.
+
+To offer more than one connection option, create another **ConnectionParameterSet** with its own **Name** and **Parameters**, and add it to **Values**. Your runtime code must then handle the parameters from each set.
+
 #### GetOperations()
 
 The designer calls **GetOperations()** to retrieve the operations that the connector provides. In this example, the connector has one trigger operation, `receiveDocument`. The provider's constructor creates two collections: one with the operation's basic metadata and another with its operation manifest.
