@@ -6,7 +6,7 @@ author: msmbaldwin
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 09/18/2026
+ms.date: 12/07/2026
 ms.author: mbaldwin
 ai-usage: ai-assisted
 ---
@@ -97,6 +97,8 @@ Customers can use [Transport Layer Security (TLS)](https://en.wikipedia.org/wiki
 
 [Perfect Forward Secrecy (PFS)](https://en.wikipedia.org/wiki/Forward_secrecy) protects connections between customers' client systems and Microsoft cloud services by using unique keys for each connection. Connections support RSA-based 2,048-bit key lengths, ECC 256-bit key lengths, SHA-384 message authentication, and AES-256 data encryption.
 
+PFS limits the impact of a later key compromise, but it doesn't protect against quantum-capable attacks on RSA-based or ECC-based key exchange. Similarly, TLS 1.3 doesn't provide post-quantum protection unless the negotiated key exchange is quantum-resistant. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
+
 ### Azure Storage transactions
 
 When you interact with Azure Storage through the Azure portal, all transactions take place over HTTPS. You can also use the Storage REST API over HTTPS to interact with Azure Storage. You can enforce the use of HTTPS when you call the REST APIs by enabling the secure transfer requirement for the storage account.
@@ -140,3 +142,4 @@ For more information about key management in Azure, see [Key management in Azure
 - [Data encryption at rest](encryption-atrest.md)
 - [Data security and encryption best practices](data-encryption-best-practices.md)
 - [Key management in Azure](key-management.md)
+- [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness)
