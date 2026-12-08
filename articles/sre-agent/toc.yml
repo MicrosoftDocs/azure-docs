@@ -10,6 +10,8 @@ items:
         href: evaluate.md
       - name: Create and set up
         href: create-and-set-up.md
+      - name: Start with the SRE Azure CLI extension
+        href: get-started-cli.md
       - name: Team onboarding
         href: team-onboard.md
       - name: Complete setup
@@ -280,8 +282,12 @@ items:
         href: pricing-billing.md
       - name: Create a support request
         href: create-support-request.md
-      - name: API reference
-        href: api-reference.md
+      - name: API and CLI reference
+        items:
+          - name: API reference
+            href: api-reference.md
+          - name: SRE CLI command reference
+            href: https://github.com/microsoft/sre-agent/blob/main/cli/command-reference.md
       - name: Deploy with Infrastructure as Code
         href: deploy-iac.md
       - name: Disaster recovery
