@@ -6,7 +6,7 @@ author: varunbms
 ms.service: azure-health-data-services
 ms.subservice: dicom-service
 ms.topic: reference
-ms.date: 08/11/2026
+ms.date: 12/02/2026
 ms.author: buchvarun
 ---
 
@@ -113,20 +113,13 @@ If an attribute is padded with nulls, the attribute is indexed when searchable a
 The [external metadata](external-metadata.md#store-stow-rs) documentation explains the ability to store DICOM file with external metadata.
 
 #### Store DICOM file with Expiry
-Expiry headers allow users to specify a future deletion time when storing.
+Expiry headers allow users to specify a future deletion time when storing DICOM instances with STOW-RS.
 
-In order to set an expiry time, the following headers must be set on POST or PUT requests.
+[!INCLUDE [DICOM expiry headers](../includes/dicom-expiry-headers.md)]
 
-| Header                                | Accepted Values    | Description                                                                                  | Required |
-| :------------------------------------ | :----------------- | :------------------------------------------------------------------------------------------- | :------- |
-| `msdicom-expiry-time-milliseconds`    | `Integer Value`> 0 | The number of milliseconds after which the study should be deleted.                          | Yes      |
-| `msdicom-expiry-option`               | `RelativeToNow`    | How the deletion time is calculated. Currently the only supported option is `RelativeToNow`  | No       |
-| `msdicom-expiry-level`                | `Study`            | The level at which the expiry should be set. Currently only supported at the `Study` level.  | No       |
+The DICOM service calculates the expiry time based on when it receives the request. The deletion might not happen at the exact calculated time, but within a few hours of the calculated time.
 
-
-At this time, expiry is only supported at the study level, meaning that all instances of a study will be deleted at the same time. If multiple instances are stored for the same study in separate requests, the deletion will be based on the expiry headers sent in the last STOW request. In the case that the last STOW request doesn't specify expiry headers, the study won't be scheduled for deletion and any previously sent expiry headers will be ignored.
-
-The `RelativeToNow` expiry option will calculate the expiry time based on the time the request is received by the DICOM service. The deletion may not happen at the exact time calculated, but within a few hours of the calculated time. 
+For STOW-RS requests, expiry applies only at the study level. All instances in a study are deleted at the same time. If multiple requests store instances for the same study, the expiry headers in the last STOW request determine whether and when the study is scheduled for deletion. If the last STOW request doesn't include expiry headers, the study isn't scheduled for deletion and previously set expiry headers are ignored.
 
 #### Store response status codes
 
@@ -899,6 +892,46 @@ The request payload contains the Change UPS State Data Elements. These data elem
 
 * **Transaction UID (0008, 1195)**. The request payload includes a Transaction UID. The user agent creates the Transaction UID when requesting a transition to the `IN PROGRESS` state for a given Workitem. The user agent provides that Transaction UID in subsequent transactions with that Workitem.
 * **Procedure Step State (0074, 1000)**. The legal values correspond to the requested state transition. These are: `IN PROGRESS`, `COMPLETED`, or `CANCELED`.
+
+#### Automatically delete completed Workitems
+
+You can schedule an individual Workitem for automatic deletion when you change its state from `IN PROGRESS` to `COMPLETED`.
+
+[!INCLUDE [DICOM expiry headers](../includes/dicom-expiry-headers.md)]
+
+For example, to make a Workitem eligible for deletion seven days after completion, send the following request:
+
+```http
+PUT https://<service-url>/v2/workitems/<workitem-uid>/state
+Accept: application/dicom+json
+Content-Type: application/dicom+json
+msdicom-expiry-time-milliseconds: 604800000
+
+[
+  {
+    "00081195": {
+      "vr": "UI",
+      "Value": ["<transaction-uid>"]
+    },
+    "00741000": {
+      "vr": "CS",
+      "Value": ["COMPLETED"]
+    }
+  }
+]
+```
+
+Omit the expiry headers to leave the Workitem without an automatic deletion time. Invalid expiry headers, or expiry requested for a state other than `COMPLETED`, return `400 (Bad Request)`.
+
+You can set expiry only on the first successful transition to `COMPLETED`. You can't subsequently extend, shorten, or remove it. Repeating the completion request doesn't change the existing expiry.
+
+##### How automatic deletion works
+
+Deletion is asynchronous and might not occur at the calculated expiry time. After expiry, the Workitem becomes eligible for cleanup and might remain retrievable until cleanup removes it. No fixed deletion deadline is guaranteed.
+
+After deletion, retrieval returns `404 (Not Found)`. Deleting a Workitem doesn't delete its referenced DICOM studies or instances.
+
+Successful expiry batches emit a `delete-expired-workitems` audit event. For more information about DICOM service audit logs, see [Enable diagnostic logging](enable-diagnostic-logging.md).
 
 #### Change Workitem state response status codes
 
