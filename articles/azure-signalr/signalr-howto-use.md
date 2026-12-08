@@ -92,6 +92,11 @@ There are a few [options](https://github.com/Azure/azure-signalr/blob/dev/src/Mi
 - Default value is `null`.
 - This option can be useful when you want to share the same Azure SignalR instance for different app servers containing the same hub names. If not set, all the connected app servers are considered to be instances of the same application.
 
+> [!NOTE]
+> `ApplicationName` acts as syntactic sugar by prefixing the hub name with the specified application name.
+>
+> Ensure that the combination of `ApplicationName` and hub name is unique across applications to prevent naming conflicts.
+
 #### `ClaimsProvider`
 
 - Default value is `null`.
@@ -244,9 +249,9 @@ There are a few [options](https://github.com/Azure/azure-signalr/blob/dev/src/Mi
 - This option can be useful when you want to share the same Azure SignalR instance for different app servers containing the same hub names. If not set, all the connected app servers are considered to be instances of the same application.
 
 > [!NOTE]
-> ApplicationName acts as syntactic sugar by prefixing the hub name with the specified application name.
+> `ApplicationName` acts as syntactic sugar by prefixing the hub name with the specified application name.
 >
-> Ensure that the combination of ApplicationName and hub name is unique across applications to prevent naming conflicts.
+> Ensure that the combination of `ApplicationName` and hub name is unique across applications to prevent naming conflicts.
 
 #### `ClaimProvider`
 
