@@ -103,6 +103,8 @@ The following screenshot shows the linter in the command line. The output from t
 
 You can integrate these checks as a part of your CI/CD pipelines. You can use a GitHub action to attempt a bicep build. Errors fail the pipelines.
 
+Warnings don't fail the build. Set rules that must block deployment to `error` in your [linter configuration](./bicep-config-linter.md). Compilation and linting don't check live resource state or establish deployment safety. For CI/CD steps that add snapshot checks, what-if review, and deployment, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md).
+
 ## Silencing false positives
 
 Sometimes, a rule has false positives. For example, you might need to include a link to a blob storage directly without using the [environment()](./bicep-functions-deployment.md#environment) function.
