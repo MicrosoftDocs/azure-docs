@@ -80,6 +80,12 @@ Use the *entity ID* to access an entity. An entity ID is a pair of strings that 
 
 For example, a `Counter` entity function might be used for keeping score in an online game. Each instance of the game has a unique entity ID, such as `@Counter@Game1` and `@Counter@Game2`. To target an entity, specify its entity ID.
 
+::: zone pivot="durable-functions"
+
+Don't use `.` or `..` as the entire entity key when reading entity state or signaling an entity with the JavaScript or Python Durable Functions client. You can use periods within a key, such as `order.123`.
+
+::: zone-end
+
 ### Entity operations
 
 To invoke an operation on an entity, specify:
