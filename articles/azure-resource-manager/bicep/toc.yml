@@ -4,7 +4,7 @@ items:
   - name: Overview
     items:
       - name: What is Bicep?
-        displayName: benefits,faq,playground
+        displayName: benefits,why bicep,faq,playground,infrastructure as code,iac
         href: overview.md
       - name: Compare JSON and Bicep
         href: compare-template-syntax.md

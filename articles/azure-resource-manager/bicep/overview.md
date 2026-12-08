@@ -1,193 +1,221 @@
 ﻿---
 title: What is Bicep?
-description: Understand the Bicep language for deploying infrastructure to Azure. Gain an improved authoring experience over one with JSON to develop templates.
-ms.topic: article
+description: Learn how Bicep helps you define, deploy, and manage Azure infrastructure as code with concise syntax, first-class tooling, AI assistance, reusable modules, and safe, repeatable deployments.
+ms.topic: overview
 ms.custom: devx-track-bicep
-ms.date: 01/08/2026
+ms.date: 12/07/2026
 ---
 
 # What is Bicep?
 
-Bicep is a domain-specific language that uses declarative syntax to deploy Azure resources. In a Bicep file, you define the infrastructure you want to deploy to Azure and then use that file throughout the development lifecycle to repeatedly deploy that infrastructure. Your resources are deployed in a consistent manner.
+Bicep is Azure's native infrastructure-as-code (IaC) language. You describe the Azure resources you want in a concise, declarative Bicep file, and Azure Resource Manager creates, updates, and orchestrates your resources in the right order every time you deploy.
 
-Bicep provides concise syntax, reliable type safety, and support for reusing code. Bicep offers an optimal authoring experience for your [infrastructure-as-code](/devops/deliver/what-is-infrastructure-as-code) solutions in Azure.
+Bicep is designed from the ground up for Azure. It gives you day-zero access to every Azure resource type and API version, rich editor tooling with type safety and IntelliSense, AI-assisted authoring, reusable modules, and safe, repeatable deployments with no state files to manage. Bicep is free, open source, and fully supported by Microsoft.
 
 [!INCLUDE [Bicep-experimental-features-not-supported](../../../includes/resource-manager-experimental-features.md)]
 
-## Benefits of Bicep
+## Why Bicep?
 
-Bicep provides the following advantages:
+### Clean, readable code
 
-- **Support for all resource types and API versions**: Bicep immediately supports all preview and GA versions for Azure services. As soon as a resource provider introduces new resource types and API versions, you can use them in your Bicep file. You don't need to wait for tools to be updated before using new services.
-- **Simple syntax**: When compared to the equivalent JSON template, Bicep files are more concise and easier to read. Bicep doesn't require prior knowledge of programming languages. Bicep syntax is declarative and specifies which resources and resource properties you want to deploy.
+Bicep syntax is concise and approachable, so your infrastructure code is easy to write, review, and maintain. You don't need prior programming experience to be productive. Give each resource a symbolic name, reference its properties directly, and use string interpolation, conditions, and [loops](./loops.md) to express what you need.
 
-  The following examples show the difference between a Bicep file and the equivalent JSON template. Both examples deploy a storage account:
+The following Bicep file deploys a storage account with a blob container, and picks a more resilient SKU in production:
 
-  # [Bicep](#tab/bicep)
+```bicep
+@description('The Azure region for all resources.')
+param location string = resourceGroup().location
 
-  ```bicep
-  param location string = resourceGroup().location
-  param storageAccountName string = 'toylaunch${uniqueString(resourceGroup().id)}'
+@allowed([
+  'dev'
+  'prod'
+])
+param environment string = 'dev'
 
-  resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
-    name: storageAccountName
-    location: location
-    sku: {
-      name: 'Standard_LRS'
-    }
-    kind: 'StorageV2'
-    properties: {
-      accessTier: 'Hot'
-    }
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: 'toylaunch${uniqueString(resourceGroup().id)}'
+  location: location
+  sku: {
+    name: environment == 'prod' ? 'Standard_GRS' : 'Standard_LRS'
   }
-  ```
+  kind: 'StorageV2'
+}
 
-  # [JSON](#tab/json)
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
+  parent: storageAccount
+  name: 'default'
+}
 
-  ```json
-  {
-    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-    "contentVersion": "1.0.0.0",
-    "parameters": {
-      "location": {
-        "type": "string",
-        "defaultValue": "[resourceGroup().location]"
-      },
-      "storageAccountName": {
-        "type": "string",
-        "defaultValue": "[format('toylaunch{0}', uniqueString(resourceGroup().id))]"
-      }
-    },
-    "resources": [
-      {
-        "type": "Microsoft.Storage/storageAccounts",
-        "apiVersion": "2023-05-01",
-        "name": "[parameters('storageAccountName')]",
-        "location": "[parameters('location')]",
-        "sku": {
-          "name": "Standard_LRS"
-        },
-        "kind": "StorageV2",
-        "properties": {
-          "accessTier": "Hot"
-        }
-      }
-    ]
-  }
-  ```
+resource container 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
+  parent: blobService
+  name: 'uploads'
+}
 
-  ---
+output blobEndpoint string = storageAccount.properties.primaryEndpoints.blob
+```
 
-- **Authoring experience**: When you use the [Bicep Extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-bicep) to create your Bicep files, you get a first-class authoring experience. The editor provides rich type safety, IntelliSense, and syntax validation.
+Bicep automatically works out that the container depends on the storage account, so you never need to declare dependencies by hand. For more about the language, see [Bicep file structure and syntax](./file.md).
 
-  ![A screen capture of authoring a Bicep file in real time](./media/overview/bicep-intellisense.gif)
+### Day-zero support for all of Azure
 
-  You can also create Bicep files in Visual Studio with the [Bicep extension for Visual Studio](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.visualstudiobicep).
+Bicep supports every Azure resource type and API version, both preview and generally available, as soon as a resource provider ships it. You don't wait for a provider plugin or tool update before you can use a new Azure service or feature. To explore what you can deploy, see the [Bicep resource reference](/azure/templates/).
 
-- **Repeatable results**: Deploy your infrastructure throughout the development lifecycle with confidence that your resources are deployed consistently. Bicep files are idempotent, which means that you can deploy the same file many times and get the same resource types in the same state. You can develop one file that represents the desired state instead of developing many separate files to represent updates. For example, the following file creates a storage account. If you deploy this template and the storage account when the specified properties already exist, changes aren't made:
+### First-class authoring experience
 
-  # [Bicep](#tab/bicep)
+The [Bicep extension for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-bicep) understands the schema of every Azure resource, so it catches mistakes as you type rather than at deployment time. You get:
 
-  ```bicep
-  param location string = resourceGroup().location
-  
-  resource mystore 'Microsoft.Storage/storageAccounts@2023-05-01' = {
-    name: 'mystorageaccount'
-    location: location
-    sku: {
-      name: 'Standard_LRS'
-    }
-    kind: 'StorageV2'
-  }
-  ```
+- IntelliSense and completions for resource types, API versions, properties, and allowed values.
+- Type checking and validation, with quick fixes for common problems.
+- Go to definition, find references, rename, and hover documentation.
+- A built-in [linter](./linter.md) that applies best practices and can be customized for your team.
+- Refactoring tools like [extracting parameters, variables, and types](./visual-studio-code.md#extract-parameters-variables-and-types), plus [Paste JSON as Bicep](./visual-studio-code.md#paste-json-as-bicep-command).
+- A [visualizer](./visual-studio-code.md#open-bicep-visualizer-command) that shows your resources and their relationships as a diagram.
+- A [deployment pane](./visual-studio-code.md#show-deployment-pane-command) to validate, preview, and deploy without leaving the editor.
 
-  # [JSON](#tab/json)
+![A screen capture of authoring a Bicep file in real time.](./media/overview/bicep-intellisense.gif)
 
-  ```json
-  {
-    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-    "contentVersion": "1.0.0.0",
-    "parameters": {
-      "location": {
-        "type": "string",
-        "defaultValue": "[resourceGroup().location]"
-      }
-    },
-    "resources": {
-      "mystore": {
-        "type": "Microsoft.Storage/storageAccounts",
-        "apiVersion": "2023-05-01",
-        "name": "mystorageaccount",
-        "location": "[parameters('location')]",
-        "sku": {
-          "name": "Standard_LRS"
-        },
-        "kind": "StorageV2"
-      }
-    }
-  }
-  ```
+You can also author Bicep files in Visual Studio with the [Bicep extension for Visual Studio](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.visualstudiobicep), or experiment with expressions interactively in the [Bicep console](./bicep-console.md).
 
----
+### Built for AI-assisted development
 
-- **Orchestration**: You don't have to worry about the complexities of ordering operations. Azure Resource Manager orchestrates the deployment of interdependent resources so that they're created in the correct order. When possible, Resource Manager deploys resources in parallel, which helps your deployments to finish faster than serial deployments. You deploy the file through one rather than multiple imperative commands.
+Bicep works great with AI coding assistants like GitHub Copilot. The [Bicep MCP server](./bicep-mcp-server.md) gives AI agents accurate, up-to-date context, such as Azure resource type schemas, Bicep best practices, Azure Verified Modules metadata, and compiler diagnostics, so they generate valid, high-quality Bicep code. Because Bicep is concise and strongly typed, it's easy for both people and AI tools to read, and easy to review what an agent produces.
+
+To try it, see [Quickstart: Create Bicep files with Visual Studio Code and Bicep MCP server](./quickstart-create-bicep-use-visual-studio-code-model-context-protocol.md).
+
+### Reuse and share at scale
+
+Build on proven building blocks instead of starting from scratch:
+
+- **[Modules](./modules.md)**: Split your infrastructure into composable, reusable units.
+- **[Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/)**: Use Microsoft-owned modules, aligned with the Azure Well-Architected Framework, from the [public module registry](./modules.md#public-module-registry).
+- **[Private module registries](./private-module-registry.md)** and **[template specs](./template-specs.md)**: Publish and version your organization's approved modules.
+- **[User-defined types](./user-defined-data-types.md)**, **[user-defined functions](./user-defined-functions.md)**, and **[imports](./bicep-import.md)**: Share strongly typed contracts and logic across files.
+- **[Parameters files](./parameter-files.md)**: Use `.bicepparam` files with full type checking to configure each environment.
+
+### Safe, repeatable deployments
+
+- **Declarative and idempotent**: Describe the desired state once. Deploy the same file as many times as you like, and Resource Manager only changes what's different.
+- **Orchestration built in**: Resource Manager deploys interdependent resources in the correct order, and deploys independent resources in parallel so your deployments finish faster.
 
    :::image type="content" source="./media/overview/bicep-processing.png" alt-text="A diagram comparing deployment between a Bicep file and infrastructure as code not in a template." border="false":::
 
-- **Modularity**: Use [modules](./modules.md) to segment your Bicep code into manageable parts. Modules help you to reuse code and simplify development. A module deploys a set of related resources. Add a module to a Bicep file when you need to deploy those resources.
-- **Integration with Azure services**: Bicep integrates with Azure services such as Azure Policy, template specs, and Azure Blueprints.
-- **Preview changes**: You can use the [what-if operation](./deploy-what-if.md) to preview changes before deploying the Bicep file. The what-if operation shows you which resources to create, update, or delete and any resource properties to change. It also checks the current state of your environment and eliminates the need to manage this state.
-- **No state or state files to manage**: Azure stores all states. You can collaborate with others and be confident that your updates are handled as expected.
-- **No cost and open source**: Since Bicep is free, you don't pay for premium capabilities. Microsoft Support supports it.
+- **No state files**: Azure is the source of truth for the state of your resources. There's no state file to store, secure, lock, or repair, which makes it easier to collaborate.
+- **Preview before you deploy**: Use the [what-if operation](./deploy-what-if.md) to see which resources will be created, updated, or deleted, and [preflight validation](./deploy-preflight.md) to catch problems before any resources change.
+- **Test changes locally**: Use [snapshots](./snapshots.md) to confirm that a refactor, including one suggested by AI, doesn't unintentionally change your infrastructure.
+
+### Manage the full lifecycle
+
+[Deployment stacks](./deployment-stacks.md) let you manage a group of resources as a single unit. When you remove a resource from your Bicep file, the stack can automatically detach or delete it. You can preview those changes first with [what-if for deployment stacks](./deployment-stacks-what-if.md), and deny settings protect managed resources from unwanted changes outside of your IaC workflow.
+
+Bicep also integrates with the rest of your Azure governance and delivery tooling, including [Azure Policy](../../governance/policy/overview.md), [Azure Pipelines](./add-template-to-azure-pipelines.md), and [GitHub Actions](./deploy-github-actions.md).
+
+### Beyond Azure Resource Manager
+
+With [Bicep extensions](./bicep-extension.md), you can use the same language and tooling to manage resources outside Resource Manager, such as [Microsoft Graph](https://aka.ms/graphbicep) objects and [Kubernetes](./bicep-kubernetes-extension.md) resources.
+
+### Free, open source, and supported
+
+Bicep is free to use, with no premium tier. It's developed in the open on [GitHub](https://github.com/Azure/bicep), and it's fully supported through Microsoft Support plans.
 
 ## Get started
 
-To start with Bicep:
+1. **Install the tools.** See [Set up Bicep development and deployment environments](./install.md), or use the [VS Code dev container/Codespaces repository](https://github.com/Azure/vscode-remote-try-bicep) for a preconfigured authoring environment.
+1. **Create your first Bicep file.** Complete [Quickstart: Create Bicep files with Visual Studio Code](./quickstart-create-bicep-use-visual-studio-code.md), or try the [AI-assisted quickstart with the Bicep MCP server](./quickstart-create-bicep-use-visual-studio-code-model-context-protocol.md).
+1. **Learn the fundamentals.** Follow the [Fundamentals of Bicep](/training/paths/fundamentals-bicep/) learning path.
 
-1. **Install the tools**. For more information, see [Set up Bicep development and deployment environments](./install.md), or use the [VS Code devcontainer/Codespaces repository](https://github.com/Azure/vscode-remote-try-bicep) to get a preconfigured authoring environment.
+Already have Azure resources or ARM JSON templates? You can [export Bicep from the Azure portal](./export-bicep-portal.md), [decompile ARM JSON templates to Bicep](./decompile.md), or follow the [migration guide](./migrate.md). To see Bicep and its JSON equivalent side by side, use the [Bicep Playground](https://aka.ms/bicepdemo).
 
-1. **Complete the [Quickstart](./quickstart-create-bicep-use-visual-studio-code.md).
-
-To decompile an existing Resource Manager template to Bicep, see [Decompile a JSON Azure Resource Manager template to Bicep](./decompile.md). You can use [Bicep Playground](https://aka.ms/bicepdemo) to view Bicep and its equivalent, JSON, side by side.
-
-To learn about the resources that are available in your Bicep file, see [Bicep resource reference](/azure/templates/).
-
-You can find Bicep examples in the [Bicep GitHub repo](https://github.com/Azure/azure-quickstart-templates/tree/master/quickstarts).
-
-## About the language
-
-Bicep isn't intended as a general programming language to write applications. A Bicep file declares Azure resources and resource properties without writing a sequence of programming commands to create them.
-
-To track the status of the Bicep work, see the [Bicep project repository](https://github.com/Azure/bicep).
+For more examples, see the [Azure Quickstart Templates](https://github.com/Azure/azure-quickstart-templates/tree/master/quickstarts) repository.
 
 To learn about Bicep, watch the following video:
 
 > [!VIDEO https://www.youtube.com/embed/sc1kJfcRQgY]
 
-You can use Bicep instead of JSON to develop Resource Manager templates. The JSON syntax to create a Resource Manager template can be verbose and require complicated expressions. Bicep syntax reduces that complexity and improves the development experience. Bicep is a transparent abstraction over a Resource Manager JSON template that doesn't lose the capabilities of a JSON template. During deployment, the Bicep CLI converts a Bicep file into a Resource Manager JSON template.
+## How Bicep works
 
-Resource types, API versions, and properties that are valid in a Resource Manager template are valid in a Bicep file.
+When you deploy a Bicep file, the Bicep CLI compiles it into an Azure Resource Manager JSON template (ARM template), which Resource Manager then deploys. Bicep is a transparent abstraction over ARM templates: everything you can do in an ARM template, you can do in Bicep, and any resource type, API version, or property that's valid in an ARM template is valid in Bicep. Your existing ARM templates keep working, and you can adopt Bicep at your own pace.
 
-Bicep offers an easier and more concise syntax than its equivalent, JSON. You don't use bracketed expressions `[...]`. Instead, you directly call functions and get values from parameters and variables. You give each deployed resource a symbolic name, which makes it easy to reference that resource in your template.
+Bicep is purpose-built for declaring infrastructure. It isn't a general-purpose programming language for writing applications, so a Bicep file describes the resources you want, rather than a sequence of commands to create them.
 
-For a full comparison of the syntax, see [Comparing JSON and Bicep for templates](compare-template-syntax.md).
+Compared to authoring ARM templates directly in JSON, Bicep:
 
-Bicep automatically manages dependencies between resources. You can avoid setting `dependsOn` when the symbolic name of a resource is used in another resource declaration.
+- Replaces bracketed expressions like `[parameters('location')]` with direct references, function calls, and string interpolation.
+- Uses symbolic names to reference resources, and infers `dependsOn` for you.
+- Lets you declare parameters, variables, and outputs anywhere in the file, instead of in fixed sections.
 
-The structure of the Bicep file is more flexible than a JSON template. You can declare parameters, variables, and outputs anywhere in the file. In JSON, you have to declare all parameters, variables, and outputs within the corresponding sections of the template.
+The following tabs compare a Bicep file with its equivalent JSON template:
+
+# [Bicep](#tab/bicep)
+
+```bicep
+param location string = resourceGroup().location
+param storageAccountName string = 'toylaunch${uniqueString(resourceGroup().id)}'
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: storageAccountName
+  location: location
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+  properties: {
+    accessTier: 'Hot'
+  }
+}
+```
+
+# [JSON](#tab/json)
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "defaultValue": "[format('toylaunch{0}', uniqueString(resourceGroup().id))]"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[parameters('storageAccountName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "accessTier": "Hot"
+      }
+    }
+  ]
+}
+```
+
+---
+
+For a full comparison, see [Comparing JSON and Bicep for templates](compare-template-syntax.md).
 
 [!INCLUDE [Request ARM template support](../../../includes/template-support.md)]
 
 ## Contribute to Bicep
 
-Bicep is an open-source project. That means you can contribute to Bicep's development, and participate in the broader Bicep community. The contribution types include:
+Bicep is an open-source project, and you're welcome to contribute and participate in the community:
 
-- **Azure Quickstart Templates.** You can contribute example Bicep files and ARM templates to the Azure Quickstart Templates repository. For more information, see the [Azure Quickstart Templates contribution guide](https://github.com/Azure/azure-quickstart-templates/blob/master/1-CONTRIBUTION-GUIDE/README.md#contribution-guide).
-- **Documentation.** Bicep's documentation is open to contributions, too. For more information, see our [contributor guide overview](/contribute/).
-- **Snippets.** Do you have a favorite snippet you think the community would benefit from? You can add it to the Visual Studio Code extension's collection of snippets. For more information, see [Contributing to Bicep](https://github.com/Azure/bicep/blob/main/CONTRIBUTING.md#snippets).
-- **Code changes.** If you're a developer and you have ideas you'd like to see in the Bicep language or tooling, you can contribute a pull request. For more information, see [Contributing to Bicep](https://github.com/Azure/bicep/blob/main/CONTRIBUTING.md).
+- **Code and ideas.** Suggest features, report issues, or contribute pull requests to the language and tooling. For more information, see [Contributing to Bicep](https://github.com/Azure/bicep/blob/main/CONTRIBUTING.md), and track ongoing work in the [Bicep project repository](https://github.com/Azure/bicep).
+- **Modules.** Contribute to [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/).
+- **Snippets.** Add your favorite snippet to the Visual Studio Code extension. For more information, see [Contributing to Bicep](https://github.com/Azure/bicep/blob/main/CONTRIBUTING.md#snippets).
+- **Examples.** Contribute example Bicep files to the Azure Quickstart Templates repository. For more information, see the [Azure Quickstart Templates contribution guide](https://github.com/Azure/azure-quickstart-templates/blob/master/1-CONTRIBUTION-GUIDE/README.md#contribution-guide).
+- **Documentation.** Bicep's documentation is open to contributions. For more information, see the [contributor guide overview](/contribute/).
 
-## Next steps
+## Related content
 
-- To get started, see the [Quickstart: Create Bicep files with Visual Studio Code](./quickstart-create-bicep-use-visual-studio-code.md).
-- For answers to common questions, see [Frequently asked questions for Bicep](frequently-asked-questions.yml).
+- [Quickstart: Create Bicep files with Visual Studio Code](./quickstart-create-bicep-use-visual-studio-code.md)
+- [Best practices for Bicep](./best-practices.md)
+- [Frequently asked questions for Bicep](frequently-asked-questions.yml)
