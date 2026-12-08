@@ -5,7 +5,7 @@ author: MaryanneNjeri
 ms.author: mgichohi
 ms.service: azure-app-configuration
 ms.topic: concept-article
-ms.date: 11/21/2025
+ms.date: 12/08/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ---
@@ -32,22 +32,29 @@ Chat completion is an AI capability that produces human-like dialogue responses 
 
 | **Provider**   | **Model**             |
 |----------------|-----------------------|
-| OpenAI         | GPT-3.5-Turbo         |
-| OpenAI         | GPT-4                 |
-| OpenAI         | GPT-4o                |
-| OpenAI         | GPT-4.5 Preview       |
-| OpenAI         | GPT-4.1               |
-| OpenAI         | GPT-4.1-nano          |
-| OpenAI         | GPT-4.1-mini          |
+| OpenAI         | gpt-5.4               |
+| OpenAI         | gpt-5.2               |
+| OpenAI         | gpt-5.1               |
+| OpenAI         | gpt-5                 |
+| OpenAI         | gpt-4o                |
+| OpenAI         | gpt-4.1               |
+| OpenAI         | gpt-4.1-mini          |
+| OpenAI         | gpt-4.1-nano          |
+| OpenAI         | gpt-35-turbo          |
 | OpenAI         | o1                    |
 | OpenAI         | o1-mini               |
-| OpenAI         | o1-preview            |
 | OpenAI         | o3-mini               |
 | Anthropic      | Claude 3.7 Sonnet     |
+| Anthropic      | Claude 4 Opus         |
+| Anthropic      | Claude 4 Sonnet       |
+| Anthropic      | Claude Opus 4.6       |
+| Anthropic      | Claude Sonnet 4.6     |
+| Google         | Gemini 3.1 Pro        |
 | Google         | Gemini 2.5 Pro        |
 | DeepSeek       | DeepSeek-R1           |
 | xAI            | Grok-3                |
 | xAI            | Grok-3 Mini           |
+| xAI            | Grok-4                |
 
 Azure OpenAI Service supports a diverse set of models from OpenAI. For more information, see [Azure OpenAI Service models](/azure/ai-services/openai/concepts/models). To learn more about models from Anthropic, refer to the [Claude models documentation](https://platform.claude.com/docs/en/about-claude/models/overview).  
 For more details about models provided by Google, see the [Gemini models documentation](https://ai.google.dev/gemini-api/docs/models).

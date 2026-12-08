@@ -2,12 +2,12 @@
 title: Manage a Flex Plan
 titleSuffix: Microsoft Cost Management
 description: View utilization, scope, and other settings for a Flex Plan.
-author: pri-mittal
+author: uj-san
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
-ms.date: 11/10/2026
-ms.author: primittal
+ms.date: 12/08/2026
+ms.author: samut
 ---
 
 # Manage a Flex Plan

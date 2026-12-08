@@ -14,6 +14,8 @@ This quickstart shows you how to integrate Bicep files with Azure Pipelines for 
 
 It provides a short introduction to the pipeline task you need for deploying a Bicep file.
 
+For guidance on where to insert lint, snapshot, what-if review, and deployment steps in CI/CD, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md). It includes Azure DevOps and GitHub Actions examples.
+
 ## Prerequisites
 
 If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.

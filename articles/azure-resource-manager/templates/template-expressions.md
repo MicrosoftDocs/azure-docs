@@ -10,11 +10,13 @@ ms.date: 01/09/2026
 
 The basic syntax of the Azure Resource Manager template (ARM template) is JavaScript Object Notation (JSON). However, you can use expressions to extend the JSON values available within the template.  Expressions start and end with brackets: `[` and `]`, respectively. The value of the expression is evaluated when the template is deployed. An expression can return a string, integer, boolean, array, or object.
 
+Expressions are evaluated in two stages. Most expressions, including those in parameter defaults, variables, resource names, conditions, and `copy` counts, are evaluated when the deployment starts. Expressions that use [`reference()`](template-functions-resource.md#reference) or [`list*()`](template-functions-resource.md#list) are evaluated at runtime, after the referenced resource is available, so you can't use them where a value is needed at deployment start. For a comparison of these phases with Bicep compile-time features such as imports and file functions, see [When Bicep values are evaluated](../bicep/evaluation-phases.md).
+
 A template expression can't exceed 24,576 characters.
 
 ## Compile-time constrains
 
-Template expressions are evaluated at runtime, but certain properties in ARM templates must be known at compile time and therefore cannot use expressions. These properties must be specified as literal strings so the deployment engine and compiler can validate resource schemas, dependencies, and supported properties before any expressions are evaluated.
+Template expressions are evaluated during deployment, but certain properties in ARM templates must be known before any expressions are evaluated and therefore can't use expressions. You must specify these properties as literal strings so the deployment engine and compiler can validate resource schemas, dependencies, and supported properties before any expressions are evaluated.
 
 Properties that must be compile-time literals include:
 
@@ -171,7 +173,7 @@ In resource definition, double-escape values within an expression. The `scriptOu
 }
 ```
 
-With [languageVersion 2.0](./syntax.md#languageversion-20), double-escape is on longer needed. The preceding example can be written as the following JSON to get the same result, `de'f`.
+With [languageVersion 2.0](./syntax.md#languageversion-20), double-escape is no longer needed. The preceding example can be written as the following JSON to get the same result, `de'f`.
 
 ```json
 {

@@ -78,7 +78,7 @@ Create a template spec by using:
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-New-AzTemplateSpec -Name storageSpec -Version 1.0a -ResourceGroupName templateSpecsRg -Location westus2 -TemplateFile ./mainTemplate.bicep
+New-AzTemplateSpec -Name storageSpec -Version 1.0a -ResourceGroupName templateSpecRG -Location westus2 -TemplateFile ./mainTemplate.bicep
 ```
 
 # [Azure CLI](#tab/azure-cli)
@@ -94,68 +94,9 @@ az ts create \
 
 ---
 
-You can also use Bicep files to create template specs. However, the content of `mainTemplate` must be in JSON.  The following template creates a template spec to deploy a storage account:
+Azure CLI and Azure PowerShell compile the Bicep file when you create the template spec. Resource Manager evaluates expressions that depend on the deployment, such as `resourceGroup().location`, each time you deploy the template spec. For more information, see [When Bicep values are evaluated](./evaluation-phases.md).
 
-```bicep
-param templateSpecName string = 'CreateStorageAccount'
-param templateSpecVersionName string = '0.1'
-param location string = resourceGroup().location
-
-resource createTemplateSpec 'Microsoft.Resources/templateSpecs@2022-02-01' = {
-  name: templateSpecName
-  location: location
-  properties: {
-    description: 'A basic templateSpec - creates a storage account.'
-    displayName: 'Storage account (Standard_LRS)'
-  }
-}
-
-resource createTemplateSpecVersion 'Microsoft.Resources/templateSpecs/versions@2022-02-01' = {
-  parent: createTemplateSpec
-  name: templateSpecVersionName
-  location: location
-  properties: {
-    mainTemplate: {
-      '$schema': 'https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#'
-      'contentVersion': '1.0.0.0'
-      'parameters': {
-        'storageAccountType': {
-          'type': 'string'
-          'defaultValue': 'Standard_LRS'
-          'allowedValues': [
-            'Standard_LRS'
-            'Standard_GRS'
-            'Standard_ZRS'
-            'Premium_LRS'
-          ]
-        }
-      }
-      'resources': [
-        {
-          'type': 'Microsoft.Storage/storageAccounts'
-          'apiVersion': '2025-06-01'
-          'name': 'store$uniquestring(resourceGroup().id)'
-          'location': resourceGroup().location
-          'kind': 'StorageV2'
-          'sku': {
-            'name': '[parameters(\'storageAccountType\')]'
-          }
-        }
-      ]
-    }
-  }
-}
-```
-
-The JSON template embedded in the Bicep file needs to make these changes:
-
-- Remove the commas at the end of the lines.
-- Replace double quotes with single quotes.
-- Escape the single quotes within the expressions. For example, **'name': '[parameters(&#92;'storageAccountType&#92;')]'**.
-- To access the parameters and variables defined in the Bicep file, you can directly use the parameter names and the variable names. To access the parameters and variables defined in `mainTemplate`, you still need to use the JSON ARM template syntax.  For example, **'name': '[parameters(&#92;'storageAccountType&#92;')]'**.
-- Use the Bicep syntax to call Bicep functions.  For example, **'location': resourceGroup().location**.
-
-The size of a template spec is limited to approximated 2 megabytes. If a template spec size exceeds the limit, you get the **TemplateSpecTooLarge** error code. The error message says:
+The size of a template spec is limited to approximately 2 megabytes. If a template spec size exceeds the limit, you get the **TemplateSpecTooLarge** error code. The error message says:
 
 ```error
 The size of the template spec content exceeds the maximum limit. For large template specs with many artifacts, the recommended course of action is to split it into multiple template specs and reference them modularly via TemplateLinks.
@@ -182,7 +123,7 @@ You can view details of a template spec, including its versions with:
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-Get-AzTemplateSpec -ResourceGroupName templateSpecsRG -Name storageSpec
+Get-AzTemplateSpec -ResourceGroupName templateSpecRG -Name storageSpec
 ```
 
 # [Azure CLI](#tab/azure-cli)
@@ -211,7 +152,7 @@ You can deploy a template spec with the following commands:
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-$id = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/templateSpecsRG/providers/Microsoft.Resources/templateSpecs/storageSpec/versions/1.0a"
+$id = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/templateSpecRG/providers/Microsoft.Resources/templateSpecs/storageSpec/versions/1.0a"
 
 New-AzResourceGroupDeployment `
   -TemplateSpecId $id `
@@ -221,7 +162,7 @@ New-AzResourceGroupDeployment `
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-id = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/templateSpecsRG/providers/Microsoft.Resources/templateSpecs/storageSpec/versions/1.0a"
+id="/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/templateSpecRG/providers/Microsoft.Resources/templateSpecs/storageSpec/versions/1.0a"
 
 az deployment group create \
   --resource-group demoRG \
@@ -235,7 +176,7 @@ In practice, you'll typically run `Get-AzTemplateSpec` or `az ts show` to get th
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-$id = (Get-AzTemplateSpec -Name storageSpec -ResourceGroupName templateSpecsRg -Version 1.0a).Versions.Id
+$id = (Get-AzTemplateSpec -Name storageSpec -ResourceGroupName templateSpecRG -Version 1.0a).Versions.Id
 
 New-AzResourceGroupDeployment `
   -ResourceGroupName demoRG `
@@ -245,7 +186,7 @@ New-AzResourceGroupDeployment `
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-id = $(az ts show --name storageSpec --resource-group templateSpecRG --version "1.0a" --query "id")
+id=$(az ts show --name storageSpec --resource-group templateSpecRG --version "1.0a" --query id --output tsv)
 
 az deployment group create \
   --resource-group demoRG \
@@ -288,17 +229,19 @@ az deployment group create \
 
 ---
 
-### Parameters files
+### Parameters file
 
-- Use Bicep parameters files.
+- Use a Bicep parameters file.
 
     You must specify the `using` statement to create a Bicep parameters file. For example:
 
     ```bicep
-    using 'using 'ts:<subscription-id>/<resource-group-name>/<template-spec-name>:<tag>'
+    using 'ts:<subscription-id>/<resource-group-name>/<template-spec-name>:<version>'
 
-    param StorageAccountType = 'Standard_GRS'
+    param storageAccountType = 'Standard_GRS'
     ```
+
+    Parameter names in a `.bicepparam` file are case-sensitive and must match the template spec's parameter names.
 
     For more information, see [Create parameters files for Bicep deployment](./parameter-files.md).
 
@@ -329,7 +272,7 @@ az deployment group create \
       "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "StorageAccountType": {
+        "storageAccountType": {
           "value": "Standard_GRS"
         }
       }
@@ -372,7 +315,7 @@ You provide a version name for a template spec when you create one. As you itera
 New-AzTemplateSpec `
   -Name storageSpec `
   -Version 1.0a `
-  -ResourceGroupName templateSpecsRg `
+  -ResourceGroupName templateSpecRG `
   -Location westus2 `
   -TemplateFile ./mainTemplate.bicep `
   -Tag @{Dept="Finance";Environment="Production"}
@@ -400,7 +343,7 @@ The following example shows how to apply tags when updating an existing template
 Set-AzTemplateSpec `
   -Name storageSpec `
   -Version 1.0a `
-  -ResourceGroupName templateSpecsRg `
+  -ResourceGroupName templateSpecRG `
   -Location westus2 `
   -TemplateFile ./mainTemplate.bicep `
   -Tag @{Dept="Finance";Environment="Production"}

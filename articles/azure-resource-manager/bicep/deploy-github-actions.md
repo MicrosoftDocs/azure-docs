@@ -12,6 +12,8 @@ ms.custom: github-actions-azure, devx-track-bicep
 
 It provides a short introduction to GitHub actions and Bicep files. If you want more detailed steps on setting up the GitHub actions and project, see [Deploy Azure resources by using Bicep and GitHub Actions](/training/paths/bicep-github-actions).
 
+For guidance on where to insert lint, snapshot, what-if review, and deployment steps in CI/CD, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md). It includes GitHub Actions and Azure DevOps examples.
+
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).

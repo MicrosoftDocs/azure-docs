@@ -5,7 +5,7 @@ services: api-management
  
 ms.service: azure-api-management
 ms.topic: concept-article
-ms.date: 11/18/2026
+ms.date: 12/08/2026
 ms.custom:
   - references_regions
   - build-2025
@@ -36,19 +36,26 @@ The following table is updated regularly. Capacity availability in Azure regions
 | Canada East  | ✅ | ✅ | ✅|  |
 | Central India  | ✅ | ✅ | ✅|  |
 | Central US  | ✅ | ✅ | ✅ |  |
+| Denmark East  | ✅ | ✅ |  |  |
 | East Asia | ✅ | ✅ | ✅| ✅ |
 | East US  | ✅ | ✅ | ✅ |  |
 | East US 2 | ✅ | ✅ | ✅| ⚠️ ¹ |
 | France Central  | ✅ | ✅ | ✅| ✅ |
+| France South  | ✅ | ✅ | ✅|  |
 | Germany West Central  | ✅ | ✅ | ✅ | ⚠️ ¹ |
+| Germany North  | ✅ | ✅ | ✅ |  |
+| Indonesia Central  | ✅ | ✅ |  |  |
+| Israel NorthWest | ✅ | ✅ |  |  |
 | Italy North | ✅ | ✅ | ✅ |  |
 | Japan East | ✅ | ✅ | ✅| ✅ |
+| Japan West | ✅ | ✅ | ✅|  |
 | Korea Central | ✅ | ✅ | ✅ | | 
 | Malaysia West | ✅ | ✅ | ✅| |
 | New Zealand North | ✅ | ✅ | ✅| |
 | North Central US | ✅ | ✅ | ✅ | ✅ |
 | North Europe | ✅ | ✅ |  | ⚠️ ¹ |
 | Norway East | ✅ | ✅ | ✅ | ✅ |
+| Poland Central  | ✅ | ✅ | ✅|  |
 | South Africa North | ✅ | ✅ | ✅ |  |
 | South Central US | ✅ | ✅ | ✅  |  |
 | South India | ✅ | ✅ | ✅  |  |
@@ -56,8 +63,10 @@ The following table is updated regularly. Capacity availability in Azure regions
 | Spain Central | ✅ | ✅ | ✅ |  |
 | Sweden Central | ✅ | ✅ | ✅ |  |
 | Switzerland North | ✅ | ✅ |✅|  |
+| Switzerland West | ✅ | ✅ |✅|  |
+| UAE Central | ✅ | ✅ | ✅|  |
 | UAE North | ✅ | ✅ | ✅|  |
-| UK South | ⚠️ ¹ | ⚠️ ¹ | ✅ | ⚠️ ¹ |
+| UK South | ✅  | ✅ | ✅ | ⚠️ ¹ |
 | UK West | ✅  | ✅ | ✅ | |
 | West Europe  | ✅ | ✅ | ✅ | ✅ |
 | West US | ✅ | ✅ |  | ✅ |

@@ -304,6 +304,8 @@ Some of the properties that are listed as deleted won't actually change. Propert
 
 ## Programmatically evaluate what-if results
 
+Capturing a result isn't a deployment gate by itself. Review diagnostics, change types, and property-level changes before approving deployment; don't treat an empty change list as proof that all resources were analyzed. For Bicep CI/CD steps in GitHub Actions and Azure DevOps, see [Validate Bicep changes and gate deployments](../bicep/validation-deployment-gates.md).
+
 Now, let's programmatically evaluate the what-if results by setting the command to a variable.
 
 # [PowerShell](#tab/azure-powershell)
