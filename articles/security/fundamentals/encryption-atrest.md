@@ -8,7 +8,7 @@ ms.assetid: 9dcb190e-e534-4787-bf82-8ce73bf47dba
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 11/09/2026
+ms.date: 12/08/2026
 ms.author: mbaldwin
 ai-usage: ai-assisted
 
@@ -77,6 +77,8 @@ You use more than one encryption key in an encryption at rest implementation. St
 
 - **Data encryption key (DEK)** - A symmetric AES-256 key that encrypts a partition or block of data, sometimes also referred to as a data key. A single resource can have many partitions and many DEKs. Encrypting each block of data with a different key makes cryptanalysis attacks more difficult. Keeping DEKs local to the service that encrypts and decrypts data maximizes performance.
 - **Key encryption key (KEK)** - An encryption key that encrypts the DEKs by using envelope encryption, also referred to as wrapping. By using a KEK that never leaves Key Vault, you can encrypt and control the DEKs. The entity that has access to the KEK can be different from the entity that requires the DEK. An entity can broker access to the DEK to limit the access of each DEK to a specific partition. Because decrypting the DEKs requires the KEK, you can cryptographically erase DEKs and data by disabling the KEK. Disabling a KEK makes all dependent services inaccessible, such as Azure SQL Transparent Data Encryption (TDE) databases, Azure Storage accounts with customer-managed keys, and Azure Disk Encryption-protected VMs. Disabling also affects only the vault where that key resides. If the key was backed up and restored to another vault, the restored copy remains fully functional and the disable operation doesn't affect it. For more information, see [Backup security considerations](/azure/key-vault/general/backup#security-considerations).
+
+AES-256 DEKs are [quantum-resistant](/azure/key-vault/keys/about-keys#quantum-resistant-quantum-safe-or-post-quantum-cryptography). When an RSA KEK wraps those DEKs, the post-quantum readiness of the key hierarchy also depends on the KEK algorithm. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
 
 Resource providers and application instances store the encrypted DEKs as metadata. Only an entity with access to the KEK can decrypt these DEKs. Azure supports different models of key storage. For more information, see [data encryption models](encryption-models.md).
 
