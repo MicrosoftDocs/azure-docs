@@ -70,6 +70,20 @@ Several features of Azure NetApp Files require that you have an Active Directory
     If you set both AES-128 and AES-256 Kerberos encryption on the admin account of the AD connection, the Windows client negotiates the highest level of encryption supported by your AD DS. For example, if both AES-128 and AES-256 are supported, and the client supports AES-256, then AES-256 will be used.
 
 * If you change the Kerberos Distribution Center (KDC) IP address or AD Server Name, you must wait for the Kerberos ticket lifetime to mount the volume on the same NFS Linux client. The Kerberos ticket lifetime can be configured on both the client and the KDC. By default, Microsoft Active Directory sets the Kerberos ticket lifetime to 600 minutes (10 hours). For more information, see [Maximum lifetime for service ticket](/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-lifetime-for-service-ticket).
+
+    **Kerberos Realm field requirements**
+
+    The Kerberos Realm section includes the following fields:
+
+    * **AD Server Name**: Specifies the Active Directory server hostname used during initial NFSv4.1 Kerberos configuration. Enter a single hostname without the domain suffix.
+    * **KDC IP**: Specifies the Key Distribution Center (KDC) IP address used during initial NFSv4.1 Kerberos configuration. Enter a single IP address.
+
+    > [!IMPORTANT]
+    > These fields apply only to NFSv4.1 volumes configured for Kerberos authentication (`krb5`, `krb5i`, or `krb5p`). They aren't required for SMB volumes or NFS volumes that don't use Kerberos authentication.
+
+    These fields aren't intended to configure multiple domain controllers or KDCs for redundancy. Azure NetApp Files uses DNS SRV records to discover additional KDC servers as needed.
+
+    After a value is entered, it can't be cleared. To remove the value, you must delete and recreate the Active Directory connection.
     
 * If you have a requirement to enable and disable certain Kerberos encryption types for Active Directory computer accounts for domain-joined Windows hosts used with Azure NetApp Files, you must use the Group Policy  `Network Security: Configure Encryption types allowed for Kerberos`.
 
