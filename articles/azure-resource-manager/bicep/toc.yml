@@ -285,6 +285,9 @@ items:
       - name: User-defined functions (func)
         displayName: custom,decorator
         href: user-defined-functions.md
+      - name: Evaluation phases
+        displayName: compile time,deployment start,runtime,BCP120,BCP177,BCP178,BCP341,imports,load functions
+        href: evaluation-phases.md
       - name: Existing resources (existing)
         href: existing-resource.md
       - name: Child resources (parent)

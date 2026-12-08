@@ -97,11 +97,10 @@ During deployment, the `storageNamePrefix` parameter is passed to the function:
 
 When defining a user function, there are some restrictions:
 
-* The function can't access variables.
 * The function can only use parameters that are defined in the function. When you use the [parameters](template-functions-deployment.md#parameters) function within a user-defined function, you're restricted to the parameters for that function.
-* The function can't call other user-defined functions.
 * The function can't use the [reference](template-functions-resource.md#reference) function or any of the [list](template-functions-resource.md#list) functions.
 * Parameters for the function can't have default values.
+* In templates that don't use [languageVersion 2.0](syntax.md#languageversion-20), the function can't access variables and can't call other user-defined functions. Author user-defined functions in Bicep instead. Bicep functions can use variables and call other functions, and Bicep generates the languageVersion 2.0 template for you. For more information, see [User-defined functions in Bicep](../bicep/user-defined-functions.md).
 
 ## Next steps
 

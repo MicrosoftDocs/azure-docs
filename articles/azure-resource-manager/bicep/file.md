@@ -15,7 +15,6 @@ For a step-by-step tutorial that guides you through the process of creating a Bi
 ## Known limitations
 
 * The Bicep language doesn't support the concept of `apiProfile`. This concept maps a single `apiProfile` to a set `apiVersion` for each resource type.
-* User-defined functions aren't supported at this time. An experimental feature is currently accessible. For more information, see [User-defined functions in Bicep](./user-defined-functions.md).
 * Some Bicep features require a corresponding change to the intermediate language (Azure Resource Manager JSON templates). The product team announces these features as available after all the required updates are deployed to global Azure. If you use a different environment such as Azure Stack, there might be a delay in the availability of the feature. The Bicep feature is available only after the intermediate language is also updated in that environment.
 
 ## Bicep format
@@ -303,6 +302,8 @@ output azureUrl string = buildUrl(true, 'microsoft.com', 'azure')
 ```
 
 For more information, see [User-defined functions in Bicep](./user-defined-functions.md).
+
+For information about when imports, file functions, parameters, and resource values become available across a Bicep file and its modules, see [When Bicep values are evaluated](./evaluation-phases.md).
 
 ## Decorators
 

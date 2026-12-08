@@ -14,11 +14,15 @@ Within your Bicep file, you can create your own functions. These functions are a
 
 ## Limitations
 
-There are some restrictions when defining a user function:
+A function body is evaluated with values that are available at the start of the deployment. For more information, see [When Bicep values are evaluated](./evaluation-phases.md).
 
-* The function can only use parameters that are defined in the function.
-* The function can't use the [reference](bicep-functions-resource.md#reference) function or any of the [list](bicep-functions-resource.md#list) functions.
-* Parameters for the function can't have default values.
+A function body can use the function's own arguments, other user-defined functions (including imported functions), and variables declared in the same file (Bicep CLI 0.30.X or later) or imported from another file (Bicep CLI 0.31.X or later). It can also call deployment-start functions such as `resourceGroup()`, `subscription()`, `deployment()`, and `uniqueString()`, and use the `id`, `name`, `type`, and `apiVersion` of resources declared in the file.
+
+A function body can't reference the file's parameters directly ([BCP057](./bicep-core-diagnostics.md#BCP057)); pass the parameter value as an argument instead. It can't use the [reference](bicep-functions-resource.md#reference) function, any of the [list](bicep-functions-resource.md#list) functions, runtime resource properties such as `storage.properties.primaryEndpoints`, or variables whose values depend on them ([BCP341](./bicep-core-diagnostics.md#BCP341)). It also can't call `utcNow()` or `newGuid()`, which are valid only in parameter default values ([BCP065](./bicep-core-diagnostics.md#BCP065)).
+
+Function arguments can't have default values.
+
+Bicep compiles user-defined functions to [ARM template user-defined functions](../templates/user-defined-functions.md) in a template that uses [language version 2.0](../templates/syntax.md#languageversion-20). The restrictions that apply to handwritten JSON templates that don't use language version 2.0 don't apply to Bicep files.
 
 ## Define functions
 

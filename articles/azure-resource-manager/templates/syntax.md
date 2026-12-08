@@ -192,11 +192,10 @@ Within your template, you can create your own functions. These functions are ava
 
 When defining a user function, there are some restrictions:
 
-* The function can't access variables.
 * The function can only use parameters that are defined in the function. When you use the [parameters function](template-functions-deployment.md#parameters) within a user-defined function, you're restricted to the parameters for that function.
-* The function can't call other user-defined functions.
-* The function can't use the [reference function](template-functions-resource.md#reference).
+* The function can't use the [reference function](template-functions-resource.md#reference) or any of the [list functions](template-functions-resource.md#list).
 * Parameters for the function can't have default values.
+* In templates that don't use [languageVersion 2.0](#languageversion-20), the function can't access variables and can't call other user-defined functions. Author user-defined functions in Bicep instead. Bicep functions can use variables and call other functions, and Bicep generates the languageVersion 2.0 template for you. For more information, see [User-defined functions in Bicep](../bicep/user-defined-functions.md).
 
 ```json
 "functions": [
@@ -231,7 +230,7 @@ When defining a user function, there are some restrictions:
 
 For examples of how to use custom functions, see [User-defined functions in ARM template](./user-defined-functions.md).
 
-In Bicep, user-defined functions aren't supported. Bicep does support various [functions](../bicep/bicep-functions.md) and [operators](../bicep/operators.md).
+In Bicep, see [User-defined functions in Bicep](../bicep/user-defined-functions.md).
 
 ## Resources
 
