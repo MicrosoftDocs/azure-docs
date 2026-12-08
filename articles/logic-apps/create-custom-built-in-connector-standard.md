@@ -6,7 +6,7 @@ ms.suite: integration
 ms.reviewer: estfan, daviburg, apseth, psrivas, azla
 ms.topic: how-to
 ms.update-cycle: 1095-days
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.custom: sfi-image-nochange
 #Customer intent: As an automation and integration developer who works in Azure Logic Apps, I want to create my built-in connector for use in Standard workflows.
 ---
