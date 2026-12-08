@@ -2,13 +2,13 @@
 title: Reconcile Flex Plan charges and calculate savings
 titleSuffix: Microsoft Cost Management
 description: Learn how to check that usage covered by a Flex Plan is charged at the price in your price sheet, and how to calculate what you saved compared with on-demand prices.
-author: Britt-Henderson
-ms.author: britth
+author: saMut
+ms.author: samut
 ms.reviewer: vikdesai
 ms.service: cost-management-billing
 ms.subservice: cost-management
 ms.topic: how-to
-ms.date: 11/23/2026
+ms.date: 12/08/2026
 ---
 
 # Reconcile Flex Plan charges and calculate savings
