@@ -44,7 +44,9 @@ For more information about manual failover and Microsoft-initiated failover with
 ## Perform a manual failover
 
 > [!NOTE]
-> There is a limit of two failovers and two failbacks per day for an IoT hub.
+> You can perform up to four successful customer-initiated operations—two failovers and two failbacks—for an IoT hub in a rolling 24-hour window. Operations are counted when they complete successfully, not when they are initiated.
+>
+> The limit doesn't reset at midnight UTC. Each successful operation stops counting toward the limit 24 hours after it completes. You must also wait at least one hour after an operation completes successfully before initiating another failover or failback.
 
 1. Navigate to your IoT hub in the Azure portal.
 
@@ -76,7 +78,7 @@ For more information about manual failover and Microsoft-initiated failover with
 
 ## Perform a failback
 
-After you have performed a manual failover, you can switch the hub's operations back to the original primary region. This action is called a *failback*. If you have just performed a failover, you have to wait about an hour before you can request a failback. If you try to perform the failback in a shorter amount of time, an error message is displayed.
+After you perform a manual failover, you can switch the hub's operations back to the original primary region. This action is called a *failback*. You must wait at least one hour after the failover completes successfully before requesting a failback. A failback counts toward the limit of four successful customer-initiated operations—two failovers and two failbacks—in a rolling 24-hour window. If either limit prevents your request, IoT Hub returns a throttling message with a UTC timestamp indicating when to retry.
 
 A failback is performed just like a manual failover. These are the steps:
 
@@ -89,6 +91,17 @@ A failback is performed just like a manual failover. These are the steps:
    :::image type="content" source="./media/tutorial-manual-failover/trigger-failover-03-confirm.png" alt-text="Screenshot showing Manual Failover confirmation pane.":::
 
    After the failback is complete, your IoT hub again shows the original region as the current location and the paired region as the failover location, as you saw originally.
+
+## Troubleshoot failover throttling
+
+IoT Hub can throttle a manual failover or failback request for either of the following reasons:
+
+| Reason | Example error message | What to do |
+| --- | --- | --- |
+| The one-hour minimum wait after the last successful operation hasn't elapsed. | `The minimum wait time between failovers has not elapsed. Please retry after '2026-10-14 16:47:18 UTC'.` | Wait until the UTC time specified in the message before retrying. |
+| Four successful operations have already been counted in the rolling 24-hour window. | `The maximum number of failovers allowed in the past 24 hours has been reached. Please retry after '2026-10-14 16:47:18 UTC'.` | Wait until the UTC time specified in the message before retrying. Waiting until midnight UTC doesn't reset the limit. |
+
+The timestamps in these examples are illustrative. The service returns a timestamp based on your IoT hub's operation history. Both the rolling-window limit and the one-hour minimum wait must be satisfied before another operation can begin.
 
 ## Clean up resources
 
