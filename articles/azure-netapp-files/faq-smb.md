@@ -58,6 +58,9 @@ For environments that use Windows Server 2025 domain controllers, enable LDAP si
 
 For Azure NetApp Files communication with Windows Server 2025 domain controllers, set the SMB minimum dialect to SMB 3.0. If required by your environment, SMB 2.1 can be used. Although Windows Server 2025 supports SMB 3.1.1, enforcing SMB 3.1.1 for this communication can break domain controller communication and prevent authentication to Azure NetApp Files SMB shares.
 
+> [!IMPORTANT]
+> When domain controllers enforce SMB 3.0 as the minimum supported dialect, SMB encryption must be enabled for connections between Azure NetApp Files and those domain controllers. Without this configuration, Active Directory connection creation and machine account operations can fail, even when clients can successfully access Azure NetApp Files shares using SMB 3.x. For more information, see [Can Azure NetApp Files connect to domain controllers that require SMB 3.0?](#can-azure-netapp-files-connect-to-domain-controllers-that-require-smb-30)
+
 Run one of the following commands on each Windows Server 2025 domain controller, based on your requirements:
 
 ```
@@ -72,6 +75,28 @@ Set-SmbServerConfiguration -Smb2DialectMin SMB300
 >This configuration must be applied individually on all Windows Server 2025 domain controllers. It doesn't replicate across the domain.
 
 As an alternative, update the Active Directory site used by Azure NetApp Files so it includes only domain controllers that aren't running Windows Server 2025.
+
+## Can Azure NetApp Files connect to domain controllers that require SMB 3.0?
+
+Yes. However, SMB encryption must be enabled for connections between Azure NetApp Files and Active Directory domain controllers when the domain controllers enforce SMB 3.0 as the minimum supported dialect.
+
+By default, the underlying ONTAP implementation negotiates SMB 2.0.2 or SMB 2.1 for domain controller communications. When SMB encryption is enabled for these connections, ONTAP uses SMB 3.x for domain controller communications.
+
+If a domain controller rejects SMB 2.1 and requires SMB 3.0 or later, Active Directory connection creation, machine account creation, and other Active Directory operations can fail unless SMB encryption is enabled for domain controller connections.
+
+> [!IMPORTANT]
+> SMB requirements for communication between Azure NetApp Files and domain controllers are separate from those used by clients accessing Azure NetApp Files SMB shares.
+
+| Connection type | Purpose |
+| --- | --- |
+| Client to Azure NetApp Files SMB share | User and application file access |
+| Azure NetApp Files to domain controller | Authentication and Active Directory operations, including machine account creation |
+
+Clients can successfully access Azure NetApp Files shares using SMB 3.x while Azure NetApp Files encounters failures communicating with domain controllers that enforce SMB 3.0.
+
+The underlying ONTAP implementation requires SMB encryption to negotiate SMB 3.0 for domain controller communications. This is an implementation-specific requirement. The SMB 3.0 protocol itself doesn't require encryption to negotiate the SMB 3.0 dialect.
+
+If your domain controllers enforce SMB 3.0 as the minimum supported dialect, contact Microsoft Support to verify that SMB encryption is enabled for domain controller connections before you create or modify an Azure NetApp Files Active Directory connection. For troubleshooting guidance, see [Troubleshoot SMB 3.0 domain controller connections](troubleshoot-smb-domain-controller-connections.md).
 
 ## Does Azure NetApp Files support access to ‘offline files’ on SMB volumes?
 
