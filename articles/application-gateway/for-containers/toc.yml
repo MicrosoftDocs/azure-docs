@@ -25,8 +25,14 @@
       href: inference-gateway.md
     - name: MCP gateway
       href: mcp-gateway.md
-  - name: Migrate from AGIC to Application Gateway for Containers
-    href: migrate-from-agic-to-agc.md
+  - name: Migrate to Application Gateway for Containers
+    items:
+    - name: Overview
+      href: migrate-to-application-gateway-for-containers.md
+    - name: Migrate from AGIC
+      href: migrate-from-agic-to-application-gateway-for-containers.md
+    - name: Migrate from ingress-nginx
+      href: migrate-from-ingress-nginx-to-application-gateway-for-containers.md
   - name: Container networking
     href: container-networking.md
   - name: Load balancing and resiliency

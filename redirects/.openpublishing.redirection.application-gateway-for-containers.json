@@ -1,0 +1,9 @@
+{
+  "redirections": [
+    {
+      "source_path_from_root": "/articles/application-gateway/for-containers/migrate-from-agic-to-agc.md",
+      "redirect_url": "/application-gateway/for-containers/migrate-from-agic-to-application-gateway-for-containers",
+      "redirect_document_id": false
+    }
+  ]
+}
