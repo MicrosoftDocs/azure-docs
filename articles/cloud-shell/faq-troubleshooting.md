@@ -177,7 +177,7 @@ These IPs can change. To view the egress IP of your Cloud Shell session, run `cu
      <details>
      <summary>Recover files from the Cloud Shell disk image</summary>
 
-     Any files in the `$HOME` directory but outside of `clouddrive` will be lost when deleting
+     Any files in the `$HOME` directory but outside of `clouddrive` are lost when deleting
      the `.img` file. To preserve them, follow these steps:
 
      1. Download the `.img` file from the Azure portal to a Linux environment, such as a VM or WSL,
