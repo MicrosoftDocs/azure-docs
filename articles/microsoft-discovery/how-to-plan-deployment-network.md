@@ -5,7 +5,7 @@ author: yousefi
 ms.author: yousefi
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 12/07/2026
 # Customer intent: As a network administrator, I want to select approved onboarding network settings so that Discovery can reach its dependencies without changing an existing network unexpectedly.
 ---
 
@@ -40,10 +40,12 @@ In an [Azure landing zone](/azure/cloud-adoption-framework/ready/landing-zone/),
 
 ## Select outbound connectivity
 
-Select `network.outboundType` independently of `network.model`.
+Select `network.outboundType` independently of `network.model`. Both onboarding workbooks preselect `UserDefinedRouting`, which is also the tool's fallback when no value is supplied. This differs from a direct ARM create request, which defaults to `LoadBalancer` when you omit `properties.outboundType`.
 
 1. For **`UserDefinedRouting`**, record the actual reachable firewall or NVA private IP in `network.nvaNextHop`. Assign ownership for peering and connectivity, forwarding, firewall allow rules, and SNAT. A NAT Gateway public IP isn't an NVA next hop.
 1. For **`LoadBalancer`**, select AKS load-balancer-based egress. No NVA IP is required and Stage 2 doesn't create UDR tables. This option doesn't create a NAT Gateway or override customer network controls.
+
+Neither choice makes the supercomputer management endpoint private. The standard Stage 4 deployment doesn't set `discovery.enableprivatecluster=true`. If your policy prohibits a public management IP, complete the [private supercomputer prerequisites](how-to-configure-supercomputer-network-security.md#private-supercomputer). Before deploying, confirm that your create request includes the tag.
 
 Review [supercomputer outbound dependencies](how-to-configure-supercomputer-network-security.md#enable-connectivity-to-platform-services) and the authoritative [AKS outbound requirements](/azure/aks/outbound-rules-control-egress) for the actual cluster configuration. NSGs don't express FQDN-based rules; use [NSG planning guidance](how-to-plan-supercomputer-network-security-groups.md) together with appliance rules, not instead of them.
 
