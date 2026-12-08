@@ -24,12 +24,12 @@ WebSocket is ideal for applications needing real-time updates or continuous data
 
 When using WebSocket on Azure Front Door, consider the following points:
 
+- **Retry logic:** Azure Front Door worker nodes might accept new WebSocket connections shortly before being retired due to reaching their maximum two-hour lifetime or undergoing maintenance. As a result, even active connections might close shortly after establishment, regardless of the five-minute idle timeout. The worker node lifetime isn't configurable. Applications should implement automatic reconnection logic. If this isn't feasible, consider using [Azure Application Gateway](../../application-gateway/application-gateway-websocket.md) instead.
 - After upgrading a connection to WebSocket, Azure Front Door transmits data between clients and the origin server without performing any inspections or manipulations during the established connection.
 - Web Application Firewall (WAF) inspections are applied during the WebSocket establishment phase. After the connection is established, the WAF doesn't perform further inspections.
 - Azure Front Door uses the HTTP protocol to probe the health of origins.
 - Disable caching for WebSocket routes. For routes with caching enabled, Azure Front Door doesn't forward the WebSocket Upgrade header to the origin and treats it as an HTTP request, disregarding cache rules. This behavior results in a failed WebSocket upgrade request.
 - The idle timeout is five minutes. If Azure Front Door doesn't detect any data transmission from the origin or the client within the past five minutes, the connection is considered idle and is closed.
-- Currently, WebSocket connections on Azure Front Door remain open for no longer than two hours. The WebSocket connection can be dropped due to underlying server upgrades or other maintenance activities. Implement retry logic in your application.
 - Currently, each Azure Front Door profile supports up to 1,000,000 concurrent global connections. For more information, see [Azure Front Door Standard and Premium service limits](../../azure-resource-manager/management/azure-subscription-service-limits.md#azure-front-door-standard-and-premium-service-limits).
 
 ## How the WebSocket protocol works
