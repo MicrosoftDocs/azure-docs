@@ -36,7 +36,7 @@ The following table is updated regularly. Capacity availability in Azure regions
 | Canada East  | ✅ | ✅ | ✅|  |
 | Central India  | ✅ | ✅ | ✅|  |
 | Central US  | ✅ | ✅ | ✅ |  |
-| Denmark East  | ✅ | ✅ | ✅ |  |
+| Denmark East  | ✅ | ✅ |  |  |
 | East Asia | ✅ | ✅ | ✅| ✅ |
 | East US  | ✅ | ✅ | ✅ |  |
 | East US 2 | ✅ | ✅ | ✅| ⚠️ ¹ |
@@ -44,8 +44,8 @@ The following table is updated regularly. Capacity availability in Azure regions
 | France South  | ✅ | ✅ | ✅|  |
 | Germany West Central  | ✅ | ✅ | ✅ | ⚠️ ¹ |
 | Germany North  | ✅ | ✅ | ✅ |  |
-| Indonesia Central  | ✅ | ✅ | ✅ |  |
-| Israel NorthWest | ✅ | ✅ |✅|  |
+| Indonesia Central  | ✅ | ✅ |  |  |
+| Israel NorthWest | ✅ | ✅ |  |  |
 | Italy North | ✅ | ✅ | ✅ |  |
 | Japan East | ✅ | ✅ | ✅| ✅ |
 | Japan West | ✅ | ✅ | ✅|  |
