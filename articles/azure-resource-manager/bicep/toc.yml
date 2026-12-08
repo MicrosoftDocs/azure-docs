@@ -266,7 +266,7 @@ items:
         displayName: decorator,configuration
         href: variables.md
       - name: Resources (resource)
-        displayName: batchsize,nullIfNotFound,onlyifnotexists,description,decorator
+        displayName: batchsize,nullIfNotFound,onlyifnotexists,retryOn,retry,description,decorator
         href: resource-declaration.md
       - name: Outputs (output)
         displayName: decorator,dynamic number of outputs,modules
@@ -468,6 +468,9 @@ items:
                 href: create-resource-group.md
               - name: Monitoring
                 href: scenarios-monitoring.md
+              - name: Optional resources and retries
+                displayName: nullIfNotFound,onlyIfNotExists,retryOn,safe dereference,null-forgiving,conditional,existing
+                href: resilient-optional-resources.md
               - name: Secrets
                 href: scenarios-secrets.md
               - name: Virtual networks

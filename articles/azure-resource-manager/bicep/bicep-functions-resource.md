@@ -5,7 +5,7 @@ ms.topic: reference
 ms.custom:
   - devx-track-bicep
   - build-2025
-ms.date: 10/26/2026
+ms.date: 12/07/2026
 ---
 
 # Resource functions for Bicep
@@ -25,7 +25,7 @@ The `this` namespace provides functions for runtime resource state discovery wit
 
 `this.exists()`
 
-Returns a bool value indicating whether the resource currently exists in Azure. This function is evaluated during deployment and is intended for use within resource property assignments to handle conditional logic without requiring separate existing resource declarations.
+Returns a bool value indicating whether the resource currently exists in Azure. This function is evaluated during deployment and is intended for use within resource property assignments to handle conditional logic without requiring separate existing resource declarations. For how `this.exists()` compares with `@onlyIfNotExists()`, see [Create a resource only if it's missing](./resilient-optional-resources.md#pattern-create-a-resource-only-if-its-missing).
 
 Namespace: [this](#the-this-namespace)
 
@@ -49,7 +49,7 @@ resource stg 'Microsoft.Storage/storageAccounts@2026-04-01' = {
 
 `this.existingResource()`
 
-Returns the object representation of the resource if it exists, or `null` if it doesn't. This function pairs with [`this.exists()`](#exists). While `exists()` returns a simple boolean, `existingResource()` returns the actual resource object. You can safely access nested properties by using the [null-forgiving operator (!)](./operator-null-forgiving.md) or the [safe navigation operator(.?)](./operator-safe-dereference.md).
+Returns the object representation of the resource if it exists, or `null` if it doesn't. This function pairs with [`this.exists()`](#exists). While `exists()` returns a simple boolean, `existingResource()` returns the actual resource object. To read nested properties when the resource might not exist, use the [safe-dereference operator (`.?`)](./operator-safe-dereference.md) with a fallback. Use the [null-forgiving operator (`!`)](./operator-null-forgiving.md) only inside a `this.exists()` check, as in the [`exists` example](#exists). The `!` operator removes the compiler warning but adds no runtime check; if the resource doesn't exist, unguarded `this.existingResource()!` access fails the deployment. For more patterns, see [Handle optional resources and transient failures](./resilient-optional-resources.md).
 
 Namespace: [this](#the-this-namespace)
 

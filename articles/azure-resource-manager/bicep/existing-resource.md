@@ -45,5 +45,6 @@ If you attempt to reference a resource that doesn't exist, you get the `NotFound
 
 ## Next steps
 
-For the syntax to deploy a resource, see [Resource declaration in Bicep](resource-declaration.md).
+- For the syntax to deploy a resource, see [Resource declaration in Bicep](resource-declaration.md).
+- For patterns that handle resources that might not exist, and the failures those patterns don't handle, see [Handle optional resources and transient failures](./resilient-optional-resources.md).
 

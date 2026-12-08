@@ -3,7 +3,7 @@ title: Declare resources in Bicep
 description: Describes how to declare resources to deploy in Bicep.
 ms.topic: article
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/07/2026
 ---
 
 # Resource declaration in Bicep
@@ -70,6 +70,7 @@ Write decorators in the format `@expression` and place them above resource decla
 | [description](#description) | string | Provide descriptions for the resource. |
 | [nullIfNotFound](#nullifnotfound) | none | If the resource doesn't exist, the resource symbol evaluates to `null` rather than causing the deployment to fail. |
 | [onlyIfNotExists](#onlyifnotexists) | none | Deploy the resource only if it doesn't already exist in the target scope. |
+| [retryOn](#retryon) | array of strings, int (optional) | Retry the resource deployment when one of the listed error codes is returned. |
 
 Decorators are in the [sys namespace](bicep-functions.md#namespaces-for-functions). If you need to differentiate a decorator from another item with the same name, preface the decorator with `sys`. For example, if your Bicep file includes a parameter named `description`, you must add the sys namespace when using the **description** decorator.
 
@@ -103,18 +104,22 @@ You can use Markdown-formatted text for the description text.
 
 ### nullIfNotFound
 
-Apply the `@nullIfNotFound()` decorator to existing resource declarations. When you reference an existing resource in Bicep (using the [existing](./existing-resource.md) keyword), ARM deployment fails if that resource isn't found at deployment time. By applying `@nullIfNotFound()`, if the resource doesn't exist, the resource symbol evaluates to `null` instead of causing a deployment failure. 
+Starting with Bicep version 0.48.1, apply the `@nullIfNotFound()` decorator to existing resource declarations. When you reference an existing resource in Bicep (by using the [existing](./existing-resource.md) keyword), ARM deployment fails if that resource isn't found at deployment time. By applying `@nullIfNotFound()`, if the resource doesn't exist, the resource symbol evaluates to `null` instead of causing a deployment failure.
+
+Bicep calculates the `id`, `name`, `type`, and `apiVersion` properties from the declaration, so they aren't `null` even when the resource doesn't exist. Compare the resource itself to `null` before you use those properties, and use [safe dereference](./operator-safe-dereference.md) to read runtime properties.
 
 ```bicep
 @nullIfNotFound()
-resource centralWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
+resource centralWorkspace 'Microsoft.OperationalInsights/workspaces@2025-02-01' existing = {
   name: 'central-log-analytics'
 }
 
-// Safe access
-output workspaceId string = centralWorkspace.?id ?? ''
 output workspaceExists bool = centralWorkspace != null
+output workspaceId string = centralWorkspace != null ? centralWorkspace.id : ''
+output customerId string = centralWorkspace.?properties.customerId ?? ''
 ```
+
+For a worked example and the failures that `@nullIfNotFound()` doesn't handle, see [Reference a resource that might not exist](./resilient-optional-resources.md#pattern-reference-a-resource-that-might-not-exist).
 
 ### onlyIfNotExists
 
@@ -133,6 +138,37 @@ resource example 'Microsoft.Storage/storageAccounts@2025-06-01' = {
   }
 }
 ```
+
+For how `@onlyIfNotExists()` compares with `this.exists()` and `this.existingResource()`, see [Create a resource only if it's missing](./resilient-optional-resources.md#pattern-create-a-resource-only-if-its-missing).
+
+### retryOn
+
+Starting with Bicep version 0.45.6, the `@retryOn()` decorator retries a resource deployment when the deployment fails with one of the listed error codes. Use it for transient errors, such as replication delays that resolve after one or more retries. The decorator applies only to `resource` declarations; it's not supported on modules.
+
+```bicep
+@retryOn(<errorCodes> [, <retryCount>])
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `errorCodes` | array of strings | The error codes that trigger a retry. Must be a compile-time constant. |
+| `retryCount` | int (optional) | The maximum number of retries. Must be a compile-time constant of at least 1. |
+
+ARM stops retrying when the resource reaches `retryCount` or the ARM service retry limit, whichever comes first. The service limit also applies when you omit `retryCount`. ARM determines the delay between attempts, so don't depend on a specific delay or total duration. In a `for` loop, the retry settings apply to each resource instance.
+
+```bicep
+@retryOn(['ResourceNotFound'], 10)
+resource storageAccount 'Microsoft.Storage/storageAccounts@2025-06-01' = {
+  name: 'mystorageacct'
+  location: resourceGroup().location
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+}
+```
+
+For a worked example and the failures that retries don't handle, see [Retry transient resource failures](./resilient-optional-resources.md#pattern-retry-transient-resource-failures).
 
 ## Resource name
 

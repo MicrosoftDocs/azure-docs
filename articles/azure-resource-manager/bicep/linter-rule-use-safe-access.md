@@ -3,12 +3,14 @@ title: Linter rule - Use the safe access (.?) operator
 description: Use the safe access (.?) operator instead of checking object contents with the 'contains' function.
 ms.topic: article
 ms.custom: devx-track-bicep
-ms.date: 10/30/2025
+ms.date: 12/07/2026
 ---
 
 # Linter rule - use the safe access operator
 
-This rule looks for the use of the [`contains()`](./bicep-functions-object.md#contains) function for checking property existence before access and provides a simpler automatic replacement. It serves to recommend and introduce users to a simplified equivalent syntax without introducing any functional code changes. For more information, see [Safe dereference operator](./operator-safe-dereference.md).
+This rule looks for the use of the [`contains()`](./bicep-functions-object.md#contains) function for checking property existence before access and suggests a shorter replacement that uses the [safe-dereference operator](./operator-safe-dereference.md) and the [coalesce operator (`??`)](./operators-logical.md#coalesce-).
+
+The replacement isn't behavior-preserving in every case. The `contains()` form uses the default value only when the property is missing. The replacement also uses the default value when the property exists with an explicit `null` value. Before you accept the replacement, confirm that an explicit `null` should use the default value.
 
 The specific patterns it's looking for are:
 
@@ -27,7 +29,7 @@ The specific patterns it's looking for are:
 - Ternary operator to check for variable-named property access:
 
     ```bicep
-    contains(<object>, <property-name>) ? foo[<property-name>] : <default-value>
+    contains(<object>, <property-name>) ? <object>[<property-name>] : <default-value>
     ```
 
     The following replacement is suggested:
@@ -44,7 +46,7 @@ To customize rule settings, use the following value in the [Bicep configuration 
 
 ## Solution
 
-Accept the editor code action to automatically perform the refactor.
+Select the editor code action to automatically refactor the code if an explicit `null` value should use the default value. If an explicit `null` value has a different meaning from a missing property, keep the `contains()` form and suppress the rule with `#disable-next-line use-safe-access`.
 
 ## Examples
 
