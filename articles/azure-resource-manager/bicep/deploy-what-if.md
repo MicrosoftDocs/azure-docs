@@ -19,6 +19,8 @@ Similar to what-if, [Bicep snapshots](./snapshots.md) perform local testing by g
 
 You can use the what-if operation with [Visual Studio Code](./deploy-visual-studio-code.md#deployment-pane), Azure PowerShell, Azure CLI, or REST API operations. What-if is supported for resource group, subscription, management group, and tenant level deployments.
 
+For CI/CD steps that generate a preview for review before deployment, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md). A successful what-if request, or an empty change list, isn't by itself proof that deployment is safe.
+
 During What-If operations, the evaluation and expansion of `templateLink` aren't supported. As a result, any resources deployed using template links within nested deployments, including template spec references, won't be visible in the What-If operation results.
 
 > [!TIP]

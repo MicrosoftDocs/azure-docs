@@ -479,8 +479,8 @@ The union type has some limitations:
   type foo = 'a' | 1
   ```
 
-- Only literals are permitted as members.
-- All literals must be of the same primitive data type (for example, all strings or all integers).
+- Only literals are permitted as members, except in [tagged unions](#custom-tagged-union-data-type).
+- All literals must be of the same data type (for example, all strings or all integers). A `null` member makes the type nullable. Members of different types are allowed only when the union is an array's element type, such as `('a' | 1)[]`. For a list of valid and invalid locations, see [Mixed-type unions](./user-defined-data-types.md#mixed-type-unions).
 
 You can use the union type syntax in [user-defined data types](./user-defined-data-types.md).
 

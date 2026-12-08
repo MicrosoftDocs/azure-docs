@@ -3,7 +3,7 @@ title: Bicep safe-dereference operator
 description: Describes Bicep safe-dereference operator.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 10/30/2025
+ms.date: 12/07/2026
 ---
 
 # Bicep safe-dereference operator
@@ -44,6 +44,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2025-06-01' = [for i in rang
 
 ## Next steps
 
+- To use safe dereference with conditional resources and existing resources that might not exist, see [Handle optional resources and transient failures](./resilient-optional-resources.md#compare-null-handling-operators).
 - To run the examples, use Azure CLI or Azure PowerShell to [deploy a Bicep file](./quickstart-create-bicep-use-visual-studio-code.md#deploy-the-bicep-file).
 - To create a Bicep file, see [Quickstart: Create Bicep files with Visual Studio Code](./quickstart-create-bicep-use-visual-studio-code.md).
 - For information about how to resolve Bicep type errors, see [Any function for Bicep](./bicep-functions-any.md).

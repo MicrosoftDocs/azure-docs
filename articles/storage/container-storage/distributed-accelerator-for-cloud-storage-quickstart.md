@@ -30,6 +30,8 @@ Before you begin, you need:
 - Permission to install AKS extensions, administer Kubernetes resources, update node-pool labels, and assign the storage data-access role used in this quickstart.
 - A workload image with Python 3.8 or later and glibc 2.35 or later. This quickstart uses `python:3.12-slim-bookworm` and PyPI package `dacs-client==0.1.0` on x64 nodes.
 
+To compare VM sizes for your Linux cache node pool, use the [DACS Azure VM explorer](https://github.com/Azure-Samples/azure-container-storage-samples/blob/main/dacs/azure_vm_configs/AGENT.md). Select a size with local NVMe data disks, and review [capacity planning](manage-distributed-accelerator-for-cloud-storage.md#plan-capacity) before provisioning cache nodes.
+
 Distributed accelerator for cloud storage doesn't use the cache node pool as persistent storage. Azure Blob Storage remains the source of truth.
 
 ### DACS preview support requirements

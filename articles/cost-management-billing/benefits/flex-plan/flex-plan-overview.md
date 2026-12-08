@@ -2,12 +2,12 @@
 title: What is a Flex Plan?
 titleSuffix: Microsoft Cost Management
 description: Learn how a Flex Plan commitment, benefit balance, scope, and billing work.
-author: pri-mittal
+author: uj-san
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: overview
-ms.date: 11/10/2026
-ms.author: primittal
+ms.date: 12/08/2026
+ms.author: samut
 ---
 
 # What is a Flex Plan?
