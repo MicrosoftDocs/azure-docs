@@ -336,10 +336,10 @@ Follow these steps to resolve common issues with advanced platform metrics:
 
 3. **Metrics not available for some containers**
    - Review the rule filter type and values.
-   - Make sure the containers you want are included in the rule.
+   - Ensure the rule includes the containers you want.
 
 4. **Metrics missing for new containers**
-   - Update the rule to include new containers, or use the AllContainersFilter to include all containers.
+   - Update the rule to include new containers, or use the `AllContainersFilter` to include all containers.
 
 ## Limits and considerations
 > [!NOTE]
