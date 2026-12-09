@@ -145,18 +145,6 @@ kubectl get ingress -A -o json | jq -r --arg re "$CLASS_REGEX" "$JQ_AGIC"'
   | group_by(.) | map([length, .[0]]) | sort_by(-.[0])[] | @tsv'
 ```
 
-Get totals so you can size your deployment, and check them against the [known limits](migrate-to-application-gateway-for-containers.md#known-limits-and-differences). Each Ingress path on a host becomes one routing rule, so the host and path rules total is a close estimate of the routing rules you need. Add one rule for each hostname that gets an HTTP to HTTPS redirect.
-
-```bash
-kubectl get ingress -A -o json | jq -r --arg re "$CLASS_REGEX" "$JQ_AGIC"'
-  [.items[] | agic($re)] as $ing
-  | "Ingress resources: \($ing | length)",
-    "Hostnames: \([$ing[] | .spec.rules[]? | .host // "*"] | unique | length)",
-    "Host and path rules: \([$ing[] | .spec.rules[]?.http.paths[]?] | length)",
-    "Backend services: \([$ing[] | .metadata.namespace as $ns
-        | .spec.rules[]?.http.paths[]?.backend.service.name // empty | "\($ns)/\(.)"] | unique | length)"'
-```
-
 ### Record upstream dependencies
 
 List anything outside the cluster that points at the Application Gateway IP addresses: DNS records and their TTL values, Azure Front Door origins, Traffic Manager endpoints, firewall allow lists, and partner allow lists. Application Gateway for Containers frontends are FQDNs, so you need to change each of these during cutover.
