@@ -32,6 +32,8 @@ During What-If operations, the evaluation and expansion of `templateLink` aren't
 
 ### Installation
 
+Later Azure CLI and Azure PowerShell versions add what-if diagnostics and [validation levels](#choose-a-validation-level). For the versions that each capability requires, see [Bicep feature availability and version requirements](./feature-availability.md#feature-matrix).
+
 # [Azure CLI](#tab/azure-cli)
 
 To use what-if in Azure CLI, you must have Azure CLI 2.14.0 or later. If needed, [install the latest version of Azure CLI](/cli/azure/install-azure-cli).
@@ -79,11 +81,7 @@ To preview changes before deploying a Bicep file, use:
 - [az deployment mg what-if](/cli/azure/deployment/mg#az-deployment-mg-what-if) for management group deployments
 - [az deployment tenant what-if](/cli/azure/deployment/tenant#az-deployment-tenant-what-if) for tenant deployments
 
-Azure CLI version **2.76.0 or later** introduces the `--validation-level` switch to determine how thoroughly Azure Resource Manager validates the Bicep template during this process. It accepts the following values:
-
-- **Provider** (default): Performs full validation, including template syntax, resource definitions, dependencies, and permission checks to ensure you have sufficient permissions to deploy all resources in the template. 
-- **ProviderNoRbac**: Performs full validation of the template and resources, similar to Provider, but only checks for read permissions on each resource instead of full deployment permissions. This is useful when you want to validate resource configurations without requiring full access.
-- **Template**: Performs static validation only, checking template syntax and structure while skipping [preflight checks](./deploy-preflight.md) (for example, resource availability) and permission checks. This is less thorough, potentially missing issues that could cause deployment failures.
+Azure CLI version **2.76.0 or later** introduces the `--validation-level` switch to control how thoroughly Azure Resource Manager validates the Bicep file. For example, use `--validation-level ProviderNoRbac` to run what-if from a CI identity that only has read access. For the available levels, see [Choose a validation level](#choose-a-validation-level).
 
 You can use the `--confirm-with-what-if` switch (or its short form `-c`) to preview the changes and get prompted to continue with the deployment. Add this switch to:
 
@@ -105,11 +103,7 @@ To preview changes before deploying a Bicep file, use [New-AzResourceGroupDeploy
 - `New-AzResourceGroupDeployment -Whatif` for resource group deployments
 - `New-AzSubscriptionDeployment -Whatif` and `New-AzDeployment -Whatif` for subscription level deployments
 
-Azure PowerShell version **13.4.0 or later** introduces the `-ValidationLevel` switch to determine how thoroughly Azure Resource Manager validates the Bicep template during this process. It accepts the following values:
-
-- **Provider** (default): Performs full validation, including template syntax, resource definitions, dependencies, and permission checks to ensure you have sufficient permissions to deploy all resources in the template.
-- **ProviderNoRbac**: Performs full validation of the template and resources, similar to Provider, but only checks for read permissions on each resource instead of full deployment permissions. This is useful when you want to validate resource configurations without requiring full access.
-- **Template**: Performs static validation only, checking template syntax and structure while skipping [preflight checks](./deploy-preflight.md) (for example, resource availability) and permission checks. This is less thorough, potentially missing issues that could cause deployment failures.
+Azure PowerShell version **13.4.0 or later** introduces the `-ValidationLevel` switch to control how thoroughly Azure Resource Manager validates the Bicep file. For example, use `-ValidationLevel ProviderNoRbac` to run what-if from a CI identity that only has read access. For the available levels, see [Choose a validation level](#choose-a-validation-level).
 
 You can use the `-Confirm` switch parameter to preview the changes and get prompted to continue with the deployment.
 
@@ -135,6 +129,18 @@ You can use the what-if operation through the Azure SDKs.
 - For Python, use [what-if](/python/api/azure-mgmt-resource-deployments/azure.mgmt.resource.deployments.models.whatifchange).
 - For Java, use [DeploymentWhatIf Class](/java/api/com.azure.resourcemanager.resources.models.deploymentwhatif).
 - For .NET, use [DeploymentWhatIf Class](/dotnet/api/microsoft.azure.management.resourcemanager.models.deploymentwhatif).
+
+### Choose a validation level
+
+Before it calculates changes, what-if runs [preflight validation](./deploy-preflight.md). The validation level controls how much of that validation runs:
+
+| Level | What it checks | Required access | When to use it |
+| --- | --- | --- | --- |
+| `Provider` (default) | Template syntax, resource definitions, dependencies, resource provider preflight checks, and permission to write every resource in the template. | Permission to deploy all resources in the template. | Immediately before a deployment, with the identity that deploys. This level gives the most complete preview and catches authorization failures before deployment. |
+| `ProviderNoRbac` | The same template and resource provider checks as `Provider`, but only checks read permission on each resource. | Read access, such as the Reader role. | CI and pull request checks where you want to preview changes without giving the pipeline identity write permissions. Write permission is checked later, when the deployment identity deploys. |
+| `Template` | Template syntax and structure only. Resource provider preflight checks and permission checks are skipped. | Minimal. | Fast feedback when the preview identity can't pass provider or permission checks, for example because of [inherited permission issues](./deploy-preflight.md). This level can miss problems that cause deployments to fail. |
+
+A preview that passes with `ProviderNoRbac` or `Template` doesn't prove that the deployment identity has the permissions that it needs. Run the deployment, or a `Provider` level what-if, with the deployment identity before you rely on the result.
 
 ### Set up environment
 
