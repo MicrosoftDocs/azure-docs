@@ -90,6 +90,10 @@ The following outline describes the high-level steps to build the example connec
    dotnet add package Microsoft.Azure.Workflows.WebJobs.Extension
    ```
 
+   > [!NOTE]
+   >
+   > Current .NET 8 versions of the **Microsoft.Azure.Workflows.WebJobs.Extension** package already include the Azure Cosmos DB Functions binding, **Microsoft.Azure.WebJobs.Extensions.CosmosDB** version 4.6.1 or later, as a transitive dependency, so you don't need to add that binding package separately. The linked sample project instead explicitly references **Microsoft.Azure.WebJobs.Extensions.CosmosDB** version 3.0.3, which uses the legacy **Microsoft.Azure.Documents** types from the Azure Cosmos DB v2 SDK. Don't add the 3.x binding package to this .NET 8 project because that version conflicts with the 4.x dependency. Instead, adapt any sample code that uses **Microsoft.Azure.Documents** types, as described later in this article.
+
 ## Implement the service provider interface
 
 To provide the operations for the sample built-in connector, in the **Microsoft.Azure.Workflows.WebJobs.Extension** NuGet package, implement the methods for the following interfaces. The following diagram shows the interfaces with the method implementations that the Azure Logic Apps designer and runtime expect for a custom built-in connector that has an Azure Functions-based trigger:
@@ -555,6 +559,10 @@ Create the **CosmosDbServiceProvider** Azure Functions extension class, which im
 
 The Azure Functions host calls **Initialize()** when it initializes the extension. Use this method to register any binding rules or converters that the extension needs. In this example, the method registers a converter that changes documents from the built-in [Azure Cosmos DB trigger for Azure Functions](../azure-functions/functions-bindings-cosmosdb-v2-trigger.md?tabs=in-process%2Cfunctionsv2&pivots=programming-language-csharp) into a **JObject** array. The **IExtensionConfigProvider** interface requires **Initialize()**, but you can leave the method empty if your extension doesn't need any initialization.
 
+> [!IMPORTANT]
+>
+> The following sample code comes from the linked sample project and uses the **Microsoft.Azure.Documents.Document** type from the Azure Cosmos DB v2 SDK, which is available only with **Microsoft.Azure.WebJobs.Extensions.CosmosDB** version 3.x. This type isn't available in the 4.x binding that the .NET 8 **Microsoft.Azure.Workflows.WebJobs.Extension** package includes, so this code doesn't compile as-is in the .NET 8 project. With the 4.x binding, the trigger delivers JSON-serializable items directly, so you can usually remove the **Document** converter and leave the **Initialize()** method empty, or convert from **JArray** instead. Adapt and test the code for your binding version. This part is added for clarification only.
+
 ```csharp
 using Microsoft.Azure.Documents;
 using Microsoft.Azure.WebJobs.Description;
@@ -655,7 +663,7 @@ The preceding sections show code snippets, not a complete class library. Before 
 
 > [!NOTE]
 >
-> The linked sample project targets .NET Core 3.1 and uses different class names. Adapt and test the sample before using it with the .NET 8 project described in this article.
+> The linked sample project targets .NET Core 3.1, uses different class names, and explicitly references **Microsoft.Azure.WebJobs.Extensions.CosmosDB** version 3.0.3, which conflicts with the 4.x version that the .NET 8 **Microsoft.Azure.Workflows.WebJobs.Extension** package requires. Adapt and test the sample, including any code that uses **Microsoft.Azure.Documents** types, before using it with the .NET 8 project described in this article.
 
 1. In the connector project's **CosmosDbConnector.csproj** file, add the following property group inside the `Project` element. If these properties already exist, update their values instead.
 
