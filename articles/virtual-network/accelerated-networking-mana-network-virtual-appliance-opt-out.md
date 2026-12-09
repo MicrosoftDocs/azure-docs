@@ -1,13 +1,13 @@
 ---
 title: MANA support for Network Virtual Appliances (NVAs)
 titleSuffix: Microsoft Azure Network Adapter
-description: Learn about MANA support for Network Virtual Appliances (NVAs) using existing VM sizes, including how to use Azure Policy to manage MANA deployments and ensure optimal performance.
+description: Learn about MANA support for Network Virtual Appliances (NVAs) using existing VM sizes, including how to apply the LegacyVMNVA tag directly to a VM or at scale with Azure Policy.
 author: diberry
 ms.author: diberry
 ms.service: azure-virtual-network
 ms.topic: faq
-ms.date: 04/07/2026
-# Customer intent: As a network administrator using Network Virtual Appliances, I want to understand how MANA affects my NVA deployments and how to apply Azure Policy to manage the transition.
+ms.date: 12/08/2026
+# Customer intent: As a network administrator using Network Virtual Appliances, I want to understand how MANA affects my NVA deployments and how to apply the LegacyVMNVA tag directly or with Azure Policy to manage the transition.
 ---
 
 # MANA support for Network Virtual Appliances (NVAs)
@@ -28,7 +28,7 @@ Your NVA VMs running on [existing VM series](./accelerated-networking-mana-exist
    <br>Ensure that your NVA solution explicitly supports MANA.
 
 ## Temporary MANA Exception with `LegacyVMNVA`
-You can apply the `LegacyVMNVA` tag to temporarily avoid placement on MANA‑enabled hardware. This tag prevents NVA VMs and Virtual Machine Scale Sets from landing on MANA hardware while you complete your migration. Follow the steps below to apply the tag.
+You can apply the `LegacyVMNVA` tag to temporarily avoid placement on MANA‑enabled hardware. This tag prevents NVA VMs and Virtual Machine Scale Sets from landing on MANA hardware while you complete your migration. You can apply the tag directly to an individual VM without Azure Policy, or use Azure Policy to automate tag application at scale.
 
 > [!IMPORTANT]
 > The `LegacyVMNVA` tag is only needed for workloads using Accelerated Networking that observe performance degredation on MANA-capable hardware. If the tag is applied and enabled before May 31, 2027, the VM will not be placed on MANA-capable hardware until that date.
@@ -40,6 +40,15 @@ You can apply the `LegacyVMNVA` tag to temporarily avoid placement on MANA‑ena
 > - Timeline under review: Dsv4, Dv4, Ddsv4, Ddv4, Esv4, Ev4, Edsv4, Edv4, Dsv3, Dv3, Esv3, Ev3, Bsv2, Dv2, Dsv2, Av2, Fsv2, Fs, F, G, GS, Ls
 >   
 > After May 31, 2027, the tag will no longer be honored, and all MANA-eligible VM series may be placed on MANA-capable hardware.
+
+### Apply the tag directly to an individual VM
+
+1. In the [Azure portal](https://portal.azure.com), open the VM and select **Tags**.
+1. Add a tag with **Name** set to `LegacyVMNVA` and leave **Value** blank. Select **Apply** to save the tag on the VM resource itself.
+1. [Run a reapply operation](#enable-the-tag-on-existing-resources) on the VM to enable the tag. Adding the tag alone isn't sufficient for an existing VM.
+1. Optionally, if you're currently experiencing issues running the VM on MANA-capable hardware, redeploy the VM after enabling the tag so that Azure places it on non-MANA hardware. See the [redeployment steps and warnings](#enable-the-tag-on-existing-resources) before proceeding.
+
+### Apply the tag at scale with Azure Policy
 
 1. Open the `LegacyVMNVA` [Azure Policy](https://ms.portal.azure.com/#view/Microsoft_Azure_Policy/PolicyDetail.ReactView/id/%2Fproviders%2FMicrosoft.Authorization%2FpolicyDefinitions%2Fe87a87f5-e6dd-4919-be21-abb0a4ea4630/version/1.3.0/scopes~/%5B%22%2Fsubscriptions%2F52a442a2-31e9-42f9-8e3e-4b27dbf82673%22%2C%22%2Fsubscriptions%2Feb87f285-893a-4f0f-8c55-7b4f67b1d097%22%5D/contextRender~/false).
      - Using the existing [Compliance and Remediation process](/azure/governance/policy/how-to/remediate-resources?tabs=azure-portal), the tag can be applied across your environment at scale and cover individual VM workloads and Virtual Machine Scale Set scenarios.
@@ -59,19 +68,36 @@ You can apply the `LegacyVMNVA` tag to temporarily avoid placement on MANA‑ena
 
 4. Enable **Automatically enroll in minor version changes** to ensure minor revisions are applied automatically. Alternatively, assign the policy using version `1.*.*`.
 
-1. All new deployments within the Azure Policy’s assigned scope automatically have the tag enabled. For existing deployments, add the `LegacyVMNVA` tag through a remediation task and run a reapply operation on the affected resources to enable the tag. The Accelerated Networking status of a VM doesn't impact whether the policy is applied.
+1. All new deployments within the Azure Policy’s assigned scope automatically have the tag enabled. For existing deployments, add the `LegacyVMNVA` tag through a remediation task and [run a reapply operation](#enable-the-tag-on-existing-resources) on the affected resources to enable the tag. The Accelerated Networking status of a VM doesn't impact whether the policy is applied.
 
-   Use Azure CLI based on your deployment type:
+### Enable the tag on existing resources
 
-   - **Standalone VM or VMSS Flex VM Instance:**
-     ```bash
-     az vm reapply --resource-group <resource-group-name> --name <vm-name>
-     ```
+After you add the tag, either directly or through Azure Policy remediation, run a reapply operation to enable it. Plan these operations during a maintenance window.
 
-   - **VMSS Uniform:**
-     ```bash
-     az rest --method post --url "https://management.azure.com/subscriptions/<subscription-id>/resourceGroups/<resource-group-name>/providers/Microsoft.Compute/virtualMachineScaleSets/<vmss-name>/reapply?api-version=2025-11-01"
-     ```
+For an individual VM in the Azure portal, select **Redeploy + reapply** under **Support + troubleshooting**, and then select **Reapply**. A separate VM restart isn't required just to enable the tag.
+
+Alternatively, use Azure CLI based on your deployment type:
+
+- **Standalone VM or VMSS Flex VM Instance:**
+
+  ```azurecli
+  az vm reapply --resource-group <resource-group-name> --name <vm-name>
+  ```
+
+- **VMSS Uniform:**
+
+  ```azurecli
+  az rest --method post --url "https://management.azure.com/subscriptions/<subscription-id>/resourceGroups/<resource-group-name>/providers/Microsoft.Compute/virtualMachineScaleSets/<vmss-name>/reapply?api-version=2025-11-01"
+  ```
+
+If an individual VM still fails to start on MANA-capable hardware after you add the tag and run **Reapply**, consider redeploying the VM to another Azure host. In the same **Redeploy + reapply** pane, select **Redeploy**, or run:
+
+```azurecli
+az vm redeploy --resource-group <resource-group-name> --name <vm-name>
+```
+
+> [!WARNING]
+> Redeploying a VM causes downtime. Data on temporary and ephemeral disks is lost, and dynamic IP addresses associated with the network interface can change. Review the redeployment guidance for [Windows VMs](/troubleshoot/azure/virtual-machines/windows/redeploy-to-new-node-windows) or [Linux VMs](/troubleshoot/azure/virtual-machines/linux/redeploy-to-new-node-linux) before proceeding.
 
 ## Network performance for incompatible VMs
 If a VM is placed on MANA-capable hardware but the OS doesn't support MANA, networking automatically falls back to the NetVSC network adapter. In this scenario:
