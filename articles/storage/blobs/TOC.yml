@@ -620,10 +620,12 @@ items:
                 href: immutable-policy-configure-version-scope.md
       - name: Performance and scale
         items:
-          - name: Performance checklist
-            href: storage-performance-checklist.md
+          - name: Designing for scalability and performance with Azure Blob Storage
+            href: storage-designing-for-best-practices-blob.md
+          - name: Designing for Best Practices for Object Storage
+            href: storage-designing-for-best-practices-blob.md
           - name: Optimize data partitions
-            href: storage-performance-blob-partitions.md
+            href: storage-designing-for-best-practices-blob.md
           - name: Mitigate hot partitions
             href: storage-performance-mitigate-hot-partitions.md
           - name: Latency in Blob storage
@@ -631,7 +633,7 @@ items:
           - name: Performance and scale targets
             items:
               - name: Blob storage
-                href: scalability-targets.md
+                href: ../common/scalability-targets-standard-account.md
               - name: Standard storage accounts
                 href: ../common/scalability-targets-standard-account.md?toc=/azure/storage/blobs/toc.json&bc=/azure/storage/blobs/breadcrumb/toc.json
               - name: Premium block blob storage accounts

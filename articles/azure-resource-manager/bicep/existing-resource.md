@@ -43,6 +43,19 @@ For more information about setting the scope, see [Scope functions for Bicep](bi
 
 If you attempt to reference a resource that doesn't exist, you get the `NotFound` error and your deployment fails. Check the name and scope of the resource you're trying to reference.
 
+If the resource might legitimately be absent, add the [`@nullIfNotFound()`](./resource-declaration.md#nullifnotfound) decorator (Bicep v0.48.1 or later). The resource symbol then evaluates to `null` when the resource isn't found. Check for `null` before you use the resource's properties:
+
+```bicep
+@nullIfNotFound()
+resource stg 'Microsoft.Storage/storageAccounts@2025-06-01' existing = {
+  name: 'examplestorage'
+}
+
+output blobEndpoint string = stg.?properties.primaryEndpoints.blob ?? ''
+```
+
+Don't use `stg.?id` to test for existence. Bicep computes the resource ID from the declaration, so the ID is returned even when the resource doesn't exist.
+
 ## Next steps
 
 - For the syntax to deploy a resource, see [Resource declaration in Bicep](resource-declaration.md).

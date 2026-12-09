@@ -7,7 +7,7 @@ author: dcstwh
 ms.subservice: data-movement
 ms.topic: troubleshooting-general
 ms.custom: synapse
-ms.date: 02/13/2025
+ms.date: 12/07/2026
 ---
 
 # Troubleshoot copy activity performance
@@ -247,7 +247,7 @@ Activity execution time varies when the dataset is based on different Integratio
 
 Here's performance monitoring and tuning references for some of the supported data stores:
 
-* Azure Blob storage: [Scalability and performance targets for Blob storage](../storage/blobs/scalability-targets.md) and [Performance and scalability checklist for Blob storage](../storage/blobs/storage-performance-checklist.md).
+* Azure Blob storage: [Scalability and performance targets for Blob storage](../storage/blobs/scalability-targets.md) and [Performance and scalability checklist for Blob storage](../storage/blobs/storage-designing-for-best-practices-blob.md).
 * Azure Table storage: [Scalability and performance targets for Table storage](../storage/tables/scalability-targets.md) and [Performance and scalability checklist for Table storage](../storage/tables/storage-performance-checklist.md).
 * Azure SQL Database: You can [monitor the performance](/azure/azure-sql/database/monitor-tune-overview) and check the Database Transaction Unit (DTU) percentage.
 * Azure Synapse Analytics: Its capability is measured in Data Warehouse Units (DWUs). See [Manage compute power in Azure Synapse Analytics (Overview)](../synapse-analytics/sql-data-warehouse/sql-data-warehouse-manage-compute-overview.md).

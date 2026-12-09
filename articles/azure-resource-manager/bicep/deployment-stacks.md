@@ -1,5 +1,5 @@
 ---
-title: Create and deploy Azure deployment stacks in Bicep
+title: 'Azure deployment stacks: Create and deploy with Bicep'
 description: Understand how to create deployment stacks in Bicep.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep

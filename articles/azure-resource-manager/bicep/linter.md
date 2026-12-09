@@ -12,7 +12,9 @@ The Bicep linter checks Bicep files for syntax errors and best practice violatio
 
 ## Linter requirements
 
-The linter is integrated into the Bicep CLI and the Bicep extension for Visual Studio Code. To use it, you must have [Bicep CLI version 0.4 or later](https://github.com/Azure/bicep/releases/tag/v0.4.1).
+The linter is integrated into the Bicep CLI and the Bicep extension for Visual Studio Code. To use it, you must have [Bicep CLI version 0.4.1 or later](https://github.com/Azure/bicep/releases/tag/v0.4.1).
+
+The Bicep extension includes its own copy of the compiler, so its linter results can differ from the results of a separately installed Bicep CLI. Individual rules can require later versions. To check which versions are in use, see [Bicep feature availability and version requirements](./feature-availability.md#check-effective-versions).
 
 ## Default rules
 

@@ -33,6 +33,7 @@ Use the guide for your framework to register agent or graph work with Durable Ta
 - [Microsoft Agent Framework extension](./durable-agents-microsoft-agent-framework.md): integrate agent sessions with the Durable Task extension.
 - [Pydantic AI](./durable-agents-pydantic-ai.md): run a Pydantic AI agent inside a Python orchestrator with activity-backed model and tool calls. The integration is part of the Pydantic AI Harness package.
 - [LangGraph (Preview)](./durable-agents-langgraph.md): attach a compiled graph to a Durable Task worker using the `langchain-azure-compute` integration.
+- [Vercel AI SDK (Preview)](./durable-agents-vercel-ai.md): attach a `ToolLoopAgent` or `DurableTaskAgent` in TypeScript/JavaScript to a Durable Task worker using the `ai-sdk-azure-durable-task` integration.
 
 ## Production challenges durable execution solves
 

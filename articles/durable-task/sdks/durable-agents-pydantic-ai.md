@@ -199,4 +199,5 @@ Stop the foreground emulator with Ctrl+C when you're finished. Provisioned Azure
 - [Pydantic AI integration source and upstream examples](https://github.com/pydantic/pydantic-ai/tree/main/src/pydantic_ai_harness/pydantic_ai_harness/azure_durable_task)
 - [Agentic application patterns](./durable-agents-patterns.md)
 - [Run LangGraph workflows with Durable Task](./durable-agents-langgraph.md)
+- [Run Vercel AI SDK agents with Durable Task](./durable-agents-vercel-ai.md)
 - [Monitor Durable Task Scheduler](../scheduler/durable-task-scheduler-dashboard.md)

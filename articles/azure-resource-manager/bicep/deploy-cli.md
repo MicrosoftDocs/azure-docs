@@ -208,7 +208,38 @@ Before deploying your Bicep file, you can preview the changes the Bicep file wil
 
 ## Deploy template specs
 
-Currently, the Azure CLI doesn't provide Bicep files to help create template specs. However, you can create a Bicep file with the [Microsoft.Resources/templateSpecs](/azure/templates/microsoft.resources/templatespecs) resource to deploy a template spec. The [Create template spec sample](https://github.com/Azure/azure-docs-bicep-samples/blob/main/samples/create-template-spec/azuredeploy.bicep) shows how to create a template spec in a Bicep file. You can also build your Bicep file to JSON by using the Bicep CLI and then a JSON template to create a template spec.
+A [template spec](./template-specs.md) stores a compiled template in Azure so that others can deploy it without access to the source Bicep file. To publish a template spec, see [Create template spec](./template-specs.md#create-template-spec).
+
+To deploy a template spec version, pass its resource ID to `--template-spec`. You need read access to the template spec and permission to deploy its resources to the target scope.
+
+```azurecli-interactive
+id=$(az ts show \
+  --name storageSpec \
+  --resource-group templateSpecRG \
+  --version "1.0" \
+  --query id \
+  --output tsv)
+
+az deployment group create \
+  --resource-group ExampleGroup \
+  --template-spec "$id"
+```
+
+Instead of passing the template spec ID as a command argument, you can reference the template spec in the `using` statement of a Bicep parameters file. For version requirements and syntax, see [using statement](./bicep-using.md).
+
+```bicep
+using 'ts:<subscription-id>/templateSpecRG/storageSpec:1.0'
+
+param storageAccountType = 'Standard_GRS'
+```
+
+Save the file as _storage.bicepparam_, and then pass it without `--template-spec` or `--template-file`:
+
+```azurecli-interactive
+az deployment group create \
+  --resource-group ExampleGroup \
+  --parameters storage.bicepparam
+```
 
 ## Deployment name
 

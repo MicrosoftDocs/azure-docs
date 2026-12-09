@@ -15,6 +15,9 @@ items:
       - name: Install Bicep tools
         displayName: nightly
         href: install.md
+      - name: Feature availability and version requirements
+        displayName: version,compatibility,experimental,toolchain
+        href: feature-availability.md
       - name: Troubleshoot installation
         href: installation-troubleshoot.md
   - name: Quickstarts
