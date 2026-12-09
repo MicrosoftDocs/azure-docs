@@ -199,6 +199,9 @@ This capability establishes direct, one-to-one mapping between frontend and back
 
 When Dedicated Backend Connections is enabled for a backend setting, and the backend application returns 4xx status codes, use the following guidance to diagnose and resolve the issue.
 
+> [!NOTE]
+> Configure your backend to read the full request body before sending a response, including authentication challenges such as 401 Unauthorized. Responding before consuming the full request body can prevent connection reuse and disrupt NTLM authentication, which requires a persistent connection throughout the handshake.
+
 **Verify Service Principal Name (SPN) Configuration**-Authentication mechanisms such as NTLM and Kerberos require correctly registered Service Principal Names. Ensure that SPNs are properly configured and unique in the directory to allow successful authentication. For more information, see the [Kerberos documentation.]( /windows/win32/ad/mutual-authentication-using-kerberos)
 
 **Review Backend Server Logs for Sub‑Status Codes**-Application Gateway surfaces only the primary HTTP status (for example, 401 Unauthorized). To identify the underlying cause, review the backend server logs for more detailed substatus information. For guidance, refer to the [Windows Authentication configuration.](/iis/configuration/system.webserver/security/authentication/windowsauthentication/#remarks)
