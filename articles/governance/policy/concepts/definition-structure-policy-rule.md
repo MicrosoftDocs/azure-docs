@@ -59,8 +59,8 @@ You can nest logical operators. The following example shows a `not` operation th
 
 A condition evaluates whether a value meets certain criteria. The supported conditions are:
 
-- `"equals": "stringValue"`
-- `"notEquals": "stringValue"`
+- `"equals": "stringValue"` | `"equals": boolValue`
+- `"notEquals": "stringValue"` | `"notEquals": boolValue`
 - `"like": "stringValue"`
 - `"notLike": "stringValue"`
 - `"match": "stringValue"`

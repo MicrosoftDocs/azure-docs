@@ -259,7 +259,7 @@ If you try to reference a custom domain, such as `moduleStore.myCompany.com`, th
 module foo 'br:moduleStore.myCompany.com/networking/hub:1.0.0' = { ... }
 ```
 
-Bicep validates all registry hostnames against a built-in allowlist. Currently, only the following domains are permitted:
+Bicep validates all registry hostnames against a built-in allow list. Currently, only the following domains are permitted:
 
 - `*.azurecr.io`
 - `*.azurecr.cn`
@@ -302,10 +302,12 @@ module stgModule 'ts/ContosoSpecs:storageSpec:2.0' = {
 
 Write decorators in the format `@expression` and place them above module declarations. The following table shows the available decorators for modules:
 
-| Decorator | Argument | Description |
-| --------- | ----------- | ------- |
-| [batchSize](./bicep-import.md#export-variables-types-and-functions) | none | Set up instances to deploy sequentially. |
-| [description](#description) | string |Provide descriptions for the module.|
+| Decorator | Argument | Applies to | Without the decorator | With the decorator |
+| --------- | -------- | ---------- | --------------------- | ------------------ |
+| [batchSize](#batchsize) | int | Modules declared with a `for` expression | All instances deploy in parallel. | Instances deploy in serial batches of the specified size. |
+| [description](#description) | string | Any module declaration | No description. | Adds a description to the module. |
+
+The resource-only decorators `nullIfNotFound`, `onlyIfNotExists`, and `retryOn` aren't valid on modules. Using them causes error [BCP128](./diagnostics/bcp128.md). For resource decorators, see [Resource declaration](./resource-declaration.md#use-decorators).
 
 Decorators are in the [sys namespace](bicep-functions.md#namespaces-for-functions). If you need to differentiate a decorator from another item with the same name, prefix the decorator with `sys`. For example, if your Bicep file includes a parameter named `description`, you must add the `sys` namespace when you use the `description` decorator.
 
@@ -568,7 +570,7 @@ By using Bicep version 0.35.1 or later, you can apply the `@secure()` decorator 
 
 ## Module identity
 
-Starting with Bicep version 0.36.1, you can assign a user-assigned managed identity to a module. This identity is available within the module - for example, to access a Key Vault. However, backend services don't yet support this capability.
+Starting with Bicep version 0.38.3, you can assign a user-assigned managed identity to a module. This identity is available within the module - for example, to access a Key Vault. However, backend services don't yet support this capability.
 
 ```bicep
 param identityId string

@@ -3,7 +3,7 @@ title: Tutorial - Network planning checklist
 description: In this tutorial, learn about the network requirements for network connectivity and network ports on Azure VMware Solution.
 ms.topic: tutorial
 ms.service: azure-vmware
-ms.date: 12/16/2025
+ms.date: 12/04/2026
 ms.custom: engagement-fy23
 # Customer intent: As a network architect, I want to understand the network requirements for Azure VMware Solution, so that I can ensure proper connectivity and compliance for deploying a VMware private cloud environment.
 ---
@@ -53,6 +53,11 @@ Azure VMware Solution private clouds require a minimum `/22` CIDR network addres
 > * 169.254.0.0/24 - used for internal transit network
 > * 169.254.2.0/23 - used for inter-VRF transit network
 > * 100.64.0.0/16 - used to connect T1 and T0 gateways internally
+> * 100.72.50.128/28 - Private cloud management Services Subnet
+> * 100.73.x.x - used by Microsoft's management network
+
+> [!NOTE]
+> When using a gateway firewall policy on the default NSX Tier-1 or Tier-0 gateway, ensure that it permits traffic from the management services IP subnet block 100.72.50.128/28 to NSX DNS service IP X.Y.Z.192/32, where X.Y.Z are the first 3 octets of the management address block for the private cloud. This subnet provides DNS resolution for VCF appliances for customer domains through the default Tier-1 DNS service.
 
 Example `/22` CIDR network address block: `10.10.0.0/22`
 
