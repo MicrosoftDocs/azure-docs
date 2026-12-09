@@ -6,7 +6,7 @@ author: derdanu
 ms.service: azure-blob-storage
 ms.topic: concept-article
 ms.author: normesta
-ms.date: 11/16/2026
+ms.date: 12/09/2026
 ms.custom:
   - "monitoring"
   - sfi-image-nochange
@@ -321,6 +321,25 @@ If you have **50 containers** in your storage account:
 - **Data points per month** (30 days): 24,000 × 30 = 720,000 billable data points
 
 The actual number of data points depends on your specific configuration, including the number of containers, enabled metrics, and the blob types and access tiers in use.
+
+## Troubleshoot missing metrics
+
+Follow these steps to resolve common issues with advanced platform metrics:
+
+1. **No metrics appear in Azure Monitor**
+   - Check if the Microsoft.Insights resource provider is registered.
+   - Run `az provider show -n Microsoft.Insights` to verify registration.
+   - If not registered, run `az provider register -n Microsoft.Insights`.
+
+2. **Metrics delayed or not updated**
+   - After enabling or updating metrics, wait up to six hours for metrics to appear.
+
+3. **Metrics not available for some containers**
+   - Review the rule filter type and values.
+   - Make sure the containers you want are included in the rule.
+
+4. **Metrics missing for new containers**
+   - Update the rule to include new containers, or use the AllContainersFilter to include all containers.
 
 ## Limits and considerations
 > [!NOTE]
