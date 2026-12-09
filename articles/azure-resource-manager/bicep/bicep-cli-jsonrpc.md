@@ -2,7 +2,7 @@
 title: Programmatic Bicep usage with JSON-RPC
 description: Learn how to use the Bicep CLI jsonrpc command to interact programmatically with Bicep files using a JSON-RPC interface.
 ms.topic: reference
-ms.date: 03/26/2026
+ms.date: 12/07/2026
 ms.custom: devx-track-bicep
 ---
 
@@ -78,6 +78,7 @@ Compiles a specified `.bicep` file and returns the compiled ARM template JSON.
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to compile. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file (absolute or relative to the current working directory) to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -115,6 +116,7 @@ Compiles a specified `.bicepparam` file. Returns the compiled parameters JSON an
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicepparam` file to compile. |
 | `parameterOverrides` | object | A dictionary of parameter names to JSON values that override the defaults specified in the parameters file. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -156,6 +158,7 @@ Returns metadata about a specified `.bicep` file, including parameters, outputs,
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to analyze. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -210,6 +213,7 @@ Returns the deployment graph for a specified `.bicep` file, describing the resou
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to analyze. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -254,6 +258,7 @@ Gets the full list of file paths that are referenced by a compilation. Useful to
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to analyze. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -295,6 +300,7 @@ Creates a deployment snapshot for a given `.bicepparam` file. The snapshot bundl
 | `path` | string | The file path to the `.bicepparam` file. |
 | `metadata` | [SnapshotMetadata](#snapshotmetadata) | Deployment metadata providing Azure context. All fields are optional. |
 | `externalInputs` | [ExternalInputValue](#externalinputvalue)[] \| null | External input values to inject into the snapshot. Pass `null` if not needed. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -338,6 +344,7 @@ Formats a specified `.bicep` file.
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to format. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -462,8 +469,9 @@ Provides Azure deployment context for snapshot generation. All fields are option
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `tenantId` | string \| null | The Azure Active Directory tenant ID. |
+| `tenantId` | string \| null | The Microsoft Entra tenant ID. |
 | `subscriptionId` | string \| null | The Azure subscription ID. |
+| `managementGroupId` | string \| null | The Azure management group ID. |
 | `resourceGroup` | string \| null | The target resource group name. |
 | `location` | string \| null | The Azure region for the deployment. |
 | `deploymentName` | string \| null | The name of the deployment. |
@@ -484,7 +492,7 @@ Represents an external input value to inject into a snapshot.
 
 Use the `--pipe` argument to pass in a named pipe for the Bicep CLI to connect to. Note that the calling process must already have initiated the pipe as a server, and Bicep CLI will connect as a client.
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --pipe <named_pipe>
 ```
 
@@ -493,13 +501,13 @@ bicep jsonrpc --pipe <named_pipe>
 #### Example
 To connect to a named pipe on macOS or Linux:
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --pipe /tmp/bicep-81375a8084b474fa2eaedda1702a7aa40e2eaa24b3.sock
 ```
 
 To connect to a named pipe on Windows:
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --pipe \\.\pipe\\bicep-81375a8084b474fa2eaedda1702a7aa40e2eaa24b3.sock
 ```
 
@@ -507,7 +515,7 @@ bicep jsonrpc --pipe \\.\pipe\\bicep-81375a8084b474fa2eaedda1702a7aa40e2eaa24b3.
 
 Use the `--socket` argument to pass in a TCP port for the Bicep CLI to connect to. Note that the calling process must already be listening for connections on the port.
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --socket <tcp_socket>
 ```
 
@@ -516,7 +524,7 @@ bicep jsonrpc --socket <tcp_socket>
 #### Example
 To connect to a TCP socket:
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --socket 12345
 ```
 
@@ -524,7 +532,7 @@ bicep jsonrpc --socket 12345
 
 Use the following syntax to start the JSON-RPC server with request data received via stdin, and response data sent via stdout.
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --stdio
 ```
 
