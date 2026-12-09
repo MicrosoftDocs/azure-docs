@@ -812,7 +812,7 @@ The sample repository's [**add-extension.ps1**](https://github.com/Azure/logicap
                   "serviceProviderConfiguration": {
                      "connectionName": "cosmosDb",
                      "operationId": "receiveDocument",
-                     "serviceProviderId": "/serviceProviders/CosmosDb"
+                     "serviceProviderId": "/serviceProviders/cosmosdb"
                   },
                   "splitOn": "@triggerOutputs()?['body']",
                   "type": "ServiceProvider"
@@ -834,7 +834,7 @@ The sample repository's [**add-extension.ps1**](https://github.com/Azure/logicap
                "connectionString": "@appsetting('cosmosDb_connectionString')"
             },
             "serviceProvider": {
-               "id": "/serviceProviders/CosmosDb"
+               "id": "/serviceProviders/cosmosdb"
             },
             "displayName": "myCosmosDbConnection"
          }
