@@ -4,7 +4,7 @@ description: Compare Azure confidential computing offerings across virtual machi
 author: sgallagher
 ms.service: azure-confidential-computing
 ms.topic: overview
-ms.date: 12/03/2026
+ms.date: 12/09/2026
 ms.author: sgallagher
 # Customer intent: As an IT security professional, I want to evaluate Azure's confidential computing offerings, so that I can ensure robust data protection and compliance for sensitive workloads in the cloud.
 ---
