@@ -25,7 +25,7 @@ The reader of this article is expected to be familiar with:
 -	[Microsoft Graph Online meeting API](/graph/api/resources/onlinemeeting) to manage [Microsoft Teams meetings](https://www.microsoft.com/microsoft-teams/online-meetings) via [Microsoft Graph API](/graph/overview)
 
 ## Microsoft 365 scheduling system
-Microsoft Teams Virtual appointments use Microsoft Booking APIs to manage them. In the Teams application, you see the Booking appointments for Booking staff members, and it provides the [Booking page](https://support.microsoft.com/office/customize-and-publish-a-booking-page-for-customers-to-schedule-appointments-72fc8c8c-325b-4a16-b7ab-87bc1f324e4f) for customers to allow them to select appropriate times for consultation. 
+Microsoft Teams Virtual appointments use Microsoft Booking APIs to manage them. In the Teams application, you see the Booking appointments for Booking staff members, and it provides the [Booking page](/microsoft-365/bookings/customize-booking-page) for customers to allow them to select appropriate times for consultation. 
 Follow the next steps to build your own user interface for scheduling or to integrate Microsoft 365 scheduling system into your solution.
 1.	Use the following HTTP request to list available Booking businesses and select business for Virtual appointments via [Microsoft Graph Booking businesses API](/graph/api/resources/bookingbusiness).
 

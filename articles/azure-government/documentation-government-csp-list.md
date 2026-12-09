@@ -460,7 +460,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[ViON Corp.](https://www.vion.com/)|
 |[VisioLogix Corporation](https://www.visiologix.com)|
 |[VVL Systems & Consulting, LLC](https://www.vvlsystems.com/)|
-|[Vistronix, LLC (ASRC Federal)](https://www.asrcfederal.com/asrc-federal-vistronix-cio-sp3/)|
+|[Vistronix, LLC (ASRC Federal)](https://www.asrcfederal.com/vistronix-mas/)|
 |[Vology Inc.](https://www.vology.com/)|
 |[VPLS](https://www.vpls.com/)|
 |[vSolvIT](https://www.vsolvit.com/)|

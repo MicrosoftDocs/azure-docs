@@ -32,7 +32,7 @@ You can update HCX Connector and HCX Cloud systems during separate maintenance w
 - As part of HCX update planning, and to ensure that HCX components are updated successfully, review the service update considerations and requirements. For planning HCX upgrade, see [Planning for HCX Updates](https://techdocs.broadcom.com/us/en/vmware-cis/hcx/vmware-hcx/4-10/vmware-hcx-user-guide-4-10/updating-vmware-hcx/planning-for-hcx-updates.html). 
 
 - Ensure that you have a backup and snapshot of HCX connector in the on-premises environment, if applicable.
-- For more information, see the [HCX support policy for legacy vSphere environment](https://knowledge.broadcom.com/external/article?legacyId=82702).
+- For more information, see the [HCX support policy for legacy vSphere environment](https://techdocs.broadcom.com/us/en/vmware-cis/hcx/vmware-hcx/9-0/vmware-hcx-user-guide-vcf-9-0/preparing-for-hcx-installations/software-version-requirements.html).
 - Check that you're using the [latest VMware HCX version validated with Azure VMware Solution](introduction.md#vmware-software-versions).
 
 ### Backup HCX 

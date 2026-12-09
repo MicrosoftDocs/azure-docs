@@ -20,7 +20,7 @@ If the machine is running earlier versions of Windows, the corresponding updates
 
 |Operating system  |KB article |
 |---------|---------|
-|Windows Server 2008 SP2 | <https://support.microsoft.com/help/4019276> |
+|Windows Server 2008 SP2 | <https://www.catalog.update.microsoft.com/Search.aspx?q=KB4019276> |
 |Windows Server 2008 R2, Windows 7, Windows Server 2012 | <https://support.microsoft.com/help/3140245> |
 
 >[!NOTE]
