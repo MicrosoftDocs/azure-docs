@@ -20,7 +20,7 @@ ms.custom: Include file
 | Cached response size | 2 MiB | 2 MiB | 2 MiB |
 | Policy document size  | 512 KiB | 512 KiB | 16 KiB |
 | Request payload size | Unlimited | 1 GiB | 1 GiB |
-| Buffered payload size<sup>5</sup> | 500 MiB | 300 MB (Basic v2)<br/>500 MB (Standard v2, Premium v2) | 2 MiB |
+| Buffered payload size<sup>5</sup> | 500 MiB | 300 MB (Basic v2)<br/>500 MB (Standard v2, Premium v2) | 50 MB |
 | Request/response payload size in diagnostic logs | 8,192 bytes | 8,192 bytes | 8,192 bytes |
 | Request URL size<sup>3</sup> | Unlimited | 16,384 bytes | 16,384 bytes |
 | Length of URL path segment | 1,024 characters | 1,024 characters | 1,024 characters |
