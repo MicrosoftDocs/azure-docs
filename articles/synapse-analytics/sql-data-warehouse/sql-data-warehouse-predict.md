@@ -21,7 +21,7 @@ Dedicated SQL pool provides you the capability to score machine learning models 
 
 The functionality requires that the model is trained outside of Synapse SQL. After building the model, load it into the data warehouse and score it with the T-SQL Predict syntax to get insights from the data.
 
-![predictoverview](./media/sql-data-warehouse-predict/datawarehouse-overview.png)
+![predictoverview](media/sql-data-warehouse-predict/datawarehouse-overview.PNG)
 
 ## Training the Model
 
