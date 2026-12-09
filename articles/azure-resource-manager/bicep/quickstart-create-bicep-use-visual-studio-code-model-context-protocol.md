@@ -2,7 +2,7 @@
 title: 'Quickstart: Create Bicep files with Visual Studio Code and Bicep MCP server'
 description: Learn how to use Visual Studio Code and the Bicep MCP server to create Bicep files and deploy Azure resources.
 ms.topic: quickstart
-ms.date: 02/04/2026
+ms.date: 12/07/2026
 ms.custom:
   - mode-ui
   - devx-track-bicep
@@ -79,9 +79,9 @@ After you add the Bicep MCP server, use the tools it provides in chat. MCP tools
 
 1. Select `Allow without Review in this Session`.
 
-    The "Run Get Bicep File Diagnostics" tool is used. It shows `no errors or warnings`.
+    The "Build Bicep" (`build_bicep`) tool runs and reports any compilation errors or warnings.
 
-1. Submit the following prompt to add default values:
+1. Submit the following prompt to create a Bicep parameters file:
 
     ```
     Create a Bicep parameters file with all the parameters defined in the Bicep file.

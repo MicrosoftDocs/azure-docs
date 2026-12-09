@@ -3,7 +3,7 @@ title: Troubleshoot problems with Bicep installation
 description: How to resolve errors and problems with your Bicep installation.
 ms.topic: troubleshooting
 ms.custom: devx-track-bicep, devx-track-dotnet
-ms.date: 06/26/2026
+ms.date: 12/07/2026
 ---
 
 # Troubleshoot Bicep installation
@@ -36,7 +36,18 @@ If you manually install the Bicep CLI to more than one location, you may notice 
 
 To resolve this issue, you can either update all locations, or select one location to maintain and delete the other locations.
 
-First, open your command prompt (not PowerShell), and run `where bicep`. This command returns the locations of your Bicep installations. If you're using the instance of Bicep CLI that is managed by Azure CLI, you won't see this installation because it's not added to the PATH. If `where bicep` returns only one location, it may be that the conflicting versions you're seeing is between the manual installation and the Azure CLI installation.
+First, check every `bicep` executable on your `PATH`:
+
+- **Windows Command Prompt**: `where bicep`
+- **PowerShell**: `Get-Command -All bicep`
+- **Linux and macOS**: `which -a bicep`
+
+If you're using the instance of Bicep CLI that Azure CLI manages, you won't see this installation because it's not added to the `PATH`. If only one location is returned, the version mismatch is likely between the manual installation and the Azure CLI-managed installation.
+
+You can also control how Azure CLI resolves the Bicep binary and checks for updates:
+
+- `az config set bicep.use_binary_from_path=True|False|if_found_in_ci`: Controls whether Azure CLI uses a `bicep` binary found on `PATH` instead of its self-managed copy. The default is `if_found_in_ci` (uses the binary on `PATH` in CI/CD environments).
+- `az config set bicep.check_version=True|False`: Turns the Bicep CLI version check on or off when running `az bicep` commands.
 
 To **keep all installation locations**, use the same method you used earlier to [manually install the Bicep CLI](install.md#install-manually) for all locations you want to maintain. If you're using Azure CLI, run `az bicep upgrade` to update that version.
 
@@ -51,6 +62,40 @@ If you have both a **manual installation and the instance managed by Azure CLI**
 1. Add the location of the Bicep CLI installed by Azure CLI to the **PATH** variable. For Windows, the location maintained by Azure CLI is `%USERPROFILE%\.Azure\bin`.
 
 After adding the Azure CLI instance to the PATH, you can use that version with either `az bicep` or `bicep`.
+
+## Collect detailed trace logs
+
+When troubleshooting compiler, registry, or editor issues, enable detailed trace logging before reproducing the problem.
+
+### Bicep CLI and Azure CLI
+
+Set `BICEP_TRACING_ENABLED` (and optionally `BICEP_TRACING_VERBOSITY=full`) in the same terminal session before running `bicep` or `az bicep` commands:
+
+# [Bash](#tab/bash)
+
+```bash
+export BICEP_TRACING_ENABLED=true
+export BICEP_TRACING_VERBOSITY=full
+bicep build main.bicep
+```
+
+# [PowerShell](#tab/powershell)
+
+```powershell
+$env:BICEP_TRACING_ENABLED = "true"
+$env:BICEP_TRACING_VERBOSITY = "full"
+bicep build main.bicep
+```
+
+---
+
+### Visual Studio Code extension
+
+1. Quit all instances of Visual Studio Code, then launch Visual Studio Code (`code .`) from a terminal where `BICEP_TRACING_ENABLED=true` and `BICEP_TRACING_VERBOSITY=full` are set so the extension inherits both environment variables.
+1. Open **Settings** (<kbd>Ctrl</kbd>+<kbd>,</kbd> on Windows/Linux or <kbd>Cmd</kbd>+<kbd>,</kbd> on macOS), search for `bicep.trace.server`, and set it to **Verbose** (or **Messages**).
+1. Reproduce the issue, then open **View** > **Output** and copy logs from the **Bicep** and **Bicep Operations** channels.
+1. Review logs before sharing them publicly—verbose traces can include source code, file paths, configuration values, and HTTP details.
+1. When finished, reset `bicep.trace.server` to **Off**, quit Visual Studio Code, unset the tracing environment variables, and reopen Visual Studio Code normally.
 
 ## Next steps
 
