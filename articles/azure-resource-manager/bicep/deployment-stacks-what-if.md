@@ -3,7 +3,7 @@ title: Preview deployment stack changes with what-if
 description: Learn how to use the what-if operation to preview the changes a deployment stack makes before you create or update it.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep
-ms.date: 11/04/2026
+ms.date: 12/07/2026
 ---
 
 # Preview deployment stack changes by using what-if
@@ -23,10 +23,16 @@ For a standard deployment, what-if is an *operation*. You run it, Azure returns 
 
 For a deployment stack, what-if creates a *what-if result resource*. The result is a standalone Azure resource of type `Microsoft.Resources/deploymentStacksWhatIfResults` that you name yourself, and it references the stack it was evaluated against rather than being an operation on that stack. Because the result is its own resource, you can retrieve it, share its resource ID, and delete it later.
 
+There's no enforced relationship between the name of a what-if result and the name of the stack it evaluates. The two are separate resources with separate names, and the link between them is the `properties.deploymentStackResourceId` value rather than a shared name. As a result:
+
+- You can create multiple what-if results against the same stack. Each result is separate, so `whatif-result-1` and `whatif-result-2` can both evaluate `stackA` and be retained side by side for comparison.
+- The result name doesn't have to resemble the stack name. Name results for how you consume them, such as by pipeline run ID or by change request number.
+- Results live in the scope you create them in and aren't deleted when the stack is updated or deleted. Results are deleted automatically when their retention interval elapses, and you can delete a result manually before then.
+
 | Characteristic | Deployment what-if | Deployment stack what-if |
 |---|---|---|
 | Form | An operation that returns a result | A resource you create |
-| Name | Not named | You supply a name |
+| Name | Not named | You supply a name, independent of the stack name |
 | Resource type | Not applicable | `Microsoft.Resources/deploymentStacksWhatIfResults` |
 | Link to the stack | Not applicable | `properties.deploymentStackResourceId` references the stack |
 | Persistence | Not stored | Stored for the retention interval you set |
@@ -155,7 +161,14 @@ After you confirm a difference, either update the stack to restore the intended 
 
 ## Run what-if before you create or update a stack
 
-Run the what-if command to preview the changes without applying them. You identify the target stack by its resource ID: use `--stack-id` in Azure CLI or `-StackResourceId` in Azure PowerShell. The `--name` (Azure CLI) or `-Name` (Azure PowerShell) value names the stored what-if result, and the operation keeps that result for the retention interval you set so you can retrieve it later.
+Run the what-if command to preview the changes without applying them.
+
+The command takes two names because it works with two resources:
+
+- `--stack-id` (Azure CLI) or `-StackResourceId` (Azure PowerShell) identifies the **existing stack to evaluate against**, by resource ID.
+- `--name` (Azure CLI) or `-Name` (Azure PowerShell) names the **new what-if result resource** that the command creates, along with the scope parameter for where to create it.
+
+Neither value is derived from the other, so supplying the scope and a name alone isn't enough to identify the stack the way it is for stack create and delete commands. The operation keeps the result for the retention interval you set so you can retrieve it later.
 
 The retention interval uses ISO 8601 duration format and must be between `PT1H` (one hour) and `PT3H` (three hours). Azure deletes the result automatically when the retention interval elapses.
 

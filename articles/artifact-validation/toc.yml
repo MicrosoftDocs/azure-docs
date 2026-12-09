@@ -33,7 +33,7 @@
   - name: SDK documentation and API reference
     href: sdk-overview.md#sdk-documentation-and-api-reference
   - name: Azure Resource Manager and Bicep resource reference
-    href: https://learn.microsoft.com/azure/templates/microsoft.platformvalidation/allversions
+    href: /azure/templates/microsoft.platformvalidation/allversions
 - name: Troubleshooting
   href: troubleshoot.md
 - name: FAQ and preview boundaries

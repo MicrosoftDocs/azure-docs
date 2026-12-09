@@ -43,7 +43,7 @@ For more information about SNC, see [Getting started with SAP SNC for RFC integr
 
 [Microsoft Entra ID Governance](/entra/id-governance/identity-governance-overview) and built-in integrations with SAP Cloud Identity Service are an ideal fit to handle SAP user lifecycle and their authorizations across both eco-systems.
 
-Learn more from this [Microsoft Learn article](/entra/id-governance/scenarios/migrate-from-sap-idm) and [our SAP scenarios hub](https://aka.ms/EntraSAPHub).
+Learn more from this [Microsoft Learn article](/entra/id-governance/scenarios/migrate-from-sap-idm) and [our SAP scenarios hub](https://github.com/microsoft/EntraIDGovernance-Training/tree/main/website/docs/SAPScenarios).
 
 ## Microsoft Security Copilot with SAP RISE
 

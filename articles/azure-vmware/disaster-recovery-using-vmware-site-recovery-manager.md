@@ -86,7 +86,7 @@ Ensure you provide the remote user the VMware VRM administrator and VMware SRM a
 
 > [!NOTE]
 > An evaluation license is included during the initial installation phase. Customers must obtain a Live Site Recovery license directly from Broadcom
-> Use the [Two-site Topology with one vCenter Server instance per PSC](https://techdocs.broadcom.com/us/en/vmware-cis/live-recovery/site-recovery-manager/8-8/site-recovery-manager-installation-and-configuration-8-8/site-recovery-manager-appliance-overview/site-recovery-manager-and-vcenter-server-deployment-models/srm-in-a-two-site-topology-with-one-vcenter-server-per-platform-services-controller.html) deployment model. Also, make sure that the [required vSphere Replication Network ports](https://knowledge.broadcom.com/external/article?legacyId=2087769) are opened.
+> Use the [Two-site Topology with one vCenter Server instance per PSC](https://techdocs.broadcom.com/us/en/vmware-cis/live-recovery/site-recovery-manager/8-8/site-recovery-manager-installation-and-configuration-8-8/site-recovery-manager-appliance-overview/site-recovery-manager-and-vcenter-server-deployment-models/srm-in-a-two-site-topology-with-one-vcenter-server-per-platform-services-controller.html) deployment model. Also, make sure that the [required vSphere Replication Network ports](https://ports.broadcom.com/view/vSphere-Replication) are opened.
 
 1. In your on-premises data center, install VMware SRM and vSphere Replication.
 2. In your Azure VMware Solution private cloud, under **Manage**, select **Add-ons** > **Disaster recovery**.

@@ -3,7 +3,7 @@ title: Azure Policy Regulatory Compliance controls for Azure Health Data Service
 description: Lists Azure Policy Regulatory Compliance controls available. These built-in policy definitions provide common approaches to managing the compliance of your Azure resources.
 ms.date: 06/09/2025
 ms.topic: sample
-author: matjazl
+author: ChaChaChaChami
 ms.author: chrupa
 ms.service: azure-health-data-services
 ms.subservice: fhir

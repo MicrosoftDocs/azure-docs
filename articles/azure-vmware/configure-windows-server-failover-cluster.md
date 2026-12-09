@@ -147,7 +147,7 @@ The following activities aren't supported and could cause WSFC node failover:
 ## Related information
 
 - [Failover Clustering in Windows Server](/windows-server/failover-clustering/failover-clustering-overview)
-- [Guidelines for Microsoft Clustering on vSphere (1037959) (vmware.com)](https://knowledge.broadcom.com/external/article?legacyId=1037959)
+- [Guidelines for Microsoft Clustering on vSphere (1037959) (vmware.com)](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/setup-for-windows-server-failover-clustering.html)
 - [About Setup for Failover Clustering and Microsoft Cluster Service (vmware.com)](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/setup-for-windows-server-failover-clustering.html)
 - [vSAN 6.7 U3 - WSFC with Shared Disks &amp; SCSI-3 Persistent Reservations (vmware.com)](https://blogs.vmware.com/virtualblocks/2019/08/23/vsan67-u3-wsfc-shared-disksupport/)
 - [Azure VMware Solution limits](../azure-resource-manager/management/azure-subscription-service-limits.md#azure-vmware-solution-limits)

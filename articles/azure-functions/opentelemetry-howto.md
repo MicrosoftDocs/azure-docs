@@ -402,7 +402,7 @@ These instructions only apply for an OTLP exporter:
 
     ```
 
-    To learn how to use OpenTelemetry components to collect logs, review the [OpenTelemetry Logging SDK](https://opentelemetry-python.readthedocs.io/en/stable/sdk/_logs.html).
+    To learn how to use OpenTelemetry components to collect logs, review the [OpenTelemetry Logging SDK](https://opentelemetry-python.readthedocs.io/en/stable/sdk/logs.html).
 
     ---
 
