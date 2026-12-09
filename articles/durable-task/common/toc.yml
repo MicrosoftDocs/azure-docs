@@ -21,6 +21,8 @@ items:
     href: ../sdks/durable-agents-pydantic-ai.md
   - name: LangGraph integration (Preview)
     href: ../sdks/durable-agents-langgraph.md
+  - name: Vercel AI SDK integration (Preview)
+    href: ../sdks/durable-agents-vercel-ai.md
 - name: Get started
   items:
   - name: Durable Task SDKs
