@@ -1,7 +1,7 @@
 ---
 title: Tutorial - Add parameters to your Azure Resource Manager template
 description: Learn how to add parameters to your Azure Resource Manager template to make it reusable.
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ms.topic: tutorial
 ms.custom: devx-track-arm-template
 ---
@@ -116,6 +116,8 @@ After you deploy a storage account with the same name you used earlier, you may 
 If the resource already exists, and there's no change in the properties, there's no need for further action. If the resource exists and a property changes, it updates. If the resource doesn't exist, it's created.
 
 This way of handling updates means your template can include all of the resources you need for an Azure solution. You can safely redeploy the template and know that resources change or are created only when needed. If you add files to your storage account, for example, you can redeploy the storage account without losing the files.
+
+The redeployment changes the existing storage account because Resource Manager applies the whole resource definition from the template, not only the values that changed. Settings that aren't in the template are typically reset to their default values. For example, if the template defines tags, a tag that you added in the Azure portal is removed. For more information, see [Redeploying an existing resource replaces its configuration](deployment-modes.md#redeploying-an-existing-resource-replaces-its-configuration).
 
 ## Customize by environment
 

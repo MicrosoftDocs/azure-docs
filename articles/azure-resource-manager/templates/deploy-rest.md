@@ -3,7 +3,7 @@ title: Deploy resources with REST API and template
 description: Use Azure Resource Manager and Resource Manager REST API to deploy resources to Azure. The resources are defined in a Resource Manager template.
 ms.topic: how-to
 ms.custom: devx-track-arm-template
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ---
 
 # Deploy resources with ARM templates and Azure Resource Manager REST API
@@ -23,13 +23,13 @@ You can target your deployment to a resource group, Azure subscription, manageme
 - To deploy to a **resource group**, use [Deployments - Create](/rest/api/resources/deployments/createorupdate). The request is sent to:
 
   ```HTTP
-  PUT https://management.azure.com/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2020-10-01
+  PUT https://management.azure.com/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2024-03-01
   ```
 
 - To deploy to a **subscription**, use [Deployments - Create At Subscription Scope](/rest/api/resources/deployments/createorupdateatsubscriptionscope). The request is sent to:
 
   ```HTTP
-  PUT https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2020-10-01
+  PUT https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2024-03-01
   ```
 
   For more information about subscription level deployments, see [Create resource groups and resources at the subscription level](deploy-to-subscription.md).
@@ -37,7 +37,7 @@ You can target your deployment to a resource group, Azure subscription, manageme
 - To deploy to a **management group**, use [Deployments - Create At Management Group Scope](/rest/api/resources/deployments/createorupdateatmanagementgroupscope). The request is sent to:
 
   ```HTTP
-  PUT https://management.azure.com/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2020-10-01
+  PUT https://management.azure.com/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2024-03-01
   ```
 
   For more information about management group level deployments, see [Create resources at the management group level](deploy-to-management-group.md).
@@ -45,7 +45,7 @@ You can target your deployment to a resource group, Azure subscription, manageme
 - To deploy to a **tenant**, use [Deployments - Create Or Update At Tenant Scope](/rest/api/resources/deployments/createorupdateattenantscope). The request is sent to:
 
   ```HTTP
-  PUT https://management.azure.com/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2020-10-01
+  PUT https://management.azure.com/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2024-03-01
   ```
 
   For more information about tenant level deployments, see [Create resources at the tenant level](deploy-to-tenant.md).
@@ -78,7 +78,7 @@ The examples in this article use resource group deployments.
 1. To deploy a template, provide your subscription ID, the name of the resource group, the name of the deployment in the request URI.
 
    ```HTTP
-   PUT https://management.azure.com/subscriptions/<YourSubscriptionId>/resourcegroups/<YourResourceGroupName>/providers/Microsoft.Resources/deployments/<YourDeploymentName>?api-version=2020-10-01
+   PUT https://management.azure.com/subscriptions/<YourSubscriptionId>/resourcegroups/<YourResourceGroupName>/providers/Microsoft.Resources/deployments/<YourDeploymentName>?api-version=2024-03-01
    ```
 
    In the request body, provide a link to your template and parameter file. For more information about the parameter file, see [Create Resource Manager parameter file](parameter-files.md).
@@ -189,10 +189,67 @@ The examples in this article use resource group deployments.
    }
    ```
 
-1. To get the status of the template deployment, use [Deployments - Get](/rest/api/resources/deployments/get).
+1. Check the response to the `PUT` request. A `201 Created` response (new deployment name) or `200 OK` response (existing deployment name) means that Resource Manager **accepted** the deployment, not that the deployment finished. The response body has a `provisioningState` value such as `Accepted`, and the response headers include:
+
+   - `Azure-AsyncOperation`: a URL that returns the status of the deployment operation.
+   - `Retry-After`: the number of seconds to wait before you check the status again.
+
+   An error status code, such as `400 Bad Request`, means that the deployment was rejected before it started, for example because the template is invalid. The response body contains the error.
+
+1. To get the status of the template deployment, use [Deployments - Get](/rest/api/resources/deployments/get). You can also send a `GET` request to the URL from the `Azure-AsyncOperation` header. For more information, see [Track asynchronous Azure operations](../management/async-operations.md).
 
    ```HTTP
-   GET https://management.azure.com/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2020-10-01
+   GET https://management.azure.com/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}?api-version=2024-03-01
+   ```
+
+   Repeat the request until `properties.provisioningState` has one of these terminal values:
+
+   - `Succeeded`: the deployment finished. Read the template outputs from `properties.outputs`.
+   - `Failed`: the deployment finished with an error. Read the error from `properties.error`.
+   - `Canceled`: the deployment was canceled.
+
+   Any other value, such as `Accepted` or `Running`, means that the deployment is still in progress. Wait for the number of seconds in the `Retry-After` header before you send the next request. If the response has no `Retry-After` header, wait a fixed interval, such as 10 seconds. Set a maximum number of attempts or a maximum wait time so that your client doesn't poll forever. If you stop polling, the deployment continues to run in Azure.
+
+   When the deployment succeeds, `properties.outputs` contains each output with its type and value:
+
+   ```json
+   {
+     "properties": {
+       "provisioningState": "Succeeded",
+       "outputs": {
+         "storageAccountName": {
+           "type": "String",
+           "value": "abc123standardsa"
+         }
+       }
+     }
+   }
+   ```
+
+   When the deployment fails, `properties.error` contains the top-level error and, in `details`, the errors for individual resources:
+
+   ```json
+   {
+     "properties": {
+       "provisioningState": "Failed",
+       "error": {
+         "code": "DeploymentFailed",
+         "message": "At least one resource deployment operation failed. Please list deployment operations for details.",
+         "details": [
+           {
+             "code": "StorageAccountAlreadyTaken",
+             "message": "The storage account named abc123standardsa is already taken."
+           }
+         ]
+       }
+     }
+   }
+   ```
+
+1. To find which resources failed, use [Deployment Operations - List](/rest/api/resources/deployment-operations/list). Each operation has a `properties.provisioningState`, a `properties.targetResource` that identifies the resource, and, for failed operations, a `properties.statusMessage` with the error.
+
+   ```HTTP
+   GET https://management.azure.com/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deployments/{deploymentName}/operations?api-version=2024-03-01
    ```
 
 ## Deploy with ARMClient
