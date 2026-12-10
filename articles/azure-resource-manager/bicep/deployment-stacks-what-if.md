@@ -1,5 +1,5 @@
 ---
-title: Preview deployment stack changes and detect drift with what-if
+title: Deployment Stacks what-if and drift detection
 description: Learn how to use the what-if operation to preview the changes a deployment stack makes before you create or update it, and to detect configuration drift.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep

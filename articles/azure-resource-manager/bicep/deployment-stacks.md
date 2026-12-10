@@ -1,9 +1,9 @@
 ---
-title: 'Azure deployment stacks: Create and deploy with Bicep'
+title: 'Azure Deployment Stacks: Create and deploy with Bicep'
 description: Understand how to create deployment stacks in Bicep.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep
-ms.date: 11/24/2026
+ms.date: 12/07/2026
 ---
 
 # Create and deploy Azure deployment stacks in Bicep
@@ -54,6 +54,9 @@ You can create a deployment stack resource at resource group, subscription, or m
 It's important to note that where a deployment stack exists, so is the deny-assignment created with the deny settings capability. For example, by creating a deployment stack at subscription scope that deploys the template to resource group scope and with deny settings mode `DenyDelete`, you can easily provision managed resources to the specified resource group and block delete attempts to those resources. This approach helps you enhance the security of the deployment stack by separating it at the subscription level instead of at the resource-group level. This separation ensures that the developer teams working with the provisioned resources only have visibility and write access to the resource groups. The deployment stack remains isolated at a higher level. This configuration minimizes the number of users that can edit a deployment stack and make changes to its deny-assignment. For more information, see [Protect managed resource against deletion](#protect-managed-resources).
 
 You can also use the create-stack commands to [update deployment stacks](#update-deployment-stacks).
+
+> [!TIP]
+> A deployment stack name can have up to 90 characters and only needs to be unique within the scope where you create the stack. For naming and tagging recommendations, see [Best practices for deployment stacks](./deployment-stacks-best-practices.md).
 
 To create a deployment stack at the resource group scope:
 
