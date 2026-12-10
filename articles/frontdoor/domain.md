@@ -6,7 +6,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
-ms.date: 11/26/2026
+ms.date: 12/10/2026
 ---
 
 # Domains in Azure Front Door
@@ -99,7 +99,7 @@ Azure Front Door can automatically manage TLS certificates for subdomains and ap
 The process of generating, issuing, and installing a managed TLS certificate can take from several minutes to an hour to complete, and occasionally it can take longer.
 
 > [!NOTE]
-> Front Door supports automatic renewal by using HTTP file-token validation, including through supported indirect CNAME configurations. If automatic validation can't complete, you can use DNS TXT revalidation. For conditions and limitations, see [Renew Azure Front Door-managed certificates](#renew-azure-front-door-managed-certificates).
+> Front Door supports automatic renewal by using HTTP file-token validation for subdomains and apex domains, including through supported indirect CNAME configurations. If automatic validation can't complete, you can use DNS TXT revalidation. For conditions and limitations, see [Renew Azure Front Door-managed certificates](#renew-azure-front-door-managed-certificates).
 
 #### Domain types
 
@@ -108,9 +108,9 @@ The following table summarizes the features available with managed TLS certifica
 | Consideration | Subdomain | Apex domain | Wildcard domain |
 |-|-|-|-|
 | Managed TLS certificates available | Yes | Yes | Yes |
-| Managed TLS certificates are rotated automatically | Yes | See below | No |
+| Managed TLS certificates are rotated automatically | Yes | Yes | No |
 
-When you use Azure Front Door-managed TLS certificates with apex domains, the automated certificate rotation might require you to revalidate your domain ownership. For more information, see [Apex domains in Azure Front Door](apex-domain.md#azure-front-door-managed-tls-certificate-rotation).
+Automatic renewal for subdomains and apex domains uses HTTP file-token validation. If automatic validation can't complete, you can revalidate domain ownership by using a DNS TXT record. For apex-domain requirements, see [Apex domains in Azure Front Door](apex-domain.md#azure-front-door-managed-tls-certificate-rotation).
 
 #### Managed certificate issuance
 
@@ -202,15 +202,14 @@ You can change a domain between using an Azure Front Door-managed certificate an
 
 This section describes renewal of existing managed certificates. It doesn't change the requirements for initial domain validation.
 
-Azure Front Door starts renewing managed certificates 45 days before they expire. Front Door supports HTTP file-token validation to automatically revalidate domain ownership during renewal. When automatic validation succeeds, you don't need to update a DNS TXT record for that renewal.
+Azure Front Door starts renewing managed certificates 45 days before they expire. Front Door supports HTTP file-token validation to automatically revalidate domain ownership for subdomains and apex domains during renewal. When automatic validation succeeds, you don't need to update a DNS TXT record for that renewal.
 
 Automatic renewal can work through an indirect CNAME chain, including Azure Traffic Manager, when traffic reaches Front Door and the Front Door endpoint is within the first three CNAME hops.
 
 Automatic validation can fail if traffic is routed to another service instead of Front Door. For example, a validation attempt can fail while Traffic Manager routes traffic to a failover endpoint. Front Door retries periodically and can complete renewal after traffic returns to Front Door. For production deployments with indirect CNAMEs, we recommend customer-managed certificates (BYOC) for more predictable certificate lifecycle management.
 
 > [!NOTE]
-> - HTTP file-token validation doesn't support wildcard domains. Use DNS TXT revalidation for wildcard managed certificates.
-> - For apex domains and CNAME flattening, follow the existing [apex-domain certificate renewal guidance](apex-domain.md#azure-front-door-managed-tls-certificate-rotation).
+> HTTP file-token validation doesn't support wildcard domains. Use DNS TXT revalidation for wildcard managed certificates.
 
 If automatic validation doesn't complete, you can revalidate domain ownership by using a DNS TXT record. When the domain shows **Pending revalidation**, select that status and then select **Regenerate**. Update the corresponding DNS TXT record with the new validation value. Use the newly generated value rather than a value from a previous renewal. You can use this method even while traffic is routed to another service.
 

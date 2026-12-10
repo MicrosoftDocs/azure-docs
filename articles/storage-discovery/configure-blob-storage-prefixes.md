@@ -122,6 +122,8 @@ You can use prefix-level aggregations to analyze supported metadata such as capa
 
 The portal validates prefix syntax when you create or edit a prefix. Correct errors such as an invalid format or a value that exceeds supported naming limits before you save.
 
+Prefixes must reference an existing storage account and container within your Storage Discovery workspace scope. Otherwise, **Capacity details** reports won't return data for those prefixes.
+
 Storage Discovery doesn't continuously validate a prefix after it's saved. If the associated account, container, or blob path changes, the prefix can stop returning data. Review the prefix configuration if a previously populated prefix no longer produces insights.
 
 ## Behavior when advanced capacity insights are disabled
