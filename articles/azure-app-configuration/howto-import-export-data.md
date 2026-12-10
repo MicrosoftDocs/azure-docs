@@ -35,7 +35,7 @@ Follow the steps below to import key-values from a file.
 
 From the Azure portal, follow these steps:
 
-1. Navigate to your App Configuration store, and select **Import/export** from the **Operations** menu.
+1. Navigate to your App Configuration store, and under **Configuration management**, select **Import/export**.
 
     :::image type="content" source="./media/import-export/import-file.png" alt-text="Screenshot of the Azure portal, importing a file.":::
 
@@ -117,7 +117,7 @@ Follow the steps below to import key-values and feature flags from an Azure App 
 
 From the Azure portal, follow these steps:
 
-1. Navigate to your App Configuration store, and select **Import/export** from the **Operations** menu.
+1. Navigate to your App Configuration store, and under **Configuration management**, select **Import/export**.
 
     :::image type="content" source="./media/import-export/import-app-configuration.png" alt-text="Screenshot of the Azure portal, importing from an App Configuration store.":::
 
@@ -195,7 +195,7 @@ Follow the steps below to import key-values from Azure App Service.
 
 From the Azure portal:
 
-1. Navigate to your App Configuration store, and select **Import/export** from the **Operations** menu.
+1. Navigate to your App Configuration store, and under **Configuration management**, select **Import/export**.
 
     :::image type="content" source="./media/import-export/import-app-service.png" alt-text="Screenshot of the Azure portal, importing from App Service.":::
 
@@ -406,7 +406,7 @@ You can export values from one App Configuration store to another App Configurat
 
 From the Azure portal, follow these steps:
 
-1. Navigate to your App Configuration store that contains the data you want to export, and select **Import/export** from the **Operations** menu.
+1. Navigate to your App Configuration store that contains the data you want to export, and under **Configuration management**, select **Import/export**.
 
     :::image type="content" source="./media/import-export/export-app-configuration.png" alt-text="Screenshot of the Azure portal, exporting from an App Configuration store.":::
 
@@ -492,7 +492,7 @@ Follow the steps below to export key-values to Azure App Service.
 
 From the Azure portal, follow these steps:
 
-1. Navigate to your App Configuration store, and select **Import/export** from the **Operations** menu.
+1. Navigate to your App Configuration store, and under **Configuration management**, select **Import/export**.
 
     :::image type="content" source="./media/import-export/export-app-service.png" alt-text="Screenshot of the Azure portal, exporting from App Service.":::
 

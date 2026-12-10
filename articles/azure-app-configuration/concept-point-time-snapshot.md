@@ -23,7 +23,7 @@ You can use the Azure portal or the Azure CLI to retrieve past key-values.
 
 1. Sign in to the [Azure portal](https://portal.azure.com). Select **All resources**, and select the App Configuration store instance where your key-values are stored.
 
-2. In the **Operations** menu, select **Restore**.
+2. Under **Configuration management**, select **Restore**.
 
    :::image type="content" source="media/concept-point-time-snapshot/restore-key-value-portal.png" alt-text="Screenshot of the Azure portal, selecting restore":::
 
@@ -88,7 +88,7 @@ You can also access the history of a specific key-value. This feature allows you
 
 You can also access the revision history of a specific key-value in the portal.
 
-1. In the **Operations** menu, select **Configuration explorer**.
+1. Under **Configuration management**, select **Configuration explorer**.
 1. Select **More actions** for the key you want to explore, and then **History**
 
    :::image type="content" source="media/concept-point-time-snapshot/explorer-key-history.png" alt-text="Screenshot of the Azure portal selecting key-value history":::

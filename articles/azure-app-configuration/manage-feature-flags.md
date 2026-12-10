@@ -18,7 +18,7 @@ ai-usage: ai-assisted
 
 Azure App Configuration provides feature management through feature flags, enabling teams to dynamically control application functionality without redeploying code. This allows for safe, targeted rollouts, faster experimentation, and reduced risk, giving developers flexible control over app behavior and the ability to respond quickly to changing business or customer needs.
 
-The feature manager in the Azure portal provides a UI for creating and managing the feature flags that you use in your applications.
+The **Feature flags** page in the Azure portal provides a UI for creating and managing the feature flags that you use in your applications.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ The feature manager in the Azure portal provides a UI for creating and managing 
 
 Create a new feature flag in the Azure portal by following the steps below.
 
-1. Open your Azure App Configuration store in the Azure portal. In the resource menu, under **Operations**, select **Feature manager** > **Create**.
+1. Open your Azure App Configuration store in the Azure portal. In the resource menu, under **Feature management**, select **Feature flags** > **Create**.
 
     :::image type="content" source="media/manage-feature-flags/create-feature-flag-menu.png" alt-text="Screenshot of the Azure portal that shows the Create feature flag feature.":::
 
@@ -55,7 +55,7 @@ Create a new feature flag in the Azure portal by following the steps below.
 
         :::image type="content" source="media/manage-feature-flags/create-feature-flag-switch.png" alt-text="Screenshot of the Azure portal that shows the Create feature flag feature - Switch option.":::
 
-   1. Configure **Telemetry** to collect evaluation events for this feature flag. When enabled, evaluation events are sent to the telemetry publisher you configure in your application. Before enabling telemetry, link an Application Insights resource to the App Configuration store in **Telemetry** > **App Insights**.
+   1. Configure **Telemetry** to collect evaluation events for this feature flag. When enabled, evaluation events are sent to the telemetry publisher you configure in your application. Before enabling telemetry, link an Application Insights resource to the App Configuration store in **Feature management** > **Application Insights**.
    
    1. Select **Review + create** to see a summary of your new feature flag, and then select **Create** to finalize your operation. A notification indicates that the new feature flag was created successfully.
 
@@ -99,7 +99,7 @@ Create a new feature flag in the Azure portal by following the steps below.
         | **Add custom condition**                | `User.Subscription == "Premium"`                                                   | Create conditions based on custom attributes (for example, region, device type, or subscription level). Conditions let you target precisely which users receive the feature.         |
         | **Require all feature filters to be enabled** | On (checked)                                                                 | This option appears only after you enable both **Add custom condition** and **Add schedule**. When checked, all enabled feature filters must evaluate to true for the feature to be applied (logical AND). When unchecked, the filters are evaluated independently (logical OR).|
 
-    1. Configure **Telemetry** to collect evaluation events for this feature flag. When enabled, evaluation events are sent to the telemetry publisher you configure in your application. Before enabling telemetry, link an Application Insights resource to the App Configuration store in **Telemetry** > **App Insights**.
+    1. Configure **Telemetry** to collect evaluation events for this feature flag. When enabled, evaluation events are sent to the telemetry publisher you configure in your application. Before enabling telemetry, link an Application Insights resource to the App Configuration store in **Feature management** > **Application Insights**.
 
     1. Select **Review + create** to see a summary of your new feature flag, and then select **Create** to finalize your operation. A notification indicates that the new feature flag was created successfully.
 
@@ -150,7 +150,7 @@ Create a new feature flag in the Azure portal by following the steps below.
         | **Add custom condition** | *User.Region == "EU"* | Create conditions based on custom attributes (for example, region, device type, or subscription level). Conditions allow precise targeting so only users that match these criteria receive the feature. |
         | **Require all feature filters to be enabled** | *On* (checked) | This option appears only after you enable multiple conditions. When checked, all enabled feature filters must evaluate to true for the feature flag to be applied (logical AND). When unchecked, the filters are evaluated independently (logical OR).|
     
-   1. Configure **Telemetry** to collect evaluation events for this feature flag. When enabled, evaluation events are sent to the telemetry publisher you configure in your application. Before enabling telemetry, link an Application Insights resource to the App Configuration store in **Telemetry** > **App Insights**.
+   1. Configure **Telemetry** to collect evaluation events for this feature flag. When enabled, evaluation events are sent to the telemetry publisher you configure in your application. Before enabling telemetry, link an Application Insights resource to the App Configuration store in **Feature management** > **Application Insights**.
 
    1. Select **Review + create** to see a summary of your new feature flag, and then select **Create** to finalize your operation. A notification indicates that the new feature flag was created successfully.
     ---
@@ -161,29 +161,29 @@ To update a feature flag, follow these steps:
 
 :::image type="content" source="media\manage-feature-flags\edit-feature-flag.png" alt-text="Screenshot of the Azure platform. Edit a feature flag.":::
 
-1. In the resource menu, go to **Operations** > **Feature manager**.
+1. In the resource menu, go to **Feature management** > **Feature flags**.
 
 1. Move to the right end of the feature flag you want to modify and select the **More actions** ellipsis (**...**). From this menu, you can view feature flag details, edit the flag, lock or unlock it, create a label, update tags, review the history, or delete the flag.
 
-1. Select **Edit** to make changes using the visual editor, or **Advanced Edit** to modify the flag's raw JSON directly.
+1. Select **Edit** to make changes using the visual editor, or **Advanced edit (JSON)** to modify the flag's raw JSON directly.
 
 1. Optionally change the state of the feature flag by turning on or turning off the **Enabled** toggle.
 
 ## Manage view
 
-The **Feature manager** menu displays the feature flags stored in Azure App Configuration. You can change the Feature manager display in the Azure portal by selecting **Manage view**.
+The **Feature flags** page displays the feature flags stored in Azure App Configuration. You can change the display by selecting **Manage view**.
 
 - **Settings** lets you choose how many feature flags are loaded per **Load more** action. **Load more** will only be visible if there are more than 200 feature flags.
 
-- **Edit Columns** lets you add or remove columns and change the column order.
+- **Edit columns** lets you add or remove columns and change the column order.
 
     :::image type="content" source="media\manage-feature-flags\manage-view.png" alt-text="Screenshot of the Azure platform. Manage feature flags view.":::
 
-Feature flags created with the Feature manager are stored as regular key-values. They're kept with the special prefix `.appconfig.featureflag/` and content type `application/vnd.microsoft.appconfig.ff+json;charset=utf-8`. 
+Feature flags created in the Azure portal are stored as regular key-values. They're kept with the special prefix `.appconfig.featureflag/` and content type `application/vnd.microsoft.appconfig.ff+json;charset=utf-8`. 
 
 To view the underlying key-values of feature flags in **Configuration explorer**, follow the steps below.
 
-1. In the resource menu, select **Operations** > **Configuration explorer**, then select **Manage view** > **Settings**.
+1. In the resource menu, select **Configuration management** > **Configuration explorer**, then select **Manage view** > **Settings**.
 
     :::image type="content" source="media\manage-feature-flags\feature-flag-configuration-explorer.png" alt-text="Screenshot of the Azure platform. Include feature flags in Configuration explorer.":::
 

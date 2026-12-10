@@ -99,7 +99,7 @@ Read-Host -Prompt "Press [ENTER] to continue ..."
 1. Sign in to the [Azure portal](https://portal.azure.com).
 1. In the Azure portal search box, type **App Configuration**. Select **App Configuration** from the list.
 1. Select the newly created App Configuration resource.
-1. Under **Operations**, click **Configuration explorer**.
+1. Under **Configuration management**, click **Configuration explorer**.
 1. Verify that two key-values exist.
 
 ## Clean up resources

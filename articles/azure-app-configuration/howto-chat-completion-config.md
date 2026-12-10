@@ -27,7 +27,7 @@ Chat completion is an AI capability that enables models to generate conversation
 
 In this section, you create a chat completion configuration in Azure portal using the GPT-4o model as an example.
 
- 1. In Azure portal, navigate to your App configuration store. From the **Operations** menu, select **Configuration explorer** > **Create**, and then select **AI configuration**.
+ 1. In Azure portal, navigate to your App configuration store. Under **Configuration management**, select **Configuration explorer** > **Create**, and then select **AI configuration**.
 
  1. Specify the following values:
     - **Key**: Type **ChatApp:ChatCompletion**.
