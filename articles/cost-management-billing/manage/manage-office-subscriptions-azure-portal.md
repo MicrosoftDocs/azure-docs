@@ -71,7 +71,7 @@ Managing a Microsoft 365 product resource isn't the same as canceling its contai
 For more information, see [What is a cloud subscription?](cloud-subscription.md) It includes frequently asked questions about access, management, and cancellation.
 
 > [!NOTE]
-> If you need support for your term-based product subscriptions, use the Support Assistant in the [**Microsoft 365 admin center**]({)https://admin.cloud.microsoft/#/support/requests) to ask for help. 
+> If you need support for your term-based product subscriptions, use the Support Assistant in the [**Microsoft 365 admin center**](https://admin.cloud.microsoft/#/support/requests) to ask for help. 
 
 ## Open your product subscription
 
