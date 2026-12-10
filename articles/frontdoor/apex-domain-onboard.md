@@ -5,7 +5,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: how-to
-ms.date: 07/30/2026
+ms.date: 12/10/2026
 ms.custom: sfi-image-nochange
 ---
 
@@ -65,7 +65,7 @@ You can use the Azure portal to onboard an apex domain on your Azure Front Door 
 >
 > - When you place a service like an Azure Web App behind Azure Front Door, you need to configure the web app with the same domain name as the root domain in Azure Front Door. You also need to configure the back-end host header with that domain name to prevent a redirect loop.
 >
-> - Apex domains don't have CNAME records pointing to the Azure Front Door profile. Managed certificate autorotation always fails unless domain validation is finished between rotations.
+> - Managed certificates for apex domains support automatic renewal through HTTP file-token validation when traffic reaches Front Door. If automatic validation doesn't complete, use DNS TXT revalidation. For more information, see [Azure Front Door-managed TLS certificate rotation](apex-domain.md#azure-front-door-managed-tls-certificate-rotation).
 >
 > - The **Microsoft.Network** resource provider is required to create alias records.
 
