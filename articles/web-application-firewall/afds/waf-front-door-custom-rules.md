@@ -44,7 +44,7 @@ You can control access with a custom WAF rule that defines a priority number, a 
     - RequestMethod
     - QueryString
     - PostArgs
-    - RequestUri
+    - RequestUri: The full request URL, including the scheme, host, port, path, and query string (for example, `https://www.contoso.com:443/path/page?id=1`). To match on the path only, use `Contains`, `EndsWith`, or `Regex` rather than `BeginsWith`.
     - RequestHeader
     - RequestBody
     - Cookies
@@ -61,6 +61,8 @@ You can control access with a custom WAF rule that defines a priority number, a 
     - Regex
   
   - **Regex**
+
+    Each match condition that uses the Regex operator accepts exactly one match value. To match multiple patterns, combine them into a single expression by using alternation (for example, `(?:pattern1|pattern2)`). Use non-capturing groups (`(?:...)`), because capturing subexpressions aren't supported.
 
     Doesn't support the following operations:
 
@@ -226,6 +228,32 @@ Here's an example JSON description of the custom rule:
     }
   ],
   "action": "Allow"
+}
+```
+
+### Match multiple paths with a single regular expression
+
+Suppose you need to block requests to both the `/admin/` and `/internal/` paths. The Regex operator accepts only one match value, so combine the paths into a single expression by using a non-capturing group.
+
+Here's an example JSON description of the custom rule:
+
+```json
+{
+  "name": "BlockAdminAndInternalPaths",
+  "priority": 6,
+  "ruleType": "MatchRule",
+  "matchConditions": [
+    {
+      "matchVariable": "RequestUri",
+      "selector": null,
+      "operator": "Regex",
+      "negateCondition": false,
+      "matchValue": [
+        "(?:/admin/|/internal/)"
+      ]
+    }
+  ],
+  "action": "Block"
 }
 ```
 
