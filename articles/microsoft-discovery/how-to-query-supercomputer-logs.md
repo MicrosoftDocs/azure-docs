@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 04/15/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a Discovery platform administrator or developer, I want to query supercomputer logs so that I can diagnose execution failures, investigate pod scheduling issues, and debug tool or bookshelf indexing problems.
 ---
@@ -49,7 +49,7 @@ In the following examples, replace `tableName` with the name of the table you wa
 
 ```kql
 tableName
-| take 100
+| top 100 by TimeGenerated desc
 ```
 
 ### Filter by time range
@@ -238,16 +238,14 @@ KubePodInventory_CL
 
 ### Find pods stuck in Pending state
 
-This query shows pods that haven't started, along with how long they have been pending:
+This query selects each pod's latest logged observation within the query time range before filtering for `Pending`. `PendingTime` measures the time from the recorded creation time to that observation. It doesn't establish the pod's current cluster state.
 
 ```kql
 KubePodInventory_CL
+| summarize arg_max(TimeGenerated, *) by Namespace, Name
 | where PodStatus == "Pending"
-| project PodCreationTimeStamp, Namespace, PodStartTime, PodStatus, Name, ContainerStatus
-| summarize Start = any(PodCreationTimeStamp), arg_max(PodStartTime, Namespace) by Name
-| extend PodStartTime = iff(isnull(PodStartTime), now(), PodStartTime)
-| extend PendingTime = PodStartTime - Start
-| project Name, Namespace, PendingTime
+| extend PendingTime = TimeGenerated - todatetime(PodCreationTimeStamp)
+| project Name, Namespace, TimeGenerated, PodCreationTimeStamp, PendingTime
 ```
 
 ### Find OOMKilled pods
@@ -264,7 +262,7 @@ KubePodInventory_CL
 
 ```kql
 DiscoveryToolLogs_CL
-| take 100
+| top 100 by TimeGenerated desc
 ```
 
 ### Filter tool logs by time range
@@ -317,7 +315,7 @@ DiscoveryToolLogs_CL
 
 ### Calculate run duration
 
-Calculate the wall-clock duration of a tool execution from first to last log line. Replace `<your-toolRunId>` with your run ID.
+Calculate the observed log span as a duration estimate, not the complete job runtime or evidence of completion. It covers only the first-to-last matching log timestamps and can omit periods without logs. Replace `<your-toolRunId>` with your run ID.
 
 ```kql
 DiscoveryToolLogs_CL
