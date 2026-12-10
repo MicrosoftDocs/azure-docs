@@ -3,7 +3,7 @@ title: Configure network security for Microsoft Discovery workspaces
 description: Learn how to assign NSP roles, configure subnets, create private endpoints, and configure DNS for Microsoft Discovery workspaces.
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 ms.author: umamm
 author: umamm
 ms.custom: networking, private-link, nsp
@@ -105,8 +105,9 @@ New-AzRoleDefinition -InputFile "nsp-perimeter-joiner-role.json"
 4. Under **Permissions**, select **Add permissions**.
 5. Search for `Microsoft.Network` > expand **networkSecurityPerimeters**.
 6. Select **joinPerimeterRule** under **Other**.
-7. Set **Assignable scopes** to your subscription.
-8. Select **Review + create** > **Create**.
+7. Also add the `Microsoft.Network/locations/networkSecurityPerimeterOperationStatuses/read` permission.
+8. Set **Assignable scopes** to your subscription.
+9. Select **Review + create** > **Create**.
 
 ---
 
@@ -147,7 +148,7 @@ New-AzRoleAssignment `
 
 ### Verify the role assignment
 
-Also assign the built-in **Reader** role to the same Discovery service principal at subscription scope, using your selected assignment method. Verify both assignments; assigning only the custom join role doesn't provide the subscription reads the service needs.
+Also assign the built-in **Reader** role to the same Discovery service principal at subscription scope, using your selected assignment method in [Assign Reader to the Discovery service principal](#assign-reader-to-the-discovery-service-principal). Verify that the output includes both assignments at subscription scope; assigning only the custom join role doesn't provide the subscription reads the service needs.
 
 ```azurecli
 az role assignment list \
@@ -159,10 +160,11 @@ az role assignment list \
 
 Expected output:
 
-```
+```output
 Role                               Scope
 ---------------------------------  ------------------------------------------
 Discovery NSP Perimeter Joiner     /subscriptions/<your-subscription-id>
+Reader                             /subscriptions/<your-subscription-id>
 ```
 
 ### Assign Reader to the Discovery service principal
@@ -465,15 +467,17 @@ For a bookshelf, use `bookshelves/{bookshelfName}` instead of `workspaces/{works
 
 Discovery resources support autoapproval for private endpoints created within the same tenant. For cross-tenant connections, resource owners must manually approve:
 
+Replace `{privateEndpointConnectionId}` with the full ARM resource ID of the workspace or bookshelf private endpoint connection, starting with `/subscriptions/`.
+
 ```azurecli
 # Approve a connection
-az rest --method PATCH \
-  --url "https://management.azure.com/{privateEndpointConnectionId}?api-version=2026-06-01" \
+az rest --method PUT \
+  --url "https://management.azure.com{privateEndpointConnectionId}?api-version=2026-06-01" \
   --body '{"properties":{"privateLinkServiceConnectionState":{"status":"Approved","description":"Approved by admin"}}}'
 
 # Reject a connection
-az rest --method PATCH \
-  --url "https://management.azure.com/{privateEndpointConnectionId}?api-version=2026-06-01" \
+az rest --method PUT \
+  --url "https://management.azure.com{privateEndpointConnectionId}?api-version=2026-06-01" \
   --body '{"properties":{"privateLinkServiceConnectionState":{"status":"Rejected","description":"Not authorized"}}}'
 ```
 

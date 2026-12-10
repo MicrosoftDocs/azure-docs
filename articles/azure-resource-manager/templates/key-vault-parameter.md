@@ -2,13 +2,13 @@
 title: Key Vault secret with template
 description: Shows how to pass a secret from a key vault as a parameter during deployment.
 ms.topic: how-to
-ms.date: 06/26/2026
+ms.date: 12/02/2026
 ms.custom: devx-track-azurepowershell, devx-track-azurecli
 ---
 
 # Use Azure Key Vault to pass secure parameter value during deployment
 
-Instead of putting a secure value (like a password) directly in your template or parameter file, you can retrieve the value from an [Azure Key Vault](/azure/key-vault/general/overview) during a deployment. You retrieve the value by referencing the key vault and secret in your parameter file. The value is never exposed because you only reference its key vault ID.
+Instead of putting a secure value (like a password) directly in your template or parameter file, you can retrieve the value from an [Azure Key Vault](/azure/key-vault/general/overview) during a deployment. Your parameter file contains a reference to the vault and secret, not the secret value. Use a `securestring` parameter in the template, and ensure that its consumers don't expose the value in logs, non-secure outputs, or resource properties.
 
 > [!IMPORTANT]
 > This article focuses on how to pass a sensitive value as a template parameter. When the secret is passed as a parameter, the key vault can exist in a different subscription than the resource group you're deploying to.
@@ -17,25 +17,23 @@ Instead of putting a secure value (like a password) directly in your template or
 
 ## Deploy key vaults and secrets
 
-To access a key vault during template deployment, set `enabledForTemplateDeployment` on the key vault to `true`.
+### Understand the permission boundaries
 
-If you already have a key vault, make sure it allows template deployments.
+To use a secret in a deployment, first set up the vault and secret, then let ARM retrieve the secret. These tasks need different permissions:
 
-# [Azure CLI](#tab/azure-cli)
+| Task | Required access |
+| --- | --- |
+| Create or update the vault | Azure RBAC management permissions, such as `Microsoft.KeyVault/vaults/write`. |
+| Set or read secrets directly | For an RBAC-enabled vault, **Key Vault Secrets Officer** to manage secrets or **Key Vault Secrets User** to read them. For a legacy access-policy vault, secret permissions such as `set` or `get`. |
+| Let ARM read a secret as a deployment parameter | The deployment identity needs the Azure RBAC action `Microsoft.KeyVault/vaults/deploy/action` on the vault. The vault must also have `enabledForTemplateDeployment: true`. Direct secret-read permission isn't required for this path. |
 
-```azurecli-interactive
-az keyvault update  --name ExampleVault --enabled-for-template-deployment true
-```
+The Azure RBAC roles **Owner** and **Contributor** let you manage a vault, but don't grant direct secret access in RBAC mode. Creating a vault doesn't automatically assign you Owner.
 
-# [PowerShell](#tab/azure-powershell)
+The deployment identity also needs permission to deploy the target resources. Vault network rules must allow ARM's access and, if used, direct access from your pipeline or application.
 
-```azurepowershell-interactive
-Set-AzKeyVaultAccessPolicy -VaultName ExampleVault -EnabledForTemplateDeployment
-```
+### Create a vault
 
----
-
-To create a new key vault and add a secret, use:
+The following examples create a vault that uses the recommended [Azure RBAC permission model](/azure/key-vault/general/rbac-guide) and allows ARM to retrieve its secrets during deployment. Use a globally unique vault name in place of `ExampleVault`. To use a vault you already have, skip to [Use an existing vault](#use-an-existing-vault).
 
 # [Azure CLI](#tab/azure-cli)
 
@@ -45,8 +43,8 @@ az keyvault create \
   --name ExampleVault \
   --resource-group ExampleGroup \
   --location centralus \
-  --enabled-for-template-deployment true
-az keyvault secret set --vault-name ExampleVault --name "ExamplePassword" --value "hVFkk965BuUv"
+  --enabled-for-template-deployment true \
+  --enable-rbac-authorization true
 ```
 
 # [PowerShell](#tab/azure-powershell)
@@ -57,38 +55,89 @@ New-AzKeyVault `
   -VaultName ExampleVault `
   -resourceGroupName ExampleGroup `
   -Location centralus `
-  -EnabledForTemplateDeployment
-$secretvalue = ConvertTo-SecureString 'hVFkk965BuUv' -AsPlainText -Force
-$secret = Set-AzKeyVaultSecret -VaultName ExampleVault -Name 'ExamplePassword' -SecretValue $secretvalue
+  -EnabledForTemplateDeployment `
+  -DisableRbacAuthorization:$false
 ```
 
 ---
 
-As the owner of the key vault, you automatically have access to create secrets. If you need to let another user create secrets, use:
+### Use an existing vault
+
+Check the vault's permission model by looking at its `enableRbacAuthorization` property. The rest of this section assumes it's `true`. If it's `false`, the vault uses legacy access policies: grant direct secret permissions with `az keyvault set-policy` or `Set-AzKeyVaultAccessPolicy` instead of the role assignments in the next section. Don't switch an existing vault to RBAC just to follow this article; switching invalidates its access policies.
+
+Then ensure ARM can retrieve secret parameters from the vault by setting `enabledForTemplateDeployment` to `true`:
 
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli-interactive
-az keyvault set-policy \
-  --upn <user-principal-name> \
-  --name ExampleVault \
-  --secret-permissions set delete get list
+az keyvault show --name ExampleVault --query properties.enableRbacAuthorization
+az keyvault update --name ExampleVault --enabled-for-template-deployment true
 ```
 
 # [PowerShell](#tab/azure-powershell)
 
 ```azurepowershell-interactive
-$userPrincipalName = "<Email Address of the deployment operator>"
-
-Set-AzKeyVaultAccessPolicy `
-  -VaultName ExampleVault `
-  -UserPrincipalName <user-principal-name> `
-  -PermissionsToSecrets set,delete,get,list
+(Get-AzKeyVault -VaultName ExampleVault).EnableRbacAuthorization
+Set-AzKeyVaultAccessPolicy -VaultName ExampleVault -EnabledForTemplateDeployment
 ```
 
 ---
 
-The access policies aren't needed if the user is deploying a template that retrieves a secret. Add a user to the access policies only if the user needs to work directly with the secrets. The deployment permissions are defined in the next section.
+### Grant direct secret access
+
+For the secret-setting commands in the next section, grant the secret writer **Key Vault Secrets Officer** on the RBAC-enabled vault. The administrator making this grant needs `Microsoft.Authorization/roleAssignments/write` at the vault scope. Use the writer's object ID, not its application/client ID. Allow several minutes for the role assignment to take effect before setting the secret.
+
+# [Azure CLI](#tab/azure-cli)
+
+```azurecli-interactive
+vaultId=$(az keyvault show --name ExampleVault --resource-group ExampleGroup --query id --output tsv)
+secretWriterObjectId="<object-id-of-secret-writer>"
+az role assignment create \
+  --assignee-object-id "$secretWriterObjectId" \
+  --assignee-principal-type User \
+  --role "Key Vault Secrets Officer" \
+  --scope "$vaultId"
+```
+
+# [PowerShell](#tab/azure-powershell)
+
+```azurepowershell-interactive
+$vault = Get-AzKeyVault -VaultName ExampleVault -ResourceGroupName ExampleGroup
+$secretWriterObjectId = "<object-id-of-secret-writer>"
+New-AzRoleAssignment `
+  -ObjectId $secretWriterObjectId `
+  -RoleDefinitionName "Key Vault Secrets Officer" `
+  -Scope $vault.ResourceId
+```
+
+---
+
+For a service principal or managed identity, use `ServicePrincipal` instead of `User` for `--assignee-principal-type`. An identity that only deploys a Key Vault parameter reference doesn't need this data-plane role.
+
+### Add a secret
+
+As the authorized secret writer, add the secret. Don't put a literal secret in command history or print the returned value:
+
+# [Azure CLI](#tab/azure-cli)
+
+```azurecli-interactive
+az keyvault secret set \
+  --vault-name ExampleVault \
+  --name ExamplePassword \
+  --file /path/to/private/secret.txt \
+  --output none
+```
+
+# [PowerShell](#tab/azure-powershell)
+
+```azurepowershell-interactive
+$secretValue = Read-Host "Enter the secret value" -AsSecureString
+Set-AzKeyVaultSecret -VaultName ExampleVault -Name ExamplePassword -SecretValue $secretValue | Out-Null
+```
+
+---
+
+For the CLI example, provide a file accessible only to the secret writer, with exactly the intended secret contents. Don't commit or publish it, and remove it when it's no longer needed. For unattended pipelines, use your approved secret-management mechanism instead of an interactive prompt. Don't enable tracing or debug logging that reveals secrets.
 
 For more information about creating key vaults and adding secrets, see:
 
@@ -100,11 +149,11 @@ For more information about creating key vaults and adding secrets, see:
 
 ## Grant deployment access to the secrets
 
-The user who deploys the template must have the `Microsoft.KeyVault/vaults/deploy/action` permission for the scope of the resource group and key vault. By checking this access, Azure Resource Manager prevents an unapproved user from accessing the secret by passing in the resource ID for the key vault. You can grant deployment access to users without granting write access to the secrets.
+The deployment identity needs the Azure RBAC management-plane action `Microsoft.KeyVault/vaults/deploy/action` on the referenced vault, either directly or inherited from a parent scope. The Azure RBAC roles [Owner](../../role-based-access-control/built-in-roles/privileged.md#owner) and [Contributor](../../role-based-access-control/built-in-roles/privileged.md#contributor) include this action. Here, Owner refers to the role assignment, not simply the person who created the vault. By checking this action, ARM prevents an unauthorized user from retrieving a secret just by passing in the vault's resource ID.
 
-The [Owner](../../role-based-access-control/built-in-roles.md#owner) and [Contributor](../../role-based-access-control/built-in-roles.md#contributor) roles both grant this access. If you created the key vault, you're the owner and have the permission.
+This RBAC check applies whether the vault uses RBAC or legacy access policies for its data plane. It lets ARM retrieve a parameter; it doesn't grant direct secret access. Conversely, **Key Vault Secrets User** alone doesn't authorize ARM parameter retrieval. Grant permissions to deploy the target resources separately.
 
-For other users, grant the `Microsoft.KeyVault/vaults/deploy/action` permission. The following procedure shows how to create a role with the minimum permission, and assign it to a user.
+The following procedure shows how to create a role with only this permission and assign it to a user.
 
 1. Create a custom role definition JSON file:
 
@@ -112,7 +161,7 @@ For other users, grant the `Microsoft.KeyVault/vaults/deploy/action` permission.
   {
     "Name": "Key Vault resource manager template deployment operator",
     "IsCustom": true,
-    "Description": "Lets you deploy a resource manager template with the access to the secrets in the Key Vault.",
+    "Description": "Allows ARM to retrieve Key Vault secrets as deployment parameters.",
     "Actions": [
       "Microsoft.KeyVault/vaults/deploy/action"
     ],
@@ -125,7 +174,7 @@ For other users, grant the `Microsoft.KeyVault/vaults/deploy/action` permission.
   }
   ```
   
-  Replace "00000000-0000-0000-0000-000000000000" with the subscription ID.
+  Replace `aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e` with the subscription ID that contains the vault.
 
 1. Create the new role using the JSON file:
 
@@ -135,9 +184,8 @@ For other users, grant the `Microsoft.KeyVault/vaults/deploy/action` permission.
   az role definition create --role-definition "<path-to-role-file>"
   az role assignment create \
     --role "Key Vault resource manager template deployment operator" \
-    --scope /subscriptions/<Subscription-id>/resourceGroups/<resource-group-name> \
-    --assignee <user-principal-name> \
-    --resource-group ExampleGroup
+    --scope /subscriptions/<subscription-id>/resourceGroups/<vault-resource-group>/providers/Microsoft.KeyVault/vaults/<vault-name> \
+    --assignee <user-principal-name>
   ```
   
   # [PowerShell](#tab/azure-powershell)
@@ -145,14 +193,14 @@ For other users, grant the `Microsoft.KeyVault/vaults/deploy/action` permission.
   ```azurepowershell-interactive
   New-AzRoleDefinition -InputFile "<path-to-role-file>"
   New-AzRoleAssignment `
-    -ResourceGroupName ExampleGroup `
+    -Scope "/subscriptions/<subscription-id>/resourceGroups/<vault-resource-group>/providers/Microsoft.KeyVault/vaults/<vault-name>" `
     -RoleDefinitionName "Key Vault resource manager template deployment operator" `
     -SignInName <user-principal-name>
   ```
   
   ---
   
-  The samples assign the custom role to the user on the resource group level.
+  The preceding examples assign only ARM secret-retrieval permission at the vault scope. Creating the custom role and assigning it require role-definition and role-assignment management permissions, respectively.
 
 When using a key vault with the template for a [Managed Application](../managed-applications/overview.md), you must grant access to the **Appliance Resource Provider** service principal. For more information, see [Access Key Vault secret when deploying Azure Managed Applications](../managed-applications/key-vault-access.md).
 

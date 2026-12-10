@@ -3,7 +3,7 @@ title: Template structure and syntax
 description: Describes the structure and properties of Azure Resource Manager templates (ARM templates) using declarative JSON syntax.
 ms.topic: article
 ms.custom: devx-track-arm-template
-ms.date: 01/13/2026
+ms.date: 12/01/2026
 ---
 
 # Understand the structure and syntax of ARM templates
@@ -361,7 +361,7 @@ The following example shows the structure of an output definition:
 |:--- |:--- |:--- |
 | output-name |Yes |Name of the output value. Must be a valid JavaScript identifier. |
 | condition |No | Boolean value that indicates whether this output value is returned. When `true`, the value is included in the output for the deployment. When `false`, the output value is skipped for this deployment. When not specified, the default value is `true`. |
-| type |Yes |Type of the output value. Output values support the same types as template input parameters. If you specify **securestring** for the output type, the value isn't displayed in the deployment history and can't be retrieved from another template. To use a secret value in more than one template, store the secret in a Key Vault and reference the secret in the parameter file. For more information, see [Use Azure Key Vault to pass secure parameter value during deployment](key-vault-parameter.md). |
+| type |Yes |Type of the output value. Output values support the same types as template input parameters. For **securestring** or **secureObject**, ARM doesn't save the value to deployment history or return it through ordinary output retrieval. A parent deployment can consume a secure module output through secure-output access, rather than ordinary `reference()`. See [Secure outputs](outputs.md#secure-outputs). For durable sharing across independent deployments, store the secret in [Key Vault](key-vault-parameter.md). |
 | value |No |Template language expression that is evaluated and returned as output value. Specify either **value** or **copy**. |
 | copy |No | Used to return more than one value for an output. Specify **value** or **copy**. For more information, see [Output iteration in ARM templates](copy-outputs.md). |
 

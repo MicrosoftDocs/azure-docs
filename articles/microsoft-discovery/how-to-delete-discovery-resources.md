@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a Discovery administrator, I want to delete Microsoft Discovery resources in the right order so that I can fully clean up a deployment.
 ---
@@ -122,6 +122,14 @@ az resource delete --subscription $SUB --resource-group $RG --api-version $API \
 
 ### Delete the workspace
 
+Before deleting the workspace, inspect and record its attached supercomputer IDs. A workspace references every attached supercomputer through its `supercomputerIds` property:
+
+```azurecli
+az resource show --subscription $SUB --resource-group $RG --api-version $API \
+  --name <workspace> --resource-type Microsoft.Discovery/workspaces \
+  --query properties.supercomputerIds
+```
+
 ```azurecli
 az resource delete --subscription $SUB --resource-group $RG --api-version $API \
   --name <workspace> --resource-type Microsoft.Discovery/workspaces
@@ -129,13 +137,7 @@ az resource delete --subscription $SUB --resource-group $RG --api-version $API \
 
 ### Delete the supercomputer
 
-Delete the supercomputer only after the workspace is gone. A workspace references every attached supercomputer through its `supercomputerIds` property:
-
-```azurecli
-az resource show --subscription $SUB --resource-group $RG --api-version $API \
-  --name <workspace> --resource-type Microsoft.Discovery/workspaces \
-  --query properties.supercomputerIds
-```
+Delete the supercomputer only after the workspace is gone.
 
 ```azurecli
 az resource delete --subscription $SUB --resource-group $RG --api-version $API \

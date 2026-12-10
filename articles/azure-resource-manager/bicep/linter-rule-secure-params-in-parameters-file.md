@@ -3,7 +3,7 @@ title: Linter rule - secure params in parameters file
 description: Linter rule - secure params in parameters file
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 07/23/2026
+ms.date: 12/01/2026
 ---
 
 # Linter rule - secure params in parameters file
@@ -27,9 +27,13 @@ To fix the violation, either:
 
 The rule applies only to `.bicepparam` files and checks direct references, string-interpolation references, and transitive references through variables.
 
+Passing this rule isn't a guarantee of end-to-end secret safety. The `@secure()` decorator protects parameter values in deployment history; it doesn't encrypt source files or prevent scripts and downstream resources from exposing those values. The rule doesn't detect every hardcoded secret or every possible disclosure.
+
 ## Example
 
-### Non-compliant
+These examples read `DB_PASSWORD` from the environment of the process that compiles the parameters file, rather than hardcoding a password. Supply it through your deployment environment's secret-management mechanism.
+
+### Violates this rule
 
 The following example fails this test. The insecure parameter `connectionString` is assigned the value of the secure parameter `dbPassword`, which could expose it in deployment history.
 
@@ -47,11 +51,11 @@ param connectionString string
 ```bicep
 using 'main.bicep'
 
-param dbPassword = 'MyP@ssw0rd'
+param dbPassword = readEnvironmentVariable('DB_PASSWORD')
 param connectionString = dbPassword
 ```
 
-### Compliant
+### Passes this rule
 
 You can resolve this issue by adding the `@secure()` decorator to the target parameter in your Bicep template:
 
@@ -70,9 +74,13 @@ param connectionString string
 ```bicep
 using 'main.bicep'
 
-param dbPassword = 'MyP@ssw0rd'
+param dbPassword = readEnvironmentVariable('DB_PASSWORD')
 param connectionString = dbPassword
 ```
+
+Reading a secret from an environment variable keeps the literal out of the source file, but `bicep build-params` writes the resolved value into the generated JSON parameters file as plain text, even when the target parameter is secure. Protect generated files and build output, and don't commit or publish them as pipeline artifacts. Don't print secret environment variables or enable shell tracing that reveals them. To use a Key Vault reference instead of writing a resolved secret into the parameters file, see [`az.getSecret`](bicep-functions-parameters-file.md#getsecret).
+
+Review how both parameters are consumed: don't place secrets in resource names, tags, non-secure properties, or script logs and outputs. For more information, see [Secure parameters](parameters.md#secure-parameters) and [Use Bicep to manage secrets](scenarios-secrets.md).
 
 ## Next steps
 

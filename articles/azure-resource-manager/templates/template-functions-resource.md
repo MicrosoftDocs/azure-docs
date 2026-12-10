@@ -2,7 +2,7 @@
 title: Template functions - resources
 description: Describes the functions to use in an Azure Resource Manager template (ARM template) to retrieve values about resources.
 ms.topic: reference
-ms.date: 08/06/2026
+ms.date: 12/01/2026
 ms.custom: devx-track-arm-template
 ---
 
@@ -138,7 +138,7 @@ In Bicep, use the [`list*`](../bicep/bicep-functions-resource.md#list) function.
 
 ### Valid uses
 
-The list functions can be used in the properties of a resource definition. Don't use a list function that exposes sensitive information in the outputs section of a template. Output values are stored in the deployment history and could be retrieved by a malicious user.
+Use list functions in resource properties designed to handle secrets. Don't return sensitive results in ordinary outputs: those values are stored in deployment history and are readable by users with deployment-read access. A child deployment can use output type `securestring` or `secureObject` for a parent to consume through secure-output access. See [Secure outputs](outputs.md#secure-outputs) for supported consumers and retrieval restrictions. Use Key Vault for durable sharing across independent deployments.
 
 When used with [property iteration](copy-properties.md), you can use the list functions for `input` because the expression is assigned to the resource property. You can't use them with `count` because the count must be determined before the list function is resolved.
 
@@ -301,7 +301,7 @@ The returned object varies by the `list` function you use. For example, the `lis
 }
 ```
 
-Other `list` functions have different return formats. To see the format of a function, include it in the outputs section as shown in the example template.
+Other `list` functions have different return formats. Consult the operation's REST API reference for its response schema. Don't put secret-bearing results in ordinary outputs just to inspect their format.
 
 ### Remarks
 

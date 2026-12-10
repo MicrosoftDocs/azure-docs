@@ -3,7 +3,7 @@ title: Deploy resources with REST API and template
 description: Use Azure Resource Manager and Resource Manager REST API to deploy resources to Azure. The resources are defined in a Resource Manager template.
 ms.topic: how-to
 ms.custom: devx-track-arm-template
-ms.date: 12/06/2026
+ms.date: 12/09/2026
 ---
 
 # Deploy resources with ARM templates and Azure Resource Manager REST API
@@ -102,6 +102,9 @@ The examples in this article use resource group deployments.
    ```
 
     If you want to log response content, request content, or both, include `debugSetting` in the request.
+
+    > [!WARNING]
+    > `debugSetting` stores request and response content in deployment history, where anyone with read access to the deployment can see it. That content can include passwords, secure parameter values, and other secrets. Only use `debugSetting` in non-production environments while you troubleshoot, and remove the deployment history afterward. For more information, see [Enable debug logging](../troubleshooting/enable-debug-logging.md).
 
    ```json
    {
@@ -204,7 +207,7 @@ The examples in this article use resource group deployments.
 
    Repeat the request until `properties.provisioningState` has one of these terminal values:
 
-   - `Succeeded`: the deployment finished. Read the template outputs from `properties.outputs`.
+   - `Succeeded`: the deployment finished. Read the template outputs from `properties.outputs`. Outputs of type `securestring` or `secureObject` aren't included; see [Secure outputs](outputs.md#secure-outputs).
    - `Failed`: the deployment finished with an error. Read the error from `properties.error`.
    - `Canceled`: the deployment was canceled.
 

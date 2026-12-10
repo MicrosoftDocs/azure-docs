@@ -4,7 +4,7 @@ description: This article describes how to define a module in a Bicep file and h
 ms.topic: article
 ms.custom:
   - devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/01/2026
 ---
 
 # Bicep modules
@@ -566,7 +566,7 @@ module stgModule '../create-storage-account/main.bicep' = {
 output storageEndpoint object = stgModule.outputs.storageEndpoint
 ```
 
-By using Bicep version 0.35.1 or later, you can apply the `@secure()` decorator to module outputs to mark them as sensitive, ensuring that their values aren't exposed in logs or deployment history. This approach is useful when a module needs to return sensitive data, such as a generated key or connection string, to the parent Bicep file without risking exposure. For more information, see [Secure outputs](./outputs.md#secure-outputs).
+By using Bicep version 0.35.1 or later, you can apply `@secure()` to string or object module outputs so that ARM doesn't store their values in deployment history. The parent can consume them through a direct module reference, but must pass them only to a secure parameter or a resource property designed for secrets. Mark any parent output that re-exports the value with `@secure()` too. This protection doesn't prevent downstream scripts or applications from logging the value. For supported consumers, retrieval restrictions, and a complete example, see [Secure outputs](./outputs.md#secure-outputs).
 
 ## Module identity
 

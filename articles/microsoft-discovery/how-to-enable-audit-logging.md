@@ -5,7 +5,7 @@ author: anzaman
 ms.author: alzam
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/08/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a Discovery platform administrator, I want to enable audit logging for Microsoft Discovery resources so that I can export logs to a storage account or Log Analytics workspace for compliance, auditing, and long-term retention.
 ---
@@ -36,7 +36,7 @@ The following destinations are supported for audit log export:
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - The [Azure Az PowerShell module](/powershell/azure/install-azure-powershell) installed.
 - **Monitoring Contributor** role or higher on the Discovery resource.
-- For storage account destination: **Storage Account Contributor** role or higher, and an [Azure Storage account](/azure/storage/common/storage-account-create) to receive the logs.
+- For storage account destination: **Storage Account Contributor** role or higher, and a supported **Standard** [Azure Storage account](/azure/storage/common/storage-account-create) in the same region as the monitored regional resource. Premium accounts and Azure DNS zone endpoints aren't supported. Review the [Azure Monitor destination requirements](/azure/azure-monitor/data-collection/diagnostic-settings#destinations), including storage network access.
 - For Log Analytics workspace destination: **Log Analytics Contributor** role or higher, and a [Log Analytics workspace](/azure/azure-monitor/logs/quick-create-workspace) to receive the logs.
 
 ## Connect to Azure
@@ -79,6 +79,8 @@ $log = New-AzDiagnosticSettingLogSettingsObject `
 ## Export to a storage account
 
 Use the `New-AzDiagnosticSetting` cmdlet to create a diagnostic setting that sends logs to a storage account. Select the tab for your Discovery resource type and replace the `<placeholder>` values with your resource information.
+
+For a storage account restricted to selected networks, allow trusted Microsoft services through the storage firewall only if your policy permits the required Azure Monitor access. A storage private endpoint alone doesn't enable diagnostic export. If policy doesn't permit the required Storage path, use an approved supported destination, such as a Log Analytics workspace, rather than weakening the policy.
 
 ### [Workspace](#tab/workspace)
 

@@ -5,7 +5,7 @@ ms.topic: reference
 ms.custom:
   - devx-track-bicep
   - build-2025
-ms.date: 12/07/2026
+ms.date: 12/09/2026
 ---
 
 # Resource functions for Bicep
@@ -162,6 +162,8 @@ Built-in policy definitions are tenant level resources. For an example of deploy
 
 Returns a deterministic GUID to use as the name of an Azure role assignment, based on the assignment scope, Microsoft Entra principal ID, and role definition ID.
 
+This function requires Bicep CLI version 0.48.1 or later. For other version requirements, see [Bicep feature availability](./feature-availability.md#feature-matrix).
+
 Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 ### Parameters
@@ -278,7 +280,7 @@ You get an error if you attempt to use this function in any other part of the Bi
 
 Use the function only with a module parameter that has the `@secure()` decorator.
 
-The key vault must have `enabledForTemplateDeployment` set to `true`. The user deploying the Bicep file must have access to the secret. For more information, see [Use Azure Key Vault to pass secure parameter value during Bicep deployment](key-vault-parameter.md).
+The key vault must have `enabledForTemplateDeployment` set to `true`. The deployment principal needs the [Azure RBAC](../../role-based-access-control/overview.md) action `Microsoft.KeyVault/vaults/deploy/action` on the vault, in addition to permissions for the deployment and its target resources. This RBAC action authorizes ARM to retrieve the secret; it's distinct from direct secret data-plane access. For more information, see [Key Vault permission boundaries](key-vault-parameter.md#understand-the-permission-boundaries).
 
 A [namespace qualifier](bicep-functions.md#namespaces-for-functions) isn't needed because the function is used with a resource type.
 
@@ -357,7 +359,7 @@ A [namespace qualifier](bicep-functions.md#namespaces-for-functions) isn't neede
 
 ### Valid uses
 
-Use the `list` functions in the properties of a resource definition. Don't use a `list` function that exposes sensitive information in the `outputs` section of a Bicep file. Output values are stored in the deployment history and a malicious user could retrieve them.
+Use the `list` functions in resource properties designed to handle secrets. Don't return sensitive results in ordinary outputs: those values are stored in deployment history and are readable by users with deployment-read access. With Bicep 0.35.1 or later, a module can return a sensitive result through an output marked `@secure()` for its parent to consume. See [Secure outputs](outputs.md#secure-outputs) for supported consumers and retrieval restrictions. Use Key Vault for durable sharing across independent deployments.
 
 When you use a `list` function with an [iterative loop](loops.md), you can use it for `input` because the expression is assigned to the resource property. You can't use it with `count` because the count must be determined before the `list` function is resolved.
 
@@ -386,7 +388,7 @@ The returned object varies by the `list` function you use. For example, the `lis
 }
 ```
 
-Other `list` functions have different return formats. To see the format of a function, include it in the `outputs` section as shown in the example Bicep file.
+Other `list` functions have different return formats. Consult the operation's REST API reference for its response schema. Don't put secret-bearing results in ordinary outputs just to inspect their format.
 
 ### List example
 

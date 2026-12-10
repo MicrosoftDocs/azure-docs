@@ -256,8 +256,6 @@
       href: api-management-howto-use-managed-service-identity.md
     - name: Send events to Event Grid
       href: how-to-event-grid.md
-    - name: Reduce environmental impact
-      href: sustainability.md
     - name: Manage using automation
       href: automation-manage-api-management.md
     - name: DevOps and Continuous Integration/Continuous Deployment (CI/CD)

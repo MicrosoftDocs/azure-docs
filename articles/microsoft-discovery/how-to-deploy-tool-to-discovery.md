@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a tool publisher, I want to deploy my tool resource to Microsoft Discovery so that agents and investigations can use it.
 ---
@@ -108,7 +108,7 @@ You can create the Discovery tool resource by using the Azure portal, the REST A
    | **Subscription** | The subscription where the tool resource is created. |
    | **Resource group** | An existing resource group, or select **Create new**. Use the same resource group as your workspace for simpler management. |
    | **Name** | A unique name for the tool resource. Use lowercase letters, numbers, and hyphens. |
-   | **Region** | An Azure region that supports Microsoft Discovery (East US, East US 2, Sweden Central, or UK South). |
+   | **Region** | A [supported Microsoft Discovery home region](quickstart-infrastructure.md#supported-home-regions). |
    | **Definition content file** | The JSON file produced in [Step 1](#step-1-convert-the-tool-definition-yaml-to-json). Select the folder icon and upload `tool.json`. |
    | **Definition content version** | Any string that identifies the version of the definition (for example, `1.0.0`, `2026-05-01`, or a git commits SHA). Increment this value each time you upload a new definition so that consumers can detect updates. |
    | **Environment variables** | Optional. Upload the JSON file from [Step 2](#step-2-optional-prepare-an-environment-variables-file). Leave blank if your container doesn't need runtime configuration. |
@@ -258,7 +258,7 @@ az resource show \
 The `provisioningState` should be `Succeeded`. Creating this resource doesn't automatically add it to every project or grant access to it. In each project that needs the tool, add the existing tool through **AI Capabilities** > **Tools** and ensure the invoking identities have the required permissions.
 
 ## Create the agent to run the tool
-You need to create an agent and associate the tool so that it can be executed. Follow the steps at [Create a prompt agent in Discovery Studio](/azure/microsoft-discovery/how-to-agent-creation#create-a-prompt-agent-in-discovery-studio) and make sure that you attach the tool as described in step 9.
+You need to create an agent and associate the tool so that it can be executed. Follow the steps at [Create a prompt agent in Discovery Studio](how-to-agent-creation.md#create-a-prompt-agent-in-discovery-studio) and make sure that you attach the tool as described in step 9.
 
 ## Update an existing tool
 

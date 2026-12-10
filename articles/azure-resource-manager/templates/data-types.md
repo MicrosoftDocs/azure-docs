@@ -3,7 +3,7 @@ title: Data types in templates
 description: Describes the data types that are available in Azure Resource Manager templates.
 ms.topic: article
 ms.custom: devx-track-arm-template
-ms.date: 08/10/2026
+ms.date: 12/02/2026
 ---
 
 # Data types in ARM templates
@@ -165,7 +165,7 @@ Strings are marked with double quotes.
 
 ## Secure strings and objects
 
-Secure string uses the same format as string, and secure object uses the same format as object. When you set a parameter to a secure string or secure object, the deployment doesn't save the parameter value to the deployment history and doesn't log it. Redaction isn't guaranteed for transformed or derived variants of that value. For the full redaction guidance, see [Secure parameters](parameters.md#secure-parameters). If you set a secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets.
+Secure string uses the same format as string, and secure object uses the same format as object. When you set a parameter to a secure string or secure object, the deployment doesn't save the parameter value to the deployment history. Debug output is an exception: server-side debug logging and client-side flags such as `--debug` can expose secure values in plain text. For details, see [Enable debug logging](../troubleshooting/enable-debug-logging.md). Redaction isn't guaranteed for transformed or derived variants of that value. For the full redaction guidance, see [Secure parameters](parameters.md#secure-parameters). If you set a secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets.
 
 The following example shows two secure parameters.
 
@@ -180,7 +180,7 @@ The following example shows two secure parameters.
 }
 ```
 > [!NOTE]
-> Don't use secure strings or objects as output values. If you include a secure value as an output value, the value isn't displayed in the deployment history and can't be retrieved from another template. Instead, save the secure value in a key vault, and [pass as a parameter from the key vault](key-vault-parameter.md).
+> Don't place secrets in ordinary outputs. Outputs of type `securestring` or `secureObject` aren't saved to deployment history and can be consumed by a parent deployment through secure-output access, not ordinary `reference()`. See [Secure outputs](outputs.md#secure-outputs) for supported consumers and retrieval restrictions. For durable sharing across independent deployments, save the secret in [Key Vault](key-vault-parameter.md).
 
 ## Next steps
 

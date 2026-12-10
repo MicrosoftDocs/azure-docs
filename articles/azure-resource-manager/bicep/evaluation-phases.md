@@ -3,7 +3,7 @@ title: When Bicep values are evaluated
 description: Learn when Bicep imports, file functions, parameter files, deployment-start expressions, and runtime resource values are evaluated, and how that affects composing Bicep files.
 ms.topic: concept-article
 ms.custom: devx-track-bicep
-ms.date: 12/02/2026
+ms.date: 12/09/2026
 ---
 
 # When Bicep values are evaluated
@@ -48,7 +48,7 @@ The compiler resolves an `import` from a local file or registry at compile time 
 
 The compiler evaluates `readEnvironmentVariable()` when it compiles the `.bicepparam` file, using the environment of the computer that runs the compiler. This function isn't available in `.bicep` files.
 
-`getSecret()` compiles to a Key Vault reference. Resource Manager retrieves the secret when the deployment starts, so the deploying identity needs permission to use the vault for template deployment. For more information, see [Use Azure Key Vault to pass a secret](./key-vault-parameter.md).
+`getSecret()` compiles to a Key Vault reference. Resource Manager retrieves the secret when the deployment starts, so the deploying identity needs the Azure RBAC action `Microsoft.KeyVault/vaults/deploy/action` on the vault. For more information, see [Key Vault permission boundaries](./key-vault-parameter.md#understand-the-permission-boundaries).
 
 `externalInput()` compiles to an `externalInputs()` expression that the deployment tool resolves when you start the deployment. For more information, see [externalInput](./bicep-functions-parameters-file.md#externalinput).
 

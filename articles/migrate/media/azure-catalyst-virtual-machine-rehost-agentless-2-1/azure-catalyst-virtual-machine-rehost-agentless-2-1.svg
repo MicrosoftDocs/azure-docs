@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="642" height="3987" viewBox="0 0 642 3987" role="img" aria-labelledby="workflow-title workflow-description">
+<title id="workflow-title">VMware agentless migration workflow</title>
+<desc id="workflow-description">1. Validate VMware agentless replication appliance setup; reference setup; required; scope per appliance. 2. Validate source server replication readiness; reference prepareEntity; required; scope per workload. 3. Enable Migration Approval Gate; reference common.approval; recommended; scope per workload. 4. Enable Replication; reference enableMigration; required; scope per workload. 5. Wait for initial replication to complete; reference waitForInitialSyncCompletion; required; scope per workload. 6. Approve test migration; reference common.approval; required; scope per workload; When test migration is included. 7. Perform test migration; reference testMigration; optional; scope per workload; When test migration is included. 8. Sign-off test migration; reference common.approval; required; scope per workload; When test migration cleanup is included. 9. Clean up test migrated VM; reference testMigrationCleanup; optional; scope per workload; When test migration was performed. 10. Approve final migration; reference common.approval; required; scope per workload. 11. Perform final migration; reference migration; required; scope per workload. 12. Approve replication clean up; reference common.approval; required; scope per workload. 13. Clean up replication; reference cutover; required; scope per workload</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#647781" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:"Segoe UI",Calibri,sans-serif;fill:#202c33}.heading{font-size:26px;font-weight:650}.reference{font-family:Consolas,"Courier New",monospace;font-size:12px;fill:#344c58}.tag{font-size:12px;font-weight:600}.scope-text{fill:#176466}.connector{fill:none;stroke:#647781;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.reference-label{font-size:10px;fill:#617681}.condition{font-size:12px;fill:#526671}</style>
+<rect width="642" height="3987" fill="#ffffff"/>
+<text x="28" y="46" class="heading"><tspan x="28" dy="0">VMware agentless migration workflow</tspan></text>
+<g id="method-tag" aria-label="Method: azuremigrate-vmrehost-agentless"><rect x="28" y="60" width="259.6" height="31" rx="6" fill="#edf1f3"/><text x="40" y="81" class="reference"><tspan x="40" dy="0">azuremigrate-vmrehost-agentless</tspan></text></g>
+<g id="dependencies" aria-label="Step dependencies">
+<path class="connector" data-from="setup" data-to="prepareEntity" d="M 300 341 V 414"/>
+<path class="connector" data-from="prepareEntity" data-to="approval_enableMigration" d="M 300 621 V 694"/>
+<path class="connector" data-from="approval_enableMigration" data-to="enableMigration" d="M 300 935 V 1008"/>
+<path class="connector" data-from="enableMigration" data-to="waitForInitialSyncCompletion" d="M 300 1215 V 1288"/>
+<path class="connector" data-from="waitForInitialSyncCompletion" data-to="approval_testMigration" d="M 300 1495 V 1568"/>
+<path class="connector" data-from="approval_testMigration" data-to="testMigration" d="M 300 1827 V 1900"/>
+<path class="connector" data-from="testMigration" data-to="approval_testMigrationCleanup" d="M 300 2123 V 2196"/>
+<path class="connector" data-from="approval_testMigrationCleanup" data-to="testMigrationCleanup" d="M 300 2455 V 2528"/>
+<path class="connector" data-from="waitForInitialSyncCompletion" data-to="approval_migration" d="M 572 1393 H 600 V 2946 H 575"/>
+<path class="connector" data-from="approval_migration" data-to="migration" d="M 300 3065 V 3138"/>
+<path class="connector" data-from="migration" data-to="approval_cutover" d="M 300 3345 V 3418"/>
+<path class="connector" data-from="approval_cutover" data-to="cutover" d="M 300 3659 V 3732"/>
+</g>
+<g class="step" id="setup" data-step-ref="setup" data-required="true" data-scope="appliance" data-kind="action" transform="translate(28 137)">
+<rect class="card" width="544" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">01</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Validate VMware agentless replication appliance setup"><tspan x="58" dy="0">Validate VMware agentless replication appliance setup</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="152" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per appliance</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">setup</tspan></text>
+</g>
+<g class="step" id="prepareEntity" data-step-ref="prepareEntity" data-required="true" data-scope="workload" data-kind="action" transform="translate(28 417)">
+<rect class="card" width="544" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">02</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Validate source server replication readiness"><tspan x="58" dy="0">Validate source server replication readiness</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">prepareEntity</tspan></text>
+</g>
+<g class="step" id="approval_enableMigration" data-step-ref="common.approval" data-required="false" data-scope="workload" data-kind="approval" transform="translate(28 697)">
+<rect class="card" width="544" height="238" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">03</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Enable Migration Approval Gate"><tspan x="58" dy="0">Enable Migration Approval Gate</tspan></text>
+<rect x="16" y="92" width="112" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Recommended</text>
+<rect x="136" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="149" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+</g>
+<g class="step" id="enableMigration" data-step-ref="enableMigration" data-required="true" data-scope="workload" data-kind="action" transform="translate(28 1011)">
+<rect class="card" width="544" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">04</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Enable Replication"><tspan x="58" dy="0">Enable Replication</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">enableMigration</tspan></text>
+</g>
+<g class="step" id="waitForInitialSyncCompletion" data-step-ref="waitForInitialSyncCompletion" data-required="true" data-scope="workload" data-kind="action" transform="translate(28 1291)">
+<rect class="card" width="544" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">05</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Wait for initial replication to complete"><tspan x="58" dy="0">Wait for initial replication to complete</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">waitForInitialSyncCompletion</tspan></text>
+</g>
+<g class="step" id="approval_testMigration" data-step-ref="common.approval" data-required="true" data-scope="workload" data-kind="approval" transform="translate(28 1571)">
+<rect class="card" width="544" height="256" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">06</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Approve test migration"><tspan x="58" dy="0">Approve test migration</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+<text x="16" y="228" class="condition"><tspan x="16" dy="0">When test migration is included</tspan></text>
+</g>
+<g class="step" id="testMigration" data-step-ref="testMigration" data-required="false" data-scope="workload" data-kind="action" transform="translate(28 1903)">
+<rect class="card" width="544" height="220" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">07</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Perform test migration"><tspan x="58" dy="0">Perform test migration</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Optional</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">testMigration</tspan></text>
+<text x="16" y="188" class="condition"><tspan x="16" dy="0">When test migration is included</tspan></text>
+</g>
+<g class="step" id="approval_testMigrationCleanup" data-step-ref="common.approval" data-required="true" data-scope="workload" data-kind="approval" transform="translate(28 2199)">
+<rect class="card" width="544" height="256" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">08</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Sign-off test migration"><tspan x="58" dy="0">Sign-off test migration</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+<text x="16" y="228" class="condition"><tspan x="16" dy="0">When test migration cleanup is included</tspan></text>
+</g>
+<g class="step" id="testMigrationCleanup" data-step-ref="testMigrationCleanup" data-required="false" data-scope="workload" data-kind="action" transform="translate(28 2531)">
+<rect class="card" width="544" height="220" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">09</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Clean up test migrated VM"><tspan x="58" dy="0">Clean up test migrated VM</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Optional</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">testMigrationCleanup</tspan></text>
+<text x="16" y="188" class="condition"><tspan x="16" dy="0">When test migration was performed</tspan></text>
+</g>
+<g class="step" id="approval_migration" data-step-ref="common.approval" data-required="true" data-scope="workload" data-kind="approval" transform="translate(28 2827)">
+<rect class="card" width="544" height="238" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">10</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Approve final migration"><tspan x="58" dy="0">Approve final migration</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+</g>
+<g class="step" id="migration" data-step-ref="migration" data-required="true" data-scope="workload" data-kind="action" transform="translate(28 3141)">
+<rect class="card" width="544" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">11</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Perform final migration"><tspan x="58" dy="0">Perform final migration</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">migration</tspan></text>
+</g>
+<g class="step" id="approval_cutover" data-step-ref="common.approval" data-required="true" data-scope="workload" data-kind="approval" transform="translate(28 3421)">
+<rect class="card" width="544" height="238" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">12</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Approve replication clean up"><tspan x="58" dy="0">Approve replication clean up</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+</g>
+<g class="step" id="cutover" data-step-ref="cutover" data-required="true" data-scope="workload" data-kind="action" transform="translate(28 3735)">
+<rect class="card" width="544" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">13</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Clean up replication"><tspan x="58" dy="0">Clean up replication</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">cutover</tspan></text>
+</g>
+</svg>
