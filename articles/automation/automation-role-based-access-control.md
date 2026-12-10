@@ -437,13 +437,13 @@ New-AzRoleAssignment -ObjectId $userId -RoleDefinitionName "Automation Job Opera
 New-AzRoleAssignment -ObjectId $userId -RoleDefinitionName "Automation Runbook Operator" -Scope $rb.ResourceId
 ```
 
-Once the script has run, have the user sign in to the Azure portal and select **All Resources**. In the list, the user can see only the runbook they were assigned as an Automation Runbook Operator. This controls visibility only. The user can still start any published runbook in the Automation account, for example by using Azure PowerShell or the REST API.
+After the has script runs, let the user sign in to the Azure portal and select **All Resources**. In the list, the user can see only the runbooks they were assigned as an Automation Runbook Operator however, the user can still start any published runbook in the Automation account.
 
 ![Runbook Azure RBAC in the portal](./media/automation-role-based-access-control/runbook-rbac.png)
 
 <!--### User experience for Automation operator role - Runbook
 
-When a user assigned to the Automation Operator role on the Runbook scope views an assigned runbook, the user can only start the runbook and view the runbook jobs. -->
+When a user is assigned to the Automation Operator role on the Runbook scope views an assigned runbook, the user can only start the runbook and view the runbook jobs. -->
 
 ![Only has access to start](media/automation-role-based-access-control/automation-only-start.png)
 
