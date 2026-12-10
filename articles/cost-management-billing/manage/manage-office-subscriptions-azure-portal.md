@@ -31,8 +31,8 @@ The following roles provide Azure resource management or Commerce product subscr
 
 | Authorization path | Roles that enable management | Documentation |
 | --- | --- | --- |
-| Azure Resource Manager (ARM) | **Owner** or **Contributor**, or another role that grants the required resource management permissions at a scope that includes the product resource. | [Azure built-in roles: Owner and Contributor](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/privileged) |
-| Commerce billing | A role that permits management of the product subscription, such as **Billing account owner** or **Billing account contributor** on the associated billing account. | [Billing roles for Microsoft Customer Agreements](https://learn.microsoft.com/azure/cost-management-billing/manage/understand-mca-roles#manage-products-for-billing-account) |
+| Azure Resource Manager (ARM) | **Owner** or **Contributor**, or another role that grants the required resource management permissions at a scope that includes the product resource. | [Azure built-in roles: Owner and Contributor](/azure/role-based-access-control/built-in-roles/privileged) |
+| Commerce billing | A role that permits management of the product subscription, such as **Billing account owner** or **Billing account contributor** on the associated billing account. | [Billing roles for Microsoft Customer Agreements](understand-mca-roles.md#manage-products-for-billing-account) |
 
 Azure resource roles and Commerce billing roles are separate role systems. These permissions apply to managing the product subscription; they don't imply permission to assign user licenses or administer the product's services.
 
@@ -68,7 +68,7 @@ For supported term-based products purchased using a cloud subscription, the prod
 
 Managing a Microsoft 365 product resource isn't the same as canceling its containing cloud subscription. Don't cancel a cloud subscription as a substitute for managing an individual product.
 
-For more information, see [What is a cloud subscription?](https://learn.microsoft.com/azure/cost-management-billing/manage/cloud-subscription) It includes frequently asked questions about access, management, and cancellation.
+For more information, see [What is a cloud subscription?](cloud-subscription.md) It includes frequently asked questions about access, management, and cancellation.
 
 ## Open your product subscription
 
@@ -161,7 +161,7 @@ Microsoft 365 documents the following rules for subscriptions with a Microsoft C
 
 The Microsoft 365 admin center documentation also describes recurring-billing restrictions: removing licenses requires recurring billing to be on, and renewal-time additions aren't offered when recurring billing is off. Check the options available for your Azure-managed subscription rather than assuming every timing option applies.
 
-For the source rules and purchase-channel guidance, see [Buy or remove licenses for a Microsoft business subscription](https://learn.microsoft.com/microsoft-365/commerce/licenses/buy-licenses).
+For the source rules and purchase-channel guidance, see [Buy or remove licenses for a Microsoft business subscription](/microsoft-365/commerce/licenses/buy-licenses).
 
 Billing adjustments depend on the purchase agreement and effective date. Review the displayed billing information and subsequent invoice; don't assume all purchases have the same refund or invoice timing.
 
@@ -196,7 +196,7 @@ If the cancellation window has closed, turn off auto-renew to prevent renewal at
 > [!IMPORTANT]
 > Before cancellation takes effect, arrange to preserve required data and plan for affected users to lose access. Data retention and deletion depend on the product and subscription lifecycle.
 
-For Microsoft 365 cancellation rules, purchase-channel exceptions, and data-protection guidance, see [Cancel your Microsoft business subscription](https://learn.microsoft.com/microsoft-365/commerce/subscriptions/cancel-your-subscription).
+For Microsoft 365 cancellation rules, purchase-channel exceptions, and data-protection guidance, see [Cancel your Microsoft business subscription](/microsoft-365/commerce/subscriptions/cancel-your-subscription).
 
 That article explicitly excludes the Power BI service. Don't apply its cancellation window or refund rules to Power BI without confirming the rules for the specific offer.
 
@@ -214,7 +214,7 @@ The subscription remains active for the remainder of its current term. Charges o
 
 Microsoft 365 documentation calls this setting *recurring billing*. It states that turning recurring billing off cancels existing scheduled changes.
 
-For background, see [Manage recurring billing in the Microsoft 365 admin center](https://learn.microsoft.com/microsoft-365/commerce/subscriptions/renew-your-subscription).
+For background, see [Manage recurring billing in the Microsoft 365 admin center](/microsoft-365/commerce/subscriptions/renew-your-subscription).
 
 ## Schedule renewal or end-of-term cancellation
 
@@ -257,7 +257,7 @@ The **Schedule a change** pane also provides **Auto-renew** and **Cancel subscri
 
 ## Related content
 
-- [Cloud subscription overview and frequently asked questions](https://learn.microsoft.com/azure/cost-management-billing/manage/cloud-subscription)
-- [Buy or remove licenses for a Microsoft business subscription](https://learn.microsoft.com/microsoft-365/commerce/licenses/buy-licenses)
-- [Cancel your Microsoft business subscription](https://learn.microsoft.com/microsoft-365/commerce/subscriptions/cancel-your-subscription)
-- [Manage recurring billing in the Microsoft 365 admin center](https://learn.microsoft.com/microsoft-365/commerce/subscriptions/renew-your-subscription)
+- [Cloud subscription overview and frequently asked questions](cloud-subscription.md)
+- [Buy or remove licenses for a Microsoft business subscription](/microsoft-365/commerce/licenses/buy-licenses)
+- [Cancel your Microsoft business subscription](/microsoft-365/commerce/subscriptions/cancel-your-subscription)
+- [Manage recurring billing in the Microsoft 365 admin center](/microsoft-365/commerce/subscriptions/renew-your-subscription)
