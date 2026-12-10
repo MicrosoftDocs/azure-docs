@@ -11,7 +11,7 @@ ms.custom: devx-track-bicep
 > [!NOTE]
 > The `jsonrpc` command was first introduced in Bicep version 0.29.45. The params and result format is stable and backwards-compatible. New fields may be added to results in future versions, but existing fields will not be removed or renamed. Clients should ignore unknown fields to remain compatible with newer versions of the Bicep CLI.
 
-The `jsonrpc` command runs the Bicep CLI with a JSON-RPC interface. By using this interface, you can interact programmatically with structured output. You also avoid cold-start delays when compiling multiple files. This setup supports building libraries to interact with Bicep programmatically.
+The `jsonrpc` command runs the Bicep CLI with a JSON-RPC interface. By using this interface, you can interact programmatically with structured output. For workloads that require multiple compilations or other requests, reusing a single CLI process through JSON-RPC is generally much faster than invoking the CLI separately for each operation because it avoids repeated process startup and initialization costs. This setup supports building libraries to interact with Bicep programmatically.
 
 To use this interface without implementing the wire protocol, use the [JavaScript/TypeScript client library](#javascripttypescript-client-library) or the [.NET client library](#net-client-library).
 
