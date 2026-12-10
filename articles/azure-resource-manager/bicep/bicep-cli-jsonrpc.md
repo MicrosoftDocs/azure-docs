@@ -13,7 +13,7 @@ ms.custom: devx-track-bicep
 
 The `jsonrpc` command runs the Bicep CLI with a JSON-RPC interface. By using this interface, you can interact programmatically with structured output. You also avoid cold-start delays when compiling multiple files. This setup supports building libraries to interact with Bicep programmatically.
 
-To use this interface without implementing the wire protocol, use the [TypeScript client library](#typescript-client-library) or the [.NET client library](#net-client-library).
+To use this interface without implementing the wire protocol, use the [JavaScript/TypeScript client library](#javascripttypescript-client-library) or the [.NET client library](#net-client-library).
 
 ## Wire format
 
@@ -567,9 +567,9 @@ var result = await bicep.Compile(new(tempFile));
 Console.Write(result.Contents);
 ```
 
-## TypeScript client library
+## JavaScript/TypeScript client library
 
-The [@azure/bicep-rpc-client](https://www.npmjs.com/package/@azure/bicep-rpc-client) npm package provides a typed client for the Bicep JSON-RPC interface in Node.js. It can download the Bicep CLI and manage the JSON-RPC connection, so you don't need to install the CLI separately or handle message framing.
+The [@azure/bicep-rpc-client](https://www.npmjs.com/package/@azure/bicep-rpc-client) npm package provides a client for the Bicep JSON-RPC interface in Node.js, with TypeScript type definitions included. It can download the Bicep CLI and manage the JSON-RPC connection, so you don't need to install the CLI separately or handle message framing.
 
 You need Node.js version 20 or later. Install the package:
 
@@ -607,4 +607,4 @@ async function main() {
 }
 ```
 
-For more examples, see the [TypeScript client README](https://github.com/Azure/bicep-deploy/tree/main/packages/bicep-rpc-client#readme).
+For more examples, see the [JavaScript/TypeScript client README](https://github.com/Azure/bicep-deploy/tree/main/packages/bicep-rpc-client#readme).
