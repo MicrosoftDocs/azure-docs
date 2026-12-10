@@ -3,7 +3,7 @@ title: Configure managed identities for Microsoft Discovery
 description: Learn how to create and configure user-assigned managed identities (UAMI) for Microsoft Discovery workspaces, supercomputers, and bookshelves, including the required Azure role assignments.
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 ms.author: umamm
 author: umamm
 ms.custom: identity, managed-identity, rbac
@@ -24,7 +24,7 @@ When you create a Discovery workspace or supercomputer, you provide a UAMI resou
 The Discovery service uses its own service principals (not your UAMI) to provision and operate resources inside the managed resource group.
 
 > [!IMPORTANT]
-> The workspace identity and supercomputer cluster identity are **immutable** after creation - you can't change them once provisioned. The supercomputer's kubelet and workload identities can be updated. Plan your identity strategy before creating resources.
+> For API version `2026-06-01`, the workspace identity and supercomputer cluster and kubelet identities are **immutable** after creation - you can't change them once provisioned. The supercomputer's workload identities can be updated by using `PATCH`. Plan your identity strategy before creating resources.
 
 ## Identity strategy options
 

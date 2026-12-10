@@ -510,8 +510,24 @@ items:
     href: ./policy-reference.md
   - name: Azure Migration Hub
     href: /azure/migration/
-  - name: Wave migration reference
-    href: reference-wave-migrations.md
+  - name: Wave migration and method references
+    items:
+    - name: Wave migrations platform
+      href: reference-wave-migrations.md
+    - name: Custom script
+      href: azure-catalyst-common-script-1-0.md
+    - name: VMware VM agentless rehost
+      href: azure-catalyst-virtual-machine-rehost-agentless-2-1.md
+    - name: Hyper-V VM rehost
+      href: azure-catalyst-virtual-machine-rehost-hyperv-1-1.md
+    - name: Agent-based VM rehost
+      href: azure-catalyst-server-rehost-agent-based-1-1.md
+    - name: VM redeploy
+      href: azure-catalyst-server-redeploy-1-0.md
+    - name: Fileshare (using Storage Mover)
+      href: storagemover-fileshare-to-azure-files-2-0.md
+    - name: SQL Server user databases to SQL Managed Instance
+      href: azure-catalyst-sql-server-user-database-to-sql-managed-instance-3-0.md
 - name: Resources
   items:
   - name: Migration in the Cloud Adoption Framework

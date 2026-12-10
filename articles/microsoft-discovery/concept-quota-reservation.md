@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: concept-article
-ms.date: 11/10/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a platform administrator, I want to understand quota requirements so that I can prepare my Azure subscription for a successful Microsoft Discovery deployment.
 ---
@@ -246,7 +246,7 @@ To request or increase model quota:
 - Select the correct subscription and the region where you plan to deploy Microsoft Discovery.
 - Select **Request quota** for the desired model and fill in the request form with the model name, deployment type (Standard), and the TPM values from the tables in this article.
 
-For more information, see [Request quota for Azure OpenAI models](/azure/ai-foundry/openai/quotas-limits?tabs=REST#how-to-request-quota-increases).
+For more information, see [Request quota for Azure OpenAI models](/azure/foundry/openai/quotas-limits#request-quota-increases).
 
 ## Regional quota considerations
 

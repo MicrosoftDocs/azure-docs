@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1297" viewBox="0 0 1000 1297" role="img" aria-labelledby="workflow-title workflow-description">
+<title id="workflow-title">VM Redeploy workflow</title>
+<desc id="workflow-description">1. Set up staging storage account for VM Redeploy; reference prepareMigrationStaging; required; scope per workload. 2. Validate source and target prerequisites; reference validateEntityAccess; required; scope per workload. 3. Create or validate target Azure VM; reference deployTargetVm; required; scope per workload. 4. Configure OS and data disks; reference configureOsAndDisks; required; scope per workload. 5. Copy source data to staging; reference copyToStaging; required; scope per workload. 6. Download staged data to target VM; reference copyToTarget; required; scope per workload. 7. Reapply data permissions; reference reapplyPermissions; required; scope per workload. 8. Approve final data copy; reference common.approval; required; scope per workload. 9. Perform final data copy; reference finalSync; required; scope per workload. 10. Sign off migration; reference common.approval; required; scope per workload. 11. Update VM Redeploy migration status; reference signOff; required; scope per workload. 12. Clean up staging resources; reference cleanup; optional; scope per workload; When included before execution</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#647781" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:"Segoe UI",Calibri,sans-serif;fill:#202c33}.heading{font-size:26px;font-weight:650}.reference{font-family:Consolas,"Courier New",monospace;font-size:12px;fill:#344c58}.tag{font-size:12px;font-weight:600}.scope-text{fill:#176466}.connector{fill:none;stroke:#647781;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.reference-label{font-size:10px;fill:#617681}.condition{font-size:12px;fill:#526671}</style>
+<rect width="1000" height="1297" fill="#ffffff"/>
+<text x="28" y="46" class="heading"><tspan x="28" dy="0">VM Redeploy workflow</tspan></text>
+<g id="method-tag" aria-label="Method: azuremigrate-vmredeploy"><rect x="28" y="60" width="230" height="31" rx="6" fill="#edf1f3"/><text x="40" y="81" class="reference"><tspan x="40" dy="0">azuremigrate-vmredeploy</tspan></text></g>
+<g id="dependencies" aria-label="Step dependencies">
+<path class="connector" data-from="prepareMigrationStaging" data-to="validateEntityAccess" d="M 324 239 H 355"/>
+<path class="connector" data-from="validateEntityAccess" data-to="deployTargetVm" d="M 642 239 H 673"/>
+<path class="connector" data-from="deployTargetVm" data-to="configureOsAndDisks" d="M 960 239 H 990 V 379 H 10 V 519 H 37"/>
+<path class="connector" data-from="configureOsAndDisks" data-to="copyToStaging" d="M 324 519 H 355"/>
+<path class="connector" data-from="copyToStaging" data-to="copyToTarget" d="M 642 519 H 673"/>
+<path class="connector" data-from="copyToTarget" data-to="reapplyPermissions" d="M 960 519 H 990 V 659 H 10 V 816 H 37"/>
+<path class="connector" data-from="reapplyPermissions" data-to="approval_finalSync_0" d="M 324 816 H 355"/>
+<path class="connector" data-from="approval_finalSync_0" data-to="finalSync" d="M 642 816 H 673"/>
+<path class="connector" data-from="finalSync" data-to="approval_signOff_1" d="M 960 816 H 990 V 973 H 10 V 1130 H 37"/>
+<path class="connector" data-from="approval_signOff_1" data-to="signOff" d="M 324 1130 H 355"/>
+<path class="connector" data-from="signOff" data-to="cleanup" d="M 642 1130 H 673"/>
+</g>
+<g class="step" id="prepareMigrationStaging" data-step-ref="prepareMigrationStaging" data-required="true" data-scope="workload" data-kind="action" transform="translate(40 137)">
+<rect class="card" width="284" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">01</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Set up staging storage account for VM Redeploy"><tspan x="58" dy="0">Set up staging storage</tspan><tspan x="58" dy="21">account for VM Redeploy</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">prepareMigrationStaging</tspan></text>
+</g>
+<g class="step" id="validateEntityAccess" data-step-ref="validateEntityAccess" data-required="true" data-scope="workload" data-kind="action" transform="translate(358 137)">
+<rect class="card" width="284" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">02</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Validate source and target prerequisites"><tspan x="58" dy="0">Validate source and target</tspan><tspan x="58" dy="21">prerequisites</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">validateEntityAccess</tspan></text>
+</g>
+<g class="step" id="deployTargetVm" data-step-ref="deployTargetVm" data-required="true" data-scope="workload" data-kind="action" transform="translate(676 137)">
+<rect class="card" width="284" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">03</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Create or validate target Azure VM"><tspan x="58" dy="0">Create or validate target</tspan><tspan x="58" dy="21">Azure VM</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">deployTargetVm</tspan></text>
+</g>
+<g class="step" id="configureOsAndDisks" data-step-ref="configureOsAndDisks" data-required="true" data-scope="workload" data-kind="action" transform="translate(40 417)">
+<rect class="card" width="284" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">04</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Configure OS and data disks"><tspan x="58" dy="0">Configure OS and data</tspan><tspan x="58" dy="21">disks</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">configureOsAndDisks</tspan></text>
+</g>
+<g class="step" id="copyToStaging" data-step-ref="copyToStaging" data-required="true" data-scope="workload" data-kind="action" transform="translate(358 417)">
+<rect class="card" width="284" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">05</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Copy source data to staging"><tspan x="58" dy="0">Copy source data to</tspan><tspan x="58" dy="21">staging</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">copyToStaging</tspan></text>
+</g>
+<g class="step" id="copyToTarget" data-step-ref="copyToTarget" data-required="true" data-scope="workload" data-kind="action" transform="translate(676 417)">
+<rect class="card" width="284" height="204" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">06</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Download staged data to target VM"><tspan x="58" dy="0">Download staged data to</tspan><tspan x="58" dy="21">target VM</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">copyToTarget</tspan></text>
+</g>
+<g class="step" id="reapplyPermissions" data-step-ref="reapplyPermissions" data-required="true" data-scope="workload" data-kind="action" transform="translate(40 697)">
+<rect class="card" width="284" height="238" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">07</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Reapply data permissions"><tspan x="58" dy="0">Reapply data permissions</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">reapplyPermissions</tspan></text>
+</g>
+<g class="step" id="approval_finalSync_0" data-step-ref="common.approval" data-required="true" data-scope="workload" data-kind="approval" transform="translate(358 697)">
+<rect class="card" width="284" height="238" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">08</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Approve final data copy"><tspan x="58" dy="0">Approve final data copy</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+</g>
+<g class="step" id="finalSync" data-step-ref="finalSync" data-required="true" data-scope="workload" data-kind="action" transform="translate(676 697)">
+<rect class="card" width="284" height="238" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">09</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Perform final data copy"><tspan x="58" dy="0">Perform final data copy</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">finalSync</tspan></text>
+</g>
+<g class="step" id="approval_signOff_1" data-step-ref="common.approval" data-required="true" data-scope="workload" data-kind="approval" transform="translate(40 1011)">
+<rect class="card" width="284" height="238" rx="8" fill="#fffef8" stroke="#b79c51" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">10</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Sign off migration"><tspan x="58" dy="0">Sign off migration</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">common.approval</tspan></text>
+<rect x="16" y="188" width="90" height="24" rx="12" fill="#ffedb5"/><text x="29" y="205" class="tag">Approval</text>
+</g>
+<g class="step" id="signOff" data-step-ref="signOff" data-required="true" data-scope="workload" data-kind="action" transform="translate(358 1011)">
+<rect class="card" width="284" height="238" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">11</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Update VM Redeploy migration status"><tspan x="58" dy="0">Update VM Redeploy</tspan><tspan x="58" dy="21">migration status</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Required</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">signOff</tspan></text>
+</g>
+<g class="step" id="cleanup" data-step-ref="cleanup" data-required="false" data-scope="workload" data-kind="action" transform="translate(676 1011)">
+<rect class="card" width="284" height="238" rx="8" fill="#ffffff" stroke="#cbd6db" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="16" y="22" width="28" height="28" rx="6" fill="#e7f4f4"/>
+<text x="30" y="41" font-size="13" font-weight="700" text-anchor="middle">12</text>
+<text x="58" y="42" font-size="15" font-weight="600" data-name="Clean up staging resources"><tspan x="58" dy="0">Clean up staging resources</tspan></text>
+<rect x="16" y="92" width="82" height="26" rx="13" fill="#edf1f3"/><text x="29" y="110" class="tag">Optional</text>
+<rect x="106" y="92" width="145.60000000000002" height="26" rx="13" fill="#e7f4f4"/><text x="119" y="110" class="tag scope-text">Scope: per workload</text>
+<text x="16" y="145" class="reference-label">STEP REFERENCE</text>
+<text x="16" y="168" class="reference"><tspan x="16" dy="0">cleanup</tspan></text>
+<text x="16" y="188" class="condition"><tspan x="16" dy="0">When included before execution</tspan></text>
+</g>
+</svg>

@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 10/01/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a researcher or scientist, I want to create agents in Microsoft Discovery so that I can automate scientific research tasks and multistep workflows.
 ---
@@ -43,7 +43,7 @@ A *prompt agent* is a declaratively defined agent that combines model configurat
 1. Under **Model**, select your workspace-level model deployment.
 
    > [!NOTE]
-   > The following parameters are currently unsupported with reasoning models: `temperature`, `top_p`. See [Azure OpenAI reasoning models](/azure/foundry/openai/how-to/reasoning#not-supported) to learn more.
+   > The following parameters are currently unsupported with reasoning models: `temperature`, `top_p`. See [Azure OpenAI reasoning models](/azure/foundry/openai/how-to/reasoning#unsupported-parameters) to learn more.
 
 1. Enter the agent instructions. Instructions are natural language prompts that define the agent's behavior, persona, and reasoning approach.
 
@@ -89,7 +89,7 @@ The Discovery app is a local experience built on GitHub Copilot. In the Discover
 
 ### Prerequisites for the Discovery app
 
-- You need to have [GitHub Copilot](https://docs.github.com/copilot) installed and configured.
+- An installed [Microsoft Discovery app](https://github.com/microsoft/discovery/blob/main/docs/discovery-app/install.md). The installer is self-contained; sign in with a GitHub account that has an active GitHub Copilot subscription.
 - You need to be familiar with [GitHub Copilot extensibility](https://docs.github.com/copilot).
 
 ### Create a custom agent with Copilot skills

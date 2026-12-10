@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: quickstart
-ms.date: 11/23/2026
+ms.date: 12/04/2026
 ms.custom:
   - template-quickstart
   - subject-armqs
@@ -102,20 +102,12 @@ Before proceeding with the deployment of Microsoft Discovery infrastructure comp
 > [!TIP]
 > Instead of assigning the roles listed below one-by-one through the Azure portal, you can assign the full **Platform Administrator** persona role set in a single, idempotent command using the open-source `Set-DiscoveryRoleAssignments.ps1` PowerShell script. See [Assign Microsoft Discovery persona roles with a PowerShell script](how-to-assign-persona-roles.md). This is the recommended path for onboarding multiple users.
 
-Assign the following built-in roles to users at the desired scope (subscription or resource group):
+Assign the following platform administrator roles at their documented scopes:
 
-- Microsoft Discovery Platform Administrator (Preview)
-- Managed Identity Contributor
-- Managed Identity Operator
-- Storage Account Contributor
-- Storage Blob Data Contributor
-- Network Contributor
-- ACRPush
-- Foundry User
-- Microsoft Discovery Bookshelf Index Data Reader - Preview
+[!INCLUDE [Platform administrator roles](includes/platform-administrator-roles.md)]
 
 > [!NOTE]
-> If you're assigning all roles at the subscription level, you can skip this note. If you're assigning roles at the resource group level, skip the **Foundry User** role for now. Continue with the next steps and revisit this role assignment after the workspace resource is created. This role must be assigned to each Platform Admin or Scientist user at the workspace managed resource group level.
+> If **Foundry Owner** is already inherited from an approved subscription assignment, don't duplicate it. Otherwise, assign it to administrators at the workspace managed resource group after you create the workspace. Scientists need **Foundry User**, not the administrator role bundle. Keep **Reader** at subscription scope.
 
 **Steps to assign roles:**
 
@@ -302,21 +294,23 @@ A workspace is a collaborative environment where teams manage large-scale scient
 1. Once validation is successful, select **Create**.
    :::image type="content" source="media/quickstart-infrastructure-portal/create-workspace-overview.jpg" alt-text="Screenshot of the Microsoft Discovery Workspace overview page after creation." lightbox="media/quickstart-infrastructure-portal/create-workspace-overview.jpg":::
 
-### 5. Assign Foundry User role on the managed resource group
+<a id="5-assign-foundry-user-role-on-the-managed-resource-group"></a>
 
-When a workspace is created, a managed resource group is automatically provisioned alongside it. To allow users to modify agents and workflows within a project directly in Foundry portal for advanced settings, you must assign them the **Foundry User** role on this managed resource group.
+### 5. Assign Foundry roles on the managed resource group
+
+When you create a workspace, you automatically get a managed resource group. To give users access to advanced agent and workflow settings in the Foundry portal, assign **Foundry Owner** to platform administrators and **Foundry User** to scientists on this managed resource group, unless they already inherit the required role from an approved subscription assignment.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 1. Go to the workspace you created in [step 4](#4-create-a-workspace) and find the **Managed Resource Group** name on the workspace overview page.
 1. Navigate to that managed resource group.
 1. In the left-hand menu, select **Access control (IAM)**.
 1. Select **Add**, then select **Add role assignment**.
-1. On the **Add role assignment** pane, search for **Foundry User** and select it, then select **Next**.
+1. On the **Add role assignment** pane, search for **Foundry Owner** for administrators or **Foundry User** for scientists and select it, and then select **Next**.
 1. On the **Members** tab, ensure **Assign access to** is set to **User, group, or service principal**.
-1. Select **+ Select members**, choose the users who need to modify agents and workflows, then select **Select**.
+1. Select **+ Select members**, choose the users for the selected persona role, and then select **Select**.
 1. Select **Review + assign**, verify the information, and select **Review + assign**.
 
-Repeat this process for all users who require access to agents and workflows in the workspace. Any changes made in Foundry portal directly are reflected in Discovery agent configuration automatically.
+Repeat this process for each persona's users who need this access. Any changes you make in the Foundry portal are automatically reflected in the Discovery agent configuration.
 
 ### 6. Create Chat Model Deployment
 
@@ -501,3 +495,4 @@ After you set up your infrastructure and create your project, use the following 
 
 - [Get started with agents and shared sessions in Microsoft Discovery Studio](quickstart-agents-studio.md)
 - Review the [Microsoft Discovery FAQ](faq.yml) for common deployment, networking, security, quota, and cleanup questions.
+- (Optional) For a community-supported Terraform example that uses AzureRM for platform resources and AzAPI for Discovery resources, see the [Terraform deployment utility](https://github.com/microsoft/discovery/tree/main/utilities/terraform).

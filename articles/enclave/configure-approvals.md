@@ -61,7 +61,7 @@ For example, a resource type might require at least two approvals and require on
 :::image type="content" source="./media/mermaid-community-approvals.png" alt-text="Diagram showing how the community approvals settings affect the creation of enclaves, updates to community endpoints, and changing community maintenance mode." border="True" lightbox="./media/mermaid-community-approvals.png":::
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the above diagram. Use this definition to edit and regenerate the preceding image.
 
 ```mermaid
 ---
@@ -115,7 +115,7 @@ The approvals settings at the community level are the only approvals settings th
 :::image type="content" source="./media/mermaid-enclave-approvals.png" alt-text="Diagram showing how the community and enclave approvals settings effect enclave connection creation or updates, enclave connection update, or changes to maintenance mode." border="True" lightbox="./media/mermaid-enclave-approvals.png":::
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the above diagram. Use this definition to edit and regenerate the image.
 
 ```mermaid
 ---

@@ -5,7 +5,7 @@ author: yousefi
 ms.author: yousefi
 ms.service: azure
 ms.topic: troubleshooting-general
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 
 #customer intent: As a Discovery platform administrator or developer, I want to troubleshoot common Microsoft Discovery problems so that I can restore a working deployment and run investigations.
 
@@ -72,8 +72,8 @@ Deployment reaches an operation that needs a data-plane, network-perimeter, stor
 
 ### Solution: Assign the full role set to the deploying identity
 
-1. Assign the platform administrator persona roles to the identity that runs the deployment. Include the network security perimeter, storage data-plane, and Foundry roles required for the resources in your deployment.
-1. Preview the assignments with the `Set-DiscoveryRoleAssignments.ps1` script and its `-WhatIf` parameter, and then run the script without `-WhatIf`. See [Assign persona roles with a PowerShell script](how-to-assign-persona-roles.md).
+1. Assign or activate the platform administrator persona roles for the identity that runs the deployment. Verify the full role set, including the network security perimeter, storage data-plane, and Foundry roles required for the resources in your deployment.
+1. If permanent assignments are approved, preview them with the `Set-DiscoveryRoleAssignments.ps1` script and its `-WhatIf` parameter, and then run the script without `-WhatIf`. See [Assign persona roles with a PowerShell script](how-to-assign-persona-roles.md). For `customer-jit-managed`, use [Stage 2's eligibility and activation workflow](how-to-prepare-landing-zone.md#activate-and-verify-access) instead of creating permanent persona assignments.
 1. Wait several minutes for role and network-perimeter propagation.
 1. Rerun the deployment. See [Role assignments for Microsoft Discovery](concept-role-assignments.md).
 
@@ -113,9 +113,9 @@ Some Discovery resources can't be updated after they enter a terminal `Failed` s
 ### Solution: Delete and recreate the failed resource
 
 1. Confirm from the operation history that the resource is in a terminal `Failed` state and can't be retried.
+1. Before deleting a workspace, inspect its supercomputer associations. If you need to free a bound supercomputer and the workspace state permits it, remove the association from within the workspace instead of deleting the supercomputer. If a required association change is blocked, contact Microsoft Support. See [Manage Microsoft Discovery workspaces](how-to-manage-workspaces.md) and [Delete Microsoft Discovery resources](how-to-delete-discovery-resources.md).
 1. Delete only the failed resource. For a workspace, leave the resource group, storage, and supercomputer in place.
 1. Recreate the resource with a new name and the correct prerequisites.
-1. To free a supercomputer that's bound to a stuck workspace, remove the supercomputer association from within the workspace instead of deleting the supercomputer. See [Manage Microsoft Discovery workspaces](how-to-manage-workspaces.md) and [Delete Microsoft Discovery resources](how-to-delete-discovery-resources.md).
 
 ## Supercomputer creation fails with a webhook timeout
 
@@ -191,12 +191,14 @@ If node pool deletion returns `InternalServerError` with the target `internalMet
 
 ## Tool runs fail because resources aren't allowlisted
 
-A storage account or supercomputer exists but isn't associated with the workspace, so tool runs that reference it are rejected with a "Resources not allowed" error.
+A tool run returns a "Resources not allowed" error. Check the configured compute and storage references before assigning a cause.
 
-### Solution: Allowlist the storage account and supercomputer in the workspace
+### Solution: Verify workspace compute and project storage references
 
-1. Associate (allowlist) the storage account and the supercomputer in the workspace.
-1. Rerun the tool. See [Manage Microsoft Discovery workspaces](how-to-manage-workspaces.md).
+1. Verify that the workspace's `supercomputerIds` references the intended supercomputer. See [Manage Microsoft Discovery workspaces](how-to-manage-workspaces.md).
+1. Verify that the project's `storageContainerIds` references the intended Discovery storage containers and that each container's `storageStore` identifies the expected backing storage account. See [Configure project storage](how-to-configure-project-storage.md).
+1. Use storage already configured for the project, or create a project with an approved storage configuration. With API version `2026-06-01`, `storageContainerIds` is set at project creation, not through an in-place update.
+1. If these documented references are correct and the error persists, collect the request, API version, timestamp, and error response for [Microsoft Support](/azure/azure-portal/supportability/how-to-create-azure-support-request).
 
 ## Workspace creation fails because of insufficient quota
 
@@ -316,6 +318,14 @@ Indexing can fail on a very large single document or from a transient database t
 1. Split very large PDFs, and confirm document sizes against the current ingest limits.
 1. Confirm sufficient embedding and retrieval model quota in the region.
 1. Ensure you're on a platform release with ingest improvements, and then retry.
+
+### Solution: Check the indexing network path
+
+If indexing logs identify a network denial or a DNS or connection failure:
+
+1. Identify the failing endpoint and operation in the [indexing logs](how-to-query-bookshelf-indexing-logs.md).
+1. Verify DNS resolution and the approved connectivity path from the indexing workload's network. Follow [How Discovery resources access managed and customer data](how-to-deploy-network-hardened-stack.md#how-discovery-resources-access-managed-and-customer-data) and the [private endpoint connectivity checks](/troubleshoot/azure/private-link/troubleshoot-private-endpoint-connectivity-problems). A client private endpoint alone doesn't establish backend connectivity.
+1. If the failure involves service-managed configuration, collect the logs and contact [Microsoft Support](/azure/azure-portal/supportability/how-to-create-azure-support-request). Don't modify backing resources in the managed resource group.
 
 ## Project or agent creation fails with a 500 error
 

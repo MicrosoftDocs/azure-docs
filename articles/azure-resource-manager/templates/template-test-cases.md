@@ -3,7 +3,7 @@ title: Template test cases for test toolkit
 description: Describes the template tests that are run by the Azure Resource Manager template test toolkit.
 ms.topic: concept-article
 ms.custom: devx-track-arm-template
-ms.date: 06/26/2026
+ms.date: 12/02/2026
 ---
 
 # Test cases for ARM templates
@@ -807,7 +807,7 @@ The following example **passes**.
 
 Test name: **Deployment Resources Must Not Be Debug**
 
-When you define a [nested or linked template](linked-templates.md) with the `Microsoft.Resources/deployments` resource type, you can enable [debugging](/azure/templates/microsoft.resources/deployments#debugsetting-object). Debugging is used when you need to test a template but can expose sensitive information. Before the template is used in production, turn off debugging. You can remove the `debugSetting` object or change the `detailLevel` property to `none`.
+When you define a [nested or linked template](linked-templates.md) with the `Microsoft.Resources/deployments` resource type, you can enable [debugging](/azure/templates/microsoft.resources/deployments#debugsetting-object). Debugging stores request and response content, which can include secrets, in deployment history. Only enable it in non-production environments while you troubleshoot, and never deploy a template with debugging enabled to production. To turn it off, remove the `debugSetting` object or change the `detailLevel` property to `none`. For more information, see [Enable debug logging](../troubleshooting/enable-debug-logging.md).
 
 The following example **fails**.
 
@@ -917,9 +917,9 @@ Don't apply the `ManagedIdentity` extension to a virtual machine. The extension 
 
 Test name: **Outputs Must Not Contain Secrets**
 
-Don't include any values in the `outputs` section that potentially exposes secrets. For example, secure parameters of type `secureString` or `secureObject`, or [list*](template-functions-resource.md#list) functions such as `listKeys`.
+Don't include sensitive values in ordinary outputs. Examples include secure parameters of type `secureString` or `secureObject`, or results of [list*](template-functions-resource.md#list) functions such as `listKeys`.
 
-The output from a template is stored in the deployment history, so a malicious user could find that information.
+Ordinary output values are stored in deployment history, so a user with deployment-read access could find that information. ARM also supports [secure output types](outputs.md#secure-outputs), which have different consumer and retrieval restrictions. Passing toolkit checks doesn't establish end-to-end secret safety; review the parameter sources and downstream consumers too.
 
 In Bicep, use [Linter rule - outputs should not contain secrets](../bicep/linter-rule-outputs-should-not-contain-secrets.md).
 
@@ -1068,7 +1068,7 @@ The following example **fails** because the API version is a preview version.
 }
 ```
 
-The following example **passes** because the API version less than two years old and isn't a preview version.
+The following example **passes** because the API version is less than two years old and isn't a preview version.
 
 ```json
 "outputs": {

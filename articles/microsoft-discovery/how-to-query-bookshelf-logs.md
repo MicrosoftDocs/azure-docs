@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 04/15/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a Discovery platform developer or administrator, I want to query bookshelf knowledgebase query logs so that I can trace query execution, investigate failures, and diagnose errors in the knowledgebase agent.
 ---
@@ -41,7 +41,7 @@ After opening the Logs interface in the bookshelf's MRG Log Analytics workspace:
 
 ```kql
 DiscoveryLogs_CL
-| take 100
+| top 100 by TimeGenerated desc
 ```
 
 ### Filter by time range

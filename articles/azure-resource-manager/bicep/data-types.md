@@ -2,7 +2,7 @@
 title: Data types in Bicep
 description: This article describes the data types that are available in Bicep.
 ms.topic: reference
-ms.date: 08/10/2026
+ms.date: 12/02/2026
 ms.custom: devx-track-bicep
 ---
 
@@ -498,7 +498,7 @@ output optionalValue int? = null
 
 Secure strings use the same format as string, and secure objects use the same format as object. With Bicep, you add the `@secure()` [decorator](./parameters.md#use-decorators) to a string or object.
 
-When you set a parameter (or an output) to a secure string or secure object, the value of the parameter (or the output) isn't saved to the deployment history or logged. Redaction isn't guaranteed for transformed or derived variants of that value. When using the `--debug` flag during deployment, secure values are logged in clear text. If you set that secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets. For the full redaction guidance, see [Secure parameters](./parameters.md#secure-parameters).
+When you set a parameter or an output to a secure string or secure object, ARM doesn't save its value to deployment history or display it in the Azure portal, Azure CLI, or Azure PowerShell. This protection generally prevents exposure of the value. The main exceptions are server-side [debug logging](../troubleshooting/enable-debug-logging.md) and client-side debug flags such as `--debug`, which can expose secure values in plain text, and scripts or other consumers that disclose a value they receive. Redaction isn't guaranteed for transformed or derived variants of that value. If you set that secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets. For the full redaction guidance, see [Secure parameters](./parameters.md#secure-parameters).
 
 The following example shows two secure parameters:
 
