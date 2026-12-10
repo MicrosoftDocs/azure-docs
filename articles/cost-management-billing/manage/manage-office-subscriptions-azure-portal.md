@@ -32,7 +32,7 @@ The following roles provide Azure resource management or Commerce product subscr
 | Authorization path | Roles that enable management | Documentation |
 | --- | --- | --- |
 | Azure Resource Manager (ARM) | **Owner** or **Contributor**, or another role that grants the required resource management permissions at a scope that includes the product resource. | [Azure built-in roles: Owner and Contributor](/azure/role-based-access-control/built-in-roles/privileged) |
-| Commerce billing | A role that permits management of the product subscription, such as **Billing account owner** or **Billing account contributor** on the associated billing account. | [Billing roles for Microsoft Customer Agreements](understand-mca-roles#manage-products-for-billing-account.md) |
+| Commerce billing | A role that permits management of the product subscription, such as **Billing account owner** or **Billing account contributor** on the associated billing account. | [Billing roles for Microsoft Customer Agreements](understand-mca-roles.md#manage-products-for-billing-account) |
 
 Azure resource roles and Commerce billing roles are separate role systems. These permissions apply to managing the product subscription; they don't imply permission to assign user licenses or administer the product's services.
 
