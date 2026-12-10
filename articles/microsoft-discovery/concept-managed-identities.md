@@ -163,7 +163,7 @@ For guidance on choosing between shared and separate identities, see [Managed id
 ## Limitations
 
 - For a same-region deployment, create the UAMI in the selected region. For a cross-region deployment, place customer-managed identities with the supporting workload resources as described in [Cross-region resource placement](how-to-deploy-across-regions.md#understand-resource-placement).
-- The workspace identity and supercomputer cluster identity can't be changed after resource creation. You must delete and re-create the resource. For API version `2026-06-01`, the supercomputer's kubelet identity is also create-only; `PATCH` supports workload identity updates, not a kubelet binding change.
+- You can't change the workspace identity and supercomputer cluster identity after resource creation. You must delete and re-create the resource. For API version `2026-06-01`, the supercomputer's kubelet identity is also create-only; `PATCH` supports workload identity updates, not a kubelet binding change.
 - Role assignment propagation can take up to 10 minutes. Create role assignments before you create Discovery resources.
 - Discovery requires the Managed Identity Operator role on your UAMI. If this role assignment fails during resource creation (for example, because of Azure Policy restrictions), the workspace provisioning fails.
 
