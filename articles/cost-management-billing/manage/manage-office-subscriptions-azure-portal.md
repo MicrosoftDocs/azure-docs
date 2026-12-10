@@ -7,7 +7,7 @@ ms.author: mijeffer
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 ai-usage: ai-assisted
 ---
 
@@ -69,6 +69,9 @@ For supported term-based products purchased using a cloud subscription, the prod
 Managing a Microsoft 365 product resource isn't the same as canceling its containing cloud subscription. Don't cancel a cloud subscription as a substitute for managing an individual product.
 
 For more information, see [What is a cloud subscription?](cloud-subscription.md) It includes frequently asked questions about access, management, and cancellation.
+
+> [!NOTE]
+> If you need support for your term based product subscriptions use the Support Assistant in the [**Microsoft 365 admin center**]({)https://admin.cloud.microsoft/#/support/requests) to ask for help. 
 
 ## Open your product subscription
 
