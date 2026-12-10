@@ -571,9 +571,7 @@ Console.Write(result.Contents);
 
 The [@azure/bicep-rpc-client](https://www.npmjs.com/package/@azure/bicep-rpc-client) npm package provides a typed client for the Bicep JSON-RPC interface in Node.js. It can download the Bicep CLI and manage the JSON-RPC connection, so you don't need to install the CLI separately or handle message framing.
 
-### Install the package
-
-You need Node.js version 20 or later. In your TypeScript project, install the package:
+You need Node.js version 20 or later. Install the package:
 
 ```bash
 npm install @azure/bicep-rpc-client
@@ -608,24 +606,5 @@ async function main() {
   }
 }
 ```
-
-`Bicep.install(basePath, version?)` downloads the CLI to an existing directory and returns the executable path. If you omit the version, it downloads the latest release. To use an existing installation instead, pass its executable path directly to `Bicep.initialize()`.
-
-Reuse the initialized client for multiple requests. Always call `dispose()` when you're finished, including when a request fails, to close the connection and avoid leaving the CLI process running.
-
-### Available operations
-
-The client provides the following asynchronous methods. Request and result properties correspond to the [methods](#methods) described earlier in this article, except that `version()` returns the version string directly.
-
-| Client method | JSON-RPC method |
-|---------------|-----------------|
-| `version()` | [bicep/version](#bicepversion) |
-| `compile(request)` | [bicep/compile](#bicepcompile) |
-| `compileParams(request)` | [bicep/compileParams](#bicepcompileparams) |
-| `getMetadata(request)` | [bicep/getMetadata](#bicepgetmetadata) |
-| `getDeploymentGraph(request)` | [bicep/getDeploymentGraph](#bicepgetdeploymentgraph) |
-| `getFileReferences(request)` | [bicep/getFileReferences](#bicepgetfilereferences) |
-| `getSnapshot(request)` | [bicep/getSnapshot](#bicepgetsnapshot) |
-| `format(request)` | [bicep/format](#bicepformat) |
 
 For more examples, see the [TypeScript client README](https://github.com/Azure/bicep-deploy/tree/main/packages/bicep-rpc-client#readme).
