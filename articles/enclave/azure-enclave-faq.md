@@ -83,7 +83,7 @@ Azure Enclave includes roles to help you manage your environments with least pri
 
 ### Why is a workload resource group linked to a workload resource?
 
-A workload provides the Azure Enclave control-plane link between your enclave and one or more workload resource groups. The link lets Azure Enclave apply and manage the workload-level guardrails at each linked resource-group scope while you continue to deploy and operate your own Azure resources inside those resource groups.
+A workload provides the Azure Enclave link between your enclave and one or more workload resource groups. The link lets Azure Enclave apply and manage the workload-level guardrails at each linked resource-group scope while you continue to deploy and operate your own Azure resources inside those resource groups.
 
 For more information, see [What is a workload?](./what-workload.md#architecture-of-a-workload) and [Azure Enclave resource groups](./azure-enclave-resource-groups.md).
 
@@ -102,7 +102,6 @@ For more information, see [Policy compliance exemptions](./policy-compliance-exe
 ### Why use a dedicated hub?
 
 Use a dedicated hub when you need either a predictable internet egress SNAT IP for a group of enclaves or higher VNet-to-VNet throughput than pooled capacity provides. A dedicated hub has a specific Azure Firewall public IP, so enclaves that use that hub share the same SNAT public IP for internet egress.
-
 
 ### How do I create a resource that isn't in the Azure service allow list?
 
