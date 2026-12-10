@@ -437,7 +437,7 @@ New-AzRoleAssignment -ObjectId $userId -RoleDefinitionName "Automation Job Opera
 New-AzRoleAssignment -ObjectId $userId -RoleDefinitionName "Automation Runbook Operator" -Scope $rb.ResourceId
 ```
 
-After the has script runs, let the user sign in to the Azure portal and select **All Resources**. In the list, the user can see only the runbooks they were assigned as an Automation Runbook Operator however, the user can still start any published runbook in the Automation account.
+After the script runs, let the user sign in to the Azure portal and select **All Resources**. In the list, the user can see only the runbooks they were assigned as an Automation Runbook Operator however, the user can still start any published runbook in the Automation account.
 
 ![Runbook Azure RBAC in the portal](./media/automation-role-based-access-control/runbook-rbac.png)
 
