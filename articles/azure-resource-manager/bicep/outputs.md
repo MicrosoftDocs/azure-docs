@@ -3,7 +3,7 @@ title: Outputs in Bicep
 description: Learn how to define output values in Bicep.
 ms.topic: article
 ms.custom: devx-track-bicep
-ms.date: 12/22/2025
+ms.date: 12/09/2026
 ---
 
 # Outputs in Bicep
@@ -68,7 +68,7 @@ Decorators are written in the format `@expression` and are placed above output d
 | [minLength](#length-constraints) | array, string | int | This provides the minimum length for string and array outputs, and the value is inclusive. |
 | [minValue](#integer-constraints) | int | int | This provides the minimum value for the integer output, and the value is inclusive. |
 | [sealed](#sealed) | object | none | Elevate [BCP089](./diagnostics/bcp089.md) from a warning to an error when a property name of a use-define data type is likely a typo. For more information, see [Elevate error level](./user-defined-data-types.md#elevate-error-level). |
-| [secure](#secure-outputs) | string, object | none | Marks the output as secure. The value for a secure output isn't saved to the deployment history and isn't logged. For more information, see [Secure strings and objects](data-types.md#secure-strings-and-objects). |
+| [secure](#secure-outputs) | string, object | none | Marks the output as secure. ARM doesn't save the value to deployment history. Consumers must still protect the value. |
 
 Decorators are in the [`sys` namespace](bicep-functions.md#namespaces-for-functions). If you need to differentiate a decorator from another item with the same name, preface the decorator with `sys`. For example, if your Bicep file includes a parameter named `description`, you must add the `sys` namespace when using the **description** decorator.
 
@@ -153,17 +153,64 @@ See [Elevate error level](./user-defined-data-types.md#elevate-error-level).
 
 ### Secure outputs
 
-With Bicep version 0.35.1 and later, you can mark string or object outputs as secure. When an output is decorated with `@secure()`, Azure Resource Manager treats the output value as sensitive, preventing it from being logged or displayed in deployment history, Azure portal, or command-line outputs.
+By using Bicep version 0.35.1 and later, you can mark string or object outputs as secure. Azure Resource Manager doesn't save a secure output's value to deployment history or return it through the ordinary deployment-output retrieval commands. A parent Bicep file can consume a child module's secure output during deployment.
+
+The following complete example can be saved as `secrets.bicep`. It demonstrates secure string and object outputs without hardcoding a secret:
 
 ```bicep
 @secure()
-output demoPassword string
+param secretValue string
 
 @secure()
-output demoSecretObject object
+output demoPassword string = secretValue
+
+@secure()
+output demoSecretObject object = {
+  value: secretValue
+}
 ```
 
 The `@secure()` decorator is valid only for outputs of type string or object, as these align with the [secureString](../templates/syntax.md#outputs) and [secureObject](../templates/syntax.md#outputs) types in ARM templates. To pass arrays or numbers securely, wrap them in a secureObject or serialize them as a secureString.
+
+#### Supported consumers and retrieval
+
+A parent Bicep file can read a secure output only through a direct module reference, such as `producer.outputs.demoPassword` or, for a module collection, `producer[0].outputs.demoPassword`. Bicep compiles these references to `listOutputsWithSecureValues`. Indirect access through a module variable or a lambda, such as `map(producer, p => p.outputs.demoPassword)`, isn't supported and produces error [BCP426](./bicep-core-diagnostics.md#BCP426). If the parent re-exports the value, mark that output with `@secure()` too.
+
+Deployment history, the Azure portal, and commands such as `az deployment group show` and `Get-AzResourceGroupDeployment` don't return secure output values. Pipeline tasks that capture deployment outputs don't receive them either. If a separate job, stage, or deployment needs the secret, store it in Key Vault instead.
+
+Secure module outputs require Bicep 0.35.1 or later. The compiled template uses `languageVersion` 2.0 and deployments API version `2025-04-01` or later. For other version requirements, see [Bicep feature availability](./feature-availability.md#feature-matrix).
+
+For example, save the following as `main.bicep` alongside `secrets.bicep`. It passes the secure module output to a Key Vault secret resource rather than printing it or returning an ordinary output:
+
+```bicep
+@secure()
+param secretValue string
+
+param vaultName string
+
+module producer './secrets.bicep' = {
+  name: 'produceSecret'
+  params: {
+    secretValue: secretValue
+  }
+}
+
+resource vault 'Microsoft.KeyVault/vaults@2025-05-01' existing = {
+  name: vaultName
+}
+
+resource storedSecret 'Microsoft.KeyVault/vaults/secrets@2025-05-01' = {
+  parent: vault
+  name: 'ExampleSecret'
+  properties: {
+    value: producer.outputs.demoPassword
+  }
+}
+```
+
+This example requires permission to deploy the module and write the Key Vault secret resource. It writes a secret resource rather than using `getSecret()`, so the [Key Vault parameter permissions](key-vault-parameter.md#understand-the-permission-boundaries) don't apply.
+
+Secure outputs protect the value only up to the consumer. Don't log it, place it in an ordinary output or resource property, or publish it in build artifacts. For sharing across independent deployments or applications, see [Use Bicep to manage secrets](scenarios-secrets.md).
 
 ## Conditional output
 
@@ -268,7 +315,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2025-01-01' = {
 
 ## Get output values
 
-When the deployment succeeds, the results of the deployment automatically show the output values.
+When the deployment succeeds, the results of the deployment automatically show non-secure output values. Secure output values aren't available through the following commands; see [Supported consumers and retrieval](#supported-consumers-and-retrieval).
 
 You can use the Azure CLI or Azure PowerShell script to get output values from the deployment history.
 

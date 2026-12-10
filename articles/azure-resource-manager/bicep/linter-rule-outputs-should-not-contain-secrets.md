@@ -3,7 +3,7 @@ title: Linter rule - outputs should not contain secrets
 description: Linter rule - outputs should not contain secrets
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 10/30/2025
+ms.date: 12/01/2026
 ---
 
 # Linter rule - outputs should not contain secrets
@@ -18,9 +18,9 @@ Use the following value in the [Bicep configuration file](bicep-config-linter.md
 
 ## Solution
 
-Don't include any values in an output that could potentially expose secrets. For example, secure parameters of type secureString or secureObject, or [`list*`](./bicep-functions-resource.md#list) functions such as listKeys.
+Don't include sensitive values in an ordinary output. Examples include secure parameters of type secureString or secureObject, or results of [`list*`](./bicep-functions-resource.md#list) functions such as listKeys.
 ​
-The output from a template is stored in the deployment history, so a user with read-only permissions could gain access to information otherwise not available with read-only permission.
+Ordinary output values are stored in deployment history, so a user with deployment-read permissions could gain access to information otherwise not available with read-only permission. With Bicep 0.35.1 or later, use `@secure()` on a string or object output when a parent module must consume a secret during deployment. See [Secure outputs](outputs.md#secure-outputs) for supported consumers and retrieval restrictions. Passing this rule doesn't prevent a downstream consumer from logging or otherwise disclosing the value.
 ​
 The following example fails because it includes a secure parameter in an output value.
 
@@ -50,18 +50,26 @@ The following example fails because the output name contains 'password', indicat
 output accountPassword string = '...'
 ```
 
-To fix it, you need to remove the secret data from the output. The recommended practice is to output the resourceId of the resource containing the secret and retrieve the secret when the resource needing the information is created or updated. Secrets may also be stored in KeyVault for more complex deployment scenarios.
+To fix it, remove the secret data from the ordinary output. You can output the resource ID and retrieve the secret when the resource needing it is created or updated, or use Key Vault for durable sharing. When a parent module needs the value during deployment, you can instead explicitly mark the output as secure:
 
-The following example shows a secure pattern for retrieving a storageAccount key from a module.
+```bicep
+@secure()
+param secureParam string
+
+@secure()
+output result string = secureParam
+```
+
+The following module-output fragment returns only the storage account ID, where `stg` is the storage account's symbolic name:
 
 ```bicep
 output storageId string = stg.id
 ```
 
-Which can be used in a subsequent deployment as shown in the following example
+The following resource-property fragment shows how a parent can use that ID to retrieve a key without returning the key as an ordinary output:
 
 ```bicep
-someProperty: listKeys(myStorageModule.outputs.storageId.value, '2021-09-01').keys[0].value
+someProperty: listKeys(myStorageModule.outputs.storageId, '2021-09-01').keys[0].value
 ```
 
 ## Silencing false positives
