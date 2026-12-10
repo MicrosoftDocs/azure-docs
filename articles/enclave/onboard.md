@@ -6,7 +6,7 @@ ms.author: aserfass
 ai-usage: ai-assisted
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 09/15/2026
+ms.date: 12/03/2026
 ---
 
 # Get started with Azure Enclave
@@ -34,19 +34,21 @@ PowerShell is the fastest way to register the resource providers required by Azu
 
    ```powershell
    # Register the Azure Enclave resource providers
-   
+    
    $resourceProviders = @(
       "Microsoft.Mission",
       "Microsoft.Network",
       "Microsoft.Storage",
+      "Microsoft.Authorization",
       "Microsoft.KeyVault",
       "Microsoft.OperationalInsights",
       "Microsoft.Insights",
-      "Microsoft.ManagedIdentity"
+      "Microsoft.ManagedIdentity",
+      "Microsoft.Resources"
    )
-   
+    
    $resourceProviders | foreach {Register-AzResourceProvider -ProviderNamespace $_ -Verbose}
-   
+    
    ```
 
 ### Conditional resource providers
@@ -71,6 +73,74 @@ $conditionalResourceProviders = @(
 )
 
 $conditionalResourceProviders | ForEach-Object {
+   Register-AzResourceProvider -ProviderNamespace $_ -Verbose
+}
+```
+
+### Optional resource providers for mission platform templates
+
+If you plan to use the broader [service catalog](./what-service-catalog.md) templates, register this optional superset:
+
+- `Microsoft.Automation`
+- `Microsoft.Cache`
+- `Microsoft.CognitiveServices`
+- `Microsoft.Compute`
+- `Microsoft.ContainerInstance`
+- `Microsoft.ContainerRegistry`
+- `Microsoft.ContainerService`
+- `Microsoft.DataFactory`
+- `Microsoft.DBforPostgreSQL`
+- `Microsoft.DesktopVirtualization`
+- `Microsoft.DocumentDB`
+- `Microsoft.EventGrid`
+- `Microsoft.EventHub`
+- `Microsoft.Kusto`
+- `Microsoft.MachineLearningServices`
+- `Microsoft.NetApp`
+- `Microsoft.OperationsManagement`
+- `Microsoft.RecoveryServices`
+- `Microsoft.Search`
+- `Microsoft.Security`
+- `Microsoft.SecurityInsights`
+- `Microsoft.ServiceBus`
+- `Microsoft.Sql`
+- `Microsoft.SqlVirtualMachine`
+- `Microsoft.Synapse`
+- `Microsoft.Web`
+
+For example:
+
+```powershell
+$optionalTemplateResourceProviders = @(
+   "Microsoft.Automation",
+   "Microsoft.Cache",
+   "Microsoft.CognitiveServices",
+   "Microsoft.Compute",
+   "Microsoft.ContainerInstance",
+   "Microsoft.ContainerRegistry",
+   "Microsoft.ContainerService",
+   "Microsoft.DataFactory",
+   "Microsoft.DBforPostgreSQL",
+   "Microsoft.DesktopVirtualization",
+   "Microsoft.DocumentDB",
+   "Microsoft.EventGrid",
+   "Microsoft.EventHub",
+   "Microsoft.Kusto",
+   "Microsoft.MachineLearningServices",
+   "Microsoft.NetApp",
+   "Microsoft.OperationsManagement",
+   "Microsoft.RecoveryServices",
+   "Microsoft.Search",
+   "Microsoft.Security",
+   "Microsoft.SecurityInsights",
+   "Microsoft.ServiceBus",
+   "Microsoft.Sql",
+   "Microsoft.SqlVirtualMachine",
+   "Microsoft.Synapse",
+   "Microsoft.Web"
+)
+
+$optionalTemplateResourceProviders | ForEach-Object {
    Register-AzResourceProvider -ProviderNamespace $_ -Verbose
 }
 ```
@@ -105,6 +175,10 @@ $conditionalResourceProviders | ForEach-Object {
 1. Proceed to [Azure setup](./best-practices.md#azure-setup) or [next steps](#next-steps).
 
 For reference, you can also review the generic instructions for enabling a [preview feature](/azure/azure-resource-manager/management/preview-features).
+
+> [!NOTE]
+> 
+> After you complete resource provider onboarding, review [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave) for guidance about deployment considerations across cloud environments.
 
 ---
 

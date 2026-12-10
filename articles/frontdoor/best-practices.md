@@ -6,7 +6,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
-ms.date: 10/19/2026
+ms.date: 12/10/2026
 ---
 
 # Best practices for Azure Front Door
@@ -64,7 +64,7 @@ You can configure Azure Front Door to automatically redirect HTTP requests to us
 
 When Azure Front Door manages your TLS certificates, it reduces your operational costs and helps you avoid costly outages caused by forgetting to renew a certificate. Azure Front Door automatically issues and rotates the managed TLS certificates for most custom domains.
 
-For apex domains, automatic certificate rotation requires domain ownership revalidation. When the domain enters the **Pending revalidation** state, regenerate the DNS TXT token and update the TXT record. For more information, see [Azure Front Door managed TLS certificate rotation](apex-domain.md#azure-front-door-managed-tls-certificate-rotation). To learn how to configure HTTPS, see [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md).
+Azure Front Door Standard and Premium support automatic renewal of managed certificates for apex domains by using HTTP file-token validation when traffic reaches Front Door. If automatic validation doesn't complete, use DNS TXT revalidation. For more information, see [Azure Front Door managed TLS certificate rotation](apex-domain.md#azure-front-door-managed-tls-certificate-rotation). To learn how to configure HTTPS, see [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md).
 
 ### Use the latest version for customer-managed certificates
 
