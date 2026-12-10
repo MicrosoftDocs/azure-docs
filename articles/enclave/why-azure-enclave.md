@@ -6,7 +6,7 @@ ms.author: mitchellly
 ms.topic: overview
 ai-usage: ai-assisted
 ms.service: azure-enclave
-ms.date: 06/26/2026
+ms.date: 12/01/2026
 ---
 
 # Why use Azure Enclave?
@@ -59,6 +59,7 @@ Azure Enclave provides capabilities to help you quickly create and manage the se
 To learn more about Azure Enclave, see:
 
 - [What is Azure Enclave?](./what-azure-enclave.md)
+- [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave)
 - [Azure Enclave FAQ](./azure-enclave-faq.md)
 - [Get started with Azure Enclave](./onboard.md)
 - [Create a community](./create-community-portal.md)

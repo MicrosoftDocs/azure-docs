@@ -6,7 +6,7 @@ ms.author: aserfass
 ai-usage: ai-assisted
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 09/15/2026
+ms.date: 12/01/2026
 ---
 
 # Get started with Azure Enclave
@@ -105,6 +105,10 @@ $conditionalResourceProviders | ForEach-Object {
 1. Proceed to [Azure setup](./best-practices.md#azure-setup) or [next steps](#next-steps).
 
 For reference, you can also review the generic instructions for enabling a [preview feature](/azure/azure-resource-manager/management/preview-features).
+
+> [!NOTE]
+> 
+> After you complete resource provider onboarding, review [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave) for guidance about deployment considerations across cloud environments.
 
 ---
 
