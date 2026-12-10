@@ -7,7 +7,7 @@ author: kumarjai
 ms.assetid: d0a272a9-ed01-4f4c-a0b3-bd5e841bdd77
 ms.service: azure-cloud-services-classic
 ms.topic: concept-article
-ms.date: 10/14/2026
+ms.date: 12/10/2026
 ms.update-cycle: 3650-days
 ms.author: kumarjai
 ms.custom: compute-evergreen
@@ -19,6 +19,34 @@ ms.custom: compute-evergreen
 > As of March 31, 2025, cloud Services (extended support) is deprecated and will be fully retired on March 31, 2027. [Learn more](https://aka.ms/csesretirement) about this deprecation and [how to migrate](https://aka.ms/cses-retirement-march-2025).
 
 The following tables show the Microsoft Security Response Center (MSRC) updates applied to the Azure Guest OS. Search this article to determine if a particular update applies to your Guest OS. Updates always carry forward for the particular [family][family-explain] they were introduced in.
+
+## October 2026 Guest OS
+
+| Product Category | Parent KB Article | Vulnerability Description | Guest OS | Date First Introduced |
+| --- | --- | --- | --- | --- |
+| Rel 26-10 | [5134123] | Latest Cumulative Update (LCU), out-of-band | [5.123] | 26-Oct-26 |
+| Rel 26-10 | [5134124] | Latest Cumulative Update (LCU), out-of-band | [6.99] | 26-Oct-26 |
+| Rel 26-10 | [5134140] | Latest Cumulative Update (LCU), out-of-band | [7.69] | 26-Oct-26 |
+| Rel 26-10 | [5127684] | Cumulative Update for .NET Framework 4.8 | [5.123] | 13-Oct-26 |
+| Rel 26-10 | [5127666] | Cumulative Update for .NET Framework 3.5 and 4.7.2 | [6.99] | 13-Oct-26 |
+| Rel 26-10 | [5127687] | Cumulative Update for .NET Framework 3.5 and 4.8 | [7.69] | 13-Oct-26 |
+| Rel 26-10 | [5126649] | Servicing Stack Update (SSU) | [5.123] | 13-Oct-26 |
+| Rel 26-10 | [5126650] | Servicing Stack Update (SSU) | [6.99] | 13-Oct-26 |
+| Rel 26-10 | [5126654] | Servicing Stack Update (SSU) | [7.69] | 13-Oct-26 |
+
+[5134123]: https://support.microsoft.com/help/5134123
+[5134124]: https://support.microsoft.com/help/5134124
+[5134140]: https://support.microsoft.com/help/5134140
+[5127684]: https://support.microsoft.com/help/5127684
+[5127666]: https://support.microsoft.com/help/5127666
+[5127687]: https://support.microsoft.com/help/5127687
+[5126649]: https://support.microsoft.com/help/5126649
+[5126650]: https://support.microsoft.com/help/5134124
+[5126654]: https://support.microsoft.com/help/5134140
+
+[5.123]: ./cloud-services-guestos-update-matrix.md#family-5-releases
+[6.99]: ./cloud-services-guestos-update-matrix.md#family-6-releases
+[7.69]: ./cloud-services-guestos-update-matrix.md#family-7-releases
 
 ## September 2026 Guest OS
 
