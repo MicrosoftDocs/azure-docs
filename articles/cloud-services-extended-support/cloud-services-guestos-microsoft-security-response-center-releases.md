@@ -1602,7 +1602,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 |  Rel 23-05 |  5022525  |  .NET Framework 3.5 Security and Quality Rollup LKG  | [4.117] | Feb 14, 2023 |
 |  Rel 23-05 |  5022513  |  .NET Framework 4.6.2 Security and Quality Rollup LKG  | [4.117] | Feb 14, 2023 |
 |  Rel 23-05 |  5022574  |  .NET Framework 3.5 Security       and Quality Rollup LKG  | [3.125] | Feb 14, 2023 |
-|  Rel 23-05 |  [5022512]  |  .NET Framework 4.6.2 Security and Quality Rollup LKG  | [3.125] | Feb 14, 2023 |
+|  Rel 23-05 |  5022512  |  .NET Framework 4.6.2 Security and Quality Rollup LKG  | [3.125] | Feb 14, 2023 |
 |  Rel 23-05 |  [5022511]  |  . NET Framework 4.7.2 Cumulative Update LKG  | [6.57] | Feb 14, 2023 |
 |  Rel 23-05 |  [5022507]  |  .NET Framework 4.8 Security and Quality Rollup LKG  | [7.25] | Feb 14, 2023 |
 |  Rel 23-05 |  [5026413]  |  Monthly Rollup  | [2.137] | May 9, 2023 |
@@ -1622,7 +1622,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5026370]: https://support.microsoft.com/kb/5026370
 [5026362]: https://support.microsoft.com/kb/5026362
 [5022515]: https://support.microsoft.com/kb/5022515
-[5022512]: https://support.microsoft.com/kb/5022512
 [5022511]: https://support.microsoft.com/kb/5022511
 [5022507]: https://support.microsoft.com/kb/5022507
 [5026413]: https://support.microsoft.com/kb/5026413
@@ -1652,7 +1651,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 |  Rel 23-04 |  5022525  |  .NET Framework 3.5 Security and Quality Rollup LKG  | [4.116] | Feb 14, 2023 |
 |  Rel 23-04 |  5022513  |  .NET Framework 4.6.2 Security and Quality Rollup LKG  | [4.116] | Feb 14, 2023 |
 |  Rel 23-04 |  5022574  |  .NET Framework 3.5 Security       and Quality Rollup LKG  | [3.124] | Feb 14, 2023 |
-|  Rel 23-04 |  [5022512]  |  .NET Framework 4.6.2 Security and Quality Rollup LKG  | [3.124] | Feb 14, 2023 |
+|  Rel 23-04 |  5022512  |  .NET Framework 4.6.2 Security and Quality Rollup LKG  | [3.124] | Feb 14, 2023 |
 |  Rel 23-04 |  [5022511]  |  . NET Framework 4.7.2 Cumulative Update LKG  | [6.56] | Feb 14, 2023 |
 |  Rel 23-04 |  [5022507]  |  .NET Framework 4.8 Security and Quality Rollup LKG  | [7.24] | Feb 14, 2023 |
 |  Rel 23-04 |  [5025279]  |  Monthly Rollup  | [2.136] | Apr 11, 2023 |
@@ -1672,7 +1671,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5025230]: https://support.microsoft.com/kb/5025230
 [5025229]: https://support.microsoft.com/kb/5025229
 [5022515]: https://support.microsoft.com/kb/5022515
-[5022512]: https://support.microsoft.com/kb/5022512
 [5022511]: https://support.microsoft.com/kb/5022511
 [5022507]: https://support.microsoft.com/kb/5022507
 [5025279]: https://support.microsoft.com/kb/5025279
@@ -1703,7 +1701,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 |  Rel 23-03 |  5022574  |  .NET Framework 3.5 Security and Quality Rollup  | [4.115] | Feb 14, 2023 |
 |  Rel 23-03 |  5022513  |  .NET Framework 4.6.2 Security and Quality Rollup  | [4.115] | Feb 14, 2023 |
 |  Rel 23-03 |  5022574  |  .NET Framework 3.5 Security and Quality Rollup  | [3.122] | Feb 14, 2023 |
-|  Rel 23-03 |  [5022512]  |  .NET Framework 4.6.2 Security and Quality Rollup  | [3.122] | Feb 14, 2023 |
+|  Rel 23-03 |  5022512  |  .NET Framework 4.6.2 Security and Quality Rollup  | [3.122] | Feb 14, 2023 |
 |  Rel 23-03 |  [5022511]  |  . NET Framework 4.7.2 Cumulative Update  | [6.55] | Feb 14, 2023 |
 |  Rel 23-03 |  [5022507]  |  .NET Framework 4.8 Security and Quality Rollup  | [7.23] | Feb 14, 2023 |
 |  Rel 23-03 |  [5023769]  |  Monthly Rollup  | [2.135] | Mar 14, 2023 |
@@ -1723,7 +1721,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5023705]: https://support.microsoft.com/kb/5023705
 [5023702]: https://support.microsoft.com/kb/5023702
 [5022515]: https://support.microsoft.com/kb/5022515
-[5022512]: https://support.microsoft.com/kb/5022512
 [5022511]: https://support.microsoft.com/kb/5022511
 [5022507]: https://support.microsoft.com/kb/5022507
 [5023769]: https://support.microsoft.com/kb/5023769
@@ -1755,7 +1752,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 |  Rel 23-02 |  5022525  |  .NET Framework 3.5 Security and Quality Rollup  | [4.114] | Feb 14, 2023 |
 |  Rel 23-02 |  5022513  |  .NET Framework 4.6.2 Security and Quality Rollup  | [4.114] | Feb 14, 2023 |
 |  Rel 23-02 |  5022574  |  .NET Framework 3.5 Security and Quality Rollup  | [3.121] | Feb 14, 2023 |
-|  Rel 23-02 |  [5022512]  |  .NET Framework 4.6.2 Security and Quality Rollup  | [3.121] | Feb 14, 2023 |
+|  Rel 23-02 |  5022512  |  .NET Framework 4.6.2 Security and Quality Rollup  | [3.121] | Feb 14, 2023 |
 |  Rel 23-02 |  [5022511]  |  . NET Framework 4.7.2 Cumulative Update  | [6.54] | Feb 14, 2023 |
 |  Rel 23-02 |  [5022507]  |  .NET Framework 4.8 Security and Quality Rollup  | [7.22] | Feb 14, 2023 |
 |  Rel 23-02 |  [5022872]  |  Monthly Rollup  | [2.134] | Feb 14, 2023 |
@@ -1775,7 +1772,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5022842]: https://support.microsoft.com/kb/5022842
 [5022840]: https://support.microsoft.com/kb/5022840
 [5022515]: https://support.microsoft.com/kb/5022515
-[5022512]: https://support.microsoft.com/kb/5022512
 [5022511]: https://support.microsoft.com/kb/5022511
 [5022507]: https://support.microsoft.com/kb/5022507
 [5022872]: https://support.microsoft.com/kb/5022872
@@ -3750,7 +3746,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [4503308]: https://support.microsoft.com/kb/4503308
 [4503259]: https://support.microsoft.com/kb/4503259
 [4499164]: https://support.microsoft.com/kb/KB4499164
-[4495596]: https://support.microsoft.com/kb/KB4495596
 [4499171]: https://support.microsoft.com/kb/KB4499171
 [4499151]: https://support.microsoft.com/kb/KB4499151
 [4501226]: https://support.microsoft.com/kb/KB4501226
@@ -3821,7 +3816,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [4493448]: https://support.microsoft.com/kb/4493448
 [4493478]: https://support.microsoft.com/kb/4493478
 [4493435]: https://support.microsoft.com/kb/4493435
-[4490628]: https://support.microsoft.com/kb/KB4490628
 [4489878]: https://support.microsoft.com/kb/KB4489878
 [4489891]: https://support.microsoft.com/kb/KB4489891
 [4489881]: https://support.microsoft.com/kb/KB4489881
@@ -4184,7 +4178,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 | N/A | [4056896] |January nonsecurity rollup |3.58 |January 4, 2018 |
 | N/A | [4056895] |January nonsecurity rollup |4.51 |January 4, 2018 |
 | N/A | 4054176, 4054172 |January .NET rollup |2.71 |January 4, 2018 |
-| N/A | [4054175], [4054171] |January .NET rollup |3.58 |January 4, 2018 |
+| N/A | 4054175, [4054171] |January .NET rollup |3.58 |January 4, 2018 |
 | N/A | 4054177, 4054170 |January .NET rollup |4.51 |January 4, 2018 |
 
 ## January 2018 Guest OS
@@ -4853,7 +4847,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [4056894]: https://support.microsoft.com/kb/4056894
 [4056896]: https://support.microsoft.com/kb/4056896
 [4056895]: https://support.microsoft.com/kb/4048958
-[4054175]: https://support.microsoft.com/kb/4054175
 [4054177]: https://support.microsoft.com/kb/4054177
 
 
