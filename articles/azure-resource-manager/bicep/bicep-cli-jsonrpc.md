@@ -2,7 +2,7 @@
 title: Programmatic Bicep usage with JSON-RPC
 description: Learn how to use the Bicep CLI jsonrpc command to interact programmatically with Bicep files using a JSON-RPC interface.
 ms.topic: reference
-ms.date: 12/07/2026
+ms.date: 12/10/2026
 ms.custom: devx-track-bicep
 ---
 
@@ -12,6 +12,8 @@ ms.custom: devx-track-bicep
 > The `jsonrpc` command was first introduced in Bicep version 0.29.45. The params and result format is stable and backwards-compatible. New fields may be added to results in future versions, but existing fields will not be removed or renamed. Clients should ignore unknown fields to remain compatible with newer versions of the Bicep CLI.
 
 The `jsonrpc` command runs the Bicep CLI with a JSON-RPC interface. By using this interface, you can interact programmatically with structured output. You also avoid cold-start delays when compiling multiple files. This setup supports building libraries to interact with Bicep programmatically.
+
+To use this interface without implementing the wire protocol, use the [TypeScript client library](#typescript-client-library) or the [.NET client library](#net-client-library).
 
 ## Wire format
 
@@ -564,3 +566,66 @@ File.WriteAllText(tempFile, """
 var result = await bicep.Compile(new(tempFile));
 Console.Write(result.Contents);
 ```
+
+## TypeScript client library
+
+The [@azure/bicep-rpc-client](https://www.npmjs.com/package/@azure/bicep-rpc-client) npm package provides a typed client for the Bicep JSON-RPC interface in Node.js. It can download the Bicep CLI and manage the JSON-RPC connection, so you don't need to install the CLI separately or handle message framing.
+
+### Install the package
+
+You need Node.js version 20 or later. In your TypeScript project, install the package:
+
+```bash
+npm install @azure/bicep-rpc-client
+```
+
+### Example
+
+The following example downloads Bicep CLI version `0.39.26`, compiles an existing `main.bicep` file in the current working directory, and prints the resulting ARM template. If compilation fails, it reports the diagnostics and sets a nonzero exit code.
+
+```typescript
+import { tmpdir } from "node:os";
+import { resolve } from "node:path";
+import { Bicep } from "@azure/bicep-rpc-client";
+
+async function main() {
+  const bicepPath = await Bicep.install(tmpdir(), "0.39.26");
+  const bicep = await Bicep.initialize(bicepPath);
+
+  try {
+    console.log(`Bicep version: ${await bicep.version()}`);
+
+    const result = await bicep.compile({ path: resolve("main.bicep") });
+    if (!result.success) {
+      console.error(result.diagnostics);
+      process.exitCode = 1;
+      return;
+    }
+
+    console.log(result.contents);
+  } finally {
+    bicep.dispose();
+  }
+}
+```
+
+`Bicep.install(basePath, version?)` downloads the CLI to an existing directory and returns the executable path. If you omit the version, it downloads the latest release. To use an existing installation instead, pass its executable path directly to `Bicep.initialize()`.
+
+Reuse the initialized client for multiple requests. Always call `dispose()` when you're finished, including when a request fails, to close the connection and avoid leaving the CLI process running.
+
+### Available operations
+
+The client provides the following asynchronous methods. Request and result properties correspond to the [methods](#methods) described earlier in this article, except that `version()` returns the version string directly.
+
+| Client method | JSON-RPC method |
+|---------------|-----------------|
+| `version()` | [bicep/version](#bicepversion) |
+| `compile(request)` | [bicep/compile](#bicepcompile) |
+| `compileParams(request)` | [bicep/compileParams](#bicepcompileparams) |
+| `getMetadata(request)` | [bicep/getMetadata](#bicepgetmetadata) |
+| `getDeploymentGraph(request)` | [bicep/getDeploymentGraph](#bicepgetdeploymentgraph) |
+| `getFileReferences(request)` | [bicep/getFileReferences](#bicepgetfilereferences) |
+| `getSnapshot(request)` | [bicep/getSnapshot](#bicepgetsnapshot) |
+| `format(request)` | [bicep/format](#bicepformat) |
+
+For more examples, see the [TypeScript client README](https://github.com/Azure/bicep-deploy/tree/main/packages/bicep-rpc-client#readme).
