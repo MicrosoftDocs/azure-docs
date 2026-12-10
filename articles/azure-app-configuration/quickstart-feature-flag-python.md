@@ -121,7 +121,7 @@ When starting the application, a browser window will open to authenticate the us
     python app.py
     ```
 
-1. In the App Configuration portal, under **Feature management**, select **Feature flags**, and change the state of the **Beta** feature flag to **On**, using the toggle in the **Enabled** column.
+1. In the App Configuration portal, under **Feature management**, select **Feature flags**, and change the state of the **Beta** feature flag to **On**, by using the toggle in the **Enabled** column.
 
     | Key | State |
     |---|---|

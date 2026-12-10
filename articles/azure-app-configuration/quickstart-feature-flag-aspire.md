@@ -199,7 +199,7 @@ Add the following key-value through the App Configuration emulator UI.
 
     :::image type="content" source="media/aspire/feature-flag-disabled.png" alt-text="Screenshot of a web app with three buttons on the side bar." lightbox="media/aspire/feature-flag-disabled.png":::
 
-1. In the Azure portal, navigate to the **Feature flags** page of your App Configuration store and locate the *Beta* feature flag. Turn on the **Enabled** toggle to enable the flag.
+1. In the Azure portal, go to the **Feature flags** page of your App Configuration store and find the *Beta* feature flag. Turn on the **Enabled** toggle to enable the flag.
 
 1. Refresh the page a few times. When the refresh interval time window passes, the page will show with updated content.
 

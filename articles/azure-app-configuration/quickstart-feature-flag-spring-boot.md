@@ -172,7 +172,7 @@ Add a feature flag called *Beta* to the App Configuration store and leave **Labe
     mvn spring-boot:run
     ```
 
-1. In the App Configuration portal, under **Feature management**, select **Feature flags**, and change the state of the **Beta** feature flag to **On**, using the toggle in the **Enabled** column.
+1. In the App Configuration portal, under **Feature management**, select **Feature flags**, and change the state of the **Beta** feature flag to **On**, by using the toggle in the **Enabled** column.
 
     | Key | State |
     |---|---|

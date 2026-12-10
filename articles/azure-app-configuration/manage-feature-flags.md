@@ -165,7 +165,7 @@ To update a feature flag, follow these steps:
 
 1. Move to the right end of the feature flag you want to modify and select the **More actions** ellipsis (**...**). From this menu, you can view feature flag details, edit the flag, lock or unlock it, create a label, update tags, review the history, or delete the flag.
 
-1. Select **Edit** to make changes using the visual editor, or **Advanced edit (JSON)** to modify the flag's raw JSON directly.
+1. Select **Edit** to make changes by using the visual editor, or **Advanced edit (JSON)** to modify the flag's raw JSON directly.
 
 1. Optionally change the state of the feature flag by turning on or turning off the **Enabled** toggle.
 
@@ -173,13 +173,13 @@ To update a feature flag, follow these steps:
 
 The **Feature flags** page displays the feature flags stored in Azure App Configuration. You can change the display by selecting **Manage view**.
 
-- **Settings** lets you choose how many feature flags are loaded per **Load more** action. **Load more** will only be visible if there are more than 200 feature flags.
+- Use **Settings** to choose how many feature flags are loaded per **Load more** action. **Load more** will only be visible if there are more than 200 feature flags.
 
-- **Edit columns** lets you add or remove columns and change the column order.
+- Use **Edit columns** to add or remove columns and change the column order.
 
     :::image type="content" source="media\manage-feature-flags\manage-view.png" alt-text="Screenshot of the Azure platform. Manage feature flags view.":::
 
-Feature flags created in the Azure portal are stored as regular key-values. They're kept with the special prefix `.appconfig.featureflag/` and content type `application/vnd.microsoft.appconfig.ff+json;charset=utf-8`. 
+Feature flags you create in the Azure portal are stored as regular key-values. The system keeps them with the special prefix `.appconfig.featureflag/` and content type `application/vnd.microsoft.appconfig.ff+json;charset=utf-8`. 
 
 To view the underlying key-values of feature flags in **Configuration explorer**, follow the steps below.
 
