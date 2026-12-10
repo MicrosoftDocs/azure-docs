@@ -238,7 +238,7 @@ KubePodInventory_CL
 
 ### Find pods stuck in Pending state
 
-This query selects each pod's latest logged observation within the query time range before filtering for `Pending`. `PendingTime` is the span from its recorded creation time to that observation, not proof of its live cluster state.
+This query selects each pod's latest logged observation within the query time range before filtering for `Pending`. `PendingTime` measures the time from the recorded creation time to that observation. It doesn't establish the pod's current cluster state.
 
 ```kql
 KubePodInventory_CL
