@@ -45,10 +45,10 @@ Add delegated `MCP.Access` for the ARM MCP resource application. In app manifest
 ```json
 [
   {
-    "resourceAppId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+    "resourceAppId": "22bfbae3-f4e7-485f-be43-8cee15065084",
     "resourceAccess": [
       {
-        "id": "11112222-bbbb-3333-cccc-4444dddd5555",
+        "id": "601b3b64-a3c4-4faa-ab9c-8f97ba332aa3",
         "type": "Scope"
       }
     ]

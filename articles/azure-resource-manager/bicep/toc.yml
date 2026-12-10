@@ -436,6 +436,9 @@ items:
             items:
               - name: Overview
                 href: deployment-stacks.md
+              - name: Best practices
+                displayName: naming, name length, unique name, tags
+                href: deployment-stacks-best-practices.md
               - name: What-if
                 displayName: whatif, what if, preview, changes
                 href: deployment-stacks-what-if.md
