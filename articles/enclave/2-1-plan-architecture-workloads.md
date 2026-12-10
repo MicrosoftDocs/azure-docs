@@ -36,7 +36,7 @@ The following diagram shows the architecture tutorials 2-1 through 2-4. The arch
 [ ![Diagram showing the complete architecture for Azure Virtual Desktop and AKS workloads in Azure Enclave.](./media/mermaid-tutorial-architecture.svg) ](./media/mermaid-tutorial-architecture.svg#lightbox)
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the preceding diagram. Use this definition to edit and regenerate the preceding image.
 
 ```mermaid
 ---

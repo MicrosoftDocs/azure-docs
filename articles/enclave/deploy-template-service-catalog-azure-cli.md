@@ -1,192 +1,241 @@
 ---
 title: Deploy a template from the service catalog using Azure CLI
 titleSuffix: Azure Enclave
-description: Learn how to deploy a template from the Azure Enclave service catalog using Azure CLI.
+description: Learn how to discover catalog services, resolve installed template spec versions, and deploy a service by using Azure CLI.
 author: aserfass-msft
 ms.author: aserfass
 ms.service: azure-enclave
 ai-usage: ai-assisted
 ms.topic: how-to
-ms.date: 09/24/2026
+ms.date: 12/07/2026
 ---
 
-# Quickstart: Deploy a service catalog template using the CLI
+# Quickstart: Deploy a service catalog template by using Azure CLI
 
-Azure Enclave is a cloud networking service that provides organizations with highly sensitive data the ability to quickly deploy and manage workloads across Commercial and air-gapped Azure clouds at scale. In this quickstart, you:
+In this quickstart, you:
 
-- Deploy a service catalog template by using Azure CLI commands.
+- Discover offered catalog services and active versions.
+- Create or update a `serviceCatalogs` resource.
+- Resolve an installed service template spec version from the catalog.
+- Deploy that exact template spec version by using Azure CLI.
 
 > [!NOTE]
-> 
-> This sample deployment is just for demo purposes and doesn't represent all the best practices for network, systems, or applications administration.
+>
+> This sample deployment is for demonstration and doesn't represent all production hardening guidance.
 
 ## Before you begin
+
 - This quickstart assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Concepts and best practices of Azure Enclave](./best-practices.md).
-
 - You need an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/free/).
+- You need Azure CLI installed (or use [Azure Cloud Shell](https://portal.azure.com/#cloudshell/)). For more information, see [Azure CLI documentation](/cli/azure/).
+- You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group).
 
-- You need to have the Azure CLI installed or use the [Azure Cloud Shell](https://portal.azure.com/#cloudshell/). For more information, see [Azure Command-Line Interface (CLI) documentation](/cli/azure/).
+## Prerequisites and permissions
 
-- You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group). You also need permission to create resources in the workload resource group.
+Before deploying, confirm that you:
 
-- If the template creates resources in the enclave managed resource group, enable the required [maintenance mode](./maintenance-mode.md) before deployment.
+- Enabled the required [maintenance mode](./maintenance-mode.md) (for example, `General`) and included the deploying principal (for example, your user account or security group):
+  - Use `General` mode for standard workload deployments.
+  - Use `Advanced` mode when your deployment requires changes to enclave-managed resources or policy-protected infrastructure.
+- Have permission to read Azure Enclave catalog resources (`catalogServices` and `serviceCatalogs`).
+- Have permission to deploy at the template scope (`subscription` or `resource group`).
+- Have required permissions on target scopes referenced by parameters (for example workload resource groups, VNets/subnets, private DNS zones, Key Vault, and managed identities).
 
-## Prerequisites
+## Use PowerShell syntax in this article
 
-Before you begin, review the prerequisites specified by the service catalog template you plan to deploy. Deploy any required prerequisite resources that aren't already available, and confirm that you have permission to use them.
+The commands in this article use PowerShell variable syntax.
 
-Then gather the resource names, resource IDs, and other parameter values required by that template. The prerequisites, required parameters, and default values can vary by template and version. Don't assume that every template requires the resources used in the following example.
+## Set variables
 
-## Deploy a template from the service catalog
-You can find the service catalog templates in Azure Public in the [`inventory.xml`](https://veservicecatalogprod.z22.web.core.windows.net/inventory.xml) inventory file.  
+```powershell
+$subscriptionId = "<subscription-id>"
+$catalogResourceGroup = "<catalog-resource-group>"
+$workloadResourceGroup = "<workload-resource-group>"
+$catalogName = "<service-catalog-name>"
+$catalogLocation = "<catalog-resource-location>"
+$metadataLocation = "<deployment-metadata-location>"
+$apiVersion = "2026-11-01-preview"
 
-Download a specific template by using the name you find in the inventory (for example, [`deploy-adminVM-1.0.1.json`](https://veservicecatalogprod.z22.web.core.windows.net/adminVM/deploy-adminVM-1.0.1.json)).
+# Example only: choose a value that exists in your catalogServices list.
+$serviceName = "keyVaultV2"
+```
 
-1. List the available templates on the service catalog:
+## Discover offered services (`catalogServices`)
 
-    ```powershell
-    # Download the XML file
-    $xmlUrl = "https://veservicecatalogprod.z22.web.core.windows.net/inventory.xml"
-    $xmlContent = Invoke-WebRequest -Uri $xmlUrl -UseBasicParsing
-    
-    # Load the XML content
-    [xml]$xml = $xmlContent.Content
-    
-    # Extract URLs from the XML file
-    $urls = $xml.SelectNodes("//EnumerationResults/Blobs/Blob/Url")
-    
-    # List the URLs
-    $urls | ForEach-Object { $_.InnerText }
-    ```
-   
-    The service catalog storage account varies by environment:
+List all offered services and active versions:
 
-    - Azure: `veservicecatalogprod.z22.web.core.windows.net`
-    - Azure Government: `veservicecatalogfairfax.z2.web.core.usgovcloudapi.net`
-    - Azure Secret: `veservicecatalogussec.z1.web.core.<AzureSecretDomain>`
-    - Azure Top Secret: `veservicecatalogusnat.z2.web.core.<AzureTopSecretDomain>`
+```powershell
+az rest --method get --uri "https://management.azure.com/subscriptions/$subscriptionId/providers/Microsoft.Mission/catalogServices?api-version=$apiVersion"
+```
 
-1. Download each template
-   Continue the PowerShell script from the previous step. To download only one template, replace the filter with the template URL you selected.
+Get one service from the live list:
 
-    ```powershell
-    # download all templates
-    $urls | ForEach-Object {
-        $url = $_.InnerText
-        $fileName = Split-Path -Leaf $url
-        Invoke-WebRequest -Uri $url -OutFile $fileName
-    }
-    ```
+```powershell
+az rest --method get --uri "https://management.azure.com/subscriptions/$subscriptionId/providers/Microsoft.Mission/catalogServices/$serviceName?api-version=$apiVersion"
+```
 
-1. Open the template and determine which parameters you need to provide. In this example, use `storageAccount/deploy-storage-account-1.0.0.json`.
+> [!IMPORTANT]
+> Use service names returned by `catalogServices` (for example `storageAccountV2`). Don't use hardcoded legacy names that might not exist in your subscription.
 
-    Note which parameters are required and which parameters have default values.
-    
-    Create a `params.json` file to provide the parameter values:
-    ```json
-    {
-        "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-        "contentVersion": "1.0.0.0",
-        "parameters": {
-            "storageAccountName": {
-                "value": ""
-            },
-            "virtualNetworkName": {
-                "value": ""
-            },
-            "networkResourceGroupName": {
-                "value": ""
-            },
-            "privateLinkSubnetName": {
-                "value": ""
-            },
-            "privateDnsZoneResourceGroupName": {
-                "value": ""
-            },
-            "keyVaultName": {
-                "value": ""
-            },
-            "keyName": {
-                "value": ""
-            },
-            "keyVaultResourceGroupName": {
-                "value": ""
-            },
-            "userAssignedIdentityObject": {
-                "value": {
-                    "name":"",
-                    "id":"",
-                    "location":"",
-                    "subscriptionName":""
-                }
-            }
-        }
-    }
-    ```
+## Create the service catalog and select all offered services
 
-1. Fetch the enclave resources to provide the following parameter values:
-    - `storageAccountName`
-    - `virtualNetworkName`
-    - `networkResourceGroupName`
-    - `privateDnsZoneResourceGroupName`
-    - `keyVaultName`
-    - `keyVaultResourceGroupName`
-    - `userAssignedIdentityObject.name`
-    - `userAssignedIdentityObject.id`
-    - `userAssignedIdentityObject.location`
-    - `userAssignedIdentityObject.subscriptionName`
+When you create `serviceCatalogs`, omit `properties.services` to select all currently offered services.
 
-    ```azurecli
-    az rest --method get --uri "<enclave-resource-id>?api-version=<api-version>"
-    ```
+```powershell
+$catalogCreateBody = @{
+  location = $catalogLocation
+  properties = @{}
+} | ConvertTo-Json -Depth 10
 
-    Use a currently supported `Microsoft.Mission` API version from the [Azure Enclave API reference](https://aka.ms/ae/api) (for example, `2026-04-01`).
+az rest --method put --uri "https://management.azure.com/subscriptions/$subscriptionId/resourceGroups/$catalogResourceGroup/providers/Microsoft.Mission/serviceCatalogs/$catalogName?api-version=$apiVersion" --body $catalogCreateBody
+```
 
-    Use the response and the Azure resource properties to populate the values in `params.json`. For more API operations and schemas, see the [Azure Enclave API reference](https://aka.ms/ae/api) and [Azure Enclave API source and specs](https://aka.ms/ae/apigithub). You must also identify `privateLinkSubnetName` and `keyName`.
+## Wait for catalog provisioning to finish
 
-1. List the subnets in the virtual network (privateLinkSubnetName)
-    ```azurecli
-    az network vnet subnet list --resource-group <resource-group-name> --vnet-name <vnet-name> --query "[].name"
-    ```
+```powershell
+do {
+  Start-Sleep -Seconds 10
+  $catalog = az rest --method get --uri "https://management.azure.com/subscriptions/$subscriptionId/resourceGroups/$catalogResourceGroup/providers/Microsoft.Mission/serviceCatalogs/$catalogName?api-version=$apiVersion" | ConvertFrom-Json
+  $state = $catalog.properties.provisioningState
+  Write-Host "Catalog provisioningState: $state"
+} while ($state -eq "Creating" -or $state -eq "Updating")
 
-1. Get CMK Key Name (keyName)
-    ```azurecli
-    az keyvault key list --vault-name <keyvault-name> --query "[].name"
-    ```
+if ($state -ne "Succeeded") {
+  throw "Service catalog provisioning did not succeed. Final state: $state"
+}
+```
 
-1. Get the location of userAssignedIdentityObject (userAssignedIdentityObject.location)
-    ```azurecli
-    az resource show --ids <user-assigned-identity-resource-id> --query location
-    ```
+## Resolve the installed template spec version from the catalog
 
-1. Get the subscription name
-    ```azurecli
-    az account show --subscription <subscription-id> --query name
-    ```
+Deploy from the version already installed in your service catalog, not by independently picking the newest offered version:
 
-1. Deploy the template
-    ```azurecli
-    az deployment group create --resource-group <resource-group-name> --template-file ./<template-downloaded-name> --parameters @./<parameter-file-name>
-    ```
+```powershell
+$catalogUri = "https://management.azure.com/subscriptions/$subscriptionId/resourceGroups/$catalogResourceGroup/providers/Microsoft.Mission/serviceCatalogs/$catalogName?api-version=$apiVersion"
 
-## Validate the deployment
+$templateSpecVersionId = az rest --method get --uri $catalogUri `
+  --query "properties.services[?serviceName=='$serviceName'].join('/', [templateSpecId, 'versions', version]) | [0]" `
+  --output tsv
 
-1. Check the deployment status.
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($templateSpecVersionId)) {
+  throw "Could not resolve an installed service template version for $serviceName."
+}
 
-    ```azurecli
-    az deployment group show --resource-group <resource-group-name> --name <deployment-name> --query properties.provisioningState
-    ```
+Write-Host "Resolved template spec version: $templateSpecVersionId"
+```
 
-1. Confirm that the resources created by the template are present.
+## Determine deployment scope and required parameters
 
-    ```azurecli
-    az resource list --resource-group <resource-group-name> --output table
-    ```
+Read the installed template spec version, inspect the template schema, and list required parameters:
 
-## Delete the deployment
-If you don't plan on keeping these resources, delete only the resources created by this deployment to avoid Azure charges. Delete the resource group only when it's dedicated to this deployment and you confirmed that it contains no resources you need to keep.
+```powershell
+$templateSpecVersion = az rest --method get --uri "https://management.azure.com$templateSpecVersionId?api-version=2022-02-01" | ConvertFrom-Json
+
+$schema = $templateSpecVersion.properties.mainTemplate.'$schema'
+$templateParams = $templateSpecVersion.properties.mainTemplate.parameters.PSObject.Properties.Name
+
+Write-Host "Template schema: $schema"
+Write-Host "Template parameters: $($templateParams -join ', ')"
+```
+
+- If `$schema` contains `subscriptionDeploymentTemplate`, deploy with `az deployment sub`.
+- If `$schema` contains `deploymentTemplate`, deploy with `az deployment group`.
+
+Create a parameter file (for example `service.parameters.json`) that supplies all required values for your selected template version. Include IDs and configuration values that the portal otherwise prepopulates, such as enclave/workload IDs, existing workload or resource group flags, VNet/subnet, DNS selection, and region-specific settings.
+
+> [!IMPORTANT]
+> Explicitly set the template's own resource location parameters in `service.parameters.json`. The deployment command `--location` controls deployment metadata location, not the template's resource location parameters.
+
+## Deploy the selected template spec version
+
+Run validate and what-if before create.
+
+### Subscription-scoped template
+
+```powershell
+$deploymentName = "svc-$serviceName-$(Get-Date -Format 'yyyyMMddHHmmss')"
+
+az deployment sub validate `
+  --subscription $subscriptionId `
+  --location $metadataLocation `
+  --template-spec $templateSpecVersionId `
+  --parameters "@service.parameters.json"
+
+az deployment sub what-if `
+  --subscription $subscriptionId `
+  --location $metadataLocation `
+  --template-spec $templateSpecVersionId `
+  --parameters "@service.parameters.json"
+
+az deployment sub create `
+  --subscription $subscriptionId `
+  --name $deploymentName `
+  --location $metadataLocation `
+  --template-spec $templateSpecVersionId `
+  --parameters "@service.parameters.json" `
+  --no-prompt true
+```
+
+### Resource-group-scoped template
+
+```powershell
+$deploymentName = "svc-$serviceName-$(Get-Date -Format 'yyyyMMddHHmmss')"
+
+az deployment group validate `
+  --subscription $subscriptionId `
+  --resource-group $workloadResourceGroup `
+  --template-spec $templateSpecVersionId `
+  --parameters "@service.parameters.json"
+
+az deployment group what-if `
+  --subscription $subscriptionId `
+  --resource-group $workloadResourceGroup `
+  --template-spec $templateSpecVersionId `
+  --parameters "@service.parameters.json"
+
+az deployment group create `
+  --subscription $subscriptionId `
+  --resource-group $workloadResourceGroup `
+  --name $deploymentName `
+  --template-spec $templateSpecVersionId `
+  --parameters "@service.parameters.json" `
+  --no-prompt true
+```
+
+## Verify the deployment
+
+Validate both the deployment record and resulting Azure resources.
+
+Subscription scope:
+
+```powershell
+az deployment sub show --subscription $subscriptionId --name $deploymentName --query properties.provisioningState -o tsv
+```
+
+Resource group scope:
+
+```powershell
+az deployment group show --subscription $subscriptionId --resource-group $workloadResourceGroup --name $deploymentName --query properties.provisioningState -o tsv
+```
+
+Then confirm expected resources in the target resource group:
+
+```powershell
+az resource list --subscription $subscriptionId --resource-group $workloadResourceGroup --output table
+```
+
+## Cleanup
+
+- Delete resources deployed from template.
+- Delete service catalog resource.
+
+Delete the service catalog only when you no longer need it:
+
+```powershell
+az rest --method delete --uri "https://management.azure.com/subscriptions/$subscriptionId/resourceGroups/$catalogResourceGroup/providers/Microsoft.Mission/serviceCatalogs/$catalogName?api-version=$apiVersion"
+```
 
 ## Related content
 
+- [What is the service catalog?](./what-service-catalog.md)
+- [Service catalog services and deployment guides](./list-service-catalog-templates.md)
 - [Azure Enclave API reference](https://aka.ms/ae/api)
-- [Azure Enclave API source and specs](https://aka.ms/ae/apigithub)

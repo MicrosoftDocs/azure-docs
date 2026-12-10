@@ -6,16 +6,18 @@ ms.author: aserfass
 ms.topic: overview
 ms.service: azure-enclave
 ai-usage: ai-assisted
-ms.date: 08/10/2026
+ms.date: 12/04/2026
 ---
 
 # Tutorial 1-4: Create Azure resources from the service catalog in an Azure Enclave workload
 
-The service catalog enables you to deploy Azure services and streaming applications into Azure Enclave quickly while being compliant with Policy Guardrails and enclave isolation requirements.
+The service catalog enables you to deploy Azure services and streaming applications into Azure Enclave while remaining aligned with policy guardrails and enclave isolation requirements.
 
 In this tutorial, part four of eight, you create Azure resources using service catalog in workloads. You learn how to:
 
-  - Deploy a service catalog template for an Azure resource into an existing workload from the Portal
+  - Review offered services and versions for your subscription
+  - Create a workload service catalog with all templates
+  - Deploy an App Service Web App by using the workload service catalog experience
 
 > [!NOTE] 
 > 
@@ -50,56 +52,53 @@ In this tutorial, part four of eight, you create Azure resources using service c
 
    ![Screenshot showing the popup confirmation box for maintenance mode confirmation.](./media/service-catalog-app-service-maintenance-mode-confirm.png)
 
-## Create App Service required resources
+## Create the service catalog
 
-1. Navigate to the `wl-webapp-frontend` workload to create an Azure App Service for your webapp.
-1. Select `Add an Azure service` button on the overview page.
-1. Select `Private DNS Zones` from the service catalog dropdown list and select `Next`.
+1. Search for and select **service catalog** in the search bar at the top of the Azure portal.
+1. Select **Create**.
+1. For the Service Catalog selector, select **Create new** or select an existing catalog from the dropdown list.
+1. Select your preferred subscription and resource group (for example, `myResourceGroup`).
+1. Enter a name for the service catalog resource (for example, `sc-fabrikam`) and select **Next**.
 
-   [ ![Screenshot showing the service catalog with the private DNS zones template selected.](./media/service-catalog-app-service-private-link-catalog.png) ](./media/service-catalog-app-service-private-link-catalog.png#lightbox)
+   :::image type="content" source="./media/tutorial-step-four-service-catalog-create-basics.png" alt-text="Screenshot showing the subscription, resource group, service catalog resource name, and region completed." border="True" lightbox="./media/tutorial-step-four-service-catalog-create-basics.png":::
 
-1. Create the private DNS zone:
-    
-    1. For `Resource groups`, select `wl-webapp-frontend`.
-    1. For `Additional Private DNS Zone Names`, enter the private DNS zone name for App Service `["privatelink.azurewebsites.net"]`. You might need to use a different value depending on the Azure cloud you're using.
-    1. Select `Review + Create` then `Create`.
- 
+1. In **Services**, select the checkbox to select all available templates.
+
+   :::image type="content" source="./media/tutorial-step-four-service-catalog-create-services.png" alt-text="Screenshot showing all service templates selected for creation in this service catalog." border="True" lightbox="./media/tutorial-step-four-service-catalog-create-services.png":::
+
+1. Select **Review + Create**, and then select **Create**.
+
+   :::image type="content" source="./media/service-catalog-resource-overview.png" alt-text="Screenshot showing the service catalog overview page." border="True" lightbox="./media/service-catalog-resource-overview.png":::
+
 ## Create Azure web app resources from the service catalog
 
-1. Navigate to the `wl-webapp-frontend` workload to create an Azure App Service for your webapp.
-1. Select `Add an Azure service` button on the overview page.
-1. Select `App Service` from the service catalog dropdown list and select `Next`.
-    [ ![Screenshot showing the App Service template selected in the workload portal view.](./media/service-catalog-app-service-catalog-page.png) ](./media/service-catalog-app-service-catalog-page.png#lightbox)
-1. Enter all the required parameters on each tab.
+1. After the [service catalog deployment](#create-the-service-catalog) finishes, go to the `wl-webapp-frontend` workload to create an Azure App Service for your web app.
+1. Select `+ Add an Azure Service` from the workload and select the `sc-fabrikam` service catalog from the dropdown list.
+1. Select `webappv2` from the list of services and select `Next`.
+
+   :::image type="content" source="./media/tutorial-step-four-service-catalog-web-app-create.png" alt-text="Screenshot showing the Web App selected from the service catalog." border="True" lightbox="./media/tutorial-step-four-service-catalog-web-app-create.png":::
+
+1. Select `Yes, I trust the authors` on the popup titled "Do you trust the authors code?".
+
+   :::image type="content" source="./media/tutorial-step-four-service-catalog-web-app-create-trust.png" alt-text="Screenshot showing the warning popup to trust the authors of the template code." border="True" lightbox="./media/tutorial-step-four-service-catalog-web-app-create-trust.png":::
+
+1. Select your subscription to check for existing Azure Enclave resources.
+1. Select the `Enclave-WebApp` enclave, `wl-webapp-frontend` workload, and `rg-webapp-frontend` workload resource group.
+1. The virtual network prepopulates based on the enclave definition. Then select the `webapp-subnet` subnet for "outbound" and `common-subnet` for "inbound".
+1. For "Private DNS Zone RG", select `rg-webapp-frontend`.
+1. Enter all required parameters on each tab and keep the other defaults:
    - `Web App Site Name`: Enter `webapp-frontend-fabrikam`.
-   - `App Service Sku Name`: Select an option from the dropdown, such as `P1v2`, or choose the lowest option for this tutorial. For a full list of options, see [App Service pricing details](https://azure.microsoft.com/pricing/details/app-service/linux/#pricing).
-   - `App Service Sku Tier`: Enter `PremiumV2`.
-   - `Number of Worker Instances`: Enter `2`.
+   - `App Service Plan Name`: `appserv-plan-webapp`.
+1. Select `Review + Create`, and then select `Create`.
 
-   [ ![Screenshot showing the basics input screen for an App Service web app.](./media/service-catalog-app-service-basics.png) ](./media/service-catalog-app-service-basics.png#lightbox)
-
-1. Select **Next** and enter the networking information. Ensure the App Service subnet has a delegation to `Microsoft.Web/serverFarms` and the private link subnet doesn't.
-   - `Virtual Network Resource Group Name`: Enter the resource group that contains your enclave virtual network.
-   - `Virtual Network Name`: Enter the name of your enclave virtual network.
-   - `Dedicated App Service Subnet Name`: Enter `webapp-Subnet` for the subnet delegated in the previous step.
-   - `Private Link Subnet Name`: Enter `common-subnet` for the subnet containing the private endpoints.
-   - `Private Dns Zone Resource Group Name`: Enter `rg-webapp-frontend`.
-   - `Private Dns Zone Name`: Enter `privatelink.azurewebsites.net` for App Service.
-
-   ![Screenshot showing the networking input screen for an App Service web app.](./media/service-catalog-app-service-networking.png)
-
-1. Select `Review + Create` and then `Create`.
-
-   Wait for the deployment to complete successfully before you take any actions within your deployed resources.
-
-   [ ![Screenshot showing the deployed App Service resources.](./media/service-catalog-app-service-deployed.png) ](./media/service-catalog-app-service-deployed.png#lightbox)
+Wait for the deployment to complete successfully before taking actions on the deployed resources.
 
 ## Validate the deployment
 
 Go to the specified resource group to confirm the intended resources were created.
 
 ## Deploy Web App Quickstart (Optional)
-Azure App Service has quickstarts for many languages such as the [python quickstart](/azure/app-service/quickstart-python?tabs=flask%2Cwindows%2Cazure-cli%2Cazure-cli-deploy%2Cdeploy-instructions-azportal%2Cterminal-bash%2Cdeploy-instructions-zip-azcli) or [deploy from a zip file](/azure/app-service/deploy-zip)
+Azure App Service has quickstarts for many languages such as the [Python quickstart](/azure/app-service/quickstart-python?tabs=flask%2Cwindows%2Cazure-cli%2Cazure-cli-deploy%2Cdeploy-instructions-azportal%2Cterminal-bash%2Cdeploy-instructions-zip-azcli) or [deploy from a zip file](/azure/app-service/deploy-zip)
 
 ## Clean up resources
 
@@ -112,12 +111,12 @@ If you don't plan on keeping these resources, clean up unnecessary resources to 
   - Owner: `main POC`
   - Deployer: `yourName`
   - Purpose: `publish abc app to users`
-  - Service Catalog Name: `Virtual Machine`
+  - Service Catalog Name: `App Service Web App`
   - Service Catalog Version: `version you deployed`
 - Consider adding an [Azure Policy to enforce and inherit tags](/azure/azure-resource-manager/management/tag-policies)
 
 ## Next steps
 
-In this tutorial, you created Azure resources with service catalog using Azure portal.
+In this tutorial, you created Azure resources by using a service catalog in Azure portal.
 
 In the [next tutorial](./1-5-create-enclave-endpoint-connections.md), you'll learn how to create Azure resources in your enclave.
