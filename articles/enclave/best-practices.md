@@ -13,7 +13,7 @@ ms.date: 12/01/2026
 
 This article describes key concepts and best practices for Azure Enclave.
 
-Azure Enclave accelerates and streamlines the deployment and management of secure, isolated, and compliant cloud environments. These environments are designed to handle the most sensitive missions and workloads across Commercial and air-gapped environments. For sovereign environments, see [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave).
+Azure Enclave accelerates and streamlines the deployment and management of secure, isolated, and compliant cloud environments. These environments handle the most sensitive missions and workloads across Commercial and air-gapped environments. For sovereign environments, see [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave).
 
 Building and running workloads successfully in Azure Enclave requires understanding and implementation of some key concepts, including:
 

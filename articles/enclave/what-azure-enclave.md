@@ -11,7 +11,7 @@ ms.date: 12/01/2026
 
 # What is Azure Enclave?
 
-Azure Enclave accelerates and streamlines the deployment and management of secure, isolated, and compliant cloud environments for the most sensitive workloads. Azure Enclave is designed for commercial and air-gapped environments. Learn how Azure Enclave supports your sovereignty objectives, see [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave).
+Azure Enclave accelerates and streamlines the deployment and management of secure, isolated, and compliant cloud environments for the most sensitive workloads. Azure Enclave is designed for commercial and air-gapped environments. To learn how Azure Enclave supports your sovereignty objectives, see [Azure Enclave in Azure sovereign clouds](/azure/azure-sovereign-clouds/public/azure-enclave).
 
 Azure Enclave takes a multi-layered and hierarchical approach to virtual boundary protection. A **community** serves as a central hub for networking, governance, and monitoring for a collection of isolated networks known as **enclaves**. Azure Enclave manages hub and firewall routing, along with virtual network flow logging, for configured enclave networking paths. Enclaves are isolated, zero-trust software-defined networks (Azure Virtual Network) that host your Azure service workloads. Enclaves and your workloads are governed through policy configuration management (Azure Policy).
 
