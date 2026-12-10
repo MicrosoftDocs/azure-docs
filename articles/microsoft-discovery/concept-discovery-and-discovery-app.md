@@ -5,7 +5,7 @@ author: reburkea
 title: Microsoft Discovery & the Microsoft Discovery app
 description: Conceptual overview comparing Microsoft Discovery and the Microsoft Discovery app
 ms.topic: concept-article
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 ---
 
 # Microsoft Discovery & the Microsoft Discovery app
@@ -69,7 +69,7 @@ The following table provides a side-by-side comparison of the two experiences:
 
 | Category | Feature | Discovery | Discovery app |
 |---|---|---|---|
-| **Differences** | Availability | Generally available | In preview |
+| **Differences** | Availability | Generally available | See [current app release and installation guidance](https://github.com/microsoft/discovery/blob/main/docs/discovery-app/install.md). |
 | | Support & SLA | Fully supported for production use under Microsoft's enterprise support agreements | Community-based support via GitHub |
 | | Deployment & setup | Requires an Azure subscription and enterprise cloud resources for setup | Downloadable app for Windows, macOS, and Red Hat Enterprise Linux (RHEL) x64; only requires a GitHub Copilot account for setup (any tier) |
 | | IT/Admin experience | Manage cloud resources in Azure portal. Manage project resources in [Discovery Studio](/azure/microsoft-discovery/concept-studio) | N/A |
