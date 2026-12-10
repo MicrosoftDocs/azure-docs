@@ -62,7 +62,7 @@ You can control access with a custom WAF rule that defines a priority number, a 
   
   - **Regex**
 
-    Each match condition that uses the Regex operator accepts exactly one match value. To match multiple patterns, combine them into a single expression by using alternation (for example, `(?:pattern1|pattern2)`). Use non-capturing groups (`(?:...)`), because capturing subexpressions aren't supported.
+    Each match condition that uses the Regex operator accepts exactly one match value. To match multiple patterns, combine them into a single expression by using alternation (for example, `(?:pattern1|pattern2)`).
 
     Doesn't support the following operations:
 
