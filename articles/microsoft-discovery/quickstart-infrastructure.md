@@ -107,7 +107,7 @@ Assign the following platform administrator roles at their documented scopes:
 [!INCLUDE [Platform administrator roles](includes/platform-administrator-roles.md)]
 
 > [!NOTE]
-> If **Foundry Owner** is already inherited from an approved subscription assignment, don't duplicate it. Otherwise, assign it to administrators at the workspace managed resource group after the workspace is created. Scientists need **Foundry User**, not the administrator role bundle. Keep **Reader** at subscription scope.
+> If **Foundry Owner** is already inherited from an approved subscription assignment, don't duplicate it. Otherwise, assign it to administrators at the workspace managed resource group after you create the workspace. Scientists need **Foundry User**, not the administrator role bundle. Keep **Reader** at subscription scope.
 
 **Steps to assign roles:**
 
@@ -298,19 +298,19 @@ A workspace is a collaborative environment where teams manage large-scale scient
 
 ### 5. Assign Foundry roles on the managed resource group
 
-When a workspace is created, a managed resource group is automatically provisioned alongside it. To allow persona-appropriate access to agents and workflows directly in the Foundry portal for advanced settings, assign **Foundry Owner** to platform administrators and **Foundry User** to scientists on this managed resource group, unless the required role is already inherited from an approved subscription assignment.
+When you create a workspace, you automatically get a managed resource group. To give users access to advanced agent and workflow settings in the Foundry portal, assign **Foundry Owner** to platform administrators and **Foundry User** to scientists on this managed resource group, unless they already inherit the required role from an approved subscription assignment.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 1. Go to the workspace you created in [step 4](#4-create-a-workspace) and find the **Managed Resource Group** name on the workspace overview page.
 1. Navigate to that managed resource group.
 1. In the left-hand menu, select **Access control (IAM)**.
 1. Select **Add**, then select **Add role assignment**.
-1. On the **Add role assignment** pane, search for **Foundry Owner** for administrators or **Foundry User** for scientists and select it, then select **Next**.
+1. On the **Add role assignment** pane, search for **Foundry Owner** for administrators or **Foundry User** for scientists and select it, and then select **Next**.
 1. On the **Members** tab, ensure **Assign access to** is set to **User, group, or service principal**.
-1. Select **+ Select members**, choose the users for the selected persona role, then select **Select**.
+1. Select **+ Select members**, choose the users for the selected persona role, and then select **Select**.
 1. Select **Review + assign**, verify the information, and select **Review + assign**.
 
-Repeat this process for each persona's users who require this access. Any changes made in Foundry portal directly are reflected in Discovery agent configuration automatically.
+Repeat this process for each persona's users who need this access. Any changes you make in the Foundry portal are automatically reflected in the Discovery agent configuration.
 
 ### 6. Create Chat Model Deployment
 
