@@ -173,7 +173,7 @@ To update a feature flag, follow these steps:
 
 The **Feature flags** page displays the feature flags stored in Azure App Configuration. You can change the display by selecting **Manage view**.
 
-- Use **Settings** to choose how many feature flags are loaded per **Load more** action. **Load more** will only be visible if there are more than 200 feature flags.
+- Use **Settings** to choose how many feature flags load with each **Load more** action. The **Load more** option appears only if there are more than 200 feature flags.
 
 - Use **Edit columns** to add or remove columns and change the column order.
 
