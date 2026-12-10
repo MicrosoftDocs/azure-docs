@@ -66,6 +66,8 @@
       href: shared-responsibility-model.md
     - name: Understand resource groups
       href: azure-enclave-resource-groups.md
+    - name: Managed resources in community and enclave resource groups
+      href: managed-resources-community-enclave.md
 #     - name: Understanding Enclave Networking
 #       href: networking.md
 #     - name: Designing intra-enclave network isolation
