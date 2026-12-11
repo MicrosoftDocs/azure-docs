@@ -171,7 +171,7 @@ resource backupExtension 'Microsoft.KubernetesConfiguration/extensions@2023-05-0
       'configuration.backupStorageLocation.config.subscriptionId': subscription().subscriptionId
       'credentials.tenantId': subscription().tenantId
       'configuration.backupStorageLocation.config.useAAD' : true
-      'configuration.backupStorageLocation.config.storageAccountURI' = azurerm_storage_account.backupsa.primary_blob_endpoint
+      'configuration.backupStorageLocation.config.storageAccountURI' : azurerm_storage_account.backupsa.primary_blob_endpoint
     }
   }
   dependsOn: [
