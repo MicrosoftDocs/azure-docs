@@ -44,7 +44,7 @@ You can control access with a custom WAF rule that defines a priority number, a 
     - RequestMethod
     - QueryString
     - PostArgs
-    - RequestUri: The full request URL, including the scheme, host, port, path, and query string (for example, `https://www.contoso.com:443/path/page?id=1`). To match on the path only, use `Contains`, `EndsWith`, or `Regex` rather than `BeginsWith`.
+    - RequestUri: The full request URL, including the scheme, host, port, path, and query string (for example, `https://www.contoso.com:443/path/page?id=1`). Operators such as `Contains` and `EndsWith` match against the full URL, including its query string; they don't isolate the path. To match on the path only, use a `Regex` expression anchored after the scheme and authority. For an example, see [Match multiple paths with a single regular expression](#match-multiple-paths-with-a-single-regular-expression).
     - RequestHeader
     - RequestBody
     - Cookies
@@ -233,7 +233,7 @@ Here's an example JSON description of the custom rule:
 
 ### Match multiple paths with a single regular expression
 
-Suppose you need to block requests to both the `/admin/` and `/internal/` paths. The Regex operator accepts only one match value, so combine the paths into a single expression by using a non-capturing group.
+Suppose you need to block requests to both the `/admin/` and `/internal/` paths. The Regex operator accepts only one match value, so combine the paths into a single expression by using a non-capturing group. The expression is anchored after the scheme and authority so that it matches only the start of the path and not occurrences in the query string. The `Lowercase` transform makes the match case-insensitive, so requests such as `/Admin/` are also blocked.
 
 Here's an example JSON description of the custom rule:
 
@@ -249,7 +249,10 @@ Here's an example JSON description of the custom rule:
       "operator": "Regex",
       "negateCondition": false,
       "matchValue": [
-        "(?:/admin/|/internal/)"
+        "^https?://[^/]+/(?:admin|internal)/"
+      ],
+      "transforms": [
+        "Lowercase"
       ]
     }
   ],
