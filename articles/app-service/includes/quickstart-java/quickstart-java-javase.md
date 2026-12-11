@@ -73,6 +73,8 @@ Then change your working directory to the project folder by running `cd my-webap
 
 The App Service deployment process uses your Azure credentials from Cloud Shell automatically. The Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
 
+To discover locations for your Azure account or subscription, run [`az account list-locations --output table`](/cli/azure/account#az-account-list-locations).
+
 Run the following Maven command to configure the deployment by setting the App Service operating system and Java version.
 
 ```bash
