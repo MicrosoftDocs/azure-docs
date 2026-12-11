@@ -19,7 +19,7 @@ In this article, learn how to create, use and manage snapshots in Azure App Conf
 
 ### Add key-values to the App configuration store
 
-In your App Configuration store, go to **Operations** > **Configuration explorer** and add the following key-values. Leave **Content Type** with its default value. For more information about how to add key-values to a store using the Azure portal or the CLI, go to [Create a key-value](./quickstart-azure-app-configuration-create.md#create-a-key-value).
+In your App Configuration store, go to **Configuration management** > **Configuration explorer** and add the following key-values. Don't change the **Content Type** value. For more information about how to add key-values to a store by using the Azure portal or the CLI, see [Create a key-value](./quickstart-azure-app-configuration-create.md#create-a-key-value).
 
 | Key            | Value          | Label    |
 |----------------|----------------|----------|
@@ -34,7 +34,7 @@ In your App Configuration store, go to **Operations** > **Configuration explorer
 
 ## Create a snapshot
 
-Under **Operations** > **Snapshots**, select **Create a new snapshot**.
+Under **Configuration management** > **Configuration snapshots**, select **Create a new snapshot**.
 
 1. Enter a **snapshot name** and optionally also add **Tags**.
 1. Under  **Choose the composition type**, keep the default value **Key (default)**.
@@ -76,7 +76,7 @@ Under **Operations** > **Snapshots**, select **Create a new snapshot**.
 
 To create sample snapshots and check how the snapshots feature work, use the snapshot sandbox. This sandbox contains sample data you can play with to better understand how snapshot's composition type and filters work.
 
-1. In **Operations** > **Snapshots** > **Active snapshots**, select **Test in sandbox**.
+1. Under **Configuration management**, select **Configuration snapshots**. On the **Active snapshots** tab, select **Test in sandbox**.
 1. Review the sample data and practice creating snapshots by filling out the form with a composition type and one or more filters.
 1. Select **Create** to generate the sample snapshot.
 1. Check out the snapshot result generated under **Generated sample snapshot**. The sample snapshot displays all keys that are included in the sample snapshot, according to your selection.
@@ -170,7 +170,7 @@ spring:
 
 ## Manage active snapshots
 
-The page under **Operations** > **Snapshots** displays two tabs: **Active snapshots** and **Archived snapshots**. Select **Active snapshots** to view the list of all active snapshots in an App Configuration store.
+The page under **Configuration management** > **Configuration snapshots** displays two tabs: **Active snapshots** and **Archived snapshots**. Select **Active snapshots** to view the list of all active snapshots in an App Configuration store.
 
    :::image type="content" source="./media/howto-create-snapshots/snapshots-view-list.png" alt-text="Screenshot of the list of active snapshots.":::
 
@@ -188,7 +188,7 @@ In the **Active snapshots** tab, select the ellipsis **...** on the right of an 
 
 ## Manage archived snapshots
 
-Go to **Operations** > **Snapshots** > **Archived snapshots** to view the list of all archived snapshots in an App Configuration store. Archived snapshots remain accessible for the retention period that was selected during their creation.
+Go to **Configuration management** > **Configuration snapshots** > **Archived snapshots** to view the list of all archived snapshots in an App Configuration store. Archived snapshots remain accessible for the retention period that you selected during their creation.
 
    :::image type="content" source="./media/howto-create-snapshots/archived-snapshots.png" alt-text="Screenshot of the list of archived snapshots.":::
 

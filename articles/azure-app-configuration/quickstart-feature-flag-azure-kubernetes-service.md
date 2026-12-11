@@ -147,7 +147,7 @@ In this section, you will use feature flags in a simple ASP.NET web application 
     kubectl apply -f ./Deployment -n appconfig-demo
     ```
 
-1. Update the **Beta** feature flag in your App Configuration store. Enable the flag by selecting the checkbox under **Enabled**.
+1. Update the **Beta** feature flag in your App Configuration store. Turn on the **Enabled** toggle to enable the flag.
 
 1. After refreshing the browser multiple times, the updated content will become visible once the ConfigMap has been updated within 30 seconds.
 
