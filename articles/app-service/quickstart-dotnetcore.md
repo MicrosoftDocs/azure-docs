@@ -95,6 +95,9 @@ If you already installed Visual Studio 2026:
 - The <a href="/cli/azure/install-azure-cli" target="_blank">Azure CLI</a>.
 - <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">The latest .NET 10.0 SDK.</a>
 
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app to App Service on Linux, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
+
 :::zone-end
 
 <!-- markdownlint-disable MD044 -->
