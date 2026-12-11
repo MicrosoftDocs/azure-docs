@@ -52,8 +52,8 @@ When you deploy an MCP SDK based server to Azure Functions, you must include a _
 }
 ```
 
-> [!IMPORTANT]
-> Python apps also require the app setting `PYTHONPATH=/home/site/wwwroot/.python_packages/lib/site-packages`. A custom handler doesn't run the Python worker, which normally adds the packages installed by remote build to `sys.path`. Without this setting, the server fails to start with `ModuleNotFoundError` and requests return HTTP 502.
+> [!NOTE]
+> Python apps also require you to add the app setting `PYTHONPATH=/home/site/wwwroot/.python_packages/lib/site-packages`. Without it, the server can't import the packages that remote build installs.
 
 ::: zone-end  
 ::: zone pivot="programming-language-typescript,programming-language-javascript"  
@@ -94,8 +94,7 @@ When you deploy an MCP SDK based server to Azure Functions, you must include a _
 Example not yet available.
 ::: zone-end  
 
-> [!IMPORTANT]
-> In addition to _host.json_, your function app in Azure requires the app setting `AzureWebJobsFeatureFlags=EnableMcpCustomHandlerPreview`. For the steps, see [Deploy the MCP server project](functions-mcp-tutorial.md#deploy-the-mcp-server-project).
+Before deploying the server, add the required app setting `AzureWebJobsFeatureFlags` (plural) with the value `EnableMcpCustomHandlerPreview`. For more information, see [Deploy the MCP server project](functions-mcp-tutorial.md#deploy-the-mcp-server-project).
 
 Using a `configuration Profile` value of `mcp-custom-handler` automatically configures these Functions host settings, which are required for running your MCP server in Azure Functions: 
 
