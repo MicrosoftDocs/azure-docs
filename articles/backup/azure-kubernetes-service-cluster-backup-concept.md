@@ -139,7 +139,7 @@ Also, as part of the backup and restore operations, the following roles are assi
 >[!Note]
 >AKS backup allows you to assign these roles during backup and restore processes through the Azure portal with a single click.
 
-- Restrict access to authorized users and services for the storage account selected for the extension and the snapshot resource group selected as part of the backup instance, as these contain sensitive data. Any data loss or corruption could make recovery points irrecoverable. Do not apply locks or tiering policies to these resources, as the backup extension requires them to remain in their original state for proper functioning.
+- Restrict access to authorized users and services for the storage account selected for the extension and the snapshot resource group selected as part of the backup instance, as these resources contain sensitive data. Any data loss or corruption could make recovery points irrecoverable. Don't apply locks or tiering policies to these resources, as the backup extension requires them to remain in their original state for proper functioning.
 
 ## Next steps
 
