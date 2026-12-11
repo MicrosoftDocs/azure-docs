@@ -203,7 +203,7 @@ After validation is complete, select the menu on the right of the server, and th
      - **Pause replication**: Temporarily pauses replication for the server. Use this option to free up replication resources for higher-priority servers. Available only when the server is in **Delta sync**.
      - **Resume replication**: Resumes replication for a server that was previously paused.
      - **Stop replication**: Stops replication for the server when you no longer want to replicate or migrate it.
-     - **Repair replication**: Repairs replication when the server encounters issues that require the replication configuration to be recovered.
+     - **Repair replication**: Repairs or Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source.
      - **Complete migration**: Stops replication, and cleans up temporary migration resources after you verify that the migrated Azure VM is working as expected.
        
 7. Update **Compute**, **Network**, and **Disk** settings after initiating replication: You can update the Compute, Network, and Disk settings (OS disk selection and disk name only) of a replicating VM when no replication or migration operations are actively running.
