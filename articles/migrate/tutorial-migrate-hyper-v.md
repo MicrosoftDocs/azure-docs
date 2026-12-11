@@ -281,7 +281,21 @@ After validation is complete, select the menu on the right of the server, and th
    The following actions are optional and needed only for specific replication or recovery scenarios. You can access them from the menu for each server.    
      - **Stop replication**: Stops replication for the server when you no longer want to replicate or migrate it.
      - **Resynchronize**: Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source.
+  
+  >[!NOTE]
+  > - **Pause replication**, **Resume replication**, and **Complete migration** operations are not supported for Hyper-V migrations using replication provider. They are only supported for VMWare agentless migrations.
 
+7. Update **Compute**, **Network**, and **Disk** settings after initiating replication: You can update the Compute, Network, and Disk settings (OS disk selection and disk name only) of a replicating VM when no replication or migration operations are actively running.
+     - **Delta sync**: Settings can be updated when the VM is in the Delta sync state and no delta synchronization cycle is in progress.
+     - **Initial replication**: If initial replication is queued or in progress, wait for the initial replication cycle to complete before updating the settings.
+     - **Active delta sync**: If a delta synchronization cycle is in progress, wait for the cycle to complete before making changes.
+     - **Migration**: Settings can't be updated once final migration has been initiated. Does not apply to Test Migration.
+       
+    > [!NOTE]
+    > - After initiating final migration, you can't modify the Compute, Network, or Disk settings. To change these settings, stop replication and reinitiate it with the required configuration.
+    > - You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
+    > - Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
+    > - Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.
 ## Post-migration best practices
 
 - For increased resilience:
