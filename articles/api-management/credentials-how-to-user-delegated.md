@@ -47,16 +47,10 @@ You need to provision the Azure API Management Data Plane service principal to g
 
 1. Sign in to Azure PowerShell.
 
-1. If the AzureAD module isn't already installed, install it with the following command:
-
-    ```powershell
-    Install-Module -Name AzureAD -Scope CurrentUser -Repository PSGallery -Force
-    ```
-
 1. Connect to your tenant with the following command:
 
     ```powershell
-    Connect-AzureAD -TenantId "<YOUR_TENANT_ID>"
+    Connect-AzAccount -Tenant "<YOUR_TENANT_ID>"
     ```
 
 1. If prompted, sign in with administrator account credentials for your tenant.
@@ -64,7 +58,7 @@ You need to provision the Azure API Management Data Plane service principal to g
 1. Provision the Azure API Management Data Plane service principal with the following command:
 
     ```powershell
-    New-AzureADServicePrincipal -AppId c8623e40-e6ab-4d2b-b123-2ca193542c65 -DisplayName "Azure API Management Data Plane"
+    New-AzADServicePrincipal -ApplicationId c8623e40-e6ab-4d2b-b123-2ca193542c65
     ```
 
 ## Step 2: Create a Microsoft Entra app registration
