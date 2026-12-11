@@ -21,7 +21,7 @@ Azure Backup now allows you to back up AKS clusters (cluster resources and persi
 
 - The extension enables backup and restore capabilities for the containerized workloads and persistent volumes used by the workloads running in AKS clusters. 
 
-- Backup Extension is installed in its own namespace `dataprotection-microsoft` by default. It is installed with cluster wide scope that allows the extension to access all the cluster resources. During the extension installation, it also creates a User-assigned Managed Identity (Extension Identity) in the Node Pool resource group. 
+- By default, install Backup Extension in its own namespace `dataprotection-microsoft`. Install it with cluster-wide scope so the extension can access all the cluster resources. During the extension installation, it also creates a user-assigned managed identity (Extension Identity) in the node pool resource group. 
 
 - Apply least-privilege access controls using Kubernetes RBAC or Azure RBAC to the `dataprotection-microsoft` namespace, namespaces used for backup/restore hooks, and resource modifier ConfigMaps. These resources contain sensitive information, and unauthorized modifications could cause backup-related operations to fail or result in unintended behavior.
 
