@@ -93,7 +93,7 @@ To enable backup for an AKS cluster, see the following prerequisites: .
 
   >[!NOTE]
   >
-  >The Velero CRDs installed in the cluster are shared between AKS Backup and the customer’s own Velero installation. However, the versions used by each installation may differ, potentially leading to failures due to contractmismatches.
+  >The Velero CRDs installed in the cluster are shared between AKS Backup and the customer’s own Velero installation. However, the versions used by each installation might differ, potentially leading to failures due to contract mismatches.
   >
   >Additionally, custom Velero configurations created by the customer—such as a VolumeSnapshotClass for Velero CSI-based snapshotting—might interfere with the AKS Backup snapshotting setup.
   >
