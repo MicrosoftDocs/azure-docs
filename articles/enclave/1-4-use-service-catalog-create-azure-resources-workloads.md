@@ -82,7 +82,7 @@ In this tutorial, part four of eight, you create Azure resources using service c
 
    :::image type="content" source="./media/tutorial-step-four-service-catalog-web-app-create-trust.png" alt-text="Screenshot showing the warning popup to trust the authors of the template code." border="True" lightbox="./media/tutorial-step-four-service-catalog-web-app-create-trust.png":::
 
-1. Select your subscription to check for existing Azure Enclave resources.
+1. Select your subscription.
 1. Select the `Enclave-WebApp` enclave, `wl-webapp-frontend` workload, and `rg-webapp-frontend` workload resource group.
 1. The virtual network prepopulates based on the enclave definition. Then select the `webapp-subnet` subnet for "outbound" and `common-subnet` for "inbound".
 1. For "Private DNS Zone RG", select `rg-webapp-frontend`.
