@@ -49,7 +49,7 @@ These public endpoints are required for Azure's underlying software-defined netw
 
 ### Does Azure Route Server support IPv6 BGP peering with Network Virtual Appliances (NVAs)?
 No. Azure Route Server supports Multiprotocol BGP (MP-BGP) in dual-stack configurations, enabling the exchange of both IPv4 and IPv6 routing information over BGP sessions established using IPv4.
-BGP peering between Azure Route Server and Network Virtual Appliances (NVAs) must be established using IPv4 addresses. IPv6-based BGP peering sessions are not supported. With MP-BGP, a single IPv4-based BGP session can exchange both IPv4 and IPv6 routes.
+BGP peering between Azure Route Server and Network Virtual Appliances (NVAs) must use IPv4 addresses. Azure Route Server doesn't support IPv6-based BGP peering sessions. By using MP-BGP, a single IPv4-based BGP session can exchange both IPv4 and IPv6 routes.
 
 ### Does Azure Route Server support IPv6?
 
