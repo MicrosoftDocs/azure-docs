@@ -210,4 +210,4 @@ The following constraints apply to Azure Load Balancer SNAT. Individual constrai
 
 *	[Support and troubleshooting for Azure Load Balancer](./load-balancer-support-help.md)
 *	[Review SNAT metrics](./load-balancer-standard-diagnostics.md#how-do-i-check-my-snat-port-usage-and-allocation) and familiarize yourself with the correct way to filter, split, and view them.
-*	Learn how to [migrate your existing outbound connectivity method to Azure NAT Gateway](../virtual-network/nat-gateway/tutorial-migrate-outbound-nat.md).
+*	Learn how to [migrate your existing outbound connectivity method to Azure NAT Gateway](../nat-gateway/tutorial-migrate-outbound-nat.md).
