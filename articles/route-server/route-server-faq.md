@@ -47,6 +47,10 @@ These public endpoints are required for Azure's underlying software-defined netw
 > [!NOTE]
 > Azure signs these certificates with an internal certificate authority, so this certificate chain appears not to be signed by a known trusted authority. This doesn't represent an SSL vulnerability.
 
+### Does Azure Route Server support IPv6 BGP peering with Network Virtual Appliances (NVAs)?
+No. Azure Route Server supports Multiprotocol BGP (MP-BGP) in dual-stack configurations, enabling the exchange of both IPv4 and IPv6 routing information over BGP sessions established using IPv4.
+BGP peering between Azure Route Server and Network Virtual Appliances (NVAs) must be established using IPv4 addresses. IPv6-based BGP peering sessions are not supported. With MP-BGP, a single IPv4-based BGP session can exchange both IPv4 and IPv6 routes.
+
 ### Does Azure Route Server support IPv6?
 
 No. If you deploy a virtual network with an IPv6 address space and later deploy an Azure Route Server in the same virtual network, this breaks connectivity for IPv6 traffic.
