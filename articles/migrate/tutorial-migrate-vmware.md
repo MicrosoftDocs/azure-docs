@@ -210,7 +210,7 @@ After validation is complete, select the menu on the right of the server, and th
      - **Delta sync**: Settings can be updated when the VM is in the Delta sync state and no delta synchronization cycle is in progress.
      - **Initial replication**: If initial replication is queued or in progress, wait for the initial replication cycle to complete before updating the settings.
      - **Active delta sync**: If a delta synchronization cycle is in progress, wait for the cycle to complete before making changes.
-     - **Migration**: Settings cannot be updated once final migration has been initiated. Does not apply to Test Migration.
+     - **Migration**: Settings can't be updated once final migration has been initiated. Does not apply to Test Migration.
        
     > [!NOTE]
     > - After initiating final migration, you can't modify the Compute, Network, or Disk settings. To change these settings, stop replication and reinitiate it with the required configuration.
