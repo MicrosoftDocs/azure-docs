@@ -59,7 +59,7 @@ The key benefits of soft delete are:
 
 - **Soft delete for vaults**: You can move vaults with soft-deleted items into a soft-deleted state. If necessary, you can recover soft-deleted vaults within the configured retention period. Also during the retention period, you can create a new Recovery Services vault or Backup vault with the same name in the same resource group as the soft-deleted vault.
 
-- **Reconfiguration of soft-deleted backup items**: You can configure backup for the items in a soft-deleted state with another vault of your choice. [Learn more](../business-continuity-center/tutorial-reconfigure-backup-alternate-vault.md).
+- **Reconfiguration of soft-deleted backup items**: You can configure backup for the items in a soft-deleted state with another vault of your choice. [Learn more](../resiliency/tutorial-reconfigure-backup-alternate-vault.md).
 
 - **Soft delete and re-registration of backup containers**: You can unregister the backup containers (which you can soft delete) if you deleted all backup items in the container. You can then register such soft-deleted containers to other vaults. This ability is applicable for supported workloads only, including backups for SQL Server on Azure Virtual Machines, SAP HANA on Azure Virtual Machines, and on-premises servers.
 

@@ -168,7 +168,7 @@ You can also monitor restore progress from the Recovery Services vault:
  >- Trailing dots in any directory path can lead to failures in the restore.
 >- Restore of a file or folder with length *>2 KB* or with characters `xFFFF` or `xFFFE` isn't supported from snapshots.
 
-Learn more [about monitoring jobs across your business continuity estate](../business-continuity-center/tutorial-monitor-operate.md)
+Learn more [about monitoring jobs across your business continuity estate](../resiliency/tutorial-monitor-operate.md)
 
 ## Next steps
 
