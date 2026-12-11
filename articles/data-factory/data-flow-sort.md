@@ -8,7 +8,8 @@ ms.reviewer: daperlov
 ms.subservice: data-flows
 ms.topic: reference
 ms.custom: synapse
-ms.date: 04/27/2026
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Sort transformation in mapping data flow
@@ -18,7 +19,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Sort**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **Sort** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 The sort transformation allows you to sort the incoming rows on the current data stream. You can choose individual columns and sort them in ascending or descending order.
 

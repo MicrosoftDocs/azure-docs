@@ -36,6 +36,8 @@ Use the [az webapp config appsettings set](/cli/azure/webapp/config/appsettings#
 
 Next, create a ZIP file of your application. You only need to include components of the application itself. You do not need to include any files or directories that start with a dot (`.`) such as `.venv`, `.gitignore`, `.github`, or `.vscode`.
 
+For Django apps, complete the [Django checks](../../quickstart-python.md#prepare-a-django-app-for-packaging-and-deployment) before creating the ZIP file or deploying.
+
 #### [Windows](#tab/windows)
 
 On Windows, use a program like 7-Zip to create a ZIP file needed to deploy the application.

@@ -5,7 +5,7 @@ author: dcstwh
 ms.author: weetok
 ms.subservice: data-flows
 ms.topic: concept-article
-ms.date: 04/27/2026
+ms.date: 12/10/2026
 ---
 
 # External call transformation in mapping data flows
@@ -15,7 +15,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Custom column**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **External call** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 The external call transformation enables data engineers to call out to external REST end points row-by-row in order to add custom results into your data flow streams.
 

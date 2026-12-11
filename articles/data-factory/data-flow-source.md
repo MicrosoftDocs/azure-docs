@@ -6,7 +6,7 @@ author: dcstwh
 ms.author: weetok
 ms.subservice: data-flows
 ms.topic: how-to
-ms.date: 04/27/2026
+ms.date: 12/10/2026
 ---
 
 # Source transformation in mapping data flows
@@ -16,7 +16,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Get Data**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **Source** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms). For the connectors you can use, see [Supported connectors](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms#supported-connectors).
 
 A source transformation configures your data source for the data flow. When you design data flows, your first step is always configuring a source transformation. To add a source, select the **Add Source** box in the data flow canvas.
 

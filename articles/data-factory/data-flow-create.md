@@ -6,7 +6,7 @@ ms.author: weetok
 ms.reviewer: makromer
 ms.subservice: data-flows
 ms.topic: quickstart
-ms.date: 04/27/2026
+ms.date: 12/10/2026
 ms.custom: sfi-image-nochange
 ---
 
@@ -17,7 +17,7 @@ ms.custom: sfi-image-nochange
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  To create a dataflow in Microsoft Fabric, see [Quickstart: Create your first Dataflow Gen2 to get and transform data](/fabric/data-factory/create-first-dataflow-gen2).
+> To create a mapping data flow in Microsoft Fabric, see [Create a mapping data flow transform in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms#create-a-mapping-data-flow-transform-in-dataflow-gen2).
 
 A mapping data flow provides a way to transform data at scale without any coding required. You can design a data transformation job in the data flow designer by constructing a series of transformations. Start with any number of source transformations, followed by data transformation steps. Then, complete your data flow with a sink to land your results in a destination.
 
