@@ -206,6 +206,9 @@ After validation is complete, select the menu on the right of the server, and th
      - **Repair replication**: Repairs or Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source. 
      - **Complete migration**: Stops replication, and cleans up temporary migration resources after you verify that the migrated Azure VM is working as expected.  
 
+     - **Repair replication**: Repairs or Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source.
+     - **Complete migration**: Stops replication, and cleans up temporary migration resources after you verify that the migrated Azure VM is working as expected.
+       
 7. Update **Compute**, **Network**, and **Disk** settings after initiating replication: You can update the Compute, Network, and Disk settings (OS disk selection and disk name only) of a replicating VM when no replication or migration operations are actively running.
      - **Delta sync**: Settings can be updated when the VM is in the Delta sync state and no delta synchronization cycle is in progress.
      - **Initial replication**: If initial replication is queued or in progress, wait for the initial replication cycle to complete before updating the settings.
@@ -217,6 +220,7 @@ After validation is complete, select the menu on the right of the server, and th
     > - You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
     > - Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
     > - Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.
+
 
 ## Monitor and expedite migrations to remediate slow or stuck replications
        
