@@ -30,7 +30,7 @@ You can follow the steps here using a Mac, Windows, or Linux machine. Once the p
 * An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 * [Git](https://git-scm.com/)
 * [PHP](https://php.net/downloads.php)
-* [Azure CLI](/cli/azure/install-azure-cli) to run commands in any shell to create and configure Azure resources.
+* Install the latest stable Azure CLI locally; use the [Azure CLI installation page](/cli/azure/install-azure-cli) to check your installed version and update it if needed.
 
 ## Download the sample repository
 
