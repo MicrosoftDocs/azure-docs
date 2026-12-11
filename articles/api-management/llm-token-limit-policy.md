@@ -81,7 +81,7 @@ The policy monitors and enforces token limits using actual token usage data retu
 - **Streaming**: When streaming is enabled in the API request (`stream: true`), prompt tokens are always estimated regardless of the `estimate-prompt-tokens` setting. Completion tokens are also estimated when responses are streamed.
 - **Image input**: For models that accept image input, image tokens are generally counted by the backend LLM and included in limit and quota calculations. However, when streaming is enabled or `estimate-prompt-tokens` is set to `true`, the policy overcounts each image as a maximum of 1200 tokens.
 - **Concurrency**: Because the exact number of tokens consumed can't be determined until responses are received from the backend, concurrent or near-concurrent requests can temporarily exceed the configured token limit. Once responses are processed and the limit is exceeded, subsequent requests are blocked until the limit resets.
-- **Remaining quota accuracy**: The estimated remaining token quota returned in `remaining-quota-tokens-variable-name` or `remaining-quota-tokens-header-name` may be larger than expected based on actual token consumption, and becomes more accurate as the quota is approached.
+- **Remaining quota accuracy**: The estimated remaining token quota returned through `remaining-quota-tokens-variable-name` or `remaining-quota-tokens-header-name` may not always be available. When returned, the estimate may be higher than expected based on actual token consumption. The estimate becomes available and more accurate as token consumption approaches the quota limit.
 - 
 ## Examples
 
