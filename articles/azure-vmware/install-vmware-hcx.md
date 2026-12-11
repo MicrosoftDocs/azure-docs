@@ -54,46 +54,6 @@ This article also teaches you how to do the following tasks:
 
    :::image type="content" source="media/tutorial-vmware-hcx/configure-hcx-appliance-for-migration-using-hcx-tab.png" alt-text="Screenshot showing the Migration using VMware HCX tab under Connectivity." lightbox="media/tutorial-vmware-hcx/configure-hcx-appliance-for-migration-using-hcx-tab.png":::
 
-## VMware HCX license edition 
-
-HCX offers various [services](https://techdocs.broadcom.com/us/en/vmware-cis/hcx/vmware-hcx/4-10/vmware-hcx-user-guide-4-10/vmware-hcx-services.html) based on the type of license installed with the system. Advanced delivers basic connectivity and mobility services to enable hybrid interconnect and migration services. HCX Enterprise offers more services than what standard licenses provide. Some of those services include; Mobility Groups, Replication assisted vMotion (RAV), Mobility Optimized Networking, Network Extension High availability, OS assisted Migration, and others. 
-
->[!Note]
-> VMware HCX Enterprise is available for Azure VMware Solution customers at no additional cost.  
-
-- HCX is now installed as Enterprise for all new HCX installations in Azure VMware solution. 
-- Existing HCX Advanced customers can upgrade to HCX Enterprise using the Azure portal. Use the following steps to upgrade to HCX Enterprise using Azure portal.
-
-    1. Under **Manage** in the left navigation, select **Add-ons**, then the **Migration using HCX** tab. 
-    2. Select the **Upgrade to HCX Enterprise** button to enable HCX Enterprise edition.
-
-       :::image type="content" source="media/tutorial-vmware-hcx/upgrade-to-hcx-enterprise-on-migration-using-hcx-tab.png" alt-text="Screenshot showing upgrade to VMware HCX Enterprise using VMware HCX tab under Add-ons." lightbox="media/tutorial-vmware-hcx/upgrade-to-hcx-enterprise-on-migration-using-hcx-tab.png":::
-
-    3. Confirm the update to HCX Enterprise edition by selecting **Yes**.
-
-       :::image type="content" source="media/tutorial-vmware-hcx/update-to-hcx-enterprise-edition-on-migration-using-hcx-tab.png" alt-text="Screenshot showing confirmation to update to VMware HCX Enterprise using VMware HCX tab under Add-ons." lightbox="media/tutorial-vmware-hcx/update-to-hcx-enterprise-edition-on-migration-using-hcx-tab.png":::
-
-        >[!IMPORTANT]
-        > If you upgraded VMware HCX from advanced to Enterprise, enable the new features in the compute profile and perform resync in service mesh to select a new feature like, Replication Assisted vMotion (RAV).
-
-    4. Change Compute profile after HCX upgrade to HCX Enterprise.
-
-        1. On HCX UI, select **Infrastructure** > **Interconnect**, then select **Edit**.
-        1. Select services you want activated like, Replication Assisted vMotion (RAV) and OS assisted Migration, which is available with VMware HCX Enterprise only.
-        1. Select **Continue**, review the settings, then select **Finish** to create the Compute Profile.
-
-    5. If compute profile is being used in service mesh(es), resync service mesh.
-
-        1. Go to **Interconnect** > **Service Mesh**.
-        1. Select **Resync**, then verify that the changes appear in the Service Mesh configuration.
-
-- Downgrading from HCX Enterprise Edition to HCX Advanced is possible without redeploying. 
-
-    1. Verify that you reverted to an HCX Advanced configuration state and you aren't using the Enterprise features. 
-
-    1. If you plan to downgrade, verify that no scheduled migrations, [Enterprise services](https://techdocs.broadcom.com/us/en/vmware-cis/hcx/vmware-hcx/4-9/vmware-hcx-user-guide-4-9/vmware-hcx-services.html) like RAV or HCX MON, etc. are active. Open a [support request](https://rc.portal.azure.com/#create/Microsoft.Support) to request downgrade. 
-
-
 ## VMware HCX Connector on-premises 
 
 Use the following steps to download the VMware HCX Connector OVA file, and then deploy the VMware HCX Connector to your on-premises vCenter Server. 

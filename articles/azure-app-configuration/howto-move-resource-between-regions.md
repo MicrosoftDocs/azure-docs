@@ -36,13 +36,13 @@ Before you begin, keep in mind the following concepts:
 
 Follow these steps to export your configuration to the target store using the Azure portal:
 
-1. Navigate to your source configuration store in the [Azure portal](https://portal.azure.com) and select **Import/Export** under **Operations**.
+1. Go to your source configuration store in the [Azure portal](https://portal.azure.com) and select **Import/export** under **Configuration management**.
 1. Select **Export** and choose **App Configuration** in the **Target Service** dropdown.
     ![Export to another configuration store](media/howto-move-resource-between-regions/export-to-config-store.png)
 1. Click on **Select Resource** and enter your **Subscription** and **Resource group**. The **Resource** is the name of the target configuration store you created previously.
 1. Select **Apply** to verify your target configuration store.
 1. Leave the **From label**, **Time**, and **Label** fields with their default values and select **Apply**. For more information about labels, go to [Keys and values](concept-key-value.md).
-1. To verify that your configurations have been successfully transferred from your source to your target store, navigate to your target configuration store in the portal. Select **Configuration Explorer** under **Operations** and verify that this contains the same key-values as those in your original store.
+1. To verify that your configurations were successfully transferred from your source to your target store, go to your target configuration store in the portal. Select **Configuration explorer** under **Configuration management** and verify that this store contains the same key-values as those in your original store.
 
 ### [Azure CLI](#tab/azcli)
 
