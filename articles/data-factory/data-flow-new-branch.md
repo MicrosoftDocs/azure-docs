@@ -7,7 +7,8 @@ ms.author: weetok
 ms.subservice: data-flows
 ms.topic: how-to
 ms.custom: synapse
-ms.date: 04/27/2026
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Creating a new branch in mapping data flow
@@ -17,7 +18,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Reference**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **New branch** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 Add a new branch to do multiple sets of operations and transformations against the same data stream. Adding a new branch is useful when you want to use the same source to for multiple sinks or for self-joining data together.
 

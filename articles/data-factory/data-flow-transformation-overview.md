@@ -7,7 +7,8 @@ ms.author: weetok
 ms.subservice: data-flows
 ms.custom: synapse
 ms.topic: reference
-ms.date: 04/27/2026
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Mapping data flow transformation overview
@@ -17,7 +18,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  To compare these transformations to their Dataflow Gen2 equivalents, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, mapping data flow transformations run in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms). For the transformations you can use, see [Supported transformations](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms#supported-transformations).
 
 Below is a list of the transformations currently supported in mapping data flow. Click on each transformations to learn its configuration details.
 
