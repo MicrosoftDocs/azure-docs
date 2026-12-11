@@ -191,7 +191,7 @@ Add a feature flag called *Beta* to the App Configuration store and leave **Labe
 
 1. Sign in to the [Azure portal](https://portal.azure.com). Select **All resources**, and select the App Configuration store that you created previously. 
 
-1. Select **Feature manager** and locate the **Beta** feature flag. Enable the flag by selecting the checkbox under **Enabled**.
+1. Under **Feature management**, select **Feature flags** and locate the **Beta** feature flag. Turn on the **Enabled** toggle to enable the flag.
 
 1. Wait a few moments for the refresh interval time window to pass. You will see the updated log message.
 
