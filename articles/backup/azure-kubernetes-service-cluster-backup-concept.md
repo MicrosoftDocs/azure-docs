@@ -23,7 +23,7 @@ Azure Backup now allows you to back up AKS clusters (cluster resources and persi
 
 - By default, install Backup Extension in its own namespace `dataprotection-microsoft`. Install it with cluster-wide scope so the extension can access all the cluster resources. During the extension installation, it also creates a user-assigned managed identity (Extension Identity) in the node pool resource group. 
 
-- Apply least-privilege access controls using Kubernetes RBAC or Azure RBAC to the `dataprotection-microsoft` namespace, namespaces used for backup/restore hooks, and resource modifier ConfigMaps. These resources contain sensitive information, and unauthorized modifications could cause backup-related operations to fail or result in unintended behavior.
+- Apply least-privilege access controls by using Kubernetes RBAC or Azure RBAC to the `dataprotection-microsoft` namespace, namespaces used for backup and restore hooks, and resource modifier ConfigMaps. These resources contain sensitive information, and unauthorized modifications could cause backup-related operations to fail or result in unintended behavior.
 
 - Backup Extension uses a blob container (provided in input during installation) as a default location for backup storage. To access this blob container, the Extension Identity requires *Storage Blob Data Contributor* role on the storage account that has the container.
 
