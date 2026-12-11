@@ -6,7 +6,7 @@ ms.author: weetok
 ms.reviewer: makromer
 ms.subservice: data-flows
 ms.topic: tutorial
-ms.date: 04/18/2025
+ms.date: 12/09/2026
 ms.custom: sfi-image-nochange
 
 #customer intent: As a data factory user, I want to know the basics of creating a data flow so that I can apply these principals to my own data and begin using Data Factory for our workflows.
@@ -21,7 +21,7 @@ ms.custom: sfi-image-nochange
 
 In this tutorial, you use the Azure Data Factory user interface (UX) to create a pipeline that copies and transforms data from an Azure Data Lake Storage (ADLS) Gen2 source to an ADLS Gen2 sink using mapping data flow. The configuration pattern in this tutorial can be expanded upon when transforming data using mapping data flow
 
-This tutorial is meant for mapping data flows in general. Data flows are available both in Azure Data Factory and Synapse Pipelines. If you're new to data flows in Azure Synapse Pipelines, follow [Data Flow using Azure Synapse Pipelines](../synapse-analytics/concepts-data-flow-overview.md).
+This tutorial is meant for mapping data flows in general. Data flows are available both in Azure Data Factory and Synapse Pipelines. If you're new to data flows in Azure Synapse Pipelines, follow [Data Flow using Azure Synapse Pipelines](../synapse-analytics/concepts-data-flow-overview.md). Mapping data flows are also generally available in Microsoft Fabric as [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 In this tutorial, you do the following steps:
 

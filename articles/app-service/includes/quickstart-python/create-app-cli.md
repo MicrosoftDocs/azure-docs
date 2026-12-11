@@ -29,6 +29,8 @@ az webapp config appsettings set --name <app-name> --resource-group myResourceGr
 * Replace `eastus` with your preferred region. To list available regions, run [`az account list-locations`](/cli/azure/account#az-account-list-locations) with `--output table`.
 * The `SCM_DO_BUILD_DURING_DEPLOYMENT` setting enables the Oryx build, including installation of the dependencies in *requirements.txt*, when you deploy the source archive.
 
+For Django apps, complete the [Django checks](../../quickstart-python.md#prepare-a-django-app-for-packaging-and-deployment) before creating the ZIP file or deploying.
+
 Create a ZIP file with the application files, including *requirements.txt*, at the root of the archive. Exclude local files such as *.venv*, *.git*, and *.env*. For platform-specific instructions, see [Create a ZIP file of your application](../../quickstart-python.md#deploy-your-application-code-to-azure) in the **Deploy using a ZIP file** tab. Then deploy the archive by using [az webapp deploy](/cli/azure/webapp#az-webapp-deploy):
 
 ```azurecli
