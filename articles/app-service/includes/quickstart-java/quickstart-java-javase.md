@@ -28,7 +28,7 @@ If Maven isn't your preferred development tool, check out similar articles for J
   1. Sign in to Azure if necessary, and make sure you're in the **Bash** environment of Cloud Shell.
   1. Select **Copy** in a code block, paste the code into Cloud Shell, and run it.
 
-  If you use the Azure CLI from a local terminal, use the [Azure CLI install page](/cli/azure/install-azure-cli) to check that you have the latest stable version and update it if needed; otherwise, continue using Cloud Shell for the deployment steps.
+  If you use the Azure CLI locally instead, run `az upgrade` to update to the latest version.
 
 ## Get the sample app
 
@@ -75,7 +75,13 @@ Then change your working directory to the project folder by running `cd my-webap
 
 The App Service deployment process uses your Azure credentials from Cloud Shell automatically. The Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
 
-To discover locations for your Azure account or subscription, run [`az account list-locations --output table`](/cli/azure/account#az-account-list-locations).
+To list the regions that support the Linux P1v2 App Service plan that this quickstart uses, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations). If you choose a different pricing tier, replace `P1V2` with that SKU.
+
+```azurecli
+az appservice list-locations --sku P1V2 --linux-workers-enabled --output table
+```
+
+A supported region doesn't guarantee a successful deployment. Subscription quota, Azure Policy, or regional capacity can still block it.
 
 Run the following Maven command to configure the deployment by setting the App Service operating system and Java version.
 

@@ -4,7 +4,7 @@ description: Learn to deploy app packages, discrete libraries, static files, or 
 author: btardif
 ms.author: byvinyal
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 12/11/2026
 ai-usage: ai-assisted
 ms.custom: devx-track-azurecli
 
@@ -109,13 +109,13 @@ az webapp config appsettings set --resource-group <group-name> --name <app-name>
 ```
 
 > [!NOTE]
-> The `az webapp config appsettings set` output shows `"value": null` for `SCM_DO_BUILD_DURING_DEPLOYMENT` because the Azure CLI redacts app setting values in the output of this command. A `null` value doesn't mean that the setting failed to save. To optionally confirm the stored value, run the following command. Use the same app and resource group (and the same `--slot` value, if you use a deployment slot) that you used to set the value.
+> The command output shows `"value": null` for every app setting because the Azure CLI doesn't return app setting values, to protect secrets. The setting is still saved. To confirm the stored value, run:
 >
 > ```azurecli
 > az webapp config appsettings list --resource-group <group-name> --name <app-name> --query "[?name=='SCM_DO_BUILD_DURING_DEPLOYMENT'].value | [0]" --output tsv
 > ```
 >
-> If the read succeeds and the setting is stored as `true`, the command returns `true`. For more information, see [Configure app settings](configure-common.md#configure-app-settings).
+> The command returns `true`. If you use a deployment slot, add `--slot <slot-name>`. For more information, see [Configure app settings](configure-common.md#configure-app-settings).
 
 For more information, see [Kudu documentation](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file-or-url).
 
