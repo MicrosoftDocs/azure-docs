@@ -87,12 +87,13 @@ In the terminal, replace `<app-name>` with a globally unique name and create the
 ```azurecli
 az group create --name myResourceGroup --location eastus
 az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux
-az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "PHP:8.2"
+az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "PHP:8.4"
 ```
 
 - If the `az` command isn't recognized, be sure you have [Azure CLI](/cli/azure/install-azure-cli) installed.
-- The `--runtime "PHP:8.2"` argument creates a PHP 8.2 web app; `--is-linux` selects App Service on Linux.
-- The `--sku P0v3` argument selects a paid Premium v3 plan. Replace `eastus` with your preferred region. You can list available regions with [`az account list-locations`](/cli/azure/account#az-account-list-locations).
+- The `--runtime "PHP:8.4"` argument creates a PHP 8.4 web app; `--is-linux` selects App Service on Linux.
+- The `--sku P0v3` argument selects a paid Premium v3 plan. To use the Free tier instead, replace `--sku P0v3` with `--sku F1`.
+- Replace `eastus` with your preferred region. To list regions that support your plan's SKU, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations) with `--sku P0v3` (or `--sku F1`) and `--linux-workers-enabled`.
 
 Create a ZIP archive containing the files in the *php-docs-hello-world* directory at its root, not the enclosing directory. On Linux or macOS, run `zip -r ../app.zip . -x '*/.git/*' '*/.env*'` from the application directory. On Windows, run `Compress-Archive -Path * -DestinationPath ..\app.zip` in PowerShell from the application directory. Then deploy it:
 
@@ -117,11 +118,11 @@ Browse to `https://<app-name>.azurewebsites.net` to see the deployed application
     - Under **Resource group**, select **Create new**. Type *myResourceGroup* for the name.
     - Under **Name**, type a globally unique name for your web app.
     - Under **Publish**, select **Code**.
-    - Under **Runtime stack** select **PHP 8.2**.
+    - Under **Runtime stack** select **PHP 8.4**.
     - Under **Operating System**, select **Linux**.
     - Under **Region**, select an Azure region close to you.
     - Under **App Service Plan**, create an app service plan named *myAppServicePlan*.
-    - Under **Pricing plan**, select **Free F1**.
+    - Under **Pricing plan**, select **Premium v3 P0v3**. This paid plan incurs a cost in your Azure subscription. To use the Free tier instead, select **Free F1**.
 
     :::image type="content" source="./media/quickstart-php/app-service-details-php.png" lightbox="./media/quickstart-php/app-service-details-php.png" alt-text="Screenshot of new App Service app configuration for PHP in the Azure portal.":::
 
