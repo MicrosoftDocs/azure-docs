@@ -46,7 +46,7 @@ The steps in the video are also described in the following sections.
 
 - Have an Azure account with an active subscription. If you don't have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Install [Node.js LTS](https://nodejs.org). Run the command `node --version` to verify that Node.js is installed.
-- The latest stable Azure CLI installed locally. Use the [Azure CLI installation page](/cli/azure/install-azure-cli) to check your installed version and update it if needed.
+- The [Azure CLI](/cli/azure/install-azure-cli) installed locally. If it's already installed, run `az upgrade` to update to the latest version.
 
 ::: zone-end
 
