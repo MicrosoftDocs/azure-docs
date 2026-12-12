@@ -121,7 +121,7 @@ To deploy a different language stack, update `linuxFxVersion` with appropriate v
 | Java | `linuxFxVersion="TOMCAT\|11.0-java21"` |
 | Python | `linuxFxVersion="PYTHON\|3.14"` |
 
-Use `az webapp list-runtimes --os-type linux --support supported --output table` to review supported Linux runtimes and their end-of-life dates. The `linuxFxVersion` property uses a pipe (`|`) between the stack and version; the CLI runtime catalog's `config` field uses a colon (`:`).
+Use `az webapp list-runtimes --os-type linux --support active --output table` to review actively supported Linux runtimes and their end-of-life dates. The `linuxFxVersion` property uses a pipe (`|`) between the stack and version; the CLI runtime catalog's `config` field uses a colon (`:`).
 
 ---
 
