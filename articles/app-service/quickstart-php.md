@@ -8,17 +8,14 @@ ms.author: byvinyal
 ms.date: 04/22/2025
 ms.devlang: php
 ms.custom: mode-other, devdivchpfy22, devx-track-azurecli, linux-related-content
-zone_pivot_groups: app-service-platform-windows-linux
 ms.service: azure-app-service
 ---
 
 # Create a PHP web app in Azure App Service
 
-::: zone pivot="platform-windows"  
-[!INCLUDE [quickstart-php-windows-](./includes/quickstart-php/quickstart-php-windows-pivot.md)]
-::: zone-end  
+> [!WARNING]
+> PHP on Windows reached the [end of support](https://github.com/Azure/app-service-linux-docs/blob/master/Runtime_Support/php_support.md#end-of-life-for-php-74) in November 2022. PHP is supported only for App Service on Linux.
 
-::: zone pivot="platform-linux"
 [Azure App Service](overview.md) provides a highly scalable, self-patching service for web hosting. This quickstart shows how to deploy a PHP app to Azure App Service on Linux.
 
 :::image type="content" source="media/quickstart-php/hello-world-in-browser.png" alt-text="Screenshot of the sample app running in Azure.":::
@@ -247,8 +244,6 @@ This command takes a minute to run.
 1. From the resource group page, select **Delete resource group**. Confirm the name of the resource group to finish deleting the resources.
 
 ---
-
-::: zone-end
 
 ## Related content
 
