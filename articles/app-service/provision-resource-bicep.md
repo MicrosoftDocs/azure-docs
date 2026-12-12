@@ -86,7 +86,7 @@ The template contains the following parameters that are predefined for your conv
 |------------|---------|------------------------------|-------------|
 | `webAppName` | string  | `webApp-<uniqueString>` | App name. For more information, see [String functions for ARM templates](../azure-resource-manager/templates/template-functions-string.md#uniquestring). |
 | `location`   | string  | `resourceGroup().location` | App region. For more information, see [Resource functions for ARM templates](../azure-resource-manager/templates/template-functions-resource.md#resourcegroup). |
-| `sku`        | string  | `P0v3`                         | Premium v3 instance size. |
+| `sku`        | string  | `P0v3`                         | Instance size. |
 | `linuxFxVersion`   | string  | `NODE`&#124;`24-LTS`       | Programming language stack and version. |
 | `repositoryUrl`    | string  | `https://github.com/Azure-Samples/nodejs-docs-hello-world`    | External Git repo (optional). |
 | `branch`    | string  | `main`    | Default branch for the code sample. |
@@ -180,7 +180,7 @@ The template contains the following parameters that are predefined for your conv
 |------------|---------|------------------------------|-------------|
 | `webAppName` | string  | `webApp-<uniqueString>` | App name. For more information, see [String functions for ARM templates](../azure-resource-manager/templates/template-functions-string.md#uniquestring). |
 | `location`   | string  | `resourceGroup().location` | App region. For more information, see [Resource functions for ARM templates](../azure-resource-manager/templates/template-functions-resource.md#resourcegroup). |
-| `sku`        | string  | `P1V3`                         | Premium v3 instance size |
+| `sku`        | string  | `P1V3`                         | Instance size |
 | `appServicePlanName`        | string  | `toLower('ASP-${webAppName}')`              | App Service plan name |
 | `dockerContainerImage`    | string  | `mcr.microsoft.com/dotnet/framework/samples:aspnetapp`    | Container image sample |
 
