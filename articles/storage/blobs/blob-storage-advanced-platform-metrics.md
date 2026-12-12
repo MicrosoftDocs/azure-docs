@@ -1,12 +1,12 @@
 ---
-title: Advanced platform metrics for Azure Blob Storage (preview)
+title: Advanced platform metrics for Azure Blob Storage
 description: Learn how to use advanced platform metrics to gain container-level capacity insights for Azure Blob Storage, including per-container storage size and object count.
 recommendations: false
 author: derdanu
 ms.service: azure-blob-storage
 ms.topic: concept-article
 ms.author: normesta
-ms.date: 03/10/2026
+ms.date: 12/09/2026
 ms.custom:
   - "monitoring"
   - sfi-image-nochange
@@ -44,23 +44,10 @@ Both metrics support the **ContainerName** dimension, which you use to split and
 
 - An Azure subscription. If you don't have one, create a [free account](https://azure.microsoft.com/free/).
 - An Azure Storage account with Blob Storage. If you need to create one, see [Create a storage account](/azure/storage/common/storage-account-create).
-- PowerShell 5.1 or later, or Azure CLI installed.
-- Install the **Az.Storage** preview PowerShell module (with admin privileges):
-
-  1. Install the latest PowerShellGet:
-
-     ```powershell
-     Install-Module PowerShellGet -Repository PSGallery -Force
-     ```
-
-  2. Close and reopen the PowerShell console.
-
-  3. Install Az.Storage preview module:
-
-     ```powershell
-     Install-Module Az.Storage -Repository PsGallery -RequiredVersion 9.6.3-preview -AllowClobber -AllowPrerelease -Force
-     ```
-
+- One of the following: 
+  - **Azure portal** (no additional tools required).
+  - **Azure PowerShell** with the `Az.Storage` module installed (latest version recommended).
+  - **Azure CLI** (latest version recommended).
  
 ## Enable advanced platform metrics
 
@@ -334,6 +321,25 @@ If you have **50 containers** in your storage account:
 - **Data points per month** (30 days): 24,000 × 30 = 720,000 billable data points
 
 The actual number of data points depends on your specific configuration, including the number of containers, enabled metrics, and the blob types and access tiers in use.
+
+## Troubleshoot missing metrics
+
+Follow these steps to resolve common issues with advanced platform metrics:
+
+1. **No metrics appear in Azure Monitor**
+   - Check if the Microsoft.Insights resource provider is registered.
+   - Run `az provider show -n Microsoft.Insights` to verify registration.
+   - If not registered, run `az provider register -n Microsoft.Insights`.
+
+2. **Metrics delayed or not updated**
+   - After enabling or updating metrics, wait up to six hours for metrics to appear.
+
+3. **Metrics not available for some containers**
+   - Review the rule filter type and values.
+   - Ensure the rule includes the containers you want.
+
+4. **Metrics missing for new containers**
+   - Update the rule to include new containers, or use the `AllContainersFilter` to include all containers.
 
 ## Limits and considerations
 > [!NOTE]

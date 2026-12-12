@@ -1,6 +1,6 @@
 ---
 title: "Tutorial: Host an MCP server on Azure Functions"
-author: lilyjma
+author: nzthiago
 description: Host your MCP server on Azure Functions with ease. Learn to configure endpoints, enable authentication, and deploy scalable serverless solutions.
 #customer intent: As a developer, I want to enable Microsoft Entra ID authentication for my MCP server so that I can ensure secure access for authorized users.
 ms.author: jiayma
@@ -98,7 +98,7 @@ Use Visual Studio Code to locally create an MCP server project in your preferred
     |Prompt|Selection|
     |--|--|
     |**Select a project type**|Choose `C#`.|
-    |**Select a .NET runtime**|Choose `.NET 8.0 LTS`.|
+    |**Select a .NET runtime**|Choose a [supported .NET version using the isolated worker model](dotnet-isolated-process-guide.md#supported-versions).|
     |**Select a template for your project's first function**|Choose `MCP Tool trigger`.|
     |**Provide a function name**|Type `McpTrigger`.|
     |**Provide a namespace** | Type `My.Functions`. |

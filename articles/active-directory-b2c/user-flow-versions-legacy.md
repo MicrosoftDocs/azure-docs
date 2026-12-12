@@ -2,14 +2,14 @@
 title: Legacy user flow versions in Azure Active Directory B2C  
 description: Learn about legacy versions of user flows available in Azure Active Directory B2C.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 01/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: sfi-ropc-blocked
 

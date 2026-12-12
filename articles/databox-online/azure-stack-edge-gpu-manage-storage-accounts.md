@@ -2,13 +2,13 @@
 title: Azure Stack Edge Pro GPU storage account management | Microsoft Docs 
 description: Describes how to use the Azure portal to manage storage account on your Azure Stack Edge Pro GPU.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 02/05/2025
-ms.author: sipastak
+ms.author: scompton
 ---
 # Use the Azure portal to manage Edge storage accounts on your Azure Stack Edge Pro GPU
 

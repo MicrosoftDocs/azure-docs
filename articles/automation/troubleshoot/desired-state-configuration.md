@@ -6,8 +6,8 @@ ms.subservice:
 ms.date: 04/15/2026
 ms.topic: troubleshooting
 ms.custom: linux-related-content
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Troubleshoot Azure Automation State Configuration issues

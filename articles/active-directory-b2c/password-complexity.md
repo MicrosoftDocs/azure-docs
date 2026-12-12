@@ -3,14 +3,14 @@ title: Configure password complexity requirements
 titleSuffix: Azure AD B2C
 description: How to configure complexity requirements for passwords supplied by consumers in Azure Active Directory B2C.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: how-to
 ms.date: 02/17/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 zone_pivot_groups: b2c-policy-type
 

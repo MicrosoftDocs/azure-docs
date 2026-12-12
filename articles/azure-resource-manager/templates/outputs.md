@@ -3,7 +3,7 @@ title: Outputs in templates
 description: Describes how to define output values in an Azure Resource Manager template (ARM template).
 ms.topic: article
 ms.custom: devx-track-arm-template
-ms.date: 06/26/2026
+ms.date: 12/01/2026
 ---
 
 # Outputs in ARM templates
@@ -110,10 +110,14 @@ If the property name has a hyphen, use brackets around the name instead of dot n
 }
 ```
 
-You can't use the `reference` function in the **outputs** section of a [nested template](linked-templates.md#nested-template). To return the values for a deployed resource in a nested template, convert your nested template to a linked template.
-
 - The [public-IP-address template](https://github.com/Azure/azure-docs-json-samples/blob/master/azure-resource-manager/linkedtemplates/public-ip.json) creates a public IP address and outputs the resource ID.
 - The [load-balancer template](https://github.com/Azure/azure-docs-json-samples/blob/master/azure-resource-manager/linkedtemplates/public-ip-parentloadbalancer.json) links to the preceding template. It uses the resource ID in the output when creating the load balancer.
+
+## Nested templates
+
+A [nested template](linked-templates.md#nested-template) can use the `reference` function in its **outputs** section for a resource that it deploys only when the nested deployment uses `inner` [expression evaluation scope](linked-templates.md#expression-evaluation-scope-in-nested-templates). With `outer` scope, which is the default unless the template uses languageVersion 2.0, the expression is evaluated in the parent template before the nested resource exists. To return such a value, set the scope to `inner` and pass the values that the nested template needs as parameters, or convert the nested template to a [linked template](linked-templates.md#linked-template).
+
+In Bicep, use [modules](../bicep/modules.md) instead of nested templates. Module outputs can return values from the resources that the module deploys.
 
 ## Example template
 
@@ -149,9 +153,37 @@ The following template doesn't deploy any resources. It shows some ways of retur
 }
 ```
 
+## Secure outputs
+
+Use the output types `securestring` or `secureObject` for sensitive values. ARM doesn't save these values to deployment history or return them through ordinary deployment-output retrieval. A parent deployment can consume a child module's secure output through `listOutputsWithSecureValues`; ordinary `reference(...).outputs` doesn't return secure values. Bicep 0.35.1 and later generates the secure-output declarations and access expressions for you. For version requirements, restrictions, and a complete module example, see the [supported-consumer and retrieval matrix](../bicep/outputs.md#supported-consumers-and-retrieval).
+
+The following complete template demonstrates a secure parameter returned as a secure output without hardcoding a secret:
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "languageVersion": "2.0",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "secretValue": {
+      "type": "securestring"
+    }
+  },
+  "resources": {},
+  "outputs": {
+    "secretValue": {
+      "type": "securestring",
+      "value": "[parameters('secretValue')]"
+    }
+  }
+}
+```
+
+Protect each consumer too: re-exported outputs must remain secure, and scripts or pipeline steps must not log the value. For later independent deployments, jobs, or applications, store the secret in [Key Vault](key-vault-parameter.md) and share only its identifier.
+
 ## Get output values
 
-When the deployment succeeds, the output values are automatically returned in the results of the deployment.
+When the deployment succeeds, non-secure output values are automatically returned in the results of the deployment. The following commands don't retrieve secure output values.
 
 To get output values from the deployment history, you can use script.
 

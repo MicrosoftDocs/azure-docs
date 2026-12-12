@@ -2,8 +2,8 @@
 title: Change data capture
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Learn about change data capture in Azure Data Factory and Azure Synapse Analytics.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.subservice: data-movement
 ms.custom: synapse

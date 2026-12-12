@@ -3,8 +3,8 @@ title: Set Up TLS Mutual Authentication
 titleSuffix: Azure App Service
 description: Learn how to set up TLS mutual authentication in Azure App Service to help secure two-way communication between client and server.
 keywords: TLS mutual authentication, Azure App Service security, secure client-server communication
-author: msangapu-msft
-ms.author: msangapu
+author: btardif
+ms.author: byvinyal
 ms.topic: how-to
 ms.date: 05/09/2025
 ms.devlang: csharp
@@ -134,6 +134,8 @@ For some client certificate settings, App Service requires TLS renegotiation to 
 
 > [!NOTE]
 > TLS 1.3 and HTTP 2.0 don't support TLS renegotiation. These protocols don't work if your app is configured with client certificate settings that use TLS renegotiation.
+
+Post-quantum hybrid key exchange is compatible with client certificate authentication when a TLS 1.3 connection negotiates `X25519MLKEM768`. Key exchange and client certificate authentication are separate parts of TLS: hybrid key exchange doesn't replace client certificates or make client certificate authentication post-quantum. It also doesn't change the TLS 1.3 renegotiation limitation or make settings that require renegotiation compatible with TLS 1.3. For more information, see [Post-quantum hybrid key exchange](overview-tls.md#post-quantum-hybrid-key-exchange).
 
 To disable TLS renegotiation and have the app negotiate client certificates during TLS handshake, you must take the following actions in your app:
 
@@ -298,7 +300,7 @@ public class Startup
                 // - The certificate isn't expired and is active for the current time on the server.
                 // - The subject name of the certificate has the common name nildevecc.
                 // - The issuer name of the certificate has the common name nildevecc and the organization name Microsoft Corp.
-                // - The thumbprint of the certificate is 30757A2E831977D8BD9C8496E4C99AB26CB9622B.
+                // - The thumbprint of the certificate is AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00.
                 //
                 // This example doesn't test that the certificate is chained to a trusted root authority (or revoked) on the server. 
                 // It allows self-signed certificates.
@@ -343,7 +345,7 @@ public class Startup
                 if (!foundIssuerCN || !foundIssuerO) return false;
 
                 // 4. Check the thumbprint of the certificate.
-                if (String.Compare(certificate.Thumbprint.Trim().ToUpper(), "30757A2E831977D8BD9C8496E4C99AB26CB9622B") != 0) return false;
+                if (String.Compare(certificate.Thumbprint.Trim().ToUpper(), "AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00") != 0) return false;
 
                 return true;
             }

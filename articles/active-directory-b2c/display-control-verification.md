@@ -3,7 +3,7 @@ title: Verify claims with display controls
 titleSuffix: Azure AD B2C
 description: Learn how to use Azure AD B2C display controls to verify the claims in the user journeys provided by your custom policies.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
@@ -11,7 +11,7 @@ ms.service: entra-id
 ms.topic: reference
 ms.date: 01/11/2024
 
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 ms.custom: sfi-image-nochange
 

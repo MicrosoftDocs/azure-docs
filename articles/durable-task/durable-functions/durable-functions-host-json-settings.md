@@ -1,12 +1,12 @@
 ---
-author: hhunter-ms
+author: diberry
 title: Durable Functions settings in host.json - Azure Functions
 description: "Explore Durable Functions configuration properties in host.json for Azure Functions. Discover how to customize task hub, storage, and performance settings for your durable orchestrations."
 ms.topic: reference
 ms.service: durable-task
 ms.subservice: durable-functions
 ms.date: 05/20/2026
-ms.author: hannahhunter
+ms.author: diberry
 ---
 
 # Durable Functions settings in host.json

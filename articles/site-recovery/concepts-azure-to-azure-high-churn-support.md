@@ -2,11 +2,11 @@
 title: Azure Virtual Machines disaster recovery - High Churn support
 ms.reviewer: v-gajeronika
 description: Describes how to protect your Azure Virtual Machines having high churning workloads.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.custom: references_regions 
 # Customer intent: As a cloud administrator, I want to enable High Churn support for Azure Virtual Machines, so that I can effectively protect high churning workloads and achieve better disaster recovery performance.
 ---

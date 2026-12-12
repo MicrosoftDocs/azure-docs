@@ -1,13 +1,13 @@
 ---
 title: Enable CAPTCHA in Azure Active Directory B2C  
 description: Learn how to enable CAPTCHA in Azure AD B2C for user flows and custom policies to protect sign-in and sign-up flows from automated attacks.
-author: kengaderdus
+author: diberry
 manager: mwongerapk
 ms.service: entra-id
 ms.topic: how-to
 ms.date: 02/18/2024
 ms.custom: project-no-code
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 zone_pivot_groups: b2c-policy-type
 

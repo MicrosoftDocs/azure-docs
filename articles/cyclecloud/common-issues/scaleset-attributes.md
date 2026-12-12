@@ -1,10 +1,10 @@
 ---
 title: Common Issues - Scaleset Attribute| Microsoft Docs
 description: Troubleshoot 'node does not match existing scale set attributes' errors in Azure CycleCloud.
-author: adriankjohnson
+author: mattmcinnes
 ms.date: 06/19/2026
 ms.topic: troubleshooting-problem-resolution
-ms.author: adjohnso
+ms.author: mattmcinnes
 ---
 # Common issues: Scale set attributes
 

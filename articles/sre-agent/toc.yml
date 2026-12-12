@@ -10,6 +10,8 @@ items:
         href: evaluate.md
       - name: Create and set up
         href: create-and-set-up.md
+      - name: Start with the SRE Azure CLI extension
+        href: get-started-cli.md
       - name: Team onboarding
         href: team-onboard.md
       - name: Complete setup
@@ -112,6 +114,8 @@ items:
             href: http-triggers.md
           - name: Send notifications
             href: send-notifications.md
+          - name: Chat in Teams (preview)
+            href: teams-integration.md
       - name: Extend
         items:
           - name: Agent playground
@@ -172,6 +176,10 @@ items:
             href: file-attachments-tutorial.md
           - name: Set up Teams connector
             href: set-up-teams-connector.md
+          - name: Set up Teams integration (preview)
+            href: set-up-teams-integration.md
+          - name: Set up Microsoft Entra Agent ID (preview)
+            href: set-up-entra-agent-id.md
       - name: Diagnose
         items:
           - name: Run a deep investigation
@@ -274,8 +282,12 @@ items:
         href: pricing-billing.md
       - name: Create a support request
         href: create-support-request.md
-      - name: API reference
-        href: api-reference.md
+      - name: API and CLI reference
+        items:
+          - name: API reference
+            href: api-reference.md
+          - name: SRE CLI command reference
+            href: https://github.com/microsoft/sre-agent/blob/main/cli/command-reference.md
       - name: Deploy with Infrastructure as Code
         href: deploy-iac.md
       - name: Disaster recovery

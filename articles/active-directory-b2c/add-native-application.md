@@ -2,10 +2,10 @@
 title: Add a native client application - Azure Active Directory B2C  
 description: Learn how to add a native client application to your Active Directory B2C tenant.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
-ms.author: kengaderdus
+ms.author: diberry
 ms.date: 01/11/2024
 ms.custom: mvc
 ms.topic: how-to

@@ -4,8 +4,8 @@ description: Troubleshoot errors when replicating Azure virtual machines for dis
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 09/11/2026
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 ms.custom:
   - engagement-fy23
   - sfi-image-nochange

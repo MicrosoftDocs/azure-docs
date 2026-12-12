@@ -1,12 +1,12 @@
 ---
 title: Troubleshooting import and export issues in Azure Import/Export | Microsoft Docs
 description: Learn how to handle common issues when using Azure Import/Export.
-author: v-dalc
+author: jeevanbalanmanoj
 services: storage
 ms.service: azure-import-export
 ms.topic: troubleshooting
 ms.date: 03/14/2022
-ms.author: shaas
+ms.author: jeevanm
 # Customer intent: "As a data manager, I want to troubleshoot import and export issues in Azure Import/Export, so that I can ensure successful data transfer and resolve any errors in the process."
 ---
 

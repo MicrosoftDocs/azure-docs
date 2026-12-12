@@ -2,8 +2,8 @@
 ms.assetid: 
 title: Include file
 description: Include file with notes on end of life information for Windows Server 2008, 2008 R2,2012 and 2012R2.
-author: RochakSingh-blr
-ms.author: v-rochak2
+author: bhavnaapp
+ms.author: bhappayy
 ms.date: 04/30/2026
 ms.topic:  Include
 ms.service: azure-resource-mover

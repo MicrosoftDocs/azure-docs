@@ -1,11 +1,11 @@
 ---
  title: Create a namespace
  description: Provides step-by-step instructions to create an Azure Service Bus namespace using the Azure portal. 
- author: spelluru
+ author: EldertGrootenboer
  ms.service: azure-service-bus
  ms.topic: include
  ms.date: 02/05/2026
- ms.author: spelluru
+ ms.author: egrootenboer
  ms.custom:
    - include file
    - sfi-image-nochange

@@ -1,6 +1,6 @@
 ---
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.topic: include
 ms.date: 08/30/2024
 # Customer intent: As a cloud architect, I want to assess different cloud service models, so that I can choose the best option that aligns with my organization's scalability and flexibility requirements.

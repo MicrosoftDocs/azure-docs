@@ -3,7 +3,7 @@ title: Deployment modes
 description: Describes how to specify whether to use a complete or incremental deployment mode with Azure Resource Manager.
 ms.topic: article
 ms.custom: devx-track-arm-template
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ---
 
 # Azure Resource Manager deployment modes
@@ -17,20 +17,68 @@ For both modes, Resource Manager tries to create all resources specified in the 
 
 The default mode is incremental.
 
+The deployment mode only controls what happens to resources that **aren't** in the template. It doesn't change how a resource that **is** in the template is updated. In both modes, a resource in the template is set to exactly what the template describes. The deployment doesn't merge your template with the resource's current settings: properties that you leave out of the template are typically reset to their default values, not preserved. For details and an example, see [Redeploying an existing resource replaces its configuration](#redeploying-an-existing-resource-replaces-its-configuration).
+
 ## Incremental mode
 
 In incremental mode, Resource Manager **leaves unchanged** resources that exist in the resource group but aren't specified in the template. Resources in the template **are added** to the resource group.
 
 > [!IMPORTANT]
->
-> Incremental mode is the recommended deployment mode. If there is a need to delete resources as part of a Bicep file or ARM JSON template, use [deployment stacks](../bicep/deployment-stacks.md).
->
-> When redeploying an existing resource in incremental mode, all properties are reapplied. The **properties aren't incrementally added**. A common misunderstanding is to think properties that aren't specified in the template are left unchanged. If you don't specify certain properties, Resource Manager interprets the deployment as overwriting those values. Properties that aren't included in the template are reset to the default values. Specify all non-default values for the resource, not just the ones you're updating. The resource definition in the template always contains the final state of the resource. It can't represent a partial update to an existing resource.
+> Complete mode is no longer recommended, as it can delete resources that you didn't intend to delete. If you need to delete resources that you remove from a Bicep file or ARM JSON template, use [deployment stacks](../bicep/deployment-stacks.md) instead.
+
+### Redeploying an existing resource replaces its configuration
+
+Incremental mode is incremental at the *resource* level, not at the *property* level. Keep these two cases separate:
+
+| What's missing from the template | Result in incremental mode |
+| --- | --- |
+| A whole **resource** that exists in the resource group | The resource is left unchanged. It's not updated or deleted. |
+| A **property** of a resource that *is* in the template | The resource is updated to match the template's complete definition. The omitted property is typically reset to the resource provider's default value. Its current value isn't preserved. |
+
+When you redeploy an existing resource, Resource Manager doesn't apply only the values that you changed. It applies the complete resource definition from the template, and the resource is updated to match that definition. The resource definition in the template always represents the final state of the resource. It can't represent a partial update. Specify all non-default values for the resource, not just the ones you're updating.
+
+For example, you deploy a storage account with the following resource definition:
+
+```json
+{
+  "type": "Microsoft.Storage/storageAccounts",
+  "apiVersion": "2025-06-01",
+  "name": "examplestorage",
+  "location": "eastus",
+  "sku": {
+    "name": "Standard_LRS"
+  },
+  "kind": "StorageV2",
+  "tags": {
+    "environment": "production"
+  },
+  "properties": {}
+}
+```
+
+Later, someone adds a tag to the storage account outside of the template, for example in the Azure portal. The storage account now has these tags:
+
+```json
+{
+  "tags": {
+    "environment": "production",
+    "costCenter": "1234"
+  }
+}
+```
+
+If you redeploy the original template, the tags in the template replace the existing tags. The `costCenter` tag isn't in the template, so it's removed, and the storage account has only the `environment` tag. To keep the tag, add it to the template before you redeploy. For more information, see [Apply tags with ARM templates](../management/tag-resources-templates.md). The same rule applies to resource properties: if someone changes a property outside of the template, such as a network rule or a security setting, and the template doesn't specify that property, the redeployment typically returns it to the provider's default value.
+
+Resetting configuration doesn't delete the data that the resource holds. In the previous example, blobs in the storage account aren't deleted. Similarly, redeploying a database server doesn't delete rows in its databases. However, configuration that the provider stores as resource properties, such as network rules, tags, or security settings, can be reset.
+
+Each resource type handles updates in its own way, so the exact behavior can vary. For some resource types, certain values that you omit are kept, for others the deployment fails, and for others the values are reset. Don't rely on provider-specific exceptions. Before you redeploy to existing resources, run the [what-if operation](./deploy-what-if.md) to see which properties are changed or removed.
+
+### Child resources defined inline or separately
 
 > [!WARNING]
-> In rare cases, you can specify properties either on a resource or on one of its child resources. Two common examples are **subnets on virtual networks** and **site configuration values for web apps**. In these cases, you must handle incremental updates carefully.
+> Some child resources can be defined either as a property of the parent resource or as a separate child resource. Two common examples are **subnets on virtual networks** and **site configuration values for web apps**. In these cases, you must handle incremental updates carefully.
 >
-> For subnets, specify the values through the `subnets` property on the [Microsoft.Network/virtualNetworks](/azure/templates/microsoft.network/virtualnetworks) resource. Don't define the values through the child resource [Microsoft.Network/virtualNetworks/subnets](/azure/templates/microsoft.network/virtualnetworks/subnets). As long as the subnets are defined on the virtual network, you can redeploy the virtual network and not lose the subnets.
+> For subnets, the `subnets` array on the [Microsoft.Network/virtualNetworks](/azure/templates/microsoft.network/virtualnetworks) resource is part of the virtual network's configuration. If you redeploy a virtual network and its definition doesn't include the `subnets` array, the deployment tries to remove the existing subnets, even if those subnets are defined as separate [Microsoft.Network/virtualNetworks/subnets](/azure/templates/microsoft.network/virtualnetworks/subnets) resources or were created outside the template. If a subnet is in use, the deployment fails instead. To avoid this problem, specify the subnets through the `subnets` property of the virtual network instead of as separate child resources. As long as the subnets are defined on the virtual network, you can redeploy the virtual network and not lose the subnets.
 >
 > For site configuration values, the values are implemented in the child resource type `Microsoft.Web/sites/config`. If you redeploy the web app and specify an empty object for the site configuration values, the child resource isn't updated. However, if you provide new site configuration values, the child resource type is updated.
 

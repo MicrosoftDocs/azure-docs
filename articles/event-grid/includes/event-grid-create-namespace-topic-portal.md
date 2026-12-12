@@ -1,11 +1,11 @@
 ---
  title: Create a namespace topic
  description: This article shows you how to create a topic in an Azure Event Grid namespace.
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 06/25/2025
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

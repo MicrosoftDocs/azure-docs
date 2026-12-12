@@ -3,14 +3,14 @@ title: Find tenant name and tenant ID
 titleSuffix: Azure Active Directory B2C
 description: Learn how to find your Azure AD B2C tenant name and tenant ID. Follow step-by-step instructions to locate and copy these details in the Azure portal.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: tutorial
 ms.date: 02/19/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.reviewer: yoelh
 ms.subservice: b2c
 ms.custom:

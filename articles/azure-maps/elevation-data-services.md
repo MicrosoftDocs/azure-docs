@@ -2,8 +2,8 @@
 title: Create elevation data & services using open data
 titleSuffix: Microsoft Azure Maps
 description: a guide to help developers build Elevation services and tiles using open data on the Microsoft Azure Cloud.
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 3/17/2023
 ms.topic: quickstart
 ms.service: azure-maps

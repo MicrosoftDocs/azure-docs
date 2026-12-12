@@ -1,8 +1,8 @@
 ---
 title: Data flows
 description: An overview of data flows in Azure Synapse Analytics
-author: kromerm
-ms.author: makromer
+author: rakrish75
+ms.author: rakrish
 ms.reviewer: daperlov
 ms.service: azure-synapse-analytics
 ms.subservice: pipeline

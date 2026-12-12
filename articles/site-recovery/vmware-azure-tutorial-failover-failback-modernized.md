@@ -5,8 +5,8 @@ ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 09/21/2026
 ms.custom: MVC
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: "As an IT administrator, I want to fail over on-premises VMware VMs to Azure using Site Recovery, so that I can ensure business continuity and minimize downtime during disaster recovery."
 ---
 # Fail over VMware VMs - Modernized

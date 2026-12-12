@@ -6,6 +6,8 @@ ms.service: azure-vpn-gateway
 ms.topic: include
 ---
 
+Azure VPN Client for macOS is supported only on macOS 13.0 or later.
+
 | Version | Release Date | New in this release |
 |---|---|---|
 | 3.0.100 | Apr 2026 | - Always On Feature supported<br> - Feedback Prompts Feature<br> - Accessibility bug fixes<br> - SSO Phantom screen bug fixes |

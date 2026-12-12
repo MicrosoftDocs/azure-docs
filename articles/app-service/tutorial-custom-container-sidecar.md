@@ -3,8 +3,8 @@ title: 'Tutorial: Configure a sidecar for a custom container app'
 description: Add sidecar containers to your custom container in Azure App Service to add or update application services without changing your main container.
 ms.topic: tutorial
 ms.date: 06/18/2025
-ms.author: cephalin
-author: cephalin
+ms.author: byvinyal
+author: btardif
 keywords: azure app service, web app, linux, windows, docker, container, sidecar
 ms.service: azure-app-service
 ms.custom:
@@ -61,8 +61,8 @@ Success!
 
 APPLICATIONINSIGHTS_CONNECTION_STRING = InstrumentationKey=aaaaaaaa-0b0b-1c1c-2d2d-333333333333;IngestionEndpoint=https://eastus2-3.in.applicationinsights.azure.com/;LiveEndpoint=https://eastus2.livediagnostics.monitor.azure.com/;ApplicationId=00001111-aaaa-2222-bbbb-3333cccc4444
 Azure container registry name = acro2lc774l6vjgg
-Managed identity resource ID = /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/my-sidecar-env_group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-my-sidecar-env_group
-Managed identity client ID = 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
+Managed identity resource ID = /subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/my-sidecar-env_group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-my-sidecar-env_group
+Managed identity client ID = 00001111-aaaa-2222-bbbb-3333cccc4444
 
 Open resource group in the portal: https://portal.azure.com/#@/resource/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/my-sidecar-env_group
 ```

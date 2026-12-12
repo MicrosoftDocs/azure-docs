@@ -122,4 +122,4 @@ The following common steps assume that you install the application server on a s
 
 [sapnote-1928533-supportedos]: https://launchpad.support.sap.com/#/notes/1928533
 
-[azdoc-vm-linux-swap]: https://learn.microsoft.com/troubleshoot/azure/virtual-machines/linux/create-swap-file-linux-vm
+[azdoc-vm-linux-swap]: /troubleshoot/azure/virtual-machines/linux/create-swap-file-linux-vm

@@ -1,8 +1,8 @@
 ---
 title: Modernize ASP.NET web apps to Azure App Service code
-description: At-scale migration of ASP.NET web apps to Azure App Service using Azure Migrate
-author: Jeronika-MS
-ms.author: nikitabajaj
+description: At-scale migration of ASP.NET web apps to Azure App Service using Azure Catalyst
+author: ankitsurkar06
+ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.topic: tutorial
@@ -16,17 +16,7 @@ ms.custom:
 
 # Modernize ASP.NET web apps to Azure App Service code
 
-This article shows you how to migrate ASP.NET web apps at-scale to [Azure App Service](https://azure.microsoft.com/services/app-service/) using Azure Migrate.
-
-> [!NOTE]
-> Tutorials show you the simplest deployment path for a scenario so that you can quickly set up a proof-of-concept. Tutorials use default options where possible and don't show all possible settings and paths.
-
-In this tutorial, you learn how to:
-
-> [!div class="checklist"]
-> * Migrate ASP.NET web apps at-scale to [Azure App Service](https://azure.microsoft.com/services/app-service/) using integrated flow in Azure Migrate.
-> * Change migration plans for web apps.
-> * Change App Service plan for web apps.
+This article shows you how to migrate ASP.NET web apps to [Azure App Service](https://azure.microsoft.com/services/app-service/) using Azure Catalyst.
 
 If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/free-trial/) before you begin.
 
@@ -35,72 +25,25 @@ If you don't have an Azure subscription, create a [free account](https://azure.m
 Before you begin this tutorial, you should:
 
 1. [Complete the first tutorial](./tutorial-discover-vmware.md) to discover web apps running in your VMware environment.
-2. [Complete the second tutorial](./tutorial-assess-webapps.md) to assess web apps to determine their readiness status for migration to [Azure App Service](https://azure.microsoft.com/services/app-service/). It's necessary to assess web apps in order to migrate them using the integrated flow.
+2. [Complete the second tutorial](./tutorial-assess-webapps.md) to assess web apps to determine their readiness status for migration to [Azure App Service](https://azure.microsoft.com/services/app-service/).
 3. Go to the existing project or [create a new project](./create-manage-projects.md).
 
-## Migrate web apps
+## Migrate with GitHub Copilot modernization
 
-Once the web apps are assessed, you can migrate them using the integrated migration flow in Azure Migrate.
+[GitHub Copilot modernization for .NET](/dotnet/azure/migration/appmod/overview) provides an agentic workflow for assessing application readiness, planning and applying code changes, validating the result, preparing Azure resources, and deploying to Azure.
 
-  - You can select up to five App Service Plans as part of a single migration.  
-  - Currently, we don't support selecting existing App Service Plans during the migration flow. 
- - You can migrate web apps up to a maximum size of 2 GB, including content stored in the mapped virtual directory.
- - Currently, we don't support migrating UNC directory content.
- - You need Windows PowerShell 4.0 installed on servers hosting the IIS web servers from which you plan to migrate ASP.NET web apps to Azure App Services. 
-  - Currently, the migration flow doesn't support VNet integrated scenarios.
+For .NET Framework web apps that depend on Windows features or operating system-level customization, use [Managed Instance on Azure App Service](/azure/app-service/overview-managed-instance) as the migration target. Managed Instance supports configuration scripts, registry adapters, storage mounts, private networking, and other capabilities that can reduce the refactoring required to move infrastructure-dependent applications to App Service.
 
-To migrate the web apps, perform these steps:
-1. In the Azure Migrate project > **Execute** > **Migration**, select **Replicate**.
+In Visual Studio Code, set the assessment target to `AppServiceManagedInstance.Windows` to receive target-specific findings and recommendations. To start the workflow, see [Assess and migrate a .NET project](/dotnet/azure/migration/appmod/quickstart). For more information, see [Work with application assessments](/dotnet/azure/migration/appmod/working-with-assessment) and [Deploy a migrated project to Azure](/dotnet/azure/migration/appmod/deploy).
 
-    :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/select-replicate.png" alt-text="Screenshot of the Replicate option selected.":::
+## App Service migration tools and resources
 
-1. In **Specify intent**, > **What do you want to migrate?**, select **ASP.NET web apps**.
-1. In **Where do you want to migrate to?**, select **Azure App Service native**.
-1. In **Virtualization type**, select **VMware vSphere**.
-1. In **Select assessment**, select the assessment you want to use to migrate web apps and then select the **Continue** button. Specify the Azure App Service details where the apps will be hosted.
+__App Service migration assistant PowerShell scripts are governed by the terms and conditions in the EULA.pdf packaged with the respective tools.__
 
-   :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/specify-intent.png" alt-text="Screenshot of selected intent."::: 
-
-1. In **Basics**, under **Project details**, select the **Subscription**, **Resource Group**, and **Region** where the web apps will be hosted, from the drop-down. Under **Storage**, select the **Storage account** for an intermediate storage location during the migration process. Select **Next: Web Apps >**.
-
-   :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/web-apps-basics.png" alt-text="Screenshot of Azure Migrate Web Apps Basics screen.":::
-
-1. In the **Web Apps** section, review the web apps you'd like to migrate.
-
-   :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/select-web-apps.png" alt-text="Screenshot of Azure Migrate Web Apps screen.":::
-
-   > [!NOTE]
-   > Apps with the Ready status are tagged for migration by default. Apps tagged as *Ready with conditions* can be migrated by selecting **Yes** in **Will migrate?**.
-
-   1. Select the web apps to migrate and select **Edit**.
-
-      :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/web-apps-edit-multiple.png" alt-text="Screenshot of Azure Migrate selected web apps.":::
-
-   1. In **Edit apps**, under **Will migrate?**, select **Yes**, and select the **App Service Plan** and **Pricing tier** of where the apps will be hosted. Next, select the **Ok** button.
-
-      > [!NOTE]
-      > Up to five App Service plans can be migrated at a time.
-
-      :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/edit-multiple-details.png" alt-text="Screenshot of Azure Migrate Edit apps.":::
-
-      Select the **Next: App Service Plans >** button.
-1. In the **App Service Plans** section, verify the App Service Plan details.
-
-     > [!NOTE]
-     > Depending on your web app requirements, you can edit the number of apps in an App Service plan or update the pricing tier. Follow these steps to update these details:
-     > 1. Select the **Edit** button.
-     > 1. In **Edit plan**, select the **Target name** and **Pricing tier**, then select **Ok**.
-     >    :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/app-service-plan-edit-details.png" alt-text="Screenshot of App Service Plan Edit details.":::
-
-1. Once the App Service Plans are verified, select **Next: Review + create**.
-1. Azure Migrate will now validate the migration settings. Validation may take a few minutes to run. Once complete, review the details and select **Migrate**. 
-
-    > [!NOTE]
-    > To download the migration summary, select the **Download CSV** button.
-
-Once the migration is initiated, you can track the status using the Azure Resource Manager Deployment Experience as shown below:
-
-   :::image type="content" source="./media/tutorial-modernize-asp-net-appservice-code/web-apps-deployments.png" alt-text="Screenshot of Azure Migrate deployment.":::
+|Migration tools| Description | Documentation |
+|-----------|-------------|---------------|
+|[GitHub Copilot modernization for .NET](/dotnet/azure/migration/appmod/overview)|Assess, remediate, validate, and deploy .NET applications to Azure. Use `AppServiceManagedInstance.Windows` to target Managed Instance for Windows applications that require operating system-level customization.|[Assess and migrate a .NET project](/dotnet/azure/migration/appmod/quickstart)<br>[Work with application assessments](/dotnet/azure/migration/appmod/working-with-assessment)<br>[Deploy a project to Azure](/dotnet/azure/migration/appmod/deploy)|
+|[App Service Migration Assistant PowerShell scripts](https://aka.ms/AppServiceMigrationAssistantScripts)|Download PowerShell scripts for discovering and assessing all Microsoft Internet Information Services (IIS) web apps on a single server in bulk and migrating .NET web apps from Windows OS to App Service.|[App Service Migration Assistant PowerShell documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki/PowerShell-Scripts)<br>[SHA256 Identifier](https://github.com/Azure/App-Service-Migration-Assistant/wiki/Release-Notes)|
 
 ## Post-migration steps
 

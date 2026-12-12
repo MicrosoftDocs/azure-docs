@@ -2,13 +2,13 @@
 title: Join transformation in mapping data flow 
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Combine data from two data sources using the join transformation in a mapping data flow in Azure Data Factory or Synapse Analytics
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: daperlov
 ms.subservice: data-flows
 ms.topic: how-to
 ms.custom: synapse
-ms.date: 04/27/2026
+ms.date: 12/10/2026
 ---
 
 # Join transformation in mapping data flow
@@ -18,7 +18,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Merge queries**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **Join** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 Use the join transformation to combine data from two sources or streams in a mapping data flow. The output stream includes all columns from both sources matched based on a join condition. 
 

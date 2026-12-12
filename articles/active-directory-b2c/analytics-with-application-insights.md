@@ -3,14 +3,14 @@ title: Track user behavior by using Application Insights
 titleSuffix: Azure AD B2C
 description: Learn how to enable event logs in Application Insights from Azure AD B2C user journeys.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 ms.topic: how-to
 
 ms.date: 04/17/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 zone_pivot_groups: b2c-policy-type
 ms.custom: sfi-image-nochange

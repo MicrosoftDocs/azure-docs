@@ -1,8 +1,8 @@
 ---
 title: Azure Front Door Overview
 description: This article provides an overview of Azure Front Door.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: overview
 ms.date: 08/28/2026

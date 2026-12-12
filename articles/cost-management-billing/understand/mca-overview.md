@@ -1,13 +1,13 @@
 ---
 title: Get started with Microsoft Customer Agreement billing account - Azure
 description: Learn about your Microsoft Customer Agreement billing account, including billing profiles and invoice payment methods.
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: get-started
 ms.date: 08/24/2026
-ms.author: jkinma
+ms.author: diberry
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---
 

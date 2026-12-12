@@ -1,16 +1,27 @@
 ---
 title: GitHub AI Credits Pre-Purchase Plan
 description: Learn about GitHub AI Credits Pre-Purchase Plan in Azure reservations.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # Optimize GitHub AI Credits costs with a pre-purchase plan
+
+> [!IMPORTANT]
+> **Changes to GitHub AI Credits pre-purchase plan availability starting January 1, 2027**
+>
+> Starting January 1, 2027, new purchases of GitHub AI Credits pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
+>
+> Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+>
+> Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
+>
+> Eligible MCA-E customers can consider AI Flex Plan for participating Microsoft AI services instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview.md).
 
 Save on your GitHub AI Credits costs when you buy a pre-purchase plan. Pre-purchase plans are commit units (CUs) bought at discounted tiers in your purchasing currency for a specific product. The more you buy, the greater the discount. Purchased CUs pay down qualifying costs in US dollars (USD). So, if GitHub AI generates a retail cost of $100 based on GitHub AI Credits usage, then 100 GitHub AI Credits CUs (GHAICCUs) are consumed.
 
@@ -49,6 +60,8 @@ For example, suppose you expect to consume 2,000,000 GitHub AI Credits. Assuming
 > Pre-purchase plan discounts don't combine with other discounts you might have. If you have additional discounts, the pre-purchase plan discount is applied independently, which may result in a lower effective discount rate than the listed tier percentage. Factor in your existing discounts when estimating savings.
 
 ## Purchase GitHub AI Credits commit units
+
+You can pay for GitHub AI Credits pre-purchase plans with Azure Prepayment. These plans count toward your Microsoft Azure Consumption Commitment (MACC).
 
 Purchase GitHub AI Credits pre-purchase plans in the [Azure portal reservations](https://portal.azure.com/#view/Microsoft_Azure_Reservations/ReservationsBrowseBlade/productType/Reservations). 
 

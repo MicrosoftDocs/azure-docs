@@ -2,11 +2,11 @@
 title: Alternative Virtual machine size recommendation in Azure Site Recovery failover flow
 description: Summarizes guidance for alternative virtual machine size recommendation in Azure Site Recovery failover flow.
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ---
 
 # Alternative virtual machine size recommendation in Azure Site Recovery failover flow 

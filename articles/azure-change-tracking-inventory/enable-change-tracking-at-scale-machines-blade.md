@@ -6,8 +6,8 @@ ms.date: 04/29/2025
 ms.topic: how-to
 ms.service: azure-change-tracking-inventory
 ms.update-cycle: 1095-days
-author: RochakSingh-blr
-ms.author: v-rochak2
+author: gurkiratsingh2021
+ms.author: gurkisingh
 ms.custom: sfi-image-nochange
 ---
 

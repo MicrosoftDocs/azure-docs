@@ -2,12 +2,12 @@
 title: Azure Stack Edge Pro R Safety guide | Microsoft Docs
 description: Describes safety conventions, guidelines, considerations, and explains how to safely install and operate your Azure Stack Edge Pro R device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: concept-article
 ms.date: 02/12/2021
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Azure Stack Edge Pro R safety instructions

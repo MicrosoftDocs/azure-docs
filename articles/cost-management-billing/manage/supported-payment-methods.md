@@ -1,13 +1,13 @@
 ---
 title: Supported payment methods
 description: Learn about the payment methods that are supported for Azure subscriptions, based on your country or region.
-author: KennyDay
+author: diberry
 ms.reviewer: souchak
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: reference
 ms.date: 09/23/2026
-ms.author: souchak
+ms.author: diberry
 ms.custom:
 - references_regions
 - build-2025

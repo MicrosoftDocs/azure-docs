@@ -5,9 +5,9 @@ ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 02/12/2026
 ms.custom: MVC
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: As a VMware administrator, I want to prepare on-premises VMware servers for disaster recovery to the cloud, so that I can ensure my VMs are protected and can be quickly restored in case of a disaster.
 ---
 # Prepare on-premises VMware servers for disaster recovery to Azure

@@ -3,8 +3,8 @@ title: Execute SSIS packages from SSDT
 description: Learn how to execute SSIS packages in Azure from SSDT.
 ms.subservice: integration-services
 ms.topic: concept-article
-ms.author: makromer
-author: kromerm
+ms.author: weetok
+author: dcstwh
 ms.date: 05/15/2024
 ms.custom: sfi-image-nochange
 ---

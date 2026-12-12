@@ -1,9 +1,9 @@
 ---
-author: v-dalc
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 04/27/2023
-ms.author: alkohli
+ms.author: diberry
 ---
 
 To reset your device using the local web UI, take the following steps.

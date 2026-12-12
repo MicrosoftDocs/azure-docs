@@ -3,8 +3,8 @@ title: 'Quickstart: Deploy a Python (Django, Flask, or FastAPI) web app to Azure
 description: Get started with Azure App Service by deploying your first Python app to Azure App Service.
 ms.topic: quickstart
 ms.date: 07/27/2026
-ms.author: msangapu
-author: msangapu-msft
+ms.author: byvinyal
+author: btardif
 ms.devlang: python
 ms.service: azure-app-service
 ms.custom:
@@ -49,6 +49,11 @@ azd up
 mkdir django-quickstart
 cd django-quickstart
 azd init --template https://github.com/Azure-Samples/msdocs-python-django-webapp-quickstart
+```
+
+After `azd init`, set up the virtual environment and install the dependencies as described in [Sample application](#sample-application). Complete the [Django checks](#prepare-a-django-app-for-packaging-and-deployment) before running `azd up`.
+
+```bash
 azd up
 ```
 
@@ -186,6 +191,17 @@ Having issues? [Let us know](https://aka.ms/PythonAppServiceQuickstartFeedback).
 Having issues? [Let us know](https://aka.ms/PythonAppServiceQuickstartFeedback).
 
 ---
+
+## Prepare a Django app for packaging and deployment
+
+Before you package or deploy a Django app, activate its virtual environment and install its dependencies. In your Django settings, set [`STATIC_ROOT`](https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STATIC_ROOT) to a writable absolute path that's separate from your static source directories.
+
+From the directory containing `manage.py`, run both commands and resolve any errors before packaging or deployment:
+
+```Console
+python manage.py check
+python manage.py collectstatic --noinput
+```
 
 ## Create a web app in Azure
 

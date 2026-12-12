@@ -1,8 +1,8 @@
 ---
 title: About the move process in Azure Resource Mover
 description: Learn about the process for moving resources across regions with Azure Resource Mover.
-author: RochakSingh-blr
-ms.author: v-rochak2
+author: bhavnaapp
+ms.author: bhappayy
 ms.service: azure-resource-mover
 ms.topic: overview
 ms.date: 07/31/2025

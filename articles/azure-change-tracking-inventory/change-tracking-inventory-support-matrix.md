@@ -5,8 +5,8 @@ ms.date: 05/25/2025
 ms.topic: overview
 ms.service: azure-change-tracking-inventory
 ms.update-cycle: 1095-days
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: gurkisingh
+author: gurkiratsingh2021
 #customer intent: As a customer, I want to understand the supported operating systems and identify the supported regions for Azure Change Tracking and Inventory so that I can ensure compatibility with my environment.
 ---
 
@@ -135,6 +135,7 @@ Change Tracking and Inventory using the AMA doesn't support the following capabi
 
 Change Tracking and Inventory using the AMA has the following limitations:
 
+- Successful extension provisioning may not confirm that Change Tracking and Inventory is collecting data. Verify that expected inventory records arrive in [ConfigurationData](/azure/azure-monitor/reference/tables/configurationdata) and detected changes arrive in [ConfigurationChange](/azure/azure-monitor/reference/tables/configurationchange) in your Log Analytics workspace, allowing for the configured collection intervals.
 - If your tracking file changes, it's limited to a file size of 5 MB or less.
 - If the file size appears >1.25 MB, then `FileContentChecksum` is incorrect because of memory constraints in the checksum calculation.
 - If you try to collect more than 2,500 files in a 30-minute collection cycle, Change Tracking and Inventory performance might be degraded.

@@ -1,9 +1,9 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 09/24/2020
-ms.author: shaas
+ms.author: diberry
 ---
 
 Client library     |Supported version     | Link   |     Endpoint specification      |

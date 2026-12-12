@@ -1,11 +1,11 @@
 ---
 title: Overview - Azure Files Authorization and Access Control
 description: Learn how Azure Files enforces authorization using Azure RBAC for share-level permissions and Windows ACLs for directory- and file-level permissions on SMB file shares.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: overview
 ms.date: 10/16/2025
-ms.author: kendownie
+ms.author: normesta
 # Customer intent: As a cloud administrator, I want to configure authorization and access control for SMB Azure file shares, so that I can manage user permissions at the share, directory, and file levels effectively.
 ---
 

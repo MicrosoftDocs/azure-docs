@@ -1,13 +1,13 @@
 ---
 title: Set up the SAP LaMa connector for Azure
 description: Learn how to set up and configure the SAP Landscape Management (LaMa) connector for Azure to manage SAP systems on Azure virtual machines.
-author: MSSedusch
+author: mattmcinnes
 manager: timlt
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: how-to
 ms.date: 03/25/2026
-ms.author: sedusch
+ms.author: mattmcinnes
 ms.custom:
   - subject-rbac-steps
   - sfi-image-nochange

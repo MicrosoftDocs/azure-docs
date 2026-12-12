@@ -1,13 +1,13 @@
 ---
 title: Configure Linux provider for Azure Monitor for SAP solutions
 description: This article explains how to configure a Linux OS provider for Azure Monitor for SAP solutions.
-author: MightySuz
+author: mattmcinnes
 ms.service: sap-on-azure
 ms.subservice: sap-monitor
 ms.custom: linux-related-content
 ms.topic: how-to
 ms.date: 03/16/2026
-ms.author: jacobjaygbay
+ms.author: mattmcinnes
 #Customer intent: As a developer, I want to configure a Linux provider so that I can use Azure Monitor for SAP solutions for monitoring.
 # Customer intent: "As a system administrator, I want to configure a Linux OS provider for Azure Monitor for SAP solutions, so that I can effectively monitor the performance and health of my SAP environment on Azure."
 ---

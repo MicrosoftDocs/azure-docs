@@ -3,11 +3,11 @@ title: Reprotect Azure virtual machines to the primary region with Azure Site Re
 ms.reviewer: v-gajeronika
 description: Describes how to reprotect Azure virtual machines after failover, the secondary to primary region, using Azure Site Recovery.
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 # Customer intent: As an IT administrator managing disaster recovery for virtual machines, I want to reprotect VMs to the primary region after a failover, so that I can ensure continuous data replication and quickly restore services to their original location.
 ---
 

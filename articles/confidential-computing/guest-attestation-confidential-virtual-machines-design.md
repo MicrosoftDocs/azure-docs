@@ -73,7 +73,9 @@ The verifier ([Microsoft Azure Attestation (MAA)](https://azure.microsoft.com/pr
 
 Linux Integrity Measurement Architecture (IMA) can extend runtime measurements into the vTPM, typically in PCR 10. For a read-only workload protected by dm-verity, device-mapper measurements can record the mapping configuration, including its root digest. A verifier must validate the IMA log against the quoted PCR state and compare the measured configuration with an approved value. Verifying the VM environment through guest attestation doesn't by itself establish that a workload image is approved.
 
-For guest setup and verifier requirements, see [Attest a Linux workload with dm-verity and IMA](how-to-attest-linux-workload.md).
+Guest attestation doesn't accept or evaluate IMA logs. To have MAA verify IMA evidence, submit the vTPM quote and the IMA log through [TPM attestation](/azure/attestation/tpm-attestation-concepts). The relying party then uses the guest attestation token to confirm that the vTPM AK that signed the quote belongs to the confidential VM.
+
+For guest setup, the two-token flow, and verifier requirements, see [Attest a Linux workload with dm-verity and IMA](how-to-attest-linux-workload.md).
 
 ## Developer's Reference
 

@@ -1,8 +1,8 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 02/06/2024
-ms.author: patricka
+ms.author: diberry
 ---
 **APPLIES TO: Basic | Standard | Premium**

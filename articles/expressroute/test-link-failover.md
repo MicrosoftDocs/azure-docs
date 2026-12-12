@@ -62,7 +62,7 @@ Before you start a Link Failover test:
 
 1. Select the circuit that you want to test.
 
-1. In the circuit menu, select **Link Failover**.
+1. In the circuit menu, select **Resiliency Validation (Preview)**.
 
 1. Select the primary or secondary link, and then select **Disconnect BGP** as the test type.
 

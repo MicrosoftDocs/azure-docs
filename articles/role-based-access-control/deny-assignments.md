@@ -1,12 +1,12 @@
 ---
 title: List Azure deny assignments - Azure RBAC
 description: Learn how to list Azure deny assignments in Azure role-based access control (Azure RBAC).
-author: rolyon
+author: diberry
 manager: pmwongera
 ms.service: role-based-access-control
 ms.topic: how-to
 ms.date: 10/06/2026
-ms.author: rolyon
+ms.author: diberry
 ms.reviewer: bagovind
 ms.custom: sfi-image-nochange
 ---
@@ -197,7 +197,7 @@ Principals              : {
 ExcludePrincipals       : {
                           DisplayName:  User1
                           ObjectType:   User
-                          ObjectId:     675986ff-5b6a-448c-9a22-fd2a65100221
+                          ObjectId:     aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb
                           }
 IsSystemProtected       : True
 
@@ -218,7 +218,7 @@ Principals              : {
 ExcludePrincipals       : {
                           DisplayName:  User1
                           ObjectType:   User
-                          ObjectId:     675986ff-5b6a-448c-9a22-fd2a65100221
+                          ObjectId:     aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb
                           }
 IsSystemProtected       : True
 ```

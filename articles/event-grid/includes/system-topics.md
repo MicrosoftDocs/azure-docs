@@ -2,11 +2,11 @@
  title: View all Azure Event Grid system topics
  description: Provides instructions to view all Azure Event Grid system topics. 
  services: event-grid
- author: spelluru
+ author: Connected-Seth
  ms.service: event-grid
  ms.topic: include
  ms.date: 01/21/2025
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

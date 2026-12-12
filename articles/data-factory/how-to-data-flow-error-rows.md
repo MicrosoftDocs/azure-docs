@@ -1,11 +1,11 @@
 ---
 title: Handle error rows with mapping data flows in Azure Data Factory
 description: Learn how to handle SQL truncation errors in Azure Data Factory using mapping data flows.
-author: kromerm
+author: dcstwh
 ms.topic: how-to
 ms.subservice: data-flows
 ms.date: 10/03/2024
-ms.author: makromer
+ms.author: weetok
 ---
 
 # Handle SQL truncation error rows in Data Factory mapping data flows

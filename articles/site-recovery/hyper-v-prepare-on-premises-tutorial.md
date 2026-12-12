@@ -5,9 +5,9 @@ ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 02/13/2026
 ms.custom: MVC, engagement-fy23
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 
 # Customer intent: As an IT administrator, I want to prepare my on-premises Hyper-V servers for disaster recovery to Azure, so that I can ensure continuity of services in the event of a disaster.
 ---

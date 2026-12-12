@@ -5,8 +5,8 @@ ms.subservice: integration-services
 ms.devlang: powershell
 ms.topic: tutorial
 ms.date: 05/15/2024
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.custom:
   - devx-track-azurepowershell
   - sfi-ropc-nochange

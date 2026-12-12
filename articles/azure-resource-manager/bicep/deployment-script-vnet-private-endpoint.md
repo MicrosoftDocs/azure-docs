@@ -30,13 +30,16 @@ To run deployment scripts privately, you need the following infrastructure as se
 > [!IMPORTANT]
 > If you assign a managed identity with permissions that exceed the script's operational requirements, the script author is responsible for ensuring the storage account is protected from unintended access. Wherever possible, follow the principle of least privilege.
 
-The following Bicep file configures the infrastructure required for running a deployment script privately:
+The following Bicep file configures the infrastructure required for running a deployment script privately. Use only lowercase letters and digits in `namePrefix` and any custom `storageAccountName`.
 
 ```bicep
-@maxLength(10) // Required maximum length, because the storage account has a maximum of 26 characters
+@description('Prefix containing up to 8 lowercase letters or digits.')
+@maxLength(8)
 param namePrefix string
 param location string = resourceGroup().location
 param userAssignedIdentityName string = '${namePrefix}Identity'
+@minLength(3)
+@maxLength(24)
 param storageAccountName string = '${namePrefix}stg${uniqueString(resourceGroup().id)}'
 param vnetName string = '${namePrefix}Vnet'
 param deploymentScriptName string = '${namePrefix}ds'

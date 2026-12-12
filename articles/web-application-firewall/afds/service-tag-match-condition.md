@@ -2,8 +2,8 @@
 title: Service Tag Match Condition for Azure Front Door
 titleSuffix: Azure Web Application Firewall
 description: Learn how to use the service tag match condition in Azure Web Application Firewall custom rules to control traffic from Azure services without managing IP address lists.
-author: joeolerich
-ms.author: joeolerich
+author: gunjanj
+ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
 ms.date: 10/02/2026

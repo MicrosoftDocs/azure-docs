@@ -1,8 +1,8 @@
 ---
 title: Common questions about Azure virtual machine disaster recovery with Azure Site Recovery
 description: This article answers common questions about Azure virtual machine disaster recovery when you use Azure Site Recovery.
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 ms.date: 09/11/2026
 ms.topic: faq
 ms.service: azure-site-recovery
@@ -459,6 +459,10 @@ While Site Recovery makes a best effort to ensure that capacity is available in 
 #### Does Site Recovery work with reserved instances?
 
 Yes, you can purchase [reserved Azure virtual machines](https://azure.microsoft.com/pricing/reserved-vm-instances/) in the disaster recovery region, and Site Recovery failover operations use them. No additional configuration is needed.
+
+#### Can I remove a Capacity Reservation Group from a replicating VM?
+
+No, after a Capacity Reservation Group is configured for a replicating VM, it can't be removed from the existing replication configuration. To stop using the Capacity Reservation Group, disable replication and then re-enable replication with the desired target settings.
 
 #### Where is the VM displayed, which is mapped to the reservation group after enabling capacity reservation for VMs in Azure Site Recovery in the target region?
 

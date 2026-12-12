@@ -2,14 +2,14 @@
 title: Send push notifications to specific devices using Azure Notification Hubs and Google Firebase Cloud Messaging | Microsoft Docs
 description: Learn how to use Notification Hubs to push notifications to specific Android devices by using Azure Notification Hubs and Google Firebase Cloud Messaging (FCM).
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 ms.service: azure-notification-hubs
 ms.tgt_pltfrm: mobile-android
 ms.devlang: java
 ms.topic: tutorial
 ms.date: 05/08/2024
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: heathertian
 ms.lastreviewed: 02/06/2024
 ms.custom:

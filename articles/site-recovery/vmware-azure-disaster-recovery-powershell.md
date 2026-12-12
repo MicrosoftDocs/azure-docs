@@ -2,10 +2,10 @@
 title: Set up VMware disaster recovery using PowerShell in Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: Learn how to set up replication and failover to Azure for disaster recovery of VMware VMs using PowerShell in Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
-ms.author: v-gajeronika
+ms.author: diberry
 ms.date: 08/17/2026
 ms.custom: devx-track-azurepowershell
 

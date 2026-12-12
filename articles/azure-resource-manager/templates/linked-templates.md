@@ -158,10 +158,10 @@ The following example deploys a storage account through a nested template.
 
 When using a nested template, you can specify if template expressions are evaluated within the scope of the parent template or the nested template. The scope determines how parameters, variables, and functions like [`resourceGroup`](template-functions-resource.md#resourcegroup) and [`subscription`](template-functions-resource.md#subscription) are resolved.
 
-You set the scope through the `expressionEvaluationOptions` property. By default, the `expressionEvaluationOptions` property is set to `outer`, which means it uses the parent template scope. Set the value to `inner` to cause expressions to be evaluated within the scope of the nested template.
+You set the scope through the `expressionEvaluationOptions` property. When the parent template doesn't use [languageVersion 2.0](./syntax.md#languageversion-20), the `expressionEvaluationOptions` property defaults to `outer`, which means it uses the parent template scope. Set the value to `inner` to cause expressions to be evaluated within the scope of the nested template.
 
 > [!IMPORTANT]
-> For [`languageVersion 2.0`](./syntax.md#languageversion-20), the default value for the `expressionEvaluationOptions` property is `inner`. The `outer` value is blocked.
+> For [`languageVersion 2.0`](./syntax.md#languageversion-20), the default value for the `expressionEvaluationOptions` property is `inner`. The `outer` value is blocked, and deployment fails with *Template language version '2.0' does not support 'Outer' expression evaluation.*
 
 ```json
 {
@@ -177,7 +177,7 @@ You set the scope through the `expressionEvaluationOptions` property. By default
 
 > [!NOTE]
 >
-> When scope is set to `outer`, you can't use the `reference` function in the **outputs** section of a nested template for a resource you have deployed in the nested template. To return the values for a deployed resource in a nested template, either use the `inner` scope or convert your nested template to a linked template.
+> When scope is set to `outer`, you can't use the `reference` function in the **outputs** section of a nested template for a resource you have deployed in the nested template, because the expression is evaluated in the parent template before that resource exists. To return the values for a deployed resource in a nested template, either use the `inner` scope or convert your nested template to a linked template. For more information, see [Outputs from nested templates](./outputs.md#nested-templates).
 
 The following template demonstrates how template expressions are resolved according to the scope. It contains a variable named `exampleVar` that's  defined in both the parent template and the nested template. It returns the value of the variable:
 
@@ -232,7 +232,7 @@ The value of `exampleVar` changes depending on the value of the `scope` property
 | Evaluation scope | Output |
 | ----- | ------ |
 | inner | from nested template |
-| outer (or default) | from parent template |
+| outer (or default when the template doesn't use languageVersion 2.0) | from parent template |
 
 The following example deploys a SQL server and retrieves a key vault secret to use for the password. The scope is set to `inner` because it dynamically creates the key vault ID (see `adminPassword.reference.keyVault` in the outer templates `parameters`) and passes it as a parameter to the nested template.
 

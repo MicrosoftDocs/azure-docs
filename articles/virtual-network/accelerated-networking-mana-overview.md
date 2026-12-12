@@ -1,11 +1,11 @@
 ---
 title: Microsoft Azure Network Adapter (MANA) overview
 description: Learn how the Microsoft Azure Network Adapter can improve the networking performance of Azure VMs.
-author: mattmcinnes
+author: diberry
 ms.service: azure-virtual-network
 ms.topic: how-to
 ms.date: 09/04/2025
-ms.author: mattmcinnes
+ms.author: diberry
 # Customer intent: As a cloud administrator, I want to implement the Azure Network Adapter to optimize networking performance for my virtual machines, so that I can ensure better stability and availability in our cloud infrastructure.
 ---
 

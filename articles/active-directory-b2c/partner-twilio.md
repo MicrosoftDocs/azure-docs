@@ -3,14 +3,14 @@ title: Twilio Verify App with Azure Active Directory B2C
 titleSuffix: Azure AD B2C
 description: Learn how to integrate a sample online payment app in Azure AD B2C with the Twilio Verify API. Comply with PSD2 (Payment Services Directive 2) transaction requirements through dynamic linking and strong customer authentication.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: how-to
 ms.date: 09/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 

@@ -2,13 +2,14 @@
 title: Rank transformation in mapping data flow 
 description: Learn how to use a mapping data flow rank transformation to generate a ranking column in Azure Data Factory or Synapse Analytics pipelines.
 titleSuffix: Azure Data Factory & Azure Synapse
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: makromer
 ms.subservice: data-flows
 ms.topic: how-to
 ms.custom: synapse
-ms.date: 04/27/2026
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Rank transformation in mapping data flow 
@@ -18,7 +19,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Rank column**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **Rank** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 Use the rank transformation to generate an ordered ranking based upon sort conditions specified by the user. 
 

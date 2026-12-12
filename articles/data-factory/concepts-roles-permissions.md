@@ -93,6 +93,15 @@ Here are a few examples that demonstrate what you can achieve with custom roles:
 
   Assign the built-in **contributor** role on the data factory resource for the user. This role lets the user see the resources in the Azure portal, but the user can't access the  **Publish** and **Publish All** buttons.
 
+  
+- Let a user run a pipeline without editing it.
+
+  Create a custom role with the permission **Microsoft.DataFactory/factories/pipelines/createRun/action** and assign it at the narrowest required scope (add **Reader** only if portal visibility or run-output monitoring is needed).
+
+  > [!NOTE]
+  > Principals granted `pipelines/createRun/action` can supply runtime values for any [pipeline](concepts-parameters-variables.md) or [linked-service parameters](parameterize-linked-services.md) exposed by the pipeline author (including parameterized queries or connection targets), and the run executes using the permissions of the pipeline's configured managed identity or credentials rather than the caller's direct data-store permissions. Grant execution access only to trusted principals, apply least privilege on downstream data stores, and keep queries or targets fixed (using bound query parameters for data values) when callers shouldn't control them. Activity `secureInput`/`secureOutput` settings mask monitoring logs only and don't restrict execution.
+
+
 ## How to assign Microsoft Entra ID roles
 
 For sample instructions about how to add a user to a Microsoft Entra ID role, see the [Add roles](/entra/identity/role-based-access-control/manage-roles-portal?tabs=admin-center) article.

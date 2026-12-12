@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 09/09/2026
+ms.date: 12/04/2026
 ms.custom: networking
 
 #CustomerIntent: As a Discovery administrator, I want to plan network security group rules for a hardened supercomputer so that I control egress without breaking cluster connectivity.
@@ -59,7 +59,7 @@ The following examples use this addressing. Substitute your own ranges, and use 
 |---|---|---|
 | `aksSubnet` | `10.0.2.0/24` | Supercomputer AKS system node pool. Matches the `aksSubnet` you select for the supercomputer in the [infrastructure quickstart](quickstart-infrastructure.md) |
 | `supercomputerNodepoolSubnet` | `10.0.1.0/24` | Supercomputer workload node pools. Matches the `supercomputerNodepoolSubnet` you select for the node pools in the quickstart |
-| `managementSubnet` | `10.0.7.0/24` | API server internal load balancer. A new subnet delegated to `Microsoft.ContainerService/managedClusters`, required for `UserDefinedRouting`. It isn't part of the quickstart |
+| `managementSubnet` | `10.0.7.0/24` | API server internal load balancer. A new subnet delegated to `Microsoft.ContainerService/managedClusters`, required for `UserDefinedRouting`. The Bicep quickstart supplies `sc-mgmt`; prepare a management subnet separately for the portal path |
 | Pod CIDR | `10.244.0.0/16` | Azure CNI Overlay default. Not a subnet |
 
 In the following tables, *node subnets* means both `aksSubnet` and `supercomputerNodepoolSubnet`.
@@ -193,7 +193,7 @@ A blocked outbound dependency is the most common cause, but not the only one. Wo
 - Check capacity and identity. Look for subnet IP exhaustion, compute quota limits, denied Azure Policy assignments, and managed identity or role assignment failures.
 - Check extension status. Inspect the virtual machine scale set instance and extension provisioning state for the specific failure reported.
 
-After you restore connectivity, try the supported recovery path before you recreate anything. Reconcile the cluster, then repair or reimage the affected instances. Recreate the node pool only if the instances remain in a terminal failed state. Account for workload evacuation and system node pool constraints before you do.
+After you correct a confirmed customer-managed connectivity problem, collect the provisioning error, timestamp, ARM correlation ID, and cluster state. Follow the [supported Discovery recovery guidance](troubleshoot-microsoft-discovery.md#supercomputer-nodes-never-reach-the-ready-state) with your administrator or Microsoft Support before recreating resources. Don't reconcile the backing AKS cluster, reimage instances, or change resources in the managed resource group directly.
 
 ## Related content
 

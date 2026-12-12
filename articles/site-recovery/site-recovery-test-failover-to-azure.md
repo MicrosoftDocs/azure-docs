@@ -5,8 +5,8 @@ description: This article describes how to run a disaster recovery drill to Azur
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 10/31/2025
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 
 # Customer intent: "As a disaster recovery manager, I want to run a test failover from on-premises to the cloud, so that I can validate my disaster recovery plan without impacting the production environment."
 ---

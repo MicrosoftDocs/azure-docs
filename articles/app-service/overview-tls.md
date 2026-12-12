@@ -1,12 +1,12 @@
 ---
 title: What Is TLS/SSL in Azure App Service?
-description: Learn how TLS and SSL work in App Service, including TLS version support, certificate management, bindings, and mutual authentication to protect web app traffic.
-keywords: Azure App Service, SSL, TLS, HTTPS, certificate management, TLS mutual authentication, secure bindings, SSL certificates, App Service Certificates, SSL in code, TLS versions
+description: Learn how TLS and SSL work in App Service, including TLS version support, post-quantum hybrid key exchange, certificate management, bindings, and mutual authentication to protect web app traffic.
+keywords: Azure App Service, SSL, TLS, HTTPS, certificate management, TLS mutual authentication, secure bindings, SSL certificates, App Service Certificates, SSL in code, TLS versions, post-quantum cryptography, PQC, ML-KEM, hybrid key exchange, X25519MLKEM768
 ms.topic: overview
-ms.date: 09/08/2025
+ms.date: 12/01/2026
 ms.update-cycle: 180-days
-ms.author: msangapu
-author: msangapu-msft
+ms.author: byvinyal
+author: btardif
 ms.service: azure-app-service
 ms.custom: UpdateFrequency3
 ms.collection: ce-skilling-ai-copilot
@@ -63,6 +63,18 @@ TLS 1.3 supports the following cipher suites, which are fixed and can't be custo
 
 These suites provide strong encryption and are automatically used when TLS 1.3 is negotiated.
 
+### Post-quantum hybrid key exchange
+
+An attacker could capture encrypted traffic today and decrypt it later if future quantum computers can break classical key exchange. To help protect against this *harvest-now, decrypt-later* risk, Azure App Service supports post-quantum hybrid key exchange for compatible TLS 1.3 clients in public Azure.
+
+The hybrid TLS supported group `X25519MLKEM768` combines classical X25519 with ML-KEM-768, a post-quantum key encapsulation mechanism standardized by NIST. It's a **supported group**, not a cipher suite. When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically. Otherwise, clients continue to negotiate a supported classical key exchange. The platform manages this negotiation; there is no customer setting to enable or require the hybrid group.
+
+Hybrid key exchange supports inbound client-to-App Service front-end TLS connections for Web Apps and Azure Functions apps hosted on App Service infrastructure, including Windows and Linux apps across applicable hosting plans. Coverage includes app and SCM (Kudu) endpoints, default and custom domains, and connections that use mutual TLS (mTLS). Each connection negotiates its TLS supported group independently. Azure Functions on Azure Container Apps aren't included. TLS between the App Service front end and the app worker is a separate connection that negotiates independently; this hybrid key exchange support doesn't extend to that connection.
+
+You don't need to change your app configuration, minimum TLS version, cipher-suite settings, or [TLS certificate and binding](configure-ssl-bindings.md) to use hybrid key exchange. No new or post-quantum certificate is required; existing server and mTLS client-certificate requirements still apply. Setting the minimum TLS version to 1.3 doesn't require post-quantum key exchange: TLS 1.3 clients that support only classical groups can still connect. Neither **Minimum TLS Cipher Suite** nor `FrontEndSSLCipherSuiteOrder` enables, disables, prioritizes, or requires `X25519MLKEM768`, because these settings control cipher suites rather than supported groups.
+
+For background, see the [Microsoft Quantum overview](https://quantum.microsoft.com/vision/quantum-cryptography-overview) and the [Windows TLS supported groups reference](/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later).
+
 ### TLS 1.2
 
 TLS 1.2 is the default TLS version for App Service. It provides strong encryption and broad compatibility and meets compliance standards like the Payment Card Industry Data Security Standard (PCI DSS). By default, new web apps and SCM endpoints use TLS 1.2 unless you change them.
@@ -102,13 +114,12 @@ E2E TLS helps ensure full encryption of traffic between:
 - Clients and App Service front ends.
 - App Service front ends and worker processes hosting the application.
 
-This feature is available on:
+This feature is available on the following App Service plan pricing tiers:
 
-- Premium App Service plans (recommended for new deployments).
-- Legacy Standard App Service plans (existing deployments).
-
-> [!IMPORTANT]
-> Premium plans are recommended for new deployments that require E2E encryption and other advanced security features.
+- Basic
+- Standard
+- Premium
+- Isolated
 
 ### Enable end-to-end TLS encryption
 

@@ -2,8 +2,8 @@
 title: What's new in Azure Container Apps
 titleSuffix: Azure Container Apps
 description: Learn more about what's new in Azure Container Apps.
-ms.author: hannahhunter
-author: hhunter-ms
+ms.author: vyomnagrani
+author: vyomnagrani
 ms.service: azure-container-apps
 ms.custom:
   - ignite-2023

@@ -5,8 +5,8 @@ description: This article describes the Change Tracking extension version detail
 ms.date: 09/24/2026
 ms.topic: overview
 ms.service: azure-change-tracking-inventory
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: gurkisingh
+author: gurkiratsingh2021
 ---
 
 # Azure Change Tracking and Inventory extension version details and known issues

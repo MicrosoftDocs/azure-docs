@@ -4,9 +4,9 @@ description: This article lists the Azure built-in roles for Azure role-based ac
 ms.service: role-based-access-control
 ms.topic: generated-reference
 ms.workload: identity
-author: rolyon
+author: diberry
 manager: pmwongera
-ms.author: rolyon
+ms.author: diberry
 ms.date: 10/29/2026
 ms.custom: generated
 ---

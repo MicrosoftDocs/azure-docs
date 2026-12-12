@@ -1,7 +1,7 @@
 ---
 title: Enclave aware containers on Azure
 description: Advanced enclave-aware container development guidance for Azure Kubernetes Service (AKS).
-author: angarg05
+author: vinfnet
 ms.service: azure-confidential-computing
 ms.topic: overview
 ms.date: 06/30/2026
@@ -48,7 +48,7 @@ The open-source enclave-based ONNX runtime establishes a secure channel between 
 
 This solution allows you to bring existing ML trained models and run them confidentially while providing trust between the client and server through attestation and verifications.
 
-Get started with ML model lift and shift to ONNX runtime [here](https://aka.ms/confidentialinference).
+Get started with ML model lift and shift to ONNX runtime [here](https://github.com/microsoft/onnxruntime).
 
 ### EGo
 

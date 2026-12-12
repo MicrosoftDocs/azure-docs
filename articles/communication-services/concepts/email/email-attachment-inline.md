@@ -2,10 +2,10 @@
 title: Inline attachments
 titleSuffix: An Azure Communication Services article
 description: Inline attachments enable you to embed images directly within the email body.
-author: mansha
+author: diberry
 manager: koagbakp
 services: azure-communication-services
-ms.author: maniss
+ms.author: diberry
 ms.date: 09/30/2024
 ms.topic: concept-article
 ms.service: azure-communication-services

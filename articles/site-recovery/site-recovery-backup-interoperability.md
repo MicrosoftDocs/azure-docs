@@ -2,11 +2,11 @@
 title: Support for using Azure Site Recovery with Azure Backup
 ms.reviewer: v-gajeronika
 description: This article summarizes support for using the Site Recovery service together with the Azure Backup service.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: overview
 ms.date: 12/08/2025
-ms.author: v-gajeronika
+ms.author: diberry
 
 # Customer intent: As an IT administrator, I want to understand how Azure Site Recovery and Azure Backup work together, so that I can effectively implement a disaster recovery and backup strategy for my virtual machines.
 ---

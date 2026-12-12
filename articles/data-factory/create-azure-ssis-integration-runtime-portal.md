@@ -4,8 +4,8 @@ description: Learn how to create an Azure-SSIS integration runtime in Azure Data
 ms.subservice: integration-services
 ms.topic: concept-article
 ms.date: 01/05/2024
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.custom: sfi-image-nochange
 ---
 

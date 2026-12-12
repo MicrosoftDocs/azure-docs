@@ -2,11 +2,11 @@
 title: TLS support with DPS
 titleSuffix: Azure IoT Hub Device Provisioning Service
 description: Best practices in using secure TLS connections for devices and services communicating with the IoT Device Provisioning Service (DPS)
-author: sethmanheim
-ms.author: sethm
+author: meenag16
+ms.author: mgudapati
 ms.service: azure-iot-hub
 ms.topic: concept-article
-ms.date: 11/27/2024
+ms.date: 12/04/2026
 ms.subservice: azure-iot-hub-dps
 ---
 
@@ -17,6 +17,17 @@ DPS uses [Transport Layer Security (TLS)](http://wikipedia.org/wiki/Transport_La
 Current TLS protocol versions supported by DPS are:
 
 * TLS 1.2
+* TLS 1.3
+
+For information about using TLS 1.3 with DPS and the IoT hubs that DPS provisions devices to, see [TLS 1.3 support](#tls-13-support).
+
+## TLS 1.3 support
+
+DPS supports TLS 1.3. To have devices use TLS 1.3 end to end, the IoT hub that DPS provisions the device to must also use a TLS 1.3-capable endpoint.
+
+IoT Hub provides TLS 1.3 through new device and service endpoints that are available alongside the classic endpoint. To have DPS provision devices to the device endpoint, link your IoT hub to your DPS instance by using the **Device (TLS 1.3 capable)** hostname endpoint. For steps, see [Use TLS 1.3 endpoints for linked hubs](how-to-manage-linked-iot-hubs.md#use-tls-13-endpoints-for-linked-hubs).
+
+The IoT Hub TLS 1.3 endpoints have stricter requirements than the classic endpoint, such as Server Name Indication (SNI) and a restricted set of cipher suites. Before you move devices to a TLS 1.3 endpoint, verify that your devices meet these requirements. For more information, see [TLS 1.3 support in IoT Hub](../iot-hub/iot-hub-tls-support.md#tls-13-support).
 
 ## Restrict connections to a minimum TLS version
 
@@ -24,7 +35,7 @@ You can configure your DPS instances to *only* allow device client connections t
 
 > [!IMPORTANT]
 >
-> Currently, DPS only supports TLS 1.2, so there is no need to specify the minimum TLS version when you create a DPS instance. This feature is provided for future expansion.
+> Setting `minTlsVersion` to `1.2` allows connections that use TLS 1.2 or later, including TLS 1.3.
 
 To do this, provision a new DPS resource setting the `minTlsVersion` property to `1.2` in your Azure Resource Manager template's DPS resource specification. The following example template JSON specifies the `minTlsVersion` property for a new DPS instance.
 

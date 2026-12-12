@@ -6,7 +6,7 @@ author: normesta
 ms.service: azure-storage
 ms.subservice: storage-common-concepts
 ms.topic: how-to
-ms.date: 10/23/2026
+ms.date: 11/29/2026
 ms.author: normesta
 ms.custom: devx-track-azurepowershell, devx-track-azurecli, build-2023, engagement, ignite-2024
 # Customer intent: As a cloud administrator, I want to configure network firewalls and access rules for Azure Storage, so that I can enhance security by restricting access to specific IP addresses, virtual networks, and trusted services.
@@ -57,6 +57,9 @@ The following table describes each type of service endpoint that you can enable 
 
 > [!NOTE]
 > You can associate only one of these endpoint types with a subnet. If one of these endpoints is already associated with the subnet, you must delete that endpoint before adding the other.
+
+> [!IMPORTANT]
+> Service endpoints don't currently support IPv6. If you configure a virtual network rule on your storage account, your IPv6 clients can't access the IPv6 public endpoint.
 
 To learn how to configure a virtual network rule and enable service endpoints, see [Create a virtual network rule for Azure Storage](storage-network-security-virtual-networks.md).
 

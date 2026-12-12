@@ -24,6 +24,8 @@
       href: create-enclave-portal.md
     - name: Create a workload
       href: create-workload-portal.md
+    - name: Create a service catalog resource
+      href: create-service-catalog-portal.md
     - name: Create a community endpoint
       href: create-community-endpoint-portal.md
     - name: Create an enclave endpoint
@@ -66,6 +68,8 @@
       href: shared-responsibility-model.md
     - name: Understand resource groups
       href: azure-enclave-resource-groups.md
+    - name: Managed resources in community and enclave resource groups
+      href: managed-resources-community-enclave.md
 #     - name: Understanding Enclave Networking
 #       href: networking.md
 #     - name: Designing intra-enclave network isolation

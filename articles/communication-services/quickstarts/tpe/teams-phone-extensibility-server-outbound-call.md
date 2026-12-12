@@ -6,14 +6,12 @@ author: ashwinder
 ms.topic: how-to
 ms.service: azure-communication-services
 ms.subservice: call-automation
-ms.date: 08/28/2026
+ms.date: 11/27/2026
 ms.author: henikaraa
 services: azure-communication-services
 ---
 
 # Place server-initiated outbound calls with Teams Phone Extensibility
-
-[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 
 Teams Phone extensibility (TPE) lets a server application place outbound calls from a Teams resource account by using Azure Communication Services Call Automation. This pattern supports proactive customer outreach, callbacks, and contact center workflows while using the resource account's Teams Phone number and PSTN connectivity.
 
@@ -146,7 +144,7 @@ For these flows, the availability of the participant-move latency optimization d
 | --- | --- | --- |
 | Calling Plan | The optimization is applied automatically. | No action is required. |
 | Operator Connect | A carrier configuration change is required for the optimization to apply. | Ask your Operator Connect provider to configure the trunk so that SIP `INVITE` requests with a `Replaces` header are treated as unsupported for this scenario. |
-| Direct Routing | At publication, this specific optimization isn't applied to Direct Routing. | Check the current Teams Phone extensibility and Direct Routing documentation when designing or updating the flow. |
+| Direct Routing | Per-trunk `InviteWithReplaces` configuration is available through Microsoft Teams PowerShell. | For configuration options and parameter behavior, see [`Set-CsOnlinePSTNGateway`](/powershell/module/microsoftteams/set-csonlinepstngateway#-invitewithreplaces). |
 
 > [!NOTE]
 > These differences apply only to the Proactive Outbound participant-move latency optimization. Calling Plan, Operator Connect, and Direct Routing remain supported PSTN connectivity options for Teams Phone extensibility.

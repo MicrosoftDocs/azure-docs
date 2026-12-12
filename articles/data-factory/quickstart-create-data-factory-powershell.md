@@ -1,12 +1,12 @@
 ---
 title: Copy data in Blob Storage using Azure Data Factory
 description: Create an Azure Data Factory using PowerShell to copy data from one location in Azure Blob storage to another location.
-author: whhender
+author: dcstwh
 ms.subservice: data-movement
 ms.devlang: powershell
 ms.topic: quickstart
 ms.date: 06/06/2025
-ms.author: whhender
+ms.author: weetok
 ms.reviewer: jianleishen
 ms.custom:
   - devx-track-azurepowershell

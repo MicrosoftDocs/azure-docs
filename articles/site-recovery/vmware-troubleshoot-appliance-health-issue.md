@@ -1,10 +1,10 @@
 ---
 title: Troubleshoot VMware replication appliance health issues in Azure Site Recovery
 description: This article describes troubleshooting replication appliance health issues in Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.date: 02/12/2026
 

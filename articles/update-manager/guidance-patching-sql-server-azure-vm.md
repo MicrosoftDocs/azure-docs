@@ -1,8 +1,8 @@
 ---
 title: Guidance on Patching for SQL Server on Azure VMs Using Azure Update Manager.
 description: An overview on patching guidance for SQL Server on Azure VMs using Azure Update Manager  
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.service: azure-update-manager
 ms.topic: overview
 ms.date: 08/21/2025

@@ -3,8 +3,8 @@ title: 'Quickstart: Create a PHP Web App'
 description: Deploy your first PHP Hello World to Azure App Service in minutes. You deploy using Git, which is one of many ways to deploy to App Service.
 ms.assetid: 6feac128-c728-4491-8b79-962da9a40788
 ms.topic: quickstart
-author: msangapu-msft
-ms.author: msangapu
+author: btardif
+ms.author: byvinyal
 ms.date: 04/22/2025
 ms.devlang: php
 ms.custom: mode-other, devdivchpfy22, devx-track-azurecli, linux-related-content
@@ -30,7 +30,7 @@ You can follow the steps here using a Mac, Windows, or Linux machine. Once the p
 * An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 * [Git](https://git-scm.com/)
 * [PHP](https://php.net/downloads.php)
-* [Azure CLI](/cli/azure/install-azure-cli) to run commands in any shell to create and configure Azure resources.
+* The [Azure CLI](/cli/azure/install-azure-cli) installed locally. If it's already installed, run `az upgrade` to update to the latest version.
 
 ## Download the sample repository
 

@@ -577,7 +577,7 @@
     href: ../automation/index.yml
   - name: Azure Resource Mover
     href: ../resource-mover/index.yml
-  - name: Azure Migrate
+  - name: Azure Catalyst
     href: ../migrate/index.yml
 - name: Resources
   items:
@@ -596,7 +596,7 @@
       - name: Azure Site Recovery Deployment Planner
         href: deployment-planner-cost-estimation.md
   - name: Blog
-    href: https://azure.microsoft.com/blog/tag/azure-site-recovery/
+    href: https://azure.microsoft.com/blog/product/azure-site-recovery/
   - name: Microsoft Q&A question page
     href: /answers/topics/azure-site-recovery.html
   - name: Learning path

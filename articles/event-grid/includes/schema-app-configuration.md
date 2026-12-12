@@ -1,11 +1,11 @@
 ---
  title: App Configuration schema for Azure Event Grid
  description: Describes the schema for App Configuration in Azure Event Grid. 
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 12/02/2022
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

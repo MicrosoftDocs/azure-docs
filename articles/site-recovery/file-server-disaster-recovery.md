@@ -1,11 +1,11 @@
 ---
 title: Protect a file server by using Azure Site Recovery
 description: This article describes how to protect a file server by using Azure Site Recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 02/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.custom: mvc
 # Customer intent: As an IT administrator, I want to implement disaster recovery for file servers using cloud-based tools, so that I can ensure business continuity during outages and protect critical data effectively.

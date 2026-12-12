@@ -1,13 +1,13 @@
 ﻿---
 title: Update tax details for an Azure billing account
 description: This article describes how to update your Azure billing account tax details.
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 06/25/2026
-ms.author: jkinma
+ms.author: diberry
 ms.custom:
 - references_regions
 - sfi-image-nochange

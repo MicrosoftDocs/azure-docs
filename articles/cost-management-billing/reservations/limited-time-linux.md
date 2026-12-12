@@ -1,13 +1,13 @@
 ---
 title: Save on select Linux VMs for a limited time
 description: Learn how to save up to 56% on select Linux VMs with a limited-time offer by purchasing a one-year Azure Reserved Virtual Machine Instance.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ms.custom: references_regions
 #customer intent: I want to learn how to save money with reservations and buy one.
 ---

@@ -2,8 +2,8 @@
 title: Best practices for Azure Maps Search service
 titleSuffix: Microsoft Azure Maps
 description: Learn how to apply the best practices when using the Search service from Microsoft Azure Maps.
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 3/24/2026
 ms.topic: best-practice
 ms.service: azure-maps

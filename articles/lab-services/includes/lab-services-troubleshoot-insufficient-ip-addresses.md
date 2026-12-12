@@ -1,8 +1,8 @@
 ---
 ms.service: azure-lab-services
 ms.topic: include
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.date: 03/28/2023
 ---
 

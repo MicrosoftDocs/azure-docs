@@ -1,11 +1,11 @@
 ---
 title: Migrate Java Apps to Azure App Service
 description: Discover Java migration resources available to Azure App Service.
-author: msangapu-msft
+author: btardif
 
 ms.topic: concept-article
 ms.date: 11/17/2025
-ms.author: msangapu
+ms.author: byvinyal
 ms.devlang: java
 ms.custom: devx-track-extended-java, linux-related-content
 ms.service: azure-app-service
@@ -38,7 +38,7 @@ App containerization offers a simple approach to repackage applications as conta
 
 For more information, see the following articles:
 
-- [Accelerate application modernization with Azure Migrate: App Containerization](https://azure.microsoft.com/blog/accelerate-application-modernization-with-azure-migrate-app-containerization/)
+- [Accelerate application modernization with Azure Catalyst: App Containerization](https://azure.microsoft.com/blog/accelerate-application-modernization-with-azure-migrate-app-containerization/)
 - [Java web app containerization and migration to Azure App Service](../migrate/tutorial-app-containerization-java-app-service.md)
 
 ## Next step

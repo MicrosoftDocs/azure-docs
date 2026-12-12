@@ -6,8 +6,8 @@ services: dev-box
 ms.service: dev-box
 ms.custom:
   - ignite-2023
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.date: 02/23/2025
 ms.topic: how-to
 

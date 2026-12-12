@@ -10,8 +10,8 @@ adobe-target: true
 adobe-target-activity: DocsExp–386541–A/B–Enhanced-Readability-Quickstarts–2.19.2021
 adobe-target-experience: Experience B
 adobe-target-content: ./quickstart-dotnetcore-uiex
-author: cephalin
-ms.author: cephalin
+author: btardif
+ms.author: byvinyal
 ai-usage: ai-assisted
 ms.collection: ce-skilling-ai-copilot
 #customer intent: As a .NET developer, I want to deploy a web app to Azure App Services by using my preferred development process.
@@ -92,7 +92,7 @@ If you already installed Visual Studio 2026:
 <!-- markdownlint-enable MD044 -->
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- The <a href="/cli/azure/install-azure-cli" target="_blank">Azure CLI</a>.
+- The [Azure CLI](/cli/azure/install-azure-cli) installed locally. If it's already installed, run `az upgrade` to update to the latest version.
 - <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">The latest .NET 10.0 SDK.</a>
 
 :::zone-end

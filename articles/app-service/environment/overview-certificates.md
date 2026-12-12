@@ -1,7 +1,7 @@
 ---
 title: Certificates in App Service Environment
 description: Explain the use of certificates in an App Service Environment. Learn how certificate bindings work on the single-tenanted apps in an App Service Environment.
-author: seligj95
+author: btardif
 ms.topic: overview
 ms.date: 10/30/2025
 ms.author: jordanselig
@@ -28,6 +28,10 @@ Once you add the certificate to your App Service app or function app, you can [s
 ## TLS settings
 
 You can [configure the TLS setting](../configure-ssl-bindings.md#enforce-tls-versions) at an app level.
+
+### Post-quantum key exchange
+
+Hybrid key exchange protects the client-to-App Service front-end TLS connection when a compatible TLS 1.3 client and the front end negotiate `X25519MLKEM768`; other clients continue to use a supported classical key exchange. Key exchange is separate from application certificates, custom-domain suffix certificates, private certificate authority (CA) roots, and client certificates. It doesn't change the existing requirements for these certificates. The Root Certificate API manages trust for private client scenarios; it doesn't enable post-quantum key exchange. For more information, see [Post-quantum hybrid key exchange](../overview-tls.md#post-quantum-hybrid-key-exchange).
 
 ## Root certificates for private client scenarios
 

@@ -1,8 +1,8 @@
 ---
 title: Enable Replication for Private Endpoints in Azure Site Recovery
 description: Learn how to configure replication for VMs with private endpoints from one Azure region to another by using Azure Site Recovery. Get started now.
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.service: azure-site-recovery
 ms.topic: how-to

@@ -2,8 +2,8 @@
 title: Using a hotfix production environment 
 description: Learn how to use a hotfix production environment with continuous integration and delivery in Azure Data Factory pipelines.
 ms.subservice: ci-cd
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.topic: how-to
 ms.date: 01/29/2025

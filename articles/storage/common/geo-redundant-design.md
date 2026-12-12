@@ -3,12 +3,12 @@ title: Use geo-redundancy to design highly available applications
 titleSuffix: Azure Storage
 description: Learn how to use geo-redundant storage to design a highly available application that is flexible enough to handle outages.
 services: storage
-author: stevenmatthew
+author: normesta
 
 ms.service: azure-storage
 ms.topic: concept-article
 ms.date: 08/23/2022
-ms.author: shaas
+ms.author: normesta
 ms.reviewer: artek
 ms.subservice: storage-common-concepts
 ms.devlang: csharp

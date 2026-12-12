@@ -4,8 +4,8 @@ description: Describes how to troubleshoot disaster recovery issues with Hyper-V
 ms.service: azure-site-recovery
 ms.topic: troubleshooting
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 ms.custom: engagement-fy23
 
 # Customer intent: "As an IT administrator managing Hyper-V disaster recovery, I want to troubleshoot replication issues to Azure, so that I can ensure seamless backup and recovery of virtual machines."

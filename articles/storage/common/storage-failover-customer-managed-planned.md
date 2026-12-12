@@ -3,12 +3,12 @@ title: How customer-managed planned failover works
 titleSuffix: Azure Storage
 description: Azure Storage supports account failover of geo-redundant storage accounts for disaster recovery testing and planning. Learn what happens to your storage account and storage services during a customer-managed planned failover to the secondary region to perform disaster recovery testing and planning.
 services: storage
-author: stevenmatthew
+author: normesta
 
 ms.service: azure-storage
 ms.topic: concept-article
 ms.date: 03/06/2025
-ms.author: shaas
+ms.author: normesta
 ms.subservice: storage-common-concepts
 ms.custom: references_regions
 # Customer intent: As a storage admin, I want to initiate a planned failover and failback of my storage account, so that I can test disaster recovery processes and maintain data availability without loss during outages or planned maintenance.

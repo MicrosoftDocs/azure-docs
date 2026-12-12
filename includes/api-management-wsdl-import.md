@@ -3,12 +3,12 @@
 title: Include file
 description: Include file
 services: api-management
-author: PatAltimore
+author: diberry
 
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 03/26/2024
-ms.author: patricka
+ms.author: diberry
 ms.custom: Include file
 ---
 

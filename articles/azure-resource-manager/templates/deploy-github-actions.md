@@ -52,6 +52,8 @@ You can put the file anywhere in the repository. The workflow sample in the next
 
 The workflow file must be stored in the **.github/workflows** folder at the root of your repository. The workflow file extension can be either **.yml** or **.yaml**.
 
+Create the target resource group before running either workflow, and set `AZURE_RG` to its name in your repository's secrets. The deployment identity needs deployment and storage-account write permissions at that resource group, such as Contributor. The examples deploy on every push to `main`. For OpenID Connect, configure the federated credential to trust this repository's `main` branch.
+
 1. From your GitHub repository, select **Actions** from the top menu.
 1. Select **New workflow**.
 1. Select **set up a workflow yourself**.
@@ -60,32 +62,41 @@ The workflow file must be stored in the **.github/workflows** folder at the root
   # [Service principal](#tab/userlevel)
 
   ```yml
-    on: [push]
+    on:
+      push:
+        branches:
+        - main
     name: Azure ARM
+    permissions:
+      contents: read
     jobs:
       build-and-deploy:
         runs-on: ubuntu-latest
         steps:
 
           # Checkout code
-        - uses: actions/checkout@main
+        - uses: actions/checkout@v4
 
           # Log into Azure
-        - uses: azure/login@v1
+        - uses: azure/login@v2
           with:
             creds: ${{ secrets.AZURE_CREDENTIALS }}
 
           # Deploy ARM template
         - name: Run ARM deploy
-          uses: azure/arm-deploy@v1
+          id: deploy
+          uses: azure/arm-deploy@v2
           with:
-            subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION }}
+            scope: resourcegroup
             resourceGroupName: ${{ secrets.AZURE_RG }}
             template: ./azuredeploy.json
             parameters: storageAccountType=Standard_LRS
 
-          # output containerName variable from template
-        - run: echo ${{ steps.deploy.outputs.containerName }}
+        - name: Show storage account name
+          env:
+            STORAGE_ACCOUNT_NAME: ${{ steps.deploy.outputs.storageAccountName }}
+          run: |
+            printf 'Storage account: %s\n' "$STORAGE_ACCOUNT_NAME"
   ```
 
   > [!NOTE]
@@ -94,23 +105,31 @@ The workflow file must be stored in the **.github/workflows** folder at the root
   The first section of the workflow file includes:
 
   - **name**: The name of the workflow.
-  - **on**: The name of the GitHub events that triggers the workflow. The workflow is trigger when there's a push event on the main branch, which modifies at least one of the two files specified. The two files are the workflow file and the template file.
+  - **on**: Run on every push to `main`, regardless of which files change.
+
+  The Azure subscription comes from `AZURE_CREDENTIALS`. The `deploy` step exposes the template's `storageAccountName` output to the following step.
 
   # [OpenID Connect](#tab/openid)
 
   ```yml
-    on: [push]
+    on:
+      push:
+        branches:
+        - main
     name: Azure ARM
+    permissions:
+      id-token: write
+      contents: read
     jobs:
       build-and-deploy:
         runs-on: ubuntu-latest
         steps:
 
           # Checkout code
-        - uses: actions/checkout@main
+        - uses: actions/checkout@v4
 
           # Log into Azure
-        - uses: azure/login@v1
+        - uses: azure/login@v2
           with:
             client-id: ${{ secrets.AZURE_CLIENT_ID }}
             tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -118,15 +137,20 @@ The workflow file must be stored in the **.github/workflows** folder at the root
 
           # Deploy ARM template
         - name: Run ARM deploy
-          uses: azure/arm-deploy@v1
+          id: deploy
+          uses: azure/arm-deploy@v2
           with:
-            subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION }}
+            scope: resourcegroup
+            subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
             resourceGroupName: ${{ secrets.AZURE_RG }}
             template: ./azuredeploy.json
             parameters: storageAccountType=Standard_LRS
 
-          # output containerName variable from template
-        - run: echo ${{ steps.deploy.outputs.containerName }}
+        - name: Show storage account name
+          env:
+            STORAGE_ACCOUNT_NAME: ${{ steps.deploy.outputs.storageAccountName }}
+          run: |
+            printf 'Storage account: %s\n' "$STORAGE_ACCOUNT_NAME"
   ```
 
   > [!NOTE]
@@ -135,14 +159,16 @@ The workflow file must be stored in the **.github/workflows** folder at the root
   The first section of the workflow file includes:
 
   - **name**: The name of the workflow.
-  - **on**: The name of the GitHub events that triggers the workflow. The workflow is trigger when there's a push event on the main branch, which modifies at least one of the two files specified. The two files are the workflow file and the template file.
+  - **on**: Run on every push to `main`, regardless of which files change.
+
+  `id-token: write` lets Azure Login request an OpenID Connect token; it doesn't grant Azure resource permissions. `contents: read` allows checkout. The `deploy` step exposes the template's `storageAccountName` output to the following step.
   ---
 
 1. Select **Start commit**.
 1. Select **Commit directly to the main branch**.
 1. Select **Commit new file** (or **Commit changes**).
 
-Because the workflow is configured to be triggered by either the workflow file or the template file being updated, the workflow starts right after you commit the changes.
+The workflow starts after you commit the changes to `main`. Future pushes to `main` also trigger it.
 
 ## Check workflow status
 

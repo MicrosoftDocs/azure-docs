@@ -12,7 +12,9 @@ The Bicep linter checks Bicep files for syntax errors and best practice violatio
 
 ## Linter requirements
 
-The linter is integrated into the Bicep CLI and the Bicep extension for Visual Studio Code. To use it, you must have [Bicep CLI version 0.4 or later](https://github.com/Azure/bicep/releases/tag/v0.4.1).
+The linter is integrated into the Bicep CLI and the Bicep extension for Visual Studio Code. To use it, you must have [Bicep CLI version 0.4.1 or later](https://github.com/Azure/bicep/releases/tag/v0.4.1).
+
+The Bicep extension includes its own copy of the compiler, so its linter results can differ from the results of a separately installed Bicep CLI. Individual rules can require later versions. To check which versions are in use, see [Bicep feature availability and version requirements](./feature-availability.md#check-effective-versions).
 
 ## Default rules
 
@@ -23,10 +25,10 @@ The default set of linter rules is minimal and taken from [arm-ttk test cases](.
 | <a id='adminusername-should-not-be-literal' />[adminusername-should-not-be-literal](./linter-rule-admin-username-should-not-be-literal.md)         |    warning    |
 | <a id='artifacts-parameters' />[artifacts-parameters](./linter-rule-artifacts-parameters.md)                                                       |    warning    |
 | <a id='decompiler-cleanup' />[decompiler-cleanup](./linter-rule-decompiler-cleanup.md)                                                             |    warning    |
-| <a id='explicit-values-for-loc-params' />[explicit-values-for-loc-parameters](./linter-rule-explicit-values-for-loc-params.md)                     |      off      |
+| <a id='explicit-values-for-loc-params' />[explicit-values-for-loc-params](./linter-rule-explicit-values-for-loc-params.md)                          |      off      |
 | <a id='max-asserts' />[max-asserts](./linter-rule-max-asserts.md)                                                                                  |     error     |
 | <a id='max-outputs' />[max-outputs](./linter-rule-max-outputs.md)                                                                                  |     error     |
-| <a id='max-params' />[max-parameters](./linter-rule-max-parameters.md)                                                                             |     error     |
+| <a id='max-params' />[max-params](./linter-rule-max-parameters.md)                                                                                 |     error     |
 | <a id='max-resources' />[max-resources](./linter-rule-max-resources.md)                                                                            |     error     |
 | <a id='max-variables' />[max-variables](./linter-rule-max-variables.md)                                                                            |     error     |
 | <a id='nested-deployment-template-scoping' />[nested-deployment-template-scoping](./linter-rule-nested-deployment-template-scoping.md)             |     error     |
@@ -38,22 +40,22 @@ The default set of linter rules is minimal and taken from [arm-ttk test cases](.
 | <a id='no-hardcoded-location' />[no-hardcoded-location](./linter-rule-no-hardcoded-location.md)                                                    |      off      |
 | <a id='no-hardcoded-outputs' />[no-hardcoded-outputs](./linter-rule-no-hardcoded-outputs.md)                                                       |      off      |
 | <a id='no-incompatible-entrypoint-version' />[no-incompatible-entrypoint-version](./linter-rule-no-incompatible-entrypoint-version.md)              |    warning    |
-| <a id='no-loc-expr-outside-params' />[no-loc-expr-outside-parameters](./linter-rule-no-loc-expr-outside-params.md)                                 |      off      |
+| <a id='no-loc-expr-outside-params' />[no-loc-expr-outside-params](./linter-rule-no-loc-expr-outside-params.md)                                      |      off      |
 | <a id='no-module-name' />[no-module-name](./linter-rule-no-module-name.md)                                                                         |      off      |
 | <a id='no-unnecessary-dependson' />[no-unnecessary-dependson](./linter-rule-no-unnecessary-dependson.md)                                           |    warning    |
 | <a id='no-unused-existing-resources' />[no-unused-existing-resources](./linter-rule-no-unused-existing-resources.md)                               |    warning    |
 | <a id='no-unused-imports' />[no-unused-imports](./linter-rule-no-unused-imports.md)                                                                |    warning    |
-| <a id='no-unused-params' />[no-unused-parameters](./linter-rule-no-unused-parameters.md)                                                           |    warning    |
+| <a id='no-unused-params' />[no-unused-params](./linter-rule-no-unused-parameters.md)                                                                |    warning    |
 | <a id='no-unused-types' />[no-unused-types](./linter-rule-no-unused-types.md)                                                                      |    warning    |
 | <a id='no-unused-vars' />[no-unused-vars](./linter-rule-no-unused-variables.md)                                                                    |    warning    |
 | <a id='outputs-should-not-contain-secrets' />[outputs-should-not-contain-secrets](./linter-rule-outputs-should-not-contain-secrets.md)             |    warning    |
 | <a id='prefer-interpolation' />[prefer-interpolation](./linter-rule-prefer-interpolation.md)                                                       |    warning    |
 | <a id='prefer-unquoted-property-names' />[prefer-unquoted-property-names](./linter-rule-prefer-unquoted-property-names.md)                         |    warning    |
-| <a id='protect-commandtoexecute-secrets' />[protect-commandtoexecute-secrets](./linter-rule-use-protectedsettings-for-commandtoexecute-secrets.md) |    warning    |
+| <a id='protect-commandtoexecute-secrets' />[protect-commandtoexecute-secrets](./linter-rule-protect-commandtoexecute-secrets.md)                    |    warning    |
 | <a id='secure-parameter-default' />[secure-parameter-default](./linter-rule-secure-parameter-default.md)                                           |    warning    |
-| <a id='secure-params-in-nested-deploy' />[secure-parameters-in-nested-deploy](./linter-rule-secure-params-in-nested-deploy.md)                     |    warning    |
-| <a id='secure-params-in-parameters-file' />[secure-parameters-in-parameters-file](./linter-rule-secure-params-in-parameters-file.md)               |    warning    |
-| <a id='secure-secrets-in-params' />[secure-secrets-in-parameters](./linter-rule-secure-secrets-in-parameters.md)                                   |    warning    |
+| <a id='secure-params-in-nested-deploy' />[secure-params-in-nested-deploy](./linter-rule-secure-params-in-nested-deploy.md)                          |    warning    |
+| <a id='secure-params-in-parameters-file' />[secure-params-in-parameters-file](./linter-rule-secure-params-in-parameters-file.md)                    |    warning    |
+| <a id='secure-secrets-in-params' />[secure-secrets-in-params](./linter-rule-secure-secrets-in-parameters.md)                                        |    warning    |
 | <a id='simplify-interpolation' />[simplify-interpolation](./linter-rule-simplify-interpolation.md)                                                 |    warning    |
 | <a id='simplify-json-null' />[simplify-json-null](./linter-rule-simplify-json-null.md)                                                             |    warning    |
 | <a id='use-description-outputs' />[use-description-outputs](./linter-rule-use-description-outputs.md)                                              |      off      |
@@ -102,6 +104,8 @@ The following screenshot shows the linter in the command line. The output from t
 :::image type="content" source="./media/linter/bicep-linter-command-line.png" alt-text="Bicep linter usage in command line.":::
 
 You can integrate these checks as a part of your CI/CD pipelines. You can use a GitHub action to attempt a bicep build. Errors fail the pipelines.
+
+Warnings don't fail the build. Set rules that must block deployment to `error` in your [linter configuration](./bicep-config-linter.md). Compilation and linting don't check live resource state or establish deployment safety. For CI/CD steps that add snapshot checks, what-if review, and deployment, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md).
 
 ## Silencing false positives
 

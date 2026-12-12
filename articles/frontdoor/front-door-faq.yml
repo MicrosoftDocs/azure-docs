@@ -2,11 +2,11 @@
 metadata:
   title: Azure Front Door Frequently Asked Questions (FAQ)
   description: Get answers to frequently asked questions about Azure Front Door features, routing, origins, protocols, security, caching, billing, and diagnostics.
-  author: halkazwini
-  ms.author: halkazwini
+  author: dburkhardtmsft
+  ms.author: dburkhardt
   ms.service: azure-frontdoor
   ms.topic: faq
-  ms.date: 08/21/2026
+  ms.date: 11/02/2026
 title: Azure Front Door frequently asked questions (FAQ) 
 summary : |
   This article provides answers to the most frequently asked questions about Azure Front Door features and functionality. If you don't see the answer to your question, you can contact us through the following channels (in escalating order):
@@ -110,11 +110,11 @@ sections:
       - question: |
           How does Azure Front Door support HTTP/2?
         answer:  |
-          Azure Front Door supports HTTP/2 protocol for client connections. However, the backend pool communication uses HTTP/1.1 protocol. HTTP/2 support is on by default.
+          Azure Front Door supports HTTP/2 for client connections by default. Routes without gRPC enabled use HTTP/1.1 for communication to origins. During the public preview, gRPC-enabled routes in Front Door Standard and Premium use HTTPS and HTTP/2 on both connections. For more information, see [gRPC support in Azure Front Door (preview)](grpc.md).
       - question: |
           Does Azure Front Door support gRPC?
         answer:  |
-          No. Currently, Azure Front Door only supports HTTP/1.1 from the edge to the origin. For gRPC to work, HTTP/2 is required.
+          Yes. Azure Front Door Standard and Premium support native gRPC in public preview. Enable gRPC on the route and every origin in its origin group. HTTPS and HTTP/2 are required from the client to Front Door and from Front Door to the origin. For configuration and preview limitations, see [gRPC support in Azure Front Door (preview)](grpc.md).
       - question: |
           Does Azure Front Door support HTTP to HTTPS redirection?
         answer: |
@@ -156,6 +156,13 @@ sections:
           Does Azure Front Door support managed identity with Azure Event Hubs?
         answer: |
           No. Azure Front Door doesn't currently support managed identity integration with Azure Event Hubs.
+
+      - question: |
+          Can Azure Front Door validate client JWTs at the edge?
+        answer: |
+          Yes. The authentication policy feature is available in public preview on Front Door Premium to validate Microsoft Entra ID JSON Web Tokens (JWTs) before requests reach the origin. This preview is provided without a service-level agreement and isn't recommended for production workloads. Clients must use the Bearer authentication scheme in the header configured in the policy, for example, `Authorization: Bearer <token>` or `Proxy-Authorization: Bearer <token>`.
+
+          Use Block mode to reject requests that don't meet the policy requirements, or Log mode to record validation results without blocking requests. Configure client-to-Front Door authentication separately from origin authentication. If you also use managed identity for origin authentication, use `Proxy-Authorization` for the client token and reserve `Authorization` for the origin authentication token. For preview terms and configuration guidance, see [Validate JSON Web Tokens with an authentication policy (preview)](authentication-policy.md).
 
       - question: |
           Does Azure Front Door support custom error pages?
@@ -271,6 +278,19 @@ sections:
         answer:  |   
           Azure Front Door Private Link is region-agnostic. For the lowest latency, select the supported Azure region closest to your origin when you enable an Azure Front Door Private Link endpoint. If your origin's region isn't supported in the list of regions Front Door Private Link supports, pick the next nearest region. Traffic flows from the client to the Azure Front Door Private Link endpoint in the supported region, then traverses the Microsoft backbone network to your origin, maintaining private connectivity. This configuration introduces extra latency due to the extra network hop between regions. You can use [Azure network round-trip latency statistics](../networking/azure-network-latency.md) to determine the extra latency due to choosing the next nearest region. When a new region is supported, you can follow these [instructions](blue-green-deployment.md) to gradually shift traffic to the new region.
 
+  - name: Security
+    questions:
+      - question: |
+          How does Azure Front Door assess and remediate security vulnerabilities, and when are customers notified?
+        answer: |
+          Azure Front Door is a fully managed service, and Microsoft monitors and evaluates relevant disclosed security vulnerabilities.
+
+          Our engineering teams assess reported vulnerabilities for applicability and potential impact, considering the service's architecture, configuration, and existing security mitigations.
+
+          When remediation is required, Microsoft prioritizes and deploys security updates based on vulnerability, severity, exploitability, and potential customer impact. These updates are managed by Microsoft, and in rare cases where customer action is necessary, the relevant guidance is communicated as appropriate.
+
+          As a general security practice, Microsoft limits the disclosure of internal implementation details and component-level vulnerability assessments to help protect the security of the service.
+
   - name: Performance
     questions:
       - question: |
@@ -308,13 +328,24 @@ sections:
 
           You can choose to use TLS 1.2 or 1.3 with Azure Front Door. To learn more, read the [Azure Front Door end-to-end TLS](concept-end-to-end-tls.md) article.
           
+      - question: |
+          Can I configure TLS key exchange methods, including post-quantum methods?
+        answer: |
+          Yes. Azure Front Door Standard and Premium support a TLS key exchange policy for custom domains. Choose Standard, Enhanced, or Custom to control supported classical and hybrid post-quantum groups separately from protocol versions and cipher suites.
+
+          Standard is the default key exchange policy for new and existing profiles. Default Front Door domains always use Standard and don't support policy customization.
+
+          Hybrid post-quantum key exchange requires TLS 1.3 and a compatible client. The domain's key exchange policy controls client-to-Front Door connections, not the separate Front Door-to-origin connection. If you permit TLS 1.2, include at least one classical group in a custom policy.
+
+          For supported groups, defaults, and compatibility considerations, see [TLS key exchange policy](tls-key-exchange-policy.md).
+
   - name: Certificate Management and DigiCert DCV Workflow Deprecation
     questions:
 
     - question: | 
         What is happening with DigiCert's CNAME Delegation DCV workflow? 
       answer: |
-        Effective August 15, 2025, DigiCert transitioned to a new open-source software (OSS) domain control validation (DCV) platform designed to enhance transparency and accountability in domain validation processes. DigiCert no longer supports the legacy CNAME Delegation DCV workflow for domain control validation in the specified Azure services. [Learn more](https://learn.microsoft.com/en-us/azure/security/fundamentals/managed-tls-changes)
+        Effective August 15, 2025, DigiCert transitioned to a new open-source software (OSS) domain control validation (DCV) platform designed to enhance transparency and accountability in domain validation processes. DigiCert no longer supports the legacy CNAME Delegation DCV workflow for domain control validation in the specified Azure services. [Learn more](/azure/security/fundamentals/managed-tls-changes)
     
     - question: | 
         Which Azure Front Door tiers are affected by this change? 
@@ -340,9 +371,20 @@ sections:
        - If your domain doesn't meet these validation requirements or has HTTPS disabled, the certificate state changes to Pending revalidation, and you must revalidate domain ownership.
 
        To renew the certificate without waiting for automatic rotation, manually revalidate domain ownership by using either of the following methods:
-         - Adding the required DNS validation record following step 3 for [domains pending validation](https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-add-custom-domain#add-a-new-custom-domain)
+         - Adding the required DNS validation record following step 3 for [domains pending validation](standard-premium/how-to-add-custom-domain.md#add-a-new-custom-domain)
          - Triggering validation manually using PowerShell or Azure CLI (`RefreshValidation`).
+ 
+    - question: |
+        Why might Azure Front Door omit an OCSP response during a TLS handshake?
+      answer: |
+        Azure Front Door supports OCSP stapling by default and requires no customer configuration. However, stapling operates on a best-effort basis and isn't guaranteed for every TLS handshake.
 
+        OCSP responses are retrieved asynchronously and cached in each worker process's memory.
+        - A handshake handled before the worker has cached an OCSP response might not include a staple.
+        - Once the response is cached, subsequent handshakes handled by that worker can include it.
+        - Worker restarts clear the in-memory cache, which must then be populated again.
+
+        The cache is worker-specific and isn't shared across the entire edge location. Therefore, repeated connections to the same edge location don't guarantee a stapled response. A missing staple alone doesn't indicate that OCSP stapling is disabled.
     
   - name: Billing
     questions:

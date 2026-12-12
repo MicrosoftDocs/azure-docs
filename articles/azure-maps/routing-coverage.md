@@ -2,8 +2,8 @@
 title: Azure Maps Route service coverage
 titleSuffix: Microsoft Azure Maps
 description: Learn what level of coverage Azure Maps provides in various regions for routing, routing with traffic, and truck routing. 
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 10/02/2026
 ms.topic: reference
 ms.service: azure-maps

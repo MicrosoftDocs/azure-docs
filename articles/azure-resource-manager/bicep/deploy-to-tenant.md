@@ -63,23 +63,21 @@ targetScope = 'tenant'
 
 ## Required access
 
-The principal deploying the template must have permissions to create resources at the tenant scope. The principal must have permission to execute the deployment actions (`Microsoft.Resources/deployments/*`) and to create the resources defined in the template. For example, to create a management group, the principal must have Contributor permission at the tenant scope. To create role assignments, the principal must have Owner permission.
+The deployment principal needs `Microsoft.Resources/deployments/*` at root scope (`/`) and permission to create the resources in the template. Owner isn't required.
 
-The Global Administrator for the Microsoft Entra ID doesn't automatically have permission to assign roles. To enable template deployments at the tenant scope, the Global Administrator must do the following steps:
+- To create management groups, the principal needs `Microsoft.Management/managementGroups/write` and any permissions required for the parent group.
+- To create role assignments, the principal also needs `Microsoft.Authorization/roleAssignments/write` at the assignment scope. [Contributor](../../role-based-access-control/built-in-roles/privileged.md#contributor) doesn't grant this action; add an appropriate role such as [Role Based Access Control Administrator](../../role-based-access-control/built-in-roles/privileged.md#role-based-access-control-administrator), subject to its assignment conditions.
+- For modules, the principal needs deployment and resource permissions at each target scope.
 
-1. Elevate account access so the Global Administrator can assign roles. For more information, see [Elevate access to manage all Azure subscriptions and management groups](../../role-based-access-control/elevate-access-global-admin.md).
+> [!WARNING]
+> Roles assigned at `/` are inherited throughout the tenant, including all management groups and subscriptions. This scope differs from the tenant root management group. Prefer a lower scope when possible.
 
-1. Assign Owner or Contributor to the principal that needs to deploy the templates.
+A Microsoft Entra Global Administrator doesn't automatically have Azure resource permissions. If elevation is needed to grant deployment access:
 
-   ```azurepowershell-interactive
-   New-AzRoleAssignment -SignInName "[userId]" -Scope "/" -RoleDefinitionName "Owner"
-   ```
-
-   ```azurecli-interactive
-   az role assignment create --assignee "[userId]" --scope "/" --role "Owner"
-   ```
-
-The principal now has the required permissions to deploy the template.
+1. [Elevate access](../../role-based-access-control/elevate-access-global-admin.md) to obtain **User Access Administrator** at `/`.
+1. [Assign the required Azure roles](../../role-based-access-control/role-assignments-portal.md) to the deployment principal.
+1. As the same administrator, set **Access management for Azure resources** back to **No** before deactivating any Privileged Identity Management role.
+1. After deployment, have an authorized administrator remove any temporary role assignments. Removing elevation doesn't remove those assignments.
 
 ## Deployment commands
 
@@ -142,6 +140,8 @@ You can deploy a resource from within a tenant scope Bicep file at the following
 
 Resources defined within the Bicep file are applied to the tenant.
 
+The following fragment illustrates the scope declaration; replace `...` with the resource's properties.
+
 ```bicep
 targetScope = 'tenant'
 
@@ -155,13 +155,15 @@ resource mgName_resource 'Microsoft.Management/managementGroups@2024-02-01-previ
 
 To target a management group within the tenant, add a [module](modules.md). Use the [managementGroup function](bicep-functions-scope.md#managementgroup) to set its `scope` property. Provide the management group name.
 
+This example requires a `module.bicep` file with `targetScope = 'managementGroup'` and no required parameters.
+
 ```bicep
 targetScope = 'tenant'
 
 param managementGroupName string
 
 // create resources at management group level
-module  'module.bicep' = {
+module deployToManagementGroup 'module.bicep' = {
   name: 'deployToMG'
   scope: managementGroup(managementGroupName)
 }
@@ -171,13 +173,15 @@ module  'module.bicep' = {
 
 To target a subscription within the tenant, add a module. Use the [subscription function](bicep-functions-scope.md#subscription) to set its `scope` property. Provide the subscription ID.
 
+This example requires a `module.bicep` file with `targetScope = 'subscription'` and no required parameters.
+
 ```bicep
 targetScope = 'tenant'
 
 param subscriptionID string
 
 // create resources at subscription level
-module  'module.bicep' = {
+module deployToSubscription 'module.bicep' = {
   name: 'deployToSub'
   scope: subscription(subscriptionID)
 }
@@ -187,6 +191,8 @@ module  'module.bicep' = {
 
 To target a resource group within the tenant, add a module. Use the [resourceGroup function](bicep-functions-scope.md#resourcegroup) to set its `scope` property. Provide the subscription ID and resource group name.
 
+This example requires a `module.bicep` file with `targetScope = 'resourceGroup'` and no required parameters.
+
 ```bicep
 targetScope = 'tenant'
 
@@ -194,7 +200,7 @@ param resourceGroupName string
 param subscriptionID string
 
 // create resources at resource group level
-module  'module.bicep' = {
+module deployToResourceGroup 'module.bicep' = {
   name: 'deployToRG'
   scope: resourceGroup(subscriptionID, resourceGroupName)
 }
@@ -220,13 +226,16 @@ If your account doesn't have permission to deploy to the tenant, you can still c
 
 The following template assigns a role at the tenant scope.
 
+> [!WARNING]
+> This example defaults to **Owner at `/`**, not Contributor on a resource group. The assignment is inherited throughout the tenant. Use it only when that level of access is intended, or supply a different role definition GUID and use a narrower deployment scope.
+
 ```bicep
 targetScope = 'tenant'
 
-@description('principalId of the user that will be given contributor access to the resourceGroup')
+@description('Object ID of the principal that receives the role at tenant root scope (/).')
 param principalId string
 
-@description('roleDefinition for the assignment - default is owner')
+@description('Built-in role definition GUID for the tenant-wide assignment. Defaults to Owner.')
 param roleDefinitionId string = '8e3af657-a8ff-443c-a75c-2fe8c4bcb635'
 
 var roleAssignmentName = guid(principalId, roleDefinitionId)

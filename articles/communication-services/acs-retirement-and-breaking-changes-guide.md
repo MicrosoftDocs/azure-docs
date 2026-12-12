@@ -129,6 +129,7 @@ The following integrated solutions are supported scenarios:
 |---|---|---|---|---|
 | Email | Retirement | Microsoft 365 High Volume Email (HVE) (internal), Exchange Online (EXO) | Microsoft 365 license | [Blip](https://aka.ms/acs-blip), [Infobip](https://aka.ms/acs-infobip), [Telesign](https://aka.ms/acs-telesign) |
 | SMS | Retirement | - | - |  [Blip](https://aka.ms/acs-blip), [Infobip](https://aka.ms/acs-infobip), [Telesign](https://aka.ms/acs-telesign)  |
+| Chat (standalone) | Retirement | [Azure Web PubSub Chat](/azure/azure-web-pubsub/chat-overview) (evaluate for custom in-app chat) | Azure subscription, Azure Web PubSub resource with a Chat hub, and a linked Azure Storage account | 
 | Chat (including Teams interoperability) | Retirement | [Microsoft Graph Chat APIs](acs-chat-to-graph-chat-migration-guide.md) | Teams license | [Infobip](https://aka.ms/acs-infobip) |
 | WhatsApp (Advanced Messaging) | Retirement | Dynamics 365 Contact Center | Dynamics 365 license |  [Blip](https://aka.ms/acs-blip), [Infobip](https://aka.ms/acs-infobip), [Telesign](https://aka.ms/acs-telesign)  |
 | PSTN (Direct Offer) | Retirement | Teams Phone Extensibility, Teams Calling Plan, Teams Direct Routing, Operator Connect | Teams and Teams Phone licenses | [Infobip](https://aka.ms/acs-infobip), [Telesign](https://aka.ms/acs-telesign) |
@@ -489,6 +490,8 @@ You can use WhatsApp's phone number migration process to move an existing phone 
 > [!TIP]
 > To get started planning your migration, visit the [ACS Chat to Microsoft Graph chat migration guide](acs-chat-to-graph-chat-migration-guide.md).
 
+Microsoft Graph Chat APIs are intended for Teams-based scenarios. For custom, embedded chat outside Teams, evaluate Azure Web PubSub Chat. It provides rooms, members, real-time messaging, and persisted message history. It requires an Azure Web PubSub resource with Chat enabled and an Azure Storage account. It isn't a drop-in replacement for ACS Chat: plan to adapt your identity model and client/server integration, and separately assess how to preserve or migrate ACS chat history. Review preview status and feature compatibility before selecting it. See the [Web PubSub Chat overview](/azure/azure-web-pubsub/chat-overview), and [SDK and REST API reference](/azure/azure-web-pubsub/chat-reference-sdk-and-rest).
+
 |  | ACS Chat<br>*Current state — retiring* | Microsoft Graph - Chat<br>*M365 Users* | Marketplace partners<br>*Third-party CPaaS* |
 |---|---|---|---|
 | **Best fit** | Custom in-app chat for B2C, anonymous, or application-defined users. | Teams chat integration for Microsoft 365 users, guests, and supported external users. | Workload requires anonymous users, a white-label experience, or consumer-scale chat outside Teams. |
@@ -635,7 +638,7 @@ However, this documentation and code aren't intended to support new Virtual Appo
 > Restrictions on retiring services will begin with limiting onboarding for customers without an Azure Communication Services resource created before October 23, 2026. These customers will not be able to acquire phone numbers for retiring telephony workloads, including PSTN calling and SMS.
 
 > [!TIP]
-> To get started planning your migration, visit the [Teams Phone Extensibility (TPE) overview](https://learn.microsoft.com/azure/communication-services/concepts/interop/tpe/teams-phone-extensibility-overview).
+> To get started planning your migration, visit the [Teams Phone Extensibility (TPE) overview](concepts/interop/tpe/teams-phone-extensibility-overview.md).
 
 |  | Teams Direct Routing | Teams Calling Plan | Teams Operator Connect |
 |---|---|---|---|
@@ -668,7 +671,7 @@ Dynamics 365 workloads follow the product-specific [Dynamics 365 ACS retirement 
 ### ACS Voice and Video Calling SDK
 
 > [!TIP]
-> To get started planning your migration, visit the [Teams interoperability overview](https://learn.microsoft.com/azure/communication-services/concepts/teams-interop).
+> To get started planning your migration, visit the [Teams interoperability overview](concepts/teams-interop.md).
 
 **What are the migration options for Voice and Video Calling?**
 
@@ -691,7 +694,7 @@ There are no immediate changes to how your existing Azure Communication Services
 ### ACS Call Diagnostics
 
 > [!TIP]
-> To get started planning your migration, visit the [Teams interoperability overview](https://learn.microsoft.com/azure/communication-services/concepts/teams-interop).
+> To get started planning your migration, visit the [Teams interoperability overview](concepts/teams-interop.md).
 
 ---
 

@@ -3,7 +3,7 @@ title: Template structure and syntax
 description: Describes the structure and properties of Azure Resource Manager templates (ARM templates) using declarative JSON syntax.
 ms.topic: article
 ms.custom: devx-track-arm-template
-ms.date: 01/13/2026
+ms.date: 12/01/2026
 ---
 
 # Understand the structure and syntax of ARM templates
@@ -192,11 +192,10 @@ Within your template, you can create your own functions. These functions are ava
 
 When defining a user function, there are some restrictions:
 
-* The function can't access variables.
 * The function can only use parameters that are defined in the function. When you use the [parameters function](template-functions-deployment.md#parameters) within a user-defined function, you're restricted to the parameters for that function.
-* The function can't call other user-defined functions.
-* The function can't use the [reference function](template-functions-resource.md#reference).
+* The function can't use the [reference function](template-functions-resource.md#reference) or any of the [list functions](template-functions-resource.md#list).
 * Parameters for the function can't have default values.
+* In templates that don't use [languageVersion 2.0](#languageversion-20), the function can't access variables and can't call other user-defined functions. Author user-defined functions in Bicep instead. Bicep functions can use variables and call other functions, and Bicep generates the languageVersion 2.0 template for you. For more information, see [User-defined functions in Bicep](../bicep/user-defined-functions.md).
 
 ```json
 "functions": [
@@ -231,7 +230,7 @@ When defining a user function, there are some restrictions:
 
 For examples of how to use custom functions, see [User-defined functions in ARM template](./user-defined-functions.md).
 
-In Bicep, user-defined functions aren't supported. Bicep does support various [functions](../bicep/bicep-functions.md) and [operators](../bicep/operators.md).
+In Bicep, see [User-defined functions in Bicep](../bicep/user-defined-functions.md).
 
 ## Resources
 
@@ -362,7 +361,7 @@ The following example shows the structure of an output definition:
 |:--- |:--- |:--- |
 | output-name |Yes |Name of the output value. Must be a valid JavaScript identifier. |
 | condition |No | Boolean value that indicates whether this output value is returned. When `true`, the value is included in the output for the deployment. When `false`, the output value is skipped for this deployment. When not specified, the default value is `true`. |
-| type |Yes |Type of the output value. Output values support the same types as template input parameters. If you specify **securestring** for the output type, the value isn't displayed in the deployment history and can't be retrieved from another template. To use a secret value in more than one template, store the secret in a Key Vault and reference the secret in the parameter file. For more information, see [Use Azure Key Vault to pass secure parameter value during deployment](key-vault-parameter.md). |
+| type |Yes |Type of the output value. Output values support the same types as template input parameters. For **securestring** or **secureObject**, ARM doesn't save the value to deployment history or return it through ordinary output retrieval. A parent deployment can consume a secure module output through secure-output access, rather than ordinary `reference()`. See [Secure outputs](outputs.md#secure-outputs). For durable sharing across independent deployments, store the secret in [Key Vault](key-vault-parameter.md). |
 | value |No |Template language expression that is evaluated and returned as output value. Specify either **value** or **copy**. |
 | copy |No | Used to return more than one value for an output. Specify **value** or **copy**. For more information, see [Output iteration in ARM templates](copy-outputs.md). |
 
@@ -500,6 +499,8 @@ You can break a string into multiple lines. For example, see the `location` prop
 In Bicep, see [multi-line strings](../bicep/data-types.md#multi-line-strings).
 
 ## languageVersion 2.0
+
+languageVersion 2.0 is the template language version that Bicep generates when a Bicep file uses features such as user-defined types, user-defined functions, or compile-time imports. It's documented here so that you can read and troubleshoot generated templates. We don't recommend hand-authoring languageVersion 2.0 JSON templates or converting existing JSON templates to it. If you need these capabilities, [migrate your templates to Bicep](../bicep/migrate.md) instead. You can [decompile](../bicep/decompile.md) an existing JSON template to Bicep as a starting point.
 
 > [!NOTE]
 > Using any `languageVersion` that ends in `-experimental` is not recommended in production environments because experimental functionality could be changed at any time.

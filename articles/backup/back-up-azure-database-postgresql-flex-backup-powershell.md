@@ -55,10 +55,10 @@ Before you configure protection for the database, ensure that you [create a Back
 
 ### Fetch the ARM ID of the PostgreSQL - Flexible Server to be protected
 
-Fetch the Azure Resource Manager ID (ARM ID) of PostgreSQL – Flexible Server to be protected. This ID serves as the identifier of the database. Let's use an example of a database named `empdb11` under a PostgreSQL - Flexible Server `testposgresql`, which is present in the resource group `ossrg` under a different subscription.
+Fetch the Azure Resource Manager ID (ARM ID) of the PostgreSQL flexible server to be protected. This ID serves as the identifier of the flexible server. The following example uses a PostgreSQL flexible server named `archive-postgresql-ccy`, which is present in the resource group `ossrg` under a different subscription.
 
 ```azurepowershell
-$ossId = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourcegroups/ossrg/providers/Microsoft.DBforPostgreSQL/flexibleServers/archive-postgresql-ccy/databases/empdb11"
+$ossId = "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourcegroups/ossrg/providers/Microsoft.DBforPostgreSQL/flexibleServers/archive-postgresql-ccy"
 ```
 
 ### Grant access to the Backup vault

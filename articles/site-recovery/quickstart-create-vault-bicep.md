@@ -1,9 +1,9 @@
 ---
 title: Quickstart to create an Azure Recovery Services vault using Bicep.
 description: In this quickstart, you learn how to create an Azure Recovery Services vault using Bicep.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.date: 02/13/2026
 ms.topic: quickstart

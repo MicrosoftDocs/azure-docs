@@ -1,9 +1,9 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 10/28/2026
-ms.author: patricka
+ms.author: diberry
 ---
 
 

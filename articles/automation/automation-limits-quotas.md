@@ -5,8 +5,8 @@ services: automation
 ms.topic: how-to
 ms.date: 04/15/2026
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Manage Azure Automation subscription limits and quotas

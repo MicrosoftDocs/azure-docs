@@ -2,8 +2,8 @@
 title: Execute Pipeline Activity
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Learn how you can use the Execute Pipeline Activity to invoke one pipeline from another pipeline in Azure Data Factory or Synapse Analytics.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.subservice: orchestration
 ms.topic: how-to

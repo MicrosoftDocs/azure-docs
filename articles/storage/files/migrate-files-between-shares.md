@@ -4,8 +4,8 @@ description: Learn how to copy files from one Azure file share to another using 
 ms.service: azure-file-storage
 ms.topic: how-to
 ms.date: 10/28/2026
-ms.author: kendownie
-author: khdownie
+ms.author: normesta
+author: normesta
 # Customer intent: As a cloud administrator, I want to copy files between Azure file shares so that I can efficiently transition data with minimal downtime and optimize storage performance.
 ---
 

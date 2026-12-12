@@ -1,11 +1,11 @@
 ---
 title: Azure File Share Soft Delete
 description: Learn about soft delete for Azure Files, how it works, and how to enable, restore, and disable it to protect file shares from accidental deletion.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: concept-article
 ms.date: 07/20/2026
-ms.author: kendownie
+ms.author: normesta
 services: storage
 # Customer intent: As a cloud storage administrator, I want to enable soft delete for Azure file shares, so that I can recover files and protect against accidental deletions in my storage account.
 ---

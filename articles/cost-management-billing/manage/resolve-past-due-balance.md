@@ -1,13 +1,13 @@
 ---
 title: Resolve a past-due balance your pay-as-you-go Azure subscription
 description: Learn how to make a payment if your Azure subscription has a past-due balance.
-author: kennyday
+author: diberry
 ms.reviewer: souchak
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 03/08/2026
-ms.author: souchak
+ms.author: diberry
 ms.custom: references_regions
 ---
 

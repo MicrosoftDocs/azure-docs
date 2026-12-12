@@ -2,11 +2,11 @@
 title: Best Practices
 titleSuffix: Azure Front Door
 description: Learn best practices for configuring and using Azure Front Door, including TLS security, domain management, WAF, health probes, and traffic routing optimization.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
-ms.date: 07/29/2026
+ms.date: 12/10/2026
 ---
 
 # Best practices for Azure Front Door
@@ -48,6 +48,12 @@ Azure Front Door terminates TCP and TLS connections from clients. It then establ
 
 For more information, see [End-to-end TLS with Azure Front Door](end-to-end-tls.md).
 
+### Choose compatible TLS key exchange groups
+
+For Azure Front Door Standard and Premium custom domains, start with the **Standard** TLS key exchange policy unless your requirements call for another selection. Test browsers, devices, SDKs, and automated clients before restricting supported groups. If you permit TLS 1.2, include at least one classical group in a custom policy.
+
+Hybrid post-quantum key exchange requires TLS 1.3. The domain's key exchange policy controls client-to-Front Door connections; it doesn't configure key exchange on the separate origin connection. Continue to configure HTTPS to the origin. For policy options and compatibility guidance, see [TLS key exchange policy](tls-key-exchange-policy.md).
+
 ### Use HTTP-to-HTTPS redirection
 
 Clients should use HTTPS to connect to your service. However, sometimes you need to accept HTTP requests to allow for older clients or clients that might not follow the best practice.
@@ -58,7 +64,7 @@ You can configure Azure Front Door to automatically redirect HTTP requests to us
 
 When Azure Front Door manages your TLS certificates, it reduces your operational costs and helps you avoid costly outages caused by forgetting to renew a certificate. Azure Front Door automatically issues and rotates the managed TLS certificates for most custom domains.
 
-For apex domains, automatic certificate rotation requires domain ownership revalidation. When the domain enters the **Pending revalidation** state, regenerate the DNS TXT token and update the TXT record. For more information, see [Azure Front Door managed TLS certificate rotation](apex-domain.md#azure-front-door-managed-tls-certificate-rotation). To learn how to configure HTTPS, see [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md).
+Azure Front Door Standard and Premium support automatic renewal of managed certificates for apex domains by using HTTP file-token validation when traffic reaches Front Door. If automatic validation doesn't complete, use DNS TXT revalidation. For more information, see [Azure Front Door managed TLS certificate rotation](apex-domain.md#azure-front-door-managed-tls-certificate-rotation). To learn how to configure HTTPS, see [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md).
 
 ### Use the latest version for customer-managed certificates
 

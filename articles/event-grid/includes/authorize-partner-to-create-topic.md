@@ -1,11 +1,11 @@
 ---
  title: Authorize partner to create a partner topic
  description: This article shows how to authorize a partner system so that it can create a partner topic in your subscription. 
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 02/14/2025
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

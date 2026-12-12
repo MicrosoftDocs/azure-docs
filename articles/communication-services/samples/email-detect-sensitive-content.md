@@ -2,11 +2,11 @@
 title: Detect sensitive data using Azure AI
 titleSuffix: An Azure Communication Services sample
 description: How to detect sensitive data and inappropriate content in email messages before sending, using Azure AI in Azure Communication Services.
-author: MsftPMACS
+author: diberry
 manager: darmour
 services: azure-communication-services
 
-ms.author: maniss
+ms.author: diberry
 ms.date: 10/30/2024
 ms.topic: tutorial
 ms.service: azure-communication-services

@@ -1,13 +1,13 @@
 ---
 title: Manage a Microsoft Azure Consumption Commitment Resource
 description: Learn how to manage your Microsoft Azure Consumption Commitment (MACC) resource, including moving it across resource groups or subscriptions.
-author: pri-mittal
-ms.reviewer: primittal
+author: BenShy
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
-ms.date: 09/30/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ms.custom:
 - sfi-image-nochange
 - build-2025

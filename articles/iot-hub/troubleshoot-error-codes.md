@@ -1,12 +1,12 @@
 ---
 title: Troubleshoot Azure IoT Hub Error Codes
 description: Understand specific error codes and how to fix errors reported by Azure IoT Hub
-author: sethmanheim
+author: dimatx
 ms.service: azure-iot-hub
 services: iot-hub
 ms.topic: troubleshooting
 ms.date: 01/06/2026
-ms.author: sethm
+ms.author: dimatokar
 ms.custom: [mqtt, iot]
 ai-usage: ai-assisted
 ---
@@ -50,12 +50,14 @@ You might see that your requests to IoT Hub fail with an error that begins with 
 | **400026 NullMessage** | The message is null. | Ensure the message is not null. |
 | **400027 ConnectionForcefullyClosedOnNewConnection** | Your device disconnects and reports `Communication_Error` as the `ConnectionStatusChangeReason` using .NET SDK and MQTT transport type. Either your device-to-cloud twin operation (such as read or patch reported properties) or direct method invocation fails with the error code `400027`. This error occurs when another client creates a new connection to IoT Hub using the same identity, so IoT Hub closes the previous connection. IoT Hub doesn't allow more than one client to connect using the same identity. | Ensure that each client connects to IoT Hub using its own identity. |
 | **400028 InvalidDeviceScope** | The device scope specified isn't valid. | Check the device scope for correctness. |
-| **400029 ConnectionForcefullyClosedOnFaultInjection** | Existing connections will be closed with this error during service and platform upgrades. Retries are expected to succeed immediately. | Retry the operation |
+| **400029 ConnectionForcefullyClosedOnFaultInjection** | The connection was closed by Azure IoT Hub. This error can occur during service or underlying infrastructure operations, including maintenance, updates, or connection rebalancing. Transient disconnections are expected in cloud-connected applications. For more information, see [Manage device reconnections to create resilient applications](concepts-manage-device-reconnections.md). | Reconnect using exponential backoff with jitter. Investigate persistent disconnections. |
 | **400030 ConnectionRejectedOnFaultInjection** | New connections and immediate retry attempts will be rejected with this error during service and platform upgrades. | Retry the operation |
 | **400031 InvalidEndpointAuthenticationType** | The endpoint authentication type specified isn't valid. | Check the endpoint authentication type for correctness. |
 | **400032 ManagedIdentityNotEnabled** | The managed identity isn't enabled. | Enable the managed identity. |
 | **400035 InvalidPolicyKey** | The policy key specified isn't valid. | Check the policy key for correctness. |
 | **400036 BulkRegenerateDeviceKeyOperationFailure** | The bulk regenerate device key operation failed. | Review the operation details. |
+| **400038 HttpResponseExceededAllowedSize** | The HTTP response from the upstream endpoint exceeded the maximum response size allowed by the IoT hub. | Reduce the size of the HTTP response returned by the upstream endpoint. The default maximum HTTP response size is **15 MiB (15,728,640 bytes)**. If your solution requires responses larger than the default limit, contact Azure support to review your requirements. |
+
 
 ### 4001xx Routing errors
 

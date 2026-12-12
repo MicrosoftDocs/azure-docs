@@ -2,8 +2,8 @@
 title: System variables
 titleSuffix: Azure Data Factory & Azure Synapse
 description: This article describes system variables supported by Azure Data Factory and Azure Synapse Analytics. You can use these variables in expressions when defining entities within either service.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.subservice: orchestration
 ms.custom: synapse

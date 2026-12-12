@@ -2,11 +2,11 @@
 title: 'Configure forced tunneling for Virtual WAN Point-to-site VPN'
 titleSuffix: Azure Virtual WAN
 description: Learn to configure forced tunneling for P2S VPN in Virtual WAN.
-author: wtnlee
+author: Ajitbhu
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: wellee
+ms.author: ajitbhu
 
 ---
 # Configure forced tunneling for Virtual WAN Point-to-site VPN

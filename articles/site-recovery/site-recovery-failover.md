@@ -4,9 +4,9 @@ description: Learn how to run a failover of on-premises machines to Azure with A
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 09/11/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: As an IT administrator responsible for disaster recovery, I want to execute a failover of on-premises machines to the cloud, so that I can ensure business continuity and minimize downtime during a disaster.
 ---
 # Run a failover from on-premises to Azure

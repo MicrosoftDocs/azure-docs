@@ -1,11 +1,11 @@
 ---
 title: Inbound calling capabilities - Azure Communication Services
 description: Enable inbound PSTN and direct routing calling for different endpoints in Azure Communication Services.
-author: boris-bazilevskiy
+author: diberry
 manager: rcole
 services: azure-communication-services
 
-ms.author: krkutser
+ms.author: diberry
 ms.date: 06/22/2023
 ms.topic: feature-guide
 ms.service: azure-communication-services

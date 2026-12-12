@@ -285,6 +285,65 @@ app.listen(8080, () => console.log("server started"));
 
 ```
 
+## Refresh authentication
+
+Authentication refresh lets clients renew expiring credentials or update claims without reconnecting. You can't change the connection's user ID during a refresh.
+
+Use a .NET 11 or later SignalR client. Connect to your application's hub URL and configure the client's token provider to return a valid application token for each refresh. For client setup and notifications, see [SignalR authentication refresh in .NET 11](/aspnet/core/release-notes/aspnetcore-11#signalr-authentication-refresh).
+
+### Default mode
+
+With .NET 11 or later and `Microsoft.Azure.SignalR` version 1.34.0 or later, enable refresh on an authenticated hub:
+
+```csharp
+app.MapHub<YourHubClass>("/hub", options =>
+{
+    options.EnableAuthenticationRefresh = true;
+    options.CloseOnAuthenticationExpiration = true;
+}).RequireAuthorization();
+```
+
+The Azure SignalR Service SDK handles `POST {hubUrl}/refresh` automatically. [`CloseOnAuthenticationExpiration`](/aspnet/core/signalr/configuration#configure-advanced-http-options) is optional but recommended: it closes the connection if authentication expires before a successful refresh.
+
+To apply a custom refresh policy, configure the `OnAuthenticationRefresh` callback.
+
+> [!NOTE]
+> For security, Azure SignalR Service doesn't expose the public connection ID to `OnAuthenticationRefresh`. In this callback, `context.ConnectionId` is always an empty string.
+
+For a complete example of cookie and JWT authentication refresh, see the [Advanced Chat Room sample](https://github.com/aspnet/AzureSignalR-samples/tree/main/samples/AdvancedChatRoom).
+
+### Serverless mode
+
+With `Microsoft.Azure.SignalR.Management` version 1.34.0 or later, host both endpoints in your application:
+
+1. In `POST {hubUrl}/negotiate`, authenticate the user and call `ServiceHubContext.NegotiateWithTokenLifetimeAsync` with the validated claims and authentication expiration. Set `CloseOnAuthenticationExpiration` to close connections when authentication expires. Return `url`, `accessToken`, and `tokenLifetimeSeconds`.
+1. In `POST {hubUrl}/refresh`, validate the new application credentials and read the private connection token from the `X-SignalR-Connection-Token` header. Call `ServiceHubContext.RefreshConnectionAuthenticationAsync` with that token and set `Claims` and `AuthenticationExpiresOn` from the newly validated authentication. Return `accessToken` and `tokenLifetimeSeconds` on success, or an appropriate HTTP error on failure.
+
+   The following ASP.NET Core example shows the success path after you validate the request and require the connection token header. `claims` and `expiresOn` come from the validated application credentials.
+
+   ```csharp
+   var result = await hubContext.RefreshConnectionAuthenticationAsync(
+       connectionToken,
+       new RefreshConnectionAuthenticationOptions
+       {
+           AuthenticationExpiresOn = expiresOn,
+           Claims = claims
+       },
+       cancellationToken);
+
+   return new OkObjectResult(new
+   {
+       accessToken = result.AccessToken,
+       tokenLifetimeSeconds = result.TokenLifetimeSeconds
+   });
+   ```
+
+For an additional refresh policy, check the validated identity before applying the refresh and return HTTP 403 if rejected. If the policy needs the connection's current claims, retrieve them with `ServiceHubContext.GetConnectionClaimsAsync`.
+
+For a complete example of negotiation and refresh endpoints using the Management SDK, see the [Negotiation Server sample](https://github.com/aspnet/AzureSignalR-samples/tree/main/samples/Management/NegotiationServer).
+
+For cross-origin browser clients in either mode, allow the trusted origin, POST, and the `Authorization` and `X-SignalR-Connection-Token` headers in your application's CORS policy.
+
 ## Next steps
 
 To learn more about how to use default and serverless modes, see the following articles:

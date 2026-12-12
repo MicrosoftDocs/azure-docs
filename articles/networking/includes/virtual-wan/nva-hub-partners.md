@@ -1,9 +1,9 @@
 ---
- author: wtnlee
+ author: diberry
  ms.service: azure-virtual-wan
  ms.topic: include
  ms.date: 11/02/2023
- ms.author: wellee
+ ms.author: diberry
 ---
 
 The following SD-WAN connectivity Network Virtual Appliances can be deployed in the Virtual WAN hub.

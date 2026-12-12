@@ -3,7 +3,7 @@ title: Azure IoT Central solution architecture
 description: This article introduces key IoT Central architectural concepts such as device management, security, integration, and extensibility.
 author: dominicbetts
 ms.author: dobett
-ms.date: 04/15/2025
+ms.date: 12/07/2026
 ms.topic: concept-article
 ms.service: azure-iot-central
 services: iot-central
@@ -119,7 +119,7 @@ You can force IoT Central to restart the failed exports by disabling and re-enab
 
 Review the high availability and scalability best practices for the data export destination service you're using:
 
-- Azure Blob Storage: [Azure Storage redundancy](../../storage/common/storage-redundancy.md) and [Performance and scalability checklist for Blob storage](../../storage/blobs/storage-performance-checklist.md)
+- Azure Blob Storage: [Azure Storage redundancy](../../storage/common/storage-redundancy.md) and [Performance and scalability checklist for Blob storage](../../storage/blobs/storage-designing-for-best-practices-blob.md)
 - Azure Event Hubs: [Availability and consistency in Event Hubs](../../event-hubs/event-hubs-availability-and-consistency.md) and [Scaling with Event Hubs](../../event-hubs/event-hubs-scalability.md)
 - Azure Service Bus: [Best practices for insulating applications against Service Bus outages and disasters](../../service-bus-messaging/service-bus-outages-disasters.md) and [Automatically update messaging units of an Azure Service Bus namespace](../../service-bus-messaging/automate-update-messaging-units.md)
 

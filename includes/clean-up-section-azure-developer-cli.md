@@ -1,8 +1,8 @@
 ---
 ms.topic: include
 ms.date: 09/05/2023
-author: alexwolfmsft
-ms.author: alexwolf
+author: diberry
+ms.author: diberry
 ---
 ## Clean up resources
 

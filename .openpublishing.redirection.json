@@ -1,6 +1,96 @@
 {
   "redirections": [
     {
+      "source_path_from_root": "/articles/vpn-gateway/modern-authentication-methods-for-azure-vpn-client-macos.md",
+      "redirect_url": "/azure/vpn-gateway/modern-authentication-methods-for-azure-vpn-client",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "articles/communication-services/quickstarts/identity/microsoft-entra-id-authentication-integration.md",
+      "redirect_url": "/azure/communication-services/quickstarts/identity/access-tokens",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/arize-ai/create.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/arize-ai/create",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/arize-ai/faq.yml",
+      "redirect_url": "/previous-versions/azure/partner-solutions/arize-ai/faq",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/arize-ai/index.yml",
+      "redirect_url": "/previous-versions/azure/partner-solutions/arize-ai/index",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/arize-ai/manage.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/arize-ai/manage",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/arize-ai/overview.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/arize-ai/overview",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/lambda-test/create.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/lambda-test/create",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/lambda-test/faq.yml",
+      "redirect_url": "/previous-versions/azure/partner-solutions/lambda-test/faq",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/lambda-test/index.yml",
+      "redirect_url": "/previous-versions/azure/partner-solutions/lambda-test/index",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/lambda-test/manage.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/lambda-test/manage",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/lambda-test/overview.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/lambda-test/overview",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/astronomer/create.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/astronomer/create",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/astronomer/faq.yml",
+      "redirect_url": "/previous-versions/azure/partner-solutions/astronomer/faq",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/astronomer/index.yml",
+      "redirect_url": "/previous-versions/azure/partner-solutions/astronomer/index",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/astronomer/manage.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/astronomer/manage",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/astronomer/overview.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/astronomer/overview",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/partner-solutions/astronomer/tools.md",
+      "redirect_url": "/previous-versions/azure/partner-solutions/astronomer/tools",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "articles/microsoft-discovery/concept-resource-naming.md",
       "redirect_url": "/azure/microsoft-discovery/reference-resource-naming",
       "redirect_document_id": true
@@ -679,6 +769,11 @@
     {
       "source_path": "articles/app-testing/playwright-workspaces/troubleshoot-remote-mcp-server.md",
       "redirect_url": "/azure/app-testing",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/app-testing/playwright-workspaces/quickstart-advanced-diagnostic-with-playwright-workspaces-reporting.md",
+      "redirect_url": "/azure/app-testing/playwright-workspaces/quickstart-observability-with-playwright-workspaces",
       "redirect_document_id": false
     },
     {
@@ -8318,6 +8413,31 @@
       "source_path": "articles/dns/private-dns-resiliency.md",
       "redirect_url": "/azure/reliability/reliability-dns-private",
       "redirect_document_id": false
-    }    
+    } ,
+    {
+    "source_path": "articles/virtual-wan/customer-controlled-gateway-maintenance.md",
+    "redirect_url": "/azure/virtual-wan/customer-controlled-maintenance",
+    "redirect_document_id": true 
+},
+    {
+      "source_path": "articles/logic-apps/estimate-storage-costs.md",
+      "redirect_url": "/azure/logic-apps/plan-manage-costs",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/storage-performance-checklist.md",
+      "redirect_url": "/azure/storage/blobs/storage-designing-for-best-practices-blob",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/storage-performance-blob-partitions.md",
+      "redirect_url": "/azure/storage/blobs/storage-designing-for-best-practices-blob",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/scalability-targets.md",
+      "redirect_url": "/azure/storage/common/scalability-targets-standard-account",
+      "redirect_document_id": false
+    }
   ]
 }

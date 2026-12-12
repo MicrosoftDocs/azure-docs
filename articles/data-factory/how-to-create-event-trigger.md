@@ -4,8 +4,8 @@ titleSuffix: Azure Data Factory & Azure Synapse Analytics
 description: Learn how to create a trigger in Azure Data Factory or Azure Synapse Analytics that runs a pipeline in response to an event.
 ms.subservice: orchestration
 ms.custom: synapse
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.topic: how-to
 ms.date: 02/13/2025

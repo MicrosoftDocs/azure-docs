@@ -4,8 +4,8 @@ description: Learn how to deploy and run SSIS packages in Azure Data Factory wit
 ms.subservice: integration-services
 ms.topic: how-to
 ms.date: 10/20/2023
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.custom:
 ---
 # Deploy SSIS packages

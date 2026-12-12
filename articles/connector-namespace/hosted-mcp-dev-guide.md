@@ -2,8 +2,8 @@
 title: Developer Guide for Hosted MCP Servers
 titleSuffix: Connector Namespace
 description: Learn how to configure server deployments, authentication, observability, and access policies for hosted MCP servers in Connector Namespace.
-author: lilyjma
-ms.author: jiayma
+author: diberry
+ms.author: diberry
 ms.reviewer: glenga
 ms.date: 06/02/2026
 ms.topic: concept-article
@@ -20,14 +20,9 @@ ms.custom: ai-assisted
 
 This guide covers features, configuration details, and requirements for hosted Model Context Protocol (MCP) servers in Connector Namespace. For an overview of hosted MCP servers, see [Hosted MCP servers in Connector Namespace](connector-namespace-hosted-mcp.md).
 
-## Supported regions
+## Preview support
 
-During the preview, hosted MCP servers are available in the following regions:
-
-- West Central US
-- East Asia
-- Central US
-- North Europe
+See [Preview support](connector-namespace-hosted-mcp.md#supported-regions) for supported servers and regions.
 
 ## Access to the Connector Namespace portal
 

@@ -1,8 +1,8 @@
 ---
 title: Azure Integration Runtime IP addresses
 description: Learn which IP addresses you must allow inbound traffic from, in order to properly configure firewalls for securing network access to data stores.
-ms.author: makromer
-author: kromerm
+ms.author: weetok
+author: dcstwh
 ms.subservice: integration-runtime
 ms.topic: reference
 ms.date: 02/13/2025

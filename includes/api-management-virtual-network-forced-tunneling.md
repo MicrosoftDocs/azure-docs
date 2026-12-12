@@ -1,9 +1,9 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 11/29/2023
-ms.author: patricka
+ms.author: diberry
 ---
 
 ## Force tunnel traffic to on-premises firewall using ExpressRoute or network virtual appliance  

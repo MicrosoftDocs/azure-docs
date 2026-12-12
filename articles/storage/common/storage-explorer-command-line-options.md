@@ -2,12 +2,12 @@
 title: Azure Storage Explorer command-line options
 description: Documentation of Azure Storage Explorer start-up command-line options
 services: storage
-author: jinglouMSFT
+author: normesta
 ms.service: azure-storage
 ms.subservice: storage-common-concepts
 ms.topic: article
 ms.date: 02/24/2021
-ms.author: jinglou
+ms.author: normesta
 ms.reviewer: cralvord,richardgao
 # Customer intent: "As a developer troubleshooting Azure Storage Explorer, I want to start the application with specific command-line options, so that I can customize the environment and gather detailed debug information to resolve issues effectively."
 ---

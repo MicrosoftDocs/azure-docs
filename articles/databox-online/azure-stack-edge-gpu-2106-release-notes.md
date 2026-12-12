@@ -2,12 +2,12 @@
 title: Azure Stack Edge 2106 release notes
 description: Describes critical open issues and resolutions for the Azure Stack Edge running 2106 release.
 services: databox
-author: sipastak
+author: scompton1045
  
 ms.service: azure-stack-edge
 ms.topic: article
 ms.date: 07/19/2021
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Azure Stack Edge 2106 release notes

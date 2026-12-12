@@ -1,8 +1,8 @@
 ---
 title: Compare the pricing of Azure CDN Standard Microsoft and Azure Front Door
 description: This article compares the pricing of Azure CDN Standard Microsoft (classic) and Azure Front Door.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
 ms.date: 05/04/2026

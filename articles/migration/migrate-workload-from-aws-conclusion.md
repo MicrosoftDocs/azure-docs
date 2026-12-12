@@ -8,6 +8,7 @@ author: reginahack
 ms.topic: concept-article
 ms.custom: migration-hub
 ms.service: azure
+ms.subservice: azure-mig
 ms.collection:
   - migration
   - aws-to-azure
@@ -38,7 +39,7 @@ To continue improving your environment, review recommendations for post-migratio
 ## Tools and references 
 
 - [Azure for AWS professionals](/azure/architecture/aws-professional/)
-- [Azure Migrate documentation](/azure/migrate/)
+- [Azure Catalyst documentation](/azure/migrate/)
 
 ## Training
 

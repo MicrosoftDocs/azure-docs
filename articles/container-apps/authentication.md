@@ -60,11 +60,14 @@ This feature should be used with HTTPS only. Ensure `allowInsecure` is disabled 
 
 You can configure your container app for authentication with or without restricting access to your site content and APIs. To restrict app access only to authenticated users, set its *Restrict access* setting to **Require authentication**. To authenticate but not restrict access, set its *Restrict access* setting to **Allow unauthenticated access**.
 
+> [!NOTE]
+> Built-in authentication and authorization (Easy Auth) only applies to the main HTTP ingress port and doesn't protect traffic on [additional TCP ports](ingress-overview.md#additional-tcp-ports). If traffic on additional ports requires authentication and authorization, handle it in your application.
+
 By default, each container app issues its own unique cookie or token for authentication. You can also provide your own signing and encryption keys.
 
 ## Feature architecture
  
-The authentication and authorization middleware component is a feature of the platform that runs as a sidecar container on each replica in your application. When enabled, your application handles each incoming HTTP request after it passes through the security layer.
+The authentication and authorization middleware component is a feature of the platform that runs as a sidecar container on each replica in your application. When enabled, HTTP requests routed through the main ingress port pass through the security layer before reaching your application.
 
 :::image type="content" source="media/authentication/architecture.png" alt-text="An architecture diagram showing requests being intercepted by a sidecar container which interacts with identity providers before allowing traffic to the app container" lightbox="media/authentication/architecture.png":::
 
@@ -105,7 +108,7 @@ In the [Azure portal](https://portal.azure.com), you can edit your container app
 
   This option provides more flexibility in handling anonymous requests. For example, it lets you [present multiple sign-in providers](#use-multiple-sign-in-providers) to your users. However, you must write code.
 
-* **Require authentication**: This option rejects any unauthenticated traffic to your application. This rejection can be a redirect action to one of the configured identity providers. In these cases, a browser client is redirected to `/.auth/login/<PROVIDER>` for the provider you choose. If the anonymous request comes from a native mobile app, the returned response is an `HTTP 401 Unauthorized`. You can also configure the rejection to be an `HTTP 401 Unauthorized` or `HTTP 403 Forbidden` for all requests.
+* **Require authentication**: This option rejects unauthenticated traffic through the main HTTP ingress port. This rejection can be a redirect action to one of the configured identity providers. In these cases, a browser client is redirected to `/.auth/login/<PROVIDER>` for the provider you choose. If the anonymous request comes from a native mobile app, the returned response is an `HTTP 401 Unauthorized`. You can also configure the rejection to be an `HTTP 401 Unauthorized` or `HTTP 403 Forbidden` for all requests.
 
   With this option, you don't need to write any authentication code in your app. Finer authorization, such as role-specific authorization, can be handled by inspecting the user's claims (see [Access user claims](#access-user-claims-in-application-code)).
 

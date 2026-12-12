@@ -1,11 +1,11 @@
 ---
 title: Secure Key Release with Azure Key Vault and application on Confidential VMs with AMD SEV-SNP
 description: Learn how to build an application that securely gets the key from AKV to a Confidential VM attested environment and in an Azure Kubernetes Service cluster
-author: ThomVanL
+author: vinfnet
 ms.service: azure-confidential-computing
 ms.topic: concept-article
 ms.date: 2/2/2023
-ms.author: simranparkhe
+ms.author: sgallagher
 ms.custom: sfi-image-nochange
 # Customer intent: "As a cloud engineer, I want to securely release keys from Azure Key Vault to a confidential virtual machine, so that I can ensure robust security for sensitive data handling in a compliant environment."
 ---

@@ -1,8 +1,8 @@
 ---
 title: Azure Front Door (classic) retirement FAQ
 description: Common questions about the retirement of Azure Front Door (classic).
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: faq
 ms.date: 05/04/2026
@@ -79,6 +79,10 @@ Currently, Azure Front Door (classic) retirement affects the public cloud and Az
 ### Can I make updates to Azure Front Door (classic) resources?
 
 You can still update your existing Azure Front Door (classic) resources by using the Azure portal, Terraform, and all command line tools until March 31, 2027. However, you can't create new Azure Front Door (classic) resources starting April 1, 2025. Starting August 15, 2025, Azure Front Door (classic) no longer supports managed certificates. Migrate to Azure Front Door Standard or Premium tier as soon as possible. 
+
+### What happens to certificates that use a service principal to access Azure Key Vault?
+
+Azure Front Door (classic) uses a service principal (app registration) to read your certificates from Azure Key Vault. Service principal access to Key Vault retires on September 30, 2027. Because Azure Front Door (classic) retires before that date and doesn't support managed identities, migrate to Azure Front Door Standard or Premium. If you use your own certificate, migration requires you to enable a managed identity and grant it access to your key vault. For more information, see [Enable managed identities](migrate-tier.md#enable-managed-identities).
 
 ### Can I roll back to Azure Front Door (classic) after migration?
 

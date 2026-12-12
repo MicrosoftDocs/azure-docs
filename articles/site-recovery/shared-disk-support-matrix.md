@@ -5,8 +5,8 @@ description: This article summarizes the scenarios that shared disk in Azure Sit
 ms.topic: article
 ms.date: 09/11/2026
 ms.service: azure-site-recovery
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.custom: engagement-fy23, references_regions, linux-related-content
 # Customer intent: As a cloud architect, I want to understand the support matrix for shared disks in Azure Site Recovery, so that I can effectively plan and implement disaster recovery strategies for my virtual machine workloads.
 ---

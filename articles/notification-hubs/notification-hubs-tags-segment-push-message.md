@@ -2,7 +2,7 @@
 title: Routing and tag expressions in Azure Notification Hubs
 description: Learn how to route and tag expressions for Azure Notification Hubs.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -12,7 +12,7 @@ ms.tgt_pltfrm: mobile-multiple
 ms.devlang: csharp
 ms.topic: article
 ms.date: 12/09/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 12/04/2019
 ms.custom: devx-track-csharp

@@ -9,10 +9,10 @@ metadata:
   description: Learn about the Azure Hybrid Benefit product and deployment documentation.
   ms.service: cost-management-billing
   ms.topic: hub-page
-  author: pri-mittal
-  ms.author: primittal
-  ms.reviewer: primittal
-  ms.date: 07/17/2026
+  author: BenShy
+  ms.author: benshy
+  ms.reviewer: benshy
+  ms.date: 12/07/2026
 
 highlightedContent:
 # top-level single cards with predefined symbols

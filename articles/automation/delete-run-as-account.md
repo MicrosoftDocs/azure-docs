@@ -7,8 +7,8 @@ ms.date: 04/11/2025
 ms.update-cycle: 1825-days
 ms.topic: how-to
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Delete an Azure Automation Run As account

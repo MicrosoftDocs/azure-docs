@@ -2,7 +2,7 @@
 title: Token-based (HTTP/2) authentication for APNS in Azure Notification Hubs | Microsoft Docs
 description: Learn how to use the new token authentication for APNS.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -11,7 +11,7 @@ ms.tgt_pltfrm: mobile-multiple
 ms.devlang: csharp
 ms.topic: how-to
 ms.date: 11/14/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 02/13/2019
 ms.custom:

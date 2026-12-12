@@ -5,8 +5,8 @@ services: automation
 ms.date: 08/10/2020
 ms.update-cycle: 1095-days
 ms.topic: how-to
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 # Monitor runbooks with metric alerts
 

@@ -3,8 +3,8 @@ title: Management hub
 description: Manage your connections, source control configuration and global authoring properties in the Azure Data Factory management hub
 ms.subservice: authoring
 ms.topic: concept-article
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.date: 10/20/2023
 ---
 

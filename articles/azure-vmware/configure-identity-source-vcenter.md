@@ -111,7 +111,7 @@ If you need multiple certificates, upload each one individually and generate an 
 > Remember to copy all SAS URL strings. The strings aren't accessible after you leave the page.
 
 > [!TIP]
-> An alternative method to consolidate certificates involves storing all the certificate chains in one file, as detailed in a [VMware knowledge base article](https://knowledge.broadcom.com/external/article?legacyId=2041378). Then, generate a single SAS URL for the file that contains all the certificates.
+> An alternative method to consolidate certificates involves storing all the certificate chains in one file, as detailed in a [VMware knowledge base article](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-authentication/vsphere-authentication-with-vcenter-single-sign-on/configuring-vcenter-single-sign-on/add-a-vcenter-single-sign-on-identity-source/active-directory-ldap-server-identity-source-settings.html). Then, generate a single SAS URL for the file that contains all the certificates.
 
 ## Set up NSX-T DNS for Windows Server Active Directory domain resolution
 
@@ -140,7 +140,7 @@ To add Windows Server Active Directory over LDAP with SSL as an external identit
    | **BaseDNUsers** |  The location to search for valid users. For example, **CN=users,DC=avsldap,DC=local**. Base DN is required for LDAP authentication.  |
    | **PrimaryUrl** | The primary URL of the external identity source. For example, `ldaps://yourserver.avslab.local:636`.  |
    | **SecondaryURL** | The secondary fallback URL if the primary fails. For example, `ldaps://yourbackupldapserver.avslab.local:636`. |
-   | **DomainAlias** | For Windows Server Active Directory identity sources, the domain's NetBIOS name. Add the NetBIOS name of the Windows Server Active Directory domain as an alias of the identity source, typically in the **avsldap\\** format.    |
+   | **DomainAlias** | For Windows Server Active Directory identity sources, the domain's NetBIOS name. Add the NetBIOS name of the Windows Server Active Directory domain as an alias of the identity source.  For example, if the domain is **avsldap.local**, the alias would typically be **avsldap**  |
    | **DomainName** | The domain's fully qualified domain name (FQDN). For example, **avslab.local**.  |
    | **Name** | A name for the external identity source. For example, **avslab.local**. |
    | **Retain up to** | The retention period of the cmdlet output. The default value is 60 days.   |

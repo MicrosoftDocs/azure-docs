@@ -11,10 +11,6 @@ items:
   items:
   - name: AI partners
     items:
-    - name: Arize AI
-      href: ./arize-ai/index.yml
-    - name: LambdaTest - HyperExecute
-      href: ./lambda-test/index.yml
     - name: Napster API
       href: ./napster/index.yml
   - name: Observability partners
@@ -33,8 +29,6 @@ items:
         href: metrics-logs.md
   - name: Data and storage partners
     items:
-    - name: Astro
-      href: ./astronomer/index.yml
     - name: Commvault
       href: ./commvault/index.yml
     - name: Confluent
@@ -56,4 +50,3 @@ items:
     - name: Palo Alto Network
       href: ./palo-alto/index.yml
   expanded: true
-

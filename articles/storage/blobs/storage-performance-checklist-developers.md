@@ -6,7 +6,7 @@ services: storage
 author: normesta
 ms.service: azure-blob-storage
 ms.topic: concept-article
-ms.date: 11/19/2025
+ms.date: 12/07/2026
 ms.author: normesta
 
 # Customer intent: As a developer, I want a checklist of proven practices for optimizing Blob storage performance, so that I can ensure my application scales efficiently and meets performance targets while avoiding throttling and errors.
@@ -37,7 +37,7 @@ Use this checklist to reduce latency, increase throughput, and align with [Azure
 
 ## Next steps
 
-- [Performance checklist for Blob Storage](storage-performance-checklist.md)
+- [Designing for scalability and performance with Azure Blob Storage](storage-performance-checklist.md)
 - [Scalability and performance targets for Blob storage](scalability-targets.md)
 - [Scalability and performance targets for standard storage accounts](../common/scalability-targets-standard-account.md?toc=/azure/storage/blobs/toc.json)
 - [Latency in Blob Storage](storage-blobs-latency.md)

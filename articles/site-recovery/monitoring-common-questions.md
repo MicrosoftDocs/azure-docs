@@ -4,9 +4,9 @@ description: Get answers to common questions about Azure Site Recovery monitorin
 ms.service: azure-site-recovery
 ms.date: 08/20/2026
 ms.topic: overview
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: As a cloud administrator, I want to understand how Azure Site Recovery monitoring works, so that I can effectively track replication status and ensure the reliability of backups during failover scenarios.
 ---
 # Common questions about Site Recovery monitoring

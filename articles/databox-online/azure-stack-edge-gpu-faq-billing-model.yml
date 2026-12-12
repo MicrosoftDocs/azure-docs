@@ -3,12 +3,12 @@ metadata:
   title: FAQ about billing mode for Azure Stack Edge Pro GPU 
   description: Gives answers to common questions about billing for Azure Stack Pro with GPU devices.
   services: databox
-  author: sipastak
+  author: scompton1045
     
   ms.service: azure-stack-edge
   ms.topic: faq
   ms.date: 06/01/2022
-  ms.author: sipastak
+  ms.author: scompton
 
 title: "FAQ: Billing for Azure Stack Edge Pro GPU"
 summary:

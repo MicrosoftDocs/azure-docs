@@ -1,11 +1,11 @@
 ---
 title: Develop for Azure Files with Java
 description: Learn how to develop Java applications and services that use Azure Files to store file data. Create and delete files, file shares, and directories.
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.topic: how-to
 ms.date: 08/04/2026
-ms.author: kendownie
+ms.author: normesta
 ms.custom:
   - devx-track-java
   - devx-track-extended-java

@@ -1,13 +1,13 @@
 ---
 title: Payment method tasks in the Azure portal
 description: Describes how to perform payment method operations in the Azure portal
-author: kennyday
+author: diberry
 ms.reviewer: souchak
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 05/05/2026
-ms.author: souchak
+ms.author: diberry
 ms.custom: sfi-image-nochange
 service.tree.id: 3b35c9b8-bf14-4e4a-bc0d-21055e56b28c
 ---

@@ -1,9 +1,9 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 03/06/2019
-ms.author: shaas
+ms.author: diberry
 ---
 
 Depending on the operating system of client, the procedures to remotely connect to the device are different.

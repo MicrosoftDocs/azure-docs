@@ -2,12 +2,12 @@
 title: Overview of VMs on your Azure Stack Edge device
 description: Describes virtual machines on your Azure Stack Edge device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: concept-article
 ms.date: 05/18/2022
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Virtual machines on your Azure Stack Edge Pro GPU device

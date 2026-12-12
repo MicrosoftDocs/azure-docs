@@ -1,13 +1,13 @@
 ---
 title: Understand Azure Dedicated Hosts Reserved Instances discount
 description: Learn how Azure Reserved virtual machine (VM) Instance discount is applied to Azure Dedicated Hosts.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # How the Azure reservation discount is applied to Azure Dedicated Hosts

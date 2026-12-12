@@ -2,7 +2,7 @@
 title: How to use Notification Hubs with Python
 description: Learn how to use Azure Notification Hubs from a Python application.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 
 
@@ -11,7 +11,7 @@ ms.tgt_pltfrm: python
 ms.devlang: php
 ms.topic: article
 ms.date: 08/23/2021
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ms.custom:

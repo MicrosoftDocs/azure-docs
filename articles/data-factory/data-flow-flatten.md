@@ -2,13 +2,13 @@
 title: Flatten transformation in mapping data flow
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Denormalize hierarchical data using the flatten transformation in Azure Data Factory and Synapse Analytics pipelines.
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.review: daperlov
 ms.subservice: data-flows
 ms.custom: synapse
 ms.topic: how-to
-ms.date: 04/27/2026
+ms.date: 12/10/2026
 ---
 
 # Flatten transformation in mapping data flow
@@ -18,7 +18,7 @@ ms.date: 04/27/2026
 [!INCLUDE[data-flow-preamble](includes/data-flow-preamble.md)]
 
 > [!TIP]
->  For the equivalent transformation (**Expand column**) in Dataflow Gen2, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **Flatten** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 Use the flatten transformation to take array values inside hierarchical structures such as JSON and unroll them into individual rows. This process is known as denormalization.
 

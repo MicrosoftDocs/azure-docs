@@ -1,7 +1,7 @@
 ---
 title: Notification Hubs integration with App Service Mobile Apps
 description: Learn how Azure Notification Hubs works with Azure App Service Mobile Apps.
-author: sethmanheim
+author: diberry
 manager: lizross
 services: notification-hubs
 
@@ -10,7 +10,7 @@ ms.tgt_pltfrm: multiple
 ms.topic: overview
 ms.custom: mvc
 ms.date: 08/06/2020
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ---

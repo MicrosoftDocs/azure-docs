@@ -7,8 +7,8 @@ services: automation
 ms.subservice: desired-state-config
 ms.topic: release-notes
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Work with Azure Desired State Configuration extension version history

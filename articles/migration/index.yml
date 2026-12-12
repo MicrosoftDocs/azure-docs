@@ -3,14 +3,15 @@ metadata:
   title: Azure Migration and Modernization Hub
   description: Step-by-step guidance for migrating workloads to Azure from on-premises environments, Amazon Web Services (AWS), or Google Cloud.
   ms.topic: hub-page
-  ms.service: azure-migrate
+  ms.service: azure
+  ms.subservice: azure-mig
   ms.date: 09/09/2026
   ms.collection:
     - migration
   ms.custom: migration-hub
   ms.author: rhackenberg
   author: reginahack
-  ms.reviewer: rhackenberg, chkittel
+  ms.reviewer: rhackenberg
 
 title: Azure Migration and Modernization Hub
 brand: azure
@@ -86,7 +87,7 @@ coreWorkflows:
       title: Use migration tools
       description: Discover and assess workloads, estimate costs, and run migrations with dedicated Azure tools.
       links:
-        - text: Azure Migrate
+        - text: Azure Catalyst
           url: /azure/migrate/
         - text: Azure Resource Inventory (ARI)
           url: https://github.com/microsoft/ARI

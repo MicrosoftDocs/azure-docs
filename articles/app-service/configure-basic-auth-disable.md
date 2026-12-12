@@ -1,8 +1,8 @@
 ---
 title: Disable Basic Authentication for Deployment
 description: Learn about disabling basic authentication for increased security and how it affects App Service deployments.
-author: cephalin
-ms.author: cephalin
+author: btardif
+ms.author: byvinyal
 ms.topic: how-to
 ms.date: 10/08/2026
 keywords: azure app service, security, deployment, FTP, MsDeploy
@@ -144,7 +144,7 @@ To confirm that the logs are shipped to your selected services, try logging in v
 ```output
 {
   "time": "2023-10-16T17:42:32.9322528Z",
-  "ResourceId": "/SUBSCRIPTIONS/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/RESOURCEGROUPS/MYRESOURCEGROUP/PROVIDERS/MICROSOFT.WEB/SITES/MY-DEMO-APP",
+  "ResourceId": "/SUBSCRIPTIONS/a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1/RESOURCEGROUPS/MYRESOURCEGROUP/PROVIDERS/MICROSOFT.WEB/SITES/MY-DEMO-APP",
   "Category": "AppServiceAuditLogs",
   "OperationName": "Authorization",
   "Properties": {

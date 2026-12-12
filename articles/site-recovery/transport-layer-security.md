@@ -4,8 +4,8 @@ description: Learn how to enable Azure Site Recovery to use the encryption proto
 ms.topic: faq
 ms.service: azure-site-recovery
 ms.date: 10/15/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: "As an IT administrator, I want to enable TLS 1.2 for Azure Site Recovery, so that I can ensure secure data transfer and protect against potential security vulnerabilities."
 ---
 
@@ -21,7 +21,7 @@ If the machine is running earlier versions of Windows, ensure to install the cor
 
 |Operating system  |KB article |
 |---------|---------|
-|Windows Server 2008 SP2 | <https://support.microsoft.com/help/4019276> |
+|Windows Server 2008 SP2 | <https://www.catalog.update.microsoft.com/Search.aspx?q=KB4019276> |
 |Windows Server 2008 R2, Windows 7, Windows Server 2012 | <https://support.microsoft.com/help/3140245> |
 
 >[!NOTE]

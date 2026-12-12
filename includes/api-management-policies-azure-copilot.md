@@ -1,9 +1,9 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 04/08/2025
-ms.author: patricka
+ms.author: diberry
 ---
 ## Get Copilot assistance
 

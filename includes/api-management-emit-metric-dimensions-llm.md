@@ -1,11 +1,11 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.custom:
   - build-2024
 ms.topic: include
 ms.date: 04/18/2025
-ms.author: patricka
+ms.author: diberry
 ---
 
 ### Default dimension names that may be used without value

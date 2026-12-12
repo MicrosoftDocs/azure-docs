@@ -9,8 +9,8 @@ metadata:
   description: Learn about solutions for SAP on Azure, including SAP workloads on Azure VMs, Azure Center for SAP solutions, Azure Monitor for SAP solutions, SAP on Azure Large Instances, and the SAP on Azure deployment automation framework.
   ms.service: sap-on-azure
   ms.topic: hub-page
-  author: jjaygbay1 
-  ms.author: jacobjaygbay
+  author: tunde-az 
+  ms.author: tundeazeez
   ms.date: 07/22/2024
 
 
@@ -24,9 +24,9 @@ highlightedContent:
     - title: SAP on Azure workloads 
       itemType: get-started
       url: /azure/sap/workloads/get-started
-    - title: Azure Center for SAP solutions
+    - title: Azure Workload Center for SAP
       itemType: overview
-      url: /azure/sap/center-sap-solutions/overview
+      url: /azure/sap/center-sap-solutions/azure-workloads-center-sap-overview
     - title: SAP on Azure deployment automation framework
       itemType: overview
       url: /azure/sap/automation/deployment-framework
@@ -77,14 +77,14 @@ additionalContent:
         - text: How to deploy DBMS on Azure VMs
           url: ./workloads/dbms-guide-general.md
     
-    - title: Azure Center / Monitor for SAP solutions
+    - title: Azure Workload Center / Monitor for SAP solutions
       items:
       #card
       - title: Overview
         links:
-        - text: What is Azure Center for SAP solutions?
-          url: center-sap-solutions/overview.md
-        - text: FAQ about Azure Center for SAP solutions
+        - text: What is Azure Workload Center for SAP?
+          url: center-sap-solutions/azure-workloads-center-sap-overview.md
+        - text: FAQ about Azure Workload Center for SAP 
           url: center-sap-solutions/faq.yml
         - text: What is Azure Monitor for SAP solutions?
           url: ./monitor/about-azure-monitor-sap-solutions.md

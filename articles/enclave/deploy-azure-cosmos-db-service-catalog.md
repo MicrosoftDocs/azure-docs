@@ -6,6 +6,7 @@ author: aserfass-msft
 ms.author: aserfass
 ms.topic: how-to
 ms.service: azure-enclave
+ai-usage: ai-assisted
 ms.date: 6/16/2025
 ---
 
@@ -16,7 +17,7 @@ Azure Enclave is a cloud networking service that provides organizations with hig
 - Deploy a service catalog template for an Azure Cosmos DB account into an existing workload from the Portal.
 
 > [!NOTE]
-> 
+>
 > This sample deployment is just for demo purposes and doesn't represent all the best practices for network, systems, or applications administration.
 
 ## Before you begin
@@ -62,7 +63,7 @@ It can take up to 30 minutes to finish all resource creation. Wait for the deplo
 
 ## Validate the deployment
 1. Go to the specified resource group to confirm the resources were created: an Azure Cosmos DB account and a private endpoint.
-1. Verify that the Azure Cosmos DB account was created and it its status is `Online`.
+1. Verify that the Azure Cosmos DB account was created and its status is `Online`.
 1. Check that the Azure Cosmos DB account `identity` is using the user assigned Managed Identity mentioned in prerequisites section.
 1. Check that Azure Cosmos DB account encryption is using the key mentioned in prerequisites section.
 

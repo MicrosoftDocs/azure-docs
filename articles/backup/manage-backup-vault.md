@@ -2,7 +2,7 @@
 title: Manage Backup vaults
 description: Learn how to manage the Backup vaults.
 ms.topic: how-to
-ms.date: 02/05/2026
+ms.date: 12/07/2026
 ms.custom: references_regions
 ms.service: azure-backup
 author: AbhishekMallick-MS
@@ -31,7 +31,7 @@ In the **Backup Instances** tile, you get a summarized view of all backup instan
 
 ### Manage Backup jobs
 
-In the **Jobs** tile, you get a summarized view of all backup and restore related jobs in your Backup vault. Selecting any of the numbers in this tile allows you to view more information on jobs for a particular datasource type, operation type, and status.
+In the **Jobs** tile, you get a summarized view of all backup and restore related jobs in your Backup vault. Selecting any of the numbers in this tile allows you to view more information on jobs for a particular datasource type, operation type, and status. Backup job history is retained for 14 days. To retain and analyze job history beyond 14 days, use an Azure Backup reporting solution.
 
 :::image type="content" source="./media/backup-vault-overview/backup-jobs.png" alt-text="Screenshot shows the Backup jobs.":::
 
@@ -197,7 +197,6 @@ You can also select the state of CSR  during the creation of Backup vault.
 ## Manage Alerts
 
 You can configure and manage Azure Monitor based alerts from the **Alerts** pane in the **Backup vault**. [Learn more](backup-azure-monitoring-alerts.md).
-
 
 ## Related content
 

@@ -6,8 +6,8 @@ ms.update-cycle: 1825-days
 ms.topic: sample
 ms.service: azure-automation
 ms.custom: subject-policy-compliancecontrols
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Azure Policy Regulatory Compliance controls for Azure Automation

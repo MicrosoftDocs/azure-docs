@@ -295,9 +295,9 @@ The following information can be helpful when you work with [resources](./syntax
 
 In addition to the `comments` property, comments using the `//` syntax are supported.  For more details about comments and metadata, see [Understand the structure and syntax of ARM templates](./syntax.md#comments-and-metadata). You may choose to save JSON files that contain `//` comments using the `.jsonc` file extension, to indicate the JSON file contains comments. The ARM service will also accept comments in any JSON file including parameters files.
 
-## Visual Studio Code ARM Tools
+## Authoring tools
 
-Working with ARM templates is easier with the Azure Resource Manager (ARM) Tools for Visual Studio Code. This extension provides language support, resource snippets, and resource auto-completion to help you create and validate Azure Resource Manager templates. To learn more and install the extension, see [Azure Resource Manager (ARM) Tools](https://marketplace.visualstudio.com/items?itemName=msazurermtools.azurerm-vscode-tools).
+The Azure Resource Manager (ARM) Tools extension for Visual Studio Code is deprecated and no longer supported. We recommend [migrating your templates to Bicep](../bicep/migrate.md), which has a supported Visual Studio Code extension with validation and IntelliSense for resource types. If you continue to maintain JSON templates, validate them with the Azure CLI or Azure PowerShell before you deploy them.
 
 ## Use test toolkit
 

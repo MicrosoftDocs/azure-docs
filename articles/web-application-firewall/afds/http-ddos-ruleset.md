@@ -1,8 +1,8 @@
 ---
 title: HTTP DDoS Ruleset - Front Door WAF
 description: Learn about the HTTP DDoS ruleset in Azure Front Door Web Application Firewall (WAF), including how it baselines traffic by client IP address, bot classification, and country/region.
-author: joeolerich
-ms.author: joeolerich
+author: gunjanj
+ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
 ms.date: 10/15/2026

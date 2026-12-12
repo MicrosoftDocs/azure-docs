@@ -5,7 +5,7 @@ author: bharathim
 ms.author: bselvaraj
 ms.service: azure-data-manager-energy
 ms.topic: article
-ms.date: 10/30/2026
+ms.date: 11/14/2026
 ms.custom: template-concept
 ---
 
@@ -36,9 +36,17 @@ With this release:
 - **Self-service enablement**: [Enable ACZ](how-to-enable-analytics-consumption-zone.md) on your Azure Data Manager for Energy resource in the Azure portal. You no longer need an allow list. Then create and manage ACZ instances by using the [ACZ APIs](tutorial-analytics-consumption-zone-apis.md).
 - **In preview**: [Wellbore DDMS synchronization](concepts-analytics-consumption-zone.md), which uses a new `wellboreDDMS` folder layout, and [entitlements export](concepts-analytics-consumption-zone-entitlements.md) to a Delta table for entitlement-aware filtering in your analytics platform. To enable entitlements export, [create a support request](https://portal.azure.com/#view/Microsoft_Azure_Support/HelpAndSupportBlade).
 
-Starting November 1, 2026, Azure Data Manager for Energy bills ACZ as an add-on. Charges apply to Azure Data Manager for Energy resources that have ACZ enabled, including resources where ACZ was enabled during the preview. Pricing details will be available on the [Azure Data Manager for Energy pricing page](https://azure.microsoft.com/pricing/details/energy-data-services/).
+Starting in early November 2026, Azure Data Manager for Energy bills ACZ as an add-on. Charges apply to Azure Data Manager for Energy resources that have ACZ enabled, including resources where ACZ was enabled during the preview. Pricing details will be available on the [Azure Data Manager for Energy pricing page](https://azure.microsoft.com/pricing/details/energy-data-services/).
 
 For more information, see [Analytics Consumption Zone concepts](concepts-analytics-consumption-zone.md).
+
+## October 2026
+
+### Azure Data Manager for Energy MCP tools - Preview
+
+Azure Data Manager for Energy Model Context Protocol (MCP) tools are now available in preview as part of the Azure MCP Server package. For more information, see [Azure Data Manager for Energy MCP tools](/azure/developer/azure-mcp-server/tools/azure-data-manager-for-energy?tabs=azure-mcp-cli).
+
+To get started, see [Get started with the Azure MCP Server](/azure/developer/azure-mcp-server/get-started).
 
 ## September 2026
 ### Apache Airflow 3 upgrade

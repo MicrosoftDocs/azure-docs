@@ -5,8 +5,8 @@ description: This article summarizes the costs disaster recovery and migration d
 ms.topic: overview
 ms.service: azure-site-recovery
 ms.date: 09/11/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: As a cloud architect, I want to analyze the cost components of Azure Site Recovery for managed disks, so that I can effectively budget for disaster recovery and optimize overall expenses.
 ---
 

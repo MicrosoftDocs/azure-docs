@@ -1,11 +1,11 @@
 ---
 title: Azure Elastic SAN configuration best practices
 description: Learn best practices for optimizing Azure Elastic SAN performance. Get recommendations for client-side settings, MPIO, iSCSI configurations, and deployment sizing
-author: roygara
+author: normesta
 ms.service: azure-elastic-san
 ms.topic: concept-article
 ms.date: 04/23/2026
-ms.author: rogarana
+ms.author: normesta
 ms.custom: sfi-image-nochange
 # Customer intent: As a cloud infrastructure administrator, I want to implement best practices for configuring an Elastic SAN, so that I can achieve optimal performance and resource efficiency for my storage solutions in a cloud environment.
 ---
@@ -55,6 +55,7 @@ This article provides guidance on how to get optimal performance with an environ
 
 #### SQL Server
 - Add delayed start for SQL Services to ensure iSCSI connectivity is established prior to SQL services starting up.
+- For a SQL Server Always On failover cluster instance (FCI), keep [`FailureConditionLevel`](/sql/sql-server/failover-clusters/windows/configure-failureconditionlevel-property-settings) at `3` and set [`HealthCheckTimeout`](/sql/sql-server/failover-clusters/windows/configure-healthchecktimeout-property-settings) to `200000` milliseconds (200 seconds).
 
 ### MPIO
 
@@ -68,8 +69,11 @@ Enable-MSDSMAutomaticClaim -BusType iSCSI
 # Set the default load balancing policy based on your requirements. In this example, we set it to round robin which should be optimal for most workloads.
 mpclaim -L -M 2
 
-# Set disk time out to 30 seconds
-Set-MPIOSetting -NewDiskTimeout 30
+# Wait 180 seconds before timing out a disk I/O request (TimeOutValue)
+Set-MPIOSetting -NewDiskTimeout 180
+
+# Wait 180 seconds after all paths fail before removing the disk
+Set-MPIOSetting -NewPDORemovePeriod 180
 ```
 
 For more information about MPIO cmdlets, see [MPIO reference](/powershell/module/mpio/).
@@ -84,14 +88,16 @@ defaults {
     path_grouping_policy multibus	# To place all the paths in one priority group
     path_selector "round-robin 0"	# To use round robin algorithm to determine path for next I/O operation
     failback immediate			# For immediate failback to highest priority path group with active paths
-    no_path_retry 3			# To disable I/O queueing after retrying once when all paths are down
-    polling_interval 5         # Set path check polling interval to 5 seconds
+    no_path_retry 3            # Default for devices without a no_path_retry override
+    polling_interval 15        # Set path check polling interval to 15 seconds
     find_multipaths yes        # To allow multipath to take control of only those devices that have multiple paths 
 }
 devices {
   device {
     vendor "MSFT"
     product "Virtual HD"
+    no_path_retry 12           # Queue I/O for up to 12 path checks when all paths are down
+    fast_io_fail_tmo 180       # Wait 180 seconds for a lost path to recover before failing I/O
   }
 }
 ```
@@ -122,7 +128,10 @@ Update the registry settings for iSCSI initiator on Windows.
 |Disables R2T flow control     |InitialR2T=0         |
 |Enables immediate data     |ImmediateData=1         |
 |Sets timeout value for WMI requests to 30 seconds     |WMIRequestTimeout = 30 seconds         |
-|Sets timeout value for link down time to 30 seconds     |LinkDownTime = 30 seconds         |
+|Sets timeout value for link down time to 180 seconds     |LinkDownTime = 180 seconds         |
+|Retries a lost iSCSI connection indefinitely |MaxConnectionRetries (DWORD) = 4294967295 (hexadecimal: 0xFFFFFFFF) |
+
+For each Elastic SAN logical unit, set the [`BusyRetryCount`](/windows-hardware/drivers/storage/registry-entries-for-storport-miniport-drivers#name-busyretrycount) DWORD to `18` (decimal) under `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\SCSI\<hardware-id>\<instance-id>\Device Parameters\StorPort`.
 
 > [!NOTE]
 > After updating registry settings for optimal performance, you must restart the VM for the changes to take effect. If you don't restart the VM, you will continue to use the default settings.
@@ -141,6 +150,8 @@ In cluster configurations, ensure iSCSI initiator names are unique across all no
 
 #### Linux
 
+To retry a lost iSCSI session indefinitely, set `node.session.reopen_max = 0` in `iscsid.conf`.
+
 Update the following settings with recommended values in the global iSCSI configuration file (`iscsid.conf`, generally found in the `/etc/iscsi` directory) on the client before connecting any volumes to it. When you connect a volume, a node is created along with a configuration file specific to that node. For example, on Ubuntu VMs, you can find it in the `/etc/iscsi/nodes/$volume_iqn/portal_hostname,$port` directory. This configuration file inherits the settings from the global configuration file. If you already connected one or more volumes to the client before updating the global configuration file, update the node-specific configuration file for each volume directly or use the following command:
 
 ```
@@ -148,6 +159,10 @@ Update the following settings with recommended values in the global iSCSI config
 volume_iqn=<Elastic SAN volume IQN>
 portal_hostname=<Elastic SAN volume portal hostname>
 port=3260
+
+# Retry a lost iSCSI session indefinitely
+sudo iscsiadm -m node -T "$volume_iqn" -p "$portal_hostname:$port" \
+    -o update -n node.session.reopen_max -v 0
 
 # Set maximum data the initiator sends in an iSCSI PDU to the target to 256 KB
 sudo iscsiadm -m node -T $volume_iqn -p $portal_hostname:$port -o update -n node.conn[0].iscsi.MaxXmitDataSegmentLength -v 262144
@@ -178,6 +193,12 @@ sudo iscsiadm -m node -T $volume_iqn -p $portal_hostname:$port -o update -n node
 ```
 > [!NOTE]
 > After updating iSCSI configuration files, restart the VM to ensure the new settings are applied.
+
+Use `sudo multipath -ll` to identify the SCSI path devices for the Elastic SAN volume. For each path, replace `sdX` with the path device name and set the SCSI request timeout to 30 seconds. Reapply the setting if the path device is re-created.
+
+```bash
+echo 30 | sudo tee /sys/block/sdX/device/timeout
+```
 
 In cluster configurations, ensure iSCSI initiator names are unique across all nodes that are sharing volumes. In Linux, modify `/etc/iscsi/initiatorname.iscsi` to update the initiator name.
 :::image type="content" source="media/elastic-san-best-practices/update-iscsi-initiator-name-linux.png" alt-text="Screenshot updating the iSCSI Initiator Name on Linux." lightbox="media/elastic-san-best-practices/update-iscsi-initiator-name-linux.png"::: 

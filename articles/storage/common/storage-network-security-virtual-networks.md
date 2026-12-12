@@ -6,7 +6,7 @@ author: normesta
 ms.service: azure-storage
 ms.subservice: storage-common-concepts
 ms.topic: how-to
-ms.date: 08/25/2025
+ms.date: 11/29/2026
 ms.author: normesta
 
 ---
@@ -16,6 +16,9 @@ ms.author: normesta
 You can deny all public access to your storage account and then configure Azure network settings to accept requests that originate from specific virtual network subnets. To learn more, see [virtual network subnets](storage-network-security.md#grant-access-from-a-virtual-network).
 
 To apply a virtual network rule to a storage account, the user must have the appropriate permissions for the subnets being added. A [Storage Account Contributor](../../role-based-access-control/built-in-roles.md#storage-account-contributor) or a user who has permission to the `Microsoft.Network/virtualNetworks/subnets/joinViaServiceEndpoint/action` [Azure resource provider operation](../../role-based-access-control/permissions/networking.md#microsoftnetwork) can apply a rule using a custom Azure role.
+
+> [!IMPORTANT]
+> Service endpoints don't currently support IPv6. If you configure a virtual network rule on your storage account, your IPv6 clients can't access the IPv6 public endpoint.
 
 ## Create a virtual network rule
 

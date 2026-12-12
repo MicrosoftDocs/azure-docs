@@ -3,7 +3,7 @@ title: How to send scheduled notifications | Microsoft Docs
 description: This topic describes using Scheduled Notifications with Azure Notification Hubs.
 services: notification-hubs
 keywords: push notifications,push notification,scheduling push notifications
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -13,7 +13,7 @@ ms.tgt_pltfrm: mobile-android
 ms.devlang: csharp
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ms.custom: devx-track-csharp

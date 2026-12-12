@@ -1,8 +1,8 @@
 ---
 title: "Durable Functions in-process to isolated worker API mapping (.NET)"
 description: Complete API reference mapping between the in-process 2.x SDK and the isolated worker SDK for Durable Functions, including client, orchestration, entity, and behavioral changes.
-author: hhunter-ms
-ms.author: hannahhunter
+author: diberry
+ms.author: diberry
 ms.reviewer: azfuncdf
 ms.date: 05/20/2026
 ms.topic: reference

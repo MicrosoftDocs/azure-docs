@@ -2,12 +2,12 @@
 title: Create and manage a Kubernetes cluster on Azure Stack Edge Pro GPU device| Microsoft Docs
 description: Describes how to create and manage a Kubernetes cluster on Azure Stack Edge Pro GPU device via the Windows PowerShell interface.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 10/18/2023
-ms.author: sipastak
+ms.author: scompton
 ---
 # Connect to and manage a Kubernetes cluster via kubectl on your Azure Stack Edge Pro GPU device
 

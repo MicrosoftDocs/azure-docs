@@ -2,12 +2,12 @@
 title: Transfer data with Azure Data Box Gateway | Microsoft Docs
 description: Learn how to add and connect to shares on your Azure Data Box Gateway, then your Data Box Gateway device can transfer data to Azure.
 services: databox
-author: stevenmatthew
+author: Bapic
 
 ms.service: azure-data-box-gateway
 ms.topic: tutorial
 ms.date: 07/06/2021
-ms.author: shaas
+ms.author: bchakra
 ms.custom: sfi-image-nochange
 #Customer intent: As an IT admin, I need to understand how to add and connect to shares on Data Box Gateway so I can use it to transfer data to Azure.
 # Customer intent: "As an IT admin, I want to learn how to add and connect shares on the Data Box Gateway, so that I can successfully transfer data to Azure efficiently."

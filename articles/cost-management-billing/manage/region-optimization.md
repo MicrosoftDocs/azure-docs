@@ -1,8 +1,8 @@
 ---
 title: Region optimization for Microsoft Azure customers
 description: Learn about the region optimization policy and how it might affect you.
-author: mjeffer
-ms.author: mjeffer
+author: diberry
+ms.author: diberry
 ms.reviewer: mjeffer
 ms.service: cost-management-billing
 ms.subservice: billing

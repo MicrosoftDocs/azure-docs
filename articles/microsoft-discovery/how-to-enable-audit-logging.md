@@ -5,7 +5,7 @@ author: anzaman
 ms.author: alzam
 ms.service: azure
 ms.topic: how-to
-ms.date: 04/15/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a Discovery platform administrator, I want to enable audit logging for Microsoft Discovery resources so that I can export logs to a storage account or Log Analytics workspace for compliance, auditing, and long-term retention.
 ---
@@ -36,7 +36,7 @@ The following destinations are supported for audit log export:
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - The [Azure Az PowerShell module](/powershell/azure/install-azure-powershell) installed.
 - **Monitoring Contributor** role or higher on the Discovery resource.
-- For storage account destination: **Storage Account Contributor** role or higher, and an [Azure Storage account](/azure/storage/common/storage-account-create) to receive the logs.
+- For storage account destination: **Storage Account Contributor** role or higher, and a supported **Standard** [Azure Storage account](/azure/storage/common/storage-account-create) in the same region as the monitored regional resource. Premium accounts and Azure DNS zone endpoints aren't supported. Review the [Azure Monitor destination requirements](/azure/azure-monitor/data-collection/diagnostic-settings#destinations), including storage network access.
 - For Log Analytics workspace destination: **Log Analytics Contributor** role or higher, and a [Log Analytics workspace](/azure/azure-monitor/logs/quick-create-workspace) to receive the logs.
 
 ## Connect to Azure
@@ -51,6 +51,8 @@ Set-AzContext -SubscriptionId "<subscription-id>"
 ## Configure the log category
 
 Before you create a diagnostic setting, define which log categories to collect. You can export all available log categories or audit logs only.
+
+Check the categories and category groups exposed by the selected resource in **Diagnostic settings** before choosing a group. Only enable `allLogs` or `audit` when that group is available. Resource diagnostic settings are separate from the subscription-level settings used to [export activity logs](how-to-view-activity-logs.md#export-activity-logs-for-long-term-retention).
 
 ### [All logs](#tab/all-logs)
 
@@ -77,6 +79,8 @@ $log = New-AzDiagnosticSettingLogSettingsObject `
 ## Export to a storage account
 
 Use the `New-AzDiagnosticSetting` cmdlet to create a diagnostic setting that sends logs to a storage account. Select the tab for your Discovery resource type and replace the `<placeholder>` values with your resource information.
+
+For a storage account restricted to selected networks, allow trusted Microsoft services through the storage firewall only if your policy permits the required Azure Monitor access. A storage private endpoint alone doesn't enable diagnostic export. If policy doesn't permit the required Storage path, use an approved supported destination, such as a Log Analytics workspace, rather than weakening the policy.
 
 ### [Workspace](#tab/workspace)
 
@@ -182,7 +186,7 @@ A successful response returns the diagnostic setting name, the configured destin
 To control how long audit logs are retained, use the following approaches based on your destination:
 
 - **Storage account** - Configure a [lifecycle management policy](/azure/storage/blobs/lifecycle-management-overview) on the destination storage account to automatically expire or archive log blobs.
-- **Log Analytics workspace** - Configure the [data retention settings](/azure/azure-monitor/logs/data-retention-configure) on the Log Analytics workspace to set the retention period for ingested tables.
+- **Log Analytics workspace** - Configure [table retention settings](/azure/azure-monitor/logs/data-retention-configure) for the ingested tables. Workspace default analytics retention doesn't override an existing table-specific setting, and Basic and Auxiliary tables use total retention.
 
 ## Related content
 

@@ -3,14 +3,14 @@ title: Review tenant creation permission in Azure Active Directory B2C
 titleSuffix: Azure Active Directory B2C
 description: Learn how to check tenant creation permission in Azure Active Directory B2C before you create tenant
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: tutorial
 ms.date: 09/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.reviewer: yoelh
 ms.subservice: b2c
 ms.custom:

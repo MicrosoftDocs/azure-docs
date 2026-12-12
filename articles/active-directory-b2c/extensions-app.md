@@ -3,14 +3,14 @@ title: Extensions app in Azure Active Directory B2C
 titleSuffix: Azure AD B2C
 description: Restoring the b2c-extensions-app.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 09/11/2024
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 

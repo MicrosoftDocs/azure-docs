@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 08/11/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a tool publisher, I want to plan my tool's requirements and structure before building it so that I can produce a well-designed, efficient containerized tool for Microsoft Discovery.
 ---
@@ -13,9 +13,6 @@ ms.date: 08/11/2026
 # Plan tool requirements for Microsoft Discovery
 
 Before containerizing and publishing a tool to Microsoft Discovery, carefully plan the tool's functionality, compute needs, and dependencies. A thorough planning phase reduces issues during containerization and helps ensure your tool works reliably within Discovery investigations.
-
-> [!NOTE]
-> This article applies to tools targeting Microsoft Discovery API version **2026-02-01-preview**.
 
 ## Prerequisites
 
@@ -52,21 +49,21 @@ Record the compute resources your tool needs to run reliably. These values feed 
 | **GPU** | Whether the tool requires GPU; if so, GPU memory and compute level |
 | **InfiniBand** | Whether tightly coupled Message Passing Interface (MPI) workloads require high-speed interconnect |
 | **Scalability** | Whether to use a static pool (fixed number of containers) or elastic scaling |
-| **Runtime** | Expected and worst-case execution time. A job can run for a maximum of 42 days after it is scheduled. If you have jobs that can run longer than this, checkpointing might be necessary. |
+| **Runtime** | Expected and worst-case execution time. Plan within the [job execution limit](reference-limits-quotas.md#job-execution-limits). If your jobs can run longer, checkpointing might be necessary. |
 
 Capture both a **minimum** (what the tool needs to start at all) and a **maximum** (the most it will ever use). The platform enforces max resource limits. Tools that exceed them will be forcefully stopped.
 
 ## Step 3: Select a tool type
 
-Microsoft Discovery supports three tool types. Choose the one that best matches your tool's design:
+Choose an authoring pattern that best matches your tool's design: actions, code environments, or both (hybrid). A hybrid tool combines the two authoring surfaces; it isn't a third tool type.
 
-| Tool type | Description | When to use |
+| Authoring pattern | Description | When to use |
 |---|---|---|
 | **Action-based** | Exposes specific, named operations through a command-line entrypoint. Each action has a defined input schema and a command template. | You have a well-defined set of operations with predictable inputs and outputs. Best for proprietary tools or when strict reproducibility is required. |
 | **Code environment** | Provides a runtime environment (for example, Python or R) in which agents can write and execute custom code using the tool's pre-installed libraries. | You want agents to be able to write custom analysis scripts using the tool's scientific libraries. Best for open-ended or exploratory workflows. |
 | **Hybrid** | Combines both actions and a code environment in a single tool definition. | You have some common predefined operations and custom scripting against the same libraries. |
 
-For detailed guidance on choosing between types, see [Create a tool definition](how-to-create-tool-definition.md).
+For detailed guidance on choosing a pattern, see [Create a tool definition](how-to-create-tool-definition.md).
 
 ## Step 4: Plan action scripts (action-based and hybrid tools)
 

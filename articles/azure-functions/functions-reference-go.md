@@ -2,7 +2,7 @@
 title: Go developer reference for Azure Functions
 description: Understand how to develop Go function apps for Azure Functions using the Go worker SDK.
 ms.topic: article
-ms.date: 10/12/2026
+ms.date: 11/30/2026
 ms.devlang: golang
 ms.custom:
   - devx-track-go
@@ -12,26 +12,30 @@ ms.custom:
 
 # Azure Functions Go developer reference
 
-Azure Functions is a serverless compute service that you can use to run event-driven code without provisioning or managing infrastructure. The Go worker enables you to write Azure Functions natively in Go, with deep integration into the Azure Functions trigger ecosystem.
+The Azure Functions Go worker lets you write event-driven functions in Go. This guide covers the programming model, project structure, triggers, and deployment.
 
-This guide helps you:
-- Understand the Go programming model
-- Create and structure your project code
-- Work with triggers
-- Deploy and run your app locally and in Azure
+For concepts shared across languages, see the [Azure Functions developer reference](functions-reference.md).
 
-To learn more Azure Functions development in general, see the [Azure Functions developer reference](functions-reference.md).
+## Hosting plan support
+
+The Go runtime is supported on Linux with the following hosting plans:
+
+| Hosting plan | Support level |
+| --- | --- |
+| [Flex Consumption](flex-consumption-plan.md) | Generally available (GA) |
+| [Elastic Premium](functions-premium-plan.md) | Preview |
+| [Dedicated (App Service)](dedicated-plan.md) | Preview |
+
+Go function apps aren't supported on Windows or the Linux Consumption plan.
 
 ## Getting started
 
-Choose the environment that fits your workflow and get started with Azure Functions for Go:
-
-- [Command line quickstart](how-to-create-function-azure-cli.md?pivots=programming-language-go)
+To create and deploy your first Go function on Flex Consumption, follow the [command line quickstart](how-to-create-function-azure-cli.md?pivots=programming-language-go).
 
 ## Prerequisites
 
 - [Go 1.24](https://go.dev/dl/) or later
-- [Azure Functions Core Tools](functions-run-local.md#install-the-azure-functions-core-tools) version `4.12` or later. Run `func --version` to verify your installed version.
+- [Azure Functions Core Tools](functions-run-local.md#install-the-azure-functions-core-tools) version `4.16` or later. Run `func --version` to verify your installed version.
 - [Azure CLI](/cli/azure/install-azure-cli) version `2.87.0` or later, when you create Azure resources or deploy packages to Azure. Run `az version` to verify your installed version.
 
 ## Programming model
@@ -40,7 +44,7 @@ The Go worker uses a code-first programming model. You define serverless functio
 
 ### Entry point
 
-Every Go code project starts with a `main()` function that creates a `FunctionApp`, registers functions, and starts the worker:
+In `main()`, create a `FunctionApp`, register your functions, and start the worker:
 
 ```go
 package main
@@ -75,64 +79,13 @@ func hello(w http.ResponseWriter, r *http.Request) {
 
 ### Function registration
 
-Register functions by using the fluent builder API with the functional options pattern. Each trigger type has a registration method on the `App` object:
+Call a trigger-specific method on the `App` object with a function name, handler, and options. In the preceding example, `sdk.WithMethods()` sets the allowed HTTP methods and `sdk.WithAuth()` sets the authorization level.
 
-```go
-// HTTP trigger
-app.HTTP("myHttpFunc", handler,
-    sdk.WithMethods("GET", "POST"),
-    sdk.WithAuth("anonymous"),
-)
-
-// Timer trigger
-app.Timer("myTimerFunc", handler,
-    sdk.WithSchedule("0 */5 * * * *"),
-)
-
-// Azure Cosmos DB trigger
-app.CosmosDB("myCosmosFunc", handler,
-    sdk.WithDatabase("mydb"),
-    sdk.WithContainer("mycontainer"),
-    sdk.WithConnection("CosmosDBConnection"),
-)
-
-// Azure Queue Storage trigger
-app.Queue("myQueueFunc", handler,
-    sdk.WithQueueName("myqueue"),
-    sdk.WithConnection("AzureWebJobsStorage"),
-)
-
-// Azure Service Bus trigger
-app.ServiceBusQueue("myServiceBusFunc", handler,
-    sdk.WithQueueName("myqueue"),
-    sdk.WithConnection("ServiceBusConnection"),
-)
-
-// Azure SQL trigger
-app.SQL("mySqlFunc", handler,
-    sdk.WithTable("dbo.Products"),
-    sdk.WithConnection("SqlConnectionString"),
-)
-
-// Event Hubs trigger
-app.EventHub("myEventHubFunc", handler,
-    sdk.WithEventHubName("myeventhub"),
-    sdk.WithConnection("EventHubConnection"),
-)
-
-// Event Grid trigger
-app.EventGrid("myEventGridFunc", handler)
-
-// Blob trigger (extension model)
-app.Blob("myBlobFunc", handler,
-    sdk.WithPath("mycontainer/{name}"),
-    sdk.WithConnection("AzureWebJobsStorage"),
-)
-```
+See [Triggers](#triggers) for handler signatures and registration methods, and the [Go worker samples](https://github.com/Azure/azure-functions-golang-worker/tree/main/samples) for service-specific configuration.
 
 ## Project structure
 
-A Go code project for Azure Functions is a standard Go module. When you run `func init --worker-runtime go`, the following files are generated:
+A Go Functions project is a standard Go module. `func init --worker-runtime go` generates:
 
 ```
 my-function-app/
@@ -145,25 +98,19 @@ my-function-app/
 
 ### host.json
 
-The `host.json` file contains host-level configuration options. For more information, see the [host.json reference](functions-host-json.md).
+Configure the Functions host in `host.json`. See the [host.json reference](functions-host-json.md).
 
 ### local.settings.json
 
-The `local.settings.json` file stores app settings and connection strings used during local development. This file isn't published to Azure. For more information, see [Local settings file](functions-develop-local.md#local-settings-file).
+Store local app settings and connection strings in `local.settings.json`. This file isn't published to Azure. For more information, see [Local settings file](functions-develop-local.md#local-settings-file).
 
 ## Triggers
 
-The Go worker provides dedicated registration methods for supported triggers.
+The following sections describe Go-specific handler signatures and registration methods. For shared trigger and binding concepts, see [Azure Functions triggers and bindings](functions-triggers-bindings.md).
 
 ### Typed trigger payloads
 
-Most supported triggers receive their payload inline through gRPC. The Azure Functions host serializes the trigger data into the gRPC message, and the worker deserializes it into typed Go values. These triggers have:
-
-- **Typed handler signatures** with compile-time safety
-- **No external Azure SDK dependencies**: only `encoding/json` is needed
-- **Bounded payloads**: change-feed documents, messages, and events are discrete, size-limited objects
-
-Supported triggers:
+For most triggers, the host sends serialized payloads over gRPC and the worker decodes them into typed Go values. These handlers don't require Azure SDK clients.
 
 | Trigger | Handler signature | Registration method |
 | --- | --- | --- |
@@ -181,21 +128,7 @@ Event Hubs and Service Bus also support strongly typed batch handlers through `a
 
 ### SDK type bindings
 
-SDK type bindings provide an authenticated Azure SDK client instead of serialized trigger data. For Go, Blob Storage triggers support SDK type bindings. The host sends metadata, such as the container name and blob path, and the worker constructs a client scoped to the specific resource. SDK type bindings provide:
-
-- **SDK client injection**: the handler receives a ready-to-use client
-- **Isolated dependencies**: Azure SDK packages live in `triggers/<name>/`
-- **Streaming support**: enables reading large payloads without buffering through gRPC
-
-To use the Blob Storage SDK type binding, add a blank import for the Blob trigger package:
-
-```go
-import _ "github.com/azure/azure-functions-golang-worker/triggers/blob"
-```
-
-| Trigger | Handler receives | Registration method |
-| --- | --- | --- |
-| Blob Storage | `*blob.Client` | `app.Blob()` |
+Blob Storage triggers pass an authenticated `*blob.Client` to the handler instead of sending blob contents over gRPC. This approach lets you stream large blobs without buffering the full payload. Register the trigger with `app.Blob()` and add a blank import for `triggers/blob`, as shown in the following example.
 
 #### Blob trigger example
 
@@ -256,27 +189,7 @@ The compatible host extension must be installed. Generic trigger registration do
 
 ## HTTP triggers
 
-HTTP trigger handlers use standard Go `net/http` types, making them immediately familiar to Go developers:
-
-```go
-func myHandler(w http.ResponseWriter, r *http.Request) {
-    name := r.URL.Query().Get("name")
-    if name == "" {
-        name = "world"
-    }
-    w.Header().Set("Content-Type", "application/json")
-    fmt.Fprintf(w, `{"message": "Hello, %s!"}`, name)
-}
-```
-
-Register HTTP functions with methods and authorization level:
-
-```go
-app.HTTP("myApi", myHandler,
-    sdk.WithMethods("GET", "POST"),
-    sdk.WithAuth("anonymous"),
-)
-```
+HTTP trigger handlers use standard Go `net/http` types: `http.ResponseWriter` and `*http.Request`. The [entry point example](#entry-point) shows a complete handler and its registration. For shared HTTP trigger configuration, see [Azure Functions HTTP trigger](functions-bindings-http-webhook-trigger.md).
 
 ### HTTP streaming
 
@@ -300,7 +213,7 @@ func streamHandler(w http.ResponseWriter, r *http.Request) {
 
 ## Timer trigger
 
-Timer triggers run on a schedule defined by a cron expression:
+Use `app.Timer()` with `sdk.WithSchedule()` to register a handler that receives `bindings.TimerInfo`. For schedule syntax and shared configuration, see [Azure Functions timer trigger](functions-bindings-timer.md).
 
 ```go
 app.Timer("myScheduledFunc", timerHandler,
@@ -313,9 +226,9 @@ func timerHandler(ctx context.Context, timer bindings.TimerInfo) error {
 }
 ```
 
-## Durable Functions
+## Durable Functions (preview)
 
-Go supports [Durable Functions](../durable-task/common/what-is-durable-task.md) orchestrations and activities through the `middleware/durabletask` package. Register your orchestrators and activities with the Durable middleware before adding the middleware to the function app:
+[Durable Functions](../durable-task/common/what-is-durable-task.md) support for Go is in preview. Use `middleware/durabletask` to register orchestrators and activities before calling `app.Use()`:
 
 ```go
 durable := durabletask.Middleware()
@@ -324,7 +237,7 @@ durable.Activity("SayHello", sayHello)
 app.Use(durable)
 ```
 
-Durable Functions for Go requires the Durable Task extension version 3.15.0 or later. Entities aren't currently supported. For a complete application, see the [Durable Functions sample](https://github.com/Azure/azure-functions-golang-worker/tree/main/samples/durableFunctions).
+Durable Functions for Go requires Go 1.25 or later and the Durable Task extension version 3.15.0 or later. The Azure Functions Go worker doesn't currently support durable entities. For a complete application, see the [Durable Functions sample](https://github.com/Azure/azure-functions-golang-worker/tree/main/samples/durableFunctions).
 
 ## Dependency management
 
@@ -358,12 +271,7 @@ Use Azure Functions Core Tools to run your project locally:
 func start
 ```
 
-Core Tools automatically:
-1. Detects `FUNCTIONS_WORKER_RUNTIME = "native"` from `local.settings.json`.
-2. Resolves the native worker runtime to Go when a `go.mod` file is present.
-3. Runs `go build -o bin/app .` to compile your project for your local operating system.
-4. Starts the Azure Functions host, which communicates with the compiled binary over gRPC.
-5. Displays your function endpoints (for example, `http://localhost:7071/api/hello`).
+Core Tools reads `FUNCTIONS_WORKER_RUNTIME = "native"` from `local.settings.json` and identifies Go from `go.mod`. It runs `go build -o bin/app .` for your local operating system, starts the host, and displays your function endpoints. The host communicates with the compiled binary over gRPC.
 
 Use `local.settings.json` to configure environment variables for local development:
 
@@ -383,13 +291,9 @@ The generated `AzureWebJobsStorage` value is empty for Go projects. Set it to a 
 
 ### Compilation and packaging
 
-Azure Functions Core Tools version `4.12` or later handles Go builds for the common local and Azure deployment flows:
+Core Tools builds your project before publishing or packaging it. `func pack` builds a Linux x64 binary at *bin/app* and creates a deployable .zip package.
 
-- `func start` builds your project as *bin/app* for your local operating system before starting the local Functions host.
-- `func azure functionapp publish` builds, packages, and deploys your project to an existing function app in Azure.
-- `func pack` builds your project as *bin/app* for Linux x64 and creates a deployable .zip package.
-
-When packaging for Azure, the generated .zip file contains the files needed by the Linux Functions host. The compiled binary is stored as *bin/app* in your local project, but Core Tools places it at the root of the deployment package as *app*.
+In the deployment package, Core Tools places the binary at the root as *app*.
 
 If you use `func pack --no-build`, you must build the Linux x64 binary before packaging:
 
@@ -399,7 +303,7 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o bin/app .
 
 ### Deploy with Core Tools
 
-Use `func azure functionapp publish` to deploy your Go project to an existing function app in Azure:
+Use `func azure functionapp publish` to deploy your Go project to an existing Flex Consumption function app in Azure:
 
 ```console
 func azure functionapp publish <APP_NAME>
@@ -407,9 +311,11 @@ func azure functionapp publish <APP_NAME>
 
 Replace `<APP_NAME>` with the name of your function app.
 
+For Linux Elastic Premium and Dedicated apps, see [Preview deployment settings](#preview-deployment-settings-for-linux-elastic-premium-and-dedicated-plans).
+
 ### Deploy a zip package
 
-Use `func pack` when you need to create a deployment package separately from publishing:
+To package and deploy separately, use `func pack` and the Azure CLI. For Elastic Premium or Dedicated apps, first apply the [preview deployment settings](#preview-deployment-settings-for-linux-elastic-premium-and-dedicated-plans).
 
 1. Create a deployable zip artifact:
 
@@ -420,10 +326,27 @@ Use `func pack` when you need to create a deployment package separately from pub
 1. Deploy the package by using the Azure CLI:
 
     ```azurecli
-    az functionapp deployment source config-zip --resource-group <RESOURCE_GROUP> --name <APP_NAME> --src <ZIP_FILE_PATH>
+    az functionapp deployment source config-zip --resource-group <RESOURCE_GROUP> --name <APP_NAME> --src <ZIP_FILE_PATH> --build-remote false
     ```
 
-The package produced by `func pack` is ready to run in Azure, so don't request a remote build when you deploy it.
+Replace `<ZIP_FILE_PATH>` with the path reported by `func pack`. The package is ready to run, so keep remote builds disabled.
+
+After the deployment completes, invoke your HTTP trigger endpoint to verify the app, including a function key if required.
+
+### Preview deployment settings for Linux Elastic Premium and Dedicated plans
+
+Before deploying to Linux Elastic Premium or Dedicated (App Service), set `WEBSITE_RUN_FROM_PACKAGE` to `1` in the Azure portal or with the Azure CLI:
+
+```azurecli
+az functionapp config appsettings set --resource-group <RESOURCE_GROUP> --name <APP_NAME> --settings WEBSITE_RUN_FROM_PACKAGE=1
+```
+
+> [!IMPORTANT]
+> Don't add `WEBSITE_RUN_FROM_PACKAGE` to Flex Consumption apps, which manage package deployment differently.
+
+On Dedicated plans, also enable [Always On](dedicated-plan.md#always-on). Wait for the app restart to complete before deploying your package.
+
+Then follow [Deploy a zip package](#deploy-a-zip-package).
 
 ## Docker support
 
@@ -437,12 +360,11 @@ The command generates a `Dockerfile` along with the standard project files.
 
 ## Telemetry and observability
 
-The Azure Functions Go worker supports structured logging and OpenTelemetry-based observability. Use context-aware methods from the standard `log/slog` package, such as `slog.InfoContext`, to correlate logs with the current function invocation. To enable OpenTelemetry, configure the Functions host and register the Go worker OpenTelemetry middleware in your app. For setup instructions, see [Use OpenTelemetry with Azure Functions](opentelemetry-howto.md?pivots=programming-language-go).
+Use context-aware `log/slog` methods, such as `slog.InfoContext`, to correlate structured logs with the current invocation. To enable OpenTelemetry, configure the Functions host and register the Go worker OpenTelemetry middleware. See [Use OpenTelemetry with Azure Functions](opentelemetry-howto.md?pivots=programming-language-go).
 
 ## Known limitations
 
 - `func new` isn't supported. Add functions by editing `main.go` directly.
-- Go function apps run on Linux in the Flex Consumption plan only.
 - Only the dedicated triggers listed in [Triggers](#triggers) and compatible [generic host triggers](#generic-host-triggers) are supported.
 - Additional input bindings and non-HTTP output bindings aren't currently supported.
 - Go packaging in Core Tools currently targets Linux x64 apps.
@@ -452,5 +374,6 @@ The Azure Functions Go worker supports structured logging and OpenTelemetry-base
 - [Create your first Go function](how-to-create-function-azure-cli.md?pivots=programming-language-go)
 - [Azure Functions triggers and bindings](functions-triggers-bindings.md)
 - [Use OpenTelemetry with Azure Functions](opentelemetry-howto.md?pivots=programming-language-go)
+- [Azure Functions Go worker documentation](https://azure.github.io/azure-functions-golang-worker/)
 - [Azure Functions Go worker samples](https://github.com/Azure/azure-functions-golang-worker/tree/main/samples)
 - [Azure Functions developer guide](functions-reference.md)

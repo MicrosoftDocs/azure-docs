@@ -5,8 +5,8 @@ description: Learn how to create a data collection rule (DCR) for Azure Change T
 ms.date: 12/03/2025
 ms.topic: how-to
 ms.service: azure-change-tracking-inventory
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: gurkisingh
+author: gurkiratsingh2021
 ms.custom: sfi-image-nochange
 ---
 

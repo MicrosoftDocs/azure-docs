@@ -1,8 +1,8 @@
 ---
 title: Script to Self Sign a CSR Certificate in Azure Device Registry
 description: "Use a sample script to self sign a certificate signing request (CSR) for test purposes."
-author: sethmanheim
-ms.author: sethm
+author: dimatx
+ms.author: dimatokar
 ms.topic: reference
 ms.service: azure-iot-hub
 ms.date: 04/14/2026
@@ -14,7 +14,7 @@ You can use the provided PowerShell script to create a free root CA and private 
 
 ## Prerequisites
 
-- A Device Registry namespace. For setup steps, see [Set up a managed root and intermediate CA](../iot/how-to-create-policy.md).
+- A Device Registry namespace. For setup steps, see [Get started with Azure Device Registry for Azure IoT Hub](../iot/device-registry/get-started-azure-device-registry.md).
 - A Device Registry namespace intermediate CA configured to be signed by an [external root CA](../iot/how-to-create-policy-external-certificate.md). Download the CSR file from your intermediate CA to your local machine.
 
 - Install OpenSSL. If you don't have OpenSSL installed, use the command `winget install --id ShiningLight.OpenSSL.Dev -e`. Add OpenSSL to PATH in your environment variables.

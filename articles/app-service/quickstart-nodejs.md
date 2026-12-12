@@ -2,8 +2,8 @@
 title: 'Quickstart: Create a Node.js Web App'
 description: Deploy your first Node.js Hello World app to Azure App Service in minutes.
 ms.assetid: 582bb3c2-164b-42f5-b081-95bfcb7a502a
-author: msangapu-msft
-ms.author: msangapu
+author: btardif
+ms.author: byvinyal
 ms.topic: quickstart
 ms.date: 11/18/2025
 ms.devlang: javascript
@@ -46,7 +46,7 @@ The steps in the video are also described in the following sections.
 
 - Have an Azure account with an active subscription. If you don't have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Install [Node.js LTS](https://nodejs.org). Run the command `node --version` to verify that Node.js is installed.
-- Install [Azure CLI](/cli/azure/install-azure-cli), which you can use to run commands in a shell to create and configure Azure resources.
+- The [Azure CLI](/cli/azure/install-azure-cli) installed locally. If it's already installed, run `az upgrade` to update to the latest version.
 
 ::: zone-end
 
@@ -187,7 +187,7 @@ In the terminal, ensure you're in the *myExpressApp* directory. Replace `<app-na
 ```azurecli
 az group create --name myResourceGroup --location eastus
 az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux
-az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "NODE:24-lts"
+az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "NODE:26"
 az webapp config appsettings set --name <app-name> --resource-group myResourceGroup --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
 

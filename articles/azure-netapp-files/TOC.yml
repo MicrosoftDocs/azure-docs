@@ -101,6 +101,8 @@
           href: maxfiles-concept.md
         - name: Understand maximum directory sizes 
           href: directory-sizes-concept.md
+        - name: Understand asynchronous directory deletion
+          href: asynchronous-directory-deletion-concept.md
     - name: Ways to monitor Azure NetApp Files
       href: monitor-azure-netapp-files.md
     - name: Metrics for Azure NetApp Files
@@ -343,6 +345,8 @@
       items:
       - name: Set up a capacity pool
         href: azure-netapp-files-set-up-capacity-pool.md
+      - name: Migrate volumes to the Flexible service level
+        href: migrate-volumes-flexible-service-level.md
       - name: Manage a manual QoS capacity pool
         href: manage-manual-qos-capacity-pool.md
       - name: Manage billing by using tags
@@ -351,6 +355,8 @@
       items:
       - name: Manage availability zone volume placement
         href: manage-availability-zone-volume-placement.md
+      - name: Configure asynchronous directory deletion
+        href: configure-asynchronous-directory-deletion.md
       - name: Manage NFS volumes
         items:
         - name: Create an NFS volume
@@ -565,6 +571,8 @@
       href: troubleshoot-capacity-pools.md
     - name: Troubleshoot volume errors
       href: troubleshoot-volumes.md
+    - name: Troubleshoot cache volume errors
+      href: troubleshoot-cache-volumes.md
     - name: Troubleshoot application volume group errors
       href: troubleshoot-application-volume-groups.md
     - name: Troubleshoot snapshot policy errors
@@ -579,6 +587,10 @@
       href: troubleshoot-user-access-ldap.md
     - name: Troubleshoot file locks
       href: troubleshoot-file-locks.md
+    - name: Troubleshoot SMB 3.0 domain controller connections
+      href: troubleshoot-smb-domain-controller-connections.md
+    - name: Troubleshoot asynchronous directory deletion
+      href: troubleshoot-asynchronous-directory-deletion.md
     - name: Troubleshoot Microsoft Entra Kerberos authentication 
       href: troubleshoot-entra-kerberos-authentication.md
     - name: Troubleshoot SMB authentication and CIFS password reset failures

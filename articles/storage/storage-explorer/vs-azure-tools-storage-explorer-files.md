@@ -2,11 +2,11 @@
 title: Using Storage Explorer with Azure Files
 description: Learn how learn how to use Storage Explorer to work with file shares and files.
 services: storage
-author: jinglouMSFT
+author: normesta
 ms.service: azure-storage
 ms.topic: concept-article
 ms.date: 03/09/2017
-ms.author: jinglou
+ms.author: normesta
 ms.reviewer: cralvord,richardgao
 ms.custom: sfi-image-nochange
 # Customer intent: As a cloud administrator, I want to use Storage Explorer to manage file shares on Azure, so that I can efficiently organize, access, and control my file-based data in the cloud.

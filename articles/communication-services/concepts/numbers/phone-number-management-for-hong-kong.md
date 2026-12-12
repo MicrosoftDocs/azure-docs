@@ -2,11 +2,11 @@
 title: Phone Number Management for Hong Kong SAR
 titleSuffix: An Azure Communication Services concept document
 description: Learn about subscription Eligibility and Number Capabilities for PSTN and SMS Numbers in Hong Kong SAR.
-author: krkutser
+author: diberry
 manager: rcole
 services: azure-communication-services
 
-ms.author: krkutser
+ms.author: diberry
 ms.date: 03/30/2023
 ms.topic: reference
 ms.service: azure-communication-services

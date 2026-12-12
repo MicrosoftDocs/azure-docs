@@ -1,8 +1,8 @@
 ---
 title: Move Azure VMs to availability zones in another region with Azure Resource Mover
 description: Learn how to move Azure VMs to availability zones with Azure Resource Mover.
-author: RochakSingh-blr
-ms.author: v-rochak2
+author: bhavnaapp
+ms.author: bhappayy
 ms.date: 07/31/2025
 ms.update-cycle: 1095-days
 ms.service: azure-resource-mover

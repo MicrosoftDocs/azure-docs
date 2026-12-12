@@ -2,10 +2,10 @@
 title: Support Matrix for Azure VM Disaster Recovery with Azure Site Recovery
 description: Summarizes support for Azure VMs disaster recovery to a secondary region with Azure Site Recovery.
 ms.topic: concept-article
-ms.date: 10/30/2026
+ms.date: 12/12/2026
 ms.service: azure-site-recovery
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 ms.custom: engagement-fy23, references_regions, linux-related-content
 # Customer intent: As an IT manager, I want to understand the disaster recovery support for Azure VMs by using Azure Site Recovery so that I can effectively plan my organization's resilience against data loss and ensure compliance with our recovery objectives.
 ---
@@ -112,12 +112,12 @@ Windows Server 2019 | Supported for Server Core, Server with Desktop Experience.
 Windows Server 2016 | Supported for Server Core, Server with Desktop Experience.
 Windows Server 2012 R2 | Supported.
 Windows Server 2012 | Supported.
-Windows Server 2008 R2 with SP1/SP2 | Supported.<br/><br/> From version [9.30](https://support.microsoft.com/help/4531426/update-rollup-42-for-Azure-site-recovery) of the Mobility service extension for Azure VMs, you need to install a Windows [servicing stack update (SSU)](https://support.microsoft.com/help/4490628) and [SHA-2 update](https://support.microsoft.com/help/4474419) on machines running Windows Server 2008 R2 SP1/SP2. SHA-1 isn't supported as of September 2019. If SHA-2 code signing isn't enabled, the agent extension won't install/upgrade as expected. For more information, see [SHA-2 code signing support requirement for Windows](https://aka.ms/SHA-2KB).
+Windows Server 2008 R2 with SP1/SP2 | Supported.<br/><br/> From version [9.30](https://support.microsoft.com/help/4531426/update-rollup-42-for-Azure-site-recovery) of the Mobility service extension for Azure VMs, you need to install a Windows [servicing stack update (SSU)](https://www.catalog.update.microsoft.com/search.aspx?q=kb4490628) and [SHA-2 update](https://www.catalog.update.microsoft.com/search.aspx?q=kb4474419) on machines running Windows Server 2008 R2 SP1/SP2. SHA-1 isn't supported as of September 2019. If SHA-2 code signing isn't enabled, the agent extension won't install/upgrade as expected. For more information, see [SHA-2 code signing support requirement for Windows](https://aka.ms/SHA-2KB).
 Windows 11 (x64) | Supported (from the mobility agent version 9.56 and later).
 Windows 10 (x64) | Supported.
 Windows 8.1 (x64) | Supported.
 Windows 8 (x64) | Supported.
-Windows 7 (x64) with SP1 and later | From version [9.30](https://support.microsoft.com/help/4531426/update-rollup-42-for-Azure-site-recovery) of the Mobility service extension for Azure VMs, you need to install a Windows [SSU](https://support.microsoft.com/help/4490628) and [SHA-2 update](https://support.microsoft.com/help/4474419) on machines running Windows 7 with SP1. SHA-1 isn't supported as of September 2019. If SHA-2 code signing isn't enabled, the agent extension won't install/upgrade as expected. For more information, see [SHA-2 code signing support requirement for Windows](https://aka.ms/SHA-2KB).
+Windows 7 (x64) with SP1 and later | From version [9.30](https://support.microsoft.com/help/4531426/update-rollup-42-for-Azure-site-recovery) of the Mobility service extension for Azure VMs, you need to install a Windows [SSU](https://www.catalog.update.microsoft.com/search.aspx?q=kb4490628) and [SHA-2 update](https://www.catalog.update.microsoft.com/search.aspx?q=kb4474419) on machines running Windows 7 with SP1. SHA-1 isn't supported as of September 2019. If SHA-2 code signing isn't enabled, the agent extension won't install/upgrade as expected. For more information, see [SHA-2 code signing support requirement for Windows](https://aka.ms/SHA-2KB).
 
 ### Linux
 
@@ -125,7 +125,7 @@ Mobility service versions 9.58 and 9.59 aren't released for Azure to Azure Site 
 
 Operating system | Details
 --- | ---
-Red Hat Enterprise Linux | 6.7, 6.8, 6.9, 6.10, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, [7.7](https://support.microsoft.com/help/4528026/update-rollup-41-for-azure-site-recovery), [7.8](https://support.microsoft.com/help/4564347/), [7.9](https://support.microsoft.com/help/4578241/), [8.0](https://support.microsoft.com/help/4531426/update-rollup-42-for-azure-site-recovery), 8.1, [8.2](https://support.microsoft.com/help/4570609/), [8.3](https://support.microsoft.com/help/4597409/), [8.4](https://support.microsoft.com/topic/883a93a7-57df-4b26-a1c4-847efb34a9e8) (4.18.0-305.30.1.el8_4.x86_64 or later), [8.5](https://support.microsoft.com/topic/883a93a7-57df-4b26-a1c4-847efb34a9e8) (4.18.0-348.5.1.el8_5.x86_64 or later), [8.6](https://support.microsoft.com/topic/update-rollup-62-for-azure-site-recovery-e7aff36f-b6ad-4705-901c-f662c00c402b) (4.18.0-348.5.1.el8_5.x86_64 or later), 8.7, 8.8, 8.9, 8.10, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2 <br> RHEL `9.x` and `10.x` are supported for the [following kernel versions](#supported-kernel-versions-for-red-hat-enterprise-linux-for-azure-vms).
+Red Hat Enterprise Linux | 6.7, 6.8, 6.9, 6.10, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, [7.7](https://support.microsoft.com/help/4528026/update-rollup-41-for-azure-site-recovery), [7.8](https://support.microsoft.com/help/4564347/), [7.9](https://support.microsoft.com/help/4578241/), [8.0](https://support.microsoft.com/help/4531426/update-rollup-42-for-azure-site-recovery), 8.1, [8.2](https://support.microsoft.com/help/4570609/), [8.3](https://support.microsoft.com/help/4597409/), [8.4](https://support.microsoft.com/topic/883a93a7-57df-4b26-a1c4-847efb34a9e8) (4.18.0-305.30.1.el8_4.x86_64 or later), [8.5](https://support.microsoft.com/topic/883a93a7-57df-4b26-a1c4-847efb34a9e8) (4.18.0-348.5.1.el8_5.x86_64 or later), [8.6](https://support.microsoft.com/topic/update-rollup-62-for-azure-site-recovery-e7aff36f-b6ad-4705-901c-f662c00c402b) (4.18.0-348.5.1.el8_5.x86_64 or later), 8.7, 8.8, 8.9, 8.10, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 10.0, 10.1, 10.2, 10.3 <br> RHEL `9.x` and `10.x` are supported for the [following kernel versions](#supported-kernel-versions-for-red-hat-enterprise-linux-for-azure-vms).
 Ubuntu 14.04 LTS Server | Includes support for all 14.04.*x* versions. [Supported kernel versions](#supported-ubuntu-kernel-versions-for-azure-vms).
 Ubuntu 16.04 LTS Server | Includes support for all 16.04.*x* versions. [Supported kernel versions](#supported-ubuntu-kernel-versions-for-azure-vms).<br/><br/> Ubuntu servers using password-based authentication and sign-in, and the `cloud-init` package to configure cloud VMs, might have password-based sign-in disabled on failover (depending on the `cloud-init` configuration). To re-enable password-based sign-in on the VM, reset the password from the **Support** > **Troubleshooting** > **Settings** menu of the failed-over VM in the Azure portal.
 Ubuntu 18.04 LTS Server | Includes support for all 18.04.*x* versions. [Supported kernel versions](#supported-ubuntu-kernel-versions-for-azure-vms).<br/><br/> Ubuntu servers using password-based authentication and sign-in, and the `cloud-init` package to configure cloud VMs, might have password-based sign-in disabled on failover (depending on the `cloud-init` configuration). To re-enable password-based sign-in on the VM, reset the password from the **Support** > **Troubleshooting** > **Settings** menu of the failed-over VM in the Azure portal.
@@ -145,7 +145,7 @@ SUSE Linux Enterprise Server 15 | 15, SP1, SP2, SP3, SP4, SP5, SP6, SP7. [(Suppo
 SUSE Linux Enterprise Server 16 | [(Supported kernel versions.)](#supported-suse-linux-enterprise-server-16-kernel-versions-for-azure-vms)
 SUSE Linux Enterprise Server 11 | SP3.<br/><br/> Upgrade of replicating machines from SP3 to SP4 isn't supported. If a replicated machine was upgraded, disable replication and re-enable replication after the upgrade.
 SUSE Linux Enterprise Server 11 | SP4.
-Oracle Linux | 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, [7.7](https://support.microsoft.com/help/4531426/update-rollup-42-for-azure-site-recovery), [7.8](https://support.microsoft.com/help/4573888/), [7.9](https://support.microsoft.com/help/4597409), [8.0](https://support.microsoft.com/help/4573888/), [8.1](https://support.microsoft.com/help/4573888/), [8.2](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8), [8.3](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8) (running the Red Hat-compatible kernel or Unbreakable Enterprise Kernel (UEK) Release 3, 4, 5, and 6 (UEK3, UEK4, UEK5, UEK6), [8.4](https://support.microsoft.com/topic/update-rollup-59-for-azure-site-recovery-kb5008707-66a65377-862b-4a4c-9882-fd74bdc7a81e), 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2). <br/><br/>Unbreakable Enterprise Kernel Release 7 (UEK7) is supported from 8.7.<br/><br/>8.1 (running on all UEK kernels and the Red Hat kernel <= 3.10.0-1062.* is supported in [9.35](https://support.microsoft.com/help/4573888/). Support for the rest of the Red Hat kernels is available in [9.36](https://support.microsoft.com/help/4578241/).) <br/><br/> Oracle Linux 9.x and 10.x are supported for the [following kernel versions](#supported-red-hat-linux-kernel-versions-for-oracle-linux-on-azure-vms).
+Oracle Linux | 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, [7.7](https://support.microsoft.com/help/4531426/update-rollup-42-for-azure-site-recovery), [7.8](https://support.microsoft.com/help/4573888/), [7.9](https://support.microsoft.com/help/4597409), [8.0](https://support.microsoft.com/help/4573888/), [8.1](https://support.microsoft.com/help/4573888/), [8.2](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8), [8.3](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8) (running the Red Hat-compatible kernel or Unbreakable Enterprise Kernel (UEK) Release 3, 4, 5, and 6 (UEK3, UEK4, UEK5, UEK6), [8.4](https://support.microsoft.com/topic/update-rollup-59-for-azure-site-recovery-kb5008707-66a65377-862b-4a4c-9882-fd74bdc7a81e), 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 10.0, 10.1, 10.2, 10.3). <br/><br/>Unbreakable Enterprise Kernel Release 7 (UEK7) is supported from 8.7.<br/><br/>8.1 (running on all UEK kernels and the Red Hat kernel <= 3.10.0-1062.* is supported in [9.35](https://support.microsoft.com/help/4573888/). Support for the rest of the Red Hat kernels is available in [9.36](https://support.microsoft.com/help/4578241/).) <br/><br/> Oracle Linux 9.x and 10.x are supported for the [following kernel versions](#supported-red-hat-linux-kernel-versions-for-oracle-linux-on-azure-vms).
 Rocky Linux | [See supported versions](#supported-rocky-linux-kernel-versions-for-azure-vms).
 Alma Linux | [See supported versions](#supported-alma-linux-kernel-versions-for-azure-vms).
 
@@ -208,10 +208,12 @@ Enabling replication when you create a VM deployment workflow isn't supported fo
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
+RHEL 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 RHEL 10.0 <br> RHEL 10.1 <br> RHEL 10.2 | 9.68 | Same as before |
 RHEL 10.0 <br> RHEL 10.1 <br> RHEL 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later|
 RHEL 10.0 <br> RHEL 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
 |||
+RHEL 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 <br> RHEL 9.8 | 9.68 | Same as before |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 <br> RHEL 9.8 | 9.67 | 5.14.0-687.5.1 and later |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 | 9.66 | 5.14.0-611.5.1 and later |
@@ -238,6 +240,7 @@ Release | Mobility service version | Kernel version |
 16.04 LTS | 9.63| No new 16.04 LTS kernels supported in this release. |
 16.04 LTS | 9.62| No new 16.04 LTS kernels supported in this release. |
 |||
+18.04 LTS | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 18.04 LTS | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 18.04 LTS | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 18.04 LTS | 9.66| 4.15.0-1188-azure <br> 4.15.0-1189-azure <br> 4.15.0-1190-azure <br> 4.15.0-1191-azure <br> 4.15.0-1192-azure <br> 4.15.0-1193-azure <br> 4.15.0-1194-azure <br> 4.15.0-1196-azure <br> 4.15.0-237-generic <br> 4.15.0-238-generic <br> 4.15.0-239-generic <br> 4.15.0-240-generic <br> 4.15.0-241-generic <br> 4.15.0-242-generic <br> 4.15.0-243-generic <br> 4.15.0-245-generic <br> 4.15.0-246-generic <br> 5.4.0-1150-azure <br> 5.4.0-1151-azure <br> 5.4.0-1152-azure <br> 5.4.0-1153-azure <br> <br> 5.4.0-1154-azure <br> 5.4.0-215-generic <br> 5.4.0-216-generic <br> 5.4.0-218-generic <br> 5.4.0-219-generic <br> 5.4.0-220-generic <br> 5.4.0-221-generic <br> 5.4.0-222-generic <br> 5.4.0-223-generic <br> 5.4.0-225-generic |
@@ -246,6 +249,7 @@ Release | Mobility service version | Kernel version |
 18.04 LTS | 9.63 | 5.4.0-1135-azure <br> 5.4.0-192-generic <br> 4.15.0-1180-azure <br> 4.15.0-228-generic <br> 5.4.0-1136-azure <br> 5.4.0-193-generic <br> 5.4.0-1137-azure <br> 5.4.0-1138-azure <br> 5.4.0-195-generic <br> 5.4.0-196-generic <br> 4.15.0-1181-azure <br> 4.15.0-229-generic <br> 4.15.0-1182-azure  <br> 4.15.0-230-generic <br> 5.4.0-1139-azure <br> 5.4.0-198-generic | 
 18.04 LTS | 9.62| 4.15.0-226-generic <br>5.4.0-1131-azure <br>5.4.0-186-generic <br>5.4.0-187-generic <br> 4.15.0-1178-azure <br> 5.4.0-1132-azure <br> 5.4.0-1133-azure <br> 5.4.0-1134-azure <br> 5.4.0-190-generic <br> 5.4.0-189-generic  |
 |||
+20.04 LTS | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 20.04 LTS | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 20.04 LTS | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 20.04 LTS | 9.66| 5.15.0-1088-azure <br> 5.15.0-1089-azure <br> 5.15.0-1091-azure <br> 5.15.0-1094-azure <br> 5.15.0-1095-azure <br> 5.15.0-1096-azure <br> 5.15.0-1097-azure <br> 5.15.0-1098-azure <br> 5.15.0-1103-azure <br> 5.15.0-139-generic <br> 5.15.0-142-generic <br> 5.15.0-143-generic <br> 5.15.0-144-generic <br> 5.15.0-145-generic <br> 5.15.0-151-generic <br> 5.15.0-152-generic <br> 5.15.0-153-generic <br> 5.15.0-156-generic <br> 5.15.0-157-generic <br> 5.15.0-160-generic <br> 5.15.0-161-generic <br> 5.15.0-168-generic <br> 5.4.0-1150-azure <br> 5.4.0-1151-azure <br> 5.4.0-1152-azure <br> 5.4.0-1153-azure <br> 5.4.0-1154-azure <br> 5.4.0-215-generic <br> 5.4.0-216-generic <br> 5.4.0-218-generic <br> 5.4.0-219-generic <br> 5.4.0-220-generic <br> 5.4.0-221-generic <br> 5.4.0-222-generic <br> 5.4.0-223-generic <br> 5.4.0-225-generic |
@@ -254,6 +258,7 @@ Release | Mobility service version | Kernel version |
 20.04 LTS | 9.63| 5.15.0-1070-azure <br> 5.4.0-1135-azure <br> 5.4.0-192-generic <br> 5.15.0-1071-azure <br> 5.15.0-118-generic <br> 5.15.0-119-generic <br> 5.4.0-1136-azure <br> 5.4.0-193-generic <br> 5.15.0-1072-azure <br> 5.15.0-1073-azure <br> 5.15.0-121-generic <br> 5.15.0-122-generic <br> 5.4.0-1137-azure <br> 5.4.0-1138-azure <br> 5.4.0-195-generic <br> 5.4.0-196-generic |
 20.04 LTS | 9.62| 5.15.0-1065-azure <br>5.15.0-1067-azure <br>5.15.0-113-generic <br>5.4.0-1131-azure <br>5.4.0-1132-azure <br>5.4.0-186-generic <br> 5.4.0-187-generic <br> 5.15.0-1068-azure <br> 5.15.0-116-generic <br> 5.15.0-117-generic <br> 5.4.0-1133-azure <br> 5.4.0-1134-azure <br> 5.4.0-189-generic <br> 5.4.0-190-generic <br> 5.15.0-1074-azure <br> 5.15.0-124-generic <br> 5.4.0-1139-azure <br> 5.4.0-198-generic |
 |||
+22.04 LTS | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 22.04 LTS | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 22.04 LTS | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 22.04 LTS | 9.66| 5.15.0-1088-azure <br> 5.15.0-1089-azure <br> 5.15.0-1090-azure <br> 5.15.0-1091-azure <br> 5.15.0-1092-azure <br> 5.15.0-1094-azure <br> 5.15.0-1095-azure <br> 5.15.0-1096-azure <br> 5.15.0-1097-azure <br> 5.15.0-1098-azure <br> 5.15.0-1099-azure <br> 5.15.0-1101-azure <br> 5.15.0-1103-azure <br> 5.15.0-139-generic <br> 5.15.0-140-generic <br> 5.15.0-141-generic <br> 5.15.0-142-generic <br> 5.15.0-143-generic <br> 5.15.0-144-generic <br> 5.15.0-151-generic <br> 5.15.0-152-generic <br> 5.15.0-153-generic <br> 5.15.0-156-generic <br> 5.15.0-157-generic <br> 5.15.0-160-generic <br> 5.15.0-161-generic <br> 5.15.0-168-generic <br> 6.8.0-1028-azure <br> 6.8.0-1029-azure <br> 6.8.0-1030-azure <br> 6.8.0-1031-azure <br> 6.8.0-1034-azure <br> 6.8.0-1036-azure <br> 6.8.0-1040-azure <br> 6.8.0-1041-azure <br> 6.8.0-58-generic <br> 6.8.0-59-generic <br> 6.8.0-60-generic <br> 6.8.0-64-generic <br> 6.8.0-65-generic <br> 6.8.0-78-generic <br> 6.8.0-79-generic <br> 6.8.0-83-generic <br> 6.8.0-84-generic <br> 6.8.0-85-generic <br> 6.8.0-86-generic <br> 6.8.0-87-generic <br> 6.8.0-94-generic |
@@ -262,12 +267,14 @@ Release | Mobility service version | Kernel version |
 22.04 LTS | 9.63| 5.15.0-1070-azure <br> 5.15.0-118-generic <br> 5.15.0-1071-azure <br> 5.15.0-119-generic <br> 5.15.0-1072-azure <br> 5.15.0-1073-azure <br> 5.15.0-121-generic <br> 5.15.0-122-generic <br> 5.15.0-1074-azure <br> 5.15.0-124-generic |
 22.04 LTS | 9.62| 5.15.0-1066-azure <br> 5.15.0-1067-azure <br>5.15.0-112-generic <br>5.15.0-113-generic <br>6.5.0-1022-azure <br>6.5.0-1023-azure <br>6.5.0-41-generic <br> 5.15.0-1068-azure <br> 5.15.0-116-generic <br> 5.15.0-117-generic <br> 6.5.0-1024-azure <br> 6.5.0-1025-azure <br> 6.5.0-44-generic <br> 6.5.0-45-generic |
 |||
+24.04 LTS | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 24.04 LTS | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 24.04 LTS | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 24.04 LTS | 9.66| 6.14.0-1012-azure <br> 6.14.0-1013-azure <br> 6.14.0-1014-azure <br> 6.14.0-24-generic <br> 6.14.0-27-generic <br> 6.14.0-28-generic <br> 6.14.0-29-generic <br> 6.14.0-32-generic <br> 6.14.0-33-generic <br> 6.14.0-34-generic <br> 6.14.0-35-generic <br> 6.14.0-36-generic <br> 6.11.0-1008-azure <br> 6.11.0-1012-azure <br> 6.11.0-1013-azure <br> 6.11.0-1014-azure <br> 6.11.0-1015-azure <br> 6.11.0-1017-azure <br> 6.11.0-1018-azure <br> 6.11.0-17-generic <br> 6.11.0-19-generic <br> 6.11.0-21-generic <br> 6.11.0-24-generic <br> 6.11.0-25-generic <br> 6.11.0-26-generic <br> 6.11.0-28-generic <br> 6.11.0-29-generic <br> 6.8.0-1028-azure <br> 6.8.0-1029-azure <br> 6.8.0-1030-azure <br> 6.8.0-1031-azure <br> 6.8.0-1034-azure <br> 6.8.0-1038-azure <br> 6.8.0-1040-azure <br> 6.8.0-1041-azure <br> 6.8.0-1042-azure <br> 6.8.0-59-generic <br> 6.8.0-60-generic <br> 6.8.0-62-generic <br> 6.8.0-63-generic <br> 6.8.0-64-generic <br> 6.8.0-71-generic <br> 6.8.0-78-generic <br> 6.8.0-79-generic <br> 6.8.0-83-generic <br> 6.8.0-84-generic <br> 6.8.0-85-generic <br> 6.8.0-86-generic <br> 6.8.0-87-generic <br> 6.8.0-88-generic <br> 6.8.0-94-generic <br> 6.8.0-100-generic |
 24.04 LTS | 9.65| 6.8.0-1025-azure <br> 6.8.0-1026-azure <br> 6.8.0-1027-azure <br> 6.8.0-56-generic <br> 6.8.0-57-generic <br> 6.8.0-58-generic|
 24.04 LTS | 9.64| 6.8.0-1021-azure <br> 6.8.0-52-generic <br> 6.8.0-53-generic <br> 6.8.0-54-generic <br> 6.8.0-55-generic <br> 6.8.0-1007-azure <br> 6.8.0-1008-azure <br> 6.8.0-1009-azure <br> 6.8.0-1010-azure <br> 6.8.0-1012-azure <br> 6.8.0-1013-azure <br> 6.8.0-1014-azure <br> 6.8.0-1015-azure <br> 6.8.0-1016-azure <br> 6.8.0-1017-azure <br> 6.8.0-1018-azure <br> 6.8.0-1020-azure <br> 6.8.0-31-generic <br> 6.8.0-35-generic <br> 6.8.0-36-generic <br> 6.8.0-38-generic <br> 6.8.0-39-generic <br> 6.8.0-40-generic <br> 6.8.0-41-generic <br> 6.8.0-44-generic <br> 6.8.0-45-generic <br> 6.8.0-47-generic <br> 6.8.0-48-generic <br> 6.8.0-49-generic <br> 6.8.0-50-generic <br> 6.8.0-51-generic |
 |||
+26.04 LTS | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 26.04 LTS | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 26.04 LTS | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 
@@ -315,6 +322,7 @@ Debian 12 | 9.64 | 6.1.0-29-amd64 <br> 6.1.0-29-cloud-amd64 <br> 6.1.0-30-amd64 
 Debian 12 | 9.63 | 6.1.0-25-amd64 <br>6.1.0-25-cloud-amd64 <br>6.1.0-26-amd64 <br> 6.1.0-26-cloud-amd64 |
 Debian 12 | 9.62| 6.1.0-22-amd64 <br> 6.1.0-22-cloud-amd64 <br> 6.1.0-23-amd64 <br> 6.1.0-23-cloud-amd64 <br> 6.5.0-0.deb12.4-cloud-amd64 |
 |||
+Debian 13 | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 Debian 13 | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 Debian 13 | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 
@@ -322,6 +330,7 @@ Debian 13 | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecover
 
 Release | Mobility service version | Kernel version |
 --- | --- | --- |
+SUSE Linux Enterprise Server 12 (SP1, SP2, SP3, SP4, SP5) | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 12 (SP1, SP2, SP3, SP4, SP5) | 9.68 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 12 (SP1, SP2, SP3, SP4, SP5) | 9.67 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 12 (SP1, SP2, SP3, SP4, SP5) | 9.66 | New SUSE 12 kernels aren't supported in this release. |
@@ -335,6 +344,7 @@ SUSE Linux Enterprise Server 12 (SP1, SP2, SP3, SP4, SP5) | 9.62 | All [stock SU
 
 Release | Mobility service version | Kernel version |
 --- | --- | --- |
+SUSE Linux Enterprise Server 15 (SP1, SP2, SP3, SP4, SP5, SP6, SP7) | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 15 (SP1, SP2, SP3, SP4, SP5, SP6, SP7) | 9.68 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 15 (SP1, SP2, SP3, SP4, SP5, SP6, SP7) | 9.67 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 15 (SP1, SP2, SP3, SP4, SP5, SP6, SP7) | 9.66 | All [stock SUSE 15 SP1, SP2, SP3, SP4, SP5, SP6, SP7 kernels](https://www.suse.com/support/kb/doc/?id=000019587) are supported. </br></br> 6.4.0-150600.8.37-azure:6 <br> 6.4.0-150600.8.40-azure:6 <br> 6.4.0-150600.8.43-azure:6 <br> 6.4.0-150600.8.48-azure:6 <br> 6.4.0-150600.8.52-azure:6 <br> 6.4.0-150700.18-azure:7 <br> 6.4.0-150700.20.11-azure:7 <br> 6.4.0-150700.20.3-azure:7 <br> 6.4.0-150700.20.6-azure:7 <br> 6.4.0-150700.20.15-azure:7 <br> 6.4.0-150700.20.18-azure:7 <br> 6.4.0-150700.20.24-azure:7 |
@@ -347,6 +357,7 @@ SUSE Linux Enterprise Server 15 (SP1, SP2, SP3, SP4, SP5) | 9.62 | All [stock SU
 
 Release | Mobility service version | Kernel version |
 --- | --- | --- |
+SUSE Linux Enterprise Server 16 | 9.69| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 16 | 9.68| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 SUSE Linux Enterprise Server 16 | 9.67| [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 
@@ -354,6 +365,8 @@ SUSE Linux Enterprise Server 16 | 9.67| [Supported kernels](https://github.com/A
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
+Oracle Linux 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+Oracle Linux 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 Oracle Linux 10 <br> Oracle Linux 10.1 <br> Oracle Linux 10.2 | 9.68 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later <br> 6.12.0-211.7.1 or later |
 Oracle Linux 10 <br> Oracle Linux 10.1 | 9.67 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later |
 |||
@@ -369,6 +382,8 @@ Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
+Rocky Linux 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+Rocky Linux 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 <br> Rocky Linux 10.2 | 9.68 | Same as before |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 <br> Rocky Linux 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
@@ -386,6 +401,8 @@ Rocky Linux 9.0 <br> Rocky Linux 9.1 |9.62 | 5.14.0-70.97.1.el9_0.x86_64 <br> 5.
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
+Alma Linux 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+Alma Linux 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
 Alma Linux 10.0 <br> Alma Linux 10.1 <br> Alma Linux 10.2 | 9.68 | Same as before |
 Alma Linux 10.0 <br> Alma Linux 10.1 <br> Alma Linux 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later|
 Alma Linux 10.0 <br> Alma Linux 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
@@ -458,7 +475,10 @@ Standard HDD LRS (`Standard_LRS`) | `Standard_LRS` | `Standard_LRS` | Standard H
 Standard SSD LRS or ZRS (`StandardSSD_LRS`, `StandardSSD_ZRS`) | Matches the source redundancy | Matches the source redundancy | ZRS source disks are supported for regional disaster recovery, but not zone-to-zone disaster recovery.
 Premium SSD v1 LRS or ZRS (`Premium_LRS`, `Premium_ZRS`) | Matches the source redundancy | Matches the source redundancy | ZRS source disks are supported for regional disaster recovery, but not zone-to-zone disaster recovery.
 Premium SSD v2 LRS (`PremiumV2_LRS`) | `Premium_LRS` | `PremiumV2_LRS` | Generally available. Requires High Churn and must be selected when replication is enabled. Host caching isn't supported.
-Ultra Disk LRS (`UltraSSD_LRS`) | `Premium_LRS` | `UltraSSD_LRS` | Requires High Churn. Zone-to-zone disaster recovery and host caching aren't supported.
+Ultra Disk LRS (`UltraSSD_LRS`) | `Premium_LRS` | `UltraSSD_LRS` | Requires High Churn. Zone-to-zone disaster recovery is supported. Host caching isn't supported.
+
+> [!NOTE]
+> For a Premium SSD v2 or Ultra Disk source with a 4-KiB logical sector size, Site Recovery preserves a 6-MiB VHDX header on the Premium SSD v1 replica disk and aligns the replica capacity to a whole GiB. As a result, the replica disk is provisioned 1 GiB larger than the source disk.
 
 Component | Support | Details
 --- | --- | ---
@@ -467,7 +487,7 @@ OS disk maximum size | [4,095 GiB](/Azure/virtual-machines/managed-disks-overvie
 Temporary disk | Not supported. | The temporary disk is always excluded from replication.<br/><br/> Don't store any persistent data on the temporary disk. Learn more about [temporary disks](/Azure/virtual-machines/managed-disks-overview).
 Data disk minimum size | 1 GiB. | No additional restrictions.
 Data disk maximum number | Up to 64, with LUNs 0 through 63. | The selected source or target VM size can impose a lower limit.
-Data disk maximum size | 32,767 GiB (approximately 32 TiB). | This Site Recovery limit also applies to Premium SSD v2 and Ultra Disk, even when Azure Disk Storage supports a larger disk.
+Data disk maximum size | 32,767 GiB (approximately 32 TiB). | For a Premium SSD v2 or Ultra Disk source with a 4-KiB logical sector size, the maximum source disk size is 32,766 GiB. The Premium SSD v1 replica requires 1 GiB of additional aligned capacity and can't exceed its 32,767-GiB limit. For other supported disk configurations, the maximum source disk size is 32,767 GiB.
 Disk subscription limits | Up to 3,000 (1,200 if Trusted VMs) protected disks per subscription. | Ensure that the source or target subscription doesn't have more than 3,000 (1,200 if Trusted VMs) Site Recovery-protected disks (both data and OS).
 Standard SSD | Supported. |
 Managed disk redundancy | LRS and ZRS are supported. | ZRS is available only for Standard SSD and Premium SSD v1. Premium SSD v2 and Ultra Disk don't have a ZRS SKU.
@@ -502,7 +522,7 @@ Azure Storage firewalls for virtual networks | Supported. | If you want to restr
 General-purpose V2 storage accounts (hot and cool tiers) | Supported. | Transaction costs increase substantially compared to general-purpose V1 storage accounts.
 Managed shared disk | Supported with restrictions. | See the [shared disk support matrix](shared-disk-support-matrix.md). The same shared-disk set must be attached to every protected Windows Server Failover Cluster node, and every node must have a healthy Mobility service.
 Managed Premium SSD v2 | Supported. | Since block blob storage accounts aren't supported in China North and China East regions, Site Recovery for Premium SSD v2 disks isn't supported there. Converting a protected Premium SSD v1 disk requires disabling and re-enabling replication. Public network access is required during enable protection or resynchronization operations. It can be disabled after the operation has completed.
-Ultra Disks | Supported. | Zone-to-zone disaster recovery isn't supported. Since block blob storage accounts aren't supported in China North and China East regions, Site Recovery for Ultra Disks isn't supported there. Public network access is required during enable protection or resynchronization operations. It can be disabled after the operation has completed.
+Ultra Disks | Supported. | Zone-to-zone disaster recovery is supported. Since block blob storage accounts aren't supported in China North and China East regions, Site Recovery for Ultra Disks isn't supported there. Public network access is required during enable protection or resynchronization operations. It can be disabled after the operation has completed.
 Secure transfer option | Supported.
 Write Accelerator-enabled disks | Not supported during protection. | Disable Write Accelerator before enabling replication. After failover, re-enable it manually only on a supported M-series VM with Premium SSD v1 and a compatible caching setting.
 Tags | Supported. | User-generated tags replicate every 24 hours.
@@ -516,12 +536,19 @@ Storage Replica | Not supported.
 
 #### Linux distributions supported for NVMe
 
+Mobility service version [9.69](https://support.microsoft.com/en-us/servicing/azure/update/2026/12/update-rollup-85-for-azure-site-recovery) adds NVMe support for the versions noted in the following table.
+
 Linux distribution | Supported versions
 --- | ---
-Red Hat Enterprise Linux (RHEL) | 9.0 to 9.8
-Ubuntu | 22.04 LTS, 24.04 LTS, 26.04 LTS
+Debian | 12 (from Mobility service version 9.69)
+Red Hat Enterprise Linux (RHEL) | 7 and 8 (from Mobility service version 9.69); 9.0 to 9.8
+Ubuntu | 18.04 LTS and 20.04 LTS (from Mobility service version 9.69); 22.04 LTS, 24.04 LTS, 26.04 LTS
 SUSE Linux Enterprise Server (SLES) | 15 (SP4 to SP7)
-Oracle Linux | 9.0 to 9.8, 10.0 to 10.2
+Oracle Linux | 8 (from Mobility service version 9.69); 9.0 to 9.8, 10.0 to 10.2
+
+#### Linux distributions with additional premium churn support
+
+From Mobility service version [9.69](https://support.microsoft.com/en-us/servicing/azure/update/2026/12/update-rollup-85-for-azure-site-recovery), premium churn support also includes Debian 12, Oracle Linux 8, RHEL 7 and 8, SLES 12, and Ubuntu 18.04, 20.04, and 22.04. For churn limits and other requirements, see [Azure VM disaster recovery: High Churn support](concepts-azure-to-azure-high-churn-support.md).
 
 ## Limits and data change rates
 

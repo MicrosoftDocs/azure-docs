@@ -1,9 +1,9 @@
 ---
-author: PatAltimore
+author: diberry
 ms.service: azure-api-management
 ms.topic: include
 ms.date: 03/27/2025
-ms.author: patricka
+ms.author: diberry
 ---
 ## Go to your API Management instance
 

@@ -4,9 +4,9 @@ description: This article describes about automatic updates for mobility agent a
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 02/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 # Customer intent: "As an IT administrator managing mobility service updates, I want to automate mobility agent and appliance component updates, so that I can maintain system performance without needing to handle credentials for upgrades or disrupting ongoing replication."
 ---
 

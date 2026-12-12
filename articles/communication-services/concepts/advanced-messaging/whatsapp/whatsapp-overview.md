@@ -2,10 +2,10 @@
 title: Overview of Advanced Messaging for WhatsApp
 titleSuffix: An Azure Communication Services article
 description: Learn about Azure Communication Services Advanced Messaging for WhatsApp.
-author: darmour
+author: diberry
 manager: sundraman
 services: azure-communication-services
-ms.author: darmour
+ms.author: diberry
 ms.date: 02/12/2024
 ms.topic: overview
 ms.service: azure-communication-services

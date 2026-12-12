@@ -73,7 +73,7 @@ When you run the FHIR Server for Azure, you have direct access to the underlying
 
 ### In which regions is the FHIR service available?
 
-FHIR service is available in all regions that Azure Health Data Services is available. You can see supported regions on the [Products by Region](https://azure.microsoft.com/global-infrastructure/services/?products=azure-api-for-fhir) page.
+FHIR service is available in all regions that Azure Health Data Services is available. You can see supported regions on the [Regional availability of services and features](../services-features-regional-availability.md) page.
 
 ### Where can I see what is releasing into the FHIR service?
 

@@ -1,11 +1,11 @@
 ---
 title: Try Phone Calling - Azure Communication Services
 description: Confirm a phone number can connect without an app or other code.
-author: boris-bazilevskiy
+author: diberry
 manager: dacarte
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 4/24/2024
 ms.topic: feature-guide
 ms.service: azure-communication-services

@@ -3,14 +3,14 @@ title: Error code reference
 titleSuffix: Azure AD B2C
 description: A list of the error codes that can be returned by the Azure Active Directory B2C service.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
 ms.service: entra-id
 
 ms.topic: reference
 ms.date: 03/13/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.subservice: b2c
 
 

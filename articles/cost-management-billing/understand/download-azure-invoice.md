@@ -2,13 +2,13 @@
 title: View and download your Azure invoice
 description: Learn how to view and download your Azure invoice. You can download your invoice in the Azure portal or get it sent in an email.
 keywords: billing invoice,invoice download,azure invoice,azure usage
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 04/01/2026
-ms.author: jkinma
+ms.author: diberry
 ms.custom: sfi-image-nochange
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---

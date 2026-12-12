@@ -2,10 +2,10 @@
 title: Solutions and Training for Azure Active Directory B2C  
 description: This article gives you links to solution and training information that can help you understand and use Azure Active Directory B2C for end-to-end-business solutions.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
-ms.author: kengaderdus
+ms.author: diberry
 ms.date: 01/11/2024
 ms.topic: concept-article
 ms.service: entra-id

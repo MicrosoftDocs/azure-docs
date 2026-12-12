@@ -2,7 +2,7 @@
 title: Azure PowerShell Samples for Azure Notification Hubs | Microsoft Docs
 description: Azure PowerShell Samples - Scripts to help you create and manage notification hubs.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: jwargo
 
@@ -10,7 +10,7 @@ ms.service: azure-notification-hubs
 ms.custom: devx-track-azurepowershell
 ms.topic: article
 ms.date: 01/04/2019
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: jowargo
 ms.lastreviewed: 01/04/2019
 ---

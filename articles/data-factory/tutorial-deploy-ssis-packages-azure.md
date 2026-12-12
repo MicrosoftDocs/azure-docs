@@ -4,8 +4,8 @@ description: Learn how to provision the Azure-SSIS integration runtime in Azure 
 ms.subservice: integration-services
 ms.topic: tutorial
 ms.date: 02/13/2025
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ---
 
 # Provision the Azure-SSIS integration runtime in Azure Data Factory

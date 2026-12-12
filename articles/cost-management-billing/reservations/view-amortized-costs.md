@@ -2,13 +2,13 @@
 title: View amortized benefit costs
 titleSuffix: Microsoft Cost Management
 description: This article helps you understand what amortized reservation and saving plan benefit costs are and how to view them in cost analysis.
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: common
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # View amortized benefit costs

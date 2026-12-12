@@ -2,12 +2,12 @@
 title: Overview of Kubernetes cluster on Azure Stack Edge Pro GPU, Pro R, Mini R device
 description: Describes how Kubernetes is implemented on your Azure Stack Edge Pro GPU, Pro R, Mini R device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: concept-article
 ms.date: 04/01/2024
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Kubernetes on your Azure Stack Edge Pro GPU device

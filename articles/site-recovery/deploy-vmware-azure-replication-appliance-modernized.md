@@ -4,8 +4,8 @@ description: This article describes how to replicate appliance for VMware disast
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 09/21/2026
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 ms.custom:
   - sfi-image-nochange
   - sfi-ga-nochange

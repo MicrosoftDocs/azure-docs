@@ -162,6 +162,9 @@ Disable ingress for your container app by omitting the `ingress` configuration p
 You can expose extra TCP ports from your application. For more information, see the [ingress concept article](ingress-overview.md#additional-tcp-ports).
 
 > [!NOTE]
+> [Built-in authentication and authorization](authentication.md) (Easy Auth) only applies to the main HTTP ingress port and doesn't protect traffic on additional TCP ports. If traffic on additional ports requires authentication and authorization, handle it in your application.
+
+> [!NOTE]
 > To use this feature, you need the container apps CLI extension. Run `az extension add -n containerapp` to install the latest version of the container apps CLI extension.
 
 

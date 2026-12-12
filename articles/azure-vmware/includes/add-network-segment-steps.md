@@ -4,8 +4,8 @@ description: Steps to add an NSX network segment for Azure VMware Solution in NS
 ms.topic: include
 ms.service: azure-vmware
 ms.date: 6/12/2024
-author: suzizuber
-ms.author: v-szuber
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.custom:
   - engagement-fy23
   - sfi-image-nochange

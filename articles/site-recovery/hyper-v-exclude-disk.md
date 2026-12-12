@@ -1,10 +1,10 @@
 ---
 title: Exclude Hyper-V VM disks from disaster recovery to Azure with Azure Site Recovery
 description: How to exclude Hyper-V VM disks from replication to Azure with Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.date: 02/13/2026
 # Customer intent: As a cloud administrator, I want to exclude specific Hyper-V VM disks from replication to Azure, so that I can optimize bandwidth and resources while ensuring that only necessary data is protected during disaster recovery.

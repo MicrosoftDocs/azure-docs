@@ -1,6 +1,6 @@
 ---
 description: This article answers common questions and explains how to troubleshoot Cloud Shell issues.
-ms.date: 02/09/2026
+ms.date: 12/07/2026
 ms.topic: troubleshooting
 tags: azure-resource-manager
 ms.custom: has-azure-ad-ps-ref
@@ -97,6 +97,29 @@ location is the `Azure:` drive, are saved to your `$HOME` folder.
 No. Your user account in Cloud Shell is an unprivileged account. You can't use `sudo` or run any
 command that requires elevated permissions.
 
+### How can I access an Azure resource that restricts public network access via Cloud Shell?
+
+To access resources privately without enabling public access on them,
+[deploy Cloud Shell in a virtual network][02].
+
+Alternatively, if the resource supports source public IP network rules, allow the Cloud Shell egress IP
+addresses on its public endpoint. The following table lists Cloud Shell container egress IPs by Azure geography. Use the geography of your Cloud Shell session, not the region of the resource you want to access. To find the region of your current Cloud Shell machine, run `echo "$ACC_LOCATION"` in Bash or
+`$env:ACC_LOCATION` in PowerShell. Since the Cloud Shell region that serves your session might change based on your geography, your storage account's region, or available capacity, it's recommended to allowlist all the IPs in your nearest Azure geography. Use `/32` for each address if the service requires CIDR notation.
+
+| Geography | Regions that serve Cloud Shell containers | Outbound IPv4 addresses |
+| --- | --- | --- |
+| Asia Pacific | East Asia<br>Southeast Asia | `57.158.63.170`, `57.158.63.171`, `57.158.63.176`, `57.158.63.177`<br>`135.171.36.88`, `135.171.36.89`, `135.171.36.90`, `135.171.36.91` |
+| Australia | Australia East<br>Australia Southeast | `4.198.204.254`, `4.198.205.186`, `4.198.205.187`, `4.198.205.189`<br>`4.199.114.154`, `4.199.115.154`, `4.199.115.155`, `4.199.115.157` |
+| Europe | North Europe<br>West Europe | `134.149.91.186`<br>`134.149.155.206`, `134.149.156.73`, `134.149.156.74`, `134.149.156.75` |
+| France | France Central | `48.220.18.170`, `48.220.18.171`, `48.220.18.172` |
+| Germany | Germany West Central | `135.220.92.106`, `135.220.92.108`, `135.220.92.109` |
+| India | Central India<br>South India | `135.13.134.69`, `135.13.134.72`, `135.13.134.73`, `135.13.134.74`<br>`135.13.5.170`, `135.13.5.171`, `135.13.7.192`, `135.13.7.193` |
+| Sweden | Sweden Central | `135.116.40.62`, `135.116.40.63`, `135.116.41.120`, `135.225.147.226` |
+| United States | East US 2<br>South Central US<br>West Central US<br>West US 2 | `9.234.210.115`, `9.234.210.168`, `9.234.210.169`, `9.234.210.170`<br>`48.221.128.48`, `48.221.128.53`, `48.221.128.56`, `48.221.128.57`<br>`128.24.198.36`, `128.24.198.42`, `128.24.198.43`, `128.24.198.46`<br>`48.221.10.88`, `48.221.10.92`, `48.221.10.93`, `48.221.10.96`, `48.221.10.97` |
+| EUAP (United States) | Central US EUAP<br>East US 2 EUAP | `20.46.12.224`, `20.46.12.226`, `172.215.41.0`, `172.215.41.1`<br>`74.151.26.8`, `74.151.26.9`, `74.151.26.10` |
+
+These IPs can change. To view the egress IP of your Cloud Shell session, run `curl -4 -s https://api.ipify.org; echo` in Bash or `Invoke-RestMethod -Uri 'https://api.ipify.org'` in PowerShell.
+
 ## Troubleshoot errors
 
 ### Storage Dialog - Error: 403 RequestDisallowedByPolicy
@@ -128,6 +151,83 @@ command that requires elevated permissions.
   - `*.console.azure.com`
   - `*.servicebus.windows.net`
   - `*.servicebus.usgovcloudapi.net` for Azure Government Cloud
+
+### Failed to mount storage - Corrupted Cloud Shell disk image
+
+- **Details**: If Cloud Shell reports a failure to mount storage, the disk image that persists your
+  `$HOME` directory might be corrupted. Use this recovery procedure only if other troubleshooting
+  steps don't resolve the issue, including checking storage permissions, network access, and file
+  share capacity.
+- **Resolution**: Delete only your Cloud Shell disk image from the file share, reset your user
+  settings, then reconnect to Cloud Shell to create a new image.
+
+  > [!WARNING]
+  > Deleting the disk image removes all data persisted in your `$HOME` directory, including SSH
+  > keys, installed tools, and shell configuration. Files stored directly in the file share,
+  > accessible through `clouddrive`, aren't deleted.
+
+  1. End any active Cloud Shell sessions that use the file share.
+  1. In the [Azure portal][08], open the storage account that Cloud Shell uses.
+  1. Under **Data storage**, select **File shares**, then select the file share used by Cloud Shell.
+  1. Select **Browse**, then open the `.cloudconsole` directory.
+  1. Locate your Cloud Shell disk image, named `acc_<user>.img`. If the
+     directory contains multiple images, confirm which image belongs to you before proceeding.
+  1. Optional: Recover files from the image before deleting it.
+
+     <details>
+     <summary>Recover files from the Cloud Shell disk image</summary>
+
+     Any files in the `$HOME` directory but outside of `clouddrive` are lost when deleting
+     the `.img` file. To preserve them, follow these steps:
+
+     1. Download the `.img` file from the Azure portal to a Linux environment, such as a VM or WSL,
+        with `sudo` access.
+     1. Install `e2fsprogs`: use `sudo apt-get install e2fsprogs` on Ubuntu/Debian,
+        `sudo tdnf install e2fsprogs` on Azure Linux 3.0, or `sudo dnf install e2fsprogs`
+        on Azure Linux 4.0. Then set the image path and create a recovery directory:
+
+        ```bash
+        # Set the absolute path to your downloaded image.
+        # WSL example: /mnt/c/Users/<windows-user>/Downloads/acc_user.img
+        image='/absolute/path/to/acc_user.img'
+        recovery=$(mktemp -d "$HOME/cloudshell-recovery.XXXXXX")
+        ```
+
+     1. Repair the downloaded image. Review each prompt.
+        Alternatively, use `-y` to accept all repairs automatically.
+
+        ```bash
+        /usr/sbin/e2fsck -f "$image"
+        ```
+
+     1. Extract all recoverable files and assign them to your local user:
+
+        ```bash
+        mkdir "$recovery/files"
+        (
+            cd "$recovery/files" &&
+            sudo /usr/sbin/debugfs -R 'rdump / .' "$image"
+        )
+        sudo chown -R "$(id -u):$(id -g)" "$recovery/files"
+
+        printf 'Recovered files: %s/files\n' "$recovery"
+        ```
+
+     1. Use [Azure Storage Explorer](https://azure.microsoft.com/products/storage/storage-explorer/)
+        to create a folder in your Cloud Shell file share, for example `recovered-home`, and upload
+        the recovered files into it. In Cloud Shell, the files will be available under
+        `~/clouddrive/recovered-home` if you use that folder name.
+
+     </details>
+
+  1. Select only your `.img` file, select **Delete**, and confirm the deletion.
+  1. Open Cloud Shell. From the toolbar, select **Settings** > **Reset user settings**,
+     then select **Reset** to confirm.
+  1. Reconnect to Cloud Shell. When prompted to attach storage, select the same storage account
+     and file share. Cloud Shell creates a new disk image with a fresh `$HOME` directory.
+
+  For more information about how Cloud Shell mounts the file share, see [Persist files in Azure Cloud
+  Shell][09].
 
 ### Failed to request a terminal - Accessing Cloud Shell from a network that uses a private DNS resolver
 
@@ -293,3 +393,5 @@ Use the following steps to delete your user settings.
 [05]: https://code.visualstudio.com/docs/azure/vscodeforweb
 [06]: media/faq-troubleshooting/devtools-small.png
 [07]: media/faq-troubleshooting/devtools-large.png#lightbox
+[08]: https://portal.azure.com/
+[09]: persisting-shell-storage.md#how-cloud-shell-storage-works

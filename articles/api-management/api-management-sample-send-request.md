@@ -62,7 +62,7 @@ The `send-request` policy enables using an external service to perform complex p
 
 ### Authorizing reference tokens
 
-A major function of API Management is protecting backend resources. If the authorization server used by your API creates [JSON Web Tokens (JWTs)](../active-directory/develop/security-tokens.md#json-web-tokens-and-claims) as part of its OAuth2 flow, as [Microsoft Entra ID](../active-directory/hybrid/whatis-hybrid-identity.md) does, then you can use the `validate-jwt` policy or `validate-azure-ad-token` policy to verify the validity of the token. Some authorization servers create what are called [reference tokens](https://leastprivilege.com/2015/11/25/reference-tokens-and-introspection/) that can't be verified without making a callback to the authorization server.
+A major function of API Management is protecting backend resources. If the authorization server used by your API creates [JSON Web Tokens (JWTs)](../active-directory/develop/security-tokens.md#json-web-tokens-and-claims) as part of its OAuth2 flow, as [Microsoft Entra ID](../active-directory/hybrid/whatis-hybrid-identity.md) does, then you can use the `validate-jwt` policy or `validate-azure-ad-token` policy to verify the validity of the token. Some authorization servers create what are called [reference tokens](https://docs.duendesoftware.com/identityserver/tokens/reference/) that can't be verified without making a callback to the authorization server.
 
 ### Standardized introspection
 

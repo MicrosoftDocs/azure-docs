@@ -1,13 +1,13 @@
 ---
 title: Pay for Azure subscriptions by wire transfer
 description: Learn how to pay for Azure subscriptions by wire transfer.
-author: kennyday
+author: diberry
 ms.reviewer: souchak
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to
 ms.date: 08/26/2026
-ms.author: souchak
+ms.author: diberry
 ---
 
 # Pay for your Azure subscription by wire transfer

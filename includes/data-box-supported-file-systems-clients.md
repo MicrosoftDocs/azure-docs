@@ -1,9 +1,9 @@
 ---
-author: stevenmatthew
+author: diberry
 ms.service: azure-data-box
 ms.topic: include
 ms.date: 09/14/2021
-ms.author: shaas
+ms.author: diberry
 ---
 
 | **Protocol** | **Versions** | **Notes** |

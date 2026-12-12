@@ -1,8 +1,8 @@
 ---
 title: Azure Government DoD Overview | Microsoft Docs
 description: Features and guidance for using Azure Government DoD regions
-author: EliotSeattle
-ms.author: eliotgra
+author: diberry
+ms.author: diberry
 ms.service: azure-government
 ms.topic: article
 ms.custom: references_regions

@@ -1,12 +1,12 @@
 ---
 title: Configure Linux clients for Azure Files with AD DS
 description: Learn how to configure Linux clients to use Kerberos authentication for Azure Files with on-premises Active Directory Domain Services (AD DS).
-author: khdownie
+author: normesta
 ms.service: azure-file-storage
 ms.custom: linux-related-content
 ms.topic: how-to
 ms.date: 08/31/2026
-ms.author: kendownie
+ms.author: normesta
 # Customer intent: "As a Linux administrator, I want to configure Linux clients to use on-premises AD DS authentication for Azure file shares, so that users can access shares with their domain credentials."
 ---
 

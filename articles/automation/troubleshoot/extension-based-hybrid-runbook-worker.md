@@ -5,8 +5,8 @@ services: automation
 ms.date: 04/15/2026
 ms.topic: troubleshooting 
 ms.custom:
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Troubleshoot VM extension-based Hybrid Runbook Worker issues in Automation

@@ -138,12 +138,16 @@ items:
         href: ./afds/waf-front-door-exclusion-configure.md
       - name: Exception lists
         href: ./afds/front-door-exceptions.md
+      - name: Upgrade ruleset version
+        href: ./afds/upgrade-ruleset-version.md
       - name: Managed ruleset support policy
         href: ruleset-support-policy.md?pivots=front-door
     - name: HTTP DDoS protection
       href: ./afds/http-ddos-ruleset.md
     - name: Configure bot protection
       href: ./afds/waf-front-door-policy-configure-bot-protection.md
+    - name: AI bot ruleset (preview)
+      href: ./afds/ai-bot-ruleset.md
     - name: Custom rules
       items:
       - name: Custom rules overview
@@ -236,6 +240,8 @@ items:
       href: ./afds/waf-front-door-best-practices.md
     - name: Monitoring and logging
       href: ./afds/waf-front-door-monitor.md
+    - name: WAF insights dashboards
+      href: ./afds/insights.md
 - name: Reference
   items:
   - name: Azure PowerShell

@@ -1,12 +1,12 @@
 ---
 title: Azure custom roles - Azure RBAC
 description: Learn how to create Azure custom roles with Azure role-based access control (Azure RBAC) for fine-grained access management of Azure resources.
-author: rolyon
+author: diberry
 manager: pmwongera
 ms.service: role-based-access-control
 ms.topic: how-to
 ms.date: 10/23/2025
-ms.author: rolyon
+ms.author: diberry
 ---
 
 # Azure custom roles

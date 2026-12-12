@@ -1,11 +1,11 @@
 ---
 title: Transition guide for retired Azure Reserved VM Instances
 description: Learn how to transition from retired Azure Reserved VM Instances (RIs) to Azure savings plans for compute or newer VM series before and after July 1, 2026.
-author: onwokolo
-ms.author: onwokolo
+author: BenShy
+ms.author: benshy
 ms.service: cost-management-billing
 ms.topic: article
-ms.date: 05/01/2026
+ms.date: 12/07/2026
 ---
 
 # Transition guide for retired Azure Reserved VM Instances
