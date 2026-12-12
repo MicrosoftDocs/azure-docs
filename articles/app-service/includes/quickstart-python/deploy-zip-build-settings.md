@@ -34,4 +34,4 @@ az webapp config appsettings set `
 ---
 
 > [!NOTE]
-> The Azure CLI redacts app setting values, so the output shows `"value": null`. This output doesn't mean the setting failed to save. To verify the stored value, see [Configure app settings](/azure/app-service/configure-common#configure-app-settings).
+> The command output shows `"value": null` for every app setting because the Azure CLI doesn't return app setting values, to protect secrets. The setting is still saved. To verify it, see [Configure app settings](/azure/app-service/configure-common#configure-app-settings).
