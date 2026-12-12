@@ -12,7 +12,7 @@ ms.service: azure-app-service
 
 # Quickstart: Create an App Service app by using Bicep
 
-In this quickstart, you get started with [Azure App Service](overview.md) by deploying an app to the cloud by using a [Bicep](../azure-resource-manager/bicep/index.yml) file and the [Azure CLI](/cli/azure/get-started-with-azure-cli) in Azure Cloud Shell. Because you use a free App Service tier, you incur no costs to complete this quickstart.
+In this quickstart, you get started with [Azure App Service](overview.md) by deploying an app to the cloud by using a [Bicep](../azure-resource-manager/bicep/index.yml) file and the [Azure CLI](/cli/azure/get-started-with-azure-cli) in Azure Cloud Shell. This quickstart uses the paid **P0v3 (Premium v3)** App Service plan.
 
 Bicep is a domain-specific language (DSL) that uses declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.
 
@@ -32,7 +32,7 @@ This quickstart uses the following template. It deploys an App Service plan and 
 
 ```bicep
 param webAppName string = uniqueString(resourceGroup().id) // Generate a unique string for the web app name
-param sku string = 'F1' // Tier of the App Service plan
+param sku string = 'P0v3' // Tier of the App Service plan
 param linuxFxVersion string = 'node|24-lts' // Runtime stack of the web app
 param location string = resourceGroup().location // Location for all resources
 param repositoryUrl string = 'https://github.com/Azure-Samples/nodejs-docs-hello-world'
@@ -86,7 +86,7 @@ The template contains the following parameters that are predefined for your conv
 |------------|---------|------------------------------|-------------|
 | `webAppName` | string  | `webApp-<uniqueString>` | App name. For more information, see [String functions for ARM templates](../azure-resource-manager/templates/template-functions-string.md#uniquestring). |
 | `location`   | string  | `resourceGroup().location` | App region. For more information, see [Resource functions for ARM templates](../azure-resource-manager/templates/template-functions-resource.md#resourcegroup). |
-| `sku`        | string  | `F1`                         | Instance size.  |
+| `sku`        | string  | `P0v3`                         | Premium v3 instance size. |
 | `linuxFxVersion`   | string  | `NODE`&#124;`24-LTS`       | Programming language stack and version. |
 | `repositoryUrl`    | string  | `https://github.com/Azure-Samples/nodejs-docs-hello-world`    | External Git repo (optional). |
 | `branch`    | string  | `master`    | Default branch for the code sample. |
@@ -108,17 +108,20 @@ az group create --name myResourceGroup --location "southcentralus" &&
 az deployment group create --resource-group myResourceGroup --template-file <path-to-template>
 ```
 
+> [!NOTE]
+> P0v3 is the default paid tier. To use the Free tier for this Linux app instead, set the `sku` parameter to the string `F1` in the Bicep file, or append `--parameters sku=F1` to the `az deployment group create` command.
+
 To deploy a different language stack, update `linuxFxVersion` with appropriate values. The following table lists examples. To show the current version, run the following command in Cloud Shell: `az webapp config show --resource-group myResourceGroup --name <app-name> --query linuxFxVersion`.
 
 | Language | Example |
 |--------|---------|
-| .NET | `linuxFxVersion="DOTNETCORE|8.0"` |
-| PHP | `linuxFxVersion="PHP|8.2"` |
-| Node.js | `linuxFxVersion="NODE|20-lts"` |
-| Java | `linuxFxVersion="TOMCAT|9.0-jre8"` |
-| Python | `linuxFxVersion="PYTHON|3.11"` |
+| .NET | `linuxFxVersion="DOTNETCORE&#124;10.0"` |
+| PHP | `linuxFxVersion="PHP&#124;8.4"` |
+| Node.js | `linuxFxVersion="NODE&#124;24-lts"` |
+| Java | `linuxFxVersion="TOMCAT&#124;11.0-java21"` |
+| Python | `linuxFxVersion="PYTHON&#124;3.14"` |
 
-Use the `az webapp list-runtimes --os linux` command to review the current list of supported Linux runtime values. 
+Use `az webapp list-runtimes --os-type linux --support supported --output table` to review supported Linux runtimes and their end-of-life dates. The `linuxFxVersion` property uses a pipe (`|`) between the stack and version; the CLI runtime catalog's `config` field uses a colon (`:`).
 
 ---
 
@@ -128,10 +131,13 @@ Use the `az webapp list-runtimes --os linux` command to review the current list 
 
 This quickstart uses the following template. It deploys an App Service plan and an App Service app on Windows. It also deploys a sample .NET *Hello World* app from the [Azure Samples](https://github.com/Azure-Samples) repo.
 
+> [!NOTE]
+> Windows containers don't support the Free (`F1`) tier. Keep the default `P0v3` SKU or use another supported Windows container SKU.
+
 ```bicep
 param webAppName string = uniqueString(resourceGroup().id) // Generate a unique name for the web app
 param location string = resourceGroup().location // Location for all resources
-param sku string = 'P1V3' // Tier of the App Service plan
+param sku string = 'P0v3' // Tier of the App Service plan
 param dockerContainerImage string = 'mcr.microsoft.com/dotnet/framework/samples:aspnetapp' // Sample .NET app
 var appServicePlanName = toLower('ASP-${webAppName}') // Generate a unique name for the App Service plan
 
@@ -174,7 +180,7 @@ The template contains the following parameters that are predefined for your conv
 |------------|---------|------------------------------|-------------|
 | `webAppName` | string  | `webApp-<uniqueString>` | App name. For more information, see [String functions for ARM templates](../azure-resource-manager/templates/template-functions-string.md#uniquestring). |
 | `location`   | string  | `resourceGroup().location` | App region. For more information, see [Resource functions for ARM templates](../azure-resource-manager/templates/template-functions-resource.md#resourcegroup). |
-| `sku`        | string  | `P1V3`                         | Instance size |
+| `sku`        | string  | `P0v3`                         | Premium v3 instance size |
 | `appServicePlanName`        | string  | `toLower('ASP-${webAppName}')`              | App Service plan name |
 | `dockerContainerImage`    | string  | `mcr.microsoft.com/dotnet/framework/samples:aspnetapp`    | Container image sample |
 
