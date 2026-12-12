@@ -12,7 +12,7 @@ ms.service: azure-app-service
 
 # Quickstart: Create an App Service app by using Bicep
 
-In this quickstart, you get started with [Azure App Service](overview.md) by deploying an app to the cloud by using a [Bicep](../azure-resource-manager/bicep/index.yml) file and the [Azure CLI](/cli/azure/get-started-with-azure-cli) in Azure Cloud Shell. This quickstart uses the paid **P0v3 (Premium v3)** App Service plan.
+In this quickstart, you get started with [Azure App Service](overview.md) by deploying an app to the cloud by using a [Bicep](../azure-resource-manager/bicep/index.yml) file and the [Azure CLI](/cli/azure/get-started-with-azure-cli) in Azure Cloud Shell. This quickstart uses a paid Premium v3 App Service plan: **P0v3** for the Linux app and **P1v3** for the Windows container app.
 
 Bicep is a domain-specific language (DSL) that uses declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.
 
@@ -89,7 +89,7 @@ The template contains the following parameters that are predefined for your conv
 | `sku`        | string  | `P0v3`                         | Premium v3 instance size. |
 | `linuxFxVersion`   | string  | `NODE`&#124;`24-LTS`       | Programming language stack and version. |
 | `repositoryUrl`    | string  | `https://github.com/Azure-Samples/nodejs-docs-hello-world`    | External Git repo (optional). |
-| `branch`    | string  | `master`    | Default branch for the code sample. |
+| `branch`    | string  | `main`    | Default branch for the code sample. |
 
 ---
 
@@ -132,12 +132,12 @@ Use `az webapp list-runtimes --os-type linux --support supported --output table`
 This quickstart uses the following template. It deploys an App Service plan and an App Service app on Windows. It also deploys a sample .NET *Hello World* app from the [Azure Samples](https://github.com/Azure-Samples) repo.
 
 > [!NOTE]
-> Windows containers don't support the Free (`F1`) tier. Keep the default `P0v3` SKU or use another supported Windows container SKU.
+> Windows containers don't support the Free (`F1`) or P0v3 tiers. This template uses `P1v3`, the smallest Premium v3 size that supports Windows containers.
 
 ```bicep
 param webAppName string = uniqueString(resourceGroup().id) // Generate a unique name for the web app
 param location string = resourceGroup().location // Location for all resources
-param sku string = 'P0v3' // Tier of the App Service plan
+param sku string = 'P1V3' // Tier of the App Service plan
 param dockerContainerImage string = 'mcr.microsoft.com/dotnet/framework/samples:aspnetapp' // Sample .NET app
 var appServicePlanName = toLower('ASP-${webAppName}') // Generate a unique name for the App Service plan
 
@@ -180,7 +180,7 @@ The template contains the following parameters that are predefined for your conv
 |------------|---------|------------------------------|-------------|
 | `webAppName` | string  | `webApp-<uniqueString>` | App name. For more information, see [String functions for ARM templates](../azure-resource-manager/templates/template-functions-string.md#uniquestring). |
 | `location`   | string  | `resourceGroup().location` | App region. For more information, see [Resource functions for ARM templates](../azure-resource-manager/templates/template-functions-resource.md#resourcegroup). |
-| `sku`        | string  | `P0v3`                         | Premium v3 instance size |
+| `sku`        | string  | `P1V3`                         | Premium v3 instance size |
 | `appServicePlanName`        | string  | `toLower('ASP-${webAppName}')`              | App Service plan name |
 | `dockerContainerImage`    | string  | `mcr.microsoft.com/dotnet/framework/samples:aspnetapp`    | Container image sample |
 
