@@ -115,11 +115,11 @@ To deploy a different language stack, update `linuxFxVersion` with appropriate v
 
 | Language | Example |
 |--------|---------|
-| .NET | `linuxFxVersion="DOTNETCORE&#124;10.0"` |
-| PHP | `linuxFxVersion="PHP&#124;8.4"` |
-| Node.js | `linuxFxVersion="NODE&#124;24-lts"` |
-| Java | `linuxFxVersion="TOMCAT&#124;11.0-java21"` |
-| Python | `linuxFxVersion="PYTHON&#124;3.14"` |
+| .NET | `linuxFxVersion="DOTNETCORE\|10.0"` |
+| PHP | `linuxFxVersion="PHP\|8.4"` |
+| Node.js | `linuxFxVersion="NODE\|24-lts"` |
+| Java | `linuxFxVersion="TOMCAT\|11.0-java21"` |
+| Python | `linuxFxVersion="PYTHON\|3.14"` |
 
 Use `az webapp list-runtimes --os-type linux --support supported --output table` to review supported Linux runtimes and their end-of-life dates. The `linuxFxVersion` property uses a pipe (`|`) between the stack and version; the CLI runtime catalog's `config` field uses a colon (`:`).
 
