@@ -28,7 +28,7 @@ If Maven isn't your preferred development tool, check out similar articles for J
   1. Sign in to Azure if necessary, and make sure you're in the **Bash** environment of Cloud Shell.
   1. Select **Copy** in a code block, paste the code into Cloud Shell, and run it.
 
-  If you use the Azure CLI from a local terminal, use the [Azure CLI install page](/cli/azure/install-azure-cli) to check that you have the latest stable version and update it if needed; otherwise, continue using Cloud Shell for the deployment steps.
+  If you use the Azure CLI locally instead, run `az upgrade` to update to the latest version.
 
 ## Get the sample app
 
