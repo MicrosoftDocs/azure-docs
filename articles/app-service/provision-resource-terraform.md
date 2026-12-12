@@ -119,7 +119,7 @@ The template defines the following four Azure resources. For further details and
 # [Windows Container](#tab/windows-container)
 
 > [!NOTE]
-> Windows containers don't support the Free (`F1`) tier. Keep the default `P0v3` SKU or use another supported Windows container SKU.
+> Windows containers don't support the Free (`F1`) tier. This template uses the paid **P1v3 (Premium v3)** SKU.
 
 ```hcl
 # Configure the Azure provider
@@ -154,7 +154,7 @@ resource "azurerm_service_plan" "windows_appserviceplan" {
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   os_type             = "WindowsContainer"
-  sku_name            = "P0v3"
+  sku_name            = "P1v3"
 }
 
 # Create the Windows Web App with a container
