@@ -75,7 +75,13 @@ Then change your working directory to the project folder by running `cd my-webap
 
 The App Service deployment process uses your Azure credentials from Cloud Shell automatically. The Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
 
-To discover locations for your Azure account or subscription, run [`az account list-locations --output table`](/cli/azure/account#az-account-list-locations).
+To list the regions that support the Linux P1v2 App Service plan that this quickstart uses, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations). If you choose a different pricing tier, replace `P1V2` with that SKU.
+
+```azurecli
+az appservice list-locations --sku P1V2 --linux-workers-enabled --output table
+```
+
+A supported region doesn't guarantee a successful deployment. Subscription quota, Azure Policy, or regional capacity can still block it.
 
 Run the following Maven command to configure the deployment by setting the App Service operating system and Java version.
 
