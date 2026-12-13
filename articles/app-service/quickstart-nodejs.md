@@ -197,6 +197,7 @@ az webapp config appsettings set --name <app-name> --resource-group myResourceGr
 az group create --name myResourceGroup --location eastus
 az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux false
 az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "NODE:26"
+az webapp config set --name <app-name> --resource-group myResourceGroup --use-32bit-worker-process false
 az webapp config appsettings set --name <app-name> --resource-group myResourceGroup --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
 
@@ -206,6 +207,7 @@ az webapp config appsettings set --name <app-name> --resource-group myResourceGr
 - Replace `<app-name>` with a name that's unique across all of Azure (valid characters are `a-z`, `0-9`, and `-`).
 - The `--sku P0v3` argument selects the paid Premium v3 pricing tier. To use the Free tier instead, replace `--sku P0v3` with `--sku F1`. Replace `eastus` with your preferred region. To list regions that support your plan's SKU, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations) with `--sku P0v3` (or `--sku F1`). For Linux plans, also add `--linux-workers-enabled`.
 - `--is-linux` selects a Linux plan. Use `--is-linux false` for a Windows plan, as shown in the Windows tab.
+- On Windows, `--use-32bit-worker-process false` runs the app in a 64-bit worker process. Node.js 24 and later are available only as 64-bit builds on Windows.
 
 Create a ZIP archive of the files in *myExpressApp*, not the enclosing directory. On Linux or macOS, run `zip -r ../app.zip . -x '*/node_modules/*' '*/.git/*' '*/.env*'` from *myExpressApp*. On Windows, run `Compress-Archive -Path (Get-ChildItem -Force -Name | Where-Object { $_ -notin @('node_modules', '.git') -and $_ -notlike '.env*' }) -DestinationPath ..\app.zip` in PowerShell from *myExpressApp*. Then deploy the archive:
 
