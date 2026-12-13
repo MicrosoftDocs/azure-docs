@@ -132,7 +132,7 @@ Before you continue, ensure that you have all the prerequisites installed and co
 1. Right-click **App Services** and select **Create new Web App**. A Linux container is used by default. 
 1. Type a globally unique name for your web app and select **Enter**. The name must be unique across all of Azure and use only alphanumeric characters (`A-Z`, `a-z`, and `0-9`) and hyphens (`-`).
 1. In **Select a runtime stack**, select the Node.js version you want. **Node 24 LTS** is recommended.
-1. In **Select a pricing tier**, select **Premium v3 (P0v3)** and wait for the resources to be created in Azure. To use the Free tier instead, select **Free (F1)**.
+1. In **Select a pricing tier**, select **Premium v3 (P0v3)** and wait for Azure to create the resources. To use the Free tier instead, select **Free (F1)**.
 1. In the popup **Always deploy the workspace "myExpressApp" to \<app-name>"**, select **Yes**. Doing so ensures that, as long as you're in the same workspace, Visual Studio Code deploys to the same App Service app each time.
 
     While Visual Studio Code creates the Azure resources and deploys the code, it shows [progress notifications](https://code.visualstudio.com/api/references/extension-guidelines#notifications).
