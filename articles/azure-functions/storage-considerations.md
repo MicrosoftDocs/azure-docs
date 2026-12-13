@@ -269,8 +269,6 @@ _This functionality is available only when running on Linux._
 
 You can mount Azure Files shares to your Linux function apps, which you can use to access existing files, machine learning models, or large binaries in your functions. For conceptual guidance on choosing between storage mounts, bindings, and external databases, see [Choose a file access strategy for Azure Functions](./concept-file-access-options.md).
 
-Flex Consumption supports Server Message Block (SMB) and Network File System (NFS) Azure Files mounts.
-
 Use the following command to mount an existing share to your Linux function app.
 
 # [Azure CLI](#tab/azure-cli)

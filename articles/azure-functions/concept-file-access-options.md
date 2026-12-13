@@ -180,7 +180,7 @@ def analyze_data(item: str) -> dict:
 
 **Security considerations:**
 
-- **Storage account key (SMB)**: SMB Azure Files storage mounts on Flex Consumption authenticate by using a storage account access key configured in the function app's mount settings. Managed identity with `Storage File Data SMB Share Contributor` RBAC isn't supported for SMB mounts on Azure Functions. Keep the access key secure and rotate it periodically.
+- **Storage account key (SMB)**: SMB Azure Files storage mounts authenticate by using a storage account access key configured in the function app's mount settings. Managed identity with `Storage File Data SMB Share Contributor` RBAC isn't supported for SMB mounts on Azure Functions. Keep the access key secure and rotate it periodically.
 - **Read-only option**: If your workload doesn't need to write, restrict the mount to read-only.
 - **Quotas**: Set Azure Files share quotas to prevent runaway costs if instances write large files.
 
@@ -341,7 +341,7 @@ These limits vary by supported hosting plan:
 | Limit | Flex Consumption | Elastic Premium | Dedicated (App Service) |
 | --- | --- | --- | --- |
 | Mount points per app | 5 | 5 | 5 |
-| Protocols | SMB, NFS | SMB, NFS, Azure Blobs (read-only) | SMB, NFS, Azure Blobs (read-only) |
+| Protocols | SMB, NFS, Azure Blobs (read-only) | SMB, NFS, Azure Blobs (read-only) | SMB, NFS, Azure Blobs (read-only) |
 
 To prevent runaway storage costs, set a quota on your Azure Files share:
 

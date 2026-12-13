@@ -161,7 +161,7 @@ Flex Consumption lets you mount Azure Files shares as local directories in your 
 + **Share reference data across instances**: All instances read ML models, lookup tables, or corpus data from the same share without per-request downloads.
 + **Share files between apps**: A producer app writes and a consumer app reads from the same mount.
 
-Server Message Block (SMB) and Network File System (NFS) shares are supported. SMB mounts authenticate by using a storage account access key. For more information, see [Choose a file access strategy](./concept-file-access-options.md).
+Server Message Block (SMB) and Network File System (NFS) Azure Files shares are supported, as are read-only Azure Blobs containers. SMB mounts authenticate by using a storage account access key. For more information, see [Choose a file access strategy](./concept-file-access-options.md).
 
 To learn how to configure storage mounts, see [Mount file shares](./storage-considerations.md#mount-file-shares).
 
