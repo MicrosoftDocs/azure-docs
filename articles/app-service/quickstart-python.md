@@ -30,6 +30,9 @@ To complete this quickstart, you need:
 > [!NOTE]
 > This article contains current instructions on deploying a Python web app using Azure App Service. Python on Windows is no longer supported.
 
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
+
 ## Skip to the end
 
 You can quickly deploy the sample app in this tutorial using Azure Developer CLI and see it running in Azure. Just run the following commands in the [Azure Cloud Shell](https://shell.azure.com)want, and follow the prompt:

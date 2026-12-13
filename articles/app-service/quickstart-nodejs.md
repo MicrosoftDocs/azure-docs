@@ -184,6 +184,9 @@ In the terminal, ensure you're in the *myExpressApp* directory. Replace `<app-na
 
 # [Deploy to Linux](#tab/linux)
 
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
+
 ```azurecli
 az group create --name myResourceGroup --location eastus
 az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux

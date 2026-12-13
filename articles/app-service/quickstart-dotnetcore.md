@@ -75,6 +75,9 @@ Alternatively, you can deploy an ASP.NET web app as part of a [Windows or Linux 
 
 [!INCLUDE [prerequisites-azure-cli](includes/quickstart-dotnetcore/prerequisites-azure-cli.md)]
 
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app to App Service on Linux, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
+
 :::zone-end
 
 <!-- markdownlint-disable MD044 -->
