@@ -30,7 +30,7 @@ For background on Azure RBAC concepts, see [Azure role-based access control docu
 
 ## Microsoft Discovery first-party service principals
 
-Microsoft Discovery uses two Microsoft-owned first-party applications, not your user-assigned managed identity or a human persona, to provision and operate Discovery resources. Each application is represented by a service principal, visible as an Enterprise Application in your Microsoft Entra tenant.
+Microsoft Discovery uses two Microsoft-owned first-party applications, not your user-assigned managed identity or a human persona, to provision and operate Discovery resources. You can see each application represented by a service principal as an Enterprise Application in your Microsoft Entra tenant.
 
 | Service principal | Application (client) ID | Purpose |
 | --- | --- | --- |
@@ -49,14 +49,14 @@ A [managed resource group](concept-security-overview.md#deployment-and-trust-bou
 | Workspace | Azure AI User, Cognitive Services OpenAI User, Storage Blob Data Contributor | Azure AI User, Cognitive Services OpenAI User, Storage Blob Data Contributor, Storage Queue Data Contributor, Log Analytics Reader, Contributor |
 | Bookshelf | Azure AI Owner, Search Index Data Contributor | Azure AI Owner, Search Index Data Contributor, Log Analytics Data Reader, Storage Blob Data Contributor, Storage Queue Data Contributor |
 
-These assignments are made at the MRG scope, so they apply to the applicable resources inside that group. Don't modify or remove these service-managed role assignments; see [What the service manages automatically](concept-managed-identities.md#what-the-service-manages-automatically).
+These assignments are made at the MRG scope, so they apply to the applicable resources inside that group. Don't modify or remove these service-managed role assignments. See [What the service manages automatically](concept-managed-identities.md#what-the-service-manages-automatically).
 
 ### Permissions on customer-owned resources
 
 MRG role assignments don't extend to resources you own outside the MRG, such as an existing virtual network, subnet, or user-assigned managed identity. For supercomputer networking, Discovery separately creates **Network Contributor** role assignments for:
 
 - The **Discovery control-plane service App** on the configured main subnet.
-- The **AKS cluster managed identity** on the main subnet, and on the management subnet when one is supplied.
+- The **AKS cluster managed identity** on the main subnet, and on the management subnet when you supply one.
 
 The AKS cluster managed identity is distinct from the two Discovery first-party service principals in the preceding table. It's the [supercomputer cluster identity](concept-managed-identities.md#supercomputer) backed by your user-assigned managed identity. For the subscription-level roles the control-plane service principal also needs for network hardening, see [Required role assignments](concept-network-security.md#required-role-assignments).
 
