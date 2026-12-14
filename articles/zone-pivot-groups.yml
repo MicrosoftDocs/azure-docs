@@ -602,6 +602,8 @@ groups:
     title: Azure PowerShell
   - id: development-environment-azure-portal
     title: Azure portal
+  - id: development-environment-azure-portal-preview
+    title: Azure portal (preview)
 - id: app-service-platform-windows-linux
   title: App Service platform
   prompt: Choose a hosting platform

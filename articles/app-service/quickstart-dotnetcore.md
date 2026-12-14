@@ -107,14 +107,14 @@ If you already installed Visual Studio 2026:
 
 :::zone-end
 
-:::zone target="docs" pivot="development-environment-azure-portal"
+:::zone target="docs" pivot="development-environment-azure-portal,development-environment-azure-portal-preview"
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A GitHub account [Create an account for free](https://github.com/).
 
 :::zone-end
 
-:::zone target="docs" pivot="development-environment-vs, development-environment-azure-portal, development-environment-ps, development-environment-vscode, development-environment-cli"
+:::zone target="docs" pivot="development-environment-vs, development-environment-azure-portal, development-environment-azure-portal-preview, development-environment-ps, development-environment-vscode, development-environment-cli"
 
 ## Skip to the end
 
@@ -204,7 +204,7 @@ azd down
 
 :::zone-end
 
-:::zone target="docs" pivot="development-environment-azure-portal"
+:::zone target="docs" pivot="development-environment-azure-portal,development-environment-azure-portal-preview"
 
 In this step, you fork a demo project to deploy.
 
@@ -518,6 +518,97 @@ Follow these steps to create your App Service resources and publish your project
 
 :::zone-end
 
+:::zone target="docs" pivot="development-environment-azure-portal-preview"
+
+1. In the [Azure portal](https://portal.azure.com), type **app services** in the search. Under **Services**, select **App Services**.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/portal-search.png" alt-text="Screenshot of portal search in the Azure portal." lightbox="./media/quickstart-dotnetcore/portal-search.png":::
+
+1. In the **App Services** page, select **Create** > **Web App**. Make sure the **Try the preview experience** toggle in the upper right is enabled.
+
+1. In the **Get Started** step, select **From Code**, and under **Deployment source**, select **GitHub Actions**.
+
+1. Under **GitHub Actions Configuration**, sign in to your GitHub account, and configure the following options:
+
+   ### [.NET 10](#tab/net10)
+
+   - For **Organization**, select the organization where you forked the demo project.
+   - For **Repository**, select the *dotnetcore-docs-hello-world* project.
+   - For **Branch**, select *main*.
+
+   ### [.NET Framework 4.8](#tab/netframework48)
+
+   - For **Organization**, select the organization where you forked the demo project.
+   - For **Repository**, select the *app-service-web-dotnet-get-started* project.
+   - For **Branch**, select *main*.
+   -----
+
+   Keep **Authentication** set to **Managed identity with OpenID Connect (recommended)** and **Deployment identity** set to **Create a new user-assigned identity**, then select **Next**.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/lumen-create-get-started.png" lightbox="./media/quickstart-dotnetcore/lumen-create-get-started.png" alt-text="Screenshot of the Create Web App Get Started step in the Azure portal preview experience, showing GitHub Actions configuration with OpenID Connect managed identity.":::
+
+   > [!NOTE]
+   > By default, resource creation [disables basic authentication](configure-basic-auth-disable.md) and configures GitHub Actions deployment by using a [user-assigned identity](deploy-continuous-deployment.md#what-does-the-user-assigned-identity-option-do-for-github-actions). If you get a permissions error during resource creation, your Azure account might not have [enough permissions](deploy-continuous-deployment.md#why-do-i-see-the-error-you-do-not-have-sufficient-permissions-on-this-app-to-assign-role-based-access-to-a-managed-identity-and-configure-federated-credentials). You can [configure GitHub Actions deployment later](deploy-continuous-deployment.md) with an identity generated for you by an Azure administrator, or you can select **Publish profile (basic authentication)** instead.
+
+1. In the **Basics** step:
+
+   - Under **App Details**, enter a unique **App name** (or keep the generated name) and select a **Region** to serve your app from.
+   - Under **Project Details**, select your **Subscription**. Under **Resource group**, keep the generated new resource group or select **Create new** and enter *myResourceGroup*.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/lumen-create-basics.png" lightbox="./media/quickstart-dotnetcore/lumen-create-basics.png" alt-text="Screenshot of the Create Web App Basics step in the Azure portal preview experience, showing App Details and Project Details with a unique default hostname.":::
+
+   > [!NOTE]
+   > New App Service resources created in the Azure portal use a secure unique default hostname in the format `<AppName>-<Hash>.<Region>.azurewebsites.net`. This hostname is generated automatically to help prevent subdomain takeover. To learn more, see [Prevent subdomain takeovers in Azure App Service](reference-dangling-subdomain-prevention.md).
+
+   Select **Next**.
+
+1. In the **Platform** step:
+
+   ### [.NET 10](#tab/net10)
+
+   - Under **Operating System**, select **Linux** or **Windows**.
+   - Under **How do you want to publish your app?**, select **Code**.
+   - Under **Runtime Configuration**, set **Runtime stack** to *.NET* and **Runtime version** to *.NET 10 (LTS)*.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/lumen-create-platform-net-10.png" lightbox="./media/quickstart-dotnetcore/lumen-create-platform-net-10.png" alt-text="Screenshot of the Create Web App Platform step in the Azure portal preview experience configured for Linux, Code, and .NET 10 (LTS).":::
+
+   ### [.NET Framework 4.8](#tab/netframework48)
+
+   - Under **Operating System**, select **Windows**.
+   - Under **How do you want to publish your app?**, select **Code**.
+   - Under **Runtime Configuration**, set **Runtime stack** to *.NET* and **Runtime version** to *ASP.NET V4.8*.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/lumen-create-platform-net-48.png" lightbox="./media/quickstart-dotnetcore/lumen-create-platform-net-48.png" alt-text="Screenshot of the Create Web App Platform step in the Azure portal preview experience configured for Windows, Code, and ASP.NET V4.8.":::
+   -----
+
+   Select **Next**.
+
+1. In the **Plan** step:
+
+   - Under **App service plan**, keep the generated new plan or select **Create new** and enter *myAppServicePlan*.
+   - Under **Pricing tier**, select **Free F1**.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/lumen-create-plan.png" lightbox="./media/quickstart-dotnetcore/lumen-create-plan.png" alt-text="Screenshot of the Create Web App Plan step in the Azure portal preview experience with the Free F1 pricing tier selected.":::
+
+   Select **Review & create** at the bottom right (or select **Next** to optionally configure **Monitoring** first).
+
+1. In the **Review & Create** step, wait for Azure Resource Manager validation to succeed, review the **Summary** and **Deployment details**, and select **Review and create** (or **Create**) to start the deployment.
+
+   :::image type="content" source="./media/quickstart-dotnetcore/lumen-create-review.png" lightbox="./media/quickstart-dotnetcore/lumen-create-review.png" alt-text="Screenshot of the Create Web App Review & Create step in the Azure portal preview experience showing successful validation and deployment details.":::
+
+1. After deployment completes, go to your new web app resource. On the **Overview** page, select **View app** in the top toolbar (or select the default domain link in the **Runtime** card). If you see a default placeholder page, GitHub Actions deployment is still running. Wait a couple of minutes and refresh the page.
+
+   ### [.NET 10](#tab/net10)
+
+   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true" alt-text="Screenshot of the deployed .NET 10.0 sample app.":::
+
+   ### [.NET Framework 4.8](#tab/netframework48)
+
+   :::image type="content" source="media/quickstart-dotnet/browse-dotnet-48.png" lightbox="media/quickstart-dotnet/browse-dotnet-48.png" border="true" alt-text="Screenshot of the deployed .NET Framework 4.8 sample app.":::
+   -----
+
+:::zone-end
+
 ## Update the app and redeploy
 
 Make a change to the default page and redeploy to see the changes.
@@ -707,7 +798,7 @@ Make a change to the default page and redeploy to see the changes.
 
 :::zone-end
 
-:::zone target="docs" pivot="development-environment-azure-portal"
+:::zone target="docs" pivot="development-environment-azure-portal,development-environment-azure-portal-preview"
 
 1. Browse to your GitHub fork of the sample code.
 
@@ -801,9 +892,21 @@ On the **App Services** page, select the name of your web app.
 
 :::image type="content" source="./media/quickstart-dotnetcore/select-app-service.png" alt-text="Screenshot of the Azure portal - App Services page with an example web app selected.":::
 
+:::zone target="docs" pivot="development-environment-vs,development-environment-vscode,development-environment-cli,development-environment-ps,development-environment-azure-portal"
+
 The **Overview** page for your web app contains options for basic management like browse, stop, start, restart, and delete. The left menu provides further pages for configuring your app.
 
 :::image type="content" source="media/quickstart-dotnetcore/web-app-overview-page.png" alt-text="Screenshot of the Azure portal - App Service overview page." lightbox="media/quickstart-dotnetcore/web-app-overview-page.png":::
+
+:::zone-end
+
+:::zone target="docs" pivot="development-environment-azure-portal-preview"
+
+The **Overview** page for your web app provides top toolbar actions to view, stop, restart, swap, clone, or delete your app, along with summary cards for **Essentials**, **Content**, **Runtime**, and **Hosting (Scale)**. The grouped left menu provides further pages for developing, scaling, and monitoring your app.
+
+:::image type="content" source="media/quickstart-dotnetcore/lumen-web-app-overview.png" alt-text="Screenshot of the Azure portal preview experience - App Service overview page." lightbox="media/quickstart-dotnetcore/lumen-web-app-overview.png":::
+
+:::zone-end
 
 <!--
 ## Clean up resources - H2 added from the next three includes
@@ -833,7 +936,7 @@ az group delete --name myResourceGroup
 :::zone-end
 <!-- markdownlint-enable MD044 -->
 
-:::zone target="docs" pivot="development-environment-azure-portal"
+:::zone target="docs" pivot="development-environment-azure-portal,development-environment-azure-portal-preview"
 <!-- markdownlint-enable MD044 -->
 [!INCLUDE [Clean-up Portal web app resources](../../includes/clean-up-section-portal-web-app.md)]
 :::zone-end
