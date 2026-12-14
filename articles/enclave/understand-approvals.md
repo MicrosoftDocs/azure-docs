@@ -117,6 +117,12 @@ Approval settings are applied to the approval request when the request is create
 
 For example, consider a community with approval settings that require one approver for new enclaves. If you create an approval request by creating a new enclave, the approval settings are applied and that request requires one approver. If the community or enclave approval settings are changed to add a second required approver, the existing enclave approval request doesn't require that new approver. It still requires the original one approver.
 
+### 8. Why don't I see an enclave connection update approval request when endpoint update mode is automatic?
+
+When endpoint update mode is set to `Automatic`, endpoint-triggered connection updates are applied as part of the endpoint update flow. In this case, Azure Enclave doesn't create a separate **Enclave connection update** approval request, even if **Enclave connection updates** is configured as required.
+
+If you want approvals to gate those automatic connection changes, require approvals on **Community endpoint updates** or **Enclave endpoint updates** so approval is collected before the endpoint and related connections are updated.
+
 ## References
 
 - [What is Azure Enclave?](./what-azure-enclave.md)
