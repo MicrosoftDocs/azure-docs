@@ -10,6 +10,8 @@ ms.service: fluid-framework
 
 # Version compatibility with Fluid Framework releases
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 To connect your application to Azure Fluid Relay service,
 you'll use the **@fluidframework/azure-client** library. You'll also use the **fluid-framework** library to use the core
 data structures and provided by the Fluid Framework.
