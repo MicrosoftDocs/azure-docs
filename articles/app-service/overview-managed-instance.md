@@ -1,11 +1,11 @@
 ---
 title: Managed Instance on App Service overview
 description: Managed Instance on Azure App Service is a specialized hosting option that provides isolation, customization, and secure integration with Azure resources, ideal for legacy, and infrastructure-dependent web apps.
-keywords: app service, azure app service, managed instance, isolation, vnet integration, registry, COM, RDP, installation scripts, key vault, pv4, pmv4, windows services, GAC, third-party dependencies
+keywords: app service, azure app service, managed instance, isolation, vnet integration, registry, COM, RDP, installation scripts, key vault, pv3, pmv3, pv4, pmv4, windows services, GAC, third-party dependencies
 ms.topic: overview
-ms.date: 08/28/2026
-ms.author: byvinyal
-author: btardif
+ms.date: 12/14/2026
+ms.author: anwestg
+author: apwestgarth
 ms.service: azure-app-service
 ms.custom: references_regions
 ---
@@ -110,8 +110,8 @@ Managed Instance provides plan-level configuration through:
 | Limitation | Details |
 |-----------|---------|
 | **Platform** | • Windows only (no Linux/containers)<br>• Not available in ASE |
-| **SKUs** | Pv4 and Pmv4 only |
-| **Regions** | East Asia, West Central US, North Europe, East US, Australia East, Central India, South India |
+| **SKUs** | Pv3, Pmv3, Pv4, Pmv4 and Iv4 only |
+| **Regions** | (Pv3/Pmv3) - Australia East, Central India, Central US, East Asia, East US, East US 2, East US 3, Finland Central, Japan East, North Europe, South Central US, South East Asia, South India, Sweden Central, UK South, West Europe, West US 2, West US 3  (Pv4/Pmv4) - Australia East, Central India, East Asia, East US, North Europe, South India, West Central US |
 | **Authentication** | Entra ID and Managed Identity only (no domain join/NTLM/Kerberos) |
 | **Workloads** | Web apps only (no WebJobs, TCP/NetPipes) |
 | **Configuration** | Persistent changes require scripts (RDP is diagnostics-only) |

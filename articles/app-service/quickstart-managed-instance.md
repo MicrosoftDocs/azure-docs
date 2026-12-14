@@ -1,10 +1,10 @@
 ---
 title: "Quickstart: Deploy Managed Instance on Azure App Service"
 description: Learn how to configure Managed Instance on Azure App Service
-author: btardif
-ms.author: byvinyal
+author: apwestgarth
+ms.author: anwestg
 ms.reviewer: maghan
-ms.date: 08/28/2026
+ms.date: 12/14/2026
 ms.service: azure-app-service
 ms.topic: quickstart
 keywords:
@@ -143,7 +143,7 @@ Follow these steps to create a Managed Instance plan and deploy an app to it:
 | Setting | Value |
 | --- | --- |
 | Windows Plan | Use default plan or create new (for example, 'contoso-mi-plan') |
-| Pricing plans* | Select a pricing plan. If Pv4 or Pmv4 isn't visible in _pricing plans_, confirm region availability or request more quota. |
+| Pricing plans* | Select a pricing plan. If Pv4, Pmv3, Pv4 or Pmv4 isn't visible in _pricing plans_, confirm region availability or request more quota. |
 
 On the Advanced tab, provide the following details.
 

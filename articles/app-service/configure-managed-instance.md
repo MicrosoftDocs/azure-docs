@@ -1,9 +1,9 @@
 ---
 title: "Configure Managed Instance on Azure App Service"
 description: Learn how to configure and deploy a Managed Instance on Azure App Service using Azure CLI and ARM templates. This guide covers general settings, storage mounts, registry keys, and Bastion access.
-author: btardif
-ms.author: byvinyal
-ms.date: 08/18/2026
+author: apwestgarth
+ms.author: anwestg
+ms.date: 12/14/2026
 ms.service: azure-app-service
 ms.topic: how-to
 keywords:
@@ -267,15 +267,15 @@ The addressable memory of a Managed Instance on Azure App Service worker instanc
 
 | Pricing plan | Cores | Memory (MB) |
 | --- | --- | --- |
-| P0v4 | 1 | 2048 |
-| P1v4 | 2 | 5952 |
-| P2v4 | 4 | 13440 |
-| P3v4 | 8 | 28672 |
-| P1Mv4 | 2 | 13440 |
-| P2Mv4 | 4 | 28672 |
-| P3Mv4 | 8 | 60160 |
-| P4Mv4 | 16 | 121088 |
-| P5Mv4 | 32 | 246016 |
+| P0v3/P0v4 | 1 | 2048 |
+| P1v3/P1v4 | 2 | 5952 |
+| P2v3/P2v4 | 4 | 13440 |
+| P3v3/P3v4 | 8 | 28672 |
+| P1MV3/P1Mv4 | 2 | 13440 |
+| P2MV3/P2Mv4 | 4 | 28672 |
+| P3MV3/P3Mv4 | 8 | 60160 |
+| P4MV3/P4Mv4 | 16 | 121088 |
+| P5MV3/P5Mv4 | 32 | 246016 |
 
 ### Which Azure Storage service should I use to upload a configuration (install) script?
 
