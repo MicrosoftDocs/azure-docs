@@ -567,9 +567,6 @@ This feature isn't implemented at this time.
 
 To view the managed resources in a deployment stack, use Azure PowerShell, Azure CLI, or the Azure portal (for resource group and subscription scopes).
 
-> [!NOTE]
-> While a deployment stack is actively deploying, its `resources` list (including **Overview** > **Resources** in the Azure portal) is empty until the deployment finishes, even if the stack already manages resources. The list repopulates when the stack deployment finishes, including when it fails. To monitor individual resource operations while the deployment is running, inspect the underlying `Microsoft.Resources/deployments` resource identified by the stack's `deploymentId` property (for example, by selecting **Deployment** from the stack's left menu in the Azure portal or by listing [deployment operations](../templates/deployment-history.md)). For more information, see [Known issues for deployment stacks](./deployment-stacks-known-issues.md#known-issues).
-
 To view managed resources at the resource group scope:
 
 # [Azure PowerShell](#tab/azure-powershell)
