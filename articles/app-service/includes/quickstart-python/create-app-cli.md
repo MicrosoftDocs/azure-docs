@@ -4,6 +4,7 @@ ms.author: charris
 ms.topic: include
 ms.date: 06/28/2022
 ms.service: azure-app-service
+ms.custom: references_regions
 ---
 Azure CLI commands can be run on a computer with the [Azure CLI installed](/cli/azure/install-azure-cli).
 
@@ -26,7 +27,11 @@ az webapp config appsettings set --name <app-name> --resource-group myResourceGr
 
 * Use the `--runtime` parameter to specify the version of Python your app runs. This example uses Python 3.14. To list supported Python runtimes, use `az webapp list-runtimes --os-type linux --runtime python --output table`.
 * Use the `--sku` parameter to define the size (CPU and memory) and cost of the App Service plan. This example uses the P0v3 (Premium v3) service plan, which incurs a cost in your Azure subscription. For a full list of App Service plans, see [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux/).
-* Replace `eastus` with your preferred region. To list available regions, run [`az account list-locations`](/cli/azure/account#az-account-list-locations) with `--output table`.
+
+  > [!NOTE]
+  > To use the Free tier instead, replace `--sku P0v3` with `--sku F1` in `az appservice plan create`. Use `--sku F1` in the region lookup command as well.
+
+* Replace `eastus` with your preferred region. To list regions that support your plan's SKU, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations) with `--sku P0v3 --linux-workers-enabled --output table`.
 * The `SCM_DO_BUILD_DURING_DEPLOYMENT` setting enables the Oryx build, including installation of the dependencies in *requirements.txt*, when you deploy the source archive.
 
 For Django apps, complete the [Django checks](../../quickstart-python.md#prepare-a-django-app-for-packaging-and-deployment) before creating the ZIP file or deploying.
