@@ -34,7 +34,7 @@ The migration tool checks if your Azure Front Door (classic) profile is compatib
 
 * Session affinity is enabled in the origin group settings for an Azure Front Door Standard or Premium profile. In Azure Front Door (classic), you set session affinity at the domain level. As part of the migration, session affinity is based on the Front Door (classic) profile settings. If you have two domains in your Front Door (classic) profile that share the same backend pool, session affinity must be consistent across both domains for migration validation to pass.
 
-* If you use BYOC (Bring Your Own Certificate) for Azure Front Door (classic), you need to [grant Key Vault access](standard-premium/how-to-configure-https-custom-domain.md#register-azure-front-door) to Azure Front Door Standard or Premium. This step is required for Azure Front Door Standard or Premium to access your certificate in Key Vault. If you use Azure Front Door managed certificate, you don't need to grant Key Vault access.
+* If you use BYOC (Bring Your Own Certificate) for Azure Front Door (classic), [enable a managed identity and grant it Key Vault access](domain.md#grant-access-to-azure-front-door) for the Azure Front Door Standard or Premium profile. This step is required for the new profile to access your certificate in Key Vault. If you use an Azure Front Door-managed certificate, you don't need to grant Key Vault access.
 
     > [!NOTE]
     > Managed certificate is currently **not supported** for Azure Front Door Standard or Premium in Azure Government Cloud. You need to use BYOC for Azure Front Door Standard or Premium in Azure Government Cloud or wait until this capability is available.
