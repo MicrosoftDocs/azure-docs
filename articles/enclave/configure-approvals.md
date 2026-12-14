@@ -205,8 +205,12 @@ To configure approval settings when you create a community:
    - **Enclave connection creation**: Require approval when creating enclave connections.
    - **Enclave connection updates**: Require approval when modifying enclave connections.
    - **Maintenance mode changes**: Require approval before maintenance mode is changed on an enclave, including toggling it on or off.
-   - If endpoint update mode is set to `Automatic`, endpoint-triggered connection updates don't create a separate **Enclave connection update** approval request, even when **Enclave connection updates** is set to required.
-   - If you want approval before automatic endpoint-driven connection changes are applied, require approvals on **Community endpoint updates** or **Enclave endpoint updates** so the approval occurs before the endpoint and related connections are updated.
+
+   > [!IMPORTANT]
+   > 
+   > If endpoint update mode is set to `Automatic`, endpoint-triggered connection updates don't create a separate **Enclave connection update** approval request, even when the Approvals configuration **Enclave connection updates** is set to required.
+   > If you want an approval before automatic endpoint-driven connection changes are applied, require approvals on **Community endpoint updates** or **Enclave endpoint updates** so the approval occurs before the endpoint and related connections are updated.
+
 1. Set the `Minimum approvers` value.
 1. Select the users or groups for `Required approvers`.
 1. Review the configuration and create the community.
