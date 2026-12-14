@@ -33,7 +33,7 @@ Seismic DDMS supports the following storage tiers:
 - `Cool` - Completed projects, periodic reprocessing
 - `Cold` - Completed projects, periodic reprocessing
 
-See [Access tiers for blob data](./azure/storage/blobs/access-tiers-overview) for more details.
+See [Azure Blob Storage access tiers overview](../storage/blobs/access-tiers-overview.md) for more details.
 
 ## Prerequisites
 
