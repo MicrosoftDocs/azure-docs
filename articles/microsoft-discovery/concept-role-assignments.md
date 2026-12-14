@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: concept-article
-ms.date: 11/18/2026
+ms.date: 12/14/2026
 ---
 
 # Role assignments in Microsoft Discovery
@@ -27,6 +27,38 @@ In that example:
 | Scope | Resource group `contoso-discovery-rg` |
 
 For background on Azure RBAC concepts, see [Azure role-based access control documentation](../role-based-access-control/overview.md).
+
+## Microsoft Discovery first-party service principals
+
+Microsoft Discovery uses two Microsoft-owned first-party applications, not your user-assigned managed identity or a human persona, to provision and operate Discovery resources. Each application is represented by a service principal, visible as an Enterprise Application in your Microsoft Entra tenant.
+
+| Service principal | Application (client) ID | Purpose |
+| --- | --- | --- |
+| Discovery control-plane service App | `92c174ac-8e41-4815-a1b7-d81b19ab03ce` | Provisions and manages Discovery infrastructure. |
+| Discovery data-plane service App | `bc51a560-ae79-4282-99f5-9346aecfc860` | Runs Discovery service operations and accesses supporting resources. |
+
+These application (client) IDs are shared across all Microsoft Entra tenants. Each service principal also has a separate, tenant-specific **object ID**, which is what Azure role assignments reference in your tenant. To look up the object ID in your tenant, see [Verify the service principal](how-to-configure-network-security.md#verify-the-service-principal).
+
+### Permissions on the managed resource group
+
+A [managed resource group](concept-security-overview.md#deployment-and-trust-boundary) (MRG) contains the Azure resources that Microsoft Discovery creates and manages on your behalf. Discovery's managed-resource configuration grants both first-party service principals platform-managed **Owner** access on the MRG. Provisioning also creates explicit role assignments for specific service operations and data access, and these assignments vary by resource type. They're listed separately because management-plane Owner access doesn't automatically grant every data-plane permission a service needs.
+
+| Managed resource group | Control-plane additional roles | Data-plane additional roles |
+| --- | --- | --- |
+| Supercomputer | Azure Kubernetes Service RBAC Admin | Reader, Azure Kubernetes Service RBAC Admin |
+| Workspace | Azure AI User, Cognitive Services OpenAI User, Storage Blob Data Contributor | Azure AI User, Cognitive Services OpenAI User, Storage Blob Data Contributor, Storage Queue Data Contributor, Log Analytics Reader, Contributor |
+| Bookshelf | Azure AI Owner, Search Index Data Contributor | Azure AI Owner, Search Index Data Contributor, Log Analytics Data Reader, Storage Blob Data Contributor, Storage Queue Data Contributor |
+
+These assignments are made at the MRG scope, so they apply to the applicable resources inside that group. Don't modify or remove these service-managed role assignments; see [What the service manages automatically](concept-managed-identities.md#what-the-service-manages-automatically).
+
+### Permissions on customer-owned resources
+
+MRG role assignments don't extend to resources you own outside the MRG, such as an existing virtual network, subnet, or user-assigned managed identity. For supercomputer networking, Discovery separately creates **Network Contributor** role assignments for:
+
+- The **Discovery control-plane service App** on the configured main subnet.
+- The **AKS cluster managed identity** on the main subnet, and on the management subnet when one is supplied.
+
+The AKS cluster managed identity is distinct from the two Discovery first-party service principals in the preceding table. It's the [supercomputer cluster identity](concept-managed-identities.md#supercomputer) backed by your user-assigned managed identity. For the subscription-level roles the control-plane service principal also needs for network hardening, see [Required role assignments](concept-network-security.md#required-role-assignments).
 
 ## Built-in Microsoft Discovery roles
 
