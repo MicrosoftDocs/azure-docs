@@ -110,7 +110,7 @@ Managed Instance provides plan-level configuration through:
 | Limitation | Details |
 |-----------|---------|
 | **Platform** | • Windows only (no Linux/containers)<br>• Not available in ASE |
-| **SKUs** | Pv3, Pmv3, Pv4, Pmv4 and Iv4 only |
+| **SKUs** | Pv3, Pmv3, Pv4, Pmv4, and Iv4 only |
 | **Regions** | (Pv3/Pmv3) - Australia East, Central India, Central US, East Asia, East US, East US 2, East US 3, Finland Central, Japan East, North Europe, South Central US, South East Asia, South India, Sweden Central, UK South, West Europe, West US 2, West US 3  (Pv4/Pmv4) - Australia East, Central India, East Asia, East US, North Europe, South India, West Central US |
 | **Authentication** | Entra ID and Managed Identity only (no domain join/NTLM/Kerberos) |
 | **Workloads** | Web apps only (no WebJobs, TCP/NetPipes) |
