@@ -9,6 +9,8 @@ fluid.url: https://fluidframework.com/docs/build/tokenproviders/
 
 # How to: Write a TokenProvider with an Azure Function
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 > [!NOTE]
 > This preview version is provided without a service-level agreement, and it's not recommended for production workloads. Certain features might not be supported or might have constrained capabilities.
 

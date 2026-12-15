@@ -1,7 +1,7 @@
 ### YamlMime:Landing
 
 title: Azure Fluid Relay documentation
-summary: Azure Fluid Relay is a managed cloud service that supports Fluid Framework Clients
+summary: Azure Fluid Relay will retire on June 2, 2027. Transition to a self-hosted Fluid service before that date.
 
 metadata:
   title: Azure Fluid Relay
@@ -9,11 +9,19 @@ metadata:
   ms.service: fluid-framework
   ms.author: pranshukumar
   ms.topic: landing-page
-  ms.date: 08/19/2023
+  ms.date: 12/10/2026
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | sample | tutorial | video | whats-new
 
 landingContent:
+  - title: Azure Fluid Relay retirement
+    linkLists:
+      - linkListType: overview
+        links:
+          - text: Retirement announcement
+            url: https://azure.microsoft.com/updates?id=570498
+          - text: Self-hosted Fluid service
+            url: https://github.com/microsoft/FluidFramework/tree/main/tools/selfhost
   # Card
   - title: About Azure Fluid Relay
     linkLists:

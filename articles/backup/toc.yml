@@ -118,6 +118,9 @@
     - name: Enforce security controls with Azure Policy
       displayName: regulatory, compliance, standards, domains
       href: ./security-controls-policy.md
+    - name: Plan backup and cyber recovery for regulatory requirements with Azure Backup
+      displayName: regulatory, compliance, backup, recovery, audit, retention
+      href: regulatory-compliance-feature-map.md
   - name: Protect backups
     items:
     - name: Secure your Azure Backup deployment

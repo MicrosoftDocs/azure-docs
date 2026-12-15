@@ -8,6 +8,8 @@ ms.topic: reference
 
 # Delete Fluid containers in Azure Fluid Relay
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 In this scenario, we will be deleting an existing Fluid container. Once a container is deleted, applications referencing the container will no longer be able to access the container or its data. 
 
 ## Requirements to delete a Fluid container

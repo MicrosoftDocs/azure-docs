@@ -7,6 +7,9 @@ ms.topic: reference
 ---
 
 # How to rotate Fluid Relay Server access keys
+
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 This article provides an overview of managing access keys (tenant keys) in Azure Fluid Relay Service. Microsoft recommends that you regularly rotate your keys for better security.
 
 ## Primary / Secondary keys
