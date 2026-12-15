@@ -35,7 +35,7 @@ Alternatively, if you want a quick and easy way to validate your events, you can
 > [!TIP]
 > You can also use [Hookdeck Inspect](https://inspect.hookdeck.com/webhooks/azure-event-grid) as a free webhook tester with example Azure Event Grid payloads and no sign-up required.
 
-The next steps are the same for both options.
+The next steps are the same for all options.
 
 ## Configure your Azure Communication Services resource to send events to your endpoint
 
