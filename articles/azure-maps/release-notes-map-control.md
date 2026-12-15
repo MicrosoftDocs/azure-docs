@@ -4,7 +4,7 @@ titleSuffix: Microsoft Azure Maps
 description: Release notes for the Azure Maps Web SDK. 
 author: sinnypan
 ms.author: sipa
-ms.date: 07/01/2026
+ms.date: 12/15/2026
 ms.topic: reference
 ms.service: azure-maps
 ms.subservice: web-sdk
@@ -15,6 +15,32 @@ ms.subservice: web-sdk
 This document contains information about new features and other changes to the Map Control.
 
 ## v4 (next)
+
+### [4.0.0-preview.3] (CDN: December 16, 2026, npm: TBD)
+
+#### New features
+* Added 3D globe projection support:
+  * Added the `projection` style option, supporting `"mercator"` (default), `"globe"`, `"vertical-perspective"`, or a zoom `interpolate` expression. The projection stays set when the map style changes.
+  * Added `atlas.control.GlobeControl` to switch between the globe and flat map views.
+  * Added the `projectiontransition` map event.
+* Added request header options to `AuthenticationOptions`:
+  * `customHeaders`: returns extra headers for a request URL.
+  * `authorizationTokenPrefix`: sets the `Authorization` header prefix (default: `"Bearer "`).
+  * `enableStyleAuth`: keeps authentication headers on static style asset requests (default: `false`).
+* Added `atlas.setWorkerUrl(url)` to load the self-hosted `maplibre-gl-worker.mjs` web worker for pages where Content Security Policy blocks `blob:` workers.
+
+#### Breaking changes
+* WebGL2 is now required. `atlas.isSupported()` returns `false` in browsers without WebGL2.
+* Raised minimum supported browser versions to Chrome 94, Edge 94, Firefox 93, and Safari 16.4, and updated SDK scripts to ES2022 syntax.
+* Changed `WebGLRenderer.render(gl, args)` and `WebGLRenderer.prerender(gl, args)` to receive a `WebGLRenderInput` object instead of a matrix.
+* Replaced the `styleimagemissing` map event with `map.imageSprite.setMissingImageResolver(resolver)`, which supports asynchronous image loading via promises.
+* Nested objects and arrays in plain GeoJSON feature properties returned by `map.layers.getRenderedShapes()` and layer mouse events are now returned as objects and arrays instead of JSON strings.
+
+#### Other changes
+* Updated built-in map controls with a new Fluent design.
+* Changed keyboard `+` and `-` zoom to step by 1 without snapping to whole zoom levels, and added the `zoomSnap` camera option (default: `0`) to control zoom snapping.
+* Symbol layer icons on a pitched map now render at the same size regardless of distance from the camera.
+* Removed the external `mapbox-gl-rtl-text.min.js` download while keeping Arabic and Hebrew text rendering.
 
 ### [4.0.0-preview.2] (CDN: June 29, 2026, npm: July 1, 2026)
 
