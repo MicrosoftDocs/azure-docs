@@ -64,7 +64,7 @@ The appliance VM and source VMs must be managed by the same vCenter Server. Only
 
 - Disable volume automount to prevent Windows from automatically mounting attached source-disk volumes or assigning drive letters.
 - Set the Windows SAN policy to **Offline All** to prevent Windows from automatically bringing HotAdded source disks online.
-- The appliance VM must remain powered on during replication.
+- Keep the appliance VM powered on during replication.
 
 #### vCenter settings and permissions
 
