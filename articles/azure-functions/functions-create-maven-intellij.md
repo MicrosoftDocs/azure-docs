@@ -1,11 +1,9 @@
 ---
 title: Create a Java function in Azure Functions using IntelliJ 
 description: Learn how to use IntelliJ to create an HTTP-triggered Java function and then run it in a serverless environment in Azure.
-author: KarlErickson
-ms.author: karler
 ms.reviewer: jialuogan
 ms.topic: quickstart
-ms.date: 05/28/2024
+ms.date: 06/18/2026
 ms.devlang: java
 ms.custom:
   - mvc

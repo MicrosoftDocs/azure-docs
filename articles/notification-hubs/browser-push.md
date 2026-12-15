@@ -2,13 +2,13 @@
 title: Send browser (web push) notifications with Azure Notification Hubs
 description: Learn about support for browser push notifications in Azure Notification Hubs.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 ms.service: azure-notification-hubs
 ms.tgt_pltfrm: mobile-multiple
 ms.topic: how-to
 ms.date: 05/01/2025
-ms.author: sethm
+ms.author: diberry
 
 ---
 

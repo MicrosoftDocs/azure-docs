@@ -3,8 +3,6 @@ title: Compare Azure Government and global Azure
 description: Describes the feature differences between Azure Government and the global (public) Azure.
 ms.service: azure-government
 ms.topic: article
-author: EliotSeattle
-ms.author: eliotgra
 recommendations: false
 ms.date: 08/21/2025
 ms.custom:
@@ -84,7 +82,7 @@ Table below lists API endpoints in Azure vs. Azure Government for accessing and 
 ||Cloud Services|cloudapp.net|usgovcloudapp.net||
 |**Containers**|Azure Service Fabric|cloudapp.azure.com|cloudapp.usgovcloudapi.net||
 ||Container Registry|azurecr.io|azurecr.us||
-|**Databases**|Azure Cache for Redis|redis.cache.windows.net|redis.cache.usgovcloudapi.net|See [How to connect to other clouds](../redis/how-to-manage-redis-cache-powershell.md#how-to-connect-to-other-clouds)|
+|**Databases**|Azure Cache for Redis|redis.cache.windows.net|redis.cache.usgovcloudapi.net|See [How to connect to other clouds](/azure/redis/how-to-manage-redis-cache-powershell#how-to-connect-to-other-clouds)|
 ||Azure Cosmos DB|documents.azure.com|documents.azure.us||
 ||Azure Database for MariaDB|mariadb.database.azure.com|mariadb.database.usgovcloudapi.net||
 ||Azure Database for MySQL|mysql.database.azure.com|mysql.database.usgovcloudapi.net||
@@ -329,6 +327,10 @@ In comparison, global Azure uses `https://iothubs.azure.net` as the audience URI
 
 For more information about authenticating to IoT Hub with Microsoft Entra ID, see [Control access to IoT Hub by using Microsoft Entra ID](../iot-hub/authenticate-authorize-azure-ad.md).
 
+### [Azure IoT Operations](../iot-operations/index.yml)
+
+Azure IoT Operations is available in preview in Azure Government. The Azure portal experience for Azure IoT Operations isn't available. Deploy and manage Azure IoT Operations by using the Azure CLI or the operations experience web UI. Preview features of Azure IoT Operations and Azure Device Registry, and features that depend on Azure Container Storage enabled by Azure Arc, aren't available. For supported regions, features, and deployment steps, see [Azure IoT Operations in Azure Government](../iot-operations/overview-azure-government.md).
+
 ## Management and governance
 
 This section outlines variations and considerations when using Management and Governance services in the Azure Government environment. For service availability, see [Products available by region](https://azure.microsoft.com/global-infrastructure/services/?products=managed-applications,azure-policy,network-watcher,monitor,traffic-manager,automation,scheduler,site-recovery,cost-management,backup,blueprints,advisor&regions=usgov-non-regional,us-dod-central,us-dod-east,usgov-arizona,usgov-texas,usgov-virginia&rar=true).
@@ -408,9 +410,11 @@ For Azure Media Services v3 feature variations in Azure Government, see [Azure M
 
 This section outlines variations and considerations when using Migration services in the Azure Government environment. For service availability, see [Products available by region](https://azure.microsoft.com/global-infrastructure/services/?products=database-migration,cost-management,azure-migrate,site-recovery&regions=usgov-non-regional,us-dod-central,us-dod-east,usgov-arizona,usgov-texas,usgov-virginia&rar=true).
 
-### [Azure Migrate](../migrate/index.yml)
+<a name="azure-migrate"></a>
 
-The following Azure Migrate **features aren't currently available** in Azure Government:
+### [Azure Catalyst](../migrate/index.yml)
+
+The following Azure Catalyst **features aren't currently available** in Azure Government:
 
 - Containerizing Java Web Apps on Apache Tomcat (on Linux servers) and deploying them on Linux containers on App Service.
 - Containerizing Java Web Apps on Apache Tomcat (on Linux servers) and deploying them on Linux containers on Azure Kubernetes Service (AKS).
@@ -418,7 +422,7 @@ The following Azure Migrate **features aren't currently available** in Azure Gov
 - Containerizing ASP.NET apps and deploying them on Windows containers on App Service.
 - You can only create assessments for Azure Government as target regions and using Azure Government offers.
 
-For more information, see [Azure Migrate support matrix](../migrate/supported-geographies.md#azure-government). For a list of Azure Government URLs needed by the Azure Migrate appliance when connecting to the internet, see [Azure Migrate appliance URL access](../migrate/migrate-appliance.md#url-access).
+For more information, see [Azure Catalyst support matrix](../migrate/supported-geographies.md#azure-government). For a list of Azure Government URLs needed by the Azure Catalyst appliance when connecting to the internet, see [Azure Catalyst appliance URL access](../migrate/migrate-appliance.md#url-access).
 
 ## Networking
 

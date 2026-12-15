@@ -501,6 +501,8 @@ In Bicep, see [multi-line strings](../bicep/data-types.md#multi-line-strings).
 
 ## languageVersion 2.0
 
+languageVersion 2.0 is the template language version that Bicep generates when a Bicep file uses features such as user-defined types, user-defined functions, or compile-time imports. It's documented here so that you can read and troubleshoot generated templates. We don't recommend hand-authoring languageVersion 2.0 JSON templates or converting existing JSON templates to it. If you need these capabilities, [migrate your templates to Bicep](../bicep/migrate.md) instead. You can [decompile](../bicep/decompile.md) an existing JSON template to Bicep as a starting point.
+
 > [!NOTE]
 > Using any `languageVersion` that ends in `-experimental` is not recommended in production environments because experimental functionality could be changed at any time.
 

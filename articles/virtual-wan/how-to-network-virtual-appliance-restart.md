@@ -1,11 +1,11 @@
 ---
 title: 'Azure Virtual WAN: Restart a Network Virtual Appliance (NVA) in the hub'
 description: Learn how to restart a Network Virtual Appliance in the Virtual WAN hub.
-author: wtnlee
+author: Ajitbhu
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 04/08/2024
-ms.author: wellee
+ms.author: ajitbhu
 ms.custom: sfi-image-nochange
 # Customer intent: As someone who has deployed a Network Virtual Appliance (NVA) in Virtual WAN, I want to restart the NVAs running in Virtual WAN.
 ---

@@ -5,8 +5,8 @@ ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 05/05/2026
 ms.custom: MVC, engagement-fy23, references_regions
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 # Customer intent: "As a system administrator, I want to configure Azure resources for disaster recovery of on-premises Hyper-V VMs, so that I can ensure business continuity during outages."
 ---
 # Prepare Azure resources for Hyper-V disaster recovery

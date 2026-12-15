@@ -1,10 +1,10 @@
 ---
  title: include file
- author: spelluru
+ author: EldertGrootenboer
  ms.service: azure-service-bus
  ms.topic: include
  ms.date: 12/08/2022
- ms.author: spelluru
+ ms.author: egrootenboer
 ---
 
 ## Available event types

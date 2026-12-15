@@ -2,10 +2,10 @@
 title: Access a user's Teams Phone separate from their Teams client
 titleSuffix: An Azure Communication Services article
 description: This article describes how to use Teams Phone Extensibility features with Azure Communication Services.
-author: sofiar
+author: diberry
 manager: miguelher
 services: azure-communication-services
-ms.author: sofiar
+ms.author: diberry
 ms.date: 09/01/2025
 ms.topic: tutorial
 ms.service: azure-communication-services
@@ -24,11 +24,11 @@ This article describes how to grant consent to a server to receive calls directe
 
 - A Microsoft Entra ID tenant with users that have a Teams license. For more information, see [Teams license requirements](../eligible-teams-licenses.md).
 
-- Users must be enabled for Teams. To enable a user for Teams, open the Microsoft 365 admin center > **Users** > **Active Users**. Then search for the affected user account. Click on **Edit** to change their details. Go to **License and Apps**, then select the drop-down arrow from **Apps** and select **Enable Microsoft Teams**.
+- Users must be enabled for Teams. To enable a user for Teams, open the Microsoft 365 admin center > **Users** > **Active Users**. Then search for the affected user account. Select **Edit** to change their details. Go to **License and Apps**, select the drop-down arrow from **Apps**, and select **Enable Microsoft Teams**.
 
 ## Provide server consent
 
-The Azure Communication Services Resource Owner needs to run the following API operations. The resource owner need to provide consent for authorizing calls to the Azure Communication Services Resource from the Teams Resource Account. You can call the API using any REST tool or programmatically. The API supports GET, PUT, PATCH, and DELETE operations.  
+The Azure Communication Services resource owner needs to run the following API operations. The resource owner needs to provide consent for authorizing calls to the Azure Communication Services resource from the Teams Resource Account. You can call the API by using any REST tool or programmatically. The API supports GET, PUT, PATCH, and DELETE operations.  
 
 
 1. The `{YOUR-ACS-RESOURCE-ENDPOINT}` in the request URI (RURI) path is the Azure Communication Services Resource fully qualified domain name (FQDN) from Azure.
@@ -71,7 +71,7 @@ Use the Azure Communication Services calling SDK to extend your Teams Phone syst
 
 Users must be authenticated through a Microsoft Entra ID application with the Azure Communication Service `TeamsExtension.ManageCalls` permission. If you don't have an existing application for this quickstart, you can create a new application registration.
 
-Configure the following application setting:
+Configure the following application settings:
 
 - The _Supported account types_ property defines whether the application is single-tenant (Accounts in this organizational directory only) or multitenant (Accounts in any organizational directory). Choose the option that fits your scenario.
 
@@ -98,10 +98,10 @@ You must register your application for `TeamsExtension.ManageCalls` permission f
 
 Send a request to the Microsoft Teams Phone access assignments API to give a Teams user access through Communication Services resource. For more information about how to authenticate the web request, see [Authentication](/rest/api/communication/authentication).
 
-The following example shows a request for a user with identifier `e5b7f628-ea94-4fdc-b3d9-1af1fe231111`.
+The following example shows a request for a user with identifier `aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb`.
 
 ```http
-PUT {endpoint}/access/teamsExtension/tenants/87d349ed-44d7-43e1-9a83-5f2406dee5bd/assignments/e5b7f628-ea94-4fdc-b3d9-1af1fe231111?api-version=2025-06-30
+PUT {endpoint}/access/teamsExtension/tenants/aaaabbbb-0000-cccc-1111-dddd2222eeee/assignments/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb?api-version=2025-06-30
 
 {
     "principalType" : "user",
@@ -118,8 +118,8 @@ HTTP/1.1 201 Created
 Content-type: application/json
 
 {
-    "objectId": "e5b7f628-ea94-4fdc-b3d9-1af1fe231111",
-    "tenantId": "87d349ed-44d7-43e1-9a83-5f2406dee5bd",
+    "objectId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+    "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
     "principalType" : "user",
     "clientIds" : ["1bfa671a-dc6b-47f3-8940-45c0f1af0fa6"]
 }
@@ -169,7 +169,7 @@ const callAgent = await client.createCallAgent(credential);
 Send a request to the Microsoft Teams Phone access assignments API to delete the access for your Teams user to your Azure Communication Services resource.
 
 ```http
-DELETE {endpoint}/access/teamsExtension/tenants/87d349ed-44d7-43e1-9a83-5f2406dee5bd/assignments/e5b7f628-ea94-4fdc-b3d9-1af1fe231111?api-version=2025-06-30
+DELETE {endpoint}/access/teamsExtension/tenants/aaaabbbb-0000-cccc-1111-dddd2222eeee/assignments/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb?api-version=2025-06-30
 ```
 
 ### Response
@@ -184,15 +184,16 @@ Content-type: application/json
 To verify that the Teams user is no longer linked with the Communication Services resource, send a GET request to the Microsoft Teams Phone access assignments API. Verify that its response status code is 404.
 
 ```http
-GET {endpoint}/access/teamsExtension/tenants/87d349ed-44d7-43e1-9a83-5f2406dee5bd/assignments/e5b7f628-ea94-4fdc-b3d9-1af1fe231111?api-version=2025-06-30
+GET {endpoint}/access/teamsExtension/tenants/aaaabbbb-0000-cccc-1111-dddd2222eeee/assignments/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb?api-version=2025-06-30
 ```
 
 ## Next steps
   
 > [!div class="nextstepaction"]
-> [REST API for Teams Phone extensibility](./teams-phone-extensiblity-rest-api.md)
+> [REST API for Teams Phone extensibility](./teams-phone-extensibility-rest-api.md)
 
 ## Related articles
 
 - [Teams Phone extensibility overview](../../concepts/interop/tpe/teams-phone-extensibility-overview.md)
 - [Teams Phone System extensibility quick start](./teams-phone-extensibility-quickstart.md)
+- [Answer Teams Phone calls from Call Automation](./teams-phone-extensibility-answer-teams-calls.md)

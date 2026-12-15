@@ -1,9 +1,9 @@
 ---
 title: Enable replication for an added VMware virtual machine disk in Azure Site Recovery
 description: "This article describes how to enable replication for a disk added to a VMware virtual machine thats enabled for disaster recovery with Azure Site Recovery"
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.topic: how-to
 ms.date: 02/13/2026
 ms.custom: engagement-fy23

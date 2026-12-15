@@ -1,12 +1,12 @@
 ---
 title: Azure Synapse workspace access control overview
 description: Learn about the mechanisms used to control access to an Azure Synapse workspace and the resources and code artifacts it contains.
-author: meenalsri
+author: rakrish75
 ms.service: azure-synapse-analytics
 ms.topic: overview
 ms.subservice: security
 ms.date: 02/05/2025
-ms.author: mesrivas
+ms.author: rakrish
 
 ---
 # Azure Synapse workspace access control overview

@@ -21,10 +21,14 @@ Data stored in the cloud grows at an exponential pace. To manage costs for your 
 - **Archive tier** - An offline tier optimized for storing data that is rarely accessed, and that has flexible latency requirements, on the order of hours. Data in the archive tier should be stored for a minimum of **180** days.
 - **Smart tier** - Smart tier automatically moves your data between the hot, cool, and cold access tiers based on usage patterns, optimizing your costs for these access tiers automatically. To learn more, see [Optimize costs with smart tier](access-tiers-smart.md).
 
+- **Turbo tier (Preview)** adds SSD-backed performance for workloads that need low latency and high throughput, including AI, machine learning, and interactive analytics. Within a general-purpose storage account, Turbo accelerates reads and writes for performance-demanding data while less frequently accessed data remains in lower-cost access tiers. You can select the tier that best fits each blob’s performance and cost requirements, all within the same storage account and through standard Blob Storage APIs and tools. This feature lets you apply SSD performance where it matters most without managing a separate high-performance storage account or relocating the entire dataset.
+
+  Eligible Preview customers can access additional documentation and onboarding guidance. [Apply for the Preview here](https://aka.ms/BlobTurboTier).
+
 Azure storage capacity limits are set at the account level, rather than according to access tier. You can choose to maximize your capacity usage in one tier, or to distribute capacity across two or more tiers.
 
 > [!NOTE]
-> Setting the access tier is only allowed on Block Blobs. They are not supported for Append and Page Blobs.
+> You can set the access tier only on block blobs, including versions and snapshots. Tier changes aren't supported for append and page blobs.
 
 ## Online access tiers
 
@@ -91,26 +95,6 @@ Only storage accounts that are configured for LRS, GRS, or RA-GRS support moving
 To change the redundancy configuration for a storage account that contains blobs in the archive tier, you must first rehydrate all archived blobs to the hot, cool, or cold tier. Because rehydration operations can be costly and time-consuming, Microsoft recommends that you avoid changing the redundancy configuration of a storage account that contains archived blobs.
 
 Migrating a storage account from LRS to GRS is supported as long as no blobs were moved to the archive tier while the account was configured for LRS. 
-
-## Minimum billable object size on cooler tiers
-
-For storage accounts that use Azure Blob Storage or Azure Data Lake Storage, a minimum billable object size of **128 KiB** applies to objects stored in the **cool**, **cold**, and **archive** access tiers. Objects in these tiers that are smaller than 128 KiB are billed as 128 KiB objects at the rate for the corresponding tier. Billing uses the existing capacity billing meters (data stored), and there is no change to transaction billing.
-
-This billing behavior will be introduced in two stages:
-
-- **July 1, 2026**: The billing behavior applies to all new storage accounts created on or after this date. There is no change for existing storage accounts.
-- **July 1, 2027**: The billing behavior applies to all storage accounts.
-
-The creation time of a storage account, which is part of the account-level metadata, determines which stage applies.
-
-The **hot** access tier continues to have no minimum billable object size. To reduce potential cost impact, consider [packaging small objects into larger objects](access-tiers-best-practices.md#pack-small-files-before-moving-data-to-cooler-tiers) before moving data to cooler tiers, or using [smart tier](access-tiers-smart.md) to automatically keep small objects on the hot access tier.
-
-To support this change, the **Blob Capacity** metrics in the Azure portal will introduce new blob types: **BlockBlobSmall** and Azure **Azure Data Lake Storage Small**.
-
-> [!NOTE]
-> Customers with existing dashboards, alerts, cost reports, or automation that explicitly depend on the BlockBlob blob type should review and update those workflows accordingly.
-> 
-> Workflows that assume all block blobs are reported under the BlockBlob datatype may return incomplete or unexpected results once these new datatypes appear in capacity metrics.
 
 ## Default account access tier setting
 
@@ -185,8 +169,7 @@ For more information about pricing for block blobs, see [Block blob pricing](htt
 
 ### Storage capacity costs
 
-In addition to the amount of data stored, the cost of storing data varies depending on the access tier. The per-gigabyte capacity cost decreases as the tier gets cooler. Objects in the **cool**, **cold**, and archive tiers that are smaller than 128 KiB might be billed as 128 KiB objects, depending on when the storage account was created. For details, see [Minimum billable object size on cooler tiers](#minimum-billable-object-size-on-cooler-tiers).
-
+In addition to the amount of data stored, the cost of storing data varies depending on the access tier. The per-gigabyte capacity cost decreases as the tier gets cooler.
 ### Data access costs
 
 Data access charges increase as the tier gets cooler. For data in the cool, cold and archive access tier, you're charged a per-gigabyte data access charge for reads.
@@ -209,7 +192,7 @@ Changing the account access tier results in tier change charges for all blobs th
 
 ### Changing a blob's access tier
 
-Keep in mind the following billing impacts when changing a blob's tier:
+Keep in mind the following billing impacts when changing the access tier of a blob (including versions and snapshots):
 
 - When a blob is uploaded or moved between tiers, it's charged at the corresponding rate immediately upon upload or tier change.
 - When a blob is moved to a cooler tier, the operation is billed as a write operation (per 10,000) to the destination tier. An additional data write (per GB) charge applies when moving blobs to a cooler tier within a legacy Blob Storage account.
@@ -247,6 +230,10 @@ The cold tier requires the following minimum versions of REST, SDKs, and tools
 ## Next steps
 
 - [Set a blob's access tier](access-tiers-online-manage.md)
+
 - [Archive a blob](archive-blob.md)
+
 - [Optimize costs by automatically managing the data lifecycle](lifecycle-management-overview.md)
+
 - [Best practices for using blob access tiers](access-tiers-best-practices.md)
+

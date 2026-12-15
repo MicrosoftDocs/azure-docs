@@ -5,8 +5,8 @@ services: automation
 ms.subservice: change-inventory-management
 ms.topic: how-to
 ms.date: 11/17/2025
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ms.custom:
 ms.service: azure-automation
 ---

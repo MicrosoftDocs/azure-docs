@@ -1,11 +1,11 @@
 ---
 title: Use direct routing to connect existing telephony service
 description: Learn how to add a Session Border Controller and configure voice routing for Azure Communication Services direct routing.
-author: boris-bazilevskiy
+author: diberry
 manager: rcole
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 06/22/2023
 ms.topic: how-to
 ms.service: azure-communication-services
@@ -14,6 +14,8 @@ ms.custom: kr2b-contr-experiment
 ---
 
 # Use direct routing to connect to existing telephony service
+
+[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 Azure Communication Services direct routing enables you to connect your existing telephony infrastructure to Azure. The article lists the high-level steps required for connecting a supported Session Border Controller (SBC) to direct routing and how voice routing works for the enabled Communication resource. 
  
 For information about whether Azure Communication Services direct routing is the right solution for your organization, see [Azure telephony concepts](./telephony-concept.md). For information about prerequisites and planning your deployment, see [Communication Services direct routing infrastructure requirements](./direct-routing-infrastructure.md).

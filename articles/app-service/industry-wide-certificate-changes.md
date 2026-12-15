@@ -1,9 +1,9 @@
 ---
 title: Industry-wide certificate changes impacting Azure App Service
 description: Describes industry-wide TLS certificate changes that affect Azure App Service Managed Certificates and App Service Certificates, including scope, timelines, and required actions.
-author: msangapu-msft
-ms.author: msangapu
-ms.date: 02/03/2026
+author: btardif
+ms.author: byvinyal
+ms.date: 10/15/2026
 ms.topic: concept-article
 ms.service: azure-app-service
 ---
@@ -71,15 +71,14 @@ To maintain one year of certificate coverage, Azure App Service automatically is
 ## Domain validation reuse (ASC only)
 
 ### What’s changing
-Starting March 2026, domain ownership validation for App Service Certificates can be reused for up to **198 days** to remain compliant with industry requirements defined by the CA/Browser Forum.
+Starting March 2026, industry requirements defined by the CA/Browser Forum limit domain ownership validation reuse to **198 days** at most. The 198-day limit is a maximum, not a promise of reuse. A renewal or rekey of an App Service Certificate might require validation again within that period.
 
 ### Impact on App Service Managed Certificates (ASMC)
 No change. Domain ownership validation for ASMC is automated and requires no customer action.
 
 ### Impact on App Service Certificates (ASC)
 - Domain validation completed before March 2026 cannot be reused. Certificate issuance starting March 2026 requires domain ownership validation.
-- During March 2026, domain ownership validation might be required again for each renewal and rekey.
-- After March 2026, domain ownership must be revalidated only if the domain was not validated within the past 198 days.
+- A renewal or rekey might require domain ownership validation again, even if the domain was validated within the past 198 days.
 - App Service Certificates do not automatically revalidate domains.
 
 If validation is required, certificate orders remain in a pending issuance state until validation is completed.
@@ -89,9 +88,9 @@ If validation is required, certificate orders remain in a pending issuance state
 
 ## Client authentication EKU (ASMC and ASC)
 
-App Service Managed Certificates and App Service Certificates will stop supporting the client authentication extended key usage (EKU) as part of industry-driven changes to public TLS certificates.
+App Service Managed Certificates and App Service Certificates will stop supporting the client authentication extended key usage (EKU) as part of industry-driven changes to public TLS certificates. This change aligns with the Chrome Root Program policy update that disallows the `clientAuth` EKU in publicly trusted server certificates issued on or after **June 15, 2026**. Certificates issued before the migration that include the client authentication EKU remain valid until they expire or are revoked.
 
-For background on this change across Azure services, see [Changes to the Managed TLS feature](/azure/security/fundamentals/managed-tls-changes).
+For App Service Managed Certificates specifically, see [Changes to the Managed TLS feature](/azure/security/fundamentals/managed-tls-changes). For App Service Certificates specifically, see GoDaddy's article on [removing the clientAuth EKU and transitioning to the R1 root hierarchy](https://www.godaddy.com/en/help/why-is-godaddy-removing-clientauth-eku-and-transitioning-to-the-r1-root-hierarchy-for-dv-tls-issuance-42783).
 
 > [!NOTE]
 > Apps that rely on these certificates for mutual TLS (mTLS) must transition to an alternative authentication mechanism before the migration dates.
@@ -99,11 +98,11 @@ For background on this change across Azure services, see [Changes to the Managed
 
 ## Certificate chain changes (ASMC and ASC)
 
-Both App Service Managed Certificates and App Service Certificates will migrate to a new certificate chain as part of industry-driven updates to TLS certificates, which includes changes to certificate authorities and intermediates.
+Both App Service Managed Certificates and App Service Certificates will migrate to a new certificate chain as part of industry-driven updates to TLS certificates, which includes changes to certificate authorities and intermediates. For App Service Certificates specifically, GoDaddy is moving DV TLS issuance to its new **GoDaddy TLS Root CA – R1** hierarchy.
 
 Apps that pin certificates or certificate chains must review and remove pinning before the migration dates to avoid service disruption.
 
-For background on the managed TLS certificate authority changes across Azure services, see [Changes to the Managed TLS feature](/azure/security/fundamentals/managed-tls-changes).
+For App Service Managed Certificates specifically, see [Changes to the Managed TLS feature](/azure/security/fundamentals/managed-tls-changes). For App Service Certificates specifically, see GoDaddy's article on [removing the clientAuth EKU and transitioning to the R1 root hierarchy](https://www.godaddy.com/en/help/why-is-godaddy-removing-clientauth-eku-and-transitioning-to-the-r1-root-hierarchy-for-dv-tls-issuance-42783).
 
 > [!NOTE]
 > Certificate pinning is not recommended for App Service Managed Certificates (ASMC), because certificate issuance and rotation are controlled by the service.  
@@ -115,7 +114,7 @@ For background on the managed TLS certificate authority changes across Azure ser
 |-----|--------|------|-----|
 | Feb–Mar 2026 | New certificate chain | Migrates to new chain | — |
 | Starting March 2026 | Validity period + validation reuse | — | Shortened validity and validation reuse |
-| Mar–Apr 2026 (TBD) | New certificate chain + Client auth EKU | — | Migrates to new chain; EKU removed |
+| By May 27, 2026 | New certificate chain + Client auth EKU | — | Migrates to GoDaddy R1 chain; clientAuth EKU removed |
 | Mar–Apr 2026 (TBD) | Client auth EKU | EKU removed | — |
 
 
@@ -126,6 +125,9 @@ No. For App Service Certificates, Azure App Service automatically issues overlap
 
 ### Are these changes specific to DigiCert or GoDaddy?
 No. These are industry-wide changes driven by browser programs and the CA/Browser Forum, and they apply to public TLS certificates issued by all certificate authorities.
+
+### Where can I learn more about the GoDaddy R1 hierarchy migration that affects App Service Certificates?
+See GoDaddy's article: [Why is GoDaddy removing clientAuth EKU and transitioning to the R1 root hierarchy for DV TLS issuance?](https://www.godaddy.com/en/help/why-is-godaddy-removing-clientauth-eku-and-transitioning-to-the-r1-root-hierarchy-for-dv-tls-issuance-42783)
 
 ### Do these changes affect certificates from other certificate authorities?
 Yes. These are industry-wide changes that apply to public TLS certificates regardless of the issuing certificate authority. For certificates not managed by Azure App Service, contact your certificate authority for guidance.

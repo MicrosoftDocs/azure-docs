@@ -2,7 +2,7 @@
 title: Dapr Topic trigger for Azure Functions
 description: Learn how to run Azure Functions as Dapr topic data changes.
 ms.topic: reference
-ms.date: 05/10/2024
+ms.date: 10/13/2026
 ms.author: nigreenf
 ms.reviewer: hannahhunter
 ms.subservice: dapr
@@ -13,6 +13,8 @@ zone_pivot_groups: programming-languages-set-functions-lang-workers
 ---
 
 # Dapr Topic trigger for Azure Functions
+
+[!INCLUDE [dapr-support](../../includes/functions-dapr-support-limitations.md)]
 
 Azure Functions can be triggered on a Dapr topic subscription using the following Dapr events.
 
@@ -45,9 +47,9 @@ public static void Run(
 
  
 # [Isolated process](#tab/isolated-process)
-
+<!--
 :::code language="csharp" source="~/azure-functions-dapr-extension/samples/dotnet-isolated-azurefunction/Trigger/TransferEventBetweenTopics.cs" range="20-29"::: 
-
+-->
 ---
 
 ::: zone-end 

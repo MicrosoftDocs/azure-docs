@@ -2,12 +2,12 @@
 title: "include file"
 description: "include file"
 services: storage
-author: stevenmatthew
+author: diberry
 ms.service: azure-storage
 ms.subservice: common-concepts
 ms.topic: "include"
 ms.date: 02/21/2025
-ms.author: shaas
+ms.author: diberry
 ms.custom: "include file", references_regions
 ---
 

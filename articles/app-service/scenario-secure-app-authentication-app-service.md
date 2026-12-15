@@ -1,11 +1,11 @@
 ---
 title: Quickstart - Add app authentication to a web app
 description: Learn how to enable app authentication for a web app running on Azure App Service. Limit access to the web app to users in your organization​.
-author: cephalin
-ms.author: cephalin
+author: btardif
+ms.author: byvinyal
 ms.service: azure-app-service
 ms.topic: tutorial
-ms.date: 03/17/2026
+ms.date: 04/17/2026
 ms.reviewer: mahender
 ms.custom: azureday1, AppServiceIdentity
 #Customer intent: As an application developer, enable authentication and authorization for a web app running on Azure App Service.

@@ -6,7 +6,7 @@ services: private-link
 author: asudbring
 ms.service: azure-private-link
 ms.topic: concept-article
-ms.date: 03/30/2026
+ms.date: 08/11/2026
 ms.author: allensu
 ms.custom:
   - references_regions
@@ -85,8 +85,8 @@ A private-link resource is the destination target of a specified private endpoin
 | Azure Cache for Redis Enterprise | Microsoft.Cache/redisEnterprise | redisEnterprise |
 | Azure Container Apps | Microsoft.App/ManagedEnvironments | managedEnvironments |
 | Azure Container Registry | Microsoft.ContainerRegistry/registries | registry |
-| Azure Cosmos DB | Microsoft.AzureCosmosDB/databaseAccounts | SQL, MongoDB, Cassandra, Gremlin, Table |
-| Azure Cosmos DB for MongoDB vCore | Microsoft.DocumentDb/mongoClusters | mongoCluster |
+| Azure Cosmos DB | Microsoft.DocumentDB/databaseAccounts | Sql, SqlDedicated, MongoDB, Cassandra, Gremlin, Table, Analytical |
+| Azure DocumentDB | Microsoft.DocumentDB/mongoClusters | mongoCluster |
 | Azure Cosmos DB for PostgreSQL | Microsoft.DBforPostgreSQL/serverGroupsv2 | coordinator |
 | Azure Data Explorer | Microsoft.Kusto/clusters | cluster |
 | Azure Data Factory | Microsoft.DataFactory/factories | dataFactory |
@@ -98,6 +98,7 @@ A private-link resource is the destination target of a specified private endpoin
 | Azure Databricks | Microsoft.Databricks/workspaces | databricks_ui_api, browser_authentication |
 | Azure Device Provisioning Service | Microsoft.Devices/provisioningServices | iotDps |
 | Azure Digital Twins | Microsoft.DigitalTwins/digitalTwinsInstances | API |
+| Azure Durable Task Scheduler | Microsoft.DurableTask/schedulers | scheduler |
 | Azure Event Grid | Microsoft.EventGrid/domains | domain |
 | Azure Event Grid | Microsoft.EventGrid/topics  | topic |
 | Azure Event Hub | Microsoft.EventHub/namespaces | namespace |
@@ -113,7 +114,7 @@ A private-link resource is the destination target of a specified private endpoin
 | Azure Managed Disks | Microsoft.Compute/diskAccesses | managed disk |
 | Azure Managed Redis | Microsoft.Cache/redisEnterprise | redisEnterprise |
 | Azure Media Services | Microsoft.Media/mediaservices | keydelivery, liveevent, streamingendpoint |
-| Azure Migrate | Microsoft.Migrate/assessmentProjects | project |
+| Azure Catalyst | Microsoft.Migrate/assessmentProjects | project |
 | Azure Monitor Private Link Scope | Microsoft.Insights/privatelinkscopes | azuremonitor |
 | Azure Relay | Microsoft.Relay/namespaces | namespace |
 | Azure Service Bus | Microsoft.ServiceBus/namespaces | namespace |

@@ -3,12 +3,12 @@ title: 'Install Palo Alto Networks Cloud NGFW in a Virtual WAN hub'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure Palo Alto Networks Cloud NGFW in a Virtual WAN hub.
 services: virtual-wan
-author: wtnlee
+author: Ajitbhu
 
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 07/31/2023
-ms.author: wellee
+ms.author: ajitbhu
 ms.custom: 
     - sfi-image-nochange
     - references_regions

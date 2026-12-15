@@ -7,8 +7,8 @@ ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-linux
 manager: timlt
-author: MSSedusch
-ms.author: sedusch
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.date: 03/12/2026
 ms.custom: subject-rbac-steps
 # Customer intent: "As a system administrator managing SAP systems, I want to configure Azure Blob Storage for SAP Information Lifecycle Management, so that I can efficiently store and manage archive data while ensuring compliance and security."

@@ -3,10 +3,10 @@ ROBOTS: NOINDEX
 title: HTTP/2 support in Azure Content Delivery Network
 description: Azure Content Delivery Network supports HTTP/2, which has benefits over HTTP/1, such as multiplexing and concurrency, header compression, and stream dependencies.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: kumudd
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: concept-article
 ms.date: 02/28/2026
 # Customer intent: "As a web developer, I want to utilize HTTP/2 in my application, so that I can improve performance and enhance the user experience with faster load times and efficient resource management."

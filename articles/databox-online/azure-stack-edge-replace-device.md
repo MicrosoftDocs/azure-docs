@@ -2,12 +2,12 @@
 title: Azure Stack Edge device replacement 
 description: Describes how to get a replacement Azure Stack Edge device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 02/22/2021
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Replace your Azure Stack Edge device

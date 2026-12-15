@@ -1,10 +1,10 @@
 ---
 title: Emergency calling - Azure Communication Services
 description: Learn how to implement emergency calling for PSTN in your Azure Communication Services application.
-author: boris-bazilevskiy
-manager: rcole
+author: diberry
+manager: henikaraa
 services: azure-communication-services
-ms.author: rcole
+ms.author: diberry
 ms.date: 07/20/2023
 ms.topic: concept-article
 ms.service: azure-communication-services
@@ -12,6 +12,8 @@ ms.subservice: pstn
 ---
 
 # Emergency calling concepts
+
+[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 
 [!INCLUDE [Emergency Calling Notice](../../includes/emergency-calling-notice-include.md)]
 

@@ -2,12 +2,11 @@
 title: Create a Data Collection Rule for Azure Change Tracking and Inventory
 description: Learn how to create a data collection rule (DCR) for Azure Change Tracking and Inventory.
 #customer intent: As a customer, I want to create a data collection rule (DCR) for Azure Change Tracking and Inventory so that I can collect and manage data effectively.
-services: automation
 ms.date: 12/03/2025
 ms.topic: how-to
 ms.service: azure-change-tracking-inventory
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: gurkisingh
+author: gurkiratsingh2021
 ms.custom: sfi-image-nochange
 ---
 

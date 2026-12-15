@@ -4,8 +4,8 @@ titleSuffix: Azure Lab Services
 description: Learn how to access a VM (student view) in Azure Lab Services from Canvas. 
 services: lab-services
 ms.service: azure-lab-services
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.topic: tutorial
 ms.date: 07/04/2023
 ---

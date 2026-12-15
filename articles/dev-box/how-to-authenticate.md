@@ -3,8 +3,8 @@ title: Authenticate to Microsoft Dev Box REST APIs
 description: Learn how to authenticate to Microsoft Dev Box REST APIs as administrator or developer, by using the Azure CLI.
 ms.service: dev-box
 ms.topic: concept-article
-ms.author: rosemalcolm
-author: RoseHJM
+ms.author: rabououn
+author: ramiMSFT
 ms.date: 01/31/2025
 
 #customer intent: As a developer, I want to learn how to authenticate to Microsoft Dev Box REST APIs, so that I can securely interact with Microsoft Dev Box services.

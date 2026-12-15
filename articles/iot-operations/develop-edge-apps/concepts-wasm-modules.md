@@ -1,12 +1,12 @@
 ---
 title: Understand WebAssembly modules and graph definitions for data flow graphs
 description: Understand WebAssembly module architecture, operator types, host APIs, and WIT schemas for Azure IoT Operations data flow graphs.
-author: sethmanheim
-ms.author: sethm
+author: dominicbetts
+ms.author: dobett
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: concept-article
-ms.date: 04/01/2026
+ms.date: 10/20/2026
 ai-usage: ai-assisted
 ---
 
@@ -36,6 +36,8 @@ Graph Definition → References Module → Provides Operator → Processes Data
      ↓                    ↓               ↓              ↓
 "temperature:1.0.0" → temperature.wasm → map function → °F to °C
 ```
+
+The module reference is relative to the registry endpoint host. If the module artifact is stored under a repository path, include that path in the module reference. For example, with registry endpoint host `ghcr.io`, use `azure-samples/explore-iot-operations/temperature:1.0.0` to reference `ghcr.io/azure-samples/explore-iot-operations/temperature:1.0.0`. With a flat private registry layout, `temperature:1.0.0` references `<registry-host>/temperature:1.0.0`.
 
 This separation lets you reuse the same module with different graph configurations, version modules independently, and change behavior through configuration parameters without rebuilding.
 
@@ -341,7 +343,7 @@ WASM modules run in a sandboxed environment with limited resources. Keep these g
 
 ## Versioning and CI/CD
 
-Use semantic versioning for your modules and graph definitions. The dataflow graph references artifacts by name and tag (for example, `temperature:1.0.0`), so you can update modules without changing graph definitions by pushing a new version with the same tag.
+Use semantic versioning for your modules and graph definitions. The dataflow graph references artifacts by path and tag (for example, `temperature:1.0.0` for a flat registry layout or `factory/graphs/temperature:1.0.0` for a nested repository layout). You can update modules without changing graph definitions by pushing new content to the same tag.
 
 For automated builds, a typical pipeline looks like:
 
@@ -445,6 +447,41 @@ metrics.record_to_histogram("processing_duration", HistogramValue_F64(duration_m
 
 ---
 
+### File store (preview)
+
+Read and write whole files backed by cluster storage without granting general filesystem access:
+
+```rust
+use wasm_graph_sdk::file_store;
+
+let bytes = file_store::get("model-input", "frame-0042.png")?;
+file_store::set("results", "frame-0042.json", &result_bytes)?;
+```
+
+The graph grants each store a directory on a persistent volume claim and a read-only or read/write permission. Use this API when the data an operator needs is too large for a message payload, within the [current file size limits](./howto-webassembly-file-store.md#current-file-size-limits). Reads and writes have different limits: reading a file doesn't guarantee that the module can write it back. To learn more, see [Read and write files from WASM data flow graphs with the file store (preview)](./howto-webassembly-file-store.md).
+
+### Command invoker (mRPC)
+
+Call a request-response service over MQTT and use the reply while processing a message:
+
+```rust
+use wasm_graph_sdk::command_invoker::{self, CommandRequest, FormatIndicator, SerializedPayload};
+
+let response = command_invoker::invoke(&CommandRequest {
+    topic: "services/value/getvalue".to_string(),
+    command_name: "GetValue".to_string(),
+    payload: SerializedPayload {
+        payload: request_bytes,
+        content_type: "application/json".to_string(),
+        format_indicator: FormatIndicator::Utf8EncodedCharacterData,
+    },
+    custom_user_data: vec![],
+    timeout_secs: 3,
+});
+```
+
+Use this API for remote enrichment, lookups, and routing decisions. To learn more, see [Call services from WASM data flow graphs with the command invoker](./howto-webassembly-command-invoker.md).
+
 ## ONNX inference
 
 To embed and run small ONNX models inside your modules for in-band inference, see [Run ONNX inference in WebAssembly data flow graphs](./howto-wasm-onnx-inference.md).
@@ -518,7 +555,9 @@ variant data-model {
 
 - [Build WASM modules for data flows](howto-build-wasm-modules.md)
 - [Create stateful WASM graphs with the state store](howto-wasm-state-store.md)
+- [Call services from WASM data flow graphs with the command invoker](howto-webassembly-command-invoker.md)
 - [Use schema registry with WASM modules](howto-wasm-schema-registry.md)
+- [Read and write files from WASM data flow graphs with the file store (preview)](howto-webassembly-file-store.md)
 - [Debug WASM modules](howto-debug-wasm-modules.md)
 - [Test WASM modules](howto-test-wasm-modules.md)
 - [Configure graph definitions](howto-configure-wasm-graph-definitions.md)

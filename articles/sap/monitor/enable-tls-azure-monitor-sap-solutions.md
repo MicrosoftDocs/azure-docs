@@ -1,12 +1,12 @@
 ---
 title: TLS 1.2 secure communication in Azure Monitor for SAP solutions
 description: Learn about secure communication with TLS 1.2 or later in Azure Monitor for SAP solutions, including supported certificate types and how encryption works.
-author: sameeksha91
+author: mattmcinnes
 ms.service: sap-on-azure
 ms.subservice: sap-monitor
 ms.topic: concept-article
 ms.date: 03/30/2026
-ms.author: sakhare
+ms.author: mattmcinnes
 #Customer intent: As an SAP Basis or cloud infrastructure team member, I want to enable TLS 1.2 or later for Azure Monitor for SAP solutions so that I can ensure secure communication and protect telemetry data during transit.
 ---
 

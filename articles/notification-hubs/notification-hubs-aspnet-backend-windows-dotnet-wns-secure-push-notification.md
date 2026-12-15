@@ -1,7 +1,7 @@
 ---
 title: Azure Notification Hubs Secure Push for Windows
 description: Learn how to send secure push notifications in Azure. Code samples written in C# using the .NET API.
-author: sethmanheim
+author: diberry
 manager: lizross
 editor: thsomasu
 services: notification-hubs
@@ -11,7 +11,7 @@ ms.tgt_pltfrm: windows
 ms.devlang: csharp
 ms.topic: article
 ms.date: 09/14/2020
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ms.custom: devx-track-csharp, devx-track-dotnet

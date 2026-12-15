@@ -2,12 +2,12 @@
 title: "include file"
 description: "include file"
 services: storage
-author: stevenmatthew
+author: normesta
 ms.service: azure-storage
 ms.subservice: common-concepts
 ms.topic: "include"
 ms.date: 11/07/2025
-ms.author: shaas
+ms.author: normesta
 ms.custom: "include file", references_regions
 ---
 

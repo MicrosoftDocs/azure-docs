@@ -3,6 +3,7 @@ title: Recover data from an Azure Backup Server by using Azure Backup
 description: Recover the data you've protected to a Recovery Services vault from any Azure Backup Server registered to that vault.
 ms.topic: how-to
 ms.date: 07/16/2025
+ms.update-cycle: 1825-days
 ms.service: azure-backup
 ms.custom: engagement-fy24
 author: AbhishekMallick-MS
@@ -20,7 +21,7 @@ This article describes how to recover data from Azure Backup Server.
 You can use Azure Backup Server to recover the data you've backed-up to a Recovery Services vault. The process for doing so is integrated into the Azure Backup Server management console, and is similar to the recovery workflow for other Azure Backup components.
 
 > [!NOTE]
-> This article is applicable for [System Center Data Protection Manager 2012 R2 with UR7 or later](https://support.microsoft.com/kb/3065246), combined with the [latest Azure Backup agent](https://aka.ms/azurebackup_agent).
+> This article is applicable for [System Center Data Protection Manager 2012 R2 with UR7 or later](https://catalog.update.microsoft.com/search.aspx?q=3065246), combined with the [latest Azure Backup agent](https://aka.ms/azurebackup_agent).
 
 ## Recover the data
 

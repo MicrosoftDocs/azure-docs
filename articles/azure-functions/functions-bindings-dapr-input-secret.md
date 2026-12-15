@@ -2,7 +2,7 @@
 title: Dapr Secret input binding for Azure Functions
 description: Learn how to access Dapr Secret input binding data during function execution in Azure Functions.
 ms.topic: reference
-ms.date: 05/10/2024
+ms.date: 10/13/2026
 ms.author: nigreenf
 ms.reviewer: hannahhunter
 ms.subservice: dapr
@@ -13,6 +13,8 @@ zone_pivot_groups: programming-languages-set-functions-lang-workers
 ---
 
 # Dapr Secret input binding for Azure Functions
+
+[!INCLUDE [dapr-support](../../includes/functions-dapr-support-limitations.md)]
 
 The Dapr secret input binding allows you to read secrets data as input during function execution.
 
@@ -42,9 +44,9 @@ public static void Run(
 # [Isolated process](#tab/isolated-process)
 
 More samples for the Dapr input secret binding are available in the [GitHub repository](https://github.com/Azure/azure-functions-dapr-extension/blob/master/samples/dotnet-isolated-azurefunction/InputBinding).
-
+<!--
 :::code language="csharp" source="~/azure-functions-dapr-extension/samples/dotnet-isolated-azurefunction/InputBinding/RetrieveSecret.cs" range="18-35"::: 
-
+-->
 ---
 
 ::: zone-end 

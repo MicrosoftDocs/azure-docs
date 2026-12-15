@@ -2,8 +2,8 @@
 title: Quickstart - Add emergency calling to your app
 titleSuffix: An Azure Communication Services quickstart
 description: In this quickstart, you learn how to add emergency calling to your app by using Azure Communication Services.
-author: boris-bazilevskiy
-ms.author: bobazile
+author: diberry
+ms.author: diberry
 ms.date: 07/20/2023
 ms.topic: quickstart
 ms.service: azure-communication-services
@@ -13,6 +13,8 @@ ms.custom: mode-other, devx-track-js
 ---
 
 # Quickstart: Add emergency calling
+
+[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 
 Add emergency calling to your PSTN-enabled application by using the Azure Communication Services Calling SDK.
 

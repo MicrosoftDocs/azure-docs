@@ -5,14 +5,17 @@ description: Learn how to set the Append Variable activity to add a value to an 
 ms.subservice: orchestration
 ms.custom: synapse
 ms.topic: concept-article
-author: kromerm
-ms.author: makromer
+author: dcstwh
+ms.author: weetok
 ms.reviewer: whhender
 ms.date: 09/26/2024
 ---
 
 # Append Variable activity in Azure Data Factory and Synapse Analytics
 [!INCLUDE[appliesto-adf-asa-md](includes/appliesto-adf-asa-md.md)]
+
+> [!TIP]
+> For the equivalent activity in Data Factory in Microsoft Fabric, see [Append Variable activity](/fabric/data-factory/append-variable-activity).
 Use the Append Variable activity to add a value to an existing array variable defined in a Data Factory or Synapse Analytics pipeline.
 
 ## Create an Append Variable activity with UI

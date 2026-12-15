@@ -9,9 +9,9 @@ metadata:
   description: Learn to use Azure VMware Solution to deploy a VMware Software-defined Data Center (SDDC) private cloud to Azure. 
   ms.service: azure-vmware 
   ms.topic: hub-page 
-  author: jjaygbay1
-  ms.author: jacobjaygbay 
-  ms.date: 4/1/2024 
+  author: mattmcinnes
+  ms.author: mattmcinnes 
+  ms.date: 11/2/2026 
 
 
 highlightedContent:
@@ -21,9 +21,9 @@ highlightedContent:
     - title: What's Azure VMware Solution? 
       itemType: overview
       url: /azure/azure-vmware/introduction
-    - title: Introduction to Azure VMware Solution Generation 2 Private Clouds
-      itemType: overview
-      url: /azure/azure-vmware/native-introduction
+    - title: Introducing VMware Cloud Foundation 9.1
+      itemType: whats-new
+      url: /azure/azure-vmware/architecture-vmware-cloud-foundation
     - title: Networking
       itemType: how-to-guide
       url: tutorial-expressroute-global-reach-private-cloud.md
@@ -223,10 +223,6 @@ additionalContent:
         # Card
         - title: Operate and monitor
           links:
-            - text: Run Command
-              url: using-run-command.md
-            - text: Use Set-ToolsRepo Run Command
-              url: use-set-toolsrepo-run-command.md
             - text: Configure VMware Syslogs
               url: configure-vmware-syslogs.md
             - text: Send syslogs to log management solutions via Azure Logic Apps
@@ -237,3 +233,14 @@ additionalContent:
               url: configure-azure-vmware-solution-metrics.md
             - text: Arc-enabled Azure VMware Solution
               url: deploy-arc-for-azure-vmware-solution.md
+        # Card
+        - title: Run Command
+          links:
+            - text: Run Command
+              url: using-run-command.md
+            - text: Execute Run Command
+              url: troubleshoot-run-command.md
+            - text: Run Command Management Package Esxtop Cmdlet
+              url: run-command-esxtop.md
+            - text: Run Command Management Set-ToolsRepo Cmdlet
+              url: use-set-toolsrepo-run-command.md

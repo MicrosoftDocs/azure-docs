@@ -3,10 +3,11 @@ title: Chat completion configuration
 titleSuffix: Azure App Configuration
 description: Learn how to create chat completion configuration in Azure App Configuration.
 ms.service: azure-app-configuration
-author: MaryanneNjeri
-ms.author: mgichohi
+author: maud-lv
+ms.author: malev
+ms.reviewer: mgichohi
 ms.topic: how-to
-ms.date: 11/21/2025
+ms.date: 06/22/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ---
@@ -14,6 +15,9 @@ ms.collection: ce-skilling-ai-copilot
 # Chat Completion configuration in Azure App Configuration
 
 Chat completion is an AI capability that enables models to generate conversational responses based on a series of messages. Unlike simple text completion, chat completion maintains context across multiple exchanges, simulating a natural conversation. With chat completion configuration, you can define and manage how AI models respond within your application. A typical configuration includes model selection, system and user prompts, and model-specific settings such as temperature or token limits.
+
+> [!IMPORTANT]
+> The chat completion configuration experience will retire on **October 20, 2027**. Existing configurations continue to work. Manage AI settings through App Configuration key values.
 
 ## Prerequisites
 - An Azure account with an active subscription. [Create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
@@ -31,7 +35,7 @@ In this section, you create a chat completion configuration in Azure portal usin
     - **Model**: Select **gpt-4o**.
     
     > [!div class="mx-imgBorder"]
-    > ![Screenshot shows the create new AI configuration form.](./media/create-ai-chat-completion-config.png)
+    > ![Screenshot shows the create new AI configuration form.](./media/howto-chat-completion-config/create-ai-chat-completion-config.png)
     
 1. Leave the rest of the values as default then select **Apply**.
 
@@ -45,7 +49,7 @@ You successfully added your chat completion configuration named **ChatApp:ChatCo
 
 1. Follow the [Get started with Azure OpenAI Service](/azure/ai-foundry/openai/how-to/create-resource) to create and deploy an Azure OpenAI service resource with a **gpt-4o** model. Note down the deployment name for later use.
 
-1. In your Azure OpenAI resource, from the **Resource Management** menu, select **Keys and Endpoint** and copy the Azure OpenAI resource endpoint. It should follow the format: `https://<open-ai-resource-name>.openai.azure.com`. If using the API key for authentication, copy the API key as well.
+1. In your Azure OpenAI resource, from the **Resource Management** menu, select **Keys and Endpoint** and copy the Azure OpenAI resource endpoint. It should follow the format: `https://<OpenAIResourceName>.openai.azure.com`. If using the API key for authentication, copy the API key as well.
 
 1. Navigate to your App Configuration store and add the following key-values. Leave **Label** and **Content Type** with their default values. For more information about how to add key-values to a store using the Azure portal or the CLI, go to [Create a key-value](./quickstart-azure-app-configuration-create.md#create-a-key-value).
 

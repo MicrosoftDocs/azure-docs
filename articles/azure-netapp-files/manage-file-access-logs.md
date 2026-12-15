@@ -5,7 +5,7 @@ services: azure-netapp-files
 author: b-ahibbard
 ms.service: azure-netapp-files
 ms.topic: how-to
-ms.date: 12/19/2025
+ms.date: 11/19/2026
 ms.author: anfdocs
 ms.custom: references_regions
 # Customer intent: As a storage administrator, I want to enable file access logs on Azure NetApp Files volumes so that I can monitor file access operations and troubleshoot access issues effectively.
@@ -17,7 +17,8 @@ File access logs provide file access logging for individual volumes, capturing f
 ## Considerations
 
 >[!IMPORTANT]
->The file access logs feature is only supported with SMB3, NFSv4.1, and dual-protocol volumes. It's not supported on NFSv3 volumes. 
+> * The file access logs feature is only supported with SMB3, NFSv4.1, cache volumes, and dual-protocol volumes. It's not supported on NFSv3 volumes. 
+> * The file access logs feature is only supported on cache volumes from API version 2026-04-01 and onwards.
 
 * Once file access logs are enabled on a volume, they can take up to 75 minutes to become visible. 
 * Each log entry consumes approximately 1 KB of space.
@@ -26,6 +27,7 @@ File access logs provide file access logging for individual volumes, capturing f
 * Before enabling file access logs on a volume, either [access control lists (ACLs)](configure-access-control-lists.md) or Audit access control entries (ACEs) need to be set on a file or directory. You must set ACLs or Audit ACEs after mounting a volume.  
     >[!IMPORTANT]
     >For dual-protocol volumes using the NTFS security style, you must set Audit ACLs from a Windows machine. For dual-protocol volumes using UNIX security style, Audit ACLs must be set from a Linux machine.
+* Before enabling file access logs on cache volumes, you must enable auditing on the origin volume.
 * Azure NetApp Files file access logs provide detailed information about successful and failed requests to the storage service. This information can be used to monitor individual requests and to diagnose file access issues. Requests are logged on a best-effort basis, meaning that most requests result in a log record, but the completeness and timeliness of file access logs aren't guaranteed. The Azure NetApp Files file access logs feature doesn't provide explicit or implicit expectations or guarantees around logging for auditing and compliance purposes.  
 
 
@@ -36,7 +38,14 @@ File access logs provide file access logging for individual volumes, capturing f
     * System access control list (SACL) settings for logging should be used sparingly. Frequent operations (for example, READ or GET) can have significant performance impact, but have limited logging value. It's recommended that SACL setting not log these frequent operations to conserve performance. 
     * SACL policy additions aren't currently supported with file access logs. 
 * With clubbing events such as READ/WRITE, only a handful of operation per file read or write are captured to reduce event logging rate.  
-* File access logs support a [log generation rate metric](azure-netapp-files-metrics.md). 
+* File access logs support a customer-visible metric named `FileAccessLogGenerated`. This metric shows the amount of file access log data generated for a subscription. The value is reported every five minutes and represents the file access log events generated during that interval. The metric is scoped to the subscription, so it can't be associated with an Azure NetApp Files volume or capacity pool. Instead, the metric value is reported for each NetApp account in the subscription, provided the NetApp account has at least one volume with file access logs enabled. 
+
+    To view this metric in the Azure portal, perform the following steps:
+    
+    1. Navigate to your NetApp account, expand **Monitoring**, and select **Metrics**. 
+    1. Set **Metric namespace** to **NetApp account standard**, then select **FileAccessLogGenerated** from the **Metric** dropdown to display the graph.
+
+    :::image type="content" source="./media/manage-file-access-logs/file-access-log-generated-metric.png" alt-text="Screenshot of the file access log metric." lightbox="./media/manage-file-access-logs/file-access-log-generated-metric.png":::
 
     If the rate of file access event generation exceeds 64 MiB/minute, the [Activity log](monitor-azure-netapp-files.md) sends a message stating that the rate of file access log generation is exceeding the limit. If log generation exceeds the limit, logging events can be delayed or dropped. If you're approaching this limit, disable noncritical auditing ACLs to reduce the event generation rate. As a precaution, you can [create an alert](/azure/azure-monitor/alerts/alerts-create-activity-log-alert-rule) for this event.
  
@@ -68,6 +77,7 @@ The events capture in file access logs depend on the protocol of your volume.
 * Hard link
 * Open object
 * Open object with the intent to delete
+* Permissions changed
 * Read
 * Rename
 * Set attribute 
@@ -93,6 +103,7 @@ Availability for file access log is limited to the following regions:
 - East US 2
 - France Central 
 - Germany North
+- Germany West Central
 - Israel Central 
 - Italy North
 - Japan East
@@ -101,6 +112,7 @@ Availability for file access log is limited to the following regions:
 - Korea South
 - Malaysia West 
 - New Zealand North
+- North Central US
 - North Europe
 - Norway East
 - Norway West
@@ -163,22 +175,196 @@ When configuring the Audit ACE, ensure you use the `U:` prefix to denote it's an
     Under **Logs > Categories**, select **ANFFileAccess** then set the retention period of the logs. 
 :::image type="content" source="./media/manage-file-access-logs/logs-diagnostic-settings-enable.png" alt-text="Screenshot of Azure Diagnostic settings menu with file access diagnostic setting.":::
 1. Select one of the destination options for the logs:
-    * Archive to a storage account
-    * Stream to an event hub
-    * Send to Log Analytics workplace
-    * Send to a partner solution
+    * Archive to a storage account  
+    * Stream to an event hub  
+    * Send to Log Analytics workplace  
+    * Send to a partner solution     
+    
+      >[!NOTE]
+      >If you stream file access logs to an Event Hub with a firewall or private endpoint configured, you must enable **Allow trusted Microsoft services to bypass this firewall** on the Event Hubs namespace. This setting requires the Standard tier or higher.
+
 1. Save the settings.
 
 ## Disable file access logs
 
-1. In the **Volumes** menu, select the volume on which you want to disable file access logs.
-2. Select the **Diagnostic setting** menu from the left-hand pane. 
-3. In the **Diagnostic settings** page, deselect **Audit**. This automatically deselects **ANFFileAccess**.
-4. Select **Save**. 
+To disable file access logs, delete the diagnostic setting that sends the `ANFFileAccess` category. Azure Monitor doesn't let you save a diagnostic setting with no categories selected, so deselecting **Audit** or **ANFFileAccess** alone doesn't work if it's the only category in the setting. 
 
->[!NOTE]
->After disabling file access logs, you must wait at least ten minutes before attempting to enable or re-enable file access logs on any volume.
+1. In the **Volumes** menu, select the volume on which you want to disable file access logs. 
+1. Under **Monitoring**, select **Diagnostic settings**. 
+1. Find the diagnostic setting that includes **ANFFileAccess**, then select **Edit setting**. 
+1. Select **Delete**, then select **Yes** to confirm. 
+
+If the diagnostic setting also collects other log categories or metrics you want to keep, deselect only **ANFFileAccess**, then select **Save**. 
+
+You can also delete the setting with the Azure CLI:   
+
+```azurecli 
+
+az monitor diagnostic-settings delete \
+--name <setting-name> \
+--resource <volume-resource-id> 
+
+``` 
+>[!NOTE] 
+>After disabling file access logs, you must wait at least ten minutes before attempting to enable or re-enable file access logs on any volume. 
  
+## Enable file access logs for cache volumes
+
+The following is an example to enable file access logs for cache volumes:
+
+Request:
+```
+curl --request PUT \
+--url 'https://management.azure.com/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/shn-cache-scus-rg3/providers/Microsoft.NetApp/netAppAccounts/shn-women-scus-na/capacityPools/cp1/caches/shn-nfs-cache101/providers/microsoft.insights/diagnosticSettings/log-analytics-setting?api-version=2021-05-01-preview' \
+--header 'authorization: Bearer <TOKEN>' \
+--header 'content-type: application/json' \
+--data '{
+  "name": "log-analytics-setting",
+  "properties": {
+      "logs": [
+          {
+              "category": "ANFFileAccess",
+              "categoryGroup": null,
+              "enabled": true,
+              "retentionPolicy": {
+                  "days": 0,
+                  "enabled": false
+              }
+          }
+      ],
+      "metrics": [
+          {
+              "enabled": false,
+              "retentionPolicy": {
+                  "days": 0,
+                  "enabled": false
+              },
+              "category": "AllMetrics"
+          }
+      ],
+      "workspaceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/shn-cache-scus-rg3/providers/Microsoft.OperationalInsights/workspaces/shn-log-analytics-workspace",
+      "logAnalyticsDestinationType": null
+  }
+}
+```
+
+Response:
+```
+{
+  "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/shn-cache-scus-rg3/providers/microsoft.netapp/netappaccounts/shn-women-scus-na/capacitypools/cp1/caches/shn-nfs-cache101/providers/microsoft.insights/diagnosticSettings/log-analytics-setting",
+  "type": "Microsoft.Insights/diagnosticSettings",
+  "name": "log-analytics-setting",
+  "location": null,
+  "kind": null,
+  "tags": null,
+  "properties": {
+    "storageAccountId": null,
+    "serviceBusRuleId": null,
+    "workspaceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/shn-cache-scus-rg3/providers/Microsoft.OperationalInsights/workspaces/shn-log-analytics-workspace",
+    "eventHubAuthorizationRuleId": null,
+    "eventHubName": null,
+    "metrics": [
+      {
+        "timeGrain": "PT1M",
+        "category": "AllMetrics",
+        "enabled": false,
+        "retentionPolicy": {
+          "enabled": false,
+          "days": 0
+        }
+      }
+    ],
+    "logs": [
+      {
+        "category": "ANFFileAccess",
+        "categoryGroup": null,
+        "enabled": true,
+        "retentionPolicy": {
+          "enabled": false,
+          "days": 0
+        }
+      }
+    ],
+    "logAnalyticsDestinationType": null
+  },
+  "identity": null
+}
+```
+
+## Fetch diagnostic settings on a cache volume
+
+The following is an example to fetch diagnostic settings on a cache volume:
+
+Request:
+```
+curl --request GET \
+  --url 'https://management.azure.com/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/shn-cache-scus-rg3/providers/Microsoft.NetApp/netAppAccounts/shn-women-scus-na/capacityPools/cp1/caches/shn-nfs-cache101/providers/microsoft.insights/diagnosticSettings?api-version=2021-05-01-preview' \
+  --header 'authorization: Bearer <TOKEN>' \
+  --header 'content-type: application/json'
+```
+
+Response:
+```
+{
+  "value": [
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourcegroups/shn-cache-scus-rg3/providers/microsoft.netapp/netappaccounts/shn-women-scus-na/capacitypools/cp1/caches/shn-nfs-cache101/providers/microsoft.insights/diagnosticSettings/log-analytics-setting",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "name": "log-analytics-setting",
+      "location": "southcentralus",
+      "kind": null,
+      "tags": null,
+      "properties": {
+        "storageAccountId": null,
+        "serviceBusRuleId": null,
+        "workspaceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/shn-cache-scus-rg3/providers/Microsoft.OperationalInsights/workspaces/shn-log-analytics-workspace",
+        "eventHubAuthorizationRuleId": null,
+        "eventHubName": null,
+        "metrics": [
+          {
+            "category": "AllMetrics",
+            "enabled": false,
+            "retentionPolicy": {
+              "enabled": false,
+              "days": 0
+            }
+          }
+        ],
+        "logs": [
+          {
+            "category": "ANFFileAccess",
+            "categoryGroup": null,
+            "enabled": true,
+            "retentionPolicy": {
+              "enabled": false,
+              "days": 0
+            }
+          }
+        ],
+        "logAnalyticsDestinationType": null
+      },
+      "identity": null
+    }
+  ]
+}    
+```
+
+## Disable file access logs on cache volumes by removing diagnostic setting
+
+The following is an example to disable file access logs on cache volumes by removing diagnostic setting:
+
+Request:
+```
+curl --request DELETE \
+--url 'https://management.azure.com/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/shn-cache-scus-rg3/providers/Microsoft.NetApp/netAppAccounts/shn-women-scus-na/capacityPools/cp1/caches/shn-nfs-cache101/providers/microsoft.insights/diagnosticSettings/log-analytics-setting?api-version=2021-05-01-preview' \
+--header 'authorization: Bearer <TOKEN>'
+```
+
+Response:
+```
+200 OK
+```
+
 ## Next Steps
 
 * [Security FAQs](faq-security.md) 

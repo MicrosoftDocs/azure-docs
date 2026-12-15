@@ -2,12 +2,12 @@
 title: Use the Azure portal to troubleshoot Azure Data Box Gateway | Microsoft Docs 
 description: Learn how to troubleshoot issues on your Azure Data Box Gateway. You can run diagnostics, collect information for Support, and use logs to troubleshoot.
 services: databox
-author: stevenmatthew
+author: Bapic
 
 ms.service: azure-data-box-gateway
 ms.topic: troubleshooting
 ms.date: 06/09/2021
-ms.author: shaas
+ms.author: bchakra
 ms.custom: sfi-image-nochange
 # Customer intent: "As a support technician, I want to troubleshoot Azure Data Box Gateway issues using diagnostic tests and log analysis, so that I can efficiently resolve customer problems and ensure smooth operation of the device."
 ---

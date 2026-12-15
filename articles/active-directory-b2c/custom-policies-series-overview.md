@@ -3,15 +3,15 @@ title: Create and run your own custom policies in Azure AD B2C
 titleSuffix: Azure AD B2C
 description: Learn how to create and run custom policies in Azure AD B2C. Follow a how-to guide series to build custom policies from scratch for complex user journeys.
 
-author: kengaderdus
+author: diberry
 manager: CelesteDG
 
-ms.service: azure-active-directory
+ms.service: entra-id
 
 ms.topic: how-to
 ms.custom: b2c-docs-improvements
 ms.date: 03/21/2025
-ms.author: kengaderdus
+ms.author: diberry
 ms.reviewer: yoelh
 ms.subservice: b2c
 

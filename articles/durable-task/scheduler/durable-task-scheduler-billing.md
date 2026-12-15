@@ -1,13 +1,13 @@
 ---
-author: hhunter-ms
+author: diberry
 title: Durable Task Scheduler billing
 titleSuffix: Durable Task
 description: "Learn how Durable Task Scheduler billing works, including Dedicated and Consumption SKU pricing, actions calculation, and compute costs. Explore pricing examples to estimate your costs."
 ms.topic: concept-article
 ms.service: durable-task
 ms.subservice: durable-task-scheduler
-ms.date: 05/01/2026
-ms.author: franlanglois
+ms.date: 11/23/2026
+ms.author: diberry
 ---
 # Durable Task Scheduler billing
 
@@ -26,7 +26,7 @@ The following table compares the two pricing models at a glance.
 | **High availability** | Supported (requires 3 CUs) | Not available |
 | **Best for** | Production workloads with predictable volume | Dev/test and variable workloads |
 
-For current pricing, see the [Durable Task Scheduler pricing page](https://azure.microsoft.com/pricing/details/durable-task-scheduler/).
+For current pricing, see the [Azure Functions pricing page](https://azure.microsoft.com/pricing/details/functions/) (which includes Durable Task Scheduler pricing information).
 
 ## What is an action?
 
@@ -65,7 +65,7 @@ In this example, Durable Task Scheduler processes each action as shown here:
 
 ## Dedicated SKU pricing and capacity
 
-The Dedicated SKU provides predictable performance through preallocated Capacity Units (CUs). Each deployment supports up to three CUs. You can create up to 25 schedulers and 25 task hubs per region per subscription with the Dedicated SKU. For more quota, [contact support](https://github.com/Azure/azure-functions-durable-extension/issues).
+The Dedicated SKU provides predictable performance through preallocated Capacity Units (CUs). Each deployment supports up to three CUs. There's no limit on the number of schedulers per subscription with the Dedicated SKU. You can create up to 25 task hubs per scheduler. You can't increase the task hub limit.
 
 ### Key features
 
@@ -116,7 +116,7 @@ A software as a service (SaaS) platform supports 800 million orchestrations mont
 
 The Consumption SKU offers a pay-as-you-use model, ideal for variable workloads and development scenarios. 
 
-You can create up to 10 schedulers and 5 task hubs per region per subscription with the Consumption SKU. For more quota, [contact support](https://github.com/Azure/azure-functions-durable-extension/issues).
+You can create up to 10 schedulers per region per subscription and up to 5 task hubs per scheduler with the Consumption SKU. You can't increase these limits.
 
 ### Key features
 
@@ -128,11 +128,12 @@ You can create up to 10 schedulers and 5 task hubs per region per subscription w
 
 ### Example 1
 
-A development team is testing simple orchestrations, each with three actions (using [the "Hello City" pattern](https://github.com/Azure-Samples/Durable-Task-Scheduler/tree/main/samples/durable-functions/dotnet/HelloCities)), and runs 10,000 orchestrations per month.
+A development team is testing simple orchestrations by using [the "Hello City" pattern](https://github.com/Azure-Samples/Durable-Task-Scheduler/tree/main/samples/durable-functions/dotnet/HelloCities) and runs 10,000 orchestrations per month. Each orchestration calls three activities, so it uses seven actions: one for the orchestrator start and two for each activity, as shown in the [earlier example](#example).
 
 | Step | Calculation | Result |
 | - | ----------- | ------ |
-| Monthly actions | 10,000 × 3 | 30,000 actions |
+| Actions per orchestration | 1 + (3 × 2) | 7 actions |
+| Monthly actions | 10,000 × 7 | 70,000 actions |
 
 ### Example 2
 
@@ -141,6 +142,46 @@ An e-commerce application experiences dynamic scaling during promotional sales e
 | Step | Calculation | Result |
 | - | ----------- | ------ |
 | Monthly actions | 20,000 × 7 | 140,000 actions |
+
+## Monthly spend examples
+
+Use your regional prices from the [Azure Functions pricing page](https://azure.microsoft.com/pricing/details/functions/) (which includes Durable Task Scheduler pricing information), then apply the formulas in this section.
+
+### Consumption SKU monthly spend example
+
+The Consumption SKU bills you by actions dispatched.
+
+| Step | Calculation |
+| - | - |
+| 1. Monthly actions | `orchestrations per month × actions per orchestration` |
+| 2. Monthly scheduler spend | `monthly actions × regional price per action` |
+
+Using the existing consumption examples in this article:
+
+| Workload | Monthly actions | Monthly scheduler spend |
+| - | - | - |
+| Example 1 (10,000 runs × 7 actions) | 70,000 | `70,000 × regional price per action` |
+| Example 2 (20,000 runs × 7 actions) | 140,000 | `140,000 × regional price per action` |
+
+### Dedicated SKU monthly spend example
+
+The Dedicated SKU bills by provisioned CUs, not by actions.
+
+| Step | Calculation |
+| - | - |
+| 1. Determine required CUs | From the capacity calculation section |
+| 2. Monthly scheduler spend | `provisioned CUs × regional monthly price per CU` |
+
+Using the existing dedicated examples in this article:
+
+| Workload | Required CUs | Monthly scheduler spend |
+| - | - | - |
+| Example 1 | 1 | `1 × regional monthly price per CU` |
+| Example 2 | 2 | `2 × regional monthly price per CU` |
+| Example 3 | 3 | `3 × regional monthly price per CU` |
+
+> [!TIP]
+> Your total monthly cost = Durable Task Scheduler spend + compute platform spend. For compute pricing, see [Compute costs](#compute-costs).
 
 ## Compute costs
 
@@ -157,7 +198,7 @@ Durable Functions runs on [Azure Functions](../../azure-functions/functions-over
 | **Premium plan** | Prewarmed instances to avoid cold starts, with virtual network connectivity. Billed per vCPU and memory second. |
 | **Dedicated (App Service) plan** | Run functions on dedicated virtual machines within an App Service plan. Best when you have underused VMs that already run other App Service instances. |
 
-For detailed Durable Functions billing behaviors (replay billing, awaiting, HTTP polling), see [Durable Functions billing](../../azure-functions/durable-functions/durable-functions-billing.md). For Azure Functions pricing, see [Azure Functions pricing](https://azure.microsoft.com/pricing/details/functions/).
+For detailed Durable Functions billing behaviors (replay billing, awaiting, HTTP polling), see [Durable Functions billing](../durable-functions/durable-functions-billing.md). For Azure Functions pricing, see [Azure Functions pricing](https://azure.microsoft.com/pricing/details/functions/).
 
 ### Durable Task SDKs
 
@@ -178,7 +219,7 @@ For detailed pricing information, see the billing documentation for each compute
 ## Related content
 
 - [Quickstart: Host a Durable Task SDK app on Azure Container Apps](../sdks/quickstart-container-apps-durable-task-sdk.md)
-- [Durable Task Scheduler pricing](https://azure.microsoft.com/pricing/details/durable-task-scheduler/)
+- [Azure Functions pricing (includes Durable Task Scheduler pricing information)](https://azure.microsoft.com/pricing/details/functions/)
 - [Throughput performance benchmarks](./durable-task-scheduler-work-item-throughput.md)
 - [Choose your orchestration framework](../common/choose-orchestration-framework.md)
-- [Durable Functions billing](../../azure-functions/durable-functions/durable-functions-billing.md)
+- [Durable Functions billing](../durable-functions/durable-functions-billing.md)

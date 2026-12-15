@@ -6,11 +6,22 @@ ms.reviewer: primittal
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 03/19/2026
+ms.date: 12/02/2026
 ms.author: primittal
 ---
 
 # Optimize Copilot Credit costs with a pre-purchase plan
+
+> [!IMPORTANT]
+> **Changes to Copilot Credit pre-purchase plan availability starting January 1, 2027**
+>
+> Starting January 1, 2027, new purchases of Copilot Credit pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
+>
+> Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+>
+> Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
+>
+> Eligible MCA-E customers can consider AI Flex Plan for participating Microsoft AI services instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview.md).
 
 Save on your Copilot Credit costs when you buy a pre-purchase plan. Pre-purchase plans are commit units (CUs) bought at discounted tiers in your purchasing currency for a specific product. The more you buy, the greater the discount. Purchased CUs pay down qualifying costs in US dollars (USD). So, if Microsoft Copilot Studio generates a retail cost of $100 based on Copilot Credit usage, then 100 Copilot Credit CUs (CCCUs) are consumed.
 
@@ -30,6 +41,9 @@ To buy a pre-purchase plan, you must have one of the following Azure subscriptio
 To get started, estimate your expected Copilot Credit usage. This helps you determine the appropriate size for your pre-purchase plan. Each pre-purchase plan has a one-year term.
 
 For example, suppose you expect to consume 1,500,000 Copilot Credit with custom agents created in Microsoft Copilot Studio. Assuming the pay-as-you-go rate for Copilot Credit to be $0.01, then at the pay-as-you-go rate, this will cost $15,000. By purchasing Tier 2 (15,000 CU) pre-purchase plan, let's say the cost of that tier is $14,100, it will give a 6% saving compared to the pay-as-you-go rate for the same usage.
+
+> [!NOTE]
+> Pre-purchase plan discounts don't combine with other discounts you might have. If you have additional discounts, the pre-purchase plan discount is applied independently, which may result in a lower effective discount rate than the listed tier percentage. Factor in your existing discounts when estimating savings.
 
 ## Purchase Copilot Credit commit units
 

@@ -4,8 +4,8 @@ titleSuffix: Azure Lab Services
 description: In this quickstart, you learn how to create a Windows-based lab in Azure Lab Services from an Azure Marketplace image, publish it, and connect to it.
 services: lab-services
 ms.service: azure-lab-services
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.topic: quickstart
 ms.date: 03/13/2024
 ms.custom:

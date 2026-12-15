@@ -3,7 +3,7 @@ title: Automate function app resource deployment to Azure
 description: Learn how to build, validate, and use a Bicep file or an Azure Resource Manager template to deploy your function app and related Azure resources.
 ms.assetid: d20743e3-aab6-442c-a836-9bcea09bfd32
 ms.topic: how-to
-ms.date: 04/21/2026
+ms.date: 11/09/2026
 ms.custom: fasttrack-edit, devx-track-bicep, devx-track-arm-template, linux-related-content, ignite-2024
 zone_pivot_groups: functions-hosting-plan
 ---
@@ -26,11 +26,13 @@ The template code to create the required Azure resources depends on the desired 
 
 | Hosting option | Deployment type | Sample templates |
 | ----- | ----- | ----- |
-| [Flex Consumption plan](./flex-consumption-plan.md) | Code-only | [Bicep](https://github.com/Azure/azure-quickstart-templates/blob/master/quickstarts/microsoft.web/function-app-flex-managed-identities/main.bicep)<br/>[ARM template](https://github.com/Azure/azure-quickstart-templates/blob/master/quickstarts/microsoft.web/function-app-flex-managed-identities/azuredeploy.json)<br/>[Terraform](https://github.com/Azure-Samples/azure-functions-flex-consumption-samples/tree/main/IaC/terraformazurerm) |
+| [Flex Consumption plan](./flex-consumption-plan.md) | Code \| [Container (preview)](flex-consumption-os-level-dependencies.md) | [Bicep](https://github.com/Azure/azure-quickstart-templates/blob/master/quickstarts/microsoft.web/function-app-flex-managed-identities/main.bicep)<br/>[ARM template](https://github.com/Azure/azure-quickstart-templates/blob/master/quickstarts/microsoft.web/function-app-flex-managed-identities/azuredeploy.json)<br/>[Terraform](https://github.com/Azure-Samples/azure-functions-flex-consumption-samples/tree/main/IaC/terraformazurerm) |
 | [Premium plan](./functions-premium-plan.md) | Code \| Container | [Bicep](https://github.com/Azure-Samples/function-app-arm-templates/blob/main/function-app-premium-plan/main.bicep)<br/>[ARM template](https://github.com/Azure-Samples/function-app-arm-templates/blob/main/function-app-premium-plan/azuredeploy.json) |
 | [Dedicated plan](./dedicated-plan.md) | Code \| Container | [Bicep](https://github.com/Azure-Samples/function-app-arm-templates/blob/main/function-app-dedicated-plan/main.bicep)<br/>[ARM template](https://github.com/Azure-Samples/function-app-arm-templates/blob/main/function-app-dedicated-plan/azuredeploy.json) |
 | [Azure Container Apps](../container-apps/functions-overview.md) | Container-only | [Bicep](https://github.com/Azure/azure-functions-on-container-apps/tree/main/samples/ACAKindfunctionapp)|
 | [Consumption plan](consumption-plan.md)(legacy) | Code-only | [Bicep](https://github.com/Azure-Samples/function-app-arm-templates/blob/main/function-app-windows-consumption/main.bicep)<br/>[ARM template](https://github.com/Azure-Samples/function-app-arm-templates/blob/main/function-app-windows-consumption/azuredeploy.json) |
+
+The Flex Consumption sample templates linked in this table deploy code packages. For the container image configuration model and current deployment procedure, see [Use OS-level dependencies via containers with Azure Functions Flex Consumption](flex-consumption-os-level-dependencies.md).
 
 For new serverless function apps, use the Flex Consumption plan. <br/>The Consumption plan is a legacy hosting plan. For existing apps, [migrate to the Flex Consumption plan](migration/migrate-plan-consumption-to-flex.md).
 
@@ -161,13 +163,13 @@ The function app needs a connection to this storage account. Configure this conn
 ::: zone pivot="flex-consumption-plan"
 
 > [!TIP]
-> For better security, add `allowSharedKeyAccess: false` to your storage account properties and use managed identity-based connections instead of connection strings. The Flex Consumption plan examples in this article use this approach, including the `AzureWebJobsStorage__*` identity-based settings and a system-assigned managed identity. For more information, see [Connecting to host storage with an identity](./functions-reference.md#connecting-to-host-storage-with-an-identity).
+> For better security, add `allowSharedKeyAccess: false` to your storage account properties and use managed identity-based connections instead of connection strings. The Flex Consumption plan examples in this article use this approach, including the `AzureWebJobsStorage__*` identity-based settings and a system-assigned managed identity. For more information, see [Connecting to host storage with an identity](./manage-connections.md?pivots=functions-auth-identity&tabs=host#define-connections).
 
 ::: zone-end
 ::: zone pivot="dedicated-plan"
 
 > [!TIP]
-> For better security, set `allowSharedKeyAccess` to `false` on your storage account and use managed identity-based connections instead of connection strings. For more information, see [Connecting to host storage with an identity](./functions-reference.md#connecting-to-host-storage-with-an-identity).
+> For better security, set `allowSharedKeyAccess` to `false` on your storage account and use managed identity-based connections instead of connection strings. For more information, see [Connecting to host storage with an identity](./manage-connections.md?pivots=functions-auth-identity&tabs=host#define-connections).
 
 ::: zone-end
 ::: zone pivot="premium-plan,consumption-plan"
@@ -177,7 +179,7 @@ The function app needs a connection to this storage account. Configure this conn
 
 ::: zone-end
 ::: zone pivot="flex-consumption-plan"  
-### Deployment container
+### Deployment storage container
 
 To deploy to an app running in the Flex Consumption plan, you need a container in Azure Blob Storage as the deployment source. You can use either the default storage account or specify a separate storage account. For more information, see [Configure deployment settings](flex-consumption-how-to.md#configure-deployment-settings). 
 
@@ -269,7 +271,7 @@ You can use the same workspace for the Application Insights resource defined lat
 
 ## Create Application Insights
 
-Use Application Insights for monitoring your function app executions. Application Insights now requires an Azure Log Analytics workspace, which can be shared. These examples assume you're using an existing workspace and have the fully qualified resource ID for the workspace. For more information, see [Azure Log Analytics workspace](/azure/azure-monitor/logs/log-analytics-overview). 
+Use Application Insights for monitoring your function app executions. Application Insights now requires an Azure Log Analytics workspace, which can be shared. These examples assume you're using an existing workspace and have the fully qualified resource ID for the workspace, which uses the format `/subscriptions/{subscription-id}/resourceGroups/{resource-group}/providers/Microsoft.OperationalInsights/workspaces/{workspace-name}`. For more information, see [Azure Log Analytics workspace](/azure/azure-monitor/logs/log-analytics-overview). 
 
 In this example section, define the Application Insights resource with the type `Microsoft.Insights/components` and the kind `web`:
 
@@ -316,9 +318,20 @@ You must provide the connection to the function app by using the [`APPLICATIONIN
 
 The examples in this article get the connection string value for the created instance. Older versions might instead use [`APPINSIGHTS_INSTRUMENTATIONKEY`](functions-app-settings.md#appinsights_instrumentationkey) to set the instrumentation key, which is no longer recommended. 
 
-::: zone pivot="flex-consumption-plan,premium-plan,dedicated-plan"  
+::: zone pivot="flex-consumption-plan,premium-plan,dedicated-plan,consumption-plan"  
 ## Create the hosting plan
 
+All Functions hosting plans use a `Microsoft.Web/serverfarms` resource type. The `sku` property values depend on the hosting plan:
+
+| Property | [Flex Consumption](./flex-consumption-plan.md) | [Premium](./functions-premium-plan.md) | [Dedicated](./dedicated-plan.md) | [Consumption](consumption-plan.md) (legacy) |
+| --- | --- | --- | --- | --- |
+| `sku` name | `FC1` | `EP1`, `EP2`, or `EP3` | Varies (`B1`, `S1`, `P1v2`, etc.) | `Y1` |
+| `sku` tier | `FlexConsumption` | `ElasticPremium` | Varies | `Dynamic` |
+| `computeMode` | — | — | — | `Dynamic` |
+| Linux | `reserved: true` (required) | `reserved: true` | `reserved: true` | `reserved: true` |
+
+::: zone-end  
+::: zone pivot="flex-consumption-plan,premium-plan,dedicated-plan"  
 You must explicitly define the hosting plan for apps hosted in an Azure Functions [Flex Consumption plan](./flex-consumption-plan.md), [Premium plan](./functions-premium-plan.md), or [Dedicated (App Service) plan](./dedicated-plan.md). 
 ::: zone-end  
 ::: zone pivot="flex-consumption-plan"  
@@ -546,7 +559,7 @@ For more context, see the complete [azuredeploy.json](https://github.com/Azure-S
 
 ::: zone-end
 ::: zone pivot="consumption-plan"
-## Create the hosting plan
+### Create the hosting plan (optional)
 
 You don't need to explicitly define a Consumption hosting plan resource. When you skip this resource definition, the portal automatically creates or selects a plan on a per-region basis when you create the function app resource itself.
 
@@ -748,7 +761,7 @@ resource functionAppName_resource 'Microsoft.Web/sites@2024-04-01' = {
         }
         {
           name: 'WEBSITE_NODE_DEFAULT_VERSION'
-          value: '~20'
+          value: '~22'
         }
       ]
     }
@@ -803,7 +816,7 @@ For a complete end-to-end example, see this [main.bicep file](https://github.com
           },
           {
             "name": "WEBSITE_NODE_DEFAULT_VERSION",
-            "value": "~20"
+            "value": "~22"
           }
         ]
       }
@@ -825,7 +838,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
     reserved: true
     serverFarmId: hostingPlan.id
     siteConfig: {
-      linuxFxVersion: 'node|20'
+      linuxFxVersion: 'node|22'
       appSettings: [
         {
           name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
@@ -878,7 +891,7 @@ For a complete end-to-end example, see this [main.bicep file](https://github.com
       "reserved": true,
       "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('hostingPlanName'))]",
       "siteConfig": {
-        "linuxFxVersion": "node|20",
+        "linuxFxVersion": "node|22",
         "appSettings": [
           {
             "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
@@ -947,7 +960,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
         }
         {
           name: 'WEBSITE_NODE_DEFAULT_VERSION'
-          value: '~20'
+          value: '~22'
         }
       ]
     }
@@ -995,7 +1008,7 @@ For a complete end-to-end example, see this [main.bicep file](https://github.com
           },
           {
             "name": "WEBSITE_NODE_DEFAULT_VERSION",
-            "value": "~20"
+            "value": "~22"
           }
         ]
       }
@@ -1019,7 +1032,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
     serverFarmId: hostingPlan.id
     siteConfig: {
       alwaysOn: true
-      linuxFxVersion: 'node|20'
+      linuxFxVersion: 'node|22'
       appSettings: [
         {
           name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
@@ -1065,7 +1078,7 @@ For a complete end-to-end example, see this [main.bicep file](https://github.com
       "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('hostingPlanName'))]",
       "siteConfig": {
         "alwaysOn": true,
-        "linuxFxVersion": "node|20",
+        "linuxFxVersion": "node|22",
         "appSettings": [
           {
             "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
@@ -1108,13 +1121,15 @@ Your Bicep file or ARM template can optionally also define a deployment for your
 + [Linux container](./functions-how-to-custom-container.md) 
 ::: zone-end  
 ::: zone pivot="flex-consumption-plan"  
-The Flex Consumption plan maintains your project code in a zip-compressed package file in a blob storage container known as the _deployment container_. You can configure both the storage account and container used for deployment. For more information, see [Deployment](flex-consumption-plan.md#deployment). 
+Flex Consumption supports code-package and container-image deployments. This section documents the infrastructure configuration for code-package deployments. For the container image configuration model and current deployment procedure, see [Use OS-level dependencies via containers with Azure Functions Flex Consumption](flex-consumption-os-level-dependencies.md).
 
-You must use _[one deploy](functions-deployment-technologies.md#one-deploy)_ to publish your code package to the deployment container. During an ARM template or Bicep deployment, you can do this step by [defining a package source](#deployment-package) that uses the `/onedeploy` extension. If you choose to instead directly upload your package to the container, the package isn't automatically deployed.
+For code-package deployments, the Flex Consumption plan maintains your project code in a zip-compressed package file in a blob storage container known as the _deployment container_. You can configure both the storage account and container used for deployment. For more information, see [Deployment](flex-consumption-plan.md#deployment).
 
-### Deployment container
+Use [package deployment](functions-deployment-technologies.md#flex-consumption-package-deployment) to publish your code package to the deployment container. During an ARM template or Bicep deployment, define a [package source](#deployment-package) that uses the literal `/onedeploy` extension resource name. If you instead upload your package directly to the container, the package isn't automatically deployed.
 
-Set the specific storage account and container used for deployments, the authentication method, and credentials in the `functionAppConfig.deployment.storage` element of the `properties` for the site. The container and any application settings must exist when you create the app. For an example of how to create the storage container, see [Deployment container](#deployment-container).
+### Configure the deployment container
+
+Set the specific storage account and container used for deployments, the authentication method, and credentials in the `functionAppConfig.deployment.storage` element of the `properties` for the site. The container and any application settings must exist when you create the app. For an example of how to create the storage container, see [Deployment storage container](#deployment-storage-container).
 
 This example uses a system assigned managed identity to access the specified blob storage container, which is created elsewhere in the deployment:
 
@@ -1156,11 +1171,11 @@ When you use a connection string instead of managed identities, set the `authent
 
 ### Deployment package
 
-The Flex Consumption plan uses _one deploy_ for deploying your code project. The code package itself is the same as the package you use for zip deployment in other Functions hosting plans. However, the name of the package file must be `released-package.zip`. 
+A Flex Consumption code-package app uses package deployment for the project. The code package itself is the same as the package you use for ZIP deployment in other Functions hosting plans. However, the name of the package file must be `released-package.zip`.
 
-To include a one deploy package in your template, use the `/onedeploy` resource definition for the remote URL that contains the deployment package. The Functions host must be able to access both this remote package source and the deployment container.  
+To include a deployment package in your template, use the `/onedeploy` resource definition for the remote URL that contains the package. The Functions host must be able to access both this remote package source and the deployment container.
 
-This example adds a one deploy source to an existing app:  
+This example adds a package source to an existing app:
 
 ### [Bicep](#tab/bicep)
 
@@ -1336,9 +1351,7 @@ To enable the same build processes that you get with continuous integration, add
 
 ### [Linux](#tab/linux)
 
-To enable the same build processes that you get with continuous integration, add `SCM_DO_BUILD_DURING_DEPLOYMENT=true` to your application settings in your deployment code and remove the `WEBSITE_RUN_FROM_PACKAGE` setting entirely.
-
-The `ENABLE_ORYX_BUILD` setting is set to `true` by default. If you have problems building a .NET or Java function app, set it to `false`. 
+To enable the same build processes that you get with continuous integration, add both `SCM_DO_BUILD_DURING_DEPLOYMENT=true` and `ENABLE_ORYX_BUILD=true` to your application settings in your deployment code. Remove the `WEBSITE_RUN_FROM_PACKAGE` setting entirely when you request the remote build.
 
 Function apps that are built remotely on Linux can run from a package.
 
@@ -1381,7 +1394,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
         }
         {
           name: 'WEBSITE_NODE_DEFAULT_VERSION'
-          value: '~20'
+          value: '~22'
         }
         {
           name: 'FUNCTIONS_EXTENSION_VERSION'
@@ -1441,7 +1454,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
           },
           {
             "name": "WEBSITE_NODE_DEFAULT_VERSION",
-            "value": "~20"
+            "value": "~22"
           },
           {
             "name": "FUNCTIONS_EXTENSION_VERSION",
@@ -1580,7 +1593,7 @@ You maintain these application configurations in `functionAppConfig`:
 | [HTTP trigger concurrency](functions-concurrency.md#http-trigger-concurrency) | `scaleAndConcurrency.triggers.http.perInstanceConcurrency` |
 | [Language runtime](functions-app-settings.md#functions_worker_runtime) | `runtime.name` |
 | [Language version](supported-languages.md) | `runtime.version` |
-| [Maximum instance count](event-driven-scaling.md#flex-consumption-plan) | `scaleAndConcurrency.maximumInstanceCount` |
+| [Maximum instance count](event-driven-scaling.md#limit-scale-out) | `scaleAndConcurrency.maximumInstanceCount` |
 | [Site update strategy](flex-consumption-site-updates.md) | `siteUpdateStrategy.type` |
 
 The Flex Consumption plan also supports these application settings:
@@ -1763,7 +1776,7 @@ Keep these considerations in mind when working with site and application setting
 
 + When adding or updating application settings by using templates, make sure that you include all existing settings with the update. You must do this because the underlying update REST API calls replace the entire `/config/appsettings` resource. If you remove the existing settings, your function app won't run. To programmatically update individual application settings, you can instead use the Azure CLI, Azure PowerShell, or the Azure portal to make these changes. For more information, see [Work with application settings](functions-how-to-use-azure-function-app-settings.md#settings).
 
-+ When possible, use managed identity-based connections to other Azure services, including the `AzureWebJobsStorage` connection. For more information, see [Configure an identity-based connection](functions-reference.md#configure-an-identity-based-connection).
++ When possible, use managed identity-based connections to other Azure services, including the `AzureWebJobsStorage` connection. For more information, see [Configure an identity-based connection](manage-connections.md?pivots=functions-auth-identity&tabs=bindings#define-connections).
 ::: zone pivot="consumption-plan,premium-plan,dedicated-plan" 
 ## Slot deployments
 
@@ -1820,6 +1833,132 @@ You might also need to use these settings when your function app has network res
 ### Considerations for network restrictions
 
 When you restrict access to the storage account through the private endpoints, you can't access the storage account through the portal or any device outside the virtual network. You can give access to your secured IP address or virtual network in the storage account by [Managing the default network access rule](../storage/common/storage-network-security-set-default-access.md).
+::: zone-end
+::: zone pivot="flex-consumption-plan"
+### Site-scoped certificates
+
+Flex Consumption apps use _site-scoped certificates_, where TLS/SSL certificates are scoped to your individual function app rather than shared across all apps in the same webspace. Site-scoped certificates use the [`Microsoft.Web/sites/certificates`](/azure/templates/microsoft.web/sites/certificates) resource type, which is a child resource of the function app site. This is different from the webspace-level `Microsoft.Web/certificates` resource used by other hosting plans. For more information, see [Configure site-scoped certificates](flex-consumption-how-to.md#configure-site-scoped-certificates).
+
+To use site-scoped certificates, you must first enable the feature on your function app by setting `siteScopedCertificatesEnabled` to `true` in the site `properties`:
+
+#### [Bicep](#tab/bicep)
+
+```bicep
+resource functionApp 'Microsoft.Web/sites@2024-11-01' = {
+  name: functionAppName
+  location: location
+  kind: 'functionapp,linux'
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    serverFarmId: serverFarmResourceId
+    siteScopedCertificatesEnabled: true
+    functionAppConfig: {
+      // ...other configuration...
+    }
+  }
+}
+```
+
+#### [ARM template](#tab/json)
+
+```json
+{
+  "type": "Microsoft.Web/sites",
+  "apiVersion": "2024-11-01",
+  "name": "[parameters('functionAppName')]",
+  "location": "[parameters('location')]",
+  "kind": "functionapp,linux",
+  "identity": {
+    "type": "SystemAssigned"
+  },
+  "properties": {
+    "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('functionPlanName'))]",
+    "siteScopedCertificatesEnabled": true,
+    "functionAppConfig": {
+      // ...other configuration...
+    }
+  }
+}
+```
+
+---
+
+After the function app is created with site-scoped certificates enabled, you can add certificates as child resources using `Microsoft.Web/sites/certificates`. This example uploads a PFX certificate:
+
+#### [Bicep](#tab/bicep)
+
+```bicep
+resource certificate 'Microsoft.Web/sites/certificates@2024-11-01' = {
+  parent: functionApp
+  name: 'my-certificate'
+  location: location
+  properties: {
+    password: pfxPassword
+    pfxBlob: pfxBlobBase64
+  }
+}
+```
+
+#### [ARM template](#tab/json)
+
+```json
+{
+  "type": "Microsoft.Web/sites/certificates",
+  "apiVersion": "2024-11-01",
+  "name": "[concat(parameters('functionAppName'), '/my-certificate')]",
+  "location": "[parameters('location')]",
+  "dependsOn": [
+    "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+  ],
+  "properties": {
+    "password": "[parameters('pfxPassword')]",
+    "pfxBlob": "[parameters('pfxBlobBase64')]"
+  }
+}
+```
+
+---
+
+To import a certificate from Azure Key Vault instead of uploading a PFX blob, use the `keyVaultId` and `keyVaultSecretName` properties:
+
+#### [Bicep](#tab/bicep)
+
+```bicep
+resource kvCertificate 'Microsoft.Web/sites/certificates@2024-11-01' = {
+  parent: functionApp
+  name: 'my-kv-certificate'
+  location: location
+  properties: {
+    keyVaultId: keyVaultId
+    keyVaultSecretName: keyVaultSecretName
+  }
+}
+```
+
+#### [ARM template](#tab/json)
+
+```json
+{
+  "type": "Microsoft.Web/sites/certificates",
+  "apiVersion": "2024-11-01",
+  "name": "[concat(parameters('functionAppName'), '/my-kv-certificate')]",
+  "location": "[parameters('location')]",
+  "dependsOn": [
+    "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+  ],
+  "properties": {
+    "keyVaultId": "[parameters('keyVaultId')]",
+    "keyVaultSecretName": "[parameters('keyVaultSecretName')]"
+  }
+}
+```
+
+---
+
+For a complete end-to-end Bicep deployment example that includes site-scoped certificates, see the [Flex Consumption site-scoped certificates sample](https://github.com/Azure-Samples/Flex-Consumption-Site-Scoped-Certificates).
+
 ::: zone-end
 ## Function access keys
 

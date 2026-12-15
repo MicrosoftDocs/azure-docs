@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Analyze trip data using Snap to Roads in Microsoft Fabric notebook.'
 description: Tutorial on how to Create a snap to road route using Microsoft Azure Maps routing APIs and Microsoft Fabric notebooks.
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 11/11/2024
 ms.topic: tutorial
 ms.service: azure-maps

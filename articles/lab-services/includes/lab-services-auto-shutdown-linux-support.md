@@ -2,8 +2,8 @@
 ms.service: azure-lab-services
 ms.custom: linux-related-content
 ms.topic: include
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.date: 05/10/2023
 ---
 

@@ -5,8 +5,9 @@ services: logic-apps
 ms.suite: integration
 ms.reviewer: estfan, azla
 ms.topic: concept-article
-ms.date: 07/18/2025
-# Customer intent: As a logic apps developer, I want to learn and understand how usage metering, billing, and pricing work in Azure Logic Apps.
+ms.update-cycle: 180-days
+ms.date: 07/10/2026
+# Customer intent: As an automation and integration developer who works in Azure Logic Apps, I want to understand how usage metering, billing, and pricing work.
 ---
 
 # Usage metering, billing, and pricing for Azure Logic Apps
@@ -230,7 +231,7 @@ The following table summarizes how the Consumption and Standard models handle me
 | Model | Description | Metering and billing |
 |-------|-------------|----------------------|
 | Consumption (multitenant) | Storage resources and usage are attached to the logic app resource. | Metering and billing *apply only to data retention-related storage consumption* and follow the [data retention pricing for the Consumption plan](https://azure.microsoft.com/pricing/details/logic-apps). |
-| Standard (single-tenant) | You can use your own Azure [storage account](../azure-functions/storage-considerations.md#storage-account-requirements), which gives you more control and flexibility over your workflow's data. |  Metering and billing follow the [Azure Storage pricing model](https://azure.microsoft.com/pricing/details/storage/). Storage costs appear separately on your Azure billing invoice. <br><br>**Tip**: To help you better understand the number of storage operations that a workflow might run and their cost, try using the [Logic Apps Storage calculator](https://logicapps.azure.com/calculator). Select either a sample workflow or use an existing workflow definition. The first calculation estimates the number of storage operations in your workflow. You can then use these numbers to estimate possible costs using the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/). For more information, see the following resources: <br><br>- [Estimate storage needs and costs for workflows in single-tenant Azure Logic Apps](estimate-storage-costs.md). <br><br>- [View metrics for executions and storage usage](plan-manage-costs.md#monitor-billing-metrics) <br><br>- [Limits in Azure Logic Apps](logic-apps-limits-and-config.md) |
+| Standard (single-tenant) | You can use your own Azure [storage account](../azure-functions/storage-considerations.md#storage-account-requirements), which gives you more control and flexibility over your workflow's data. |  Metering and billing follow the [Azure Storage pricing model](https://azure.microsoft.com/pricing/details/storage/). Storage costs appear separately on your Azure billing invoice. <br><br>For more information, see the following resources: <br><br>- [View metrics for executions and storage usage](plan-manage-costs.md#monitor-billing-metrics) <br><br>- [Limits in Azure Logic Apps](logic-apps-limits-and-config.md) |
 
 <a name="data-gateway"></a>
 

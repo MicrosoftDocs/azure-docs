@@ -2,12 +2,12 @@
 title: Connect to Azure Resource Manager on your Azure Stack Edge GPU device
 description: Describes how to connect to the Azure Resource Manager running on your Azure Stack Edge Pro GPU using Azure PowerShell.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 04/10/2024
-ms.author: sipastak
+ms.author: scompton
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-arm-template

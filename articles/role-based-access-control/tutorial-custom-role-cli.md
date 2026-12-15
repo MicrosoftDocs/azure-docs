@@ -1,12 +1,12 @@
 ---
 title: "Tutorial: Create an Azure custom role with Azure CLI - Azure RBAC"
 description: Get started creating an Azure custom role using Azure CLI and Azure role-based access control (Azure RBAC) in this tutorial.
-author: rolyon
+author: diberry
 manager: pmwongera
 ms.service: role-based-access-control
 ms.topic: tutorial
 ms.date: 12/01/2023
-ms.author: rolyon
+ms.author: diberry
 ms.custom: devx-track-azurecli
 #Customer intent: As a dev or devops, I want step-by-step instructions for how to grant custom permissions because the current built-in roles do not meet my permission needs.
 ---
@@ -39,7 +39,7 @@ Sign in to [Azure CLI](/cli/azure/authenticate-azure-cli).
 
 The easiest way to create a custom role is to start with a JSON template, add your changes, and then create a new role.
 
-1. Review the list of actions for the [Microsoft.Support resource provider](resource-provider-operations.md#microsoftsupport). It's helpful to know the actions that are available to create your permissions.
+1. Review the list of actions for the [Microsoft.Support resource provider](permissions/general.md#microsoftsupport). It's helpful to know the actions that are available to create your permissions.
 
     | Action | Description |
     | --- | --- |

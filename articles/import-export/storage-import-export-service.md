@@ -1,12 +1,12 @@
 ---
 title: Using Azure Import/Export to transfer data to and from Azure Storage | Microsoft Docs
 description: Learn how to create import and export jobs in the Azure portal for transferring data to and from Azure Storage.
-author: stevenmatthew
+author: jeevanbalanmanoj
 services: storage
 ms.service: azure-import-export
 ms.topic: concept-article
 ms.date: 03/31/2023
-ms.author: shaas
+ms.author: jeevanm
 # Customer intent: As a data administrator, I want to securely transfer large datasets to and from Azure Storage using the Import/Export service, so that I can efficiently manage data migration, backups, and recovery without relying on slow network transfers.
 ---
 # What is Azure Import/Export service?

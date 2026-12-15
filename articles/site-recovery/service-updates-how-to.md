@@ -2,10 +2,10 @@
 title: Updates and component upgrades in Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: Provides an overview of Azure Site Recovery service updates, MARS agent and component upgrades.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: overview
-ms.author: v-gajeronika
+ms.author: diberry
 ms.date: 11/05/2025
 # Customer intent: As a cloud operations manager, I want to keep the Azure Site Recovery components up to date, so that I can ensure optimal performance, support, and security for our disaster recovery processes.
 ---

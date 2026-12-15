@@ -2,13 +2,13 @@
 title: Troubleshoot cant view invoice in the Azure portal
 description: Resolving an issue when trying to view your invoice in the Azure portal.
 services: cost-management-billing
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: troubleshooting
 ms.date: 03/30/2026
-ms.author: jkinma
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

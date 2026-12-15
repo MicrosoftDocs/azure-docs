@@ -1,10 +1,11 @@
 ---
 title: Azure CycleCloud Scheduling Concepts
-description: CycleCloud's scheduling concepts
-author: adriankjohnson
-ms.date: 03/27/2023
+description: Learn how scheduling and autoscaling work in Azure CycleCloud and how it integrates with your chosen HPC scheduler.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: concept-article
 ms.update-cycle: 3650-days
-ms.author: adjohnso
+ms.author: mattmcinnes
 ms.custom: compute-evergreen
 ---
 

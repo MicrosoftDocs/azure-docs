@@ -2,12 +2,12 @@
 title: Azure Stack Edge 2210 release notes
 description: Describes critical open issues and resolutions for the Azure Stack Edge running 2210 release.
 services: databox
-author: sipastak
+author: scompton1045
  
 ms.service: azure-stack-edge
 ms.topic: article
 ms.date: 01/31/2023
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Azure Stack Edge 2210 release notes

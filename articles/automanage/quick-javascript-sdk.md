@@ -1,7 +1,7 @@
 ---
 title: Azure Quickstart SDK for JavaScript
 description: Create configuration profile assignments using the JavaScript SDK for Automanage.
-author: andrsmith
+author: smitty-94
 ms.service: azure-automanage
 ms.custom: devx-track-js
 ms.topic: quickstart
@@ -22,7 +22,7 @@ Azure Automanage allows users to seamlessly apply Azure best practices to their 
 
 ## Prerequisites 
 
-- An active [Azure Subscription](https://azure.microsoft.com/pricing/purchase-options/pay-as-you-go/)
+- An active [Azure Subscription](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - An existing [Virtual Machine](/azure/virtual-machines/windows/quick-create-portal)
 
 > [!NOTE]

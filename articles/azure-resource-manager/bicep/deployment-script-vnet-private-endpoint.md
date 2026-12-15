@@ -3,7 +3,7 @@ title: Run Bicep deployment script privately over a private endpoint
 description: Learn how to run Bicep deployment script privately over a private endpoint.
 ms.custom: devx-track-bicep
 ms.topic: how-to
-ms.date: 12/22/2025
+ms.date: 08/18/2026
 ---
 
 # Run Bicep deployment script privately over a private endpoint
@@ -27,13 +27,19 @@ To run deployment scripts privately, you need the following infrastructure as se
 - Create a user-assigned managed identity with `Storage File Data Privileged Contributor` permissions on the storage account and specify it in the `identity` property in the deployment script resource. To assign the identity, see [Identity](/azure/azure-resource-manager/bicep/deployment-script-develop#identity).
 - The ACI resource is created automatically by the deployment script resource.
 
-The following Bicep file configures the infrastructure required for running a deployment script privately:
+> [!IMPORTANT]
+> If you assign a managed identity with permissions that exceed the script's operational requirements, the script author is responsible for ensuring the storage account is protected from unintended access. Wherever possible, follow the principle of least privilege.
+
+The following Bicep file configures the infrastructure required for running a deployment script privately. Use only lowercase letters and digits in `namePrefix` and any custom `storageAccountName`.
 
 ```bicep
-@maxLength(10) // Required maximum length, because the storage account has a maximum of 26 characters
+@description('Prefix containing up to 8 lowercase letters or digits.')
+@maxLength(8)
 param namePrefix string
 param location string = resourceGroup().location
 param userAssignedIdentityName string = '${namePrefix}Identity'
+@minLength(3)
+@maxLength(24)
 param storageAccountName string = '${namePrefix}stg${uniqueString(resourceGroup().id)}'
 param vnetName string = '${namePrefix}Vnet'
 param deploymentScriptName string = '${namePrefix}ds'
@@ -190,7 +196,7 @@ resource privateDeploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-
         }
       ]
     }
-    azPowerShellVersion: '14.0'
+    azPowerShellVersion: '16.2'
     retentionInterval: 'P1D'
     scriptContent: 'Write-Host "Hello World!"'
   }

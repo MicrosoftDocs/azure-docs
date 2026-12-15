@@ -4,8 +4,8 @@ titleSuffix: Microsoft Dev Box
 description: Learn how to troubleshoot custom image validation failures in Microsoft Dev Box, including how to test images with equivalent VMs, understand Dev Box architecture differences, and resolve common validation errors.
 services: dev-box
 ms.service: dev-box
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.date: 03/18/2026
 ms.topic: troubleshooting
 ai-usage: ai-assisted
@@ -252,7 +252,6 @@ source "azure-arm" "devbox" {
 
 - Do not use disk_encryption_set_id in Packer configurations for Dev Box images
 - Rely on Dev Box's built-in platform-managed encryption (enabled by default)
-- If your organization requires CMK, monitor the Dev Box roadmap for future CMK support
 - Document this requirement in your image build pipeline to prevent accidental reintroduction
 
 ### Issue: The image exists in the gallery but doesn't appear in the Dev Box definition image list

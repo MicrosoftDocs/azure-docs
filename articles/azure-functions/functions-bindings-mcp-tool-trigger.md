@@ -2,7 +2,7 @@
 title: MCP tool trigger for Azure Functions
 description: Learn how you can use a trigger endpoint to expose functions as model context protocol (MCP) server tools in Azure Functions.
 ms.topic: reference
-ms.date: 08/29/2025
+ms.date: 10/12/2026
 ms.update-cycle: 180-days
 ms.custom: 
   - build-2025
@@ -18,7 +18,13 @@ Use the MCP tool trigger to define tool endpoints in a [Model Context Protocol (
 
 For information on setup and configuration, see the [overview](functions-bindings-mcp.md).
 
+For a complete end-to-end example of using the MCP tool trigger, see [Create a remote MCP server using Azure Functions](scenario-custom-remote-mcp-server.md).
+
 ## Example
+
+::: zone pivot="programming-language-go"
+Go support isn't currently available for this binding.
+::: zone-end
 
 ::: zone pivot="programming-language-csharp"  
 >[!NOTE]  
@@ -100,14 +106,14 @@ public String saveSnippet(
                 name = "snippetName",
                 propertyType = "string",
                 description = "The name of the snippet.",
-                required = true
+                isRequired = true
         )
         String snippetName,
         @McpToolProperty(
                 name = "snippet",
                 propertyType = "string",
                 description = "The content of the snippet.",
-                required = true
+                isRequired = true
         )
         String snippet,
         @BlobOutput(name = "outputBlob", path = "snippets/{mcptoolargs.snippetName}.json")
@@ -143,7 +149,7 @@ public String getSnippet(
                 name = "snippetName",
                 propertyType = "string",
                 description = "The name of the snippet.",
-                required = true
+                isRequired = true
         )
         String snippetName,
         @BlobInput(name = "inputBlob", path = "snippets/{mcptoolargs.snippetName}.json")
@@ -274,7 +280,7 @@ export async function getSnippet(
 }
 ```
 
-For the complete code example, see [snippetsMcpTool.ts](https://github.com/Azure-Samples/remote-mcp-functions-typescript/blob/main/src/functions/snippetsMcpTool.ts).  
+For the complete code example, see [snippetsMcpTool.ts](https://github.com/Azure-Samples/remote-mcp-functions-typescript/blob/main/mcp-tools/src/functions/snippetsMcpTool.ts).  
 ::: zone-end  
 ::: zone pivot="programming-language-python"
 
@@ -330,7 +336,7 @@ def get_snippet(file: func.InputStream, context) -> str:
     return snippet_content
 ```
 
-For the complete code example, see [function_app.py](https://github.com/Azure-Samples/remote-mcp-functions-python/blob/main/src/function_app.py).  
+For the complete code example, see [function_app.py](https://github.com/Azure-Samples/remote-mcp-functions-python/blob/main/src/FunctionsMcpTool/function_app.py).  
 ::: zone-end  
 [!INCLUDE [functions-mcp-extension-powershell-note](../../includes/functions-mcp-extension-powershell-note.md)]  
 ::: zone pivot="programming-language-csharp"  
@@ -370,7 +376,8 @@ The `@McpToolProperty` annotation supports the following configuration options:
 | **name**| (Required) name of the tool property that clients see. |
 | **propertyType**| (Required) type of the tool property. Valid types are: `string`, `number`, `integer`, `boolean`, `object`. |
 | **description**| (Optional) description of what the tool property does. |
-| **required** | (Optional) if set to `true`, the tool property is required as an argument for tool calls. Defaults to `false`. |
+| **isRequired** | (Optional) if set to `true`, the tool property is required as an argument for tool calls. Defaults to `false`. |
+| **isArray** | (Optional) if set to `true`, the tool property is an array of the specified property type. Defaults to `false`. |
 
 ::: zone-end  
 ::: zone pivot="programming-language-python"
@@ -564,7 +571,3 @@ For more information, see [Examples](#example).
 ## host.json settings
 
 The host.json file contains settings that control MCP trigger behaviors. See the [host.json settings](functions-bindings-mcp.md#hostjson-settings) section for details about available settings.
-
-## Related articles
-
-[Azure OpenAI extension for Azure Functions](functions-bindings-openai.md)

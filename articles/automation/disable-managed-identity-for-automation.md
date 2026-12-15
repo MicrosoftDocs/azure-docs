@@ -6,8 +6,8 @@ ms.subservice: process-automation
 ms.date: 04/14/2026
 ms.topic: how-to
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Disable system-assigned managed identity for Azure Automation account

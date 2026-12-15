@@ -1,9 +1,10 @@
 ---
 title: Microsoft HPC Pack Integration
-description: Microsoft HPC Pack configuration in Azure CycleCloud
-author: padmalathas
-ms.date: 06/10/2025
-ms.author: padmalathas
+description: Learn how to configure and integrate Microsoft HPC Pack with Azure CycleCloud to schedule HPC workloads.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: how-to
+ms.author: mattmcinnes
 monikerRange : '>= cyclecloud-8'
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: How to Manage Azure Storage Mover Endpoints
 description: Learn how to manage Azure Storage Mover endpoints
-author: stevenmatthew
-ms.author: shaas
+author: rajsinghmsa
+ms.author: singra
 ms.service: azure-storage-mover
 ms.topic: how-to
 ms.date: 10/28/2023
@@ -69,7 +69,7 @@ There are many use cases that require preserving metadata values such as file an
 |-----------------------|------------------------------------------------------------------------------------------|
 |Directory structure    |The original directory structure of the source is preserved on the target share.          |
 |Access permissions     |Permissions on the source file or directory are preserved on the target share.            |
-|Symbolic links         |Symbolic links on the source are preserved and mapped on the target share.                |
+|Symbolic links         |A target file is migrated if its symbolic link can be resolved.                |
 |Create timestamp       |The original create timestamp of the source file is preserved on the target share.        |
 |Change timestamp       |The original change timestamp of the source file is preserved on the target share.        |
 |Modified timestamp     |The original modified timestamp of the source file is preserved on the target share.      |
@@ -85,7 +85,7 @@ Any endpoint created programmatically requires you to make the following assignm
 
 |Role                                        |Resource                                                            |
 |--------------------------------------------|--------------------------------------------------------------------|
-|*Storage Blob Data Privileged Contributor*  | Your target Blob container resource                                |
+|*Storage Blob Data Contributor*  | Your target Blob container resource                                |
 |*Storage File Data Privileged Contributor*  | Your target File share resource                                    |
 
 Storage Mover processes metadata differently for both NFS mount sources and their Blob container or File share target counterparts. 

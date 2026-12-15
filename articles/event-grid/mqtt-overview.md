@@ -2,9 +2,9 @@
 title: MQTT (PubSub) Broker
 description: Message Queuing Telemetry Transport (MQTT) PubSub broker feature in Azure Event Grid enables MQTT clients to communicate with each other and with Azure services.
 ms.topic: concept-article
-ms.date: 05/07/2026
-author: george-guirguis
-ms.author: geguirgu
+ms.date: 10/13/2026
+author: Connected-Seth
+ms.author: seshanmugam
 ms.subservice: mqtt
 # Customer intent: I want to know how Azure Event Grid supports the MQTT protocol.
 ms.custom:
@@ -23,6 +23,15 @@ Azure Event Grid enables your Message Queuing Telemetry Transport (MQTT) clients
 The MQTT broker is ideal for the implementation of automotive, mobility, and manufacturing scenarios, among others. To learn how to build secure and scalable solutions for connecting millions of MQTT clients to the cloud by using the Azure messaging and data analytics services, see the [automotive](/industry/mobility/architecture/automotive-messaging-data-analytics-content) and [manufacturing](/industry/manufacturing/manufacturing-data-solutions/architecture/ra-manufacturing-data-solutions) reference architectures.
 
 :::image type="content" source="media/overview/mqtt-messaging-high-res.png" alt-text="High-level diagram of Event Grid that shows bidirectional MQTT communication with publisher and subscriber clients." border="false":::
+
+## IPv6 dual-stack connectivity (preview)
+
+IPv6 dual-stack support for Event Grid namespaces is currently in preview. Supported MQTT clients can connect to the public MQTT broker endpoint of a dual-stack-enabled namespace over IPv4 or IPv6. Existing IPv4 MQTT clients can continue to connect after dual stack is enabled. Authentication, authorization, and TLS requirements don't change solely because a client uses IPv6.
+
+> [!WARNING]
+> IPv6 dual-stack support is available only for public endpoints during preview. Private endpoints aren't supported with dual-stack-enabled Event Grid namespaces. If you require private endpoint connectivity, keep **Network protocol preference** set to **IPv4**.
+
+For configuration steps and limitations, see [Configure IPv6 dual-stack support for Azure Event Grid namespaces (preview)](namespace-ipv6-dual-stack.md).
 
 ## Key concepts
 
@@ -45,7 +54,7 @@ MQTT is a publish-subscribe messaging transport protocol that was designed for c
    	- **Server-sent disconnect packets**: Allows your clients to efficiently handle disconnects.
    	- [MQTT Retain](mqtt-retain.md): Ensures that the broker stores the last published message on a topic and automatically delivers it to any new subscribers. This feature allows devices to instantly receive the latest known state without waiting for the next update. This capability enables faster and more reliable state synchronization across IoT systems.
    	- **Shared subscriptions**: Enables multiple clients to consume messages from a single subscription as a group, with the broker distributing messages across them for load-balanced, scalable processing.
-   	- **Subscription identifiers (preview)**: Allows MQTT 5 clients to tag each subscription with a unique numeric ID, which simplifies identifying which subscription a received message matches when a client manages multiple subscriptions.
+   	- **Subscription identifiers**: Allows MQTT 5 clients to tag each subscription with a unique numeric ID, which simplifies identifying which subscription a received message matches when a client manages multiple subscriptions.
 
 - MQTT v3.1.1 features:
   	- **Last Will and Testament**: Notifies your MQTT clients of the abrupt disconnections of other MQTT clients. You can use this feature to ensure predictable and reliable flow of communication among MQTT clients during unexpected disconnections.
@@ -141,7 +150,7 @@ This pattern is useful for:
 
 Common scenarios include telemetry processing, order handling, and event-driven microservices. In Azure Event Grid MQTT Broker, shared subscriptions help build resilient, horizontally scalable consumer applications without requiring complex custom load-balancing logic.
 
-### Subscription identifiers (preview)
+### Subscription identifiers
 
 Subscription identifiers in MQTT 5 provide a lightweight way for clients to label each subscription with a unique numeric ID, enabling them to easily identify which subscription a received message corresponds to. When a client subscribes to multiple topics—especially with overlapping filters—the broker includes the associated subscription identifier in every matching message.
 
@@ -152,6 +161,10 @@ This feature simplifies client-side processing by:
 - Providing clear context when a single client handles multiple data streams.
 
 In Azure Event Grid MQTT Broker, subscription identifiers are useful for building efficient, scalable applications where clients need to distinguish between messages from different subscriptions.
+
+## Maximum MQTT message size 
+
+Azure Event Grid Namespace MQTT broker supports MQTT publish messages up to 1 MB (1,024 KB). The broker rejects messages that exceed 1 MB. The 1 MB limit applies to MQTT v3.1.1 and MQTT v5 clients. 
 
 ## Concepts
 

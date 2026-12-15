@@ -1,9 +1,10 @@
 ---
 title: Common Issues - Resolving Cookbooks
-description: Azure CycleCloud common issue - Resolving Cookbooks
-author: adriankjohnson
-ms.date: 06/30/2025
-ms.author: adjohnso
+description: Troubleshoot Chef cookbook resolution errors (RecipeNotFound) in Azure CycleCloud and how to resolve them.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: troubleshooting-problem-resolution
+ms.author: mattmcinnes
 ---
 # Common issues: Error resolving Chef cookbooks or Chef::Exceptions:RecipeNotFound
 

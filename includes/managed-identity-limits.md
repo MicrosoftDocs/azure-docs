@@ -1,12 +1,12 @@
 ---
  title: include file
  description: include file 
- author: barclayn
+ author: diberry
  ms.service: entra-id
  ms.subservice: managed-identities
  ms.topic: include
  ms.date: 07/13/2021
- ms.author: barclayn
+ ms.author: diberry
  ms.custom: include file
 ---
 

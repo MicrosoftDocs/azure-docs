@@ -1,9 +1,10 @@
 ---
 title: How to deploy a CycleCloud Workspace for Slurm environment using the CLI
 description: How to deploy a CycleCloud Workspace for Slurm environment using the Azure CLI and the Azure portal UI Sandbox
-author: xpillons
-ms.date: 07/01/2025
-ms.author: padmalathas
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: how-to
+ms.author: mattmcinnes
 ---
 
 # How to deploy a CycleCloud Workspace for Slurm environment using the CLI

@@ -2,8 +2,8 @@
 title: Use platform-as-a-service (PaaS) environments in labs
 description: Learn about platform-as-a-service (PaaS) environments in Azure DevTest Labs.
 ms.topic: how-to
-ms.author: rosemalcolm
-author: RoseHJM
+ms.author: rabououn
+author: ramimsft
 ms.date: 09/30/2023
 ms.custom:
   - UpdateFrequency2
@@ -17,8 +17,6 @@ This article describes platform-as-a-service (PaaS) support in Azure DevTest Lab
 The following image shows a SharePoint farm created as an environment in a lab.
 
 ![Screenshot of a SharePoint environment in a lab.](media/use-paas-services/environments.png)
-
-[!INCLUDE [direct-azure-deployment-environments](includes/direct-azure-deployment-environments.md)]  
 
 ## PaaS scenarios
 

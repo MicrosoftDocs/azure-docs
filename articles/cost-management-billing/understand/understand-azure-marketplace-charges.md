@@ -1,8 +1,8 @@
 ---
 title: Understand your Azure external service charges
 description: Learn about billing of external services, formerly known as Marketplace, charges in Azure.
-author: jkinma39
-ms.author: jkinma
+author: diberry
+ms.author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing

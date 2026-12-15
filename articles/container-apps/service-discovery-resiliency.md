@@ -3,12 +3,12 @@ title: Service discovery resiliency (preview)
 titleSuffix: Azure Container Apps
 description: Learn how to apply container app to container app resiliency when using the application's service name in Azure Container Apps.
 services: container-apps
-author: hhunter-ms
+author: vyomnagrani
 ms.service: azure-container-apps
 ms.subservice: dapr
 ms.topic: how-to
 ms.date: 11/07/2025
-ms.author: hannahhunter
+ms.author: vyomnagrani
 ms.custom:
   - ignite-fall-2023
   - ignite-2023
@@ -447,6 +447,9 @@ properties: {
 | Metadata | Required | Description | Example |
 | -------- | --------- | ----------- | ------- |
 | `maxConnections` | Yes | Maximum number of concurrent connections to a container app. | `100` |
+
+> [!NOTE]
+> When you don't set `maxConnections`, a default maximum of 10,240 concurrent connections applies. Set `maxConnections` to raise or lower this limit for your container app.
 
 ## Resiliency observability
 

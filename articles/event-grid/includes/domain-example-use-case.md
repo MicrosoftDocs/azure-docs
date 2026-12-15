@@ -1,11 +1,11 @@
 ---
  title: Use cases for event domains in Azure Event Grid
  description: Use case for an event domain in Azure Event Grid. 
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 12/16/2024
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 

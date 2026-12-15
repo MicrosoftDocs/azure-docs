@@ -3,9 +3,11 @@ items:
     href: index.yml
   - name: Overview
     href: sap-on-azure-overview.md
+  - name: Service scenarios and selection guidance
+    href: choose-sap-services-by-scenario.md
   - name: SAP on Azure VM workloads
     href: workloads/toc.yml
-  - name: Azure Center for SAP solutions
+  - name: Azure Workload Center for SAP
     href: center-sap-solutions/toc.yml
   - name: SAP on Azure Automation framework
     href: automation/toc.yml

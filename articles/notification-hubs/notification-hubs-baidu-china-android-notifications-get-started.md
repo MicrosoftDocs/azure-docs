@@ -2,14 +2,14 @@
 title: Get started with Azure Notification Hubs using Baidu | Microsoft Docs
 description: In this tutorial, you learn how to use Azure Notification Hubs to push notifications to Android devices using Baidu.
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 ms.service: azure-notification-hubs
 ms.devlang: java
 ms.topic: tutorial
 ms.tgt_pltfrm: mobile-baidu
 ms.date: 07/17/2023
-ms.author: sethm
+ms.author: diberry
 ms.custom:
   - devx-track-java
   - devx-track-csharp

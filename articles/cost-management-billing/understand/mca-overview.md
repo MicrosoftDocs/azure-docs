@@ -1,13 +1,13 @@
 ---
 title: Get started with Microsoft Customer Agreement billing account - Azure
 description: Learn about your Microsoft Customer Agreement billing account, including billing profiles and invoice payment methods.
-author: jkinma39
+author: diberry
 ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: get-started
-ms.date: 04/29/2026
-ms.author: jkinma
+ms.date: 08/24/2026
+ms.author: diberry
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---
 
@@ -49,6 +49,8 @@ If an invoice becomes overdue, past-due email notifications are only sent to use
 - Billing profile owner
 - Billing profile contributor
 - Invoice manager
+
+If your billing profile uses wire transfer as the default payment method, past-due notifications are sent to the Accounts Payable contacts on the billing profile instead of the roles listed above.
 
 ### Invoice payment methods
 

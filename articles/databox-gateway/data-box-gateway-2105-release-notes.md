@@ -2,12 +2,12 @@
 title: Azure Data Box Gateway 2105 release notes| Microsoft Docs
 description: Describes critical open issues and resolutions for the Azure Data Box Gateway running 2105 release.
 services: databox
-author: stevenmatthew
+author: Bapic
  
 ms.service: azure-data-box-gateway
 ms.topic: release-notes
 ms.date: 01/07/2022
-ms.author: shaas
+ms.author: bchakra
 # Customer intent: "As an IT administrator, I want to review the release notes for the Azure Data Box Gateway 2105, so that I can understand the critical issues and bug fixes before deploying the update."
 ---
 

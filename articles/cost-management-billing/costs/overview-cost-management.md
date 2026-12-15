@@ -66,7 +66,7 @@ For more information about supported offers, what data is included, or how data 
 
 During your cloud journey, there are many tools available to help you understand pricing:
 
-- [Azure Migrate](https://azure.microsoft.com/products/azure-migrate/) is a free tool that helps you analyze your on-premises workloads and plan your cloud migration.
+- [Azure Catalyst](https://go.microsoft.com/fwlink/?LinkId=2387766) is a free tool that helps you analyze your on-premises workloads and plan your cloud migration.
 - The [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) is a free cost management tool that allows users to understand and estimate costs of Azure Services and products. It serves as the only unauthenticated experience that allows you to configure and budget the expected cost of deploying solutions in Azure. For customers that want to view their negotiated estimate prices, there is an authenticated version. The Azure pricing calculator allows organizations to plan and forecast cloud expenses, evaluate different configurations and pricing models, and make informed decisions about service selection and deployment options.
 
 ## Report on and analyze costs
@@ -126,4 +126,4 @@ Microsoft offers a wide range of tools for optimizing your costs. Some of these 
 
 ## Next steps
 
-For other options, see [Azure benefits and incentives](https://azure.microsoft.com/pricing/offers/#cloud).
+For other options, see [Azure benefits and incentives](https://azure.microsoft.com/pricing/offers?cid=msft_learn).

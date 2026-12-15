@@ -17,14 +17,14 @@ In this article, you learn how to view events metrics in the Azure portal to mon
 
 Events metrics provide a way to track the health and performance of your event subscriptions and Event Hubs by showing how many events are successfully processed, delivered, or failed over time.
 
-To learn more about Azure Monitor and metrics, see [Azure Monitor Metrics overview](/azure-monitor/essentials/data-platform-metrics).
+To learn more about Azure Monitor and metrics, see [Azure Monitor Metrics overview](/azure/azure-monitor/metrics/data-platform-metrics).
 
 ## Prerequisites
 
 Before you can view events metrics, ensure you have the following:
 
 - An Azure subscription. If you don't have one, you can create a free account at [https://azure.com/free](https://azure.com/free).
-- An Azure Health Data Services workspace with with at least one event subscription configured to send events to an [Azure Event Hubs](events-deploy-portal.md) instance.
+- An Azure Health Data Services workspace with at least one event subscription configured to send events to an [Azure Event Hubs](events-deploy-portal.md) instance.
 
 ## View events metrics
 

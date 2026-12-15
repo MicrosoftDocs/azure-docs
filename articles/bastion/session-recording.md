@@ -2,11 +2,11 @@
 title: 'Record Bastion sessions'
 titleSuffix: Azure Bastion
 description: Learn how to configure and record Bastion sessions.
-author: aatsang
+author: mialdrid
 ms.service: azure-bastion
 ms.topic: how-to
 ms.date: 04/10/2026
-ms.author: aarontsang
+ms.author: mialdridge
 
 # Customer intent: As a cloud administrator, I want to configure and enable session recording for Bastion, so that I can ensure all remote sessions are captured for auditing and compliance purposes.
 ---

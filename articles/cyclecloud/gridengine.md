@@ -1,9 +1,10 @@
 ---
 title: Grid Engine Scheduler Integration
-description: Grid Engine scheduler configuration in Azure CycleCloud.
-author: adriankjohnson
-ms.date: 09/05/2025
-ms.author: adjohnso
+description: Learn how to configure and integrate the Grid Engine scheduler with Azure CycleCloud to schedule HPC workloads.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: how-to
+ms.author: mattmcinnes
 ---
 
 # CycleCloud GridEngine Cluster

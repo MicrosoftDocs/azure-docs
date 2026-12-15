@@ -5,8 +5,8 @@ services: automation
 ms.date: 04/15/2026
 ms.topic: troubleshooting
 ms.custom: has-adal-ref, devx-track-azurepowershell
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Troubleshoot runbook issues

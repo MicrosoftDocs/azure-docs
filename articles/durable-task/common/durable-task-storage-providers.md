@@ -61,12 +61,12 @@ Azure Storage is one of the "bring your own" storage providers for Durable Funct
 The key benefits of the Azure Storage provider include:
 
 - No setup required - you can use the storage account that was created for you by the function app setup experience.
-- Lowest-cost serverless billing model - Azure Storage has a consumption-based pricing model based entirely on usage ([more information](../../azure-functions/durable-functions/durable-functions-billing.md#azure-storage-transactions)).
+- Lowest-cost serverless billing model - Azure Storage has a consumption-based pricing model based entirely on usage ([more information](../durable-functions/durable-functions-billing.md#azure-storage-transactions)).
 - Best tooling support - Azure Storage offers cross-platform local emulation and integrates with Visual Studio, Visual Studio Code, and the Azure Functions Core Tools.
 - Most mature - Azure Storage was the original and most battle-tested storage backend for Durable Functions.
 - Support for using identity instead of secrets for connecting to the storage provider.
 
-The Azure Storage provider doesn't require any explicit configuration, NuGet package references, or extension bundle references. For detailed configuration options, including connections, identity-based authentication, and host.json settings, see [Azure Storage provider for Durable Functions](../../azure-functions/durable-functions/durable-functions-azure-storage-provider.md).
+The Azure Storage provider doesn't require any explicit configuration, NuGet package references, or extension bundle references. For detailed configuration options, including connections, identity-based authentication, and host.json settings, see [Azure Storage provider for Durable Functions](../durable-functions/durable-functions-azure-storage-provider.md).
 
 ## <a name="mssql"></a>Microsoft SQL Server (MSSQL)
 
@@ -111,18 +111,20 @@ You can use the following table to understand the significant tradeoffs between 
 | ------- | ---------------------- | ------------- | ----- | --------- |
 | Official support status | ✅ Generally available (GA) | ✅ Generally available (GA) | ✅ Generally available (GA) | ✅ Generally available (GA) |
 | External dependencies | N/A | Azure Storage account (general purpose v1) | [SQL Server 2019](https://www.microsoft.com/sql-server/sql-server-2019) or Azure SQL Database | Azure Event Hubs<br/>Azure Storage account (general purpose) | 
-| Local development and emulation options | [Durable Task Scheduler emulator](../scheduler/durable-task-scheduler.md#emulator-for-local-development) | [Azurite v3.12+](../../storage/common/storage-use-azurite.md) (cross platform) | SQL Server Developer Edition (supports [Windows](/sql/database-engine/install-windows/install-sql-server), [Linux](/sql/linux/sql-server-linux-setup), and [Docker containers](/sql/linux/sql-server-linux-docker-container-deployment)) | Supports in-memory emulation of task hubs ([more information](https://microsoft.github.io/durabletask-netherite/#/emulation)) | 
+| Local development and emulation options | [Durable Task Scheduler emulator](../scheduler/durable-task-scheduler.md#emulator-for-local-development) | [Azurite](../../storage/common/storage-use-azurite.md) (cross platform) | SQL Server Developer Edition (supports [Windows](/sql/database-engine/install-windows/install-sql-server), [Linux](/sql/linux/sql-server-linux-setup), and [Docker containers](/sql/linux/sql-server-linux-docker-container-deployment)) | Supports in-memory emulation of task hubs ([more information](https://microsoft.github.io/durabletask-netherite/#/emulation)) |
 | Task hub configuration | Explicit | Explicit | Implicit by default ([more information](https://microsoft.github.io/durabletask-mssql/#/taskhubs)) | Explicit | 
 | Maximum throughput | Very high | Moderate | Moderate | Very high | 
 | Maximum orchestration/entity scale-out (nodes) | N/A | 16 | N/A | 32 | 
 | Maximum activity scale-out (nodes) | N/A | N/A | N/A | 32 | 
-| Durable Entities support | ✅ Fully supported | ✅ Fully supported | ⚠️ Supported except when using .NET Isolated | ✅ Fully supported |
-| [KEDA 2.0](https://keda.sh/) scaling support<br/>([more information](../../azure-functions/functions-kubernetes-keda.md)) | Coming soon! | ❌ Not supported | ✅ Supported using the [MSSQL scaler](https://keda.sh/docs/scalers/mssql/) ([more information](https://microsoft.github.io/durabletask-mssql/#/scaling)) | ❌ Not supported | 
-| Support for [extension bundles](../../azure-functions/extension-bundles.md) (recommended for non-.NET apps) | Coming soon! | ✅ Fully supported | ✅ Fully supported | ✅ Fully supported | 
+| Durable Entities support | ✅ Fully supported | ✅ Fully supported | ✅ Supported, including .NET isolated (see below) | ✅ Fully supported |
+| [KEDA](https://keda.sh/) scaling support<br/>([more information](../../azure-functions/functions-kubernetes-keda.md)) | Coming soon! | ❌ Not supported | ✅ Supported using the [MSSQL scaler](https://keda.sh/docs/scalers/mssql/) ([more information](https://microsoft.github.io/durabletask-mssql/#/scaling)) | ❌ Not supported |
+| Support for [extension bundles](../../azure-functions/extension-bundles.md) (recommended for non-.NET apps) | ✅ Supported ([setup](../scheduler/quickstart-durable-task-scheduler.md)) | ✅ Fully supported | ✅ Fully supported | ✅ Fully supported |
 | Price-performance configurable? | Coming soon! | ❌ No | ✅ Yes (SQL vCPUs) | ✅ Yes (Event Hubs TUs and CUs) | 
 | Disconnected environment support | ❌ Azure connectivity required | ❌ Azure connectivity required | ✅ Fully supported | ❌ Azure connectivity required |
 | Identity-based connections | ✅ Fully supported | ✅ Fully supported | ⚠️ Requires runtime-driven scaling | ❌ Not supported |
-| [Flex Consumption plan](../../azure-functions/flex-consumption-plan.md) | ✅ Fully supported | ✅ Fully supported ([see notes](../../azure-functions/durable-functions/durable-functions-azure-storage-provider.md#flex-consumption-plan)) | ✅ Fully supported | ❌ Not supported |
+| [Flex Consumption plan](../../azure-functions/flex-consumption-plan.md) | ✅ Fully supported | ✅ Fully supported ([see notes](../durable-functions/durable-functions-azure-storage-provider.md#flex-consumption-plan)) | ✅ Fully supported | ❌ Not supported |
+
+For .NET isolated, install [`Microsoft.Azure.Functions.Worker.Extensions.DurableTask.SqlServer`](https://microsoft.github.io/durabletask-mssql).
 
 ::: zone-end
 
@@ -131,7 +133,7 @@ You can use the following table to understand the significant tradeoffs between 
 ::: zone pivot="durable-functions"
 
 > [!div class="nextstepaction"]
-> [Durable Functions performance and scale](../../azure-functions/durable-functions/durable-functions-perf-and-scale.md)
+> [Durable Functions performance and scale](../durable-functions/durable-functions-perf-and-scale.md)
 
 ::: zone-end
 

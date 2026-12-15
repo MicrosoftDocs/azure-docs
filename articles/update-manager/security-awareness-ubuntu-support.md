@@ -1,8 +1,8 @@
 ---
 title: Security awareness and Ubuntu Pro support in Azure Update Manager
 description: Guidance on security awareness and Ubuntu Pro support in Azure Update Manager.
-author: habibaum
-ms.author: v-uhabiba
+author: diberry
+ms.author: diberry
 ms.service: azure-update-manager
 ms.topic: overview
 ms.date: 08/07/2025

@@ -2,9 +2,9 @@
 title: Lookup transformations in mapping data flow
 titleSuffix: Azure Data Factory & Azure Synapse
 description: Reference data from another source using lookup transformations in mapping data flow for Azure Data Factory and Synapse Analytics pipelines.
-author: kromerm
+author: dcstwh
 ms.reviewer: daperlov
-ms.author: makromer
+ms.author: weetok
 ms.subservice: data-flows
 ms.topic: how-to
 ms.custom: synapse

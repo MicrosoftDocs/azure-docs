@@ -6,10 +6,11 @@ metadata:
   title: Migrate Amazon Web Services (AWS) to Microsoft Azure
   description: Step-by-step guides and service comparisons for migrating compute, databases, storage, networking, and security workloads from AWS to Azure.
   ms.topic: landing-page
-  ms.service: azure-migrate
-  author: markingmyname
-  ms.author: maghan
-  ms.reviewer: rhackenberg, chkittel
+  ms.service: azure
+  ms.subservice: azure-mig
+  author: reginahack
+  ms.author: rhackenberg
+  ms.reviewer: rhackenberg
   ms.date: 04/29/2026
   ms.collection:
    - migration
@@ -96,7 +97,7 @@ landingContent:
         links:
           - text: Azure for AWS professionals
             url: /azure/architecture/aws-professional/
-          - text: Azure Migrate documentation
+          - text: Azure Catalyst documentation
             url: /azure/migrate/
           - text: Discover, assess, and migrate Amazon Web Services (AWS) VMs to Microsoft Azure
             url: /azure/migrate/tutorial-migrate-aws-virtual-machines

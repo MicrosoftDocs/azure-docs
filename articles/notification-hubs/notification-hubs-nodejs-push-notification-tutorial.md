@@ -3,14 +3,14 @@ title: Sending push notifications with Azure Notification Hubs and Node.js
 description: Learn how to use Notification Hubs to send push notifications from a Node.js application.
 keywords: push notification,push notifications,node.js push,ios push
 services: notification-hubs
-author: sethmanheim
+author: diberry
 manager: lizross
 
 ms.service: azure-notification-hubs
 ms.devlang: javascript
 ms.topic: article
 ms.date: 08/23/2021
-ms.author: sethm
+ms.author: diberry
 ms.reviewer: thsomasu
 ms.lastreviewed: 01/04/2019
 ms.custom:

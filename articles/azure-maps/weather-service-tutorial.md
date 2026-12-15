@@ -2,8 +2,8 @@
 title: 'Tutorial: Join sensor data with weather forecast data using Jupyter Notebooks (Python)'
 titleSuffix: Microsoft Azure Maps
 description: Tutorial on how to join sensor data with weather forecast data from Microsoft Azure Maps Weather service using Jupyter Notebooks in VS Code (Python).
-author: farazgis
-ms.author: fsiddiqui
+author: diberry
+ms.author: diberry
 ms.date: 10/28/2024
 ms.topic: tutorial
 ms.service: azure-maps

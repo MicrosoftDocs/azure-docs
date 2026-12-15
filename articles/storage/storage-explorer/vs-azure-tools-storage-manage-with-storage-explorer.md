@@ -2,11 +2,11 @@
 title: Get started with Storage Explorer
 description: Start managing Azure storage resources with Storage Explorer. Download and install Azure Storage Explorer, connect to a storage account or service, and more.
 services: storage
-author: jinglouMSFT
+author: normesta
 ms.service: azure-storage
 ms.topic: article
 ms.date: 11/08/2019
-ms.author: jinglou
+ms.author: normesta
 ms.reviewer: cralvord,richardgao
 # Customer intent: As a cloud administrator, I want to install and set up a storage management application, so that I can efficiently connect to and manage my Azure storage resources across different operating systems.
 ---

@@ -2,8 +2,8 @@
 title: Troubleshoot Azure Communication Services direct routing outbound calls issues
 description: Learn how to troubleshoot Azure Communication Services direct routing potential issues that affect outbound calls.
 ms.date: 06/22/2023
-author: boris-bazilevskiy
-ms.author: bobazile
+author: diberry
+ms.author: diberry
 manager: rcole
 audience: ITPro
 ms.topic: troubleshooting
@@ -11,6 +11,8 @@ ms.service: azure-communication-services
 ---
 
 # Issues that affect outbound direct routing calls
+
+[!INCLUDE [Retirement and breaking changes](../../../includes/acs-retirement-breakingchange-callout.md)]
 
 You might experience various issues when you use direct routing to make outbound calls from an app built on Azure Communication Services Software Development Kit (SDK) to a Session Border Controller (SBC). These issues include:
 

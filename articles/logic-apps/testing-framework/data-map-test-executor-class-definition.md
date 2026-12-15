@@ -3,7 +3,7 @@ title: DataMapTestExecutor class
 description: Learn about the DataMapTestExecutor class in the Azure Logic Apps Unit Testing SDK.
 services: logic-apps
 ms.suite: integration
-author: wsilveiranz
+author: divyaswarnkar
 ms.reviewers: estfan, azla
 ms.topic: reference
 ms.date: 12/03/2025
@@ -185,3 +185,5 @@ Console.WriteLine(result.ToString());
 - [ActionMock Class Definition](action-mock-class-definition.md)
 - [TriggerMock Class Definition](trigger-mock-class-definition.md)
 - [TestWorkflowRun Class Definition](test-workflow-run-class-definition.md)
+- [LiquidDataMapTestExecutor class](liquid-data-map-test-executor-class-definition.md)
+- [TestLiquidTransformKind enum](test-liquid-transform-kind-enum-definition.md)

@@ -1,9 +1,10 @@
 ---
 title: Common Issues - Updating Scalesets
-description: Azure CycleCloud common issue - Updating Scalesets
-author: adriankjohnson
-ms.date: 06/30/2025
-ms.author: adjohnso
+description: Troubleshoot scale set update errors (OperationNotAllowed) in Azure CycleCloud.
+author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: troubleshooting-problem-resolution
+ms.author: mattmcinnes
 ---
 # Common issues: Updating scale sets
 

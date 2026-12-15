@@ -2,11 +2,11 @@
 title: Prepare Azure Site Recovery resources for disaster recovery of Azure VMware Solution VMs
 description: Learn how to prepare Azure resources for disaster recovery of Azure VMware Solution machines by using Azure Site Recovery.
 services: site-recovery
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: tutorial
 ms.date: 02/12/2026
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
 ms.custom:
   - MVC

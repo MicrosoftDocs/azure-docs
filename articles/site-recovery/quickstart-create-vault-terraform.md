@@ -5,8 +5,8 @@ ms.topic: quickstart
 ms.date: 02/4/2025
 ms.custom: devx-track-terraform
 ms.service: azure-site-recovery
-author: Jeronika-MS
-ms.author: v-gajeronika
+author: diberry
+ms.author: diberry
 #customer intent: As a Terraform user, I want to learn how to create a resource group, Azure Recovery Services vault, and a backup policy to share files in Azure.
 content_well_notification: 
   - AI-contribution

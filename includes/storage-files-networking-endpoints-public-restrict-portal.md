@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: storage
- author: khdownie
+ author: diberry
  ms.service: azure-file-storage
  ms.topic: include
  ms.date: 11/01/2022
- ms.author: kendownie
+ ms.author: diberry
  ms.custom: include file
 ---
 

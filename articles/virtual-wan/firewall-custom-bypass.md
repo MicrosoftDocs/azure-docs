@@ -2,11 +2,11 @@
 title: 'Selective Azure Firewall bypass in a secure hub'
 titleSuffix: Azure Virtual WAN
 description: Learn about Azure Virtual WAN design scenarios where selected traffic flows bypass Azure Firewall inspection in a single secure hub.
-author: wtnlee
+author: Ajitbhu
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 04/28/2026
-ms.author: wellee
+ms.author: ajitbhu
 ms.custom:
 ---
 
@@ -41,7 +41,7 @@ In the diagram above, virtual networks are split into two types:
 |--|--|--|--|
 | Trusted Virtual Networks | Direct via Virtual WAN hub router | Via Azure Firewall | Via Azure Firewall |
 | Untrusted Virtual Networks | Via Azure Firewall | Via Azure Firewall | Via Azure Firewall |
-| Branches | Via Azure Firewall | Via Azure Firewall | Via Azure Firewall |
+| Branches | Via Azure Firewall | Via Azure Firewall | Direct |
 
 ### Configuration
 

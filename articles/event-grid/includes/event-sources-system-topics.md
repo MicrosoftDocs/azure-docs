@@ -1,11 +1,11 @@
 ---
  title: List of event sources in Azure Event Grid
  description: An include file that has the list of event sources supported by Azure Event Grid.
- author: spelluru
+ author: Connected-Seth
  ms.service: azure-event-grid
  ms.topic: include
  ms.date: 02/27/2023
- ms.author: spelluru
+ ms.author: seshanmugam
  ms.custom: include file
 ---
 
@@ -18,7 +18,6 @@
 - [Azure Communication Services](../event-schema-communication-services.md)
 - [Azure Container Registry](../event-schema-container-registry.md)
 - [Azure Data Box](../event-schema-data-box.md)
-- [Azure Data Manager for Agriculture](../event-schema-data-manager-for-agriculture.md)
 - [Azure Event Grid](../event-schema-event-grid-namespace.md)
 - [Azure Event Hubs](../event-schema-event-hubs.md)
 - [Azure Health Data Services](../event-schema-azure-health-data-services.md)

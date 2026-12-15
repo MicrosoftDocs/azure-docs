@@ -3,10 +3,10 @@ ROBOTS: NOINDEX
 title: Analyze Azure CDN usage patterns
 description: This article describes the different types of analysis reports available for Azure CDN products.
 services: cdn
-author: halkazwini
-ms.author: halkazwini
+author: diberry
+ms.author: diberry
 manager: KumudD
-ms.service: azure-cdn
+ms.service: azure-content-delivery-network
 ms.topic: how-to
 ms.date: 02/28/2026
 # Customer intent: "As a CDN administrator, I want to analyze usage patterns through various report options, so that I can monitor performance, troubleshoot issues, and optimize content delivery for my application."

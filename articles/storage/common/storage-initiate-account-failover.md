@@ -3,12 +3,12 @@ title: Initiate a storage account failover
 titleSuffix: Azure Storage
 description: Learn how to initiate the failover process for your storage account. Failover can be initiated if the primary storage service endpoints become unavailable, or to perform disaster recovery testing. The failover process updates the secondary region to become the primary region for your storage account.
 services: storage
-author: stevenmatthew
+author: normesta
 
 ms.service: azure-storage
 ms.topic: how-to
 ms.date: 01/06/2025
-ms.author: shaas
+ms.author: normesta
 ms.subservice: storage-common-concepts
 # Customer intent: "As a cloud administrator, I want to initiate a failover for my storage account, so that I can ensure data availability during service outages or conduct disaster recovery tests."
 ---

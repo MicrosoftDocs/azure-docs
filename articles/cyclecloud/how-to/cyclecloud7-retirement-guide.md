@@ -1,10 +1,10 @@
 ---
 title: Azure CycleCloud 7 Retirement Guide
 description: This article describes the impact of the CycleCloud 7 retirement and migration options.
-author: padmalathas
-ms.author: padmalathas
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.topic: how-to
-ms.date: 07/01/2025
+ms.date: 06/19/2026
 ---
 
 # CycleCloud 7 retirement guide

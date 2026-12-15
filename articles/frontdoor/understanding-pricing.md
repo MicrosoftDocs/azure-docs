@@ -1,8 +1,8 @@
 ---
 title: Compare Pricing Between Azure Front Door Tiers
 description: Learn about Azure Front Door billing models and compare pricing across Standard, Premium, and Classic tiers.
-author: halkazwini
-ms.author: halkazwini
+author: dburkhardtmsft
+ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
 ms.date: 09/25/2025

@@ -2,11 +2,11 @@
 title: Set up disaster recovery for SQL Server with Azure Site Recovery
 ms.reviewer: v-gajeronika
 description: This article describes how to set up disaster recovery for SQL Server by using SQL Server and Azure Site Recovery.
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 12/08/2025
-ms.author: v-gajeronika
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 # Customer intent: "As a database administrator, I want to set up disaster recovery for SQL Server using cloud-based technologies, so that I can ensure business continuity and minimize downtime during outages."

@@ -1,11 +1,11 @@
 ---
 title: Try Phone Calling - Azure Communication Services
 description: Confirm a phone number can connect without an app or other code.
-author: boris-bazilevskiy
+author: diberry
 manager: dacarte
 services: azure-communication-services
 
-ms.author: bobazile
+ms.author: diberry
 ms.date: 4/24/2024
 ms.topic: feature-guide
 ms.service: azure-communication-services
@@ -13,6 +13,8 @@ ms.subservice: pstn
 ---
 
 # Try Phone Calling
+
+[!INCLUDE [Retirement and breaking changes](../../includes/acs-retirement-breakingchange-callout.md)]
 
 Try Phone Calling is a tool in Azure portal to help customers confirm the setup of a telephony connection by making a phone call. It applies to both Voice Calling (PSTN) and direct routing. Try Phone Calling enables developers to quickly test Azure Communication Services calling capabilities, without an existing app or code on their end.
 

@@ -3,10 +3,10 @@ title: EA Billing administration on the Azure portal
 description: This article explains the common tasks that an enterprise administrator accomplishes in the Azure portal.
 author: prashantsaini4
 ms.author: prsaini
-ms.date: 04/21/2026
+ms.date: 10/08/2026
 ms.topic: how-to
 ms.service: cost-management-billing
-ms.subservice: enterprise
+ms.subservice: enterprise-agreement
 ms.reviewer: prsaini
 ms.custom:
 - sfi-image-nochange
@@ -101,6 +101,21 @@ Microsoft accounts must have an associated ID created at [https://signup.live.co
 Work or school accounts are available to organizations that set up Microsoft Entra ID with federation and where all accounts are on a single tenant. Users can be added with work or school federated user authentication if the company's internal Microsoft Entra ID is federated.
 
 If your organization doesn't use Microsoft Entra ID federation, you can't use your work or school email address. Instead, register or create a new email address and register it as a Microsoft account.
+
+#### Auto-approve Security Administrator subscription requests
+
+During the Security PAYG purchase experience, users with the **Security Administrator** role in Microsoft Entra ID can view eligible EA billing accounts associated with their tenant and request an Azure subscription.
+
+By using the **Auto-approve Security Administrator subscription requests** policy, Enterprise Administrators can choose to control automatic approval:
+
+- **On (default):** Eligible requests are automatically approved. This setting applies to all tenants linked to enrollment accounts under the EA billing account.
+
+- **Off:** Subscription creation requests from Security Administrators require manual approval from the Enterprise Administrator.
+
+> [!NOTE]
+> Manual approval for EA subscription requests is planned for a future update.
+
+When a request is approved, the subscription is created under an eligible enrollment account. The requesting Security Administrator becomes an owner of the subscription and can deploy and manage Azure resources. Charges are billed under the selected EA billing account.
 
 ## Add another enterprise administrator
 
@@ -352,7 +367,7 @@ The setting applies to all account owners in the enrollment. It allows them to m
 
 ## Visual Studio subscription transfer
 
-When you transfer a Visual Studio subscription to an enrollment, it gets converted to an [Enterprise Dev/Test subscription](https://azure.microsoft.com/pricing/offers/ms-azr-0148p/). After conversion, the subscription loses any existing monetary credit. So, we recommended that you use all your credit before you transfer it to your Enterprise Agreement.
+When you transfer a Visual Studio subscription to an enrollment, it gets converted to an [Enterprise Dev/Test subscription](https://azure.microsoft.com/pricing/offers/ms-azr-0148p?cid=msft_learn). After conversion, the subscription loses any existing monetary credit. So, we recommended that you use all your credit before you transfer it to your Enterprise Agreement.
 
 ## Azure in Open subscription transfer
 
@@ -399,7 +414,7 @@ As an EA admin, you can allow account owners in your organization to create subs
 
 :::image type="content" source="./media/direct-ea-administration/dev-test-option.png" alt-text="Screenshot showing navigation to the Dev/Test option." lightbox="./media/direct-ea-administration/dev-test-option.png" :::
 
-When a user is added as an account owner, any Azure subscriptions associated with the user that is based on either the pay-as-you-go Dev/Test offer or the monthly credit offers for Visual Studio subscribers get converted to the [Enterprise Dev/Test](https://azure.microsoft.com/pricing/offers/ms-azr-0148p/) offer. Subscriptions based on other offer types, such as pay-as-you-go, associated with the account owner get converted to Microsoft Azure Enterprise offers.
+When a user is added as an account owner, any Azure subscriptions associated with the user that is based on either the pay-as-you-go Dev/Test offer or the monthly credit offers for Visual Studio subscribers get converted to the [Enterprise Dev/Test](https://azure.microsoft.com/pricing/offers/ms-azr-0148p?cid=msft_learn) offer. Subscriptions based on other offer types, such as pay-as-you-go, associated with the account owner get converted to Microsoft Azure Enterprise offers.
 
 ## Create a subscription
 
@@ -538,7 +553,7 @@ By default, notification contacts are subscribed for the coverage period end dat
 The Azure sponsorship offer is a limited sponsored Microsoft Azure account. It's available by e-mail invitation only to limited customers selected by Microsoft. If you're entitled to the Microsoft Azure sponsorship offer, you receive an e-mail invitation to your account ID.
 
 >[!NOTE]
-> - As explained at [Microsoft Azure EA Sponsorship](https://azure.microsoft.com/pricing/offers/ms-azr-0136p), when your Azure EA Sponsorship (Offer MS-AZR-0136p) terminates, your subscription under the offer is converted automatically to your original Enterprise Agreement (MS-AZR-0017P). 
+> - As explained at [Microsoft Azure EA Sponsorship](https://azure.microsoft.com/pricing/offers/ms-azr-0136p?cid=msft_learn), when your Azure EA Sponsorship (Offer MS-AZR-0136p) terminates, your subscription under the offer is converted automatically to your original Enterprise Agreement (MS-AZR-0017P). 
 > - Only offer MS-AZR-0017P subscriptions appear at https://www.microsoftazuresponsorships.com when the account is sponsored. 
 > - The Enterprise Dev/Test (offer MS-AZR-0148P) isn't suitable for the Azure sponsorship offer. If you have an Enterprise Dev/Test (offer MS-AZR-0148P), you must convert it to MS-AZR-0017P for it to appear at https://www.microsoftazuresponsorships.com.
 

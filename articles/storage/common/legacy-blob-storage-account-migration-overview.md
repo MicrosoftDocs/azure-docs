@@ -6,7 +6,7 @@ Services: storage
 author: gtrossell-eng
 ms.service: azure-storage
 ms.topic: how-to
-ms.date: 12/15/2025
+ms.date: 7/1/2025
 ms.author: normesta
 ms.subservice: storage-common-concepts
 ms.custom: devx-track-arm-template
@@ -46,13 +46,15 @@ By retiring legacy blob storage accounts, Azure simplifies the platform and ensu
 >[!Warning]
 >If you do not migrate your legacy blob storage account to GPv2 by October, 2026, all existing legacy blob storage accounts will be auto migrated over to a GPv2 account, which may result in higher billing costs. Your decision not to migrate an existing legacy blob storage account will be construed as consent for Microsoft to migrate the account on your behalf.
 
+> [!IMPORTANT]
+> GPv1 storage accounts are expected to transition to GPv2 pricing shortly after the retirement date, regardless of when the backend update of your storage accounts from GPv1 to GPv2 is completed. To maintain control over your update timeline, proactively update your GPv1 accounts to GPv2 before the Microsoft-initiated conversion begins.
+ 
+
 | Date           | Milestone                                      |
 |----------------|------------------------------------------------|
 | **September 2025** | Retirement announced                          |
-| **March 3 2026**    | Creation of new legacy blob storage accounts disabled                         |
-| **October 2026** | Full retirement; Any remaining legacy blob storage accounts automigrated to GPv2. Your decision not to migrate an existing legacy blob storage account will be construed as consent for Microsoft to migrate the account on your behalf. |
-
-After the retirement date, **data access will be blocked** for all legacy blob storage accounts. This change takes effect globally across all Azure regions.
+| **September 2026**    | Creation of new legacy blob storage accounts disabled                         |
+| **October 2026** | Full retirement. If you don't migrate an existing legacy blob storage account, Microsoft interprets that choice as consent to convert the account to GPv2 on your behalf. Billing changes start in November 2026. Accounts conversion starts in early November and extends to Q1CY26.|
 
 ## Preparing for migration
 >[!Tip]
@@ -68,6 +70,10 @@ To minimize risk and ensure a smooth migration:
 - **Validate workloads**: Post-migration to ensure functionality and billing accuracy.
 - **Monitor usage**: After migration, keep an eye on your storage account metrics to identify any unexpected changes in usage patterns or costs.
 
+> [!TIP]
+> Migrate general-purpose v1 accounts to general-purpose v2 accounts by using the `deployIfNotExists` Azure Policy. This policy detects and identifies legacy blob storage accounts and enables you to non-disruptively upgrade those accounts in place.  
+>
+> A sample policy is available here: [Legacy blob storage Azure policy](https://aka.ms/legacy_blob_storage_azure_policy) 
 
 ## Identify legacy blob storage accounts using Azure Resource Graph
 
@@ -87,14 +93,15 @@ resources
 >[!NOTE] 
 >This query identifies both legacy blob storage accounts (kind `BlobStorage`) and GPv1 accounts (kind `Storage`) regardless of redundancy, which are also being retired. Review both account types to ensure all impacted accounts are included in your migration plan.
 
+
 ## Special Cases: Databricks DBFS Accounts
 
-If you see a storage account that is part of a **Databricks-managed resource group** in your subscription, **no action is required**. These accounts are read-only for you and are used by Databricks for workspace operations. Microsoft will migrate these DBFS accounts to **GPv2 automatically** ahead of the October 13, 2026 retirement.
+If you see a storage account that's part of a **Databricks-managed resource group** in your subscription, **no action is required**. Databricks manages these accounts, and they're read-only for you. Databricks uses these accounts for workspace operations. Microsoft migrates these DBFS accounts to **GPv2 automatically** after the October 13, 2026 retirement. The account conversion happens in waves and extends to Q1CY2027.
 
 ### How to identify DBFS accounts
 - Most DBFS accounts start with the prefix `dbstorage`.  
 Examples:  
-   - `dbstoragezeoppf6waviqm`
+- `dbstoragezeoppf6waviqm`
    -`dbstorageb3qvu2dqsbsrg`
    - `dbstorageolaatsgryngy6`
 

@@ -2,7 +2,7 @@
 title: Access a private virtual network from a Bicep deployment script
 description: Learn how to run and test Bicep deployment scripts in private networks.
 ms.topic: how-to
-ms.date: 12/22/2025
+ms.date: 08/18/2026
 ms.custom:
   - devx-track-bicep
   - sfi-image-nochange
@@ -15,6 +15,9 @@ With `Microsoft.Resources/deploymentScripts` version `2023-08-01`, you can run d
 - Create a user-assigned managed identity, and specify it in the `identity` property. To assign the identity, see [Identity](./deployment-script-develop.md#identity).
 - Create a storage account in the private network, and specify the deployment script to use the existing storage account. For more information, see [Use an existing storage account](./deployment-script-develop.md#use-an-existing-storage-account). Some additional configuration is required for the storage account:
 
+  > [!IMPORTANT]
+  > If you assign a managed identity with permissions that exceed the script's operational requirements, the script author is responsible for ensuring the storage account is protected from unintended access. Wherever possible, follow the principle of least privilege.
+
     1. Open the storage account in the [Azure portal](https://portal.azure.com).
     1. On the left menu, select **Access Control (IAM)**, and then select the **Role assignments** tab.
     1. Add the **Storage File Data Privileged Contributor** role to the user-assigned managed identity.
@@ -25,13 +28,16 @@ With `Microsoft.Resources/deploymentScripts` version `2023-08-01`, you can run d
 
     :::image type="content" source="./media/deployment-script-vnet/bicep-deployment-script-access-vnet-config-storage.png" alt-text="Screenshot of selections for configuring a storage account for accessing a private network.":::
 
-The following Bicep file shows how to configure the environment for running a deployment script:
+The following Bicep file shows how to configure the environment for running a deployment script. Use only lowercase letters and digits in `prefix` and any custom `storageAccountName`.
 
 ```bicep
-@maxLength(10) // Required maximum length, because the storage account has a maximum of 26 characters
+@description('Prefix containing up to 8 lowercase letters or digits.')
+@maxLength(8)
 param prefix string
 param location string = resourceGroup().location
 param userAssignedIdentityName string = '${prefix}Identity'
+@minLength(3)
+@maxLength(24)
 param storageAccountName string = '${prefix}stg${uniqueString(resourceGroup().id)}'
 param vnetName string = '${prefix}Vnet'
 param subnetName string = '${prefix}Subnet'
@@ -155,7 +161,7 @@ resource dsTest 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   kind: 'AzureCLI'
   properties: {
     forceUpdateTag: utcValue
-    azCliVersion: '2.52.0'
+    azCliVersion: '2.89.1'
     storageAccountSettings: {
       storageAccountName: storageAccountName
     }

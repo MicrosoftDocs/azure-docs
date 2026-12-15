@@ -1,11 +1,11 @@
 ---
 title: Migrate .NET Apps to Azure App Service
-description: Learn about .NET migration resources available to help you assess and migrate web apps to Azure App Service.
-author: msangapu-msft
+description: Learn about tools for assessing and migrating .NET web apps to Azure App Service, including Managed Instance and GitHub Copilot modernization.
+author: btardif
 
 ms.topic: concept-article
-ms.date: 04/23/2025
-ms.author: msangapu
+ms.date: 08/28/2026
+ms.author: byvinyal
 ms.devlang: csharp
 ms.custom: devx-track-dotnet
 ms.service: azure-app-service
@@ -16,17 +16,27 @@ Azure App Service provides easy-to-use tools to quickly discover on-premises .NE
 
 These tools are developed to support different kinds of scenarios, focused on discovery, assessment, and migration. Following is list of .NET migration tools and use cases.
 
+## Migrate with GitHub Copilot modernization
+
+[GitHub Copilot modernization for .NET](/dotnet/azure/migration/appmod/overview) provides an agentic workflow for assessing application readiness, planning and applying code changes, validating the result, preparing Azure resources, and deploying to Azure.
+
+[!INCLUDE [copilot-modernization-availability](./includes/managed-instance/copilot-modernization-availability-note.md)]
+
+For .NET Framework web apps that depend on Windows features or operating system-level customization, use [Managed Instance on Azure App Service](overview-managed-instance.md) as the migration target. Managed Instance supports configuration scripts, registry adapters, storage mounts, private networking, and other capabilities that can reduce the refactoring required to move infrastructure-dependent applications to App Service.
+
+In Visual Studio Code, set the assessment target to `AppServiceManagedInstance.Windows` to receive target-specific findings and recommendations. To start the workflow, see [Assess and migrate a .NET project](/dotnet/azure/migration/appmod/quickstart). For more information, see [Work with application assessments](/dotnet/azure/migration/appmod/working-with-assessment) and [Deploy a migrated project to Azure](/dotnet/azure/migration/appmod/deploy).
+
 ## Migrate from multiple servers at-scale
 
 > [!NOTE]
 > To learn how to migrate .NET apps to App Service using the .NET migration tutorial, see [Modernize ASP.NET web apps to Azure App Service code](../migrate/tutorial-modernize-asp-net-appservice-code.md)
 >
 
-[Azure Migrate](../migrate/migrate-services-overview.md) recently announced at-scale, agentless discovery, and assessment of ASP.NET web apps. You can now easily discover ASP.NET web apps running on Internet Information Services (IIS) servers in a VMware environment, and assess them for migration to Azure App Service. Assessments help you determine the web app migration readiness, migration blockers, remediation guidance, recommended products, and hosting costs.
+[Azure Catalyst](../migrate/migrate-services-overview.md) recently announced at-scale, agentless discovery, and assessment of ASP.NET web apps. You can now easily discover ASP.NET web apps running on Internet Information Services (IIS) servers in a VMware environment, and assess them for migration to Azure App Service. Assessments help you determine the web app migration readiness, migration blockers, remediation guidance, recommended products, and hosting costs.
 
 After you finish assessing readiness, you should proceed with migration of ASP.NET web apps to Azure App Services.  
 
-There are existing tools that enable migration of a standalone ASP.NET web app or multiple ASP.NET web apps hosted on a single IIS server. To learn more, see [Modernize ASP.NET web apps to Azure App Service code](../migrate/tutorial-modernize-asp-net-appservice-code.md). With the introduction of at-scale or bulk migration integrated with Azure Migrate, you can migrate multiple ASP.NET applications hosted on multiple on-premises IIS servers.  
+There are existing tools that enable migration of a standalone ASP.NET web app or multiple ASP.NET web apps hosted on a single IIS server. To learn more, see [Modernize ASP.NET web apps to Azure App Service code](../migrate/tutorial-modernize-asp-net-appservice-code.md). With the introduction of at-scale or bulk migration integrated with Azure Catalyst, you can migrate multiple ASP.NET applications hosted on multiple on-premises IIS servers.  
 
 Bulk migration provides the following key capabilities:
 
@@ -46,9 +56,10 @@ __App Service Migration Assistant tool and App Service migration assistant for P
 
 |Migration tools| Description | Documentation |
 |-----------|-------------|---------------|
-|[App Service Migration Assistant](https://appmigration.microsoft.com/api/download/windowspreview/AppServiceMigrationAssistant.msi)|Migrate .NET web apps from Windows OS to App Service.|[App Service Migration Assistant documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki)|
-|[App Service migration assistant for Java on Apache Tomcat (Windows—preview)](https://appmigration.microsoft.com/api/download/windowspreview/AppServiceMigrationAssistant.msi)|Download prerelease software for migrating Java web applications on Tomcat web server running on Windows servers.|[App Service Migration Assistant documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki)|
-|[App Service Migration Assistant PowerShell scripts](https://appmigration.microsoft.com/api/download/psscripts/AppServiceMigrationScripts.zip)|Download PowerShell scripts for discovering and assessing all Microsoft Internet Information Services (IIS) web apps on a single server in bulk and migrating .NET web apps from Windows OS to App Service.|[App Service Migration Assistant PowerShell documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki/PowerShell-Scripts)<br>[SHA256 Identifier](https://github.com/Azure/App-Service-Migration-Assistant/wiki/Release-Notes)|
+|[GitHub Copilot modernization for .NET](/dotnet/azure/migration/appmod/overview)|Assess, remediate, validate, and deploy .NET applications to Azure. Use `AppServiceManagedInstance.Windows` to target Managed Instance for Windows applications that require operating system-level customization.|[Assess and migrate a .NET project](/dotnet/azure/migration/appmod/quickstart)<br>[Work with application assessments](/dotnet/azure/migration/appmod/working-with-assessment)<br>[Deploy a project to Azure](/dotnet/azure/migration/appmod/deploy)|
+|[App Service Migration Assistant](https://aka.ms/AppServiceMigrationAssistantInstaller)|Migrate .NET web apps from Windows OS to App Service.|[App Service Migration Assistant documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki)|
+|[App Service migration assistant for Java on Apache Tomcat (Windows—preview)](https://aka.ms/AppServiceMigrationAssistantInstaller)|Download prerelease software for migrating Java web applications on Tomcat web server running on Windows servers.|[App Service Migration Assistant documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki)|
+|[App Service Migration Assistant PowerShell scripts](https://aka.ms/AppServiceMigrationAssistantScripts)|Download PowerShell scripts for discovering and assessing all Microsoft Internet Information Services (IIS) web apps on a single server in bulk and migrating .NET web apps from Windows OS to App Service.|[App Service Migration Assistant PowerShell documentation](https://github.com/Azure/App-Service-Migration-Assistant/wiki/PowerShell-Scripts)<br>[SHA256 Identifier](https://github.com/Azure/App-Service-Migration-Assistant/wiki/Release-Notes)|
 
 | More resources to migrate .NET apps to the cloud |
 |----------------|
@@ -56,7 +67,7 @@ __App Service Migration Assistant tool and App Service migration assistant for P
 | [.NET on Azure for Beginners](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oVSBX3Lde8owu6dSgZLIXfu) |
 | [Start Your Cloud Journey with Azure App Service](https://aka.ms/cloudjourney/start/video) |
 | **Blog** |
-| [Reliable web app pattern for .NET](https://techcommunity.microsoft.com/t5/apps-on-azure-blog/announcing-the-reliable-web-app-pattern-for-net/ba-p/3745270) |
+| [Reliable web app pattern for .NET](https://techcommunity.microsoft.com/blog/appsonazureblog/announcing-the-reliable-web-app-pattern-for-net/3745270) |
 | [Start your cloud journey with Azure App Service - Part 1](https://aka.ms/cloudjourney/start/part1) |
 | [Start your cloud journey with Azure App Service - Part 2](https://aka.ms/cloudjourney/start/part2) |
 | [Learn how to modernize your .NET apps from the pros](https://devblogs.microsoft.com/dotnet/learn-how-to-modernize-your-dotnet-apps/) |
@@ -73,20 +84,20 @@ __App Service Migration Assistant tool and App Service migration assistant for P
 | [Discover web apps and SQL Server instances](../migrate/how-to-discover-sql-existing-project.md)                              |
 | [Create an Azure App Service assessment](../migrate/how-to-create-azure-app-service-assessment.md)                            |
 | [Tutorial to assess web apps for migration to Azure App Service](../migrate/tutorial-assess-webapps.md)                       |
-| [Discover software inventory on on-premises servers with Azure Migrate](../migrate/how-to-discover-applications.md)           |
+| [Discover software inventory on on-premises servers with Azure Catalyst](../migrate/how-to-discover-applications.md)           |
 | [Migrate .NET apps to App Service](../migrate/tutorial-modernize-asp-net-appservice-code.md) |
 | **Blog** |
-| [Discover and assess ASP.NET apps at-scale with Azure Migrate](https://azure.microsoft.com/blog/discover-and-assess-aspnet-apps-atscale-with-azure-migrate/) |
+| [Discover and assess ASP.NET apps at-scale with Azure Catalyst](https://azure.microsoft.com/blog/discover-and-assess-aspnet-apps-atscale-with-azure-migrate/) |
 | **FAQ** |
-| [Azure App Service assessments in Azure Migrate Discovery and assessment tool](../migrate/concepts-azure-webapps-assessment-calculation.md) |
+| [Azure App Service assessments in Azure Catalyst Discovery and assessment tool](../migrate/concepts-azure-webapps-assessment-calculation.md) |
 | **Best practices** |
-| [Assessment best practices in Azure Migrate Discovery and assessment tool](../migrate/best-practices-assessment.md) |
+| [Assessment best practices in Azure Catalyst Discovery and assessment tool](../migrate/best-practices-assessment.md) |
 | **Video** |
-| [At scale discovery and assessment for ASP.NET app migration with Azure Migrate](/Shows/Inside-Azure-for-IT/At-scale-discovery-and-assessment-for-ASPNET-app-migration-with-Azure-Migrate) |
+| [At scale discovery and assessment for ASP.NET app migration with Azure Catalyst](/Shows/Inside-Azure-for-IT/At-scale-discovery-and-assessment-for-ASPNET-app-migration-with-Azure-Migrate) |
 
 ## Migrate from an IIS server
 
-You can migrate ASP.NET web apps from a single IIS server discovered through Azure Migrate's at-scale discovery experience using [PowerShell scripts](https://github.com/Azure/App-Service-Migration-Assistant/wiki/PowerShell-Scripts). You can [download the scripts](https://appmigration.microsoft.com/api/download/psscriptpreview/AppServiceMigrationScripts.zip). Watch the video for [updates on migrating to Azure App Service](/Shows/The-Launch-Space/Updates-on-Migrating-to-Azure-App-Service).
+You can migrate ASP.NET web apps from a single IIS server discovered through Azure Catalyst's at-scale discovery experience using [PowerShell scripts](https://github.com/Azure/App-Service-Migration-Assistant/wiki/PowerShell-Scripts). You can [download the scripts](https://aka.ms/AppServiceMigrationAssistantScripts). Watch the video for [updates on migrating to Azure App Service](/Shows/The-Launch-Space/Updates-on-Migrating-to-Azure-App-Service).
 
 ## ASP.NET web app migration
 

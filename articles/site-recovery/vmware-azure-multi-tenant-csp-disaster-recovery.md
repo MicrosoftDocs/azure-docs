@@ -2,8 +2,8 @@
 title: Set up VMware disaster recovery to Azure in a multi-tenancy environment using Site Recovery and the Cloud Solution Provider (CSP) program | Microsoft Docs
 ms.reviewer: v-gajeronika
 description: Describes how to set up VMware disaster recovery in a multitenant environment with Azure Site Recovery.
-ms.author: v-gajeronika
-author: Jeronika-MS
+ms.author: diberry
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: how-to
 ms.date: 12/08/2025

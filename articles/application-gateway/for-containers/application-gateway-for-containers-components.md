@@ -3,9 +3,9 @@ title: Application Gateway for Containers components
 description: This article provides information about how Application Gateway for Containers accepts incoming requests and routes them to a backend target.
 services: application-gateway
 author: mbender-ms
-ms.service: azure-appgw-for-containers
+ms.service: azure-application-gateway-containers
 ms.topic: concept-article
-ms.date: 4/27/2026
+ms.date: 11/25/2026
 ms.author: mbender
 # Customer intent: "As a cloud architect, I want to understand the components of Application Gateway for Containers, so that I can effectively configure and manage traffic routing to backend services in my cloud deployment."
 ---
@@ -27,8 +27,10 @@ This article provides detailed descriptions and requirements for components of A
 - An Application Gateway for Containers frontend defines the entry point client traffic uses for a given Application Gateway for Containers.
   - You can't associate a frontend with more than one Application Gateway for Containers.
   - You can create a CNAME record by using the unique FQDN that each frontend provides.
-  - Private IP addresses aren't currently supported.
+  - Both public and private frontends can exist on the same gateway.
 - A single Application Gateway for Containers can support more than one frontend.
+- [Private frontends](private-ingress.md) allow private endpoints to be connected for private connectivity.
+  - You can connect up to 200 private endpoints to a private frontend.
 
 ### Application Gateway for Containers associations
 
@@ -44,14 +46,32 @@ This article provides detailed descriptions and requirements for components of A
  
 #### Network Security Groups on the association subnet
 
-For associations created on or after **April 23, 2026**, Network Security Groups (NSGs) are fully supported on the Application Gateway for Containers association subnet. This includes both **inbound and outbound** rules.
+For associations created on or after **April 23, 2026**, Network Security Groups (NSGs) are fully supported on the Application Gateway for Containers association subnet, including both **inbound and outbound** rules.
 
-For associations created **before April 23, 2026**, inbound NSG rules can be configured; however, inbound traffic on **ports 80 and 443** is always allowed, regardless of the configured rules.
+"Deny all" rules are supported, but without explicit allow exceptions, they can impact traffic in the following ways:
 
-"Deny all" rules are supported on the association subnet. However, without explicit allow exceptions, these rules can affect both inbound and outbound traffic:
+- **Deny all inbound** rules will block traffic on **ports 80 and 443** unless allow rules are added, preventing access to the frontend.  
+- **Deny all inbound** rules will block the _AzureLoadBalancer_ service tag, which is created by default for NSGs. You must ensure the _AzureLoadBalancer_ tag is allowed to ensure smooth operations of your gateway.
+- **Deny all outbound** rules will block traffic from Application Gateway for Containers to your AKS cluster, including health probes. Be sure to allow outbound access to your pod IP ranges.
 
-- **Deny all inbound** rules will block traffic on ports **80 and 443** unless explicit allow rules are defined, preventing access to the frontend.
-- **Deny all outbound** rules may block traffic egressing from the proxy to the AKS cluster unless required outbound exceptions are configured.
+> [!Note]  
+> In addition to NSG rules on the association subnet, **Deny all outbound** rules on an NSG applied to the AKS subnet can block traffic from the Application Gateway for Containers ALB controller. To ensure ALB Controller can properly reconcile load balancing intent, ensure outbound traffic is allowed to [these endpoints](application-gateway-for-containers-components.md#alb-controller-outbound-connectivity).
+
+For associations created **before April 23, 2026**, inbound NSG rules can be configured; however, traffic on **ports 80 and 443** is always allowed, regardless of the rules defined.
+> [!NOTE]
+> If the association is deleted and recreated, it is treated as a new association and is subject to the current NSG enforcement model. Ensure the required NSG allow rules (including the _AzureLoadBalancer_ tag) are configured **before** recreating the association to avoid frontend connectivity or health probe issues.
+
+#### User defined routes on the association subnet
+
+You can control the Application Gateway for Containers association subnet with route table rules. This control is useful when you place a network virtual appliance between Application Gateway for Containers and an AKS cluster.
+
+> [!WARNING]
+> An incorrect route table configuration can cause asymmetrical routing in Application Gateway for Containers. Make sure internet ingress traffic returns to the internet and doesn't go through a virtual appliance.
+
+The association subnet supports two routing patterns that keep traffic received on a public (internet-facing) frontend returning to the internet:
+
+- **Disable BGP route propagation on the association subnet.** When a default route (0.0.0.0/0) advertised through an ExpressRoute or VPN gateway breaks return traffic to the internet, associate a route table that has the **Virtual network gateway route propagation** parameter disabled.
+- **Route 0.0.0.0/0 directly to the internet.** Add a user-defined route on the association subnet that sends 0.0.0.0/0 traffic directly to the internet.
 
 ### Application Gateway for Containers ALB Controller
 
@@ -86,6 +106,10 @@ Some of the benefits of using the managed add-on over a helm based deployment ar
 ### Private IP address
 
 - A private IP address isn't explicitly defined as an Azure Resource Manager resource. A private IP address refers to a specific host address within a given virtual network's subnet.
+
+### Private endpoint
+
+- A [private endpoint](/azure/private-link/private-endpoint-overview) is a network interface that uses a private IP address from your virtual network. This network interface connects you privately and securely to a private frontend in Application Gateway for Containers.
 
 ### Subnet delegation
 
@@ -122,6 +146,12 @@ Application Gateway for Containers supports both HTTP/2 and HTTP/1.1 protocols f
 
 Communication between Application Gateway for Containers and the backend target is always via HTTP/1.1, except for gRPC, which uses HTTP/2.
 
+### Response header casing
+
+Application Gateway for Containers returns response-header names in lowercase for both HTTP/1.1 and HTTP/2 and preserves the casing of response-header values. For example, a backend response header of `X-Custom-Header: AbCd123` is returned to the client as `x-custom-header: AbCd123`. There's no setting to preserve response-header name casing.
+
+HTTP/2 requires lowercase header names, as defined in [RFC 9113, section 8.2.1](https://www.rfc-editor.org/rfc/rfc9113.html#section-8.2.1).
+
 ### Modifications to the request
 
 Application Gateway for Containers inserts three extra headers to all requests before it initiates requests to a backend target:
@@ -149,6 +179,12 @@ Application Gateway for Containers enforces the following timeouts as it initiat
 
 > [!NOTE]
 > Request timeout strictly enforces the request to complete in the defined time irrespective if data is actively streaming or the request is idle. For example, if you're serving large file downloads and you expect transfers to take greater than 60 seconds due to size or slow transfer rates, consider increasing the request timeout value or setting it to 0.
+
+When a request timeout is configured in more than one place, Application Gateway for Containers applies the following order of precedence:
+
+1. Gateway API HTTPRoute timeouts (`timeouts.request` and `timeouts.backendRequest`) defined on the `HTTPRouteRule` are preferred.
+2. `RoutePolicy` timeout (`routeTimeout`) is used when no Gateway API HTTPRoute timeout is defined.
+3. Default timeout values are used when neither a Gateway API HTTPRoute timeout nor a `RoutePolicy` timeout is defined.
 
 ## Connectivity
 

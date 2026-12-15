@@ -1,6 +1,6 @@
 ---
-author: hhunter-ms
-ms.author: hannahhunter
+author: diberry
+ms.author: diberry
 title: "Set Autopurge Retention Policies for Durable Task Scheduler"
 titleSuffix: Durable Task
 description: Learn how to configure autopurge retention policies for Durable Task Scheduler to manage orchestration data cleanup. Customize retention periods, enable or disable autopurge, and keep your task hubs running efficiently.
@@ -32,7 +32,7 @@ Autopurge is enabled by default with a 30 day policy, but it can be customized. 
 - `Canceled`
 - `Terminated`
 
-The orchestration instances eligible for autopurge match those targeted by [the Durable SDK PurgeInstancesAsync API](/dotnet/api/microsoft.durabletask.client.durabletaskclientextensions.purgeinstancesasync?view=durabletask-dotnet-1.x&preserve-view=true).
+The orchestration instances eligible for autopurge match those targeted by [the Durable SDK PurgeInstancesAsync API](/dotnet/api/microsoft.durabletask.client.durabletaskclientextensions.purgeinstancesasync).
 
 Autopurge ignores orchestration data associated with non-terminal statuses. Non-terminal statuses indicate that the orchestration instance is either actively executing, paused, or in a state where it may resume in the future (waiting for external events or timers). Non-terminal statuses include:
 
@@ -43,6 +43,9 @@ Autopurge ignores orchestration data associated with non-terminal statuses. Non-
 
 > [!NOTE]
 > Orchestrations using `ContinueAsNew` aren't considered terminal. `ContinueAsNew` restarts the orchestration with a new execution history while preserving the instance ID, so these instances aren't purged until they reach a true terminal state.
+
+> [!NOTE]
+> You might see different naming across APIs and SDKs: `ContinueAsNew` is the orchestration API call, while runtime status values appear as `ContinuedAsNew` (SDKs) or `Continued_As_New` (service/REST payloads). Some older .NET in-process client types are marked obsolete, but this change doesn't affect autopurge behavior: continued-as-new instances remain non-terminal and aren't purged until they later reach a terminal state.
 
 [Once enabled,](#enable-autopurge) autopurge periodically deletes orchestration data older than the retention period you set. Autopurge only removes data for orchestrations in terminal statuses.
 
@@ -306,7 +309,11 @@ DELETE https://management.azure.com/subscriptions/SUBSCRIPTION_ID/resourceGroups
 
 # [Bicep](#tab/bicep)  
 
-Remove `retentionPolicies` from your Bicep file.
+Removing the `retentionPolicies/default` child resource from your Bicep file doesn't delete the deployed resource in an incremental deployment. Remove its declaration to prevent future deployments from recreating it, then explicitly delete the existing policy using the CLI command or REST API shown in the other tabs.
+
+```azurecli
+az durabletask retention-policy delete --scheduler-name SCHEDULER_NAME --resource-group RESOURCE_GROUP
+```
 
 ---
 

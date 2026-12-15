@@ -4,8 +4,8 @@ description: Troubleshoot connectivity issues in Azure VM disaster recovery
 ms.topic: how-to
 ms.service: azure-site-recovery
 ms.date: 12/09/2025
-author: Jeronika-MS
-ms.author: v-gajeronika 
+author: diberry
+ms.author: diberry 
 # Customer intent: As an IT administrator, I want to troubleshoot network connectivity issues for Azure-to-Azure disaster recovery, so that I can ensure seamless replication and recovery of virtual machines during failover events.
 ---
 

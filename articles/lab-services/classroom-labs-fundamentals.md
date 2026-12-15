@@ -4,8 +4,8 @@ titleSuffix: Azure Lab Services
 description: This article covers the fundamental resources used by Azure Lab Services and the basic architecture of a lab environment.
 services: lab-services
 ms.service: azure-lab-services
-author: RoseHJM
-ms.author: rosemalcolm
+author: ramiMSFT
+ms.author: rabououn
 ms.topic: concept-article
 ms.date: 04/24/2023
 ---

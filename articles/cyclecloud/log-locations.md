@@ -1,9 +1,10 @@
 ---
 title: Cyclecloud Log Locations
 description: The location of the different logs associated with CycleCloud
-author: dougclayton
-ms.author: doclayto
-ms.date: 09/23/2025
+author: mattmcinnes
+ms.author: mattmcinnes
+ms.date: 06/19/2026
+ms.topic: reference
 ---
 
 # Common logs

@@ -2,12 +2,12 @@
 title: Certificates troubleshooting with Azure Stack Edge Pro with GPU| Microsoft Docs
 description: Describes troubleshooting certificate errors with Azure Stack Edge Pro GPU device.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: troubleshooting
 ms.date: 06/01/2021
-ms.author: sipastak
+ms.author: scompton
 ---
 
 # Troubleshooting certificate errors

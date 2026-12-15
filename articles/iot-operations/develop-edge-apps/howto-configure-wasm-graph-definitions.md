@@ -4,8 +4,9 @@ description: Learn how to create and configure WebAssembly graph definitions tha
 author: dominicbetts
 ms.author: dobett
 ms.service: azure-iot-operations
+ms.subservice: azure-data-flows
 ms.topic: how-to
-ms.date: 02/27/2026
+ms.date: 10/20/2026
 ai-usage: ai-assisted
 
 ---
@@ -22,9 +23,6 @@ Graph definitions are central to WASM development because they define how your m
 This article focuses on creating and configuring the YAML graph definitions. For information about deploying and testing data flow graphs, see [Deploy WebAssembly (WASM) modules and graph definitions](howto-deploy-wasm-graph-definitions.md).
 
 > [!IMPORTANT]
-> Data flow graphs currently only support MQTT, Kafka, and OpenTelemetry endpoints. Other endpoint types like Data Lake, Microsoft Fabric OneLake, Azure Data Explorer, and Local Storage are not supported. For more information, see [Known issues](../troubleshoot/known-issues.md#data-flow-graphs-only-support-specific-endpoint-types).
-
-> [!IMPORTANT]
 > Currently the only connector that supports graph definitions for custom processing is the HTTP/REST connector.
 
 ## Graph definition structure
@@ -39,7 +37,7 @@ Graph definitions follow a formal [JSON schema](https://www.schemastore.org/aio-
 > [!IMPORTANT]
 > The `$schema` field in the graph metadata references the **graph definition schema** hosted on schemastore.org. This schema validates the structure of your graph YAML file (operations, connections, module requirements). It is not a message payload schema.
 >
-> If you need to validate message payloads, your WASM modules must handle that validation logic themselves. You can upload payload schemas to the [AIO schema registry](../connect-to-cloud/concept-schema-registry.md) and reference them in node connections, but the dataflow runtime does not automatically enforce payload validation. The schema reference only makes the schema available to your module code.
+> If you need to validate message payloads, your WASM modules must handle that validation logic themselves. You can upload payload schemas to the [Azure IoT Operations schema registry](../connect-to-cloud/concept-schema-registry.md) and reference them in node connections, but the dataflow runtime does not automatically enforce payload validation. The schema reference only makes the schema available to your module code.
 
 ## Basic graph structure
 
@@ -99,7 +97,7 @@ For step-by-step deployment instructions, see [Deploy WebAssembly (WASM) modules
 This graph creates a straightforward data processing pipeline:
 
 1. **Source operation**: Receives temperature data from the data flow's source endpoint
-2. **Map operation**: Processes data with the temperature WASM module (`temperature:1.0.0`)
+2. **Map operation**: Processes data with the temperature WASM module. Use `temperature:1.0.0` for a flat registry layout, or include the repository path for a nested layout, for example `azure-samples/explore-iot-operations/temperature:1.0.0`.
 3. **Sink operation**: Sends converted data to the data flow's destination endpoint
 
 The [temperature module](https://github.com/Azure-Samples/explore-iot-operations/blob/main/samples/wasm/operators/temperature/src/lib.rs) converts Fahrenheit to Celsius using the standard formula `(F - 32) × 5/9 = C`.
@@ -255,8 +253,8 @@ To learn more about how to configure data flow graphs, see [Use WebAssembly with
 
 Both graph definitions and WASM modules must be uploaded to a container registry as Open Container Initiative (OCI) artifacts before data flow graphs can reference them:
 
-- Graph definitions are packaged as OCI artifacts with media type `application/vnd.oci.image.config.v1+json`
-- WASM modules are packaged as OCI artifacts containing the compiled WebAssembly binary
+- Graph definitions use config media type `application/vnd.microsoft.aio.graph.v1+yaml` and layer media type `application/yaml`.
+- WASM modules use artifact type `application/vnd.module.wasm.content.layer.v1+wasm` and layer media type `application/wasm`.
 - Use semantic versioning (such as `my-graph:1.0.0`, `temperature-converter:2.1.0`) for proper dependency management
 - Registry support is compatible with Azure Container Registry, Docker Hub, and other OCI-compliant registries
 

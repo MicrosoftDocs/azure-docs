@@ -1,8 +1,8 @@
 ---
 title: Configure alerts in Azure Monitor for SAP solutions in the Azure portal
 description: Learn how to configure alerts in Azure Monitor for SAP solutions by using the Azure portal.
-author: sameeksha91
-ms.author: sakhare
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.topic: how-to
 ms.service: sap-on-azure
 ms.subservice: sap-monitor

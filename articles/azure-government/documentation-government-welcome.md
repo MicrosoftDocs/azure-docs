@@ -4,8 +4,8 @@ description: Overview of Azure Government capabilities
 ms.service: azure-government
 ms.topic: overview
 ms.custom: references_regions
-ms.author: eliotgra
-author: EliotSeattle
+ms.author: diberry
+author: diberry
 recommendations: false
 ms.date: 03/07/2022
 ---
@@ -30,14 +30,19 @@ Azure Government offers [Infrastructure-as-a-Service (IaaS)](https://azure.micro
 
 There are some key differences that developers working on applications hosted in Azure Government must be aware of. For detailed information, see [Guidance for developers](./documentation-government-developer-guide.md). As a developer, you must know how to connect to Azure Government and once you connect you'll mostly have the same experience as in global Azure. To see feature variations and usage limitations between Azure Government and global Azure, see [Compare Azure Government and global Azure](./compare-azure-government-global-azure.md) and click on individual service.
 
-## Region pairing
+<a name='region-pairing'></a>
 
-Azure relies on [paired regions](/azure/reliability/cross-region-replication-azure) to deliver [geo-redundant storage](../storage/common/storage-redundancy.md). The following table shows the primary and secondary region pairings in Azure Government.
+## List of regions
 
-|Geography|Regional Pair A|Regional Pair B|
-|---------|---------------|---------------|
-|US Government|US Gov Arizona|US Gov Texas|
-|US Government|US Gov Virginia|US Gov Texas|
+The following table shows the regions in Azure Government, including regions that support [availability zones](/azure/reliability/availability-zones-overview). The list also includes each region's [paired region](/azure/reliability/regions-paired), which helps to deliver [geo-redundant storage](../storage/common/storage-redundancy.md).
+
+| Region          | Availability zone support | Paired region | Geography | Programmatic name |
+|-----------------|---------------------------|---------------|-|-|
+| US Gov Arizona  | :::image alt-text="Yes" type="content" source="media/check-mark.svg" border="false"::: :::image type="content" source="media/icon-region-preview.svg" alt-text="Icon that shows that availability zone support in this region is in preview." border="false"::: | US Gov Texas  | US Government | usgovarizona |
+| US Gov Texas    |                           | US Gov Arizona | US Government | usgovtexas |
+| US Gov Virginia | :::image alt-text="Yes" type="content" source="media/check-mark.svg" border="false"::: | US Gov Texas  | US Government | usgovvirginia |
+
+:::image type="content" source="media/icon-region-preview.svg" alt-text="Icon that shows that availability zone support in this region is in preview." border="false"::: This icon indicates that availability zone support is in preview in this region.
 
 ## Get started
 

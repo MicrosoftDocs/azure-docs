@@ -25,15 +25,14 @@ Two settings are available for network features:
 
     If you need higher IP limits or VNet features such as [network security groups (NSGs)](../virtual-network/network-security-groups-overview.md), [user-defined routes](../virtual-network/virtual-networks-udr-overview.md#user-defined), or additional connectivity patterns, set **Network Features** to *Standard*.
 
-* ***Basic***  
-    This setting provides reduced IP limits (less than 1,000 IP addresses) and no additional VNet features for the volumes.
+* ***Basic*** 
 
-    You should set **Network Features** to *Basic* if you don't require VNet features.  
+    Basic network features are no longer supported by Azure NetApp Files. Use the Standard network features for all new volumes. If you are upgrading network features for existing volumes from Basic to Standard network features, verify the success of the upgrade by checking "effective      network features" when using the API. Upgrade all volumes configured with Basic network features to Standard network features at your earliest convenience. See [Considerations when editing networking features](configure-network-features.md#considerations-when-editing-networking-features).
 
 ## Considerations
 
 >[!IMPORTANT]
->Starting May 31, 2026, basic networking is no longer available for new volumes and Azure NetApp Files volumes will start using Standard Networking by default. Any requests that that specify Basic Networking will be automatically upgraded to Standard Networking. By default, there is no additional cost for this feature. The charges apply only if you enable billable Standard Networking features. Existing volumes are not affected and no customer action is required.
+>Starting July 2026, Basic network features is no longer available for new volumes and Azure NetApp Files volumes will start using Standard network features by default. Any requests that specify Basic network features will be automatically upgraded to Standard network features. By default, there is no additional cost for this feature. The charges apply only if you enable billable Standard network features. Existing volumes are not affected and no customer action is required.
 
 * Regardless of the network features option you set (*Standard* or *Basic*), an Azure VNet can only have one subnet delegated to Azure NetApp files. See [Delegate a subnet to Azure NetApp Files](azure-netapp-files-delegate-subnet.md#considerations). 
 
@@ -43,7 +42,7 @@ Two settings are available for network features:
 
 * When you restore a backup to a new volume, you can configure the new volume with Basic or Standard network features.
 
-* When you change the network features option of existing volumes from Basic to Standard network features, access to existing Basic networking volumes might be lost if your UDR or NSG implementations prevent the Basic networking volumes from connecting to DNS and domain controllers. You might also lose the ability to update information, such as the site name, in the Active Directory connector if all volumes can’t communicate with DNS and domain controllers. For guidance about UDRs and NSGs, see [Configure network features for an Azure NetApp Files volume](azure-netapp-files-network-topologies.md#udrs-and-nsgs).
+* When you change the network features option of existing volumes from Basic to Standard network features, access to existing Basic network features volumes might be lost if your UDR or NSG implementations prevent the Basic network features volumes from connecting to DNS and domain controllers. You might also lose the ability to update information, such as the site name, in the Active Directory connector if all volumes can’t communicate with DNS and domain controllers. For guidance about UDRs and NSGs, see [Configure network features for an Azure NetApp Files volume](azure-netapp-files-network-topologies.md#udrs-and-nsgs).
 
 >[!NOTE]
 > The networking features of the data protection volume aren't affected by changing the source volume from Basic to Standard network features.

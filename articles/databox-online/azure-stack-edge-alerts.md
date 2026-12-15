@@ -2,12 +2,12 @@
 title: Review alerts on Azure Stack Edge 
 description: Describes alerts that occur on Azure Stack Edge devices.
 services: databox
-author: sipastak
+author: scompton1045
 
 ms.service: azure-stack-edge
 ms.topic: how-to
 ms.date: 02/04/2025
-ms.author: sipastak
+ms.author: scompton
 ms.custom:
   - devx-track-arm-template
   - sfi-image-nochange

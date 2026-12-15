@@ -1,13 +1,13 @@
 ---
 title: Scale the management of Azure role assignments by using conditions and custom security attributes - Azure ABAC
 description: Scale the management of Azure role assignments by using Azure attribute-based access control (Azure ABAC) conditions and Microsoft Entra custom security attributes for principals.
-author: rolyon
+author: diberry
 manager: pmwongera
 ms.service: role-based-access-control
 ms.subservice: conditions
 ms.topic: concept-article
 ms.date: 11/15/2023
-ms.author: rolyon
+ms.author: diberry
 #Customer intent: As a dev, devops, or it admin, I want to
 ---
 

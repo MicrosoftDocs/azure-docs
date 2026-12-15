@@ -7,8 +7,8 @@ ms.date: 11/17/2025
 ms.topic: how-to 
 ms.custom:
 ms.service: azure-automation
-ms.author: v-rochak2
-author: RochakSingh-blr
+ms.author: pprajapat
+author: preranaprajapat
 ---
 
 # Migrate from an existing Run As account to Managed identities

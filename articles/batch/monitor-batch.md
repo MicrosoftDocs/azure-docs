@@ -1,7 +1,7 @@
 ---
 title: Monitor Azure Batch
 description: Start here to learn how to monitor Azure Batch.
-ms.date: 01/12/2026
+ms.date: 09/30/2026
 ms.custom: horz-monitor
 ms.topic: concept-article
 ms.service: azure-batch
@@ -55,7 +55,15 @@ Examples of metrics in a Batch account are Pool Create Events, Low-Priority Node
 > [!NOTE]
 > Metrics emitted in the last 3 minutes might still be aggregating, so values might be underreported during this time frame. Metric delivery isn't guaranteed and might be affected by out-of-order delivery, data loss, or duplication.
 
+Node and core count metrics, such as **Low-Priority Node Count** and **Dedicated Node Count**, are gauge metrics that represent point-in-time totals for the Batch account. Don't use the **Total** aggregation to determine the number of nodes or cores over a time range. The **Total** aggregation adds all samples in the selected time interval and can overstate the count when the interval contains multiple samples. Use **Maximum** to view the highest observed count or **Average** to view the average of the samples in the interval.
+
 For a complete list of available metrics for Batch, see [Batch monitoring data reference](monitor-batch-reference.md#metrics).
+
+### Pool compute node metrics and logs
+
+Batch account platform metrics describe service, allocation, and scheduling activity. They don't include guest operating system performance data from individual pool compute nodes.
+
+For Batch accounts that use user subscription pool allocation mode, you can install Azure Monitor Agent on pool compute nodes and use a data collection rule to collect CPU, memory, disk, network, and operating system log data. For an end-to-end configuration, see [Monitor Azure Batch pool compute nodes with Azure Monitor Agent](monitor-batch-pool-nodes.md).
 
 [!INCLUDE [horz-monitor-resource-logs](~/reusable-content/ce-skilling/azure/includes/azure-monitor/horizontals/horz-monitor-resource-logs.md)]
 
@@ -130,13 +138,15 @@ The following table lists some alert rule triggers for Batch. These alert rules 
 | Metric | Unusable node count | Whenever the Unusable Node Count is greater than 0 |
 | Metric | Task Fail Events | Whenever the total Task Fail Events is greater than dynamic threshold |
 
+To have an AI agent investigate Batch alerts automatically when they fire, see [Investigate Azure Batch issues with Azure SRE Agent](batch-sre-agent.md).
+
 [!INCLUDE [horz-monitor-advisor-recommendations](~/reusable-content/ce-skilling/azure/includes/azure-monitor/horizontals/horz-monitor-advisor-recommendations.md)]
 
 ## Other Batch monitoring options
 
-[Batch Explorer](https://github.com/Azure/BatchExplorer) is a free, rich-featured, standalone client tool to help create, debug, and monitor Azure Batch applications. You can use [Azure Batch Insights](https://github.com/Azure/batch-insights) with Batch Explorer to get system statistics for your Batch nodes, such as virtual machine (VM) performance counters.
+[Batch Explorer](https://github.com/Azure/BatchExplorer) is a free, rich-featured, standalone client tool to help create, debug, and monitor Azure Batch applications.
 
-In your Batch applications, you can use the [Batch .NET library](/dotnet/api/microsoft.azure.batch) to monitor or query the status of your resources including jobs, tasks, nodes, and pools. For example:
+In your Batch applications, you can use the [Batch .NET library](/dotnet/api/azure.compute.batch) to monitor or query the status of your resources including jobs, tasks, nodes, and pools. For example:
 
 - Monitor the [task state](/rest/api/batchservice/tasks/list-tasks#batchtaskstate).
 - Monitor the [node state](/rest/api/batchservice/computenode/list#computenodestate).
@@ -157,5 +167,7 @@ You can integrate Application Insights with your Azure Batch applications to ins
 ## Related content
 
 - See [Batch monitoring data reference](monitor-batch-reference.md) for a reference of the metrics, logs, and other important values created for Batch.
+- Learn how to [monitor Batch pool compute nodes with Azure Monitor Agent](monitor-batch-pool-nodes.md).
+- Learn how to [investigate Batch issues with Azure SRE Agent](batch-sre-agent.md).
 - See [Monitoring Azure resources with Azure Monitor](/azure/azure-monitor/essentials/monitor-azure-resource) for general details on monitoring Azure resources.
 - Learn about the [Batch APIs and tools](batch-apis-tools.md) available for building Batch solutions.

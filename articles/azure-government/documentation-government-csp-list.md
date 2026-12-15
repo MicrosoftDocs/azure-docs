@@ -3,8 +3,8 @@ title: Azure Government authorized reseller list
 description: Comprehensive list of all the authorized Azure Government cloud solution providers, resellers, and distributors.
 ms.service: azure-government
 ms.topic: article
-author: todorgb
-ms.author: eliotgra
+author: diberry
+ms.author: diberry
 ms.date: 10/31/2023
 ---
 
@@ -131,10 +131,10 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[CuroGens, Inc.](https://www.curogens.com/)|
 |[CWPS](https://www.cwps.com/)|
 |[Cyber Advisors](https://cyberadvisors.com)|
-|[Cyber Cloud Technologies](https://www.cyber-cloud.com)|
+|[Cyber Cloud Technologies](https://cyber-cloud.ai/)|
 |[Cyber Korp Inc.](https://cyberkorp.com/)|
 |[Dalecheck Technology Group](https://www.dalechek.com/)|
-|[Dasher Technologies, Inc.](https://www.dasher.com)|
+|Dasher Technologies, Inc.|
 |[Data Center Services Inc](https://www.d8acenter.com)|
 |[Data Defenders LLC](https://data-defenders.com/)|
 |[Datapipe (RackSpace Company)](https://www.rackspace.com)|
@@ -142,13 +142,13 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Datastrong](https://www.datastrong.com)|
 |[Daymark Solutions Inc.](https://www.daymarksi.com/)|
 |[Deborgem Enterprises Incorporated](https://deborgem.com)|
-|[Dell Federal Services](https://www.dellemc.com/en-us/industry/federal/federal-government-it.htm#)|
+|[Dell Federal Services](https://www.dell.com/en-us/learn/it-infrastructure/lp/industry-solutions/industry-federal-government-it)|
 |[Dell Marketing LP](https://www.dell.com/)|
 |[Delphi Technology Solutions](https://delphi-ts.com/)|
 |Derek Coleman & Associates Corporation|
 |[Developing Today LLC](https://www.developingtoday.net/)|
 |Diamond Capture Associates LLC|
-|[Diffeo, Inc.](https://diffeo.com)|
+|[Diffeo, Inc.](https://en.wikipedia.org/wiki/Diffeo,_Inc.)|
 |[DirectApps, Inc. D.B.A. Direct Technology](https://directtechnology.com)|
 |[DominionTech Inc.](https://www.dominiontech.com)|
 |[DOT Personable Inc](https://cloud.personable.com/1/login.htm)|
@@ -159,7 +159,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[ECS Federal, LLC](https://ecstech.com/)|
 |[Edafio Technology Partners](https://edafio.com)|
 |[eMazzanti Technologies](https://www.emazzanti.net/)|
-|[Enabling Technologies Corp.](https://www.enablingtechcorp.com/)|
+|[Enabling Technologies Corp.](https://egroup-us.com/about/)|
 |[Enavate](https://www.enavate.com)|
 |[Enlighten IT Consulting](https://www.eitccorp.com)|
 |[Ensono](https://www.ensono.com)|
@@ -205,7 +205,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Heartland Business Systems LLC](https://www.hbs.net/home)|
 |[Hendrix Corporation](https://www.hendrixcorp.com/)|
 |[Hewlett Packard Enterprise](https://www.hpe.com)|
-|[Hiscomp](http://www.hiscompllc.com/)|
+|[Hiscomp](https://www.navair.navy.mil/osbp/node/4216)|
 |[Hitachi Vantara](https://www.hitachivantara.com/content/hitachivantara/en_us/services/cloud-infrastructure-services.html)|
 |[HTS Voice & Data Systems, Inc.](https://www.hts-tx.com/)|
 |[HumanTouch LLC](https://www.humantouchllc.com/)|
@@ -268,7 +268,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Mainstay Technologies](https://www.mstech.com)|
 |[Managed Solution](https://www.managedsolution.com/)|
 |[ManCom Inc](https://www.mancominc.com/)|
-|[ManTech](https://www.mantech.com/Pages/Home.aspx)|
+|[ManTech](https://www.mantech.com/)|
 |[Marco Technologies LLC](https://www.marconet.com/)|
 |[Maureen Data Systems](https://www.mdsny.com)|
 |[Mazteck IT](https://www.mazteck.com)|
@@ -281,11 +281,11 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[mindSHIFT Technologies, Inc.](https://www.mindshift.com/)|
 |[MIS Sciences Corp](https://www.mis-sciences.com/)|
 |[Mission Cyber LLC](https://missioncyber.com/b/)|
-|[MNSG Acquisition Company LLC]()|
+|[MNSG Acquisition Company LLC](https://www.mnsgroup.com/)|
 |[Mobomo, LLC](https://www.mobomo.com)|
 |[Nanavati Consulting, Inc.](https://www.nanavaticonsulting.com)|
 |[Navisite LLC](https://www.navisite.com/)|
-|[NCI](https://www.nciinc.com/)|
+|[NCI](https://www.empower.ai/)|
 |[NeoSystems LLC](https://www.neosystemscorp.com/)|
 |[NeoTech Solutions Inc.](https://neotechreps.com)|
 |[Neovera Inc.](https://www.neovera.com)|
@@ -316,7 +316,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[Orion Communications, Inc.](https://www.orioncom.com)|
 |[Outlook Insight, LLC](http://outlookinsight.com/)|
 |[Overview Technology Solutions Inc.](https://overviewts.com/)|
-|[PA-Group](https://pa-group.us/)|
+|[PA-Group](https://dmsiworks.com/resellers/pa-group-usa)
 |[Palecek Consulting Group](https://www.pcgit.net)|
 |[Pangea Group Inc.](http://www.pangea-group.com)|
 |[Paragon Software Solutions, Inc.](http://www.paragonhq.com/)|
@@ -371,7 +371,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[RSM US, LLP](https://rsmus.com)|
 |[RV Global Solutions](https://rvglobalsolutions.com/)|
 |[RyanTech Inc.](https://ryantechinc.com)|
-|[Saiph Technologies Corporation](http://www.saiphtech.com/)|
+|Saiph Technologies Corporation|
 |[SAP NS2](https://sapns2.com)|
 |[Sarela Technology Solutions LLC](https://www.sarelatech.com)|
 |[Saasplaza](https://www.intwo.cloud/)|
@@ -414,7 +414,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[SWC Technology Partners (BDO USA)](https://www.bdo.com/)|
 |[Sybatech, Inc. (Codepal Toolkit)](https://www.codepaltoolkit.com)|
 |[SyCom Technologies](https://intervision.com/)|
-|[Syndo LLC](https://www.syndo.llc/)|
+|[Syndo LLC](https://www.syndo.us/)|
 |[Synergy Technical, LLC](https://www.synergy-technical.com/)|
 |[Synoptek LLC](https://synoptek.com/)|
 |[Systems Engineering Inc](https://www.systemsengineering.com)|
@@ -465,7 +465,7 @@ The following tables contain lists of all the authorized Cloud Solution Provider
 |[VPLS](https://www.vpls.com/)|
 |[vSolvIT](https://www.vsolvit.com/)|
 |[Warren Averett Technology Group](https://warrenaverett.com/warren-averett-technology-group/)|
-|[Wintellisys, Inc.](https://wintellisys.com)|
+|[Wintellisys, Inc.](https://marketplace.microsoft.com/product/wintellisys-inc-4561600.onecall)|
 |[Withum](https://www.withum.com/service/cyber-information-security-services/)|
 |[Workspot, Inc.](https://workspot.com)|
 |[WorkMagic LLC](https://www.workmagic.com)|

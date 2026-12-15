@@ -1,11 +1,11 @@
 ---
 title: Assign public IP addresses after failover with Azure Site Recovery 
 description: Describes how to set up public IP addresses with Azure Site Recovery and Azure Traffic Manager for disaster recovery and migration
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 ms.topic: overview
 ms.date: 10/31/2023
-ms.author: v-gajeronika
+ms.author: diberry
 
 # Customer intent: "As a cloud architect, I want to configure public IP addresses for my applications after a failover, so that I can ensure consistent connectivity and recovery in disaster recovery scenarios using Azure Site Recovery."
 ---

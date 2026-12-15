@@ -3,7 +3,7 @@ title: Decompile a JSON Azure Resource Manager template to Bicep
 description: Learn the commands for decompiling JSON Azure Resource Manager templates to Bicep files.
 ms.topic: how-to
 ms.custom: devx-track-bicep, devx-track-arm-template
-ms.date: 10/30/2025
+ms.date: 07/14/2026
 ---
 
 # Decompile a JSON Azure Resource Manager template to Bicep
@@ -17,7 +17,7 @@ This article describes how to decompile Azure Resource Manager templates (ARM te
 
 Decompiling an ARM template helps you get started with Bicep development. If you have a library of ARM templates and want to use Bicep for future development, you can decompile them to Bicep. However, you might need to revise the Bicep file to implement best practices.
 
-This article shows how to run the `decompile` command in Azure CLI. If you're not using Azure CLI, run the command without `az` at the start of the command. For example, `az bicep decompile` becomes ``bicep decompile``.
+This article shows how to run the `decompile` command in Azure CLI. If you're using the standalone Bicep CLI, pass the file as a positional argument instead of using `--file`. For example, `az bicep decompile --file main.json` becomes `bicep decompile main.json`. For more information, see [Bicep CLI commands](./bicep-cli.md#decompile).
 
 ## Decompile from JSON to Bicep
 
@@ -37,6 +37,9 @@ You can also decompile ARM template JSON to Bicep from Visual Studio Code by usi
 The decompile and [build](bicep-cli.md#build) commands produce templates that are functionally equivalent. However, they might not be exactly the same during implementation. Converting a template from JSON to Bicep and then back to JSON can produce a template with different syntax than the original template. When deployed, the converted templates produce the same results.
 
 ## Fix conversion issues
+
+> [!NOTE]
+> Bicep identifiers, including parameter names, can only contain letters, digits, and underscores. Periods are supported in ARM template JSON parameter names but not in Bicep. If an ARM template uses periods in parameter names, the decompiler replaces the periods with underscores. For example, a parameter named `Security.Authentication.AAD.Tenant` becomes `Security_Authentication_AAD_Tenant`. Review decompiled parameter names and update any references in your templates and parameter files.
 
 Suppose you have the following ARM template:
 

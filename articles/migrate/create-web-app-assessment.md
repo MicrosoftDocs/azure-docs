@@ -1,29 +1,30 @@
 ---
 title: Tutorial to assess web apps for migration
-description: Learn how to create assessment for web apps in Azure Migrate
+description: Learn how to create assessment for web apps in Azure Catalyst
 author: ankitsurkar06
 ms.author: ankitsurkar
 ms.topic: tutorial
-ms.date: 10/22/2025
+ms.date: 11/22/2026
 ms.service: azure-migrate
-ms.reviewer: v-uhabiba
+ms.reviewer: v-gajeronika
 ms.custom: engagement-fy24
+ms.update-cycle: 1095-days
 # Customer intent: As a cloud architect, I want to create a comprehensive assessment for web applications, so that I can determine the best modernization path and resource allocation for deploying them on Azure efficiently.
 ---
 # Tutorial: Create web app assessment for modernization 
 
-This article describes how to create a web app assessment for modernization to [Azure Kubernetes Service (AKS)](/azure/aks/intro-kubernetes) or [Azure App Service](/azure/app-service/overview) using Azure Migrate. Creating an assessment for your web apps provides the recommended targets for them and key insights such as app-readiness, target right-sizing, and cost to host, and run these apps month over month. 
+This article describes how to create a web app assessment for modernization to [Azure Kubernetes Service (AKS)](/azure/aks/intro-kubernetes), [Azure App Service](/azure/app-service/overview), or [Azure Container Apps](/azure/container-apps/overview) by using Azure Catalyst. When you create an assessment for your web apps, you get recommended targets for them and key insights such as app readiness, target right-sizing, and cost to host and run these apps month over month. 
 
 In this article, you'll learn how to: 
 
-- Set up your Azure Migrate environment to assess web apps. 
-- Choose a set of related web applications discovered using the Azure Migrate appliance. 
+- Set up your Azure Catalyst environment to assess web apps. 
+- Choose a set of related web applications discovered by using the Azure Catalyst appliance. 
 - Provide assessment configurations such as preferred Azure targets, target region, Azure reserved Instances, sizing criteria and more. 
 - Create web app assessment with a recommended modernization path. 
 
 ## Prerequisites 
 
-- Deploy and configure the Azure Migrate appliance in your [VMware](tutorial-discover-vmware.md), [Hyper-V](tutorial-discover-hyper-v.md), or [physical](tutorial-discover-physical.md) environments. 
+- Deploy and configure the Azure Catalyst appliance in your [VMware](tutorial-discover-vmware.md), [Hyper-V](tutorial-discover-hyper-v.md), or [physical](tutorial-discover-physical.md) environments. 
 - Check the [appliance requirements](migrate-appliance.md#appliance---vmware) and [URL access](migrate-appliance.md#url-access) to be provided. 
 - Follow [these steps](how-to-discover-sql-existing-project.md) to discover web apps running on your environment. Web app assessment is supported for appliance-based discovery only.
 
@@ -31,7 +32,7 @@ In this article, you'll learn how to:
 
 To create an assessment, follow these steps:
 
-1. On the Azure Migrate project **Overview** page, under **Decide and Plan**, select **Assessments**.  
+1. On the Azure Catalyst project **Overview** page, under **Decide and Plan**, select **Assessments**.  
 
    :::image type="content" source="./media/create-web-app-assessment/create-workload-assessment.png" alt-text="Screenshot shows how to create web app assessment." lightbox="./media/create-web-app-assessment/create-workload-assessment.png" :::
 
@@ -73,7 +74,7 @@ To create an assessment, follow these steps:
    | Default target location | Target Azure region to which you want to migrate your workloads. Target right-sizing and costing recommendations would be done based on the selected location.  | All locations supported by Azure targets |
    | Default environment  | Environment type for the workloads you intend to migrate. You can avail Azure discounts for Dev/Test workloads. | - Production (default)<br> -	Dev/Test |
    | Currency  | Currency in which you would like to get your cost estimates. | Multiple options, Default is US Dollar ($) |
-   | Program/offer  | The Azure offer in which you're enrolled. Assessment estimates the cost for that offer. | - [Pay-as-you-go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p/) (default)<br> - [Enterprise Agreement](https://azure.microsoft.com/pricing/offers/enterprise-agreement-support/)<br> - [Microsoft Customer Agreement](/azure/cost-management-billing/understand/mca-overview) |
+   | Program/offer  | The Azure offer in which you're enrolled. Assessment estimates the cost for that offer. | - [Pay-as-you-go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) (default)<br> - [Enterprise Agreement](https://azure.microsoft.com/pricing/offers/enterprise-agreement-support/)<br> - [Microsoft Customer Agreement](/azure/cost-management-billing/understand/mca-overview) |
    | Default savings option | Select applicable commitment-based savings option if you opted for Reserved Instances or Savings Plan. | - 1 year reservation<br> - 3 years reservation<br> - 1 year savings plan or 1 year reservation<br> - 3 year savings plan or 3 year reservation<br> - None |
    | Discount(%)          | Any subscription-specific discounts you receive on top of the Azure offer. This setting is disabled if Savings option is selected. | Numeric decimal value, Default is 0% |
    | Subscription              | Negotiated subscription ID for cost estimation | Only Negotiated subscription IDs are listed here |
@@ -82,7 +83,7 @@ To create an assessment, follow these steps:
    | Performance history |		Duration of performance history to generate assessment of the on-premises workloads | -	1 day (default)<br> - 1 week<br> -	1 month |
    | Percentile utilization |	Percentile value considered for the performance history of the on-premises workloads | - 50th<br> -	90th<br> -	95th (default)<br> - 99th |
    | Comfort factor |	Buffer added on top of utilization to account for scenarios like seasonal spikes in usage, insufficient performance data, likely increase in future usage, etc. As an example, normally, a 16-core VM with 20% utilization results in a 4-core VM. With a comfort factor of 2.0, it results in an 8-core VM as a match. | 	Multiple options. Default is 1. |
-   | Azure Hybrid benefit		|  Azure Hybrid Benefit allows Microsoft customers with Windows Server Software Assurance or Windows Server subscriptions to bring their licenses to Azure. [Learn more](https://azure.microsoft.com/pricing/offers/hybrid-benefit/) | Specify whether you already have a Windows Server license. This setting is enabled by default. |
+   | Azure Hybrid benefit		|  Azure Hybrid Benefit allows Microsoft customers with Windows Server Software Assurance or Windows Server subscriptions to bring their licenses to Azure. [Learn more](https://azure.microsoft.com/pricing/offers/hybrid-benefit?cid=msft_learn) | Specify whether you already have a Windows Server license. This setting is enabled by default. |
    | Microsoft Defender for cloud | Includes Microsoft Defender for Cloud to protect your Web apps on Azure. | Specify whether you want to include Microsoft Defender for Cloud in the cost estimate. Microsoft Defender for App service or Microsoft Defender for Containers cost would be selected based on the target workload. This setting is enabled by default. |
    ::: moniker-end
  
@@ -127,7 +128,7 @@ To create an assessment, follow these steps:
 ::: moniker range="migrate"
 ## Target right-sizing for Web apps
 
-Azure Migrate supports two types of target sizing for Web app assessments:
+Azure Catalyst supports two types of target sizing for Web app assessments:
 
 #### Performance-based Sizing
 
@@ -143,14 +144,14 @@ This method provides target size recommendations based on gathered performance d
 - Performance data is collected every 15 minutes in both ASP.NET and Java web app scenarios and stored in a service-managed storage account.
 
 > [!NOTE]
-> For private endpoint scenarios, data is stored in a user-managed Storage account set up during Azure Migrate project creation.
+> For private endpoint scenarios, data is stored in a user-managed Storage account set up during Azure Catalyst project creation.
 
 #### As on-premises sizing: 
 This method provides target size recommendations based on configuration data. Following values are considered for CPU and memory utilization per web app:
 - ASP.NET web app: 0.15 cores, 0.25 GB memory
 - Java web app: 0.15 cores, 0.15 GB memory. If static memory is configured for Tomcat server, it is considered instead of these values.
 
-Besides the values estimated for performance-based and as on-premises sizing, following default resource utilization values for running the container image for each web app are added when Azure App Service containers and AKS are considered as migration targets:
+Besides the values estimated for performance-based and as on-premises sizing, the following default resource utilization values for running the container image for each web app are added when Azure App Service containers, Azure Container Apps, and AKS are considered as migration targets:
 - ASP.NET web app: 0.2 core, 0.65 GB memory
 - Java web app: 0.1 core, 0.25 GB memory
 ::: moniker-end

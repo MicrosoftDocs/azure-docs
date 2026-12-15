@@ -23,6 +23,8 @@ This FAQ addresses common questions about upgrading from **GPv1 standard ZRS** t
 > Microsoft will retire accounts that use **GPv1 standard ZRS** on **October 13, 2026**. All affected accounts must be upgraded to **GPv2** before this date to avoid service disruption.  
 > See: [Upgrade storage account](storage-account-upgrade.md) [general purpose v1 (GPv1) with ZRS redundancy migration overview](general-purpose-version-1-zone-redundant-storage-migration-overview.md)
 
+> [!IMPORTANT]
+> GPv1 storage accounts are expected to transition to GPv2 pricing shortly after the retirement date, regardless of when the backend update of your storage accounts from GPv1 to GPv2 is completed. To maintain control over your update timeline, proactively update your GPv1 accounts to GPv2 before the Microsoft-initiated conversion begins.
 
 ### What is GPv1 standard ZRS storage?
 
@@ -30,7 +32,7 @@ This FAQ addresses common questions about upgrading from **GPv1 standard ZRS** t
 
 ### Can I still create a new account using ZRS standard redundancy?
 
-No. Creation of new accounts using **standard ZRS on GPv1** is blocked starting **September 2025**.
+No. Creation of new accounts using **standard ZRS on GPv1** is blocked starting **September 2026**.
 
 ### How does modern ZRS differ from GPv1 standard ZRS?
 
@@ -46,6 +48,14 @@ General-purpose v2 supports:
 - Read-access geo-redundant storage (**RA-GRS**).
 - Geo-zone-redundant storage (**GZRS**).
 - Read-access geo-zone-redundant storage (**RA-GZRS**).
+
+### How can I upgrade my accounts?
+You can upgrade your accounts in the Azure portal or by using tools like Azure Policy. 
+
+> [!TIP]
+> To upgrade general-purpose v1 accounts to general-purpose v2, use the `deployIfNotExists` Azure Policy. This policy detects and identifies any general-purpose v1 accounts and enables you to perform a non-disruptive in-place upgrade of those accounts.  
+>
+> A sample policy is available here: [general-purpose v1 Azure policy](https://aka.ms/gpv1_azure_policy) 
 
 ### Does GPv1 standard ZRS support blob tiering or lifecycle management?
 

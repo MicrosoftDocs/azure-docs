@@ -4,9 +4,9 @@ description: In this quickstart, you learn how to create an Azure Recovery Servi
 ms.date: 02/13/2026
 ms.topic: quickstart
 ms.custom: subject-armqs, mode-arm, devx-track-arm-template
-ms.author: v-gajeronika
+ms.author: diberry
 ms.reviewer: v-gajeronika
-author: Jeronika-MS
+author: diberry
 ms.service: azure-site-recovery
 # Customer intent: As a cloud administrator, I want to create a Recovery Services vault using an ARM template, so that I can implement a disaster recovery strategy for my business applications during outages.
 ---
