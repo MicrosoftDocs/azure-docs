@@ -1,11 +1,11 @@
 ---
 title: Understand Azure IoT Hub endpoints
 description: This article provides information about IoT Hub device-facing and service-facing endpoints.
-author: Usha-Rathnavel
-ms.author: usrathna
+author: Vindhya-Banda
+ms.author: vindhyabanda
 ms.service: azure-iot-hub
 ms.topic: concept-article
-ms.date: 11/10/2026
+ms.date: 12/15/2026
 ai-usage: ai-assisted
 ms.custom: [amqp, mqtt, 'Role: Cloud Development', 'Role: System Architecture']
 ---
@@ -210,18 +210,30 @@ You can configure the synthetic partition key value by specifying a template in 
 
 ### Microsoft Fabric Eventstreams as a routing endpoint
 
-You can route device-to-cloud messages to a [Microsoft Fabric eventstream](/fabric/real-time-intelligence/event-streams/overview) by adding a Fabric Eventstream custom endpoint to your IoT hub. This integration brings IoT Hub telemetry directly into Fabric Real-Time Intelligence for downstream processing and analytics.
+You can route device-to-cloud messages to a [Microsoft Fabric eventstream](/fabric/real-time-intelligence/event-streams/overview) by adding a Fabric Eventstream routing endpoint to your IoT hub. This integration brings IoT Hub telemetry directly into Fabric Real-Time Intelligence for downstream processing and analytics.
 
 > [!NOTE]
 > The Microsoft Fabric Eventstream routing endpoint is generally available. It supports the classic and MQTT v5 connection profiles. The MQTT v5 profile itself remains in preview; endpoint availability doesn't change that status.
 
-To route messages to a Fabric eventstream, create a route in IoT Hub, add a Fabric Eventstream endpoint, and connect it to a Fabric eventstream that uses a custom endpoint (custom app) source.
+To route messages from IoT Hub to a Fabric eventstream, create a Fabric Eventstream endpoint in IoT Hub. Provide a name for the endpoint, select your Fabric workspace, and choose the Eventstream to which you want to route messages to. 
 
-In your Microsoft Fabric workspace, select the custom endpoint source tile you want to connect to on your published Eventstream. If a custom endpoint source tile doesn't exist on your Eventstream, [create a new custom endpoint source tile](/fabric/real-time-intelligence/event-streams/add-source-custom-app?pivots=basic-features). Once the source tile is selected, go to the **Details** pane. Select **Event Hub** as the **Protocol**. Select **Entra ID Authentication** and access the connection details. To ensure Entra ID Authentication is set up correctly for your Fabric workspace, see [Connect to Eventstream using Microsoft Entra ID authentication](/fabric/real-time-intelligence/event-streams/custom-endpoint-entra-id-auth).
+When you create the endpoint, a new [custom endpoint source tile](/fabric/real-time-intelligence/event-streams/add-source-custom-app?pivots=basic-features) is automatically added to the selected eventstream. Messages routed to the IoT Hub endpoint are delivered to this source tile in Fabric. 
+
+> [!NOTE]
+> A Fabric Eventstream supports a combined maximum of 11 custom endpoint sources, custom endpoint destinations, and Eventhouse destinations with direct ingestion. Ensure that the selected Eventstream can accommodate an additional custom endpoint source before creating the Fabric Eventstream endpoint in IoT Hub. Else, endpoint creation will fail.
 
 #### Authentication
 
 The Fabric Eventstream endpoint supports Microsoft Entra ID authentication only. Shared access signature (SAS) key authentication isn't supported. You can use either a system-assigned or a user-assigned managed identity for the IoT hub. For more information, see [Egress connectivity from IoT Hub to other Azure resources](./iot-hub-managed-identity.md#egress-connectivity-from-iot-hub-to-other-azure-resources).
+
+To ensure Entra ID authentication is set up correctly for your Fabric workspace, see [Connect to Eventstream using Microsoft Entra ID authentication](/fabric/real-time-intelligence/event-streams/custom-endpoint-entra-id-auth).
+
+For data to flow, add your managed identity with Contributor access to your Fabric workspace.
+##### User-assigned managed identity
+Navigate to your Fabric Workspace. Select **Manage access** and select **+ Add people or groups**. Enter the name of the managed identity you associated with your new Fabric event stream routing endpoint. Ensure **Contributor** is selected in the role dropdown, and select **Add**.
+##### System-assigned managed identity
+In Azure portal, navigate to the Identity tab under Security settings in the Service menu. In the System-assigned tab, ensure the Status is selected as **On**. Copy the value in the Object ID field.
+Navigate to your Fabric Workspace. Select **Manage access** and select **+ Add people or groups**. Paste the value you copied from the Object ID field. Ensure **Contributor** is selected in the role dropdown, and select **Add**.
 
 #### Message schema
 
