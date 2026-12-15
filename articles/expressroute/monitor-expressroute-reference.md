@@ -42,6 +42,10 @@ The following table lists the metrics available for the microsoft.network/expres
 [!INCLUDE [horz-monitor-ref-metrics-tableheader](~/reusable-content/ce-skilling/azure/includes/azure-monitor/horizontals/horz-monitor-ref-metrics-tableheader.md)]
 [!INCLUDE [<ResourceType/namespace>](~/reusable-content/ce-skilling/azure/includes/azure-monitor/reference/metrics/microsoft-network-expressroutegateways-metrics-include.md)]
 
+>[!NOTE]
+> Traffic flowing between Azure VNets over the same ExpressRoute connectivity is reflected in the connection and gateway-level metrics rather than the circuit-level *BitsIn/BitsOut* metrics. ExpressRoute circuit-level *BitsIn/BitsOut* metrics measure traffic exchanged between the on-premises network and Azure over private peering
+>
+
 ### Supported metrics for Microsoft.Network/expressRoutePorts
 
 The following table lists the metrics available for the Microsoft.Network/expressRoutePorts resource type.
