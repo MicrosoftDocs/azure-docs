@@ -42,7 +42,7 @@ Review [this article](server-migrate-overview.md) to figure out which method you
 
 This section summarizes requirements for agentless VMware vSphere VM migration to Azure.
 
-Starting with appliance version **[version to be confirmed]**, you can use the HotAdd approach for agentless migration. HotAdd temporarily attaches source VM snapshot disks to the Azure Catalyst appliance and securely replicates their data to Azure.
+Starting with appliance version **[version to be confirmed]**, you can use the **HotAdd** approach for agentless migration. **HotAdd** temporarily attaches source VM snapshot disks to the Azure Catalyst appliance and securely replicates their data to Azure.
 
 ### VMware vSphere requirements (agentless)
 
