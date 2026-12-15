@@ -70,7 +70,7 @@ The appliance VM and source VMs must be managed by the same vCenter Server. Only
 
 Enable `disk.enableUUID` on the appliance VM so that the appliance can read unique disk identifiers.
 
-The VMware account used to access the vCenter server from the Azure Catalyst appliance must have the following permissions assigned at all required levels - datacenter, cluster, host, VM, and datastore. Ensure permissions are applied at each level to avoid replication errors.
+Assign the following permissions to the VMware account used to access the vCenter server from the Azure Catalyst appliance at all required levels - datacenter, cluster, host, VM, and datastore. Ensure you apply permissions at each level to avoid replication errors.
 
 **Privilege Name in the vSphere Client** | **The purpose for the privilege** | **Required On** | **Privilege Name in the API**
 --- | --- | --- | ---
