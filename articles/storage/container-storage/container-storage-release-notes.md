@@ -4,8 +4,8 @@ description: Release notes for Azure Container Storage
 author: khdownie
 ms.service: azure-container-storage
 ms.topic: release-notes
-ms.date: 12/2/2026
-ms.author: kendownie
+ms.date: 12/16/2026
+ms.author: ssragovicz
 # Customer intent: "As a cloud administrator, I want to review the latest release notes for Azure Container Storage so that I can stay informed about new features, bug fixes, and support status for proper planning and management of my storage deployments."
 ---
 # Azure Container Storage release notes
@@ -18,6 +18,7 @@ The following Azure Container Storage versions are supported:
 
 | Milestone | Status |
 |-----------|--------|
+|2.2.3 - Patch Release | Supported |
 |2.2.2 - Patch Release | Supported |
 |1.4.1 - Patch Release | Supported |
 |2.1.0 - Minor Release | Supported |
@@ -35,6 +36,13 @@ The following Azure Container Storage versions are no longer supported: 1.0.6-pr
 ## Major vs. minor vs. patch releases
 
 A **major release** introduces significant changes, often including new features, architectural updates, or breaking changes; for example, moving from version 1.1.0 to 2.0.0. A **minor release** adds enhancements or new functionality that are backward-compatible, such as moving from version 1.2.0 to 1.3.0. Lastly, a **patch release** focuses on resolving critical bugs, security issues, or minor optimizations while maintaining backward compatibility, such as moving from version 1.1.1 to 1.1.2, and is intended to ensure stability and reliability without introducing new features.
+
+## Version 2.2.3
+
+### Improvements and issues that are fixed
+
+- Certificate trust update: Includes the certificate package updates introduced in version 2.2.2 to remove trust for the eMudhra certificate authority. Clusters with auto-upgrade disabled should update to 2.2.3 manually. See [Auto-upgrade policy](#auto-upgrade-policy).
+- Security enhancements: Includes the security fixes from version 2.2.2 and addresses additional critical security vulnerabilities.
 
 ## Version 2.2.2
 
@@ -166,6 +174,7 @@ Azure Container Storage follows a transparent and predictable support lifecycle,
 
 | Release version | Release Date  | End of Life | Supported Kubernetes Versions |
 |-----------------|---------------|-------------|-------------------------------|
+|2.2.3 - Patch Release | 12/16/2026 | 12/01/2027 | 1.37, 1.36, 1.35|
 |2.2.2 - Patch Release | 12/02/2026 | 12/01/2027 | 1.37, 1.36, 1.35|
 |1.4.1 - Patch Release | 2/17/2026  | 12/15/2026 | 1.34, 1.33, 1.32 |
 |2.1.0 - Minor Release | 02/03/2026 | 02/02/2027 | 1.34, 1.33, 1.32 |
