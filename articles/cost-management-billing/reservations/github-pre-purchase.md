@@ -17,7 +17,7 @@ ms.author: benshy
 >
 > Starting January 1, 2027, new purchases of GitHub pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 >
-> Plans purchased on or after January 1, 2027 are eligible for renewal. Plans purchased prior to that date are not eligible for renewal.
+> Plans purchased on or after January 1, 2027, are eligible for renewal. Plans purchased before that date aren't eligible for renewal.
 >
 > Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
 >
