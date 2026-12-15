@@ -4,7 +4,7 @@ description: This article helps to answer frequently asked questions that custom
 author: diberry
 ms.author: diberry
 ms.reviewer: clodwig
-ms.date: 12/29/2025
+ms.date: 12/08/2026
 ms.topic: concept-article
 ms.service: cost-management-billing
 ms.subservice: cost-management
