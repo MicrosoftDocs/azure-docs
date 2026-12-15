@@ -4,7 +4,7 @@ description: This article provides information about how to disable access key a
 author: terencefan
 
 ms.author: lianwei
-ms.date: 03/31/2023
+ms.date: 12/10/2026
 ms.service: azure-signalr-service
 ms.custom: devx-track-arm-template
 ms.topic: how-to
@@ -17,10 +17,12 @@ There are two ways to authenticate to Azure SignalR Service resources: Microsoft
 With Microsoft Entra ID, you don't need to store tokens in your code, reducing the risk of potential security vulnerabilities. We highly recommend using Microsoft Entra ID for your Azure SignalR Service resources whenever possible.
 
 > [!IMPORTANT]
-> Disabling local authentication can have the following consequences:
+> Disabling local authentication has the following effects:
 >
-> - The current set of access keys is permanently deleted.
-> - Tokens signed with the current set of access keys become unavailable.
+> - Tokens signed with access keys can't be used to authenticate requests while local authentication is disabled.
+> - The primary and secondary access keys are retained. Disabling or re-enabling local authentication doesn't delete or regenerate them. If you re-enable local authentication, the same keys can be used again unless you regenerate them.
+>
+> To revoke a potentially compromised key, regenerate it before re-enabling local authentication. To revoke both existing keys, regenerate the primary and secondary keys separately. For instructions, see [Rotate access keys for Azure SignalR Service](signalr-howto-key-rotation.md).
 
 ## Use the Azure portal
 
