@@ -17,11 +17,12 @@ ms.author: benshy
 >
 > Starting January 1, 2027, new purchases of GitHub pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 >
-> Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+> Plans purchased on or after January 1, 2027 are eligible for renewal. Plans purchased prior to that date are not eligible for renewal.
 >
 > Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
 >
 > Eligible MCA-E customers can consider GitHub Flex Plan for their GitHub portfolio instead. To learn more, see the [Flex Plan overview](../benefits/flex-plan/flex-plan-overview.md).
+>
 
 Save on your GitHub costs when you buy a Pre-Purchase plan. Pre-Purchase plans are commit units (CUs) bought at discounted tiers in your purchasing currency for a specific product. The more you buy, the greater the discount. Purchased CUs pay down qualifying costs in US dollars (USD). So, if GitHub generates a retail cost of $100 based on GitHub usage, then 100 GitHub CUs (GCUs) are consumed.
 
