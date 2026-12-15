@@ -31,7 +31,7 @@ This document contains information about new features and other changes to the M
 
 #### Breaking changes
 * WebGL2 is now required. `atlas.isSupported()` returns `false` in browsers without WebGL2.
-* Raised minimum supported browser versions to Chrome 94, Edge 94, Firefox 93, and Safari 16.4, and updated SDK scripts to ES2022 syntax.
+* SDK scripts now ship ES2022 syntax.
 * Changed `WebGLRenderer.render(gl, args)` and `WebGLRenderer.prerender(gl, args)` to receive a `WebGLRenderInput` object instead of a matrix.
 * Replaced the `styleimagemissing` map event with `map.imageSprite.setMissingImageResolver(resolver)`, which supports asynchronous image loading via promises.
 * Nested objects and arrays in plain GeoJSON feature properties returned by `map.layers.getRenderedShapes()` and layer mouse events are now returned as objects and arrays instead of JSON strings.
