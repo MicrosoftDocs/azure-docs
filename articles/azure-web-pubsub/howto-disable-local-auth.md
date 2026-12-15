@@ -22,7 +22,7 @@ Microsoft Entra ID provides superior security and ease of use over an access key
 > Disabling local authentication has the following effects:
 >
 > - You can't use tokens signed with access keys to authenticate requests while local authentication is disabled.
-> - The service retains your primary and secondary access keys. If you re-enable local authentication, you can use the same keys again unless you regenerate them.
+> - The service keeps your primary and secondary access keys. If you re-enable local authentication, you can use the same keys again unless you regenerate them.
 > - A signature will *not* be attached in the upstream request header. Learn how to [validate an access token](./howto-use-managed-identity.md#validate-an-access-token).
 >
 > To revoke a potentially compromised key, regenerate it before re-enabling local authentication. To revoke both existing keys, regenerate the primary and secondary keys separately. For instructions, see [Rotate access keys](howto-secure-rotate-access-key.md).

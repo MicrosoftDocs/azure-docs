@@ -20,7 +20,7 @@ With Microsoft Entra ID, you don't need to store tokens in your code, reducing t
 > Disabling local authentication has the following effects:
 >
 > - You can't use tokens signed with access keys to authenticate requests while local authentication is disabled.
-> - The service retains your primary and secondary access keys. If you re-enable local authentication, you can use the same keys again unless you regenerate them.
+> - The service keeps your primary and secondary access keys. If you re-enable local authentication, you can use the same keys again unless you regenerate them.
 >
 > To revoke a potentially compromised key, regenerate it before re-enabling local authentication. To revoke both existing keys, regenerate the primary and secondary keys separately. For instructions, see [Rotate access keys for Azure SignalR Service](signalr-howto-key-rotation.md).
 
