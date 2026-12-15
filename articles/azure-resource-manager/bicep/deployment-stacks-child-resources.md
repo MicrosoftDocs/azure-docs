@@ -3,7 +3,7 @@ title: Manage child resources with deployment stacks
 description: Learn how deployment stack deny settings apply to child resources and to managed resource groups, and how to protect child resources step by step.
 ms.topic: how-to
 ms.custom: devx-track-azurecli, devx-track-azurepowershell, devx-track-bicep
-ms.date: 11/24/2026
+ms.date: 12/07/2026
 ---
 
 # Manage child resources with deployment stacks
@@ -209,6 +209,8 @@ To protect the resources in a resource group that the stack manages:
 1. Define each resource that must not change in the stack's template, so the stack manages it and creates a deny assignment for it.
 1. Apply deny settings to child scopes to protect the child resources of those resources. For more information, see [Apply deny settings to child scopes](#apply-deny-settings-to-child-scopes).
 1. Use [Azure role-based access control (Azure RBAC)](/azure/role-based-access-control/overview) to limit who can create resources in the resource group. Assign roles that allow writes at the resource group scope only to the people and identities that need to deploy to it.
+
+Deny assignments on individual resources don't block moving a resource out of the resource group, because Azure evaluates Move operations at the resource group scope. If you apply a read-only [lock](/azure/azure-resource-manager/management/lock-resources) on the resource group to block moves, the lock applies to all callers. Redeploying or updating a stack that deploys to that resource group, deleting a stack or managed resources in that resource group, or creating a [what-if](./deployment-stacks-what-if.md) result resource in that resource group fails with `ScopeLocked` until you remove the lock. For more information, see [Known issues for deployment stacks](./deployment-stacks-known-issues.md#known-issues).
 
 ### Preview the behavior with what-if
 

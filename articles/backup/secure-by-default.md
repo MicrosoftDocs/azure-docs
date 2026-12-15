@@ -2,13 +2,12 @@
 title: Secure by Default with Soft Delete for Azure Backup
 description: Learn how secure by default with soft delete works for Azure Backup.
 ms.topic: overview
-ms.date: 11/24/2026
+ms.date: 12/07/2026
 author: AbhishekMallick-MS
 ms.author: v-mallicka
 ms.custom: engagement-fy24, ignite-2024, references_regions
 # Customer intent: As a data administrator, I want to use soft-delete features in Azure Backup so that I can ensure the recoverability of deleted backup data for up to 180 days and protect against accidental or malicious deletions.
 ---
-
 
 # Secure by default with soft delete for Azure Backup
 
@@ -88,7 +87,7 @@ For a Recovery Services vault, you must follow these steps before you initiate t
 For a Backup vault, you must stop backups and soft delete all protected items before you initiate the vault deletion.
 
 > [!NOTE]
-> Azure Backup doesn't allow the reconfiguration of a backup item to the same vault if the backup item is already in a soft-deleted state. However, you can protect the item in a different vault or restore and resume backup in the same vault for Recovery Services vaults.
+> Azure Backup doesn't allow the reconfiguration of a backup item to the same vault if the backup item is already in a soft-deleted state. However, you can protect the item in a different vault or restore and resume backup in the same vault for vault.
 
 ## Soft delete of recovery points
 

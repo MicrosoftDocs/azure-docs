@@ -160,4 +160,5 @@ Stop the foreground emulator with Ctrl+C when you're finished. Remove Azure reso
 - [LangGraph integration source](https://github.com/langchain-ai/langchain-azure/tree/main/libs/azure-compute/langchain_azure_compute/graph)
 - [Agentic application patterns](./durable-agents-patterns.md)
 - [Run Pydantic AI agents with Durable Task](./durable-agents-pydantic-ai.md)
+- [Run Vercel AI SDK agents with Durable Task](./durable-agents-vercel-ai.md)
 - [Monitor Durable Task Scheduler](../scheduler/durable-task-scheduler-dashboard.md)

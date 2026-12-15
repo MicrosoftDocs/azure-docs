@@ -8,6 +8,8 @@ ms.service: fluid-framework
 
 # Azure Fluid Relay limits
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 This article outlines known limitations of Azure Fluid Relay.
 
 ## Distributed Data Structures

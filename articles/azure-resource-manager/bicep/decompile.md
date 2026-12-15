@@ -17,6 +17,11 @@ This article describes how to decompile Azure Resource Manager templates (ARM te
 
 Decompiling an ARM template helps you get started with Bicep development. If you have a library of ARM templates and want to use Bicep for future development, you can decompile them to Bicep. However, you might need to revise the Bicep file to implement best practices.
 
+The decompiler is designed with the following goals:
+
+- **Accuracy over completeness.** The decompiler only produces Bicep that faithfully represents the original template. If it can't convert part of a template accurately, it fails with an error instead of generating Bicep that might behave differently.
+- **One-time migration.** Use the decompiler to migrate a template from JSON to Bicep once. After you decompile, treat the Bicep file as your source of truth, and make future changes in Bicep. The decompiler isn't designed for repeatedly converting the same template back and forth between JSON and Bicep.
+
 This article shows how to run the `decompile` command in Azure CLI. If you're using the standalone Bicep CLI, pass the file as a positional argument instead of using `--file`. For example, `az bicep decompile --file main.json` becomes `bicep decompile main.json`. For more information, see [Bicep CLI commands](./bicep-cli.md#decompile).
 
 ## Decompile from JSON to Bicep
@@ -32,9 +37,9 @@ This command creates a file named **main.bicep** in the same directory as **main
 You can also decompile ARM template JSON to Bicep from Visual Studio Code by using the `Decompile into Bicep` command in Visual Studio Code. For more information, see [Decompile into Bicep](./visual-studio-code.md#decompile-into-bicep-command).
 
 > [!CAUTION]
-> Decompilation attempts to convert the file, but there's no guaranteed mapping from JSON ARM templates to Bicep. You might need to fix warnings and errors in the generated Bicep file. Otherwise, decompilation can fail if an accurate conversion isn't possible. [Create an issue](https://github.com/Azure/bicep/issues) to report any issues or inaccurate conversions.
+> Not every JSON ARM template can be represented accurately in Bicep. When an accurate conversion isn't possible, decompilation fails rather than produce an incorrect Bicep file. When decompilation succeeds, you might still need to fix warnings and errors in the generated Bicep file. [Create an issue](https://github.com/Azure/bicep/issues) to report any issues or inaccurate conversions.
 
-The decompile and [build](bicep-cli.md#build) commands produce templates that are functionally equivalent. However, they might not be exactly the same during implementation. Converting a template from JSON to Bicep and then back to JSON can produce a template with different syntax than the original template. When deployed, the converted templates produce the same results.
+The decompile and [build](bicep-cli.md#build) commands produce templates that are functionally equivalent, but not identical. Converting a template from JSON to Bicep and then back to JSON can produce a template with different syntax than the original template. When deployed, the converted templates produce the same results. Because the decompiler is intended for a one-time migration, don't rely on round-tripping between JSON and Bicep to keep the two formats in sync.
 
 ## Fix conversion issues
 

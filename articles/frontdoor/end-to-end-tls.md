@@ -6,7 +6,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
-ms.date: 10/19/2026
+ms.date: 12/11/2026
 zone_pivot_groups: front-door-tiers
 ---
 
@@ -18,7 +18,7 @@ To meet your security or compliance requirements, Azure Front Door supports end-
 
 ::: zone pivot="front-door-standard-premium"
 
-This article explains how Azure Front Door works with TLS connections. For more information about how to use TLS certificates with your own custom domains, see [HTTPS for custom domains](domain.md#https-for-custom-domains). To learn how to configure a TLS certificate on your own custom domain, see [Configure a custom domain on Azure Front Door using the Azure portal](standard-premium/how-to-add-custom-domain.md).
+This article explains how Azure Front Door works with TLS connections. For certificate requirements, HTTPS setup, issuance, renewal, and expiration monitoring, see [Custom domains and HTTPS in Azure Front Door](domain.md#https-for-custom-domains). To configure a TLS certificate on a custom domain, see [Configure HTTPS for a custom domain](domain.md#configure-https-for-a-custom-domain).
 
 ::: zone-end
 
@@ -61,6 +61,12 @@ The key exchange policy is separate from the TLS protocol and cipher-suite polic
 ::: zone-end
 
 ## Supported certificates
+
+::: zone pivot="front-door-standard-premium"
+
+For client-to-Front Door certificate requirements, including ECDSA certificates through BYOC with TLS 1.3, see [Certificate requirements](domain.md#certificate-requirements). For guidance on selecting a managed or customer-managed certificate, see [Choose a certificate type](domain.md#choose-a-certificate-type). Manage the origin's certificate separately, as described in [Origin TLS connection](#backend-tls-connection-azure-front-door-to-origin).
+
+::: zone-end
 
 When you create your TLS/SSL certificate, you must create a complete certificate chain with an allowed Certificate Authority (CA) that is part of the [Microsoft Trusted CA List](https://ccadb.my.salesforce-sites.com/microsoft/IncludedCACertificateReportForMSFT). If you use a non-allowed CA, Azure Front Door rejects your request.
 
@@ -114,11 +120,24 @@ If you choose to use your own certificate, you can onboard a certificate from a 
 
 ### Certificate autorotation
 
-For the Azure Front Door Standard/Premium managed certificate option, Azure Front Door manages the certificates and automatically rotates them within 45 days of expiry. For the Azure Front Door Classic and Azure CDN Classic managed certificate option, Azure Front Door manages the certificates and automatically rotates them within 90 days of expiry. If you're using classic tiers managed certificate and see that the certificate expiry date is less than 60 days away or 30 days for the Standard/Premium tier, file a support ticket. 
+::: zone pivot="front-door-standard-premium"
+
+For Azure Front Door Standard and Premium, see the certificate renewal requirements in [Custom domains and HTTPS](domain.md#certificate-renewal):
+
+- [Renew Azure Front Door-managed certificates](domain.md#renew-azure-front-door-managed-certificates) for automatic validation conditions, DNS TXT fallback, and wildcard limitations.
+- [Renew customer-managed TLS certificates](domain.md#rotate-own-certificate) for Key Vault version selection and deployment timing.
+- [Monitor certificate expiration](domain.md#monitor-certificate-expiration) for expiration reports and alerts.
+
+These requirements apply to the client-to-Front Door certificate. Manage the origin's certificate separately.
+
+::: zone-end
+
+::: zone pivot="front-door-classic"
+
+For the Azure Front Door Classic and Azure CDN Classic managed certificate option, Azure Front Door manages the certificates and automatically rotates them within 90 days of expiry. If you're using classic tiers managed certificate and see that the certificate expiry date is less than 60 days away, file a support ticket.
 
 > [!IMPORTANT]
-> - For Azure Front Door Classic and Azure CDN Classic, managed certificates aren't supported starting August 15, 2025. To avoid service disruption, either switch to **Bring Your Own Certificate (BYOC)** or migrate to Azure Front Door Standard/Premium before this date. Existing managed certificates continue to autorenew until August 15, 2025, and remain valid until April 14, 2026. However, switch to **BYOC** or migrate to Front Door Standard/Premium before August 15, 2025, to avoid unexpected certificate revocation.
-> - Azure Front Door Standard and Premium use DigiCert‑issued managed TLS certificates, and DigiCert is retiring the G1 root certificate that expires on April 14, 2026, replacing it with the G2 root certificate. Azure Front Door automatically rotates Azure Front Door-managed certificates before expiration for custom domains that directly CNAME to the Azure Front Door endpoint, and no customer action is required. Customers whose domains don't directly CNAME to Azure Front Door must manually rotate their certificates to use the DigiCert G2 root certificate before April 14, 2026 to avoid TLS connectivity issues.
+> For Azure Front Door Classic and Azure CDN Classic, managed certificates aren't supported starting August 15, 2025. To avoid service disruption, either switch to **Bring Your Own Certificate (BYOC)** or migrate to Azure Front Door Standard/Premium before this date. Existing managed certificates continue to autorenew until August 15, 2025, and remain valid until April 14, 2026. However, switch to **BYOC** or migrate to Front Door Standard/Premium before August 15, 2025, to avoid unexpected certificate revocation.
 
 For your own custom TLS/SSL certificate:
 
@@ -126,10 +145,9 @@ For your own custom TLS/SSL certificate:
 
 1. If you select a specific version, autorotation isn't supported. You must reselect the new version manually to rotate certificate. It takes up to 24 hours for the new version of the certificate or secret to be deployed.
 
-    > [!NOTE]
-    > Azure Front Door Standard and Premium automatically rotate managed certificates only when the custom domain CNAME points directly to the Azure Front Door endpoint. For indirect CNAME configurations, use a bring‑your‑own certificate, as Azure Front Door attempts domain validation via file‑based token validation when traffic reaches Azure Front Door but successful validation isn't guaranteed.
- 
     The service principal for Front Door must have access to the key vault. The updated certificate rollout operation by Azure Front Door doesn't cause any production downtime, as long as the subject name or subject alternate name (SAN) for the certificate hasn't changed.
+
+::: zone-end
 
 ## Supported cipher suites
 

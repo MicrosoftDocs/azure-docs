@@ -39,7 +39,7 @@ Use the Scale VMware HCX Cloud Manager Run Command to increase the resource allo
 
 **Supported in HCX 4.10+**
 
-**Scenario**: Mobility Optimize Networking (MON) requires VMware HCX Scalability. For more details on [MON scaling](https://kb.vmware.com/s/article/88401)  
+**Scenario**: Mobility Optimize Networking (MON) requires VMware HCX Scalability. For more details on [MON scaling](https://techdocs.broadcom.com/us/en/vmware-cis/hcx/vmware-hcx/4-10/vmware-hcx-user-guide-4-10/preparing-for-hcx-installations/system-requirements-for-hcx.html)  
 
 >[!NOTE] 
 > VMware HCX Cloud Manager is rebooted during this operation, and could affect any ongoing migration processes. 

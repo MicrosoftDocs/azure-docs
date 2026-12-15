@@ -324,4 +324,4 @@ To separate a solution into multiple files:
 ## Next steps
 
 * For information about the Bicep, see [Bicep quickstart](./quickstart-create-bicep-use-visual-studio-code.md).
-* To learn about converting templates between the languages, see [Converting ARM templates between JSON and Bicep](decompile.md).
+* To learn about migrating JSON templates to Bicep, see [Decompile a JSON Azure Resource Manager template to Bicep](decompile.md).

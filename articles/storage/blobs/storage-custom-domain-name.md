@@ -397,7 +397,7 @@ This approach uses [Azure Front Door (preferred)](../../frontdoor/front-door-ove
 
 2. [Configure a custom domain on Azure Front Door](../../frontdoor/standard-premium/how-to-add-custom-domain.md).
 
-3. [Configure HTTPS on an Azure Front Door custom domain](../../frontdoor/standard-premium/how-to-configure-https-custom-domain.md).
+3. [Configure HTTPS on an Azure Front Door custom domain](../../frontdoor/domain.md#configure-https-for-a-custom-domain).
 
    > [!NOTE]
    > When you update your static website, be sure to clear cached content on the AFD edge POPs by purging the AFD endpoint. For more information, see [Cache purging in Azure Front Door](../../frontdoor/standard-premium/how-to-cache-purge.md).

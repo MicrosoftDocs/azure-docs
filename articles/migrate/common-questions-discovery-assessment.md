@@ -69,10 +69,6 @@ To ensure performance data is collected, check:
 
 If any of the performance counters are missing, Azure SQL assessment falls back to As on-premises sizing and recommends an Azure SQL configuration based on the allocated cores, memory, and total database size on-premises.
 
-## Why is confidence rating not available for Azure App Service assessments?
-
-Performance data isn't captured for Azure App Service assessment and hence you don't see confidence rating for this assessment type. Azure App Service assessment takes configuration data of web apps in to account while performing assessment calculation.
-
 ## Why is the performance coverage of my assessment low?
 
 The performance coverage is calculated for **Performance-based** assessments based on the percentage of [available data points](./assessment-report.md#coverage) needed to compute the assessment. Below are the reasons why an assessment could get a low confidence rating:
@@ -124,21 +120,15 @@ There could be two reasons:
 
 Discovery and assessment of SQL Server instances and databases running in your VMware, Microsoft Hyper-V, and Physical/Bare metal environments as well as IaaS Servers of other public clouds such as AWS, GCP, etc. is now in preview. Get started with [this tutorial](tutorial-discover-vmware.md). If you want to try out this feature in an existing project, ensure that you've completed the [prerequisites](how-to-discover-sql-existing-project.md) in this article.
 
-## I want to try out the new Azure App Service assessment
-
-Discovery and assessment of .NET web apps running in your VMware environment is now in preview. Get started with [this tutorial](tutorial-discover-vmware.md). If you want to try out this feature in an existing project, ensure that you've completed the [prerequisites](how-to-discover-sql-existing-project.md) in this article.
-
 ## I can't see some servers when I'm creating an Azure SQL assessment
 
 - Azure SQL assessment can only be done on servers running where SQL instances were discovered. If you don't see the servers and SQL instances that you wish to assess, wait for some time for the discovery, and then create the assessment.
 - If you're not able to see a previously created group while creating the assessment, remove any server without a SQL instance from the group.
 - If you're running Azure SQL assessments in Azure Catalyst for the first time, it's advisable to create a new group of servers.
 
-## I can't see some servers when I'm creating an Azure App Service assessment
+## I can't see some servers when I'm creating a web app assessment
 
-- Azure App Service assessment can only be done on servers running where web server role was discovered. If you don't see the servers that you wish to assess, wait for some time for the discovery to get completed, and then create the assessment.
-- If you're not able to see a previously created group while creating the assessment, remove any non-VMware server or any server without a web app from the group.
-- If you're running Azure App Service assessments in Azure Catalyst for the first time, it's advisable to create a new group of servers.
+Azure App Service assessment can only be done on servers running where web server role was discovered. If you don't see the servers that you wish to assess, wait for some time for the discovery to get completed, and then create the assessment.
 
 ## I want to understand how was the readiness for my instance computed?
 
@@ -146,9 +136,9 @@ The readiness for your SQL instances has been computed after doing a feature com
 
 ## I want to understand how was the readiness for my web apps is computed?
 
-The readiness for your web apps is computed by running series of technical checks to determine if your web app will run successfully in Azure App service or not. These checks are documented [here](https://github.com/Azure/App-Service-Migration-Assistant/wiki/Readiness-Checks).
+The readiness for your web apps is computed by running series of technical checks to determine if your web app will run successfully on Azure services such as Azure App Service, Azure Kubernetes service and Azure Container Apps. These checks are documented [here](https://github.com/Azure/App-Service-Migration-Assistant/wiki/Readiness-Checks).
 
-## Why is my web app marked as Ready with conditions or Not ready in my Azure App Service assessment?
+## Why is my web app marked as Ready with conditions or Not ready in assessment?
 
 This can happen when one or more technical checks fail for a given web app. You can select the readiness status for the web app to find out details and remediation for failed checks.
 

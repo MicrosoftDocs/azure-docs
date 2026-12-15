@@ -6,7 +6,6 @@ ms.author: jeevanm
 ms.service: azure-storage-mover
 ms.topic: quickstart
 ms.date: 11/04/2026
-ms.custom: references_regions
 ---
 
 # Get started with Azure Files-to-Azure Files data copy in Azure Storage Mover (preview)
@@ -50,14 +49,7 @@ Before you begin, ensure that you have:
 > During the preview, Azure Files-to-Azure Files data copy is supported in the Azure portal only. Azure PowerShell and Azure CLI aren't supported for this scenario.
 
 > [!NOTE]
-> Storage Mover is available in these six Azure regions:
->
-> - (Europe) North Europe
-> - (Europe) Sweden Central
-> - (US) East US
-> - (US) East US 2
-> - (US) West Central US
-> - (US) West US 3
+> To see which Azure regions Azure Storage Mover is available in, check [Product availability by region](https://azure.microsoft.com/explore/global-infrastructure/products-by-region/table).
 >
 > For best performance, deploy the Storage Mover resource in the supported region closest to the target file share.
 

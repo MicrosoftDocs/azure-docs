@@ -1,6 +1,11 @@
 {
     "redirections": [
         {
+            "source_path_from_root": "/articles/frontdoor/standard-premium/how-to-configure-https-custom-domain.md",
+            "redirect_url": "/azure/frontdoor/domain",
+            "redirect_document_id": false
+        },
+        {
             "source_path_from_root": "/articles/frontdoor/standard-premium/how-to-protect-sensitive-data.md",
             "redirect_url": "/azure/frontdoor/sensitive-data-protection",
             "redirect_document_id": false

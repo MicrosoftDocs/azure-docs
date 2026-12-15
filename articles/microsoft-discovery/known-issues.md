@@ -5,7 +5,7 @@ author: yousefi
 ms.author: yousefi
 ms.service: azure
 ms.topic: troubleshooting-known-issue
-ms.date: 11/10/2026
+ms.date: 12/04/2026
 
 #customer intent: As a Microsoft Discovery user or administrator, I want to identify known issues and apply available workarounds.
 
@@ -46,6 +46,7 @@ Error code: RequestDisallowedByPolicy
 **Workaround:**
 
 - To deploy without a managed public IP for egress, configure the supercomputer to use `UserDefinedRouting` and provide the required management subnet, route table, and egress appliance. For instructions, see [Configure secure networking for a Microsoft Discovery supercomputer](how-to-configure-supercomputer-network-security.md).
+- If the policy also prohibits a public management-plane IP, configure a [private supercomputer](how-to-configure-supercomputer-network-security.md#private-supercomputer) at creation and meet its prerequisites. `UserDefinedRouting` alone doesn't remove the management-plane public IP.
 - If your deployment configuration requires a public IP address, ask your Azure Policy administrator whether an exemption is permitted at the deployment scope. Don't remove or bypass an organizational policy without approval.
 
 ## An unsupported region appears as a deployment option

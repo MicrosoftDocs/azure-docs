@@ -4,7 +4,7 @@ description: Describes how to enable debug logging to troubleshoot Azure resourc
 tags: top-support-issue
 ms.custom: devx-track-arm-template, devx-track-bicep, devx-track-azurecli
 ms.topic: troubleshooting
-ms.date: 08/10/2026
+ms.date: 12/02/2026
 ---
 
 # Enable debug logging
@@ -12,11 +12,13 @@ ms.date: 08/10/2026
 To troubleshoot a deployment error, you can enable debug logging to get more information. Debug logging works for deployments with Bicep files or Azure Resource Manager templates (ARM templates). You can get data about a deployment's request and response to learn the cause of a problem.
 
 > [!WARNING]
-> Debug logging can expose secrets like passwords or `listKeys` operations. Redaction of an exact secure parameter value in a deployment error message doesn't guarantee that transformed or derived variants of that value are redacted. Only enable debug logging when you need to troubleshoot a deployment error. When you're finished debugging, [remove the debug deployment history](#remove-debug-deployment-history).
+> Debug logging stores request and response content in deployment history, where anyone with read access to the deployment can see it. That content can include secrets such as passwords, secure parameter values, and `listKeys` results. Redaction of an exact secure parameter value in a deployment error message doesn't guarantee that transformed or derived variants of that value are redacted.
+>
+> Only enable debug logging in non-production environments, and only while you troubleshoot a deployment error. Don't enable it for production deployments. When you're finished debugging, [remove the debug deployment history](#remove-debug-deployment-history).
 
 ## Set up debug logging
 
-Use Azure PowerShell to enable debug logging that populates the `request` and `response` properties with deployment information for troubleshooting. Debug logging can't be enabled using Azure CLI.
+Use Azure PowerShell to enable debug logging that populates the `request` and `response` properties with deployment information for troubleshooting. Azure CLI can't enable this server-side debug logging. The CLI's `--debug` flag is a different feature with its own risks; see [Client-side debug output](#client-side-debug-output).
 
 Debug logging is only enabled for the main ARM template or Bicep file. If you're using nested ARM templates or Bicep modules, see [Debug nested template](#debug-nested-template).
 
@@ -182,6 +184,16 @@ The main ARM template and nested templates have their own deployment name and de
 The recommendation for Bicep files is to use [modules](../bicep/modules.md) rather than nested templates with `Microsoft.Resources/deployments`. The status message, status code, and provisioning state will include information for the main Bicep file and module that you can use to troubleshoot the deployment.
 
 If you enable `DeploymentDebugLogLevel` from the deployment command, the `request` and `response` properties will contain information only for the main Bicep file's deployment.
+
+## Client-side debug output
+
+The Azure CLI `--debug` flag and the Azure PowerShell `-Debug` parameter are separate from the server-side debug logging described in this article. They don't store anything in deployment history. Instead, they print HTTP request and response details to your console, or to the job log when they run in a pipeline.
+
+This output isn't safe for secrets. The CLI hides authorization headers but writes request bodies in full. A deployment request body includes inline parameter values, so secure parameter values can appear in plain text. Responses, such as `listKeys` results, can also contain secrets.
+
+- Don't use client-side debug flags for deployments that pass secrets as inline parameter values. Prefer [Key Vault references](../templates/key-vault-parameter.md), which send only the reference to ARM.
+- Avoid client-side debug flags in shared CI/CD job logs. If you must use them, treat the log as sensitive: restrict who can read it, and delete it when you no longer need it.
+- Review debug output before you share it, for example in a support request.
 
 ## Remove debug deployment history
 

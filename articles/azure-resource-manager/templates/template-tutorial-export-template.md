@@ -1,7 +1,7 @@
 ---
 title: Tutorial - Export and use Azure portal templates 
 description: Learn how to export a template from the Azure portal to use sample templates from Azure Quickstart Templates.
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ms.topic: tutorial
 ms.custom:
 ---
@@ -115,6 +115,8 @@ This template works well for deploying storage accounts, but you might want to a
 
 > [!IMPORTANT]
 > Typically, the exported template is more verbose than you might want when creating a template. The SKU object, for example, in the exported template has five properties. This template works, but you could just use the `name` property. You can start with the exported template and then modify it as you like to fit your requirements.
+>
+> An exported template is a point-in-time snapshot, not a complete or synchronized copy of your resources. Before you use an exported template as source code for redeployment, follow the steps in [Migrate to Bicep](../bicep/migrate.md).
 
 ## Revise existing template
 

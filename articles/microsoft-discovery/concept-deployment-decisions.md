@@ -5,7 +5,7 @@ author: loubigard
 ms.author: loubigard
 ms.service: azure
 ms.topic: concept-article
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 ms.custom: networking, security
 
 #CustomerIntent: As a platform administrator, I want to understand which Microsoft Discovery settings are fixed at creation so that I can make the right architecture decisions before I deploy.
@@ -24,7 +24,8 @@ For deployment paths, prerequisites and their owners, and the onboarding tool st
 | Deployment-time tags, such as `NetworkIsolation`, `discovery.overridemrgregion`, and `discovery.enableprivatecluster` | Workspace, supercomputer, node pool, bookshelf | Set these deployment settings before creation. The workspace's Workbench feature tags can be edited separately. | [Quickstart: Deploy infrastructure](quickstart-infrastructure.md) |
 | Workspace identity | Workspace | No | [Managed identities](concept-managed-identities.md#limitations) |
 | Cluster identity | Supercomputer | No | [Managed identities](concept-managed-identities.md#limitations) |
-| Kubelet and workload identities | Supercomputer | Yes, by using `PATCH` | [Managed identities](concept-managed-identities.md#limitations) |
+| Kubelet identity | Supercomputer | No, for API version `2026-06-01` | [Managed identities](concept-managed-identities.md#limitations) |
+| Workload identities | Supercomputer | Yes, by using `PATCH` | [Managed identities](concept-managed-identities.md#limitations) |
 | Customer-managed keys or Microsoft-managed keys | Workspace, supercomputer, bookshelf | No | [Configure customer-managed keys](howto-data-encryption-at-rest.md) |
 | `outboundType` and `managementSubnetId` | Supercomputer | No | [Configure secure networking for a supercomputer](how-to-configure-supercomputer-network-security.md) |
 | Subnets | Workspace, supercomputer, node pool, bookshelf | No | [Configure network security](how-to-configure-network-security.md) |
@@ -54,7 +55,7 @@ The `outboundType` setting and the management subnet decide how supercomputer tr
 | `UserDefinedRouting` | Through your Azure Firewall or network virtual appliance, with no managed public IP for egress | Public IP restricted to the Discovery service when the feature is registered | Management subnet, route table, and firewall rules in place before you create the supercomputer |
 | Private supercomputer | Through your Azure Firewall or network virtual appliance | No public IP. Discovery reaches the management plane over Azure Private Link. | `UserDefinedRouting`, a management subnet, Private Link service network policies disabled, a default route to Azure Firewall or a network virtual appliance, and the `discovery.enableprivatecluster` tag |
 
-If an Azure Policy assignment denies public IP creation, use `UserDefinedRouting`. For more information, see [Known issues](known-issues.md#azure-policy-blocks-public-ip-creation-during-supercomputer-deployment).
+If an Azure Policy assignment denies managed public IP creation for egress, use `UserDefinedRouting`. If it also prohibits a public management-plane IP, configure a [private supercomputer](how-to-configure-supercomputer-network-security.md#private-supercomputer) at creation and meet its prerequisites, or ask your policy administrator whether an applicable exemption is permitted. `UserDefinedRouting` alone doesn't remove the management-plane public IP. For more information, see [Known issues](known-issues.md#azure-policy-blocks-public-ip-creation-during-supercomputer-deployment).
 
 For the firewall rules and management subnet requirements, see [Configure secure networking for a supercomputer](how-to-configure-supercomputer-network-security.md) and [Management subnet ID requirements](how-to-configure-network-security.md#management-subnet-id-requirements).
 

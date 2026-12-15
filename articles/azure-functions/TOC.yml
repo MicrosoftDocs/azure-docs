@@ -17,7 +17,7 @@
     href: functions-compare-logic-apps-ms-flow-webjobs.md
   - name: Hosting plan options
     href: functions-scale.md
-- name: Quickstarts
+- name: Get started
   displayName: quickstart, get started
   expanded: true
   items:
@@ -25,147 +25,81 @@
     expanded: true
     displayName: Azure Developer CLI, azd
     items:
-    - name: Scalable web API
+    - name: "Quickstart: Scalable web API"
       displayName: Flex Consumption plan
       href: create-first-function-azure-developer-cli.md
-    - name: Process file uploads
+    - name: "Quickstart: Process file uploads"
       displayName: storage, blob, Event Grid
       href: scenario-blob-storage-events.md  
     - name: AI tools and MCP
       items:
-      - name: Event-driven AI-enabled app
+      - name: "Quickstart: Event-driven AI-enabled app"
         displayName: AI, agent, agentic, hosted skills, timer, email, connector, MCP, Foundry
         href: scenario-hosted-skills.md
-      - name: Custom remote MCP server
+      - name: "Quickstart: Custom remote MCP server"
         displayName: AI, agent, agentic, tools, trigger
         href: scenario-custom-remote-mcp-server.md
-      - name: MCP Apps
+      - name: "Quickstart: MCP Apps"
         displayName: AI, agent, agentic, tools, MCP Apps, UI
         href: scenario-mcp-apps.md
-      - name: Host MCP server using SDKs
+      - name: "Quickstart: Host MCP server using SDKs"
         displayName: AI, agent, agentic, tools, MCP SDKs
         href: scenario-host-mcp-server-sdks.md
     - name: Respond to database changes
       items:
-      - name: Azure Cosmos DB (NoSQL)
+      - name: "Quickstart: Azure Cosmos DB (NoSQL)"
         displayName: data validation, database
         href: scenario-database-changes-azure-cosmosdb.md
-      - name: Azure SQL
+      - name: "Quickstart: Azure SQL"
         displayName: data validation, database
         href: scenario-database-changes-azure-sqldb.md
-    - name: Run scheduled tasks
+    - name: "Quickstart: Run scheduled tasks"
       displayName: timer trigger, schedule
       href: scenario-scheduled-tasks.md
-    - name: Process real-time events
+    - name: "Quickstart: Process real-time events"
       displayName: Event Hubs, streaming, events
       href: scenario-real-time-events-processing.md
-    - name: Build a serverless workflow
+    - name: "Quickstart: Build a serverless workflow"
       displayName: Durable Functions, orchestration, fan-out, fan-in
       href: scenario-build-serverless-workflow.md
-    - name: Migrate Linux apps to Flex Consumption using Copilot
+    - name: "Quickstart: Migrate Linux apps to Flex Consumption using Copilot"
       href: migration/scenario-migrate-linux-consumption-to-flex.md
   - name: Developer tools
     items:
-    - name: Azure Developer CLI
+    - name: "Quickstart: Azure Developer CLI"
       displayName: azd
       href: create-first-function-azure-developer-cli.md
-    - name: Command line tools
+    - name: "Quickstart: Command line tools"
       displayName: quickstart, get started, go, rust, golang
       href: how-to-create-function-azure-cli.md
-    - name: Visual Studio Code
+    - name: "Quickstart: Visual Studio Code"
       displayName: quickstart, get started, rust
       href: how-to-create-function-vs-code.md
-    - name: Visual Studio
+    - name: "Quickstart: Visual Studio"
       href: functions-create-your-first-function-visual-studio.md
     - name: Other
       items:  
-      - name: Eclipse
+      - name: "Quickstart: Eclipse"
         href: functions-create-maven-eclipse.md
-      - name: Gradle 
+      - name: "Quickstart: Gradle"
         href: functions-create-first-java-gradle.md
-      - name: IntelliJ IDEA
+      - name: "Quickstart: IntelliJ IDEA"
         href: functions-create-maven-intellij.md
-      - name: Quarkus
+      - name: "Quickstart: Quarkus"
         href: functions-create-first-quarkus.md
       - name: Spring Cloud
         href: /azure/developer/java/spring-framework/getting-started-with-spring-cloud-function-in-azure?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
   - name: Resource Manager
     items:
-    - name: Bicep
+    - name: "Quickstart: Bicep"
       displayName: ARM, Resource Manager, Template
       href: functions-create-first-function-bicep.md
-    - name: ARM template
+    - name: "Quickstart: ARM template"
       displayName: Resource Manager
       href: functions-create-first-function-resource-manager.md
-    - name: Terraform
+    - name: "Quickstart: Terraform"
       displayName: Terraform, quickstart, get started
       href: functions-create-first-function-terraform.md
-  - name: Connect to services  
-    items:
-    - name: Storage
-      items:
-        - name: Visual Studio
-          href: functions-add-output-binding-storage-queue-vs.md
-        - name: Visual Studio Code
-          href: functions-add-output-binding-storage-queue-vs-code.md
-        - name: Command line
-          href: functions-add-output-binding-storage-queue-cli.md
-    - name: Databases
-      items:
-      - name: Azure Cosmos DB
-        href: functions-add-output-binding-cosmos-db-vs-code.md
-      - name: Azure SQL Database
-        href: functions-add-output-binding-azure-sql-vs-code.md
-- name: Tutorials
-  items:
-  - name: Functions with Logic Apps
-    href: functions-twitter-email.md
-  - name: Host MCP servers for AI-enabled functions
-    displayName: agent, agentic, Foundry
-    href: functions-mcp-tutorial.md 
-  - name: Develop Python functions with VS Code
-    href: ./create-first-function-vs-code-python.md
-  - name: Create serverless APIs using Visual Studio
-    displayName: OpenAPI, Swagger
-    href: openapi-apim-integrate-visual-studio.md
-  - name: OpenTelemetry distributed tracing
-    href: monitor-functions-opentelemetry-distributed-tracing.md
-  - name: Networking
-    items:
-    - name: Connect to a Virtual Network
-      displayName: vnet
-      href: functions-create-vnet.md
-    - name: Establish private site access
-      href: functions-create-private-site-access.md
-    - name: Use an outbound NAT gateway
-      href: functions-how-to-use-nat-gateway.md
-  - name: Access Azure SQL with managed identity
-    href: functions-identity-access-azure-sql-with-managed-identity.md
-  - name: Low-latency Blob trigger using Event Grid
-    displayName: storage, ngrok, local
-    href: functions-event-grid-blob-trigger.md
-  - name: Image resize with Event Grid
-    href: ../event-grid/resize-images-on-storage-blob-upload-event.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-  - name: Create a serverless web app
-    href: /training/modules/automatic-update-of-a-webapp-using-azure-functions-and-signalr/
-  - name: Data + AI
-    items:
-    - name: Machine learning with TensorFlow
-      href: functions-machine-learning-tensorflow.md
-    - name: Image classification with PyTorch
-      href: machine-learning-pytorch.md
-  - name: Functions on IoT Edge device
-    href: ../iot-edge/tutorial-deploy-function.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-  - name: Azure Files storage mounts
-    items:
-    - name: Process images with FFmpeg on a mounted share
-      displayName: Azure Files, storage mount, ffmpeg, Flex Consumption
-      href: tutorial-ffmpeg-processing-azure-files.md
-    - name: Durable text analysis on a mounted share
-      displayName: Azure Files, storage mount, Durable Functions, Flex Consumption
-      href: ../durable-task/durable-functions/tutorial-durable-text-analysis-azure-files.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-  - name: Java with Azure Cosmos DB and Event Hubs
-    href: functions-event-hub-cosmos-db.md
 - name: Samples
   items:
   - name: Azure Functions Samples in Github 
@@ -179,7 +113,7 @@
     - name: JavaScript
       href: /samples/browse/?products=azure-functions&languages=javascript
     - name: PowerShell
-      href: /samples/browse/?products=azure-functions&languages=azurepowershell
+      href: /samples/browse/?products=azure-functions&languages=powershell
     - name: Python
       href: /samples/browse/?products=azure-functions&languages=python
     - name: TypeScript
@@ -188,113 +122,7 @@
     href: functions-cli-samples.md
   - name: Azure PowerShell
     href: create-resources-azure-powershell.md
-- name: Concepts
-  items:
-  - name: Best practices
-    items:
-    - name: General best practices
-      href: functions-best-practices.md
-    - name: Performance and reliability
-      displayName: best practices
-      href: performance-reliability.md
-    - name: Manage connections
-      displayName: best practices
-      href: manage-connections.md
-    - name: Storage considerations
-      displayName: encryption, keys, mount, files
-      href: storage-considerations.md
-    - name: Error handling and function retries
-      displayName: best practices, retry policies
-      href: functions-bindings-error-pages.md
-    - name: Security
-      displayName: best practices
-      href: security-concepts.md
-  - name: Compare runtime versions
-    displayName: migrate, migration, v3, v4, update, upgrade
-    href: functions-versions.md
-  - name: Hosting and scale
-    items:
-    - name: Flex Consumption plan
-      href: flex-consumption-plan.md
-    - name: OS-level dependencies via containers
-      href: flex-consumption-os-level-dependencies.md
-    - name: Premium plan
-      href: functions-premium-plan.md
-    - name: Dedicated plan
-      href: dedicated-plan.md
-    - name: Container hosting
-      items:
-      - name: Containerized functions
-        href: container-concepts.md
-      - name: Azure Container Apps hosting
-        href: functions-container-apps-hosting.md
-    - name: Consumption plan (legacy)
-      href: consumption-plan.md
-    - name: Host MCP servers
-      href: self-hosted-mcp-servers.md
-  - name: Deployment
-    items:
-    - name: Deployment options
-      href: functions-deployment-technologies.md
-    - name: Flex Consumption update strategies
-      href: flex-consumption-site-updates.md
-  - name: Events and messaging
-    items:
-    - name: Connect to services
-      href: event-messaging-bindings.md
-    - name: Event-driven scaling
-      href: event-driven-scaling.md
-    - name: Target-based scaling
-      href: functions-target-based-scaling.md
-    - name: Reliable event processing
-      href: functions-reliable-event-processing.md
-    - name: Concurrency
-      href: functions-concurrency.md
-    - name: Designing for identical input
-      href: functions-idempotent.md
-  - name: Triggers and bindings
-    items:
-    - name: About triggers and bindings
-      href: functions-triggers-bindings.md
-    - name: Register binding extensions
-      href: functions-bindings-register.md
-    - name: Extension bundles
-      href: extension-bundles.md
-    - name: Binding expression patterns
-      href: functions-bindings-expressions-patterns.md
-    - name: Handle binding errors
-      href: functions-bindings-errors.md
-  - name: Managed connectors
-    displayName: managed connectors, connector trigger, connector SDK, connector namespace, Office 365, Teams, SharePoint, SaaS integration
-    href: functions-connectors-overview.md
-  - name: Security
-    items:
-    - name: Security overview
-      displayName: secure, ssl
-      href: security-concepts.md
-    - name: Security baseline
-      href: /security/benchmark/azure/baselines/functions-security-baseline?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-  - name: Reliability
-    items:
-    - name: Availability zones and disaster recovery
-      displayName: availability zones, high-availability, zone redundancy, disaster recovery
-      href: /azure/reliability/reliability-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-    - name: Zone redundancy
-      href: functions-zone-redundancy.md
-    - name: Migrate to a zone-redundant plan
-      href: /azure/reliability/migrate-functions?toc=%2fazure%2fazure-functions%2ftoc.json
-  - name: Diagnostics
-    href: functions-diagnostics.md
-  - name: Consumption plan costs
-    displayName: best practice
-    href: functions-consumption-costs.md
-  - name: Networking options
-    href: functions-networking-options.md
-  - name: IP addresses
-    href: ip-addresses.md
-  - name: Custom handlers
-    href: functions-custom-handlers.md
-- name: Languages
+- name: Develop and build
   items:
   - name: Supported languages
     href: supported-languages.md
@@ -368,8 +196,11 @@
   - name: Go
     displayName: golang
     href: functions-reference-go.md
-- name: How-to guides
-  items:
+  - name: Compare runtime versions
+    displayName: migrate, migration, v3, v4, update, upgrade
+    href: functions-versions.md
+  - name: Custom handlers
+    href: functions-custom-handlers.md
   - name: Develop
     items:
     - name: Developer guide
@@ -399,7 +230,7 @@
       - name: Azure portal
         displayName: create function app
         href: functions-create-function-app-portal.md
-      - name: Azure CLI
+      - name: "Quickstart: Azure CLI"
         displayName: create function app
         href: how-to-create-function-azure-cli.md
     - name: Create functions
@@ -411,9 +242,9 @@
         - name: HTTP streams (TypeScript/JavaScript)
           displayName: http streams, typescript, javascript
           href: node-http-stream.md
-        - name: Kotlin using IntelliJ
+        - name: "Quickstart: Kotlin using IntelliJ"
           href: functions-create-maven-kotlin-intellij.md
-        - name: Linux container (Premium)
+        - name: "Quickstart: Linux container (Premium)"
           displayName: container, Docker, custom
           href: functions-deploy-container.md
       - name: Blob storage trigger
@@ -427,23 +258,23 @@
       - name: How to connect to services
         displayName: bindings,integrate,add bindings
         href: add-bindings-existing-function.md
-      - name: Azure Cosmos DB - portal
+      - name: "Quickstart: Azure Cosmos DB - portal"
         href: functions-integrate-store-unstructured-data-cosmosdb.md
       - name: Storage
         items:
         - name: Azure portal
           href: functions-integrate-storage-queue-output-binding.md
-        - name: Visual Studio Code
+        - name: "Quickstart: Visual Studio Code"
           href: functions-add-output-binding-storage-queue-vs-code.md
-        - name: Visual Studio
+        - name: "Quickstart: Visual Studio"
           href: functions-add-output-binding-storage-queue-vs.md
-        - name: Command line
+        - name: "Quickstart: Command line"
           href: functions-add-output-binding-storage-queue-cli.md
     - name: Debug
       items:
       - name: Debug local PowerShell functions
         href: functions-debug-powershell-local.md
-      - name: Debug Event Grid trigger locally
+      - name: "Tutorial: Debug Event Grid trigger locally"
         href: functions-debug-event-grid-trigger-local.md
     - name: Load testing
       href: ../app-testing/load-testing/how-to-create-load-test-function-app.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
@@ -460,6 +291,251 @@
       href: bring-dependency-to-functions.md
     - name: Develop Python worker extensions
       href: develop-python-worker-extensions.md
+  - name: Best practices
+    items:
+    - name: General best practices
+      href: functions-best-practices.md
+    - name: Performance and reliability
+      displayName: best practices
+      href: performance-reliability.md
+    - name: Manage connections
+      displayName: best practices
+      href: manage-connections.md
+    - name: Storage considerations
+      displayName: encryption, keys, mount, files
+      href: storage-considerations.md
+    - name: Error handling and function retries
+      displayName: best practices, retry policies
+      href: functions-bindings-error-pages.md
+    - name: Security
+      displayName: best practices
+      href: security-concepts.md
+  - name: "Quickstart: Develop Python functions with VS Code"
+    href: ./create-first-function-vs-code-python.md
+  - name: "Tutorial: Functions on IoT Edge device"
+    href: ../iot-edge/tutorial-deploy-function.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+- name: Triggers and integrations
+  items:
+  - name: Triggers and bindings
+    items:
+    - name: About triggers and bindings
+      href: functions-triggers-bindings.md
+    - name: Register binding extensions
+      href: functions-bindings-register.md
+    - name: Extension bundles
+      href: extension-bundles.md
+    - name: Binding expression patterns
+      href: functions-bindings-expressions-patterns.md
+    - name: Handle binding errors
+      href: functions-bindings-errors.md
+  - name: Events and messaging
+    items:
+    - name: Connect to services
+      href: event-messaging-bindings.md
+    - name: Event-driven scaling
+      href: event-driven-scaling.md
+    - name: Target-based scaling
+      href: functions-target-based-scaling.md
+    - name: Reliable event processing
+      href: functions-reliable-event-processing.md
+    - name: Concurrency
+      href: functions-concurrency.md
+    - name: Designing for identical input
+      href: functions-idempotent.md
+  - name: Managed connectors
+    displayName: managed connectors, connector trigger, connector SDK, connector namespace, Office 365, Teams, SharePoint, SaaS integration
+    href: functions-connectors-overview.md
+  - name: Connect to services  
+    items:
+    - name: Storage
+      items:
+        - name: "Quickstart: Visual Studio"
+          href: functions-add-output-binding-storage-queue-vs.md
+        - name: "Quickstart: Visual Studio Code"
+          href: functions-add-output-binding-storage-queue-vs-code.md
+        - name: "Quickstart: Command line"
+          href: functions-add-output-binding-storage-queue-cli.md
+    - name: Databases
+      items:
+      - name: "Quickstart: Azure Cosmos DB"
+        href: functions-add-output-binding-cosmos-db-vs-code.md
+      - name: "Quickstart: Azure SQL Database"
+        href: functions-add-output-binding-azure-sql-vs-code.md
+  - name: Integrate
+    items:
+    - name: Connect to services
+      items:
+      - name: "Quickstart: Azure Cosmos DB - portal"
+        href: functions-integrate-store-unstructured-data-cosmosdb.md
+      - name: Storage
+        items:
+        - name: Azure portal
+          href: functions-integrate-storage-queue-output-binding.md
+        - name: "Quickstart: Visual Studio Code"
+          href: functions-add-output-binding-storage-queue-vs-code.md
+        - name: "Quickstart: Visual Studio"
+          href: functions-add-output-binding-storage-queue-vs.md
+        - name: "Quickstart: Python"
+          href: ./functions-add-output-binding-storage-queue-cli.md?pivots=programming-language-python
+      - name: SignalR
+        items:
+        - name: "Quickstart: C#"
+          href: ../azure-signalr/signalr-quickstart-azure-functions-csharp.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+        - name: "Quickstart: Java"
+          href: ../azure-signalr/signalr-quickstart-azure-functions-java.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+        - name: "Quickstart: JavaScript"
+          href: ../azure-signalr/signalr-quickstart-azure-functions-javascript.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+        - name: "Quickstart: Python"
+          href: ../azure-signalr/signalr-quickstart-azure-functions-python.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+      - name: "Tutorial: Web PubSub"
+        href: ../azure-web-pubsub/tutorial-serverless-notification.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+      - name: Work with Event Grid
+        href: event-grid-how-tos.md
+    - name: "Tutorial: Connect to a virtual Network"
+      href: ./functions-create-vnet.md
+    - name: Create OpenAPI definitions
+      items:
+      - name: API Management integration (portal)
+        displayName: OpenAPI, Swagger
+        href: ./functions-openapi-definition.md
+      - name: "Tutorial: Visual Studio with API Management (C#)"
+        displayName: OpenAPI, Swagger
+        href: openapi-apim-integrate-visual-studio.md
+    - name: Use a managed identity
+      href: ../app-service/overview-managed-identity.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+    - name: Manage on-premises resources
+      href: functions-hybrid-powershell.md
+  - name: "Tutorial: Functions with Logic Apps"
+    href: functions-twitter-email.md
+  - name: "Tutorial: Create serverless APIs using Visual Studio"
+    displayName: OpenAPI, Swagger
+    href: openapi-apim-integrate-visual-studio.md
+  - name: "Tutorial: Low-latency Blob trigger using Event Grid"
+    displayName: storage, ngrok, local
+    href: functions-event-grid-blob-trigger.md
+  - name: "Quickstart: Image resize with Event Grid"
+    href: ../event-grid/resize-images-on-storage-blob-upload-event.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+  - name: Create a serverless web app
+    href: /training/modules/automatic-update-of-a-webapp-using-azure-functions-and-signalr/
+  - name: Azure Files storage mounts
+    items:
+    - name: "Tutorial: Process images with FFmpeg on a mounted share"
+      displayName: Azure Files, storage mount, ffmpeg, Flex Consumption
+      href: tutorial-ffmpeg-processing-azure-files.md
+    - name: "Tutorial: Durable text analysis on a mounted share"
+      displayName: Azure Files, storage mount, Durable Functions, Flex Consumption
+      href: ../durable-task/durable-functions/tutorial-durable-text-analysis-azure-files.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+  - name: "Tutorial: Java with Azure Cosmos DB and Event Hubs"
+    href: functions-event-hub-cosmos-db.md
+- name: Integrate AI
+  items:
+  - name: Azure Functions skills for coding agents
+    displayName: AI, coding agents, GitHub Copilot, Claude Code, Codex CLI, skills
+    href: functions-skills.md
+  - name: Create AI-enabled functions
+    displayName: OpenAI, agent, agentic, tools, trigger
+    href: functions-create-ai-enabled-apps.md
+  - name: Agent bindings
+    items:
+    - name: Overview
+      displayName: AI, agent, agentic, Microsoft Agent Framework, GitHub Copilot SDK, Python, Durable Functions, hybrid workflows
+      href: functions-agent-bindings.md
+    - name: "Quickstart: Microsoft Agent Framework"
+      displayName: AI, agent, agentic, Microsoft Agent Framework, Python, HTTP, quickstart
+      href: functions-agent-bindings-agent-framework.md
+    - name: "Quickstart: GitHub Copilot SDK"
+      displayName: AI, agent, agentic, GitHub Copilot SDK, Python, HTTP, quickstart
+      href: functions-agent-bindings-copilot-sdk.md
+    - name: "Quickstart: Durable Functions"
+      displayName: AI, agent, agentic, Microsoft Agent Framework, Python, Durable Functions, orchestration, quickstart
+      href: functions-agent-bindings-agent-framework-durable.md
+  - name: Custom remote MCP servers 
+    items:  
+    - name: "Quickstart: MCP extension"
+      displayName: AI, agent, agentic, tools, trigger
+      href: scenario-custom-remote-mcp-server.md
+    - name: "Quickstart: MCP Apps"
+      displayName: AI, agent, agentic, tools, MCP Apps, UI
+      href: scenario-mcp-apps.md
+    - name: "Tutorial: Custom remote MCP"
+      displayName: agent, agentic, Foundry
+      href: functions-mcp-tutorial.md
+    - name: Self-hosted MCP servers
+      href: self-hosted-mcp-servers.md
+    - name: MCP server authorization
+      href: ../app-service/configure-authentication-mcp.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+    - name: Connect to Foundry Agent Service
+      href: functions-mcp-foundry-tools.md
+    - name: Register an MCP server in API Center
+      href: register-mcp-server-api-center.md
+  - name: Hosted skills
+    items:
+    - name: What are hosted skills?
+      displayName: AI, agent, agentic, hosted skills, event-driven AI, Foundry, MCP, connectors
+      href: functions-hosted-skills.md
+    - name: Scenarios
+      displayName: AI, hosted skills, events, connectors, workflows, messages, schedules, files
+      href: functions-hosted-skills-scenarios.md
+    - name: Quickstarts
+      items:
+      - name: "Quickstart: Azure Developer CLI"
+        displayName: AI, agent, agentic, hosted skills, azd, timer, email, connector, MCP, Foundry
+        href: scenario-hosted-skills.md
+      - name: "Quickstart: Canvas"
+        displayName: AI, agent, agentic, hosted skills, GitHub Copilot, canvas, local development
+        href: functions-hosted-skills-canvas.md
+      - name: "Quickstart: AI coding assistant"
+        displayName: AI, hosted skills, Azure Functions skills, azure-functions-skills, GitHub Copilot, Claude Code, Codex CLI
+        href: functions-hosted-skills-ai-coding-assistant.md
+      # Planned: Portal quickstart; steps and owner to be confirmed.
+    - name: Developer guide
+      displayName: AI, agent, hosted skills, Markdown, triggers, tools, MCP, skills
+      href: functions-hosted-skills-developer-guide.md
+    - name: Features
+      items:
+      - name: Dynamic workflows overview
+        displayName: AI, agent, agentic, hosted skills, durable workflows, dynamic workflows
+        href: functions-hosted-skills-dynamic-workflows.md
+      - name: Create and manage dynamic workflows
+        displayName: AI, agent, agentic, hosted skills, durable workflows, dynamic workflows, how-to
+        href: functions-hosted-skills-dynamic-workflows-how-to.md
+      - name: Hosted Skill bindings
+        displayName: AI, agent, hosted skills, binding, Python, hybrid workflows, HostedSkill
+        href: functions-hosted-skills-bindings.md
+      - name: Migrate an existing workflow
+        displayName: hosted skills, migration, automation, coding agents, GitHub Copilot, Claude Code, Codex
+        href: functions-hosted-skills-migrate.md
+      - name: Evaluate hosted skills
+        displayName: AI, agent, hosted skills, evaluation, Vally, graders, testing
+        href: functions-hosted-skills-evaluation.md
+    # Planned: Samples; article and owner to be confirmed.
+    - name: Monitor and troubleshoot
+      displayName: hosted skills, Application Insights, KQL, tokens, latency, connectors, diagnostics
+      href: functions-hosted-skills-monitor-troubleshoot.md
+    - name: Reference
+      displayName: AI, agent, agentic, hosted skills, configuration, mcp.json, agents.config.yaml, tools, skills
+      href: functions-hosted-skills-reference.md
+  - name: Azure MCP server for Azure Functions
+    href: /azure/developer/azure-mcp-server/services/azure-mcp-server-for-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+  - name: GitHub Copilot for Azure
+    href: /azure/developer/github-copilot-azure?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+  - name: "Tutorial: Host MCP servers for AI-enabled functions"
+    displayName: agent, agentic, Foundry
+    href: functions-mcp-tutorial.md 
+  - name: Data + AI
+    items:
+    - name: "Tutorial: Machine learning with TensorFlow"
+      href: functions-machine-learning-tensorflow.md
+    - name: "Tutorial: Image classification with PyTorch"
+      href: machine-learning-pytorch.md
+- name: Deploy and configure
+  items:
+  - name: Deployment
+    items:
+    - name: Deployment options
+      href: functions-deployment-technologies.md
+    - name: Flex Consumption update strategies
+      href: flex-consumption-site-updates.md
   - name: Deploy
     items:
     - name: Continuous deployment
@@ -470,7 +546,7 @@
       href: functions-rollback-deployments.md
     - name: Containers
       items:
-      - name: Azure Container Apps hosting
+      - name: "Quickstart: Azure Container Apps hosting"
         href: ../container-apps/functions-container-apps.md
       - name: Work with containers
         href: functions-how-to-custom-container.md
@@ -479,7 +555,7 @@
       - name: Functions in Kubernetes
         displayName: keda, container, docker
         href: functions-kubernetes-keda.md
-      - name: Azure Container Apps hosting (legacy)
+      - name: "Quickstart: Azure Container Apps hosting (legacy)"
         href: functions-deploy-container-apps.md
     - name: Build and deploy using Azure Pipelines
       href: functions-how-to-azure-devops.md
@@ -493,7 +569,7 @@
     - name: Managing dependencies
       displayName: node, typescript, javascript, npm
       href: functions-reference-node.md#managing-dependencies
-    - name: Deploy using the Jenkins plugin
+    - name: "Tutorial: Deploy using the Jenkins plugin"
       href: /azure/developer/jenkins/deploy-to-azure-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
   - name: Configure
     items:
@@ -510,9 +586,36 @@
       href: disable-function.md
     - name: Networking
       href: configure-networking-how-to.md
+- name: Hosting, scale, and performance
+  items:
+  - name: Hosting and scale
+    items:
+    - name: Flex Consumption plan
+      href: flex-consumption-plan.md
+    - name: OS-level dependencies via containers
+      href: flex-consumption-os-level-dependencies.md
+    - name: Premium plan
+      href: functions-premium-plan.md
+    - name: Dedicated plan
+      href: dedicated-plan.md
+    - name: Container hosting
+      items:
+      - name: Containerized functions
+        href: container-concepts.md
+      - name: Azure Container Apps hosting
+        href: functions-container-apps-hosting.md
+    - name: Consumption plan (legacy)
+      href: consumption-plan.md
+    - name: Host MCP servers
+      href: self-hosted-mcp-servers.md
+  - name: Consumption plan costs
+    displayName: best practice
+    href: functions-consumption-costs.md
+- name: Monitor and troubleshoot
+  items:
   - name: Monitor
     items:
-    - name: Monitor Azure Functions
+    - name: Overview
       displayName: monitor metrics
       href: monitor-functions.md
     - name: Monitor function executions
@@ -530,6 +633,37 @@
     - name: Work with OpenTelemetry
       displayName: OTel
       href: opentelemetry-howto.md
+  - name: "Tutorial: OpenTelemetry distributed tracing"
+    href: monitor-functions-opentelemetry-distributed-tracing.md
+  - name: Diagnostics
+    href: functions-diagnostics.md
+  - name: Troubleshoot
+    items:
+    - name: Storage connections
+      displayName: troubleshoot
+      href: functions-recover-storage-account.md
+    - name: Azure Cosmos DB bindings
+      displayName: troubleshoot
+      href: /azure/cosmos-db/troubleshoot-changefeed-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+    - name: Node.js
+      href: functions-node-troubleshoot.md
+    - name: Python
+      items:
+      - name: General troubleshooting
+        href: recover-python-functions.md
+      - name: Scale and performance
+        href: python-scale-performance-reference.md
+      - name: Memory profiling
+        href: python-memory-profiler-reference.md
+- name: Authentication and security
+  items:
+  - name: Security
+    items:
+    - name: Overview
+      displayName: secure, ssl
+      href: security-concepts.md
+    - name: Security baseline
+      href: /security/benchmark/azure/baselines/functions-security-baseline?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
   - name: Authenticate
     items:
     - name: Configure auth providers
@@ -576,161 +710,35 @@
       href: ../app-service/app-service-key-vault-references.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
     - name: Encrypt site data
       href: configure-encrypt-at-rest-using-cmk.md
-  - name: Integrate
+  - name: "Tutorial: Access Azure SQL with managed identity"
+    href: functions-identity-access-azure-sql-with-managed-identity.md
+- name: Networking and service connections
+  items:
+  - name: Networking options
+    href: functions-networking-options.md
+  - name: IP addresses
+    href: ip-addresses.md
+  - name: Networking
     items:
-    - name: Connect to services
-      items:
-      - name: Azure Cosmos DB - portal
-        href: functions-integrate-store-unstructured-data-cosmosdb.md
-      - name: Storage
-        items:
-        - name: Azure portal
-          href: functions-integrate-storage-queue-output-binding.md
-        - name: Visual Studio Code
-          href: functions-add-output-binding-storage-queue-vs-code.md
-        - name: Visual Studio
-          href: functions-add-output-binding-storage-queue-vs.md
-        - name: Python
-          href: ./functions-add-output-binding-storage-queue-cli.md?pivots=programming-language-python
-      - name: SignalR
-        items:
-        - name: C#
-          href: ../azure-signalr/signalr-quickstart-azure-functions-csharp.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-        - name: Java
-          href: ../azure-signalr/signalr-quickstart-azure-functions-java.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-        - name: JavaScript
-          href: ../azure-signalr/signalr-quickstart-azure-functions-javascript.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-        - name: Python
-          href: ../azure-signalr/signalr-quickstart-azure-functions-python.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-      - name: Web PubSub
-        href: ../azure-web-pubsub/tutorial-serverless-notification.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-      - name: Work with Event Grid
-        href: event-grid-how-tos.md
-    - name: Connect to a virtual Network
-      href: ./functions-create-vnet.md
-    - name: Create OpenAPI definitions
-      items:
-      - name: API Management integration (portal)
-        displayName: OpenAPI, Swagger
-        href: ./functions-openapi-definition.md
-      - name: Visual Studio with API Management (C#)
-        displayName: OpenAPI, Swagger
-        href: openapi-apim-integrate-visual-studio.md
-    - name: Use a managed identity
-      href: ../app-service/overview-managed-identity.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-    - name: Manage on-premises resources
-      href: functions-hybrid-powershell.md
-  - name: Troubleshoot
+    - name: "Tutorial: Connect to a Virtual Network"
+      displayName: vnet
+      href: functions-create-vnet.md
+    - name: "Tutorial: Establish private site access"
+      href: functions-create-private-site-access.md
+    - name: "Tutorial: Use an outbound NAT gateway"
+      href: functions-how-to-use-nat-gateway.md
+- name: Reliability
+  items:
+  - name: Reliability
     items:
-    - name: Storage connections
-      displayName: troubleshoot
-      href: functions-recover-storage-account.md
-    - name: Azure Cosmos DB bindings
-      displayName: troubleshoot
-      href: /azure/cosmos-db/troubleshoot-changefeed-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-    - name: Node.js
-      href: functions-node-troubleshoot.md
-    - name: Python
-      items:
-      - name: General troubleshooting
-        href: recover-python-functions.md
-      - name: Scale and performance
-        href: python-scale-performance-reference.md
-      - name: Memory profiling
-        href: python-memory-profiler-reference.md
-- name: AI
-  items: 
-  - name: Azure Functions skills for coding agents
-    displayName: AI, coding agents, GitHub Copilot, Claude Code, Codex CLI, skills
-    href: functions-skills.md
-  - name: Create AI-enabled functions
-    displayName: OpenAI, agent, agentic, tools, trigger
-    href: functions-create-ai-enabled-apps.md
-  - name: Agent bindings
-    items:
-    - name: Overview
-      displayName: AI, agent, agentic, Microsoft Agent Framework, GitHub Copilot SDK, Python, Durable Functions, hybrid workflows
-      href: functions-agent-bindings.md
-    - name: Microsoft Agent Framework quickstart
-      displayName: AI, agent, agentic, Microsoft Agent Framework, Python, HTTP, quickstart
-      href: functions-agent-bindings-agent-framework.md
-    - name: GitHub Copilot SDK quickstart
-      displayName: AI, agent, agentic, GitHub Copilot SDK, Python, HTTP, quickstart
-      href: functions-agent-bindings-copilot-sdk.md
-    - name: Durable Functions quickstart
-      displayName: AI, agent, agentic, Microsoft Agent Framework, Python, Durable Functions, orchestration, quickstart
-      href: functions-agent-bindings-agent-framework-durable.md
-  - name: Custom remote MCP servers 
-    items:  
-    - name: MCP extension quickstart
-      displayName: AI, agent, agentic, tools, trigger
-      href: scenario-custom-remote-mcp-server.md
-    - name: MCP Apps quickstart
-      displayName: AI, agent, agentic, tools, MCP Apps, UI
-      href: scenario-mcp-apps.md
-    - name: Custom remote MCP tutorial
-      displayName: agent, agentic, Foundry
-      href: functions-mcp-tutorial.md
-    - name: Self-hosted MCP servers
-      href: self-hosted-mcp-servers.md
-    - name: MCP server authorization
-      href: ../app-service/configure-authentication-mcp.md?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-    - name: Connect to Foundry Agent Service
-      href: functions-mcp-foundry-tools.md
-    - name: Register an MCP server in API Center
-      href: register-mcp-server-api-center.md
-  - name: Hosted skills
-    items:
-    - name: What are hosted skills?
-      displayName: AI, agent, agentic, hosted skills, event-driven AI, Foundry, MCP, connectors
-      href: functions-hosted-skills.md
-    - name: Scenarios
-      displayName: AI, hosted skills, events, connectors, workflows, messages, schedules, files
-      href: functions-hosted-skills-scenarios.md
-    - name: Quickstarts
-      items:
-      - name: Azure Developer CLI
-        displayName: AI, agent, agentic, hosted skills, azd, timer, email, connector, MCP, Foundry
-        href: scenario-hosted-skills.md
-      - name: Canvas
-        displayName: AI, agent, agentic, hosted skills, GitHub Copilot, canvas, local development
-        href: functions-hosted-skills-canvas.md
-      - name: AI coding assistant
-        displayName: AI, hosted skills, Azure Functions skills, azure-functions-skills, GitHub Copilot, Claude Code, Codex CLI
-        href: functions-hosted-skills-ai-coding-assistant.md
-      # Planned: Portal quickstart; steps and owner to be confirmed.
-    - name: Developer guide
-      displayName: AI, agent, hosted skills, Markdown, triggers, tools, MCP, skills
-      href: functions-hosted-skills-developer-guide.md
-    - name: Features
-      items:
-      - name: Dynamic workflows overview
-        displayName: AI, agent, agentic, hosted skills, durable workflows, dynamic workflows
-        href: functions-hosted-skills-dynamic-workflows.md
-      - name: Create and manage dynamic workflows
-        displayName: AI, agent, agentic, hosted skills, durable workflows, dynamic workflows, how-to
-        href: functions-hosted-skills-dynamic-workflows-how-to.md
-      - name: Hosted Skill bindings
-        displayName: AI, agent, hosted skills, binding, Python, hybrid workflows, HostedSkill
-        href: functions-hosted-skills-bindings.md
-      - name: Migrate an existing workflow
-        displayName: hosted skills, migration, automation, coding agents, GitHub Copilot, Claude Code, Codex
-        href: functions-hosted-skills-migrate.md
-      - name: Evaluate hosted skills
-        displayName: AI, agent, hosted skills, evaluation, Vally, graders, testing
-        href: functions-hosted-skills-evaluation.md
-    # Planned: Samples; article and owner to be confirmed.
-    - name: Monitor and troubleshoot
-      displayName: hosted skills, Application Insights, KQL, tokens, latency, connectors, diagnostics
-      href: functions-hosted-skills-monitor-troubleshoot.md
-    - name: Reference
-      displayName: AI, agent, agentic, hosted skills, configuration, mcp.json, agents.config.yaml, tools, skills
-      href: functions-hosted-skills-reference.md
-  - name: Azure MCP server for Azure Functions
-    href: /azure/developer/azure-mcp-server/services/azure-mcp-server-for-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-  - name: GitHub Copilot for Azure
-    href: /azure/developer/github-copilot-azure?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
-- name: Migration guides
+    - name: Availability zones and disaster recovery
+      displayName: availability zones, high-availability, zone redundancy, disaster recovery
+      href: /azure/reliability/reliability-functions?toc=/azure/azure-functions/toc.json&bc=/azure/azure-functions/breadcrumb/toc.json
+    - name: Zone redundancy
+      href: functions-zone-redundancy.md
+    - name: Migrate to a zone-redundant plan
+      href: /azure/reliability/migrate-functions?toc=%2fazure%2fazure-functions%2ftoc.json
+- name: Migrate and upgrade
   items:
   - name: Migrate from AWS Lambda
     displayName: AWS Lambda, migration

@@ -2,25 +2,29 @@
 title: Bicep MCP server
 description: Learn how to use Bicep MCP server to create Bicep files.
 ms.topic: how-to
-ms.date: 02/04/2026
+ms.date: 12/07/2026
 ---
 
 # Use Bicep MCP server
 
 The Bicep MCP (Model Context Protocol) server provides AI agents with tools to help generate high-quality Bicep code. The current release exposes the following tools:
 
-* **`decompile_arm_parameters_file`** - Converts ARM template parameter JSON files into Bicep parameters format (.bicepparam).
-* **`decompile_arm_template_file`** - Converts ARM template JSON files into Bicep syntax (.bicep).
-* **`format_bicep_file`** - Applies consistent formatting, including indentation, spacing, and line breaks, to Bicep files.
-* **`get_az_resource_type_schema`** - Gets the schema for a specific Azure resource type and API version.
-* **`get_bicep_best_practices`** - Returns Bicep coding best practices and guidelines.
-* **`get_bicep_file_diagnostics`** - Analyzes a Bicep file and returns all compilation diagnostics.
-* **`get_deployment_snapshot`** - Creates a snapshot from a .bicepparam file to preview resources and compare Bicep implementations.
-* **`get_file_references`** - Analyzes a Bicep file and returns a list of all referenced files, including modules, parameter files, and other dependencies.
-* **`list_avm_metadata`** - Lists metadata for all Azure Verified Modules (AVM).
-* **`list_az_resource_types_for_provider`** - Lists all Azure resource types for a specific provider, such as Microsoft.Storage.
+* **`build_bicep`** - Compiles a Bicep file (`.bicep`) to an ARM template JSON string and returns the result along with any diagnostics.
+* **`build_bicepparam`** - Compiles a Bicep parameters file (`.bicepparam`) to a parameters JSON string and returns the result along with any diagnostics.
+* **`decompile_arm_parameters_file`** - Converts an ARM template parameters JSON file into Bicep parameters syntax (`.bicepparam`).
+* **`decompile_arm_template_file`** - Converts an ARM template JSON file into Bicep syntax (`.bicep`).
+* **`format_bicep_file`** - Formats a Bicep file (`.bicep`) or Bicep parameters file (`.bicepparam`) according to official Bicep formatting standards, respecting `bicepconfig.json` settings.
+* **`get_azure_resource_type_schema`** - Retrieves the JSON schema for a specific Azure resource type from Bicep's bundled catalog. The optional `apiVersion` parameter defaults to the newest version by date (including preview versions, with stable preferred on the same date); set `includePreview` to `false` to select the newest stable version only, or supply an explicit API version.
+* **`get_bicep_best_practices`** - Returns up-to-date Bicep coding best practices and guidelines.
+* **`get_deployment_snapshot`** - Creates a deployment snapshot from a `.bicepparam` file to preview predicted resources and compare Bicep implementations.
+* **`get_extension_resource_type_schema`** - Retrieves the JSON schema for a specific Bicep extension resource type given its OCI artifact reference, resource type, and API version.
+* **`get_file_references`** - Analyzes a `.bicep` or `.bicepparam` file and returns a list of all referenced files, including modules, parameter files, and other dependencies.
+* **`list_avm_metadata`** - Lists metadata for all Azure Verified Modules (AVM), including module paths, descriptions, versions, and documentation URIs.
+* **`list_azure_resource_types`** - Lists all available Azure resource types and their API versions for a specific Azure resource provider namespace, such as `Microsoft.Storage`.
+* **`list_extension_resource_types`** - Lists all available resource types and API versions for a Bicep extension given its OCI artifact reference.
+* **`list_well_known_extensions`** - Lists well-known Bicep extensions (such as Microsoft Graph) and their available version tags from Microsoft Container Registry.
 
-Use the Bicep MCP server directly in [Visual Studio Code](#visual-studio-code). You can also run it locally with [MCP-compatible services](#integration-with-other-ai-services).
+Use the Bicep MCP server directly in [Visual Studio Code](#visual-studio-code). You can also run it locally with [MCP-compatible services](#integration-with-other-ai-services) or build a custom HTTP-hosted server using the [`Azure.Bicep.McpServer.Core`](https://www.nuget.org/packages/Azure.Bicep.McpServer.Core) NuGet package.
 
 ## Limitations
 
@@ -39,7 +43,7 @@ The Bicep MCP server is available starting with Visual Studio Code Bicep extensi
 
 You can run the Azure Bicep MCP server locally for Claude Desktop and Code, OpenAI Codex CLI, and LMStudio where you can use it with various models.
 
-By using [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0?WT.mc_id=MVP_323261), you can use `dnx` to get the latest version of the Bicep MCP server directly from the NuGet package without needing to build it yourself.
+By using [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), you can use `dnx` to get the latest version of the Bicep MCP server directly from the NuGet package without needing to build it yourself.
 
 ```
 dnx -y Azure.Bicep.McpServer

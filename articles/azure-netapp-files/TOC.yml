@@ -587,6 +587,8 @@
       href: troubleshoot-user-access-ldap.md
     - name: Troubleshoot file locks
       href: troubleshoot-file-locks.md
+    - name: Troubleshoot SMB 3.0 domain controller connections
+      href: troubleshoot-smb-domain-controller-connections.md
     - name: Troubleshoot asynchronous directory deletion
       href: troubleshoot-asynchronous-directory-deletion.md
     - name: Troubleshoot Microsoft Entra Kerberos authentication 

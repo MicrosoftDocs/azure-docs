@@ -11,12 +11,13 @@ ms.custom: mode-api, devx-track-azurecli, devx-track-azurepowershell, devx-track
 
 This quickstart describes how to create and deploy a [template spec](template-specs.md) with a Bicep file. A template spec is deployed to a resource group so that people in your organization can deploy resources in Microsoft Azure. Template specs let you share deployment templates without needing to give users access to change the Bicep file. This template spec example uses a Bicep file to deploy a storage account.
 
-When you create a template spec, the Bicep file is transpiled into JavaScript Object Notation (JSON). The template spec uses JSON to deploy Azure resources. Currently, you can't use the Microsoft Azure portal to import a Bicep file and create a template spec resource.
+When you publish a Bicep file as a template spec, Azure CLI or Azure PowerShell compiles the Bicep file into JavaScript Object Notation (JSON) and stores the JSON in the template spec. Publishing doesn't deploy the storage account. You deploy resources later by running a deployment from the published template spec version. Currently, you can't use the Microsoft Azure portal to import a Bicep file and create a template spec resource.
 
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Azure PowerShell [version 6.3.0 or later](/powershell/azure/install-azure-powershell) or Azure CLI [version 2.27.0 or later](/cli/azure/install-azure-cli).
+- For Azure PowerShell, the [Bicep CLI](install.md#install-manually) on your `PATH`. Azure CLI installs its own copy of the Bicep CLI.
 - [Visual Studio Code](https://code.visualstudio.com/) with the [Bicep extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-bicep).
 
 ## Create Bicep file
@@ -59,7 +60,7 @@ output storageAccountNameOutput string = storageAccount.name
 
 ## Create template spec
 
-The template spec is a resource type named [Microsoft.Resources/templateSpecs](/azure/templates/microsoft.resources/templatespecs). To create a template spec, use Azure CLI, Azure PowerShell, or a Bicep file.
+The template spec is a resource type named [Microsoft.Resources/templateSpecs](/azure/templates/microsoft.resources/templatespecs). To create a template spec, use Azure CLI, Azure PowerShell, or a Bicep file. The **PowerShell** and **CLI** tabs publish _main.bicep_ directly. The **Bicep file** tab deploys a Bicep file that declares the template spec resource, so its `mainTemplate` must contain JSON.
 
 This example uses the resource group name `templateSpecRG`. You can use a different name, but you need to change the commands.
 
@@ -266,7 +267,7 @@ Use the template spec to deploy a storage account. This example uses the resourc
 1. Get the resource ID of the template spec.
 
     ```azurecli
-    id=$(az ts show --name storageSpec --resource-group templateSpecRG --version "1.0" --query "id")
+    id=$(az ts show --name storageSpec --resource-group templateSpecRG --version "1.0" --query id --output tsv)
     ```
 
     > [!NOTE]
@@ -446,7 +447,7 @@ Rather than create a new template spec for the revised template, add a new versi
 1. To deploy the new version, get the resource ID for the `2.0` version.
 
    ```azurecli
-   id=$(az ts show --name storageSpec --resource-group templateSpecRG --version "2.0" --query "id")
+   id=$(az ts show --name storageSpec --resource-group templateSpecRG --version "2.0" --query id --output tsv)
    ```
 
 1. Deploy the new version and use the `storageNamePrefix` to specify a prefix for the storage account name.

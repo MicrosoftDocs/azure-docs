@@ -192,7 +192,7 @@ using System;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 
-string certThumbprint = "E661583E8FABEF4C0BEF694CBC41C28FB81CD870";
+string certThumbprint = "AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00";
 bool validOnly = false;
 
 using (X509Store certStore = new X509Store(StoreName.My, StoreLocation.LocalMachine))
@@ -222,7 +222,7 @@ The following C# example shows how to load a public certificate in a .NET Core a
 ```csharp
 using System.Security.Cryptography.X509Certificates;
 
-string Thumbprint = "C0CF730E216F5D690D1834446554DF5DC577A78B";
+string Thumbprint = "BB22CC33DD44EE55FF66AA77BB88CC99DD00EE11";
 
 using X509Store store = new X509Store(StoreName.My, StoreLocation.LocalMachine);
 {

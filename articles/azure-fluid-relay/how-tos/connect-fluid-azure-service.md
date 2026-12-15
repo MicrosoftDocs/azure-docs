@@ -9,6 +9,8 @@ fluid.url: https://fluidframework.com/docs/deployment/azure-frs/
 
 # How to: Connect to an Azure Fluid Relay service
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 This article walks through the steps to get your Azure Fluid Relay service provisioned and ready to use. 
 
 > [!IMPORTANT]

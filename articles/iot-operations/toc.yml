@@ -275,7 +275,7 @@ items:
           - name: Connect to SQL Server endpoints
             href: discover-manage-assets/howto-use-sql-server-connector.md
             displayName: southbound, SQL Server, query, events, database
-          - name: Use asset endpoints to manage assets
+          - name: Use asset endpoints to manage assets (classic)
             href: /previous-versions/azure/iot-operations/discover-manage-assets/overview-manage-assets
             displayName: connector, tags, southbound, asset endpoint profile
       - name: Process and route data

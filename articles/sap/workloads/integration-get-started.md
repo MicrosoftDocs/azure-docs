@@ -137,7 +137,7 @@ Also see the following SAP resources:
 
 For more information about integrations with Microsoft Entra ID and Microsoft Entra ID Governance, see the following Microsoft Entra documentation:
 
-- [SAP Scenarios Hub](https://aka.ms/EntraSAPHub)
+- [SAP Scenarios Hub](https://github.com/microsoft/EntraIDGovernance-Training/tree/main/website/docs/SAPScenarios)
 - [Provision users from SAP SuccessFactors to Active Directory](/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial)
 - [Manage access to your SAP applications](/entra/id-governance/sap)
 - [Secure access with SAP Cloud Identity Services and Microsoft Entra ID](scenario-azure-first-sap-identity-integration.md)

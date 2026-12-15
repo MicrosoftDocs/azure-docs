@@ -2,7 +2,7 @@
 title: 'Quickstart: Create Bicep files with Visual Studio Code'
 description: Learn how to use Visual Studio Code and the Bicep extension to create Bicep files and deploy Azure resources.
 ms.topic: quickstart
-ms.date: 01/30/2026
+ms.date: 12/07/2026
 ms.custom:
   - mode-ui
   - devx-track-bicep
@@ -14,7 +14,7 @@ ms.custom:
 
 This quickstart guides you how to use Visual Studio Code to create a [Bicep file](overview.md). You create a storage account and a virtual network. You also learn how the Bicep extension provides type safety, syntax validation, and autocompletion to simplify development.
 
-The Bicep MCP (Model Context Protocol) server provides AI agents with tools to help generate high-quality Bicep code. See [Quickstart: Create Bicep files with Visual Code and Bicep MCP Server](./quickstart-create-bicep-use-visual-studio-code-model-context-protocol.md).
+The Bicep MCP (Model Context Protocol) server provides AI agents with tools to help generate high-quality Bicep code. See [Quickstart: Create Bicep files with Visual Studio Code and Bicep MCP Server](./quickstart-create-bicep-use-visual-studio-code-model-context-protocol.md).
 
 Visual Studio supports a similar authoring experience. See [Quickstart: Create Bicep files with Visual Studio](./quickstart-create-bicep-use-visual-studio.md) for more information.
 
@@ -65,9 +65,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2025-01-01' = {
 }
 ```
 
-Within this snippet, you find all the necessary values for defining a virtual network. You might notice two curly underlines. A yellow one denotes a warning related to an outdated API version, while a red curly underline signals an error caused by a missing parameter definition. The [Bicep linter](./linter.md) checks Bicep files for syntax errors and best practice violations. Hover your cursor over `@2019-11-01`, and a popup pane shows **Use more recent API version for 'Microsoft.Network/virtualNetworks'**. Select **Quick fix** from the popup pane, and then select **Replace with 2024-05-01** to update the API version.
-
-Alternatively, remove `@2019-11-01`, and replace it with `@`. Select the latest API version.
+Within this snippet, you find all the necessary values for defining a virtual network. Notice the red curly underline under `location`, which signals an error caused by a missing parameter definition. If the inserted snippet uses an older API version, the [Bicep linter](./linter.md) also shows a yellow curly underline on the API version—hover over it and select **Quick fix** (or delete the date after `@` and use IntelliSense) to choose the latest API version.
 
 :::image type="content" source="./media/quickstart-create-bicep-use-visual-studio-code/update-api-version.png" alt-text="Screenshot of updating API version.":::
 
@@ -237,6 +235,9 @@ This visualizer shows the resources defined in the Bicep file and the connectors
 :::image type="content" source="./media/quickstart-create-bicep-use-visual-studio-code/vscode-bicep-visualizer-diagram.png" alt-text="Screenshot of Bicep Visualizer diagram.":::
 
 ## Deploy the Bicep file
+
+> [!TIP]
+> To validate, preview changes with what-if, and iterate on deployments inside Visual Studio Code, you can also use the interactive [Deployment Pane](./deploy-visual-studio-code.md#deployment-pane).
 
 1. Right-click the Bicep file inside the Visual Studio Code, and then select **Deploy Bicep file**.
 

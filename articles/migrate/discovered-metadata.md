@@ -399,7 +399,7 @@ Here's the Java web app configuration data that the appliance collects from each
 Entity | Data
 --- | ---
 Web app | Application name <br/> Web server ID <br/> Web server name <br/> Display name<br/> Directories <br/>Configurations <br/>Bindings <br/>Discovered frameworks (might contain JVM version) <br/>Requests (CPU requests) <br/>Limits (CPU limits) <br/> Workload type <br/> Application scratch path <br/>Static folders
-Web server | OS type <br/> OS name<br/> OS version <br/> OS architecture<br/> Host name <br/> `CATALINA_HOME` <br/> Tomcat version <br/>JVM version<br/> Username <br/> User ID<br/> Group name<br/> Group ID
+Web server | OS type <br/> OS name<br/> OS version <br/> OS architecture<br/> Host name <br/> `CATALINA_HOME` <br/> `CATALINA_BASE` <br/> Tomcat version <br/>JVM version<br/> Username <br/> User ID<br/> Group name<br/> Group ID
 
 ## Application dependency data
 

@@ -50,7 +50,7 @@ To configure a custom domain, go to the **Domains** pane of your Azure Front Doo
         :::image type="content" source="../media/pre-validated-custom-domain.png" alt-text="Screenshot that shows Prevalidated custom domains on the Add a domain pane." lightbox="../media/pre-validated-custom-domain.png":::
 
     > [!NOTE]
-    > - Azure Front Door supports both Azure-managed certificates and Bring Your Own Certificates (BYOCs). For non-Azure validated domains, Azure-managed certificates are issued and managed by Azure Front Door. For Azure prevalidated domains, the Azure-managed certificate is issued and managed by the Azure service that validates the domain. To use your own certificate, see [Configure HTTPS on a custom domain](how-to-configure-https-custom-domain.md).
+    > - Azure Front Door supports both Azure-managed certificates and Bring Your Own Certificates (BYOCs). For non-Azure validated domains, Azure-managed certificates are issued and managed by Azure Front Door. For Azure prevalidated domains, the Azure-managed certificate is issued and managed by the Azure service that validates the domain. For certificate requirements and setup, see [Configure HTTPS for a custom domain](../domain.md#configure-https-for-a-custom-domain).
     > - Azure Front Door supports Azure prevalidated domains and Azure DNS zones in different subscriptions.
     > - Currently, Azure prevalidated domains only support domains validated by Azure Static Web Apps.
 
@@ -107,6 +107,6 @@ Finally, verify that your application content is served by using a browser.
 
 ## Related content
 
-- [Enable HTTPS on your custom domain](how-to-configure-https-custom-domain.md)
+- [Configure HTTPS and manage certificate renewal](../domain.md#configure-https-for-a-custom-domain)
 - [Custom domains in Azure Front Door](../domain.md)
 - [End-to-end TLS with Azure Front Door](../end-to-end-tls.md)

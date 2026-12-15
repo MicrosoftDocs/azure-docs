@@ -3,19 +3,23 @@ title: Template functions - lambda
 description: Describes the lambda functions to use in an Azure Resource Manager template (ARM template)
 ms.topic: reference
 ms.custom: devx-track-arm-template
-ms.date: 06/26/2026
+ms.date: 12/06/2026
 ---
 
 # Lambda functions for ARM templates
 
-This article describes the lambda functions to use in ARM templates. [Lambda functions](/dotnet/csharp/language-reference/operators/lambda-expressions) are essentially blocks of code that can be passed as an argument. They can take multiple parameters, but are restricted to a single line of code. In Bicep, lambda expression is in this format:
+This article describes the lambda functions to use in ARM templates. [Lambda functions](/dotnet/csharp/language-reference/operators/lambda-expressions) are essentially blocks of code that can be passed as an argument. They can take multiple parameters, but are restricted to a single expression. In ARM templates, a lambda expression has this format:
 
-```bicep
-lambda(<lambda variable>, [<lambda variable>, ...], <expression>)
+```json
+"[lambda('<lambda variable>', ['<lambda variable>', ...], <expression>)]"
 ```
 
+Declare each lambda variable name as a string. Inside the expression, read a lambda variable with the `lambdaVariables('<lambda variable>')` function. For example, `lambda('dog', greaterOrEquals(lambdaVariables('dog').age, 5))` returns `true` for each item whose `age` property is at least 5.
+
+In Bicep, the equivalent lambda syntax is `<lambda variable> => <expression>`, such as `dog => dog.age >= 5`.
+
 > [!TIP]
-> We recommend [Bicep](../bicep/overview.md) because it offers the same capabilities as ARM templates and the syntax is easier to use. To learn more, see [deployment](../bicep/bicep-functions-deployment.md) functions.
+> We recommend [Bicep](../bicep/overview.md) because it offers the same capabilities as ARM templates and the syntax is easier to use. To learn more, see [Bicep lambda functions](../bicep/bicep-functions-lambda.md).
 
 ## Limitations
 

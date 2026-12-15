@@ -283,7 +283,7 @@ In Bicep, you can create resource health alerts with the type [Microsoft.Insight
 
 Resource health alerts can be configured to monitor events at the level of a subscription, resource group, or individual resource.
 
-Consider the following example, where you create a resource health alert that reports on service health alerts. The alert is applied at the subscription level (using the `scope` property), and sends alerts to an existing action group:
+Consider the following example, where you create a resource health alert that reports on Resource Health events. The alert is applied at the subscription level (using the `scope` property), and sends alerts to an existing action group:
 
 ```bicep
 param activityLogAlertName string = uniqueString(resourceGroup().id)
@@ -301,7 +301,7 @@ resource resourceHealthAlert 'Microsoft.Insights/activityLogAlerts@2023-01-01-pr
       allOf: [
         {
           field: 'category'
-          equals: 'ServiceHealth'
+          equals: 'ResourceHealth'
         }
       ]
     }

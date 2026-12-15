@@ -9,6 +9,8 @@ ms.custom: sfi-image-nochange
 
 # How to: Use audience features in the Fluid Framework
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 In this tutorial, you'll learn about using the Fluid Framework [Audience](https://fluidframework.com/docs/build/audience/) with [React](https://reactjs.org/) to create a visual demonstration of users connecting to a container. The audience object holds information related to all users connected to the container. In this example, the Azure Client library will be used to create the container and audience.
 
 The following image shows ID buttons and a container ID input field. Leaving the container ID field blank and clicking a user ID button will create a new container and join as the selected user. Alternatively, the end-user can input a container ID and choose a user ID to join an existing container as the selected user.

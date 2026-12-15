@@ -231,7 +231,7 @@ You can connect to your App Configuration store using Microsoft Entra ID (recomm
 
     ![Quickstart Function feature flag disabled](./media/quickstarts/functions-launch-ff-disabled.png)
 
-1. In the Azure portal, navigate to your App Configuration store. Under **Operations**, select **Feature manager**, locate the *Beta* feature flag, and set the **Enabled** toggle to **On**.
+1. In the Azure portal, navigate to your App Configuration store. Under **Feature management**, select **Feature flags**, locate the *Beta* feature flag, and set the **Enabled** toggle to **On**.
 
 1. Refresh the browser a few times. When the refresh interval time window passes, the page changes to indicate the feature flag *Beta* is turned on, as shown in the image.
  

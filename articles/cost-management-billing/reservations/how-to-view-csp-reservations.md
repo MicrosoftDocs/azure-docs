@@ -3,11 +3,11 @@ title: View Azure reservations as a Cloud Solution Provider
 description: Learn how you can view Azure Reservations as a Cloud Solution Provider.
 ms.service: cost-management-billing
 ms.subservice: reservations
-author: pri-mittal
+author: BenShy
 ms.reviewer: primittal
 ms.topic: how-to
-ms.date: 07/17/2026
-ms.author: primittal
+ms.date: 12/07/2026
+ms.author: benshy
 ---
 
 # View Azure reservations as a Cloud Solution Provider (CSP)

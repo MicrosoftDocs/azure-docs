@@ -149,7 +149,7 @@ The following diagram illustrates how enclave creation differs when approvals ar
 [ ![Diagram showing the process for an enclave being created with approvals and without approvals.](./media/mermaid-approvals-state-comparison.svg) ](./media/mermaid-approvals-state-comparison.svg#lightbox)
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the preceding diagram. Use this definition to edit and regenerate the preceding image.
 
 ```mermaid
 ---

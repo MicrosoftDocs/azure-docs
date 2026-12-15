@@ -2,7 +2,7 @@
 title: Use Bicep to manage secrets 
 description: Learn how to use Bicep and Azure Key Vault to manage secrets.
 ms.topic: article
-ms.date: 12/22/2025
+ms.date: 12/01/2026
 ms.custom:
   - devx-track-bicep
   - sfi-ropc-nochange
@@ -18,13 +18,28 @@ It is possible to avoid using secrets altogether in many situations. [Many Azure
 
 ## Use secure parameters
 
-When you need to provide secrets to your Bicep deployments as parameters, [use the `@secure()` decorator](parameters.md#secure-parameters). When you mark a parameter as secure, Azure Resource Manager avoids logging the value or displaying it in the Azure portal, the Azure CLI, or Azure PowerShell.
+When you need to provide secrets to your Bicep deployments as parameters, [use the `@secure()` decorator](parameters.md#secure-parameters). ARM doesn't store secure parameter values in deployment history or display them as parameter values in the Azure portal, Azure CLI, or Azure PowerShell. This feature doesn't encrypt source or generated parameter files, or prevent downstream consumers from exposing the value.
 
-## Avoid outputs for secrets
+## Follow secrets across deployment boundaries
 
-Don't use Bicep outputs for secure data. Outputs are logged to the deployment history, and anyone with access to the deployment can view the values of a deployment's outputs.
+Secure handling is a property of the whole path, not a single decorator or a passing linter result. Review each boundary:
 
-If you need to generate a secret within a Bicep deployment and make it available to the caller or to other resources, consider one of the following approaches.
+| Boundary | Recommended approach | What remains your responsibility |
+| --- | --- | --- |
+| Secret source to deployment parameter | Use a Key Vault parameter reference and a secure target parameter. | Keep literal secrets out of source, command history, and pipeline YAML. Environment-variable input is resolved into plain text by `bicep build-params`; protect generated JSON and logs. |
+| Parent to child module | Declare the receiving parameter with `@secure()` and pass the secret only where needed. | A secure parameter doesn't protect resource names, tags, ordinary outputs, or arbitrary resource properties that use it. |
+| Child module to parent | Use a secure output with Bicep 0.35.1 or later and direct module-output access. | Keep downstream module parameters and re-exported outputs secure. See [supported consumers and retrieval](outputs.md#supported-consumers-and-retrieval); deployment-history commands and ordinary pipeline output capture don't retrieve secure values. |
+| Deployment to Key Vault | Store durable secrets in a vault and share non-secret identifiers. | Separate vault management, direct secret data access, and ARM parameter retrieval. See [Key Vault permission boundaries](key-vault-parameter.md#understand-the-permission-boundaries). |
+| Deployment to script | Pass a secure parameter through `secureValue`, not a literal or ordinary environment-variable `value`. | Scripts can read the value and disclose it. Don't print it, trace it, or put it in script outputs. See [secured script environment variables](deployment-script-develop.md#pass-secured-strings-to-a-deployment-script). |
+| Pipeline job, stage, or runtime application | Prefer that each authorized consumer reads from Key Vault using its own identity. | Direct reads need data-plane permission and network access. Don't assume ARM's `deploy/action` permission or output masking grants either. Protect logs, temporary files, and artifacts. |
+
+## Choose outputs or Key Vault
+
+Don't use ordinary Bicep outputs for secure data. Their values are stored in deployment history and are readable by anyone with deployment-read access.
+
+For communication from a child module to its parent during deployment, [secure string or object outputs](outputs.md#secure-outputs) are supported with Bicep 0.35.1 or later. ARM doesn't store their values in deployment history. This doesn't stop a parent from disclosing a secret by placing it in a non-secure output or a script log.
+
+For durable sharing across separate deployments, pipeline jobs, or applications, use Key Vault rather than trying to recover secure outputs from deployment history. Prefer managed identity for runtime access, and return only vault or secret identifiers. If you need a resource key only to configure another resource during deployment, consider looking it up dynamically.
 
 ## Look up secrets dynamically
 
@@ -109,26 +124,26 @@ Taking this approach can help you to avoid passing secrets into or out of your B
 
 You can use Bicep to create and manage vaults and secrets. Define your vaults by creating a resource with the type [`Microsoft.KeyVault/vaults`](/azure/templates/microsoft.keyvault/vaults?tabs=bicep).
 
-When you create a vault, you need to determine who and what can access its data. If you plan to read the vault's secrets from within a Bicep file, set the `enabledForTemplateDeployment` property to `true`.
+When you create a vault, explicitly choose its data-plane permission model and determine who and what can access its data. Creating or owning a vault doesn't automatically grant secret data access. If ARM will resolve a secret parameter reference, set `enabledForTemplateDeployment` to `true` and grant the deployment principal `Microsoft.KeyVault/vaults/deploy/action` on the vault. Applications or pipeline steps reading secrets directly instead need data-plane access. See [Key Vault permission boundaries](key-vault-parameter.md#understand-the-permission-boundaries).
 
 ### Add secrets to a key vault
 
-Secrets are a [child resource](child-resource-name-type.md) and can be created by using the type [`Microsoft.KeyVault/vaults/secrets`](/azure/templates/microsoft.keyvault/vaults/secrets?tabs=bicep). The following example demonstrates how to create a vault and a secret.
-
-> The following example is part of a larger example. For a Bicep file that you can deploy, see the [complete file](https://raw.githubusercontent.com/Azure/azure-docs-bicep-samples/main/samples/scenarios-secrets/key-vault-secret.bicep).
+Secrets are a [child resource](child-resource-name-type.md) and can be created by using the type [`Microsoft.KeyVault/vaults/secrets`](/azure/templates/microsoft.keyvault/vaults/secrets?tabs=bicep). The following example creates an RBAC-enabled vault and stores a secure parameter as a secret, rather than hardcoding the secret. The deployment principal needs permission to create the vault with this permission model and write the secret resource; runtime readers require separate data-plane role assignments.
 
 ```bicep
 param location string = resourceGroup().location
 param keyVaultName string = 'mykv${uniqueString(resourceGroup().id)}'
+
+@secure()
+param secretValue string
 
 resource keyVault 'Microsoft.KeyVault/vaults@2025-05-01' = {
   name: keyVaultName
   location: location
   properties: {
     enabledForTemplateDeployment: true
+    enableRbacAuthorization: true
     tenantId: tenant().tenantId
-    accessPolicies: [
-    ]
     sku: {
       name: 'standard'
       family: 'A'
@@ -140,7 +155,7 @@ resource keyVaultSecret 'Microsoft.KeyVault/vaults/secrets@2025-05-01' = {
   parent: keyVault
   name: 'MySecretName'
   properties: {
-    value: 'MyVerySecretValue'
+    value: secretValue
   }
 }
 ```
@@ -190,6 +205,9 @@ The following best practices can help you to handle your secrets with caution wh
 - Avoid storing secrets in your code repository. For example, don't add secrets to parameters files or to pipeline definition YAML files.
 - In GitHub Actions, use [encrypted secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) to store secure data. Use [secret scanning](https://docs.github.com/code-security/secret-scanning/about-secret-scanning) to detect any accidental commits of secrets.
 - In Azure Pipelines, use [secret variables](/azure/devops/pipelines/process/variables#secret-variables) to store secure data.
+- For ARM Key Vault parameter references, grant the deployment identity `Microsoft.KeyVault/vaults/deploy/action` on the vault. If a pipeline step reads the secret directly, grant that step's identity a data-plane role such as **Key Vault Secrets User** instead. Neither permission replaces permissions to deploy the target resources.
+- Don't route secrets through ordinary deployment outputs, job outputs, or artifacts. Secure deployment outputs aren't available through ordinary output-capture paths. Use Key Vault when a separate job or stage needs the value.
+- Log masking is a safeguard, not an end-to-end guarantee. Don't echo secrets, enable shell tracing or secret-bearing debug output, or publish resolved parameters files. Transformed values might not be masked. Restrict access to temporary files and remove them when no longer needed.
 
 ## Related resources
 

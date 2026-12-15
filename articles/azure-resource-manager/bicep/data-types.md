@@ -2,7 +2,7 @@
 title: Data types in Bicep
 description: This article describes the data types that are available in Bicep.
 ms.topic: reference
-ms.date: 08/10/2026
+ms.date: 12/02/2026
 ms.custom: devx-track-bicep
 ---
 
@@ -180,7 +180,7 @@ output foo oneType = 1
 output bar oneType = 2
 ```
 
-In the preceding example, assigning `2` to `bar` results in a [BCP033](./bicep-error-bcp033.md) error: "Expected a value of type `1` but the provided value is of type `2`."
+In the preceding example, assigning `2` to `bar` results in a [BCP033](./diagnostics/bcp033.md) error: "Expected a value of type `1` but the provided value is of type `2`."
 
 The following example uses an integer literal type with a [union type](#union-types):
 
@@ -340,7 +340,7 @@ output colorRed redColor = 'red'
 output colorBlue redColor = 'blue'
 ```
 
-In the preceding example, assigning `blue` to `colorBlue` results in a [BCP033](./bicep-error-bcp033.md) error: "Expected a value of type `red` but the provided value is of type `blue`."
+In the preceding example, assigning `blue` to `colorBlue` results in a [BCP033](./diagnostics/bcp033.md) error: "Expected a value of type `red` but the provided value is of type `blue`."
 
 The following example shows a string literal type used with a [union type](#union-types):
 
@@ -479,8 +479,8 @@ The union type has some limitations:
   type foo = 'a' | 1
   ```
 
-- Only literals are permitted as members.
-- All literals must be of the same primitive data type (for example, all strings or all integers).
+- Only literals are permitted as members, except in [tagged unions](#custom-tagged-union-data-type).
+- All literals must be of the same data type (for example, all strings or all integers). A `null` member makes the type nullable. Members of different types are allowed only when the union is an array's element type, such as `('a' | 1)[]`. For a list of valid and invalid locations, see [Mixed-type unions](./user-defined-data-types.md#mixed-type-unions).
 
 You can use the union type syntax in [user-defined data types](./user-defined-data-types.md).
 
@@ -498,7 +498,7 @@ output optionalValue int? = null
 
 Secure strings use the same format as string, and secure objects use the same format as object. With Bicep, you add the `@secure()` [decorator](./parameters.md#use-decorators) to a string or object.
 
-When you set a parameter (or an output) to a secure string or secure object, the value of the parameter (or the output) isn't saved to the deployment history or logged. Redaction isn't guaranteed for transformed or derived variants of that value. When using the `--debug` flag during deployment, secure values are logged in clear text. If you set that secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets. For the full redaction guidance, see [Secure parameters](./parameters.md#secure-parameters).
+When you set a parameter or an output to a secure string or secure object, ARM doesn't save its value to deployment history or display it in the Azure portal, Azure CLI, or Azure PowerShell. This protection generally prevents exposure of the value. The main exceptions are server-side [debug logging](../troubleshooting/enable-debug-logging.md) and client-side debug flags such as `--debug`, which can expose secure values in plain text, and scripts or other consumers that disclose a value they receive. Redaction isn't guaranteed for transformed or derived variants of that value. If you set that secure value to a property that isn't expecting a secure value, the value isn't protected. For example, if you set a secure string to a tag, that value is stored as plain text. Use secure strings for passwords and secrets. For the full redaction guidance, see [Secure parameters](./parameters.md#secure-parameters).
 
 The following example shows two secure parameters:
 

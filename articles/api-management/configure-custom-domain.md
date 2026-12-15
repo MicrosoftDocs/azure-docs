@@ -37,7 +37,7 @@ API Management accepts requests only when the HTTP host header matches either th
 | Endpoint | Default hostname and availability |
 | --- | --- |
 | **Gateway** | `<apim-service-name>.azure-api.net`. The Gateway is the only configurable endpoint in the Consumption tier. The default Gateway hostname remains available after you add a custom hostname. |
-| **Developer portal** | `<apim-service-name>.developer.azure-api.net`. Available in all tiers except Consumption. |
+| **Developer portal** | `<apim-service-name>.developer.azure-api.net`. Available in all tiers except Consumption. The default Developer portal hostname remains available after you add a custom hostname. |
 | **Management** | `<apim-service-name>.management.azure-api.net`. Classic tiers only. |
 | **Self-hosted gateway configuration API** | `<apim-service-name>.configuration.azure-api.net`. |
 | **SCM** | `<apim-service-name>.scm.azure-api.net`. Classic tiers only. |
@@ -45,7 +45,7 @@ API Management accepts requests only when the HTTP host header matches either th
 ### Considerations
 
 - The Gateway and Developer portal are the endpoints most commonly configured with custom domains.
-- You can't remove the default Gateway hostname. For other endpoints, configuring a custom hostname can make the default hostname unavailable.
+- You can't remove the default hostname for Gateway and Developer portal endpoints. For other endpoints, configuring a custom hostname can make the default hostname unavailable.
 - The Developer, Premium, and Premium v2 tiers support multiple custom Gateway hostnames.
 - Wildcard hostnames, such as `*.contoso.com`, are supported in the Developer, Basic, Standard, Standard v2, Premium, and Premium v2 tiers. A hostname-specific certificate takes precedence over a wildcard certificate for matching requests.
 - If you configure a custom domain for the Developer portal, enable [CORS](enable-cors-developer-portal.md) for the custom domain so visitors can use the interactive console in API reference pages.

@@ -10,6 +10,8 @@ ms.custom: devx-track-bicep
 
 This article describes the Bicep functions that can be used in [Bicep parameters files (`.bicepparam`)](./parameter-files.md).
 
+These functions are evaluated at different times. `readEnvironmentVariable()` is evaluated when the parameters file is compiled, so the value is fixed in the generated parameters JSON. `getSecret()` and `externalInput()` are resolved when the deployment is submitted. For how these phases relate to imports, file functions, and resource values, see [When Bicep values are evaluated](./evaluation-phases.md).
+
 ## externalInput
 
 `externalInput(name, config)`

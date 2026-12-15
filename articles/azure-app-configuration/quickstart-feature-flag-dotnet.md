@@ -252,7 +252,7 @@ To use the feature flag in your app, take the following steps.
 
 1. Sign in to the [Azure portal](https://portal.azure.com). Select **All resources**, and then select your App Configuration store. 
 
-1. Select **Feature manager** and locate the *Beta* feature flag. Turn on the **Enabled** toggle to enable the flag.
+1. Under **Feature management**, select **Feature flags** and locate the *Beta* feature flag. Turn on the **Enabled** toggle to enable the flag.
 
 1. Run the application again. The *Beta* message should appear in the console.
 

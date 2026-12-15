@@ -15,7 +15,7 @@ ms.service: azure-app-service
 
 # Quickstart: Create an App Service app by using a Terraform template
 
-Get started with [Azure App Service](overview.md) by deploying an app to the cloud via [Terraform](/azure/developer/terraform/). When you use a free App Service tier, there's no charge to complete this quickstart.
+Get started with [Azure App Service](overview.md) by deploying an app to the cloud via [Terraform](/azure/developer/terraform/). This quickstart uses the paid **P0v3 (Premium v3)** App Service plan.
 
 Terraform allows you to define and create complete infrastructure deployments in Azure. You build Terraform templates in a human-readable format that create and configure Azure resources in a consistent, reproducible manner. This article shows you how to create an app by using Terraform.
 
@@ -32,11 +32,16 @@ Terraform allows you to define and create complete infrastructure deployments in
 
 * Azure Terraform Visual Studio Code extension. With this extension, you can work with Terraform from the editor to author, test, and run Terraform configurations. The extension also supports resource graph visualization. To learn how to install the extension, see [Install the Azure Terraform Visual Studio Code extension](/azure/developer/terraform/configure-vs-code-extension-for-terraform).
 
+The AzureRM 4.x provider requires a subscription ID. Set the `ARM_SUBSCRIPTION_ID` environment variable to your Azure subscription ID before running Terraform.
+
 ## Review the template
 
 Choose the following Linux or Windows template to create an App Service plan and App Service app. Linux will create a sample Node.js `Hello World` app from the [Azure Samples](https://github.com/Azure-Samples) repo.  The Windows container template will create a sample ASP.NET app from the [Microsoft Container Registry](https://mcr.microsoft.com/).
 
 # [Linux](#tab/linux)
+
+> [!NOTE]
+> P0v3 is the default paid tier. To use the Free tier for this Linux app instead, set `sku_name` to `"F1"` in the `azurerm_service_plan` resource.
 
 ```hcl
 # Configure the Azure provider
@@ -44,10 +49,10 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.0.0"
+      version = "~> 4.0"
     }
   }
-  required_version = ">= 0.14.9"
+  required_version = ">= 1.0"
 }
 provider "azurerm" {
   features {}
@@ -71,7 +76,7 @@ resource "azurerm_service_plan" "appserviceplan" {
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   os_type             = "Linux"
-  sku_name            = "B1"
+  sku_name            = "P0v3"
 }
 
 # Create the web app, pass in the App Service Plan ID
@@ -113,13 +118,16 @@ The template defines the following four Azure resources. For further details and
 
 # [Windows Container](#tab/windows-container)
 
+> [!NOTE]
+> Windows containers don't support the Free (`F1`) tier. This template uses the paid **P1v3 (Premium v3)** SKU.
+
 ```hcl
 # Configure the Azure provider
 terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~>3.0.0"
+      version = "~> 4.0"
     }
   }
 }
@@ -160,15 +168,12 @@ resource "azurerm_windows_web_app" "windows_webapp" {
     always_on = true
     app_command_line = ""
     application_stack {
-      docker_container_name = "mcr.microsoft.com/dotnet/framework/samples"
-      docker_container_tag = "aspnetapp"
+      docker_image_name   = "dotnet/framework/samples:aspnetapp"
+      docker_registry_url = "https://mcr.microsoft.com"
     }
   }
 
   app_settings = {
-    DOCKER_REGISTRY_SERVER_USERNAME     = ""
-    DOCKER_REGISTRY_SERVER_PASSWORD     = ""
-    DOCKER_REGISTRY_SERVER_URL          = "https://mcr.microsoft.com"
     WEBSITES_ENABLE_APP_SERVICE_STORAGE = "false"
   }
 }

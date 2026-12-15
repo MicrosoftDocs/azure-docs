@@ -2,7 +2,7 @@
 title: Programmatic Bicep usage with JSON-RPC
 description: Learn how to use the Bicep CLI jsonrpc command to interact programmatically with Bicep files using a JSON-RPC interface.
 ms.topic: reference
-ms.date: 03/26/2026
+ms.date: 12/10/2026
 ms.custom: devx-track-bicep
 ---
 
@@ -11,7 +11,9 @@ ms.custom: devx-track-bicep
 > [!NOTE]
 > The `jsonrpc` command was first introduced in Bicep version 0.29.45. The params and result format is stable and backwards-compatible. New fields may be added to results in future versions, but existing fields will not be removed or renamed. Clients should ignore unknown fields to remain compatible with newer versions of the Bicep CLI.
 
-The `jsonrpc` command runs the Bicep CLI with a JSON-RPC interface. By using this interface, you can interact programmatically with structured output. You also avoid cold-start delays when compiling multiple files. This setup supports building libraries to interact with Bicep programmatically.
+The `jsonrpc` command runs the Bicep CLI with a JSON-RPC interface. By using this interface, you can interact programmatically with structured output. For workloads that require multiple compilations or other requests, reusing a single CLI process through JSON-RPC is generally much faster than invoking the CLI separately for each operation because it avoids repeated process startup and initialization costs. This setup supports building libraries to interact with Bicep programmatically.
+
+To use this interface without implementing the wire protocol, use the [JavaScript/TypeScript client library](#javascripttypescript-client-library) or the [.NET client library](#net-client-library).
 
 ## Wire format
 
@@ -78,6 +80,7 @@ Compiles a specified `.bicep` file and returns the compiled ARM template JSON.
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to compile. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file (absolute or relative to the current working directory) to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -115,6 +118,7 @@ Compiles a specified `.bicepparam` file. Returns the compiled parameters JSON an
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicepparam` file to compile. |
 | `parameterOverrides` | object | A dictionary of parameter names to JSON values that override the defaults specified in the parameters file. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -156,6 +160,7 @@ Returns metadata about a specified `.bicep` file, including parameters, outputs,
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to analyze. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -210,6 +215,7 @@ Returns the deployment graph for a specified `.bicep` file, describing the resou
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to analyze. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -254,6 +260,7 @@ Gets the full list of file paths that are referenced by a compilation. Useful to
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to analyze. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -295,6 +302,7 @@ Creates a deployment snapshot for a given `.bicepparam` file. The snapshot bundl
 | `path` | string | The file path to the `.bicepparam` file. |
 | `metadata` | [SnapshotMetadata](#snapshotmetadata) | Deployment metadata providing Azure context. All fields are optional. |
 | `externalInputs` | [ExternalInputValue](#externalinputvalue)[] \| null | External input values to inject into the snapshot. Pass `null` if not needed. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -338,6 +346,7 @@ Formats a specified `.bicep` file.
 | Property | Type | Description |
 |----------|------|-------------|
 | `path` | string | The file path to the `.bicep` file to format. |
+| `configPath` | string \| null | Optional (Bicep CLI v0.49.2 or later). Path to a configuration file to use instead of automatic `bicepconfig.json` discovery. |
 
 #### Result
 
@@ -462,8 +471,9 @@ Provides Azure deployment context for snapshot generation. All fields are option
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `tenantId` | string \| null | The Azure Active Directory tenant ID. |
+| `tenantId` | string \| null | The Microsoft Entra tenant ID. |
 | `subscriptionId` | string \| null | The Azure subscription ID. |
+| `managementGroupId` | string \| null | The Azure management group ID. |
 | `resourceGroup` | string \| null | The target resource group name. |
 | `location` | string \| null | The Azure region for the deployment. |
 | `deploymentName` | string \| null | The name of the deployment. |
@@ -484,7 +494,7 @@ Represents an external input value to inject into a snapshot.
 
 Use the `--pipe` argument to pass in a named pipe for the Bicep CLI to connect to. Note that the calling process must already have initiated the pipe as a server, and Bicep CLI will connect as a client.
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --pipe <named_pipe>
 ```
 
@@ -493,13 +503,13 @@ bicep jsonrpc --pipe <named_pipe>
 #### Example
 To connect to a named pipe on macOS or Linux:
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --pipe /tmp/bicep-81375a8084b474fa2eaedda1702a7aa40e2eaa24b3.sock
 ```
 
 To connect to a named pipe on Windows:
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --pipe \\.\pipe\\bicep-81375a8084b474fa2eaedda1702a7aa40e2eaa24b3.sock
 ```
 
@@ -507,7 +517,7 @@ bicep jsonrpc --pipe \\.\pipe\\bicep-81375a8084b474fa2eaedda1702a7aa40e2eaa24b3.
 
 Use the `--socket` argument to pass in a TCP port for the Bicep CLI to connect to. Note that the calling process must already be listening for connections on the port.
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --socket <tcp_socket>
 ```
 
@@ -516,7 +526,7 @@ bicep jsonrpc --socket <tcp_socket>
 #### Example
 To connect to a TCP socket:
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --socket 12345
 ```
 
@@ -524,7 +534,7 @@ bicep jsonrpc --socket 12345
 
 Use the following syntax to start the JSON-RPC server with request data received via stdin, and response data sent via stdout.
 
-```bicep cli
+```bicepcli
 bicep jsonrpc --stdio
 ```
 
@@ -556,3 +566,45 @@ File.WriteAllText(tempFile, """
 var result = await bicep.Compile(new(tempFile));
 Console.Write(result.Contents);
 ```
+
+## JavaScript/TypeScript client library
+
+The [@azure/bicep-rpc-client](https://www.npmjs.com/package/@azure/bicep-rpc-client) npm package provides a client for the Bicep JSON-RPC interface in Node.js, with TypeScript type definitions included. It can download the Bicep CLI and manage the JSON-RPC connection, so you don't need to install the CLI separately or handle message framing.
+
+You need Node.js version 20 or later. Install the package:
+
+```bash
+npm install @azure/bicep-rpc-client
+```
+
+### Example
+
+The following example downloads Bicep CLI version `0.39.26`, compiles an existing `main.bicep` file in the current working directory, and prints the resulting ARM template. If compilation fails, it reports the diagnostics and sets a nonzero exit code.
+
+```typescript
+import { tmpdir } from "node:os";
+import { resolve } from "node:path";
+import { Bicep } from "@azure/bicep-rpc-client";
+
+async function main() {
+  const bicepPath = await Bicep.install(tmpdir(), "0.39.26");
+  const bicep = await Bicep.initialize(bicepPath);
+
+  try {
+    console.log(`Bicep version: ${await bicep.version()}`);
+
+    const result = await bicep.compile({ path: resolve("main.bicep") });
+    if (!result.success) {
+      console.error(result.diagnostics);
+      process.exitCode = 1;
+      return;
+    }
+
+    console.log(result.contents);
+  } finally {
+    bicep.dispose();
+  }
+}
+```
+
+For more examples, see the [JavaScript/TypeScript client README](https://github.com/Azure/bicep-deploy/tree/main/packages/bicep-rpc-client#readme).

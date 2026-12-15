@@ -4,7 +4,7 @@ items:
   - name: Overview
     items:
       - name: What is Bicep?
-        displayName: benefits,faq,playground
+        displayName: benefits,why bicep,faq,playground,infrastructure as code,iac
         href: overview.md
       - name: Compare JSON and Bicep
         href: compare-template-syntax.md
@@ -15,6 +15,9 @@ items:
       - name: Install Bicep tools
         displayName: nightly
         href: install.md
+      - name: Feature availability and version requirements
+        displayName: version,compatibility,experimental,toolchain
+        href: feature-availability.md
       - name: Troubleshoot installation
         href: installation-troubleshoot.md
   - name: Quickstarts
@@ -266,7 +269,7 @@ items:
         displayName: decorator,configuration
         href: variables.md
       - name: Resources (resource)
-        displayName: batchsize,nullIfNotFound,onlyifnotexists,description,decorator
+        displayName: batchsize,nullIfNotFound,onlyifnotexists,retryOn,retry,description,decorator
         href: resource-declaration.md
       - name: Outputs (output)
         displayName: decorator,dynamic number of outputs,modules
@@ -285,6 +288,9 @@ items:
       - name: User-defined functions (func)
         displayName: custom,decorator
         href: user-defined-functions.md
+      - name: Evaluation phases
+        displayName: compile time,deployment start,runtime,BCP120,BCP177,BCP178,BCP341,imports,load functions
+        href: evaluation-phases.md
       - name: Existing resources (existing)
         href: existing-resource.md
       - name: Child resources (parent)
@@ -430,6 +436,9 @@ items:
             items:
               - name: Overview
                 href: deployment-stacks.md
+              - name: Best practices
+                displayName: naming, name length, unique name, tags
+                href: deployment-stacks-best-practices.md
               - name: What-if
                 displayName: whatif, what if, preview, changes
                 href: deployment-stacks-what-if.md
@@ -468,6 +477,9 @@ items:
                 href: create-resource-group.md
               - name: Monitoring
                 href: scenarios-monitoring.md
+              - name: Optional resources and retries
+                displayName: nullIfNotFound,onlyIfNotExists,retryOn,safe dereference,null-forgiving,conditional,existing
+                href: resilient-optional-resources.md
               - name: Secrets
                 href: scenarios-secrets.md
               - name: Virtual networks
@@ -482,6 +494,9 @@ items:
             href: key-vault-parameter.md
       - name: Validate file
         items:
+          - name: Validation and deployment gates
+            displayName: CI, CD, approval, pipeline, what-if, automation
+            href: validation-deployment-gates.md
           - name: Test with snapshots
             displayName: snapshot, testing, refactoring, regression
             href: snapshots.md

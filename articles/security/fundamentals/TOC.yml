@@ -151,6 +151,8 @@
     href: encryption-customer-managed-keys-support.md
   - name: Double encryption
     href: double-encryption.md
+  - name: Post-quantum readiness
+    href: /security/saf/foundations/post-quantum-cryptography-readiness
   - name: Azure Certificate Authorities
     items: 
     - name: Azure Certificate Authority details

@@ -8,7 +8,7 @@ ms.assetid: 17ba67ad-e5cd-4a8f-b435-5218df753ca4
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
+ms.date: 12/07/2026
 ms.author: mbaldwin
 ai-usage: ai-assisted
 
@@ -60,23 +60,23 @@ Most Azure services, such as Azure Storage and Azure SQL Database, encrypt data 
 
 - **Respond to suspected key compromise by rotating first**: If you suspect a customer-managed key is compromised, rotate to a new key and reconfigure dependent services before disabling or deleting the old key. Disabling or deleting a key immediately takes dependent services offline but doesn't re-encrypt any data encryption keys. The keys remain at risk of decryption by the compromised key encryption key. For the full incident response procedure, see [Backup security considerations](/azure/key-vault/general/backup#security-considerations).
 
-- **Use RSA-OAEP-256 for key wrapping**: Microsoft recommends RSA-OAEP-256 as the wrapping algorithm for customer-managed keys. RSA-OAEP without the `-256` suffix uses SHA-1 and is legacy.
+- **Use RSA-OAEP-256 for key wrapping**: Microsoft recommends RSA-OAEP-256 as the wrapping algorithm for customer-managed keys. RSA-OAEP without the `-256` suffix uses SHA-1 and is legacy. RSA-OAEP-256 is a classical algorithm, not a post-quantum migration path. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
 
 Organizations that don't enforce data encryption are more exposed to data-confidentiality problems. Companies also must prove that they are diligent and using correct security controls to enhance their data security to comply with industry regulations.
 
 ## Protect data in transit
 
-Make protecting data in transit an essential part of your data protection strategy. Because data moves back and forth from many locations, use SSL/TLS protocols to exchange data across different locations. In some circumstances, you might want to isolate the entire communication channel between your on-premises and cloud infrastructures by using a VPN.
+Make protecting data in transit an essential part of your data protection strategy. Because data moves back and forth from many locations, use TLS protocols to exchange data across different locations. In some circumstances, you might want to isolate the entire communication channel between your on-premises and cloud infrastructures by using a VPN.
 
 For data moving between your on-premises infrastructure and Azure, consider appropriate safeguards such as HTTPS or VPN. When sending encrypted traffic between an Azure virtual network and an on-premises location over the public internet, use [Azure VPN Gateway](../../vpn-gateway/vpn-gateway-about-vpngateways.md).
 
-The following best practices apply to Azure VPN Gateway, SSL/TLS, and HTTPS.
+The following best practices apply to Azure VPN Gateway, TLS, and HTTPS.
 
 - **Secure access from multiple workstations located on-premises to an Azure virtual network**: Use [site-to-site VPN](../../vpn-gateway/tutorial-site-to-site-portal.md).
 
 - **Secure access from an individual workstation located on-premises to an Azure virtual network**: Use [point-to-site VPN](../../vpn-gateway/vpn-gateway-howto-point-to-site-classic-azure-portal.md).
 
-- **Move larger data sets over a dedicated high-speed WAN link**: Use [ExpressRoute](../../expressroute/expressroute-introduction.md). If you use ExpressRoute, you can also encrypt the data at the application level by using SSL/TLS or other protocols for extra protection.
+- **Move larger data sets over a dedicated high-speed WAN link**: Use [ExpressRoute](../../expressroute/expressroute-introduction.md). If you use ExpressRoute, you can also encrypt the data at the application level by using TLS or other protocols for extra protection.
 
 - **Interact with Azure Storage through the Azure portal**: All transactions use HTTPS. You can also use [Storage REST API](/rest/api/storageservices/) over HTTPS to interact with [Azure Storage](../../storage/common/storage-introduction.md).
 

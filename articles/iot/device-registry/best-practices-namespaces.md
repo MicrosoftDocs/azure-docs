@@ -48,7 +48,7 @@ Create a new namespace when you need a distinct organizational or governance bou
 
 - **Separate operational sites.** A manufacturing company with factories in different cities creates one namespace per factory so that each site has its own device and asset scope.
 - **Different business units.** An enterprise with independent divisions (energy, logistics, manufacturing) uses separate namespaces so that each division manages its own assets.
-- **Access control isolation.** You need different role-based access control (RBAC) policies for different sets of devices. Because RBAC can be managed at the namespace level, separate namespaces give you a clear security boundary.
+- **Access control isolation.** You need different role-based access control (RBAC) policies for different sets of devices. Separate namespaces give you a clear security boundary in conjunction with `customLocation` in Arc-enabled scenarios. When an ADR namespace is used with a `customLocation` (Arc-enabled resources), the `customLocation` should only have ADR resources from a single ADR namespace.
 - **Service-level separation.** Certain platform capabilities, such as certificate management policies, are enabled or disabled at the namespace level. If you need different settings for different groups of devices, use separate namespaces.
 
 ### When to reuse an existing namespace

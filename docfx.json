@@ -1217,6 +1217,7 @@
         "articles/azure-resource-manager/**/*.md": "Azure Resource Manager",
         "articles/azure-resource-manager/custom-providers/**/*.md": "Azure Custom Providers",
         "articles/azure-resource-manager/managed-applications/**/*.md": "Azure Managed Applications",
+        "articles/azure-resource-manager/bicep/linter-rule-*.md": "Bicep",
         "articles/azure-vmware/**/*.md": "Azure VMware Solution",
         "articles/azure-vmware/**/*.yml": "Azure VMware Solution",
         "articles/backup/**/*.md": "Azure Backup",

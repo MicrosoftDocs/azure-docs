@@ -1,12 +1,12 @@
 ---
 title: Understand reservation discount - Azure Database for MySQL
 description: Learn how a reservation discount is applied to your Azure Database for MySQL servers.
-author: pri-mittal
-ms.author: primittal
+author: BenShy
+ms.author: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article
-ms.date: 07/17/2026
+ms.date: 12/07/2026
 ---
 
 # How a reservation discount is applied to Azure Database for MySQL

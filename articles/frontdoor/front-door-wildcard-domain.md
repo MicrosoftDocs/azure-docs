@@ -153,7 +153,7 @@ When you configure a routing rule, select a wildcard domain as a front-end host.
 
 - Learn how to [create an Azure Front Door profile](create-front-door-portal.md).
 - Learn how to [add a custom domain](standard-premium/how-to-add-custom-domain.md) to your Azure Front Door.
-- Learn how to [enable HTTPS on a custom domain](standard-premium/how-to-configure-https-custom-domain.md).
+- Learn how to [configure HTTPS on a custom domain](domain.md#configure-https-for-a-custom-domain) and review [managed-certificate renewal requirements](domain.md#renew-azure-front-door-managed-certificates), including DNS TXT revalidation for wildcard domains.
 
 ::: zone-end
 

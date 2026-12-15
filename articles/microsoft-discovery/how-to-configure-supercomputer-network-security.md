@@ -3,7 +3,7 @@ title: Configure secure networking for a Microsoft Discovery Supercomputer
 description: Learn how to set up secure networking for a Microsoft Discovery Supercomputer, including virtual network, subnets, and egress controls.
 ms.service: azure
 ms.topic: how-to
-ms.date: 10/24/2026
+ms.date: 12/07/2026
 ms.author: oshenton
 author: oshenton
 ms.custom: networking
@@ -11,8 +11,10 @@ ms.custom: networking
 
 # Configure secure networking for a Microsoft Discovery Supercomputer
 
-By default, supercomputer instances have unrestricted outbound internet access, so workloads can access the resources they need to operate. All supercomputer instances have outbound dependencies defined by FQDNs, such as to download container images from Microsoft Artifact Registry (MAR/MCR). Because of this dependency, Network Security Groups can't properly restrict egress traffic for supercomputer.
-This article explains how to set up secure networking for a Microsoft Discovery Supercomputer so that its nodepools and management plane run within your virtual network with controlled egress.
+When you create a Microsoft Discovery supercomputer without specifying an outbound type, the service uses `LoadBalancer`: workloads have outbound internet access through a managed public IP. To restrict outbound traffic, plan for dependencies such as container image downloads from Microsoft Artifact Registry. Network security groups can't filter those requests by fully qualified domain name (FQDN).
+
+> [!IMPORTANT]
+> The supercomputer management plane has a public IP by default. User-defined routing controls **outbound** traffic; it doesn't remove the management IP. Neither does a delegated management subnet or a workspace private endpoint. If your policy prohibits that IP, configure a [private supercomputer](#private-supercomputer) **at creation**. Discovery manages the private link to the cluster; don't add a private endpoint to the underlying AKS cluster yourself.
 
 ## Prerequisites
 
@@ -34,7 +36,7 @@ az feature register --namespace Microsoft.ContainerService --name EnableServiceT
 
 ## Enable connectivity to platform services
 
-A default/static [Stage 3 readiness report](how-to-validate-deployment-readiness.md) inspects configuration; it doesn't prove successful outbound traffic. Verify DNS, TCP/TLS, routing, firewall rules, SNAT, and image downloads from the required compute-subnet paths before provisioning.
+A default/static [Stage 3 readiness report](how-to-validate-deployment-readiness.md) inspects configuration; it doesn't prove successful outbound traffic. Verify DNS, TCP/TLS, routing, firewall rules, SNAT, and image downloads from the required compute-subnet paths before provisioning. If nodes fail to start, see [Troubleshoot AKS bootstrap connectivity](troubleshoot-deployment-tool.md#aks-bootstrap-fails-reaching-outbound-dependencies).
 
 After setting up your virtual network with user defined routing, you must configure certain allowlisting rules to ensure that your Microsoft Discovery Supercomputer instance continues to function. Configure these rules before you create the Supercomputer resource to ensure successful creation.
 

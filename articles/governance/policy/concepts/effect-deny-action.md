@@ -74,6 +74,43 @@ Example: Deny any delete calls targeting database accounts that have a tag envir
 }
 ```
 
+## AuditAction
+
+The `auditAction` effect is the audit form of `denyAction`. It uses the same `details` properties as `denyAction`, but it doesn't block the request. Use it to see which requests a `denyAction` policy would block before you turn on enforcement.
+
+A policy definition can let the assignment choose between the two effects with a parameter. For example, the built-in definition [Users must authenticate with multi-factor authentication to delete resources](https://github.com/Azure/azure-policy/blob/master/built-in-policies/policyDefinitions/General/MFA_DenyAction.json) allows `AuditAction`, `DenyAction`, and `Disabled`, and defaults to `AuditAction`.
+
+When a request matches an `auditAction` policy, the request succeeds and Azure Policy adds a `Microsoft.Authorization/policies/audit/action` operation to the activity log. Because the effect evaluates requests and not resources, the compliance view for the assignment shows no resources. To find the events, query the activity log. For an example, see [Apply MFA self-enforcement through Azure Policy](../tutorials/mfa-enforcement.md#audit-mode).
+
+### AuditAction example
+
+Example: Log any delete call that targets a database account with a tag environment that equals prod, without blocking it.
+
+```json
+{
+  "if": {
+    "allOf": [
+      {
+        "field": "type",
+        "equals": "Microsoft.DocumentDb/accounts"
+      },
+      {
+        "field": "tags.environment",
+        "equals": "prod"
+      }
+    ]
+  },
+  "then": {
+    "effect": "auditAction",
+    "details": {
+      "actionNames": [
+        "delete"
+      ]
+    }
+  }
+}
+```
+
 ## Next steps
 
 - Review examples at [Azure Policy samples](/azure/governance/policy/samples/index).

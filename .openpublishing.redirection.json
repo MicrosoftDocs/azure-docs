@@ -1,6 +1,11 @@
 {
   "redirections": [
     {
+      "source_path_from_root": "/articles/vpn-gateway/modern-authentication-methods-for-azure-vpn-client-macos.md",
+      "redirect_url": "/azure/vpn-gateway/modern-authentication-methods-for-azure-vpn-client",
+      "redirect_document_id": true
+    },
+    {
       "source_path": "articles/communication-services/quickstarts/identity/microsoft-entra-id-authentication-integration.md",
       "redirect_url": "/azure/communication-services/quickstarts/identity/access-tokens",
       "redirect_document_id": false
@@ -8417,6 +8422,21 @@
     {
       "source_path": "articles/logic-apps/estimate-storage-costs.md",
       "redirect_url": "/azure/logic-apps/plan-manage-costs",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/storage-performance-checklist.md",
+      "redirect_url": "/azure/storage/blobs/storage-designing-for-best-practices-blob",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/storage-performance-blob-partitions.md",
+      "redirect_url": "/azure/storage/blobs/storage-designing-for-best-practices-blob",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/scalability-targets.md",
+      "redirect_url": "/azure/storage/common/scalability-targets-standard-account",
       "redirect_document_id": false
     }
   ]

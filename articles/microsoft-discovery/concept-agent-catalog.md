@@ -5,7 +5,7 @@ author: yousefi-msft
 ms.author: yousefi
 ms.service: azure
 ms.topic: concept-article
-ms.date: 10/10/2026
+ms.date: 12/04/2026
 ms.custom: template-concept
 
 #CustomerIntent: As a researcher, I want to compare available research agents by category and capability so that I can identify agents for my investigation.
@@ -157,7 +157,7 @@ These agents support literature reviews, evidence synthesis, clinical-trial data
 | --- | --- | --- |
 | [Bookshelf Researcher](https://github.com/microsoft/discovery/tree/main/agents/bookshelf-researcher) | Synthesizes research evidence from attached knowledge sources. | `knowledge-base`, `literature-review`, `research` |
 | [Clinical Trials](https://github.com/microsoft/discovery/tree/main/agents/clinical-trials) | Finds clinical studies and trial information. | `clinical-trials`, `database` |
-| [Nexus Researcher](https://github.com/microsoft/discovery/tree/main/agents/wiley-nexus) | Synthesizes scientific publications to answer research questions. | `evidence-synthesis`, `full-text-analysis`, `literature-review`, `research`, `scholarly-publishing` |
+| [Wiley Research Agent](https://github.com/microsoft/discovery/tree/main/agents/wiley-research-agent) | Synthesizes scientific publications to answer research questions. | `evidence-synthesis`, `full-text-analysis`, `literature-review`, `research`, `scholarly-publishing` |
 | [Online Researcher](https://github.com/microsoft/discovery/tree/main/agents/online-researcher) | Reviews literature across scientific and engineering fields. | `literature-review`, `research` |
 | [Patent Prior Art](https://github.com/microsoft/discovery/tree/main/agents/patent-prior-art) | Compares patent claims with prior art. | `legal-tech`, `patent-analysis`, `prior-art` |
 | [PubMed](https://github.com/microsoft/discovery/tree/main/agents/pubmed) | Finds biomedical literature and research evidence. | `biomedical`, `literature-search` |
