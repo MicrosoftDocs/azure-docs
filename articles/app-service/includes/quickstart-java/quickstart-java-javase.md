@@ -3,7 +3,7 @@ author: btardif
 ms.service: azure-app-service
 ms.devlang: java
 ms.topic: include
-ms.date: 06/10/2025
+ms.date: 12/13/2026
 ms.author: byvinyal
 ---
 
@@ -19,20 +19,17 @@ If Maven isn't your preferred development tool, check out similar articles for J
 
 - [!INCLUDE [quickstarts-free-trial-note](~/reusable-content/ce-skilling/azure/includes/quickstarts-free-trial-note.md)]
 
-- Run the commands in this quickstart by using Azure Cloud Shell, an interactive shell that you can use through your browser to work with Azure services. To use Cloud Shell:
-
-  1. Select the following **Launch Cloud Shell** button or go to https://shell.azure.com to open Cloud Shell in your browser.
-
-     :::image type="icon" source="~/reusable-content/ce-skilling/azure/media/cloud-shell/launch-cloud-shell-button.png" alt-text="Button to launch the Azure Cloud Shell." border="false" link="https://shell.azure.com":::
-
-  1. Sign in to Azure if necessary, and make sure you're in the **Bash** environment of Cloud Shell.
-  1. Select **Copy** in a code block, paste the code into Cloud Shell, and run it.
-
-  If you use the Azure CLI locally instead, run `az upgrade` to update to the latest version.
+- [Java Development Kit (JDK) 21](/java/openjdk/download#openjdk-21), such as the Microsoft Build of OpenJDK.
+- [Apache Maven](https://maven.apache.org/download.cgi) 3.9 or later.
+- [Git](https://git-scm.com/downloads).
+- The [Azure CLI](/cli/azure/install-azure-cli). Sign in to Azure by running `az login`.
 
 ## Get the sample app
 
 Choose the appropriate tab and follow instructions to get the sample Spring Boot, Quarkus, or Embedded Tomcat web app.
+
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
 
 ### [Spring Boot](#tab/springboot)
 
@@ -73,12 +70,12 @@ Then change your working directory to the project folder by running `cd my-webap
 
 ## Configure the Maven plugin
 
-The App Service deployment process uses your Azure credentials from Cloud Shell automatically. The Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
+The App Service deployment process uses your Azure CLI sign-in automatically. If you aren't signed in to the Azure CLI, the Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
 
-To list the regions that support the Linux P1v2 App Service plan that this quickstart uses, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations). If you choose a different pricing tier, replace `P1V2` with that SKU.
+To list the regions that support the Linux P1v3 App Service plan that this quickstart uses, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations). If you choose a different pricing tier, replace `P1V3` with that SKU.
 
 ```azurecli
-az appservice list-locations --sku P1V2 --linux-workers-enabled --output table
+az appservice list-locations --sku P1V3 --linux-workers-enabled --output table
 ```
 
 A supported region doesn't guarantee a successful deployment. Subscription quota, Azure Policy, or regional capacity can still block it.
@@ -92,7 +89,7 @@ mvn com.microsoft.azure:azure-webapp-maven-plugin:2.14.1:config
 1. For **Create new run configuration**, type **Y** and then press **Enter**.
 1. For **Define value for OS**, type **2** for Linux, and then press **Enter**.
 1. For **Define value for javaVersion**, type **1** for Java 21, and then press **Enter**.
-1. For **Define value for pricingTier**, type **3** for P1v2, and then press **Enter**.
+1. For **Define value for pricingTier**, type the number for **P1v3**, and then press **Enter**.
 1. For **Confirm**, type **Y** and then press **Enter**.
 
 The output should look similar to the following code:
@@ -102,7 +99,7 @@ Please confirm webapp properties
 AppName : <generated-app-name>
 ResourceGroup : <generated-app-name>-rg
 Region : centralus
-PricingTier : P1v2
+PricingTier : P1v3
 OS : Linux
 Java Version: Java 21
 Web server stack: Java SE
@@ -261,7 +258,7 @@ Congratulations! You deployed a Java app to App Service.
 
 ## Clean up resources
 
-You created the resources for this tutorial in an Azure resource group. If you no longer need them, you can delete the resource group and all its resources by running the following Azure CLI command in Cloud Shell.
+You created the resources for this tutorial in an Azure resource group. If you no longer need them, delete the resource group and all its resources by running the following Azure CLI command.
 
 ```azurecli
 az group delete --name <resource group name>  --yes

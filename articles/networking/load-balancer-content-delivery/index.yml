@@ -92,7 +92,7 @@ conceptualContent:
               url: /azure/frontdoor/front-door-overview
             - text: 'Configure HTTPS on an Azure Front Door custom domain by using the Azure portal'
               itemType: learn
-              url: /azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
+              url: /azure/frontdoor/domain#configure-https-for-a-custom-domain
             - text: 'Comparison between Azure Front Door and Azure CDN services'
               itemType: learn
               url: /azure/frontdoor/front-door-cdn-comparison

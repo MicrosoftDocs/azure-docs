@@ -140,13 +140,16 @@ docker --version
 
 1. In the **REGISTRIES** explorer, expand the image, right-click the tag, and then select **Deploy Image to Azure App Service**.
 
-1. Follow the prompts to select a subscription, a globally unique app name, a resource group, and an App Service plan. Select **B1 Basic** for the pricing tier, and a region near you.
+1. Follow the prompts to select a subscription, a globally unique app name, a resource group, and an App Service plan. Select **Premium v3 P0v3** for the pricing tier, and a region near you.
+
+   > [!NOTE]
+   > To use the Free tier instead, select **Free (F1)** for the pricing tier.
 
 After deployment, your app is available at `http://<app-name>.azurewebsites.net`.
 
 A resource group is a named collection of all your application's resources in Azure. For example, a resource group can contain a reference to a website, a database, and an Azure function.
 
-An App Service plan defines the physical resources to use to host your website. This quickstart uses the Basic hosting plan on Linux infrastructure, which means the site is hosted on a Linux machine alongside other websites. If you start with the Basic plan, you can use the Azure portal to scale up so that a machine runs only your site. For pricing, see [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux).
+An App Service plan defines the physical resources to use to host your website. This quickstart uses a paid **P0v3 (Premium v3)** plan on Linux infrastructure with dedicated compute resources for the apps in the plan. For pricing, see [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux).
 
 ## Browse the website
 

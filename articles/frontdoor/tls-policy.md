@@ -79,7 +79,7 @@ Azure Front Door supports the following cipher suites for custom policies. The c
 
 1. Under **Settings**, select **Domains**, and then select **+ Add**.
 
-1. On **Add a domain**, follow the instructions in [Configure a custom domain on Azure Front Door](standard-premium/how-to-add-custom-domain.md) and [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md) to configure the domain.
+1. On **Add a domain**, follow the instructions in [Configure a custom domain on Azure Front Door](standard-premium/how-to-add-custom-domain.md) and [Configure HTTPS on an Azure Front Door custom domain](domain.md#configure-https-for-a-custom-domain) to configure the domain.
 
 1. For **TLS policy**, select a predefined policy from the dropdown list, or select **Custom** to choose cipher suites.
 
@@ -106,5 +106,5 @@ Use the [SSL Server Test](https://www.ssllabs.com/ssltest/) or the `sslscan` too
 
 - [End-to-end TLS with Azure Front Door](end-to-end-tls.md)
 - [Mutual TLS (mTLS) authentication in Azure Front Door](mutual-tls.md)
-- [Configure HTTPS for your custom domain on Azure Front Door](standard-premium/how-to-configure-https-custom-domain.md)
+- [Configure HTTPS for your custom domain on Azure Front Door](domain.md#configure-https-for-a-custom-domain)
 - [Add a custom domain on Azure Front Door](standard-premium/how-to-add-custom-domain.md)
