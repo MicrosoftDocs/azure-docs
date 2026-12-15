@@ -75,7 +75,7 @@ Assign the following permissions to the VMware account used to access the vCente
 **Privilege Name in the vSphere Client** | **The purpose for the privilege** | **Required On** | **Privilege Name in the API**
 --- | --- | --- | ---
 **Browse datastore** | Allow browsing of VM log files to troubleshoot snapshot creation and deletion. | Data stores | Datastore.Browse
-**Low level file operations** | Allow read/write/delete/rename operations in the datastore browser to troubleshoot snapshot creation and deletion. | Data stores | Datastore.FileManagement
+    **Low level file operations** | Allow read, write, delete, and rename operations in the datastore browser to troubleshoot snapshot creation and deletion. | Data stores | Datastore.FileManagement
 **Change Configuration** - Toggle disk change tracking | Allow enable or disable change tracking of VM disks to pull changed blocks of data between snapshots. | Virtual machines | VirtualMachine.Config.ChangeTracking
 **Change Configuration** - Acquire disk lease | Allow disk lease operations for a VM to read the disk. | Virtual machines | VirtualMachine.Config.DiskLease
 **Change Configuration** - Add existing disk | Allow temporary attachment of source VM snapshot disks to the appliance VM for HotAdd migration. | Appliance VM | VirtualMachine.Config.AddExistingDisk
