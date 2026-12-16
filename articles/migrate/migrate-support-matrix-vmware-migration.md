@@ -93,6 +93,9 @@ Assign the following permissions to the VMware account used to access the vCente
 
 If you are migrating VMs from Azure VMware Solution, you can use the [CloudAdmin account](/azure/azure-vmware/architecture-identity#vcenter-server-access-and-identity) which has the requisite permissions required for querying VMware vCenter.
 
+> [!NOTE]
+> All [agentless migration prerequisites](#vmware-vsphere-requirements-agentless) also apply to the scale-out appliance when using the HotAdd approach to execute migrations.
+
 #### Datastore access
 
 The ESXi host running the appliance VM must have access to every datastore containing the source VMs' disks.
