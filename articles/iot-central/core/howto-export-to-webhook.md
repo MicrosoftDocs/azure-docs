@@ -43,6 +43,9 @@ You can export data to a publicly available HTTP Webhook endpoint. You can creat
 
 1. Copy the URL of your RequestBin  You use this URL when you test your data export.
 
+> [!TIP]
+> You can also create a free test webhook endpoint with [Hookdeck Inspect](https://inspect.hookdeck.com/), with no sign-up required.
+
 To create the Azure Data Explorer destination in IoT Central on the **Data export** page:
 
 1. Select **+ New destination**.
