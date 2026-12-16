@@ -9,6 +9,9 @@
   - name: AI-enabled functions
     displayName: OpenAI, AI, MCP server, agent, agentic, Foundry
     href: functions-create-ai-enabled-apps.md
+  - name: Hosted skills
+    displayName: AI, agent, agentic, hosted skills, event-driven AI
+    href: functions-hosted-skills.md
   - name: Get started
     href: functions-get-started.md
   - name: Durable Functions
@@ -181,6 +184,9 @@
       - name: Samples
         displayName: python
         href: /samples/browse/?products=azure-functions&languages=python
+      - name: Hosted Skill bindings
+        displayName: python, AI, agent, hosted skills, HostedSkill
+        href: functions-hosted-skills-bindings.md
       - name: Python worker extensions
         href: develop-python-worker-extensions.md
       - name: Troubleshooting
@@ -1036,6 +1042,9 @@
       - name: Output
         displayName: Azure Event Hubs
         href: functions-bindings-event-hubs-output.md
+    - name: Hosted Skill (Python)
+      displayName: AI, agent, hosted skills, binding, Python, HostedSkill
+      href: functions-hosted-skills-bindings.md
     - name: HTTP and webhooks
       items:
       - name: Overview
