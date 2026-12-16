@@ -1,7 +1,7 @@
 ---
 title: Azure Artifact Validation Service prerequisites
 description: Prepare an Azure subscription, identity, region, image, quota, and tools before running Azure Artifact Validation Service.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: how-to
 ms.custom: references_regions
@@ -132,7 +132,7 @@ Users, service principals, and managed identities use the same Microsoft Entra a
 
 The Azure Artifact Validation Service API exposes control-plane operations only. The caller's Azure Resource Manager permissions don't grant the service application access to the VHD. Assign the two service-application storage roles in the preceding table to the service application's service principal in the storage tenant, not to the caller or an application/client ID.
 
-Obtain the verified service application (client) ID from the Azure Artifact Validation Service team before configuring access. If you don't have a direct service-team contact, open an Azure Support request for your target subscription. Stop until that ID is supplied and verified; don't guess it or resolve the application by display name alone.
+The service application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Verify this application ID before granting access; don't resolve the application by display name alone. This is a public application identifier, not a credential.
 
 Follow [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd) to identify the tenant-local service principal object ID and have an authorized administrator review and apply the container/account grants. Storage grants require separate, authorized administration. Don't make the blobs publicly readable or generate a customer SAS for the plan.
 
@@ -272,7 +272,8 @@ Next, `GET` the immutable version you want to use and verify its `inputs` and ve
 > * The subscription is in the Azure public cloud and the resource group uses a supported region.
 > * `Microsoft.PlatformValidation` is registered and any required preview enrollment is confirmed.
 > * Each identity has the roles in [Confirm permissions](#7-confirm-permissions) for its tasks.
-> * The service application ID was obtained and verified through the service team or Azure Support, and the tenant-local service-principal object ID was resolved from it.
+> * The service application's ID matches the published application ID in [Confirm permissions](#7-confirm-permissions), and its tenant-local service-principal object ID was resolved for role assignments.
+> * The VHD storage account and validation subscription belong to the same Microsoft Entra tenant.
 > * Required providers report `Registered`.
 > * `Microsoft.PlatformValidation@2026-08-01-preview` is visible.
 > * The target catalog test and version are visible, and you understand the version's inputs.

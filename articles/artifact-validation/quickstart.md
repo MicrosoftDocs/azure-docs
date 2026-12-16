@@ -2,7 +2,7 @@
 title: "Quickstart: Validate a Linux VHD"
 titleSuffix: Azure Artifact Validation Service
 description: Discover a public validation test, submit a Linux VHD plan, and follow the connected Azure Artifact Validation Service request and response flow.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: quickstart
 ms.custom: references_regions
@@ -46,7 +46,7 @@ This quickstart uses South Central US. Preview isn't available in sovereign clou
 
 ### Grant access to the VHD
 
-Obtain the verified Azure Artifact Validation Service application (client) ID from the service team, or Azure Support if you don't have a direct team contact. Stop until it is supplied and verified; don't guess it or select an application solely by display name. An authorized administrator must grant that application's tenant-local service principal these roles:
+The Azure Artifact Validation Service application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Verify this application ID before granting access; don't select an application solely by display name. The VHD storage account must belong to the **same Microsoft Entra tenant as the validation subscription**. An authorized administrator must grant the application's service principal in that tenant these roles:
 
 | Role | Scope |
 | ---- | ----- |
