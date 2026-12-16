@@ -1,11 +1,11 @@
 ---
 title: Azure Load Balancer health probes
 description: Azure Load Balancer health probes and configuration for detecting application failures, managing load, and planned downtime. Includes probe properties and SKU comparison.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 09/04/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a network engineer, I want to understand how to configure health probes for Azure Load Balancer so that I can detect application failures, manage load, and plan for downtime.
 ---
 

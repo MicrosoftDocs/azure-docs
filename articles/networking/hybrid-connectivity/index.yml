@@ -9,8 +9,8 @@ metadata:
   description: Azure hybrid connectivity services provide connectivity to your resources in Azure and help secure your network. 
   ms.service: azure-virtual-network
   ms.topic: hub-page
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   manager: kumudD
   ms.date: 05/30/2025
   ms.custom: portfolio-consolidation-2025

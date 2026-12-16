@@ -3,8 +3,8 @@ title: "Troubleshoot Azure Digital Twins Explorer: Authentication error"
 titleSuffix: Azure Digital Twins
 description: Learn how to diagnose and resolve authentication errors in Azure Digital Twins Explorer.
 ms.service: azure-digital-twins
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: troubleshooting
 ms.date: 06/17/2025
 ---

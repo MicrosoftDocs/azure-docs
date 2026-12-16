@@ -1,8 +1,8 @@
 ---
 title: Prompt Threat Protection concepts in Azure Firewall (preview)
 description: Understand how Azure Firewall Prompt Threat Protection uses Prompt Shields to inspect selected AI traffic and apply alerting or blocking.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 11/04/2026

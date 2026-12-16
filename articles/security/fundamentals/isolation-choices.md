@@ -2,12 +2,12 @@
 title: Isolation in the Azure public cloud
 description: Learn how Azure provides isolation against both malicious and non-malicious users and offers several isolation choices to architects.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

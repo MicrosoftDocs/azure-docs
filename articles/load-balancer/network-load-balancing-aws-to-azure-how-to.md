@@ -14,7 +14,7 @@ ms.collection:
   - networking
   - migration
   - aws-to-azure
-ms.author: mbender
+ms.author: diberry
 ---
 
 # Migrate from AWS Network Load Balancer to Azure Load Balancer

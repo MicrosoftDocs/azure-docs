@@ -1,6 +1,6 @@
 ---
-ms.author: duau
-author: duongau
+ms.author: diberry
+author: diberry
 ms.date: 01/17/2025
 ms.service: azure-vpn-gateway
 ms.topic: include

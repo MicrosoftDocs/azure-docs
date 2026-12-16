@@ -2,7 +2,7 @@
 title: Configure Azure DDoS Protection Plan using Azure Firewall Manager
 description: Learn how to use Azure Firewall Manager to configure Azure DDoS Protection Plan 
 author: duau
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall-manager
 ms.topic: how-to
 ms.date: 11/19/2024

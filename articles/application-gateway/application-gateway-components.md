@@ -2,11 +2,11 @@
 title: Application gateway components
 description: This article provides information about the various components in an application gateway
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 09/04/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to understand the components of an application gateway, so that I can effectively design and implement a solution to manage incoming application traffic and distribute it across backend resources.
 ---
 

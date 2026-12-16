@@ -2,12 +2,12 @@
 title: Best practices for secure PaaS deployments
 description: Learn best practices for designing, building, and managing secure cloud applications on Azure and understand the security advantages of PaaS versus other cloud service models.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

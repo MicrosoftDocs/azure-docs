@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file that lists prerequisites for Azure Digital Twins tutorials
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 2/14/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 ## Prerequisites

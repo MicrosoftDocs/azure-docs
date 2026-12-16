@@ -2,11 +2,11 @@
 title: Backend MTLS with Application Gateway for Containers - Gateway API
 description: Learn how to configure Application Gateway for Containers with support for backend MTLS authentication.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to configure backend mutual TLS authentication for an application using Application Gateway for Containers, so that I can enhance the security of communications between clients and backend services."
 ---
 

@@ -2,11 +2,11 @@
 title: HTTP to HTTPS redirection in portal - Azure Application Gateway
 description: Learn how to create an application gateway with redirected traffic from HTTP to HTTPS using the Azure portal.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 10/05/2023
-ms.author: mbender 
+ms.author: diberry 
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

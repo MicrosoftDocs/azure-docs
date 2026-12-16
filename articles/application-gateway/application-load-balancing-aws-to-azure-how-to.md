@@ -13,8 +13,8 @@ ms.collection:
   - networking
   - migration
   - aws-to-azure
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ---
 
 # Migrate from Amazon Web Services (AWS) Application Load Balancer to Azure Application Gateway

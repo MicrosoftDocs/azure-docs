@@ -3,11 +3,11 @@ title: Attach a cross-subscription frontend to an Azure Load Balancer
 titleSuffix: Azure Load Balancer
 description: Learn how to create a load balancer in one Azure subscription and attach a frontend IP address from another subscription in Azure Load Balancer.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-azurepowershell
 # Customer intent: As an Azure user managing multiple subscriptions, I want to attach a frontend IP address from one subscription to a load balancer in another subscription, so that I can efficiently route traffic between different environments while maintaining centralized control.
 ---

@@ -2,14 +2,14 @@
 title: Azure data security and encryption best practices
 description: Learn best practices for Azure data security and encryption, including data at rest, data in transit, key management, and data classification.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 17ba67ad-e5cd-4a8f-b435-5218df753ca4
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 12/07/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

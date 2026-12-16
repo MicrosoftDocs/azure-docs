@@ -5,7 +5,7 @@ author: yosharm
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ms.date: 08/29/2024
 ai-usage: ai-assisted
 ---

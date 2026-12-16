@@ -1,8 +1,8 @@
 ---
 title: Change Azure IoT Central application settings
 description: Learn how to manage your Azure IoT Central application by changing application name, URL, upload image, and delete an application
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

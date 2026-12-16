@@ -2,14 +2,14 @@
 title: Best practices for protecting secrets
 description: Learn best practices for discovering, storing, accessing, rotating, monitoring, and protecting secrets in Azure workloads.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 1cbbf8dc-ea94-4a7e-8fa0-c2cb198956c5
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: best-practice
 ms.date: 07/08/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

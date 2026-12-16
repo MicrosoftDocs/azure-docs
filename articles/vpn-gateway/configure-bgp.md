@@ -2,11 +2,11 @@
 title: Configure BGP for Azure VPN Gateway
 titleSuffix: Azure VPN Gateway
 description: Learn how to configure BGP for Azure VPN Gateway by using the Azure portal, Azure PowerShell, or Azure CLI.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 zone_pivot_groups: vpn-bgp-deployment-method
 
 # Customer intent: As a network administrator, I want to configure BGP for my VPN gateway, so that I can enable dynamic routing and enhance connectivity between my on-premises networks and Azure resources.

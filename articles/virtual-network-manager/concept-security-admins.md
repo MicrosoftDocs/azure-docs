@@ -2,8 +2,8 @@
 title: "Security admin rules in Azure Virtual Network Manager"
 description: Learn about what security admin rules in Azure Virtual Network Manager, how they work, and how traffic rules are evaluated. This includes non-application of security admin rules and exceptions.
 #customer intent: As a network admin, I want to understand how security admin rules work in Azure Virtual Network Manager so that I can enforce global network security policies effectively.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article

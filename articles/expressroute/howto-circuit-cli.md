@@ -2,11 +2,11 @@
 title: 'Quickstart: Create and modify an ExpressRoute circuit: Azure CLI'
 description: This quickstart shows how to create, provision, verify, update, delete, and deprovision an ExpressRoute circuit using Azure CLI.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: quickstart
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: devx-track-azurecli, mode-api
 # Customer intent: As a network engineer, I want to create and manage an ExpressRoute circuit using the command line interface, so that I can efficiently provision, update, and monitor my organization's dedicated connection to Azure.
 ---

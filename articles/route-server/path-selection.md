@@ -1,8 +1,8 @@
 ---
 title: Path selection with Azure Route Server
 description: Learn how Azure Route Server enables path selection and routing preference configuration for network virtual appliances to optimize performance or cost for hybrid connectivity.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 08/27/2026

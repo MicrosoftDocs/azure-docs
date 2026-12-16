@@ -2,8 +2,8 @@
 title: Perimeter link feature in Network Security Perimeter (Preview)
 titleSuffix: Azure Private Link
 description: Learn how perimeter links (cross-perimeter connections) enable secure communication between resources in different network security perimeters.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.topic: concept-article
 ms.date: 07/08/2026

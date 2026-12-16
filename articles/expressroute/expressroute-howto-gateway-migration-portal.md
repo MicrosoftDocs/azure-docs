@@ -3,11 +3,11 @@ title: Migrate to an availability zone-enabled ExpressRoute virtual network gate
 titleSuffix: Azure ExpressRoute
 description: This article explains how to seamlessly migrate from Standard/HighPerf/UltraPerf SKUs to ErGw1/2/3AZ SKUs in Azure portal.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 04/22/2025
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - ignite-2023
   - devx-track-azurepowershell

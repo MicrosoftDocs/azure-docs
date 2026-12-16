@@ -1,11 +1,11 @@
 ---
 title: 'Tutorial: Create an ExpressRoute association to Azure Virtual WAN'
 description: In this tutorial, learn how to use Azure Virtual WAN to create ExpressRoute connections to Azure and on-premises environments.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: tutorial
 ms.date: 12/12/2024
-ms.author: duau
+ms.author: diberry
 # Customer intent: As someone with a networking background, I want to connect my corporate on-premises network(s) to my VNets using Virtual WAN and ExpressRoute.
 ---
 # Tutorial: Create an ExpressRoute association to Virtual WAN - Azure portal

@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure ExpressRoute deployment
 description: Learn how to secure Azure ExpressRoute with best practices for network connectivity, access control, data protection, monitoring, governance, and recovery.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 ms.topic: best-practice
 ms.custom: horz-security

@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure App Configuration deployment
 description: Learn how to secure Azure App Configuration, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-app-configuration
 ms.topic: best-practice
 ms.custom: horz-security

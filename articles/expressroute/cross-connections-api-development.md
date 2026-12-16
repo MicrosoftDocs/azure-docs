@@ -2,12 +2,12 @@
 title: 'Azure ExpressRoute CrossConnections API development and integration'
 description: This article provides a detailed overview for ExpressRoute partners about the expressRouteCrossConnections resource type.
 services: expressroute
-author: duongau
+author: diberry
 
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 09/30/2026
-ms.author: duau
+ms.author: diberry
 
 # Customer intent: "As an ExpressRoute partner, I want to utilize the expressRouteCrossConnections API for managing layer-2 and layer-3 configurations, so that I can efficiently handle customer ExpressRoute circuits and enhance connectivity management."
 ---

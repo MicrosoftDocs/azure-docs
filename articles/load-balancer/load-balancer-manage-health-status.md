@@ -2,11 +2,11 @@
 title: Manage Azure Load Balancer health status
 titleSuffix: Azure Load Balancer
 description: Learn how to manage Azure Load Balancer health status to get detailed health information about the backend instances in your Azure Load Balancer backend pool.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 10/30/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - references_regions
   - sfi-image-nochange

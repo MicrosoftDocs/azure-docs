@@ -1,8 +1,8 @@
 ---
 title: About dual-homed networks with Azure Route Server
 description: Learn how to use Azure Route Server in a dual-homed network architecture where you can connect a spoke virtual network to more than one hub virtual network.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 08/27/2026

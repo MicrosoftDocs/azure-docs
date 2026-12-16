@@ -2,11 +2,11 @@
 title: Add health probes to your AKS pods
 description: This article provides information on how to add readiness or liveness health probes to AKS pods by using Application Gateway. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 02/28/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to add readiness and liveness health probes to my AKS pods, so that I can ensure they are properly monitored for availability and performance within my application deployment.
 ---
 

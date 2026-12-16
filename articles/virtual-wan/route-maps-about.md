@@ -2,11 +2,11 @@
 title: 'About Route-maps'
 titleSuffix: Azure Virtual WAN
 description: Learn about Virtual WAN Route-maps.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 03/04/2024
-ms.author: duau
+ms.author: diberry
 ms.custom: references_regions
 
 ---

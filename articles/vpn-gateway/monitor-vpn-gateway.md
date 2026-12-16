@@ -3,8 +3,8 @@ title: Monitor Azure VPN Gateway
 description: Start here to learn how to monitor Azure VPN Gateway by using Azure Monitor metrics and resource logs.
 ms.date: 03/31/2025
 ms.topic: concept-article
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-vpn-gateway
 ms.custom:
   - horz-monitor

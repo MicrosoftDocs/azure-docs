@@ -3,7 +3,7 @@ title: Client-side encryption for queues
 titleSuffix: Azure Storage
 description: The Queue Storage client library supports client-side encryption and integration with Azure Key Vault for users requiring encryption on the client.
 services: storage
-author: pauljewellmsft
+author: diberry
 
 ms.service: azure-queue-storage
 ms.topic: article

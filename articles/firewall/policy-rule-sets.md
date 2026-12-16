@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall policy rule sets
 description: Azure Firewall policy has a hierarchy of rule collection groups, rule collections, and rules.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

@@ -2,11 +2,11 @@
 title: Rewrite HTTP request and response headers in portal - Azure Application Gateway
 description: Use the Azure portal to configure an application gateway to rewrite the HTTP headers in the requests and responses that pass through the gateway.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 11/13/2019
-ms.author: mbender
+ms.author: diberry
 ms.custom: mvc
 # Customer intent: As an application administrator, I want to configure HTTP header rewrites in an application gateway, so that I can customize request and response headers to meet my application's needs.
 ---

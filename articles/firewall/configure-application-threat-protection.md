@@ -1,8 +1,8 @@
 ---
 title: Configure Advanced Application Threat Protection in Azure Firewall (preview)
 description: Configure Advanced Application Threat Protection in Azure Firewall to evaluate eligible application requests before enabling denial.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 11/04/2026

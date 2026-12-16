@@ -2,12 +2,12 @@
 title: 'Configure BGP peering to an NVA: PowerShell'
 titleSuffix: Azure Virtual WAN
 description: Learn how to create a BGP peering with Virtual WAN hub router using Azure PowerShell.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 # Configure BGP peering to an NVA - PowerShell
 

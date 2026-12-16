@@ -2,10 +2,10 @@
 title: 'Delete a virtual network gateway: portal'
 titleSuffix: Azure VPN Gateway
 description: Learn how to delete a virtual network gateway using the Azure portal.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.date: 08/07/2024
-ms.author: duau
+ms.author: diberry
 ms.topic: how-to
 # Customer intent: "As a network administrator, I want to delete a virtual network gateway, so that I can remove unused resources and potentially reconfigure my network setup."
 ---

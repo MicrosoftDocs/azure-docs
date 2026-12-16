@@ -3,11 +3,11 @@ title: How to choose the right Azure key management solution
 titleSuffix: How to choose between Azure Key Vault, Azure Key Vault Managed HSM, Azure Cloud HSM, Azure Payment HSM, and Azure Payment HSM v2
 description: Choose the right Azure key management solution. Compare Azure Key Vault, Managed HSM, Cloud HSM, Payment HSM, and Payment HSM v2 by use case, compliance, and cost.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.topic: article
 ms.date: 12/07/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

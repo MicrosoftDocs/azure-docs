@@ -2,11 +2,11 @@
  title: Include file
  description: Include file
  services: vpn-gateway
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 10/18/2023
- ms.author: duau
+ ms.author: diberry
  ms.custom: Include file
 ---
 If you're having trouble connecting to a virtual machine over your VPN connection, check the following items:

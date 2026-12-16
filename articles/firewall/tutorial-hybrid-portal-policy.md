@@ -5,7 +5,7 @@ author: duau
 ms.service: azure-firewall
 ms.topic: tutorial
 ms.date: 03/23/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network administrator, I want to deploy and configure Azure Firewall in a hybrid network environment, so that I can secure and control network access between on-premises resources and Azure virtual networks effectively."
 ---

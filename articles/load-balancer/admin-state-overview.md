@@ -3,11 +3,11 @@ title: Administrative State (Admin State) in Azure Load Balancer
 titleSuffix: Azure Load Balancer
 description: Overview of Administrative State (Admin State) in Azure Load Balancer.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 01/07/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: references_regions
 # Customer intent: As a cloud administrator, I want to configure the administrative state of backend instances in a load balancer, so that I can control traffic availability during maintenance, patching, or testing without impacting existing connections.
 ---

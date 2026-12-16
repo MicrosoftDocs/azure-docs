@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file for steps overview in Azure Digital Twins setup
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 4/21/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 Full setup for a new Azure Digital Twins instance consists of two parts:

@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Traffic Manager deployment
 description: Learn how to secure Azure Traffic Manager by protecting routing configuration, endpoint monitoring, access, telemetry, and failover.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-traffic-manager
 ms.topic: best-practice
 ms.custom: horz-security

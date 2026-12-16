@@ -3,12 +3,12 @@ title: 'About Virtual WAN pricing'
 titleSuffix: Azure Virtual WAN
 description: This article answers common Virtual WAN pricing questions.
 services: virtual-wan
-author: duongau
+author: diberry
 
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 03/26/2025
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - references_pricing
   - sfi-image-nochange

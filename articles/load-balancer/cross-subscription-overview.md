@@ -3,11 +3,11 @@ title: Cross-subscription Load balancer
 titleSuffix: Azure Load Balancer
 description: Learn about cross-subscription load balancing with Azure Load Balancer, and the scenarios it supports.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: overview
 ms.date: 01/29/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - sfi-image-nochange
 # Customer intent: As a network architect, I want to implement cross-subscription load balancing, so that I can manage frontend IP and backend pool resources efficiently across multiple subscriptions in my organization.

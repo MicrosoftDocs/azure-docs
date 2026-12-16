@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 ms.service: azure-digital-twins
 description: include for the embeddable viewer component in 3D Scenes Studio
 ms.topic: include
 ms.date: 03/06/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 Here's an example of what the embedded viewer might look like in an independent application:

@@ -2,10 +2,10 @@
 title: Run PowerShell commands with Microsoft Entra credentials to access queue data
 titleSuffix: Azure Storage
 description: PowerShell supports signing in with Microsoft Entra credentials to run commands on Azure Queue Storage data. An access token is provided for the session and used to authorize calling operations. Permissions depend on the Azure role assigned to the Microsoft Entra security principal.
-author: akashdubey-ms
+author: diberry
 services: storage
 
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: ozgun
 ms.date: 02/10/2021
 ms.topic: how-to

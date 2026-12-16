@@ -2,11 +2,11 @@
 title: Rewrite HTTP headers in Azure Application Gateway
 description: This article provides information on how to rewrite HTTP headers in Azure Application Gateway by using Azure PowerShell
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 08/03/2026
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 # Customer intent: "As a cloud administrator, I want to configure HTTP header rewrites using Azure PowerShell, so that I can efficiently modify headers in requests and responses for my Application Gateway."
 ---

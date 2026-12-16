@@ -2,11 +2,11 @@
 title: URL Redirect for Azure Application Gateway for Containers - Gateway API
 description: Learn how to redirect URLs in Gateway API for Application Gateway for Containers, including 301, 302, 307, and 308 redirects.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/23/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud administrator, I want to configure URL redirection in an application gateway for containers, so that I can manage traffic effectively between HTTP and HTTPS protocols and ensure users are directed to the appropriate resources based on their requests."
 ---
 

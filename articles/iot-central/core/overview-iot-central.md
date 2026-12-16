@@ -1,8 +1,8 @@
 ---
 title: What is Azure IoT Central
 description: Azure IoT Central is an application platform that simplifies the creation of IoT solutions, reducing the overhead of IoT management operations, and development.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 05/09/2025
 ms.topic: overview
 ms.service: azure-iot-central

@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 ms.service: azure-digital-twins
 description: include for uploading a file for bulk import to Azure Blob Storage
 ms.topic: include
 ms.date: 03/03/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 Next, the file needs to be uploaded into an append blob in [Azure Blob Storage](../../storage/blobs/storage-blobs-introduction.md). For instructions on how to create an Azure storage container, see [Create a container](../../storage/blobs/storage-quickstart-blobs-portal.md#create-a-container). Then, upload the file using your preferred upload method (some options are the [AzCopy command](../../storage/common/storage-use-azcopy-blobs-upload.md), the [Azure CLI](../../storage/blobs/storage-quickstart-blobs-cli.md#upload-a-blob), or the [Azure portal](https://portal.azure.com)).

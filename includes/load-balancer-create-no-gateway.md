@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: load-balancer
- author: mbender-ms
+ author: diberry
  ms.service: azure-load-balancer
  ms.topic: include
  ms.date: 02/26/2026
- ms.author: mbender
+ ms.author: diberry
  ms.custom:
    - include file
    - sfi-image-nochange

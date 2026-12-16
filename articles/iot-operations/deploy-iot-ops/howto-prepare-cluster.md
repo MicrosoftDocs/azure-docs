@@ -1,8 +1,8 @@
 ---
 title: Prepare a cluster for Azure IoT Operations
 description: Prepare an Azure Arc-enabled Kubernetes cluster before you deploy Azure IoT Operations, with guidance for Ubuntu, Windows, Azure Local, VKS, and OpenShift.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.custom: ignite-2023, devx-track-azurecli

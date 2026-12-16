@@ -3,12 +3,12 @@ title: Upgrade from Basic to Standard with PowerShell
 titleSuffix: Azure Load Balancer
 description: This article shows you how to upgrade a load balancer from basic to standard SKU for Virtual Machine or Virtual Machine Scale Sets backends using a PowerShell module.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 12/06/2024
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - template-how-to
   - engagement-fy23

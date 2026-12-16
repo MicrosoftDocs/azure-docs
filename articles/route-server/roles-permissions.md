@@ -3,7 +3,7 @@ title: Roles and permissions for Azure Route Server
 titleSuffix: Azure Route Server
 description: Learn about the roles and permissions required to create and manage Azure Route Server resources and understand Azure role-based access control RBAC requirements.
 author: siddomala
-ms.author: duau
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 09/17/2025

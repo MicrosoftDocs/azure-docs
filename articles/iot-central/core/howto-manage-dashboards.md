@@ -1,8 +1,8 @@
 ---
 title: Create and manage Azure IoT Central dashboards
 description: Learn how to create and manage application and personal dashboards in Azure IoT Central. Customize dashboards by using tiles.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 04/22/2025
 ms.topic: how-to
 ms.service: azure-iot-central

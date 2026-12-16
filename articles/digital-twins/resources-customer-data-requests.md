@@ -2,8 +2,8 @@
 title: Customer personal data requests in Azure Digital Twins
 titleSuffix: Azure Digital Twins
 description: Learn about identifying, exporting, and deleting personal data from Azure Digital Twins.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 6/17/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

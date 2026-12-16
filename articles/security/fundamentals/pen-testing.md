@@ -2,13 +2,13 @@
 title: Penetration testing
 description: The article provides an overview of the penetration testing process and how to perform a pen test against your app running in Azure infrastructure.
 services: security
-author: msmbaldwin
+author: diberry
 ms.assetid: 695d918c-a9ac-4eba-8692-af4526734ccc
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 05/15/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

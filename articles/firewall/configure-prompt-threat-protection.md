@@ -1,8 +1,8 @@
 ---
 title: Configure Prompt Threat Protection in Azure Firewall (preview)
 description: Configure Prompt Threat Protection in Azure Firewall to detect and block prompt injection attempts in supported AI application traffic.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 11/04/2026

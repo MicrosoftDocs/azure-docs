@@ -3,8 +3,8 @@ title: IoT device development
 description: An overview of Azure IoT device development including an introduction to the device SDKs, modeling, IoT Edge modules, and a survey of the available tools.
 ms.service: azure-iot
 services: iot
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: overview
 ms.date: 01/20/2025
 ms.custom: template-overview

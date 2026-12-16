@@ -2,8 +2,8 @@
 title: Get started with Azure Device Registry for Azure IoT Hub
 titleSuffix: Azure Device Registry
 description: Set up an Azure Device Registry namespace for Azure IoT Hub by using the guided setup in the Azure portal, or by connecting services to a namespace individually.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: how-to
 ms.date: 11/09/2026

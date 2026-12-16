@@ -1,9 +1,9 @@
 ---
  services: vpn-gateway
- author: duongau
+ author: diberry
  ms.topic: include
  ms.date: 07/23/2024
- ms.author: duau
+ ms.author: diberry
 ---
 |  | **Point-to-Site** | **Site-to-Site** |
 | --- | --- | --- |

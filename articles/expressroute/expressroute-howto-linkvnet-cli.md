@@ -1,11 +1,11 @@
 ---
 title: 'Link a VNet to an ExpressRoute circuit - Azure CLI'
 description: This article shows you how to link virtual networks (VNets) to ExpressRoute circuits by using the Resource Manager deployment model and Azure CLI.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: template-tutorial, devx-track-azurecli
 ---
 # Connect a virtual network to an ExpressRoute circuit using Azure CLI

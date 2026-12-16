@@ -2,11 +2,11 @@
 title: Expose an AKS service over HTTP or HTTPS using Application Gateway
 description: This article provides information on how to expose an AKS service over HTTP or HTTPS by using Application Gateway.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 07/23/2023
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to expose my AKS services over HTTP and HTTPS using an Application Gateway, so that I can manage secure access to my applications from external clients.
 ---
 

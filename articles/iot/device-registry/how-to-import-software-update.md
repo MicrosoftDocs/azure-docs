@@ -2,8 +2,8 @@
 title: Import a Software Update
 titleSuffix: Azure Device Registry
 description: Learn how to import a software update and its import manifest into an Azure Device Registry namespace so you can deploy it to your devices.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: how-to
 ms.date: 11/09/2026

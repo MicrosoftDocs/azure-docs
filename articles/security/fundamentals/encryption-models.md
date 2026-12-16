@@ -1,8 +1,8 @@
 ---
 title: Data encryption models in Microsoft Azure
 description: Learn how Azure encryption models protect data at rest, including client encryption and server-side encryption by using platform-managed or customer-managed keys.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.date: 11/09/2026
 ms.service: security
 ms.subservice: security-fundamentals

@@ -4,8 +4,8 @@ description: Learn about load balancing and content delivery in Azure, and the s
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 08/28/2026
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ms.custom: portfolio-consolidation-2025
 ai-usage: ai-assisted
 ---

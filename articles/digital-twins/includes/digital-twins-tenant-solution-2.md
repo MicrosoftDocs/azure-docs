@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file describing a code solution to the cross-tenant limitation with Azure Digital Twins.
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 4/21/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 The following example shows how to set a sample tenant ID value for `InteractiveBrowserTenantId` in the `DefaultAzureCredential` options:

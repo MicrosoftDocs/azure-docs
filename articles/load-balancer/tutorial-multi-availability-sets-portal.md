@@ -2,8 +2,8 @@
 title: 'Tutorial: Create a load balancer with more than one availability set in the backend pool - Azure portal'
 titleSuffix: Azure Load Balancer
 description: Learn to deploy Azure Load Balancer with multiple availability sets and virtual machines in a backend pool using the Azure portal.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 10/24/2023

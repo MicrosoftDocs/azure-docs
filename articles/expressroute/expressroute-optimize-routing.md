@@ -2,11 +2,11 @@
 title: 'Optimize routing for Azure ExpressRoute'
 description: This page provides details on how to optimize routing when you have more than one ExpressRoute circuits that connect between Microsoft and your corp network.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

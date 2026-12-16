@@ -1,8 +1,8 @@
 ---
 title: Customize the Azure IoT Central UI
 description: How to customize the theme, text, and help links for your Azure IoT Central application to apply your branding to the application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

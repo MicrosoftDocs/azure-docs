@@ -3,13 +3,13 @@ title: Azure Virtual Machines security overview
 titleSuffix: Azure security
 description: This article provides an overview of the core Azure security features that you can use with Azure Virtual Machines.
 services: security
-author: msmbaldwin
+author: diberry
 ms.assetid: 467b2c83-0352-4e9d-9788-c77fb400fe54
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: iot-hub
- author: dominicbetts
+ author: diberry
  ms.service: azure-iot-hub
  ms.topic: include
  ms.date: 02/20/2023
- ms.author: dobett
+ ms.author: diberry
  ms.custom: include file
 ---
 

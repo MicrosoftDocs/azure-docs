@@ -2,11 +2,11 @@
 title: DNS resolution in Application Gateway
 description: This article explains how Virtual Network DNS servers impact DNS resolution for Azure Application Gateway.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 06/04/2025
-ms.author: mbender 
+ms.author: diberry 
 ---
 
 # Understanding DNS resolution in Application Gateway

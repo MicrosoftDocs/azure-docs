@@ -5,8 +5,8 @@ ms.topic: quickstart
 ms.date: 10/09/2025
 ms.custom: devx-track-terraform
 ms.service: azure-expressroute
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 content_well_notification: 
   - AI-contribution
 # Customer intent: As a Terraform user, I want to configure an Azure ExpressRoute circuit and its associated resources so that I can establish a dedicated network connection for reliable performance and security.

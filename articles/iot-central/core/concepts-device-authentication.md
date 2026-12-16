@@ -1,8 +1,8 @@
 ---
 title: Device authentication in Azure IoT Central
 description: This article introduces key IoT Central device authentication concepts such as enrollment groups, shared access signatures, and X.509 certificates.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 04/22/2025
 ms.topic: concept-article
 ms.service: azure-iot-central

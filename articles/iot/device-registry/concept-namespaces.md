@@ -2,8 +2,8 @@
 title: What is an Azure Device Registry namespace?
 titleSuffix: Azure Device Registry
 description: Learn what Azure Device Registry namespaces are, what they're used for, and the role they play for both Azure IoT Operations and Azure IoT Hub.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: concept-article
 ms.date: 11/09/2026

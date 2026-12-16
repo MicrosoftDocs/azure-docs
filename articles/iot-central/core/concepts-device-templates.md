@@ -1,8 +1,8 @@
 ---
 title: What are device templates in Azure IoT Central
 description: Device templates let you specify the behavior of the devices connected to your application. They also define a UI for the device in IoT Central.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 07/12/2024
 ms.topic: concept-article
 ms.service: azure-iot-central

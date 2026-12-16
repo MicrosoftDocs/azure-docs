@@ -6,7 +6,7 @@ author: raboilla
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026
-ms.author: duau
+ms.author: diberry
 
 # Customer intent: "As an IT administrator, I want to configure roles and permissions for Azure Firewall, so that I can ensure the right access controls and functionalities are in place for users managing network resources."
 ---

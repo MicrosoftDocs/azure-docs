@@ -3,7 +3,7 @@ title: Actions and attributes for Azure role assignment conditions for Azure Que
 titleSuffix: Azure Storage
 description: Supported actions and attributes for Azure role assignment conditions and Azure attribute-based access control (Azure ABAC) for Azure Queue Storage. 
 services: storage
-author: pauljewellmsft
+author: diberry
 
 ms.service: azure-queue-storage
 ms.topic: concept-article

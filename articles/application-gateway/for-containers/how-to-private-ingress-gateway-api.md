@@ -2,11 +2,11 @@
 title: Configure private ingress with Application Gateway for Containers - Gateway API
 description: Learn how to configure private ingress on Application Gateway for Containers using the Gateway API, including private frontend creation, private endpoint connectivity, and end-to-end validation from a test virtual machine.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/03/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud engineer, I want applications running in AKS to be accessible from trusted networks without exposing them to the public internet."
 ---
 

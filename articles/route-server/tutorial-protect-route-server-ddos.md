@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Protect your Route Server with Azure DDoS protection'
 description: Learn how to set up a route server and protect it with Azure DDoS protection using the Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: tutorial
 ms.date: 02/10/2025
