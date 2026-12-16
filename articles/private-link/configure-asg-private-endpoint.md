@@ -162,6 +162,14 @@ You can associate an ASG with an existing private endpoint. The following proced
 > [!IMPORTANT]
 > You must have a previously deployed private endpoint to proceed with the steps in this section. The example endpoint used in this section is named **myPrivateEndpoint**. Replace the example with your private endpoint.
 
+> [!WARNING]
+> For some target resource types, associating an ASG with an existing private endpoint whose connection is already approved can change the state of the private endpoint or its connection:
+>
+> - The private endpoint's `provisioningState` can change to `Failed`, while the connection's `privateLinkServiceConnectionState.status` stays `Approved`. To return the private endpoint to `Succeeded`, delete it and create it again.
+> - The connection's `privateLinkServiceConnectionState.status` can change from `Approved` to `Pending`. The owner of the target resource must approve the connection again.
+>
+> Before you associate an ASG with a private endpoint in production, test the change with the same target resource type. After you associate the ASG, check the private endpoint's `provisioningState` and the connection's `privateLinkServiceConnectionState.status`.
+
 # [**Portal**](#tab/portal)
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
