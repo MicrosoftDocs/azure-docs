@@ -2,8 +2,8 @@
 title: Create a custom IPv4 address prefix in Azure
 titleSuffix: Azure Virtual Network
 description: Learn how to onboard and create a custom IP address prefix using the Azure portal, Azure CLI, or Azure PowerShell.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: how-to

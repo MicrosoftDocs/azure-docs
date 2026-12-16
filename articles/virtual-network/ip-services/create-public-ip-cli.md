@@ -3,8 +3,8 @@ title: 'Quickstart: Create a public IP - Azure CLI'
 titleSuffix: Azure Virtual Network
 description: Learn how to create a public IP address using the Azure CLI
 services: virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.topic: quickstart
 ms.date: 11/05/2025
