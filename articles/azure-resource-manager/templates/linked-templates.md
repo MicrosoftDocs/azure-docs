@@ -648,16 +648,9 @@ az deployment group create \
 
 Make sure there's no leading "?" in QueryString. The deployment adds one when assembling the URI for the deployments.
 
-If the SAS token is only in the template URI,
-linked templates that use a relative path are requested without it and fail to download,
-so pass the token in `QueryString`.
+If the SAS token is only in the template URI, linked templates that use a relative path are requested without it and fail to download, so pass the token in `QueryString`.
 
-If the template URI already includes a query string, the `QueryString` value replaces it.
-The two aren't combined, so put the whole SAS token in `QueryString`.
-The same rule applies to the `uri` and `queryString` properties of `templateLink`
-in a REST API request or a `Microsoft.Resources/deployments` resource.
-In Azure PowerShell, the command fails if `TemplateUri` includes a query string
-and you also set `QueryString`.
+If the template URI already includes a query string, the `QueryString` value replaces it. The two aren't combined, so put the whole SAS token in `QueryString`. The same rule applies to the `uri` and `queryString` properties of `templateLink` in a REST API request or a `Microsoft.Resources/deployments` resource. In Azure PowerShell, the command fails if `TemplateUri` includes a query string and you also set `QueryString`.
 
 ## Template specs
 
