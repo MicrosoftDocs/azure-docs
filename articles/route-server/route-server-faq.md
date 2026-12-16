@@ -40,6 +40,10 @@ No. Azure Route Server only exchanges BGP routes with your network virtual appli
 
 Yes. If you peer a virtual network hosting the Azure Route Server to another virtual network and you enable **Use the remote virtual network's gateway or Route Server** on the second virtual network, Azure Route Server learns the address spaces of the peered virtual network and sends them to all the peered network virtual appliances (NVAs). Route Server also programs the routes from the NVAs into the route table of the virtual machines in the peered virtual network. 
 
+### Do NVAs peering with Azure Route Server need to support the BGP route refresh capability?
+
+Azure Route Server supports the BGP route refresh capability. When route refresh is negotiated on a BGP session, a configuration change on Route Server is applied through a soft refresh, without a hard reset of the BGP peering. If an NVA does not negotiate route refresh with Route Server, any configuration change on Route Server results in a hard reset of the BGP session with that NVA. To avoid this disruption, we recommend enabling the route refresh capability on the NVA BGP sessions.
+
 ### Why does Azure Route Server require a public IP address with opened ports?
 
 These public endpoints are required for Azure's underlying software-defined networking (SDN) and management platform to communicate with Azure Route Server. Because Route Server is considered part of the customer's private network, Azure's underlying platform can't directly access and manage Route Server via its private endpoints due to compliance requirements. Connectivity to Route Server's public endpoints is authenticated via certificates, and Azure conducts routine security audits of these public endpoints. As a result, they don't constitute a security exposure of your virtual network.
