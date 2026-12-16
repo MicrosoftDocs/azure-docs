@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 07/31/2024
- ms.author: duau
+ ms.author: diberry
  ms.custom: sfi-image-nochange
 ---
 

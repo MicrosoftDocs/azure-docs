@@ -2,11 +2,11 @@
  title: include file
  description: Include file for creating an Azure Digital Twins instance in the quickstarts.
  services: digital-twins
- author: baanders
+ author: diberry
  ms.service: azure-digital-twins
  ms.topic: include
  ms.date: 2/10/2025
- ms.author: baanders
+ ms.author: diberry
  ms.custom: include file
 ---
 

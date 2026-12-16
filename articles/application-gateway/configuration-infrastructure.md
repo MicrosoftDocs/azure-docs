@@ -2,11 +2,11 @@
 title: Azure Application Gateway infrastructure configuration
 description: This article describes how to configure the Azure Application Gateway infrastructure.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 08/18/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to configure the Azure Application Gateway infrastructure, so that I can ensure optimal deployment within my virtual network and manage network security, addressing, and permissions efficiently.
 ---
 

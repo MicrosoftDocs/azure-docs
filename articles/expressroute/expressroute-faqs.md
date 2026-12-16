@@ -2,11 +2,11 @@
 title: FAQ - Azure ExpressRoute | Microsoft Docs
 description: The ExpressRoute FAQ contains information about Supported Azure Services, Cost, Data and Connections, SLA, Providers and Locations, Bandwidth, and other Technical Details.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: faq
 ms.date: 03/31/2026
-ms.author: duau
+ms.author: diberry
 
 ---
 # ExpressRoute FAQ

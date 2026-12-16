@@ -8,8 +8,8 @@ metadata:
   summary: Discover how to secure and optimize your application with Azure load balancing and content delivery services. Learn how Azure Load Balancer, Application Gateway, and Front Door improve performance.
   ms.service: azure-load-balancer
   ms.topic: hub-page
-  author: mbender-ms
-  ms.author: mbender
+  author: diberry
+  ms.author: diberry
   manager: kumudD
   ms.date: 05/27/2025
   ms.custom: portfolio-consolidation-2025

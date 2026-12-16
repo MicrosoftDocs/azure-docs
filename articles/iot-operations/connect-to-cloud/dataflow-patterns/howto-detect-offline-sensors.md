@@ -1,8 +1,8 @@
 ---
 title: Detect offline sensors
 description: Detect when an expected sensor stops reporting and publish its offline and recovery status with a custom data flow graph.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Export IoT Central data to a secure virtual network destination
 description: Learn how to use IoT Central data export to send data to a destination in a secure virtual network. Data export destinations include Blob Storage and Azure Event Hubs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

@@ -3,11 +3,11 @@
  description: include file
  services: virtual-network
  sub-services: ip-services
- author: mbender-ms
+ author: diberry
  ms.service: azure-virtual-network
  ms.topic: include
  ms.date: 11/14/2024
- ms.author: mbender
+ ms.author: diberry
  ms.custom: include file
 ---
 

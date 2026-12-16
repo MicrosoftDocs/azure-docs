@@ -2,11 +2,11 @@
 title: 'Configure Route-maps for virtual hubs'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure Route-maps for Virtual WAN virtual hubs.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 03/04/2024
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - references_region
   - sfi-image-nochange

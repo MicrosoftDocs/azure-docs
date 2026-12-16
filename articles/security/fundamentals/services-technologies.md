@@ -2,14 +2,14 @@
 title: Security services and technologies in Azure
 description: This article provides an overview of the main Azure security services and technologies with links to detailed documentation.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: a5a7f60a-97e2-49b4-a8c5-7c010ff27ef8
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: overview
 ms.date: 09/18/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

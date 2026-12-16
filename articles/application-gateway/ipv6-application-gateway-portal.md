@@ -3,10 +3,10 @@ title: Configure Application Gateway with a frontend public IPv6 address using t
 titleSuffix: Azure Application Gateway
 description: Learn how to configure Application Gateway with a frontend public IPv6 address. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.topic: how-to
 ms.date: 08/04/2026
-ms.author: mbender
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.custom:
   - mvc

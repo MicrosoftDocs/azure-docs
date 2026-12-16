@@ -2,11 +2,11 @@
 title: Configure Application Gateway for Containers for SIEM integration with Microsoft Sentinel and Microsoft Defender
 description: Configure Application Gateway for Containers for SIEM integration with Microsoft Sentinel
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 02/19/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a security analyst, I want to configure Application Gateway for Containers to integrate with a SIEM solution, so that I can efficiently monitor and respond to security threats using centralized log data and analytical tools."
 ---

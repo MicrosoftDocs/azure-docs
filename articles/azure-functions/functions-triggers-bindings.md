@@ -2,7 +2,7 @@
 title: Triggers and Bindings in Azure Functions
 description: Learn how to use triggers and bindings to connect your Azure function to online events and cloud-based services.
 ms.topic: concept-article
-ms.date: 10/12/2026
+ms.date: 12/14/2026
 ms.custom: devdivchpfy22, devx-track-extended-java, devx-track-js, devx-track-python, devx-track-ts
 zone_pivot_groups: programming-languages-set-functions
 ai-usage: ai-assisted
@@ -283,6 +283,16 @@ Agent bindings also support Durable Functions orchestrations. The replay-safe `c
 
 Agent bindings are available for the Python v2 programming model. For more information, see [Agent bindings for Python function apps](functions-agent-bindings.md).
 
+::: zone-end
+
+## Hosted skills
+
+[!INCLUDE [functions-hosted-skills-preview](../../includes/functions-hosted-skills-preview.md)]
+
+[Azure Functions hosted skills](functions-hosted-skills.md) use the same triggers as functions. A hosted skill sets one trigger in its `.agent.md` file, and when the trigger fires, the runtime runs the hosted skill's Markdown instructions. For the triggers you can use, see [Supported trigger types](functions-hosted-skills-reference.md#supported-trigger-types).
+
+::: zone pivot="programming-language-python"
+To call a hosted skill from your own function code, use a [Hosted Skill binding](functions-hosted-skills-bindings.md).
 ::: zone-end
 
 ## Code examples for bindings

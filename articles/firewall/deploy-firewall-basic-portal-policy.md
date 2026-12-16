@@ -1,8 +1,8 @@
 ---
 title: 'Deploy & configure Azure Firewall Basic and policy using the Azure portal'
 description: Deploy and configure Azure Firewall Basic and policy rules using the Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 03/28/2026

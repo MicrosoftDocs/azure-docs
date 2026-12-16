@@ -5,7 +5,7 @@ author: reburkea
 title: Microsoft Discovery & the Microsoft Discovery app
 description: Learn what the Microsoft Discovery app is, what you can do with it, and how it compares with Microsoft Discovery.
 ms.topic: concept-article
-ms.date: 12/14/2026
+ms.date: 12/16/2026
 ---
 
 # Microsoft Discovery & the Microsoft Discovery app
@@ -28,14 +28,14 @@ The Microsoft Discovery app is a desktop application for scientific research and
   </tr>
   <tr>
     <td align="center">
-      <a href="https://aka.ms/discovery/download/stable/x64/current">
+      <a href="https://aka.ms/discovery/download/x64/current">
         <img src="media/concept-discovery-and-discovery-app/windows-download-card.svg" width="310" height="80" alt="Download Discovery app button.">
       </a>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <strong>User Installer</strong> <strong>Windows:</strong> <a href="https://aka.ms/discovery/download/stable/x64/current"><strong>x64</strong></a> <a href="https://aka.ms/discovery/download/stable/arm64/current"><strong>Arm64</strong></a> <strong>macOS:</strong> <a href="https://aka.ms/discovery/download/stable/osx/current"><strong>Arm64</strong></a> <strong>RHEL:</strong> <a href="https://aka.ms/discovery/download/stable/rhel/current"><strong>RHEL</strong></a>
+      <strong>User Installer</strong> <strong>Windows:</strong> <a href="https://aka.ms/discovery/download/x64/current"><strong>x64</strong></a> <a href="https://aka.ms/discovery/download/arm64/current"><strong>Arm64</strong></a> <strong>macOS:</strong> <a href="https://aka.ms/discovery/download/osx/current"><strong>Arm64</strong></a> <strong>RHEL:</strong> <a href="https://aka.ms/discovery/download/rhel/current"><strong>RHEL</strong></a>
     </td>
   </tr>
 </table>

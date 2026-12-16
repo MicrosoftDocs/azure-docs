@@ -2,8 +2,8 @@
 title: "Simulate security admin rule impact with rule impact analyzer"
 titleSuffix: "Azure Virtual Network Manager"
 description: "Learn how to simulate security admin rule impact on existing network rules and traffic when applied with Azure Virtual Network Manager."
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to
 ms.date: 05/06/2026

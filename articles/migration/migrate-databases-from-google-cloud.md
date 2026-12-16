@@ -1,8 +1,8 @@
 ---
 title: Migrate Databases from Google Cloud to Azure
 description: Learn how to migrate databases from Google Cloud Platform (GCP) to Azure with concepts, best practices, and step-by-step guides.
-author: reginahack
-ms.author: rhackenberg
+author: diberry
+ms.author: diberry
 ms.date: 02/18/2026
 ms.topic: concept-article
 ms.service: azure

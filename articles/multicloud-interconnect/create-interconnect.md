@@ -1,8 +1,8 @@
 ---
 title: Create an Azure Multicloud Interconnect resource
 description: Learn how to create an Azure Multicloud Interconnect resource in the Azure portal and generate an activation key for your cloud provider.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure
 ms.custom: references_regions
 ms.topic: how-to

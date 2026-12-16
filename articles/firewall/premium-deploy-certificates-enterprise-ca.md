@@ -6,7 +6,7 @@ ms.service: azure-firewall
 services: firewall
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network administrator, I want to deploy and configure Enterprise CA certificates for Azure Firewall Premium, so that I can enable TLS inspection and ensure secure traffic management within my organization's network."
 ---

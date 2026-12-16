@@ -1,8 +1,8 @@
 ---
 title: Configure service tag access in Azure Network Security Perimeter
 description: Learn how to configure an inbound access rule that uses an Azure service tag in a network security perimeter profile.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.topic: how-to
 ms.date: 11/11/2026

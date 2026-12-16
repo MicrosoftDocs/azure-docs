@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Blob Storage
 description: Learn how to secure Azure Blob Storage, with best practices specific to blob containers, blobs, and Azure Data Lake Storage.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-blob-storage
 ms.topic: best-practice
 ms.custom: horz-security

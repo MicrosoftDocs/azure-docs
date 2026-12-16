@@ -1,8 +1,8 @@
 ---
 title: Network security groups and application security groups
 description: Control traffic in Azure virtual networks with network security groups and application security groups. Learn about rules, service tags, and best practices.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

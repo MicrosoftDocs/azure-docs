@@ -2,11 +2,11 @@
 title: Route web traffic based on the URL - Azure PowerShell
 description: Learn how to route web traffic based on the URL to specific scalable pools of servers using Azure PowerShell.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 07/31/2019
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - devx-track-azurepowershell

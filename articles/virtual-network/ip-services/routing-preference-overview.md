@@ -3,8 +3,8 @@ title: Routing preference in Azure
 titleSuffix: Azure Virtual Network
 description: Learn about how you can choose how your traffic routes between Azure and the Internet with routing preference.
 ms.date: 01/12/2026
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 # Customer intent: As an Azure customer, I want to learn more about routing choices for my internet egress traffic.

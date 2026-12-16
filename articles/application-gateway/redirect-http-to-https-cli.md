@@ -3,12 +3,12 @@ title: HTTP to HTTPS redirection using CLI
 titleSuffix: Azure Application Gateway
 description: Learn how to create an HTTP to HTTPS redirection and add a certificate for TLS termination using the Azure CLI.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.custom: devx-track-azurecli
 ms.topic: how-to
 ms.date: 10/06/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a network engineer, I want to configure an application gateway for HTTP to HTTPS redirection using CLI, so that I can enhance security by ensuring all traffic is encrypted.
 ---
 

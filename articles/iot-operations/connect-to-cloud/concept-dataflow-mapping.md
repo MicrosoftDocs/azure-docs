@@ -1,8 +1,8 @@
 ---
 title: Map data by using data flows
 description: Learn about the data flow mapping language for transforming data in Azure IoT Operations.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.subservice: azure-data-flows
 ms.topic: concept-article
 ms.date: 10/20/2026

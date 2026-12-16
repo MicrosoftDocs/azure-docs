@@ -3,8 +3,8 @@ title: 'Quickstart: Create a public IP address prefix - Azure portal'
 titleSuffix: Azure Virtual Network
 description: Learn how to create a public IP address prefix using the Azure portal.
 services: virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: quickstart

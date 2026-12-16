@@ -1,9 +1,9 @@
 ---
  ms.topic: include
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 03/10/2025
- ms.author: duau
+ ms.author: diberry
 ---
 
 | Setting | Example value |

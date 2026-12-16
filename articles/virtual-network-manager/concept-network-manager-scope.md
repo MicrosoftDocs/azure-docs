@@ -1,8 +1,8 @@
 ---
 title: "Azure Virtual Network Manager Scopes: Understand and Work with Them"
 description: Learn how Azure Virtual Network Manager scopes simplify virtual network management. Discover their role, benefits, and key features.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 07/29/2026

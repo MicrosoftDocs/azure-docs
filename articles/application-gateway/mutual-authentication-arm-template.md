@@ -3,8 +3,8 @@ title: Configure mutual authentication with Application Gateway through ARM temp
 titleSuffix: Azure Application Gateway
 description: Learn how to deploy an Azure Application Gateway with mutual TLS (mTLS) passthrough using an ARM template.
 services: application-gateway
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.date: 04/27/2026
 ms.topic: quickstart
 ms.service: azure-application-gateway

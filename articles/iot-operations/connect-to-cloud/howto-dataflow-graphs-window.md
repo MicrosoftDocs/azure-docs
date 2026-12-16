@@ -1,8 +1,8 @@
 ---
 title: Window transforms in data flow graphs
 description: Aggregate high-frequency device data over duration, count, memory, and trigger-based windows in Azure IoT Operations data flow graphs to cut message volume.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

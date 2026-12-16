@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Firewall deployment
 description: Learn how to secure Azure Firewall deployments by using network, identity, data protection, monitoring, governance, and recovery best practices.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: best-practice
 ms.custom: horz-security

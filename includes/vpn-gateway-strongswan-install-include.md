@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 03/21/2024
- ms.author: duau
+ ms.author: diberry
 ---
 
 The following configuration was used when specifying commands:

@@ -2,11 +2,11 @@
 title: Create an ingress controller by using a new Application Gateway deployment
 description: This article provides information on how to deploy the Application Gateway Ingress Controller by using a new Application Gateway deployment.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 04/04/2025
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-ropc-nochange
 # Customer intent: "As a Kubernetes administrator, I want to deploy the Application Gateway Ingress Controller with a new Application Gateway, so that I can manage ingress traffic efficiently for my applications running on Azure Kubernetes Service."
 ---

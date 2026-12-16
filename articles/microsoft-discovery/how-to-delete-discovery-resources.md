@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 12/04/2026
+ms.date: 12/14/2026
 
 #CustomerIntent: As a Discovery administrator, I want to delete Microsoft Discovery resources in the right order so that I can fully clean up a deployment.
 ---
@@ -134,6 +134,9 @@ az resource show --subscription $SUB --resource-group $RG --api-version $API \
 az resource delete --subscription $SUB --resource-group $RG --api-version $API \
   --name <workspace> --resource-type Microsoft.Discovery/workspaces
 ```
+
+> [!IMPORTANT]
+> Deleting a workspace soft-deletes its associated Microsoft Foundry account. The soft-deleted account retains its subnet association, so creating another workspace with the same subnet can fail with "Subnet is already in use". Before you reuse the subnet, [purge the associated soft-deleted Foundry account](known-issues.md#workspace-creation-fails-with-subnet-is-already-in-use). Purging permanently deletes the account and its associated data and keys, and can't be undone.
 
 ### Delete the supercomputer
 

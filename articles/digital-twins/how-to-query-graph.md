@@ -2,8 +2,8 @@
 title: Query the twin graph
 titleSuffix: Azure Digital Twins
 description: See how to query the Azure Digital Twins twin graph for information.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 03/06/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

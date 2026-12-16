@@ -1,8 +1,8 @@
 ---
 title: Deploy WebAssembly modules and graph definitions
 description: Learn how to deploy and configure WebAssembly modules and graph definitions that define data processing capabilities for Azure IoT Operations data flow graphs and the HTTP/REST connector.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

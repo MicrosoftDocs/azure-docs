@@ -1,9 +1,9 @@
 ---
-author: baanders
+author: diberry
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 04/02/2020
-ms.author: baanders
+ms.author: diberry
 ---
 
 | Notification type | Routing source name | Generated from...  |

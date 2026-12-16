@@ -2,8 +2,8 @@
 title: Manage a public IP address with an Azure Application Gateway
 titleSuffix: Azure Virtual Network
 description: Learn about the ways a public IP address is used with an Azure Application Gateway and how to change and manage the configuration.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: how-to 

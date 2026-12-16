@@ -1,9 +1,9 @@
 ---
-author: rothja
+author: diberry
 ms.service: data-lake-analytics
 ms.topic: include
 ms.date: 11/09/2018    
-ms.author: jroth
+ms.author: diberry
 ---
 Azure Data Lake Analytics makes the complex task of managing distributed infrastructure and complex code easy. It dynamically provisions resources, and you can use it to do analytics on exabytes of data. When the job completes, it winds down resources automatically. You pay only for the processing power that was used. As you increase or decrease the size of data stored or the amount of compute used, you don't have to rewrite code. To raise the default limits for your subscription, contact support.
 

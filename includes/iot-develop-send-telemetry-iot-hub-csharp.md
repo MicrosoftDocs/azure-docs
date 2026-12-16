@@ -1,11 +1,11 @@
 ---
  title: include file
  description: include file
- author: dominicbetts
+ author: diberry
  ms.service: azure-iot
  ms.topic: include
  ms.date: 1/10/2025
- ms.author: dobett
+ ms.author: diberry
  ms.devlang: azurecli
  ms.custom:
    - include file

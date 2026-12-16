@@ -3,11 +3,11 @@ title: FAQ on V1 retirement
 titleSuffix: Azure Application Gateway
 description: Get answers to frequently asked questions about the retirement of Application Gateway V1 and migration to V2.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: faq
 ms.date: 04/30/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As an existing Application Gateway V1 customer, I want to understand the migration process to V2 and its timeline so that I can keep my services operational and avoid disruptions before the retirement of V1 on April 28, 2026."
 ---
 # Frequently asked questions about Application Gateway V1 retirement

@@ -1,8 +1,8 @@
 ---
 title: 'Virtual network enforcement with security admin rules in Azure Virtual Network Manager'
 description: Learn how to use security admin rules in Azure Virtual Network Manager to enforce security policies and create exceptions for specific virtual networks. Discover flexible, scalable network security.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 07/29/2026

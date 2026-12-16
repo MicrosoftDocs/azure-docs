@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: networking
- author: mbender-ms
+ author: diberry
  ms.service: networking
  ms.topic: include
  ms.date: 09/16/2026
- ms.author: mbender
+ ms.author: diberry
  ms.custom: include file
 ---
 

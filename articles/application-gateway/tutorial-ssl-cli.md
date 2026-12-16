@@ -2,11 +2,11 @@
 title: TLS termination using CLI - Azure Application Gateway
 description: Learn how to create an application gateway and add a certificate for TLS termination using the Azure CLI.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 04/27/2023
-ms.author: mbender
+ms.author: diberry
 ms.custom: mvc, devx-track-azurecli
 # Customer intent: "As a cloud engineer, I want to create an application gateway with TLS termination using the CLI, so that I can securely manage traffic to my backend services with automated deployment processes."
 ---

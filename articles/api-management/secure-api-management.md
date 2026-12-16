@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure API Management deployment
 description: Learn how to secure Azure API Management, with best practices for protecting your gateway, APIs, and backend services.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-api-management
 ms.topic: best-practice
 ms.custom: horz-security

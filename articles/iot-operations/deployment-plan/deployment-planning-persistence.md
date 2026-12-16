@@ -1,8 +1,8 @@
 ---
 title: Deployment planning - Persistence
 description: Plan MQTT broker persistence settings for your Azure IoT Operations deployment.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-iot-operations
 ms.subservice: azure-mqtt-broker

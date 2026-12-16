@@ -2,11 +2,11 @@
 title: ALB Service Mesh Helm Chart
 description: This article documents the latest Helm chart for Application Gateway for Containers' ALB Service Mesh Extension.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: release-notes
 ms.date: 6/24/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes operator, I want to install the Service Mesh integration for Application Gateway for Containers using a Helm chart, so that I can manage Application Load Balancer resources effectively within my container environment.
 ---
 <!-- Custom Resource Definitions (CRDs) -->

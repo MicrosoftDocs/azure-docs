@@ -3,12 +3,12 @@ title: Associate a public IP address to a virtual machine
 titlesuffix: Azure Virtual Network
 description: Learn how to associate a public IP address to a virtual machine (VM) by using the Azure portal, the Azure CLI, or Azure PowerShell.
 services: virtual-network
-author: mbender-ms
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: how-to
 ms.date: 11/20/2025
-ms.author: mbender
+ms.author: blehr
 ms.custom:
   - template-how-to
   - engagement-fy23

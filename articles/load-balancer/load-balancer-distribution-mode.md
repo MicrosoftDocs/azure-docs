@@ -3,11 +3,11 @@ title: Configure Azure Load Balancer distribution mode
 titleSuffix: Azure Load Balancer
 description: In this article, get started configuring the distribution mode for Azure Load Balancer to support source IP affinity.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 01/29/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - template-how-to
   - devx-track-azurecli

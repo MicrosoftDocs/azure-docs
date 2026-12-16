@@ -1,9 +1,9 @@
 ---
-author: baanders
+author: diberry
 description: include file containing query reference information for Azure Digital Twins
 ms.topic: include
 ms.date: 01/27/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 ## Reference documentation

@@ -2,11 +2,11 @@
 title: 'Tutorial: Configure Azure DDoS Protection metric alerts through portal'
 description: Learn how to configure DDoS protection metric alerts for Azure DDoS Protection.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: tutorial
 ms.date: 10/21/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As a network administrator, I want to configure DDoS protection metric alerts through the management portal, so that I can receive timely notifications during an attack to effectively respond and mitigate potential threats."
 ---
 

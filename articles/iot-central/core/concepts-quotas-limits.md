@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Central quotas and limits
 description: This article lists the key quotas and limits that apply to an IoT Central application including from the underlying DPS and IoT Hub services.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 06/17/2024
 ms.topic: reference
 ms.service: azure-iot-central

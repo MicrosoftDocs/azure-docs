@@ -2,8 +2,8 @@
 title: Routing preference with Azure Route Server
 titleSuffix: Azure Route Server
 description: Learn how to configure routing preference in Azure Route Server to control route selection when multiple paths are available to the same destination.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ai-usage: ai-assisted

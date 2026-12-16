@@ -3,12 +3,12 @@
 title: Azure operational security best practices
 description: This article provides a set of operational best practices for protecting your data, applications, and other assets in Azure.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: best-practice
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

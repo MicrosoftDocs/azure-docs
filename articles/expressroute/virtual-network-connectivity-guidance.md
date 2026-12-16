@@ -2,11 +2,11 @@
 title: 'Connectivity between virtual networks over Azure ExpressRoute'
 description: This article explains why virtual network peering is the recommended solution for virtual network to virtual network connectivity when using ExpressRoute.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network engineer, I want to implement virtual network peering with ExpressRoute, so that I can ensure optimal performance and lower latency for connectivity between multiple virtual networks.
 ---
 

@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Circuit configuration workflow'
 description: This page shows the workflow for configuring ExpressRoute circuits and peerings
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ---
 # ExpressRoute workflows for circuit provisioning and circuit states
 This article provides a high-level overview of the workflows for service provisioning and routing configuration for ExpressRoute circuits.

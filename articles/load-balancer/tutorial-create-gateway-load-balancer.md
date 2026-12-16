@@ -2,8 +2,8 @@
 title: 'Tutorial: Create a gateway load balancer'
 titleSuffix: Azure Load Balancer
 description: Use this tutorial to learn how to create a gateway load balancer using the Azure portal, Azure PowerShell, and Azure CLI.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 03/21/2025

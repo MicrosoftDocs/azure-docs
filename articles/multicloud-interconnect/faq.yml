@@ -2,8 +2,8 @@
 metadata:
   title: Azure Multicloud Interconnect FAQ
   description: Find answers to common questions about Azure Multicloud Interconnect, including supported providers, activation keys, and ExpressRoute.
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   ms.service: azure
   ms.custom: ami-metadata-update
   ms.topic: faq

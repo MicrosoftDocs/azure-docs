@@ -1,8 +1,8 @@
 ---
 title: Monitor Azure Route Server with Azure Monitor
 description: Learn how to monitor Azure Route Server performance and health using Azure Monitor metrics, including Border Gateway Protocol (BGP) peer status and route counts.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ms.date: 08/27/2026

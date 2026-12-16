@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Deploy a firewall with Azure DDoS Protection'
 description: Deploy and configure Azure Firewall and policy rules by using the Azure portal with Azure DDoS Protection.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: tutorial
 ms.date: 03/28/2026

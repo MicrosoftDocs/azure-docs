@@ -1,9 +1,9 @@
 ---
  ms.topic: include
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 03/20/2025
- ms.author: duau
+ ms.author: diberry
 
 
  # this file is used for both virtual wan and vpn gateway. When modifying, make sure that your changes work for both environments.

@@ -2,7 +2,7 @@
 title: Benefit application order for reservations and pre-purchase plans
 description: Learn how discounts from reservations and pre-purchase plans apply to your resource usage in Azure.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Backup deployment
 description: Learn how to secure Azure Backup, with best practices for protecting your backup data against ransomware, accidental loss, and unauthorized access.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-backup
 ms.topic: best-practice
 ms.custom: horz-security

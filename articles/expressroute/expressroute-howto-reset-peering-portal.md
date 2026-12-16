@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute: Reset circuit peerings by using the Azure portal'
 description: Learn how to disable and enable peerings of an Azure ExpressRoute circuit by using the Azure portal.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

@@ -3,8 +3,8 @@ title: Design Azure Table storage for data modification
 description: Design tables for data modification in Azure Table storage. Optimize insert, update, and delete operations. Ensure consistency in your stored entities.
 services: storage
 ms.service: azure-table-storage
-author: akashdubey-ms
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.topic: article
 ms.date: 04/23/2018
 # Customer intent: As a cloud architect, I want to design tables in Azure Table storage for efficient data modification, so that I can optimize insert, update, and delete operations while maintaining consistency and performance in my applications.

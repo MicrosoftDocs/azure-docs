@@ -2,8 +2,8 @@
 title: Common Azure networking workload patterns
 description: See five common Azure workload patterns and the networking design guide articles that apply to each, from web apps to global multiregion enterprises.
 #customer intent: As a network architect, I want to see which networking articles apply to common workload types so that I can scope my design reading efficiently.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

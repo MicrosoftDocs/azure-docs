@@ -3,12 +3,12 @@ title: Global load balancer
 titleSuffix: Azure Load Balancer
 description: Overview of global load balancer tier for Azure Load Balancer.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 07/07/2026
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 ms.custom: references_regions
 # Customer intent: "As a cloud architect, I want to implement a global load balancer, so that I can ensure high availability and geo-redundancy for applications, optimizing traffic distribution while minimizing latency."
 ---

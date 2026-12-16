@@ -2,11 +2,11 @@
 title: Create an Azure DDoS Protection custom policy using Azure PowerShell
 description: Learn how to create an Azure DDoS Protection custom policy and associate it with supported public IP configurations by using Azure PowerShell.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: how-to
 ms.custom: devx-track-azurepowershell
-ms.author: duau
+ms.author: diberry
 ms.date: 10/13/2026
 # Customer intent: As a network administrator, I want to manage a DDoS Protection custom policy with Azure PowerShell, so that I can automate protocol-specific thresholds and resource associations.
 ---

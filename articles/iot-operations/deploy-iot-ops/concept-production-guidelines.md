@@ -1,8 +1,8 @@
 ---
 title: Production deployment guidelines
 description: Learn about the recommendations and guidelines for preparing Azure IoT Operations for a production deployment.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.date: 11/19/2026
 ms.service: azure-iot-operations

@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute: QoS requirements'
 description: This page provides detailed requirements for configuring and managing QoS. Skype for Business/voice services are discussed.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # ExpressRoute QoS requirements

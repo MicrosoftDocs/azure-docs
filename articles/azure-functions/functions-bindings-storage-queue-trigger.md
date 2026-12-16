@@ -30,6 +30,8 @@ Azure Queue storage scaling decisions for the Consumption and Premium plans are 
 
 ::: zone-end   
 
+[!INCLUDE [functions-hosted-skills-trigger-tip](../../includes/functions-hosted-skills-trigger-tip.md)]
+
 ## Example
 
 ::: zone pivot="programming-language-go"

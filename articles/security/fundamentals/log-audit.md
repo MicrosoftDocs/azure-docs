@@ -2,12 +2,12 @@
 title: Azure security logging and auditing
 description: Learn about Azure security logging and auditing options for generating, collecting, integrating, and analyzing logs across Azure services.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: concept-article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

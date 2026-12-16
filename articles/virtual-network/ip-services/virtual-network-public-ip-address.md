@@ -4,8 +4,8 @@ titleSuffix: Azure Virtual Network
 description: Manage Azure public IP address settings and learn how to create, change, or delete a public IP address.
 services: virtual-network
 ms.date: 09/05/2026
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: concept-article

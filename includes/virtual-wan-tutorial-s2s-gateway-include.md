@@ -1,6 +1,6 @@
 ---
-ms.author: duau
-author: duongau
+ms.author: diberry
+author: diberry
 ms.date: 04/12/2022
 ms.service: azure-virtual-wan
 ms.topic: include

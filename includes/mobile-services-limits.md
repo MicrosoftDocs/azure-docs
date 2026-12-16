@@ -1,9 +1,9 @@
 ---
-author: rothja
+author: diberry
 ms.service: azure-app-service
 ms.topic: include
 ms.date: 11/09/2018	
-ms.author: jroth
+ms.author: diberry
 ---
 
 | Tier | Free | Basic | Standard |

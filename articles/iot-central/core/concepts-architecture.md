@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Central solution architecture
 description: This article introduces key IoT Central architectural concepts such as device management, security, integration, and extensibility.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 12/07/2026
 ms.topic: concept-article
 ms.service: azure-iot-central

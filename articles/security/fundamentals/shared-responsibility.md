@@ -2,12 +2,12 @@
 title: Shared responsibility in the cloud - Microsoft Azure
 description: "Understand the shared responsibility model and which security tasks the cloud provider handles and which tasks you handle."
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 08/24/2026
-ms.author: mbaldwin
+ms.author: diberry
 #customer intent: As a cloud security administrator, I want to understand the shared responsibility model in Azure so that I can clearly identify which security tasks are mine and which are handled by Microsoft.
 ai-usage: ai-assisted
 ---

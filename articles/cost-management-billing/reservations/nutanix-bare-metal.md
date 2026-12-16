@@ -2,7 +2,7 @@
 title: Save costs with reservations for Nutanix Cloud Clusters on Azure BareMetal infrastructure
 description: Save costs with Nutanix on Azure BareMetal reservations by committing to a reservation for your provisioned throughput units.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

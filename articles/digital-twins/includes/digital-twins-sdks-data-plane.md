@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for Azure Digital Twins - control plane SDKs
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 10/5/2023
-ms.author: baanders
+ms.author: diberry
 ---
 
 The data plane APIs are the Azure Digital Twins APIs used to manage the elements within your Azure Digital Twins instance. They include operations like creating routes, uploading models, creating relationships, and managing twins, and can be broadly divided into the following categories:

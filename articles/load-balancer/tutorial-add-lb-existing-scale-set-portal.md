@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Add Azure Load Balancer to an existing Virtual Machine Scale Set - Azure portal'
 description: In this tutorial, learn how to add a load balancer to existing Virtual Machine Scale Set using the Azure portal. 
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 01/23/2024

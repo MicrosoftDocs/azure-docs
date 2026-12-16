@@ -1,8 +1,8 @@
 ---
 title: Metrics for the connector for OPC UA
 description: Available observability metrics for the connector for OPC UA to monitor the health and performance of your solution.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: reference

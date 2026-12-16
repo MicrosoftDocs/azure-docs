@@ -2,7 +2,7 @@
 title: Manage Azure Web Application Firewall policies
 description: Learn how to use Azure Firewall Manager to manage Azure Web Application Firewall policies
 author: duau
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall-manager
 ms.topic: how-to
 ms.date: 07/29/2024

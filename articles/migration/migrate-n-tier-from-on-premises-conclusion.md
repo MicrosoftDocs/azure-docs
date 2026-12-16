@@ -1,8 +1,8 @@
 ---
 title: Conclude your n-tier workload migration from on-premises to Azure
 description: Review key takeaways and next steps after completing an n-tier workload migration from on-premises to Azure.
-ms.author: rhackenberg
-author: reginahack
+ms.author: diberry
+author: diberry
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub

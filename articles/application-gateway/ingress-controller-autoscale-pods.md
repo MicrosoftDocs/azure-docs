@@ -2,11 +2,11 @@
 title: Autoscale AKS pods with Azure Application Gateway metrics
 description: This article provides instructions on how to scale your AKS backend pods by using Application Gateway metrics and the Azure Kubernetes Metrics Adapter.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 09/17/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a DevOps engineer, I want to configure autoscaling for AKS pods using Application Gateway metrics so that I can optimize resource usage based on incoming traffic demands.
 ---
 

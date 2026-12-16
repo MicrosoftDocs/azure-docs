@@ -4,8 +4,8 @@ titleSuffix: Azure VPN Gateway
 description: Learn how to configure a VPN client for point-to-site VPN configurations that use RADIUS authentication, for certificate, password, and other authentication methods.
 ms.service: azure-vpn-gateway
 ms.topic: how-to
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.date: 08/19/2026
 ms.custom:
   - linux-related-content

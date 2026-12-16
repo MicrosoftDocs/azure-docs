@@ -2,12 +2,12 @@
 title: 'Quickstart: Create Application Gateway for Containers managed by ALB Controller'
 description: In this quickstart, you learn how to provision the Application Gateway for Containers resources via Kubernetes definition.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.custom: devx-track-azurecli
 ms.topic: quickstart
 ms.date: 02/27/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to provision an Application Gateway for Containers using the ALB Controller, so that I can effectively manage traffic to my containerized applications.
 ---
 

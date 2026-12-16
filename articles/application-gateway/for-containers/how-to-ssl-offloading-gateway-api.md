@@ -2,11 +2,11 @@
 title: SSL offloading with Application Gateway for Containers - Gateway API
 description: Learn how to configure SSL offloading with Application Gateway for Containers using the Gateway API.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to configure SSL offloading with Application Gateway for Containers using the Gateway API, so that I can enhance backend performance and streamline the deployment of secure applications.
 ---
 

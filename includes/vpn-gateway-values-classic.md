@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: vpn-gateway
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 10/08/2020
- ms.author: duau
+ ms.author: diberry
  ms.custom: include file
 ---
 

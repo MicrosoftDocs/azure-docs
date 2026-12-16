@@ -2,8 +2,8 @@
 title: Deploy an onboarding update to a namespace
 titleSuffix: Azure Device Registry
 description: Deploy an onboarding update so that devices get a software update when they onboard to an Azure Device Registry namespace, before they start operating. Use the Azure portal, the Azure CLI, or Bicep.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: how-to
 ms.date: 10/05/2026

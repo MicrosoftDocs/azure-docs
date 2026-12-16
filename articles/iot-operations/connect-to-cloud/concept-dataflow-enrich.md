@@ -1,8 +1,8 @@
 ---
 title: Enrich data by using data flows
 description: Use contextualization datasets to enrich data in Azure IoT Operations data flows.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.subservice: azure-data-flows
 ms.topic: concept-article
 ms.date: 10/20/2026

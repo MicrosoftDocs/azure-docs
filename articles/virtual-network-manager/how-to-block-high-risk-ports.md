@@ -1,8 +1,8 @@
 ---
 title: 'Protect high-risk network ports with Security Admin Rules in Azure Virtual Network Manager.'
 description: Learn to deploy security admin rules to protect high-risk security ports and create exceptions for management traffic with Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to 
 ms.date: 07/29/2026

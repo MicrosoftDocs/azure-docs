@@ -2,11 +2,11 @@
 title: Insights for Azure Load Balancer
 description: Use the load balancer insights to achieve rapid fault localization and informed design decisions.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 06/26/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a network engineer, I want to utilize the load balancer insights and metrics dashboard, so that I can effectively monitor performance, diagnose faults, and make informed configuration decisions for my cloud infrastructure."
 ---
 

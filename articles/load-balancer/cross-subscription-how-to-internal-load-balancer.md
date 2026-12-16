@@ -2,11 +2,11 @@
 title: Create a cross-subscription internal load balancer
 description: Learn how to create a cross-subscription internal load balancer by connecting a virtual network in a subscription to a load balancer in a different subscription.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - build-2025

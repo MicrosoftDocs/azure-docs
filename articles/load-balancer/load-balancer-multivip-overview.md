@@ -3,11 +3,11 @@ title: Multiple frontends
 titleSuffix: Azure Load Balancer
 description: Learn when and why to use multiple frontends on Azure Load Balancer, how frontend-to-backend mapping works, and key design considerations.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 05/04/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to understand when and how to use multiple frontends on Azure Load Balancer so I can design scalable, multi-service load balancing topologies.
 ---
 

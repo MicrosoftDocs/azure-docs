@@ -1,8 +1,8 @@
 ---
 title: How to use the connector for MQTT
 description: Use the operations experience web UI or the Azure CLI to configure assets and devices for connections to MQTT topics.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-mqtt-broker
 ms.topic: how-to

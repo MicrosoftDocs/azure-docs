@@ -2,11 +2,11 @@
 title: Azure Application Gateway Backend Settings configuration
 description: This article describes how to configure Azure Application Gateway Backend Settings.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 09/04/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - build-2025
 # Customer intent: "As a cloud architect, I want to configure the Backend Settings for Azure Application Gateway, so that I can manage backend connections and optimize traffic routing based on various protocols and settings."

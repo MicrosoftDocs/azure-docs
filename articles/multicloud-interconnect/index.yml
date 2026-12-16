@@ -6,8 +6,8 @@ summary: Azure Multicloud Interconnect provides private, high-throughput connect
 metadata:
   title: Azure Multicloud Interconnect documentation
   description: Learn how to use Azure Multicloud Interconnect to connect Azure workloads to a supported cloud service provider over private connectivity. # < 160 chars
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   ms.service: azure
   ms.custom: ami-preview-metadata-update
   ms.topic: landing-page

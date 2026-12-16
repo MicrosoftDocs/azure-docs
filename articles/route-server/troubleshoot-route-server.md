@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Azure Route Server issues
 description: Learn how to troubleshoot some of the common issues that you may have when you use Azure Route Server in your virtual network.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ms.date: 08/27/2026

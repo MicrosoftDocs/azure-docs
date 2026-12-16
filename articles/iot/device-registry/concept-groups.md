@@ -2,8 +2,8 @@
 title: Groups Concepts (Preview)
 titleSuffix: Azure Device Registry
 description: Learn how Azure Device Registry groups use query-defined, cached membership to organize IoT Hub-connected devices for fleet-scale targeting.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: overview
 ms.date: 11/10/2026

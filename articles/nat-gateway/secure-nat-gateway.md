@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure NAT Gateway deployment
 description: Learn how to secure Azure NAT Gateway, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-nat-gateway
 ms.topic: best-practice
 ms.custom: horz-security

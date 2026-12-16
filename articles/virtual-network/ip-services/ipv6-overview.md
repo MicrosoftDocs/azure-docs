@@ -2,8 +2,8 @@
 title: Overview of IPv6 for Azure Virtual Network
 description: IPv6 description of IPv6 endpoints and data paths in an Azure virtual network.
 services: virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 10/16/2024
 ms.service: azure-virtual-network
 ms.topic: concept-article

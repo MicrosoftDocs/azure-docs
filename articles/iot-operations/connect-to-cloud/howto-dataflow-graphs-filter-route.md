@@ -1,8 +1,8 @@
 ---
 title: Filter, branch, and merge messages in data flow graphs
 description: Learn how to use data flow graphs in Azure IoT Operations to filter, branch, and merge messages so only relevant data reaches your destination.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

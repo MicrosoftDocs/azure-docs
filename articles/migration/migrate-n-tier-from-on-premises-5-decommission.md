@@ -1,8 +1,8 @@
 ---
 title: "Decommission your n-tier workload migration from on-premises to Azure"
 description: Learn how to decommission on-premises infrastructure after migrating an n-tier workload to Azure, including license closeout and hardware disposition.
-ms.author: rhackenberg
-author: reginahack
+ms.author: diberry
+author: diberry
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub

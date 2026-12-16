@@ -2,7 +2,7 @@
 title: GitHub AI Credits Pre-Purchase Plan
 description: Learn about GitHub AI Credits Pre-Purchase Plan in Azure reservations.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

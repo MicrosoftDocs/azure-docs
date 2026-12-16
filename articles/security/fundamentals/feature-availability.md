@@ -1,8 +1,8 @@
 ---
 title: Cloud feature availability for US Government customers
 description: Learn where security features are available across Azure, Azure Government, and Microsoft 365 Government environments.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: feature-availability

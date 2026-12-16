@@ -2,8 +2,8 @@
 title: Add tags to digital twins
 titleSuffix: Azure Digital Twins
 description: Learn how to implement marker and value tags on models and digital twins
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 06/19/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

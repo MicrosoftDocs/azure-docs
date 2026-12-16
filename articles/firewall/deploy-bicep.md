@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create an Azure Firewall with Availability Zones - Bicep'
 description: In this quickstart, you deploy Azure Firewall using Bicep. The virtual network has one virtual network with three subnets. Two Windows Server virtual machines, a jump box, and a server are deployed.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: quickstart
 ms.date: 10/09/2026
