@@ -3,7 +3,7 @@ title: Bicep functions - numeric
 description: Describes the functions to use in a Bicep file to work with numbers.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 
 # Numeric functions for Bicep
@@ -37,7 +37,7 @@ The following example converts the user-provided parameter value to integer.
 ```bicep
 param stringToConvert string = '4'
 
-output inResult int = int(stringToConvert)
+output intResult int = int(stringToConvert)
 ```
 
 The output from the preceding example with the default values is:
@@ -48,9 +48,11 @@ The output from the preceding example with the default values is:
 
 ## max
 
-`max(arg1)`
+`max(arg1, [arg2], ...)`
 
-Returns the maximum value from an array of integers or a comma-separated list of integers.
+`max(arrayOfInts)`
+
+Returns the maximum value from a non-empty array of integers or a comma-separated list of one or more integers.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -58,7 +60,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array of integers, or comma-separated list of integers |The collection to get the maximum value. |
+| arg1 |Yes |int or array of integers |A non-empty array of integers, or the first integer in a comma-separated list of integers. Passing an empty array fails evaluation; guard potentially empty arrays before calling `max`. |
+| additional arguments |No |int |Additional integers to compare when passing individual integer arguments. |
 
 ### Return value
 
@@ -77,7 +80,7 @@ param arrayToTest array = [
   4
 ]
 
-output arrayOutPut int = max(arrayToTest)
+output arrayOutput int = max(arrayToTest)
 output intOutput int = max(0,3,2,5,4)
 ```
 
@@ -90,9 +93,11 @@ The output from the preceding example with the default values is:
 
 ## min
 
-`min(arg1)`
+`min(arg1, [arg2], ...)`
 
-Returns the minimum value from an array of integers or a comma-separated list of integers.
+`min(arrayOfInts)`
+
+Returns the minimum value from a non-empty array of integers or a comma-separated list of one or more integers.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -100,7 +105,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array of integers, or comma-separated list of integers |The collection to get the minimum value. |
+| arg1 |Yes |int or array of integers |A non-empty array of integers, or the first integer in a comma-separated list of integers. Passing an empty array fails evaluation; guard potentially empty arrays before calling `min`. |
+| additional arguments |No |int |Additional integers to compare when passing individual integer arguments. |
 
 ### Return value
 
@@ -119,7 +125,7 @@ param arrayToTest array = [
   4
 ]
 
-output arrayOutPut int = min(arrayToTest)
+output arrayOutput int = min(arrayToTest)
 output intOutput int = min(0,3,2,5,4)
 ```
 

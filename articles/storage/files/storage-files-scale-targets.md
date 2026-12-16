@@ -129,7 +129,7 @@ The following limits apply at the classic file share level. All classic file sha
 | Maximum number of SMB Multichannel channels | 4 | N/A | 4 | N/A |
 | Maximum number of stored access policies per file share | 5 | 5 | 5 | 5 |
 
-<sup>1</sup> Metadata operations are operations that manipulate file handles, such as opening a file or folder. The maximum metadata IOPS limit specifies the maximum IOPS that can be used for metadata, regardless of the amount of provisioned IOPS a file share has. SMB shares stored on SSD can scale up to 35,000 IOPS through use of the [metadata caching feature](smb-performance.md#register-for-the-metadata-caching-feature). See [Monitor metadata IOPS](analyze-files-metrics.md#monitor-utilization-by-metadata-iops) for guidance.<br />
+<sup>1</sup> Metadata operations are operations that manipulate file handles, such as opening a file or folder. The maximum metadata IOPS limit specifies the maximum IOPS that can be used for metadata, regardless of the amount of provisioned IOPS a file share has. SMB shares stored on SSD can scale up to 35,000 IOPS through use of the [metadata caching feature](smb-performance.md#register-for-metadata-caching). See [Monitor metadata IOPS](analyze-files-metrics.md#monitor-utilization-by-metadata-iops) for guidance.<br />
 <sup>2</sup> Azure Files enforces certain [naming rules](/rest/api/storageservices/naming-and-referencing-shares--directories--files--and-metadata#directory-and-file-names) for directory and file names.
 
 ### Classic file share scale targets for individual files
@@ -147,7 +147,7 @@ File scale targets apply to individual files stored in classic file shares. Your
 | Maximum concurrent handles for root directory | 10,000 handles | 10,000 handles |
 | Maximum concurrent handles per file and directory | 2,000 handles | 2,000 handles |
 
-\* The maximum number of concurrent handles per file and directory is a soft limit for classic file shares on the SSD media tier using the SMB protocol. If you need to scale beyond this limit, you can [enable metadata caching](smb-performance.md#register-for-the-metadata-caching-feature) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
+\* The maximum number of concurrent handles per file and directory is a soft limit for classic file shares on the SSD media tier using the SMB protocol. If you need to scale beyond this limit, you can [enable metadata caching](smb-performance.md#register-for-metadata-caching) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
 
 ## File share scale targets (Microsoft.FileShares)
 

@@ -2,7 +2,7 @@
 title: Bicep functions - objects
 description: Describes the functions to use in a Bicep file for working with objects.
 ms.topic: reference
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ms.custom:
   - devx-track-bicep
   - sfi-ropc-nochange
@@ -25,7 +25,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | container |Yes |array, object, or string |The value that contains the value to find. |
-| itemToFind |Yes |string or int |The value to find. |
+| itemToFind |Yes |any (for array) or string (for object or string) |The value to find. For arrays, any type is supported (exact match for primitives, case-sensitive for strings, deep comparison for arrays and objects). For objects and strings, `itemToFind` must be a `string`. |
 
 ### Return value
 
@@ -79,7 +79,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| itemToTest |Yes |array, object, or string |The value to check if it's empty or null. |
+| itemToTest |Yes |array, object, string, or null |The value to check if it's empty or null. |
 
 ### Return value
 
@@ -122,13 +122,13 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array or object |The first value to use for finding common elements. |
-| arg2 |Yes |array or object |The second value to use for finding common elements. |
-| additional arguments |No |array or object |More values to use for finding common elements. |
+| arg1 |Yes |array or object |The first value to use for finding common elements. All arguments must be arrays or all must be objects; mixing arrays and objects isn't supported. |
+| arg2 |Yes |array or object |The second value to use for finding common elements. Must match the type of `arg1`. |
+| additional arguments |No |array or object |More values to use for finding common elements. Must match the type of `arg1`. |
 
 ### Return value
 
-An array or object with the common elements.
+An array or object with the common elements. For objects, key comparison is case-sensitive.
 
 ### Example
 
@@ -298,18 +298,19 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-The JSON data type from the specified string, or an empty value when **null** is specified.
+The JSON data type from the specified string (an object, array, string, integer, boolean, or `null`). Passing `'null'` returns `null` (not an empty object `{}`); to produce an empty object, pass `'{}'`.
 
 ### Remarks
 
-If you need to include a parameter value or variable in the JSON object, use the [concat](./bicep-functions-string.md#concat) function to create the string that you pass to the function.
+When constructing an object from parameter or variable values, prefer native Bicep object literal syntax (for example, `{ a: concatValue }`) rather than concatenating JSON strings. Concatenating unescaped strings into JSON fails if a value contains characters such as double quotes (`"`). If you need a serialized JSON string, pass a native Bicep object to the [`string()`](./bicep-functions-string.md#string) function.
 
 ### Example
 
-The following example shows how to use the `json` function. Notice that you can pass in **null** for an empty object.
+The following example shows how to use the `json` function with different JSON types, including `'null'` (which returns `null`) and `'{}'` (which returns an empty object).
 
 ```bicep
-param jsonEmptyObject string = 'null'
+param jsonNull string = 'null'
+param jsonEmptyObject string = '{}'
 param jsonObject string = '{\'a\': \'b\'}'
 param jsonString string = '\'test\''
 param jsonBoolean string = 'true'
@@ -317,26 +318,28 @@ param jsonInt string = '3'
 param jsonArray string = '[[1,2,3]]'
 param concatValue string = 'demo value'
 
-output emptyObjectOutput bool = empty(json(jsonEmptyObject))
+output nullIsEmptyOutput bool = empty(json(jsonNull))
+output emptyObjectOutput object = json(jsonEmptyObject)
 output objectOutput object = json(jsonObject)
-output stringOutput string =json(jsonString)
+output stringOutput string = json(jsonString)
 output booleanOutput bool = json(jsonBoolean)
 output intOutput int = json(jsonInt)
 output arrayOutput array = json(jsonArray)
-output concatObjectOutput object = json(concat('{"a": "', concatValue, '"}'))
+output nativeObjectOutput object = { a: concatValue }
 ```
 
 The output from the preceding example with the default values is:
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
-| emptyObjectOutput | Boolean | True |
+| nullIsEmptyOutput | Boolean | True |
+| emptyObjectOutput | Object | {} |
 | objectOutput | Object | {"a": "b"} |
 | stringOutput | String | test |
 | booleanOutput | Boolean | True |
 | intOutput | Integer | 3 |
-| arrayOutput | Array | [ 1, 2, 3 ] |
-| concatObjectOutput | Object | { "a": "demo value" } |
+| arrayOutput | Array | [[1, 2, 3]] |
+| nativeObjectOutput | Object | { "a": "demo value" } |
 
 ## length
 
@@ -465,7 +468,7 @@ The output from the preceding example with the default values is:
 | firstOutput | object | {"one":"a","two":"c"}|
 | secondOutput | object | {"one":"a","nested":{"b":2},"two":"b"} |
 
-**firstOutput** shows the properties from the merging objects are combined into a new object. If there are conflicting properties (that is, properties with the same name), the property from the last object being merged usually takes precedence.
+**firstOutput** shows the properties from the merging objects are combined into a new object. Property name comparison is case-insensitive: when duplicate keys exist, the value from the last object in the array takes precedence (retaining the earlier key's casing).
 
 **secondOutput** shows the shallow merge doesn't recursively merge these nested objects. Instead, the corresponding property from the merging object replaces the entire nested object.
 
@@ -481,9 +484,9 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array or object |The first value to use for joining elements. |
-| arg2 |Yes |array or object |The second value to use for joining elements. |
-| additional arguments |No |array or object |More values to use for joining elements. |
+| arg1 |Yes |array or object |The first value to use for joining elements. All arguments must be arrays or all must be objects; mixing arrays and objects isn't supported. |
+| arg2 |Yes |array or object |The second value to use for joining elements. Must match the type of `arg1`. |
+| additional arguments |No |array or object |More values to use for joining elements. Must match the type of `arg1`. |
 
 ### Return value
 
@@ -495,7 +498,7 @@ The union function uses the sequence of the parameters to determine the order an
 
 For arrays, the function iterates through each element in the first parameter and adds it to the result if it isn't already present. Then, it repeats the process for the second parameter and any other parameters. If a value is already present, its earlier placement in the array is preserved.
 
-For objects, property names and values from the first parameter are added to the result. For later parameters, any new names are added to the result. If a later parameter has a property with the same name, that value overwrites the existing value. The order of the properties isn't guaranteed.
+For objects, property names and values from the first parameter are added to the result. For later parameters, any new names are added to the result. Property name comparison is case-insensitive: if a later parameter has a property with the same name (regardless of casing), that later property's value and key casing overwrite the existing entry. The order of the properties isn't guaranteed.
 
 The union function merges not only the top-level elements but also recursively merges any nested objects within them. Nested array values aren't merged. See the second example in the following section.
 

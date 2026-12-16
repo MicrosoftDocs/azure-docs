@@ -2,7 +2,7 @@
 title: Bicep functions - arrays
 description: Describes the functions to use in a Bicep file for working with arrays.
 ms.topic: reference
-ms.date: 06/03/2026
+ms.date: 12/14/2026
 ms.custom:
   - devx-track-bicep
   - sfi-ropc-nochange
@@ -24,7 +24,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| convertToArray |Yes |int, string, array, or object |The value to convert to an array. |
+| convertToArray |Yes |any |The value to convert to an array. Accepts any type, including `int`, `string`, `bool`, `null`, `array`, or `object`. |
 
 ### Return value
 
@@ -114,7 +114,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | container |Yes |array, object, or string |The value that contains the value to find. |
-| itemToFind |Yes |string or int |The value to find. |
+| itemToFind |Yes |any (for array) or string (for object or string) |The value to find. For arrays, any type is supported (exact match for primitives, case-sensitive for strings, deep comparison for arrays and objects). For objects and strings, `itemToFind` must be a `string`. |
 
 ### Return value
 
@@ -234,7 +234,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| itemToTest |Yes |array, object, or string |The value to check if it's empty or null. |
+| itemToTest |Yes |array, object, string, or null |The value to check if it's empty or null. |
 
 ### Return value
 
@@ -296,7 +296,7 @@ In the [conditional expression](./operators-logical.md#conditional-expression--)
 
 `first(arg1)`
 
-Returns the first element of the array, or first character of the string.
+Returns the first element of the array, or first character of the string. If an empty string is provided, returns an empty string (`''`). If an empty array is provided, returns `null`.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -308,7 +308,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-The type (string, int, array, or object) of the first element in an array, or the first character of a string.
+The first element of the array (of any type, or `null` if the array is empty), or a string containing the first character of the string (or `''` if the string is empty).
 
 ### Example
 
@@ -344,7 +344,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arrayToFlattern |Yes |array |The array of subarrays to flatten.|
+| arrayToFlatten |Yes |array of arrays |The array of subarrays to flatten. Every element of the input array must itself be an array; non-array elements fail compilation (`BCP309`/`BCP033`). |
 
 ### Return value
 
@@ -382,7 +382,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | arrayToSearch | Yes | array | The array to use for finding the index of the searched item. |
-| itemToFind | Yes | int, string, array, or object | The item to find in the array. |
+| itemToFind | Yes | any | The item to find in the array. Supports any type, including `int`, `string`, `bool`, `null`, `array`, and `object`. |
 
 ### Return value
 
@@ -457,13 +457,13 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array or object |The first value to use for finding common elements. |
-| arg2 |Yes |array or object |The second value to use for finding common elements. |
-| more arguments |No |array or object |More values to use for finding common elements. |
+| arg1 |Yes |array or object |The first value to use for finding common elements. All arguments must be arrays or all must be objects; mixing arrays and objects isn't supported. |
+| arg2 |Yes |array or object |The second value to use for finding common elements. Must match the type of `arg1`. |
+| more arguments |No |array or object |More values to use for finding common elements. Must match the type of `arg1`. |
 
 ### Return value
 
-An array or object with the common elements. The order of the elements is determined by the first array parameter.
+An array or object with the common elements. For arrays, the order of the elements is determined by the first array parameter. For objects, key comparison is case-sensitive.
 
 ### Example
 
@@ -542,7 +542,7 @@ The output from the preceding example is:
 
 `last(arg1)`
 
-Returns the last element of the array, or last character of the string.
+Returns the last element of the array, or last character of the string. If an empty string is provided, returns an empty string (`''`). If an empty array is provided, returns `null`.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -554,7 +554,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-The type (string, int, array, or object) of the last element in an array, or the last character of a string.
+The last element of the array (of any type, or `null` if the array is empty), or a string containing the last character of the string (or `''` if the string is empty).
 
 ### Example
 
@@ -591,7 +591,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | arrayToSearch | Yes | array | The array to use for finding the index of the searched item. |
-| itemToFind | Yes | int, string, array, or object | The item to find in the array. |
+| itemToFind | Yes | any | The item to find in the array. Supports any type, including `int`, `string`, `bool`, `null`, `array`, and `object`. |
 
 ### Return value
 
@@ -741,9 +741,11 @@ You can find more examples in these quickstart Bicep files:
 
 ## max
 
-`max(arg1)`
+`max(arg1, [arg2], ...)`
 
-Returns the maximum value from an array of integers or a comma-separated list of integers.
+`max(arrayOfInts)`
+
+Returns the maximum value from a non-empty array of integers or a comma-separated list of one or more integers.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -751,7 +753,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array of integers, or comma-separated list of integers |The collection to get the maximum value. |
+| arg1 |Yes |int or array of integers |A non-empty array of integers, or the first integer in a comma-separated list of integers. Passing an empty array fails evaluation; guard potentially empty arrays before calling `max`. |
+| additional arguments |No |int |Additional integers to compare when passing individual integer arguments. |
 
 ### Return value
 
@@ -783,9 +786,11 @@ The output from the preceding example with the default values is:
 
 ## min
 
-`min(arg1)`
+`min(arg1, [arg2], ...)`
 
-Returns the minimum value from an array of integers or a comma-separated list of integers.
+`min(arrayOfInts)`
+
+Returns the minimum value from a non-empty array of integers or a comma-separated list of one or more integers.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -793,7 +798,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array of integers, or comma-separated list of integers |The collection to get the minimum value. |
+| arg1 |Yes |int or array of integers |A non-empty array of integers, or the first integer in a comma-separated list of integers. Passing an empty array fails evaluation; guard potentially empty arrays before calling `min`. |
+| additional arguments |No |int |Additional integers to compare when passing individual integer arguments. |
 
 ### Return value
 
@@ -1002,9 +1008,9 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |array or object |The first value to use for joining elements. |
-| arg2 |Yes |array or object |The second value to use for joining elements. |
-| more arguments |No |array or object |More values to use for joining elements. |
+| arg1 |Yes |array or object |The first value to use for joining elements. All arguments must be arrays or all must be objects; mixing arrays and objects isn't supported. |
+| arg2 |Yes |array or object |The second value to use for joining elements. Must match the type of `arg1`. |
+| more arguments |No |array or object |More values to use for joining elements. Must match the type of `arg1`. |
 
 ### Return value
 
@@ -1016,7 +1022,7 @@ The union function uses the sequence of the parameters to determine the order an
 
 For arrays, the function iterates through each element in the first parameter and adds it to the result if it isn't already present. Then, it repeats the process for the second parameter and any more parameters. If a value is already present, its earlier placement in the array is preserved.
 
-For objects, property names and values from the first parameter are added to the result. For later parameters, any new names are added to the result. If a later parameter has a property with the same name, that value overwrites the existing value. The order of the properties isn't guaranteed.
+For objects, property names and values from the first parameter are added to the result. For later parameters, any new names are added to the result. Property name comparison is case-insensitive: if a later parameter has a property with the same name (regardless of casing), that later property's value and key casing overwrite the existing entry. The order of the properties isn't guaranteed.
 
 The union function merges not only the top-level elements but also recursively merges any nested objects within them. Nested array values aren't merged. See the second example in the following section.
 

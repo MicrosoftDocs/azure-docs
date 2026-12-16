@@ -164,7 +164,11 @@ This table summarizes assessment support and limitations for VMware vSphere virt
 
 ### VM requirements (agent-based)
 
-The table summarizes VMware vSphere VM support for VMware vSphere VMs you want to migrate using agent-based migration.
+The following table summarizes support requirements for agent-based migrations of VMware VMs and physical servers. These migrations use a replication appliance and a Mobility service agent installed on each server you want to migrate. 
+
+Learn more:
+  - [VMWare: Agent-based migrations](tutorial-migrate-vmware-agent.md).
+  - [Physical servers: Agent-based migrations](tutorial-migrate-physical-virtual-machines.md).
 
 **Support** | **Details**
 --- | ---
