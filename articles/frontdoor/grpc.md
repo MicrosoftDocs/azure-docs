@@ -69,6 +69,7 @@ The following behavior applies to gRPC-enabled routes during the preview:
 | Tiers | Standard and Premium only. |
 | Transport | HTTPS and HTTP/2 are required from client to Front Door and from Front Door to origin. |
 | RPC patterns | Unary, client-streaming, server-streaming, and bidirectional-streaming calls are supported. |
+| Idle bidirectional streams | A fixed client-inactivity timeout can end an otherwise healthy bidirectional stream. See [Mitigate idle timeouts on bidirectional streams](#mitigate-idle-timeouts-on-bidirectional-streams). |
 | Route matching | Use a complete `/package.Service/Method` path, or intentionally use a broad pattern such as `/*`. |
 | Caching | Caching isn't supported and is disabled on gRPC-enabled routes. |
 | Redirects and forwarding | Redirects aren't valid for gRPC traffic. Keep route and rule-set forwarding configured for HTTPS. |
@@ -130,6 +131,27 @@ The screenshot shows an example route. Use your own domain, origin group, and RP
 Rule sets and Edge Actions are supported on gRPC-enabled routes. If a rule set configures the forwarding protocol to HTTP, Azure Front Door returns an HTTP `301` response to the gRPC client. This response doesn't enable redirect support for gRPC traffic. Keep route and rule-set forwarding configured for HTTPS.
 
 If you configure the route through infrastructure as code, explicitly use compatible HTTPS and gRPC settings. Incompatible HTTP protocol combinations are rejected.
+
+## Mitigate idle timeouts on bidirectional streams
+
+During the preview, Azure Front Door applies a fixed 10-second inactivity timeout to the client-to-Front Door direction of an HTTP/2 request. This timer resets only when Front Door receives request-body (`DATA`) frames from the client. It doesn't reset on response data sent from the origin to the client, and it doesn't reset on HTTP/2 `PING` frames.
+
+This behavior can affect bidirectional-streaming gRPC calls. A bidirectional stream can remain open and healthy from the origin's perspective even while the client has nothing new to send. If the client doesn't send a message for 10 seconds, Front Door ends the stream with an HTTP/2 `RST_STREAM` and a `PROTOCOL_ERROR` code, even though the origin is still actively sending responses on the same stream.
+
+> [!NOTE]
+> Client-side HTTP/2 keepalive `PING` frames don't prevent this timeout. `PING` frames operate at the connection level, not at the per-stream request-body level that this timer monitors.
+
+### Stopgap: send application-level heartbeats
+
+Until Front Door provides a dedicated, configurable idle timeout for gRPC streams, mitigate this limitation on the client by sending an application-level heartbeat message on the stream at an interval strictly less than 10 seconds. For example, define a lightweight heartbeat message in your `.proto` contract, and have the client send it on the open stream whenever it would otherwise stay silent. The origin must recognize and safely ignore these heartbeat messages.
+
+| Client heartbeat interval | Outcome |
+| --- | --- |
+| 5 seconds | Recommended starting point. Leaves headroom for network jitter and scheduling delay. |
+| 8-9 seconds | Below the timeout, but with little margin for delay. |
+| 10 seconds or more | Unsafe. Coincides with or exceeds the timeout and doesn't prevent the stream reset. |
+
+This mitigation is a temporary, client-side workaround for a Front Door preview limitation, not general gRPC keepalive guidance. gRPC recommends against sending HTTP/2 keepalive `PING` frames more often than roughly once a minute, and many gRPC servers reject more frequent `PING` intervals. The heartbeat described here is a separate, application-level gRPC message sent on the stream, not an HTTP/2 `PING`, so it isn't subject to that guidance. Remove or relax this workaround after Front Door removes the current fixed timeout for gRPC streams.
 
 ## Test with grpcurl
 
