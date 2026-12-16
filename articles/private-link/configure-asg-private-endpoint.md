@@ -165,10 +165,9 @@ You can associate an ASG with an existing private endpoint. The following proced
 
 > [!IMPORTANT]
 >
-> MSFT is aware of an active issue impacting some private endpoints that have been associated with an ASG that was manually approved. Depending on the target resource type, previously approved endpoints can have their connection status switched from 'Approved' to 'Pending'. We have found that existing connections will remain intact without any data path issues, but it is recommended to communicate with the owner of the target resource in order to reestablish an approved connection.
+> Microsoft is aware of an active issue impacting some private endpoints that are associated with an ASG and were manually approved. Depending on the target resource type, previously approved endpoints can have their connection status switched from `Approved` to `Pending`. Existing connections remain intact without any data path issues, but you should communicate with the owner of the target resource to reestablish an approved connection.
 > 
-> We are working quickly to resolve this issue and request customers to raise a support request for any suspected impact
-
+> Microsoft is working quickly to resolve this issue. Raise a support request for any suspected impact.
 
 
 # [**Portal**](#tab/portal)
