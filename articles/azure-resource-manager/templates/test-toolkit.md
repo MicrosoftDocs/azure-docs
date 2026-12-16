@@ -16,7 +16,7 @@ The toolkit contains four sets of tests:
 
 - [Test cases for ARM templates](template-test-cases.md)
 - [Test cases for parameter files](parameter-file-test-cases.md)
-- [Test cases for createUiDefinition.json](createUiDefinition-test-cases.md)
+- [Test cases for createUiDefinition.json](createuidefinition-test-cases.md)
 - [Test cases for all files](all-files-test-cases.md)
 
 > [!NOTE]
@@ -173,7 +173,7 @@ To test one file in that folder, add the `-File` parameter. However, the folder 
 Test-AzTemplate -TemplatePath $TemplateFolder -File cdn.json
 ```
 
-By default, all tests are run. To specify individual tests to run, use the `-Test` parameter and provide the test name. For the test names, see [ARM templates](template-test-cases.md), [parameter files](parameter-file-test-cases.md), [createUiDefinition.json](createUiDefinition-test-cases.md), and [all files](all-files-test-cases.md).
+By default, all tests are run. To specify individual tests to run, use the `-Test` parameter and provide the test name. For the test names, see [ARM templates](template-test-cases.md), [parameter files](parameter-file-test-cases.md), [createUiDefinition.json](createuidefinition-test-cases.md), and [all files](all-files-test-cases.md).
 
 ```powershell
 Test-AzTemplate -TemplatePath $TemplateFolder -Test "Resources Should Have Location"
@@ -411,7 +411,7 @@ For Pipeline YAML definition:
 
 - To learn about the template tests, see [Test cases for ARM templates](template-test-cases.md).
 - To test parameter files, see [Test cases for parameter files](parameters.md).
-- For createUiDefinition tests, see [Test cases for createUiDefinition.json](createUiDefinition-test-cases.md).
+- For createUiDefinition tests, see [Test cases for createUiDefinition.json](createuidefinition-test-cases.md).
 - To learn about tests for all files, see [Test cases for all files](all-files-test-cases.md).
 - For a Learn module that covers using the test toolkit, see [Validate Azure resources by using the ARM Template Test Toolkit](/training/modules/arm-template-test/).
 

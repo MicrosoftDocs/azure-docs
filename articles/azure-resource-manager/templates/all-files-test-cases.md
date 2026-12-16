@@ -161,4 +161,4 @@ The following example **passes**.
 - To learn about the test toolkit, see [Use ARM template test toolkit](test-toolkit.md).
 - For ARM template tests, see [Test cases for ARM templates](template-test-cases.md)
 - To test parameter files, see [Test cases for parameter files](parameters.md).
-- For createUiDefinition tests, see [Test cases for createUiDefinition.json](createUiDefinition-test-cases.md)
+- For createUiDefinition tests, see [Test cases for createUiDefinition.json](createuidefinition-test-cases.md)
