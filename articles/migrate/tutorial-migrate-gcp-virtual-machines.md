@@ -65,8 +65,8 @@ Although we recommend that you try out an assessment, performing an assessment i
 ## Prerequisites
 
 - Ensure that the GCP VMs you want to migrate are running a supported operating system (OS) version. GCP VMs are treated like physical machines for the migration. Review the [supported operating systems and kernel versions](../site-recovery/vmware-physical-azure-support-matrix.md#replicated-machines) for the physical server migration workflow. You can use standard commands like `hostnamectl` or `uname -a` to check the OS and kernel versions for your Linux VMs. We recommend that you perform a test migration to validate if the VM works as expected before you proceed with the actual migration.
-- Make sure your GCP VMs comply with the [supported configurations](./migrate-support-matrix-physical-migration.md#physical-server-requirements) for migration to Azure.
-- Verify that the GCP VMs that you replicate to Azure comply with [Azure VM requirements](./migrate-support-matrix-physical-migration.md#azure-vm-requirements).
+- Ensure your GCP VMs comply with the [supported configurations](./migrate-support-matrix-physical-migration.md) for migration to Azure.
+- Verify that the GCP VMs that you replicate to Azure comply with [Azure VM requirements](./migrate-support-matrix-physical-migration.md).
 - Some changes are needed on the VMs before you migrate them to Azure:
     - For some operating systems, Azure Catalyst makes these changes automatically.
     - Make these changes before you begin migration. If you migrate the VM before you make the change, the VM might not boot up in Azure.
@@ -245,7 +245,7 @@ A Mobility service agent must be preinstalled on the source GCP VMs to be migrat
 
     ![Screenshot that shows Target settings.](./media/tutorial-migrate-vmware/target-settings.png)
 
-1. In **Compute**, review the VM name, size, OS disk type, and availability configuration (if selected in the previous step). VMs must conform with [Azure requirements](migrate-support-matrix-physical-migration.md#azure-vm-requirements).
+1. In **Compute**, review the VM name, size, OS disk type, and availability configuration (if selected in the previous step). VMs must conform with [Azure requirements](migrate-support-matrix-physical-migration.md).
 
     - **VM size**: If you're using assessment recommendations, the VM size dropdown list shows the recommended size. Otherwise, Azure Catalyst picks a size based on the closest match in the Azure subscription. Alternatively, pick a manual size in **Azure VM size**.
     - **OS disk**: Specify the OS (boot) disk for the VM. The OS disk is the disk that has the operating system bootloader and installer.

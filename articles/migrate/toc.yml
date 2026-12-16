@@ -293,12 +293,10 @@ items:
     href: server-redeploy.md
   - name: Support Matrix
     items:
-    - name: Overview of server migration methods
-      href: server-migrate-overview.md
     - name: VMware vSphere migration requirements
       href: migrate-support-matrix-vmware-migration.md
-    - name: Physical Agent-based migration requirements
-      href: ../site-recovery/vmware-physical-azure-support-matrix.md?toc=/azure/migrate/toc.json
+    - name: Physical servers agent-based migration requirements
+      href: migrate-support-matrix-physical-migration.md
     - name: Hyper-V migration requirements
       href: migrate-support-matrix-hyper-v-migration.md
 - name: Modernize applications

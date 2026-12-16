@@ -60,7 +60,7 @@ In large-scale VDI environments, tens of thousands of users might need to access
 Azure Files supports both **FSLogix** and **non-FSLogix** profile storage scenarios. This guidance provides recommended file share configurations based on the number of concurrent virtual desktop users, expected IOPS per user, and storage type (HDD or SSD). In general, FSLogix enables more efficient handle usage compared to non-FSLogix.
 
 > [!TIP]
-> Azure Files has a 2,000 concurrent handle limit per file and directory, and a 10,000 concurrent handle limit for the root directory of a share. This article is written with those limits in mind. However, for SSD file shares, these limits are soft. To scale beyond these limits, you can [enable metadata caching](smb-performance.md#register-for-the-metadata-caching-feature) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
+> Azure Files has a 2,000 concurrent handle limit per file and directory, and a 10,000 concurrent handle limit for the root directory of a share. This article is written with those limits in mind. However, for SSD file shares, these limits are soft. To scale beyond these limits, you can [enable metadata caching](smb-performance.md#register-for-metadata-caching) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
 
 ### FSLogix profile containers
 
@@ -81,16 +81,16 @@ The following table lists general recommendations for **FSLogix profile containe
 | **Number of concurrent FSLogix users** | **Recommended file storage** | **Notes** |
 | - | - | - |
 | Less than 2,000 users | HDD pay-as-you-go or provisioned v2 file shares | Acceptable for light workloads or low concurrency |
-| 2,000-5,000 users | 1-2 SSD file shares with [metadata caching](smb-performance.md#register-for-the-metadata-caching-feature) | SSD improves sign-in performance; handles remain well below 10,000 per share |
+| 2,000-5,000 users | 1-2 SSD file shares with [metadata caching](smb-performance.md#register-for-metadata-caching) | SSD improves sign-in performance; handles remain well below 10,000 per share |
 | 5,000-10,000 users | 2-4 SSD file shares, distributed evenly | Shares must be partitioned correctly |
-| More than 10,000 users | Multiple SSD file shares with [metadata caching](smb-performance.md#register-for-the-metadata-caching-feature) and [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview) | Register for increased handle limits and enable metadata caching for large-scale environments |
+| More than 10,000 users | Multiple SSD file shares with [metadata caching](smb-performance.md#register-for-metadata-caching) and [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview) | Register for increased handle limits and enable metadata caching for large-scale environments |
 
 ### Non-FSLogix profile storage
 
 If you're not using FSLogix, you might be using roaming user profiles or folder redirection in Windows.
 
 > [!NOTE]
-> Non-FSLogix profiles are more likely to hit the per-directory or per-file handle limit of 2,000 concurrent handles. If you need to scale beyond this limit, you can use SSD file shares, [enable metadata caching](smb-performance.md#register-for-the-metadata-caching-feature), and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
+> Non-FSLogix profiles are more likely to reach the per-directory or per-file handle limit of 2,000 concurrent handles. To scale beyond this limit, use SSD file shares, [enable metadata caching](smb-performance.md#register-for-metadata-caching), and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
 
 The following table lists general recommendations for **non-FSLogix** profile storage based on the number of concurrent users under these conditions:
 
@@ -105,7 +105,7 @@ The following table lists general recommendations for **non-FSLogix** profile st
 | Less than 400 users | HDD pay-as-you-go file shares | Suitable for low-concurrency workloads with minimal IOPS demands. |
 | 400-1,000 users | HDD provisioned v2 file shares or multiple HDD pay-as-you-go file shares | Might require tuning for peak sign-in bursts. HDD provisioned v2 file shares can use [credit-based bursting](understand-performance.md#bursting) for short IOPS peaks. |
 | 1,000-2,000 users | SSD or multiple HDD file shares | SSDs recommended due to better metadata latency. |
-| More than 2,000 users | Multiple SSD file shares with [metadata caching](smb-performance.md#register-for-the-metadata-caching-feature) and [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview) | Critical to avoid handle limits and achieve consistent sign-in performance. |
+| More than 2,000 users | Multiple SSD file shares with [metadata caching](smb-performance.md#register-for-metadata-caching) and [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview) | Critical to avoid handle limits and achieve consistent sign-in performance. |
 
 ### Understand user profile sign-in and sign-out behavior
 
@@ -176,7 +176,7 @@ If you're using [MSIX App attach or App attach](/azure/virtual-desktop/app-attac
 
 If you're using App attach with CimFS, the disk images only consume handles on the disk image files. They don't consume handles on the root directory or the directory containing the disk image. However, because a CimFS image is a combination of the .cim file and at least two other files, for every VM mounting the disk image, you need one handle each for three files in the directory. So if you have 100 VMs, you need 300 file handles.
 
-You might run out of file handles if the number of VMs per app exceeds 2,000. In this case, use an additional Azure file share or [enable metadata caching for SSD file shares](smb-performance.md#register-for-the-metadata-caching-feature) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
+You might run out of file handles if the number of VMs per app exceeds 2,000. In this case, use an extra Azure file share or [enable metadata caching for SSD file shares](smb-performance.md#register-for-metadata-caching) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
 
 #### App attach with VHD/VHDX
 
@@ -188,7 +188,7 @@ In another example, 100 VMs accessing 20 apps require 2,000 root directory handl
 
 If you're hitting the limits on maximum concurrent handles for the root directory, use an additional Azure file share.
 
-If you're hitting the limits on maximum concurrent handles per file/directory, use an additional Azure file share or [enable metadata caching for SSD file shares](smb-performance.md#register-for-the-metadata-caching-feature) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
+If you reach the limits on maximum concurrent handles per file or directory, use an extra Azure file share or [enable metadata caching for SSD file shares](smb-performance.md#register-for-metadata-caching) and register for [increased file handle limits (preview)](smb-performance.md#register-for-increased-file-handle-limits-preview).
 
 ## See also
 

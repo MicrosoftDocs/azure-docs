@@ -343,13 +343,13 @@ items:
             displayName: deployer,deployment,environment
             href: bicep-functions-deployment.md
           - name: File functions
-            displayName: loadFileAsBase64,loadJsonContent,loadYamlContent,loadTextContent
+            displayName: loadDirectoryFileInfo,loadFileAsBase64,loadJsonContent,loadYamlContent,loadTextContent
             href: bicep-functions-files.md
           - name: Flow-control functions
             displayName: fail
             href: bicep-functions-flow-control.md
           - name: Lambda functions
-            displayName: filter,groupBy,map,mapValue,reduce,sort,toObject
+            displayName: filter,groupBy,map,mapValues,reduce,sort,toObject
             href: bicep-functions-lambda.md
           - name: Logical functions
             displayName: bool
@@ -364,13 +364,13 @@ items:
             displayName: externalInput,getSecret,readEnvironmentVariable
             href: bicep-functions-parameters-file.md
           - name: Resource functions
-            displayName: extensionResourceId,getSecret,listAccountSas,ListKeys,listSecrets,list,managementGroupResourceId,pickZones,providers,reference,resourceId,roleDefinitions,subscriptionResourceId,tenantResourceId,toLogicalZone,toLogicalZones,toPhysicalZone,toPhysicalZones
+            displayName: exists,existingResource,extensionResourceId,getRoleAssignmentName,getSecret,listAccountSas,ListKeys,listSecrets,list,managementGroupResourceId,pickZones,providers,reference,resourceId,roleDefinitions,subscriptionResourceId,tenantResourceId,toLogicalZone,toLogicalZones,toPhysicalZone,toPhysicalZones
             href: bicep-functions-resource.md
           - name: Scope functions
             displayName: managementGroup,resourceGroup,subscription,tenant
             href: bicep-functions-scope.md
           - name: String functions
-            displayName: base64,base64ToJson,base64ToString,concat,contains,dataUri,dataUriToString,empty,endsWith,first,format,guid,indexOf,join,json,last,lastIndexOf,length,like,newGuid,padLeft,replace,skip,split,startsWith,string,substring,take,toLower,toUpper,trim,uniqueString,uri,uriComponent,uriComponentToString
+            displayName: base64,base64ToJson,base64ToString,buildUri,concat,contains,dataUri,dataUriToString,empty,endsWith,first,format,guid,indexOf,join,json,last,lastIndexOf,length,like,nameof,newGuid,padLeft,parseUri,replace,skip,split,startsWith,string,substring,take,toLower,toUpper,trim,uniqueString,uri,uriComponent,uriComponentToString
             href: bicep-functions-string.md
       - name: Operators
         items:
