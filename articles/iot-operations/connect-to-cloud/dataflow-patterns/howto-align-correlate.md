@@ -1,8 +1,8 @@
 ---
 title: Align and correlate records
 description: Align records by timestamp and correlate delayed measurements by ID with customer-built stateful processing in data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

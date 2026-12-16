@@ -1,8 +1,8 @@
 ---
 title: Noise reduction
 description: Reduce noise and message volume with a ten-reading tumbling window in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

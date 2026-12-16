@@ -1,8 +1,8 @@
 ---
 title: Fit and activate an approved model
 description: Fit a candidate model in a customer application, validate it, and persist approved coefficients in the state store for data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Report meaningful value changes
 description: Compare each incoming reading with the last reported value for its asset to publish meaningful changes with a custom stateful data flow graph.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to
