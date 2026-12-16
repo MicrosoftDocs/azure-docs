@@ -1,8 +1,8 @@
 ---
 title: Configure and view live data
 description: Use the operations experience web UI or the VS Code extension to view live data streamed from your assets.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 11/09/2026

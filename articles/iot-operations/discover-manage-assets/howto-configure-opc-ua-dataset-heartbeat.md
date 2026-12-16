@@ -1,8 +1,8 @@
 ---
 title: Configure OPC UA dataset heartbeats
 description: Configure the connector for OPC UA to write a dataset heartbeat counter to an OPC UA server so that the server can monitor connector liveness.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

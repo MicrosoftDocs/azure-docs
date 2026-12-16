@@ -1,8 +1,8 @@
 ---
 title: Configure declarative OPC UA WoT onboarding
 description: Configure declarative Web of Things (WoT) onboarding by using Thing Descriptions referenced in OPC UA device endpoint configuration.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

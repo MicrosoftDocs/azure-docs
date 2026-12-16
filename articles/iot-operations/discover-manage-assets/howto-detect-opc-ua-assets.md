@@ -1,9 +1,9 @@
 ---
 title: OPC UA asset discovery
 description: Learn how to automatically discover and configure OPC UA assets at the edge by enabling and tuning the discovery modes of the connector for OPC UA.
-author: dominicbetts
+author: yujinkim-msft
 ms.subservice: azure-akri
-ms.author: dobett
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 07/03/2026
