@@ -1,7 +1,7 @@
 ---
 title: Troubleshoot Azure Artifact Validation Service
 description: Diagnose registration, authorization, image access, long-running operations, failed validation runs, and cleanup problems.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: troubleshooting
 author: vishalvms06
@@ -105,6 +105,10 @@ jq empty plan-configuration.json
 This command checks JSON syntax only, not the plan contract. Compare the document with the [canonical example](quickstart.md#create-the-plan-document).
 
 ## VHD access fails
+
+First verify the service identity in the tenant containing both the storage account and validation subscription. The application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Use the portal or `az ad sp show` steps in [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd) and check the returned application ID, not just the display name.
+
+An authorization error doesn't prove the service principal is absent. Have an authorized tenant administrator resolve lookup permissions and confirm the tenant context. Only if the service principal is confirmed absent should the administrator add it by using the existing application ID, subject to tenant approval policies. Don't create a new app registration or client secret.
 
 Follow [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd). Verify that both roles are assigned to the application's service-principal object ID in the storage tenant, not its application ID or the submitting user:
 
