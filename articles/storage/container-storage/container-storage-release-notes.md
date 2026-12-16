@@ -38,7 +38,7 @@ A **major release** introduces significant changes, often including new features
 
 ## Version 2.2.3
 
-### Improvements and issues that are fixed
+### Improvements and fixed issues
 
 - Certificate trust update: Includes the certificate package updates introduced in version 2.2.2 to remove trust for the eMudhra certificate authority. Clusters with auto-upgrade disabled should update to 2.2.3 manually. See [Auto-upgrade policy](#auto-upgrade-policy).
 - Security enhancements: Includes the security fixes from version 2.2.2 and addresses additional critical security vulnerabilities.
