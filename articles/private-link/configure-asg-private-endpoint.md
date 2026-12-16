@@ -162,6 +162,15 @@ You can associate an ASG with an existing private endpoint. The following proced
 > [!IMPORTANT]
 > You must have a previously deployed private endpoint to proceed with the steps in this section. The example endpoint used in this section is named **myPrivateEndpoint**. Replace the example with your private endpoint.
 
+
+> [!IMPORTANT]
+>
+> MSFT is aware of an active issue impacting some private endpoints that have been associated with an ASG that was manually approved. Depending on the target resource type, previously approved endpoints can have their connection status switched from 'Approved' to 'Pending'. We have found that existing connections will remain intact without any data path issues, but it is recommended to communicate with the owner of the target resource in order to reestablish an approved connection.
+> 
+> We are working quickly to resolve this issue and request customers to raise a support request for any suspected impact
+
+
+
 # [**Portal**](#tab/portal)
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
