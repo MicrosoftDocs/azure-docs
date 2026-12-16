@@ -143,7 +143,7 @@ Follow these steps to create a Managed Instance plan and deploy an app to it:
 | Setting | Value |
 | --- | --- |
 | Windows Plan | Use default plan or create new (for example, 'contoso-mi-plan') |
-| Pricing plans* | Select a pricing plan. If Pv3, Pmv3, Pv4, or Pmv4 isn't visible in _pricing plans_, confirm region availability or request more quota. |
+| Pricing plans* | Select a pricing plan. If PV3, PmV3, PV4, or PmV4 isn't visible in _pricing plans_, confirm region availability or request more quota. |
 
 On the Advanced tab, provide the following details.
 

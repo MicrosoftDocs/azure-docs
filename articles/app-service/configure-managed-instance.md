@@ -267,15 +267,15 @@ The addressable memory of a Managed Instance on Azure App Service worker instanc
 
 | Pricing plan | Cores | Memory (MB) |
 | --- | --- | --- |
-| P0v3/P0v4 | 1 | 2048 |
-| P1v3/P1v4 | 2 | 5952 |
-| P2v3/P2v4 | 4 | 13440 |
-| P3v3/P3v4 | 8 | 28672 |
-| P1MV3/P1Mv4 | 2 | 13440 |
-| P2MV3/P2Mv4 | 4 | 28672 |
-| P3MV3/P3Mv4 | 8 | 60160 |
-| P4MV3/P4Mv4 | 16 | 121088 |
-| P5MV3/P5Mv4 | 32 | 246016 |
+| P0V3/P0V4 | 1 | 2048 |
+| P1V3/P1V4 | 2 | 5952 |
+| P2V3/P2V4 | 4 | 13440 |
+| P3V3/P3V4 | 8 | 28672 |
+| P1mV3/P1mV4 | 2 | 13440 |
+| P2mV3/P2mV4 | 4 | 28672 |
+| P3mV3/P3mV4 | 8 | 60160 |
+| P4mV3/P4mV4 | 16 | 121088 |
+| P5mV3/P5mV4 | 32 | 246016 |
 
 ### Which Azure Storage service should I use to upload a configuration (install) script?
 
