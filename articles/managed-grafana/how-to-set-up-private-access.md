@@ -3,8 +3,8 @@ title: How to set up private access in Azure Managed Grafana
 titlesuffix: Azure Managed Grafana
 description: How to disable public access to your Azure Managed Grafana workspace and configure private endpoints.
 #CustomerIntent: As a data professional or developer I want to configure private access to an Azure Managed Grafana workspace.
-author: maud-lv
-ms.author: malev
+author: weng5e
+ms.author: wuweng
 ms.service: azure-managed-grafana
 ms.topic: how-to 
 ms.date: 12/15/2026
