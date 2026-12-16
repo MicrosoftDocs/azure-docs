@@ -3,11 +3,11 @@ title: How to set up private access in Azure Managed Grafana
 titlesuffix: Azure Managed Grafana
 description: How to disable public access to your Azure Managed Grafana workspace and configure private endpoints.
 #CustomerIntent: As a data professional or developer I want to configure private access to an Azure Managed Grafana workspace.
-author: maud-lv
-ms.author: malev
+author: weng5e
+ms.author: wuweng
 ms.service: azure-managed-grafana
 ms.topic: how-to 
-ms.date: 12/03/2025
+ms.date: 12/15/2026
 ms.custom:
   - how-to
   - devx-track-azurecli
@@ -78,7 +78,7 @@ az grafana update --name <grafana-workspace> ---resource-group <resource-group> 
 
 Once you disabled public access, set up a [private endpoint](../private-link/private-endpoint-overview.md) with Azure Private Link. Private endpoints allow access to your Azure Managed Grafana workspace using a private IP address from a virtual network.
 
-Even if the Grafana instance is configured to use private network only, the traffic to the SSO endpoint (used for Single Sign-on OAuth authentication), goes over public network. 
+Even if you configure the Grafana instance to use private network only, traffic to the SSO endpoint (used for Single Sign-on OAuth authentication) goes over the public network. Before you integrate the private endpoint with a private DNS zone, read [Configure DNS for the private endpoint](#configure-dns-for-the-private-endpoint).
 
 ### [Portal](#tab/azure-portal)
 
@@ -125,6 +125,9 @@ Even if the Grafana instance is configured to use private network only, the traf
    1. For **Integrate with private DNS zone**, select **Yes** to integrate your private endpoint with a private DNS zone. You can also use your own DNS servers or create DNS records using the host files on your virtual machines.
 
    1. A subscription and resource group for your private DNS zone are preselected. You can change them optionally.
+
+    > [!IMPORTANT]
+    > The integration adds two records to the zone: one for your workspace, and one for the shared regional SSO endpoint. If the private DNS zone is shared with other teams, or is linked to virtual networks that use other Azure Managed Grafana workspaces, the SSO record breaks sign-in for those workspaces. See [Configure DNS for the private endpoint](#configure-dns-for-the-private-endpoint).
 
     To learn more about DNS configuration, go to [Name resolution for resources in Azure virtual networks](../virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances.md#name-resolution-that-uses-your-own-dns-server) and [DNS configuration for Private Endpoints](../private-link/private-endpoint-overview.md#dns-configuration). Azure Private Endpoint private DNS zone values for Azure Managed Grafana are listed at [Azure services DNS zone](../private-link/private-endpoint-dns.md#management-and-governance).
 
@@ -180,6 +183,37 @@ Once deployment is complete, you'll get a notification that your endpoint has be
     > | `<location>`                       | Enter an Azure region. Your private endpoint must be in the same region as your virtual network.                                 |`centralus`                                                                                                     |  
 
 ---
+
+## Configure DNS for the private endpoint
+
+A private endpoint for an Azure Managed Grafana workspace publishes two DNS names. Both point to the private IP address of the endpoint.
+
+| DNS name | Example | Used for |
+|---|---|---|
+| Workspace endpoint | `<grafana-workspace>-<hash>.<region-code>.grafana.azure.com` | All requests to your workspace. The name is unique to your workspace. |
+| Regional SSO endpoint | `sso.<region-code>.grafana.azure.com` | The Microsoft Entra ID sign-in redirect. The name is shared by every Azure Managed Grafana workspace in the region. |
+
+To reach your workspace privately, you only need a record for the workspace endpoint. Sign-in works without a private record for the SSO endpoint, because the SSO endpoint is always reachable over the public network.
+
+When you select **Integrate with private DNS zone**, or create a private DNS zone group, Azure adds an A record for both names to the `privatelink.grafana.azure.com` zone. The SSO record sends sign-in traffic for **all** workspaces in that region to your private endpoint. That's fine if the zone is used only by your workspace. If the zone is shared, for example a central zone in a hub-and-spoke network that many teams use, users of other workspaces in the same region can't sign in.
+
+If the zone is shared, or might be shared later, remove the `sso.<region-code>` A record from the zone after the private endpoint is created. Then use one of these options, so that the SSO name still resolves to its public address from the linked virtual networks:
+
+- **Enable fallback to internet** on the virtual network links of the zone. When a name has no record in the zone, Azure DNS resolves the public name. For more information, see [Fallback to internet for Azure Private DNS zones](../dns/private-dns-fallback.md).
+- **Add a CNAME record** for the SSO name that points to the regional public endpoint. For example, for a workspace in East US 2, add a record named `sso.eus2` with the value `eus2.rp-prod.grafana.azure.com`.
+
+> [!NOTE]
+> If you remove the SSO record and don't use either option, the SSO name doesn't resolve (NXDOMAIN) from the linked virtual networks, and sign-in fails. A private DNS zone answers for every name under `privatelink.grafana.azure.com`, including names it has no record for.
+
+Azure doesn't add the SSO record again when you remove it. It's added again only if you delete and recreate the private DNS zone group. If the zone already has a CNAME record for the SSO name, the private DNS zone group can't add the SSO A record and shows a `Failed` provisioning state. The workspace record is still added, and the private endpoint works.
+
+If you use your own DNS servers instead of Azure Private DNS, create a record only for the workspace endpoint.
+
+To check the DNS setup, run the following command from a virtual machine in the linked virtual network. Replace `<region-code>` with the region code from your workspace endpoint. The name must resolve to a public IP address, unless your zone is used only by your own workspace.
+
+```bash
+nslookup sso.<region-code>.grafana.azure.com
+```
 
 ## Manage private link connection
 
