@@ -1,8 +1,8 @@
 ---
 title: Expressions reference for data flows and data flow graphs
 description: Expression language reference for Azure IoT Operations data flows and data flow graphs. Includes positional variables ($1, $2), functions like cToF, operators, data types, metadata, and conditionals.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: reference
