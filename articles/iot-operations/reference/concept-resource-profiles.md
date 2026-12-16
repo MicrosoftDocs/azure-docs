@@ -1,8 +1,8 @@
 ---
 title: Baseline resource profiles for Azure IoT Operations
 description: Learn about measured baseline resource consumption for Azure IoT Operations deployments at idle, including memory and CPU profiles across configurations.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.topic: concept-article
 ms.date: 03/25/2026
 ms.service: azure-iot-operations
