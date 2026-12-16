@@ -2,7 +2,7 @@
 title: Upgrade from Basic Load Balancer
 description: Learn how to migrate from Basic Load Balancer to Standard Load Balancer, including planning, scripts, manual steps, and outbound connectivity considerations.
 ms.service: azure-load-balancer
-ms.author: mbender
+ms.author: diberry
 ms.topic: concept-article
 ms.date: 09/02/2026
 # Customer intent: As an cloud engineer with Basic Load Balancer services, I need guidance and direction on migrating my workloads off Basic to Standard SKUs

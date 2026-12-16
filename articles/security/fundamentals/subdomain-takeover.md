@@ -2,12 +2,12 @@
 title: Prevent dangling DNS entries and avoid subdomain takeover
 description: Learn how dangling DNS records can cause subdomain takeover in Azure, and how to identify, remediate, and prevent takeover risks.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 # Prevent dangling DNS entries and avoid subdomain takeover

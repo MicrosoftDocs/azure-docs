@@ -3,8 +3,8 @@ title: Create and run jobs in your Azure IoT Central application
 description: Azure IoT Central jobs allow for bulk device management capabilities, such as updating properties or running a command.
 ms.service: azure-iot-central
 services: iot-central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.custom:

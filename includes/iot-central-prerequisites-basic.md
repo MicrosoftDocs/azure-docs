@@ -1,6 +1,6 @@
 ---
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-central
 ms.topic: include
 ms.date: 09/08/2025

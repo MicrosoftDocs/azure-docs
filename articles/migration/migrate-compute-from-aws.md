@@ -1,8 +1,8 @@
 ---
 title: Migrate Compute from Amazon Web Services to Azure
 description: Learn how to migrate AWS compute services to Azure, including maintaining feature parity and exploring scenarios like VMs, web apps, and serverless functions.
-author: reginahack
-ms.author: rhackenberg
+author: diberry
+ms.author: diberry
 ms.date: 03/10/2026
 ms.topic: concept-article
 ms.service: azure

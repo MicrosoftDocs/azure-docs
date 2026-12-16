@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 03/12/2025
- ms.author: duau
+ ms.author: diberry
 
 # The numbers in this include are correct. They add on to sections in multiple articles that are already numbered. Please do not change the numbers in any way.
 ---

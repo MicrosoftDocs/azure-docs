@@ -1,10 +1,10 @@
 ---
 title: include file
 description: include file with cluster prerequisites for Ubuntu and VKS clusters
-author: dominicbetts
+author: diberry
 ms.topic: include
 ms.date: 06/16/2025
-ms.author: dobett
+ms.author: diberry
 ms.service: azure-iot-operations
 ---
 

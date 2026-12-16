@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Use Azure IoT Central device groups
 description: Tutorial - Learn how to use device groups to analyze telemetry from  devices in your Azure IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/07/2025
 ms.topic: tutorial
 ms.service: azure-iot-central

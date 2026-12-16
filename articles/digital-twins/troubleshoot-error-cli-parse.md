@@ -3,8 +3,8 @@ title: "Troubleshoot CLI parsing failures"
 titleSuffix: Azure Digital Twins
 description: Learn how to diagnose and resolve parsing failures with the Azure Digital Twins CLI command set.
 ms.service: azure-digital-twins
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: troubleshooting
 ms.date: 04/11/2025
 ---

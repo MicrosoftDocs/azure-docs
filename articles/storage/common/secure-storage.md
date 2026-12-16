@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Storage account
 description: Learn how to secure Azure Storage, with best practices for protecting your storage account and the data it contains.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-storage
 ms.topic: best-practice
 ms.custom: horz-security

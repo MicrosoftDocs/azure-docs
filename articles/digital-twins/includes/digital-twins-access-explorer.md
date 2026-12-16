@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 ms.service: azure-digital-twins
 description: include for accessing Azure Digital Twins Explorer
 ms.topic: include
 ms.date: 02/27/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 Next, select the **Open Azure Digital Twins Explorer (preview)** button.

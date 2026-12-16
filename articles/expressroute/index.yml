@@ -8,8 +8,8 @@ metadata:
   description: Learn about ExpressRoute
   ms.service: azure-expressroute
   ms.topic: landing-page 
-  author: duongau 
-  ms.author: duau 
+  author: diberry 
+  ms.author: diberry 
   ms.date: 12/10/2024
   ms.custom: e2e-hybrid
 

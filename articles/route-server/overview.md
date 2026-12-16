@@ -1,8 +1,8 @@
 ---
 title: What is Azure Route Server?
 description: Learn how Azure Route Server simplifies dynamic routing between network virtual appliances and Azure virtual networks using BGP protocol for automated route management.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: overview
 ms.date: 09/17/2025

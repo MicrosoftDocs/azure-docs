@@ -2,8 +2,8 @@
 title: Adopting DTDL-based industry ontologies
 titleSuffix: Azure Digital Twins
 description: Learn about existing industry ontologies that you can adopt for Azure Digital Twins
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

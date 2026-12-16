@@ -2,8 +2,8 @@
 title: Jobs Concepts (Preview)
 titleSuffix: Azure Device Registry
 description: Learn how Azure Device Registry jobs run namespace-wide operations, such as software updates, against groups of IoT Hub-connected devices.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: concept-article
 ms.date: 10/05/2026

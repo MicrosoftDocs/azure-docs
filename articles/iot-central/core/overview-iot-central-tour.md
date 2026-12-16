@@ -1,8 +1,8 @@
 ---
 title: Take a tour of the Azure IoT Central UI
 description: Become familiar with the key areas of the Azure IoT Central UI that you use to create, manage, and use your IoT solution.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: overview
 ms.service: azure-iot-central

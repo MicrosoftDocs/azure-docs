@@ -1,12 +1,12 @@
 ---
 title: Use Azure Firewall to protect Azure Virtual Desktop
 description: Learn how to use Azure Firewall to protect Azure Virtual Desktop deployments.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 services: firewall
 ms.topic: how-to
 ms.date: 03/26/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As an IT administrator, I want to configure Azure Firewall for Azure Virtual Desktop, so that I can securely manage outbound access and enhance the protection of my virtual desktop environment.
 ---
 

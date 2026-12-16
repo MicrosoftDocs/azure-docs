@@ -3,11 +3,11 @@ title: Attach a cross-subscription backend to an Azure Load Balancer
 titleSuffix: Azure Load Balancer
 description: Learn how to attach a cross-subscription backend to an Azure Load Balancer.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 10/17/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-azurecli, devx-track-azurepowershell
 # Customer intent: As a cloud architect, I want to attach a cross-subscription backend to an Azure Load Balancer, so that I can efficiently manage and distribute network traffic across virtual networks in different subscriptions.
 ---

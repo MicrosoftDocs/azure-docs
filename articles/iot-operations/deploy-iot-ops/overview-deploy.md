@@ -1,8 +1,8 @@
 ---
 title: Deployment overview
 description: Learn about the components that are included in an Azure IoT Operations deployment and the different deployment options to consider for your scenario.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: concept-article
 ms.date: 11/04/2026

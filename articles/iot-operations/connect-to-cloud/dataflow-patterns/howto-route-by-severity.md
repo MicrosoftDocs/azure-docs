@@ -1,8 +1,8 @@
 ---
 title: Route readings by severity
 description: Filter impossible readings, branch by severity, map each path, and merge the results with built-in Azure IoT Operations data flow graph transforms.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

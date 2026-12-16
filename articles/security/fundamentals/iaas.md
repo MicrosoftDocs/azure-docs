@@ -2,14 +2,14 @@
 title: Security best practices for IaaS workloads in Azure
 description: Learn security best practices for Azure IaaS workloads, including VM access control, malware protection, updates, monitoring, encryption, and network exposure.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 02c5b7d2-a77f-4e7f-9a1e-40247c57e7e2
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

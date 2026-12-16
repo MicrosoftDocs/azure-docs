@@ -2,8 +2,8 @@
 title: About ExpressRoute roles and permissions
 titleSuffix: ExpressRoute
 description: Learn about roles and permissions for ExpressRoute circuits and gateways.
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 12/18/2024

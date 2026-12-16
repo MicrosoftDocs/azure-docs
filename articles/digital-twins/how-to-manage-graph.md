@@ -2,8 +2,8 @@
 title: Manage the twin graph and relationships
 titleSuffix: Azure Digital Twins
 description: Learn how to manage a graph of digital twins by connecting them with relationships.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 03/10/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

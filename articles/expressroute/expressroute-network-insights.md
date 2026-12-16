@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute Insights using Network Insights'
 description: Learn about Azure ExpressRoute Insights using Network Insights.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Azure ExpressRoute Insights using Network Insights

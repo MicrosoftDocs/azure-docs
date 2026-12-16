@@ -1,8 +1,8 @@
 ---
 title: 'About Azure DDoS Protection Tier Comparison'
 description: Learn about the available tiers for Azure DDoS Protection.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 ms.topic: concept-article
 ms.date: 10/29/2026

@@ -2,7 +2,7 @@
 title: Configure Azure Firewall application rules with SQL FQDNs
 description: Configure SQL FQDNs in Azure Firewall application rules to control access to SQL server instances from your virtual networks.
 author: duau
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 03/28/2026

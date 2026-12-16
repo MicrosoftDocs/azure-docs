@@ -1,8 +1,8 @@
 ---
 title: Azure Route Server frequently asked questions
 description: Find answers to frequently asked questions about Azure Route Server, including general questions, routing capabilities, and service limitations.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: faq
 ms.date: 09/17/2025

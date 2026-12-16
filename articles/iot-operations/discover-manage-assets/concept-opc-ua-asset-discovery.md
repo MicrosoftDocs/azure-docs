@@ -1,9 +1,9 @@
 ---
 title: OPC UA asset discovery modes
 description: Learn how the connector for OPC UA discovers assets, including DI-based, type-based (preview), and segmented discovery modes, and how start-node and periodic discovery behave.
-author: dominicbetts
+author: yujinkim-msft
 ms.subservice: azure-akri
-ms.author: dobett
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.topic: concept-article
 ms.date: 07/03/2026

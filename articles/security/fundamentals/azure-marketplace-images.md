@@ -2,13 +2,13 @@
 title: Security recommendations for Azure Marketplace images
 description: Review security recommendations for Azure Marketplace images, including Linux, open-source operating system, and Windows Server image checks.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.custom: linux-related-content
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ms.reviewer: mattmcinnes
 ai-usage: ai-assisted
 ---

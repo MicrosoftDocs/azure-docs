@@ -7,8 +7,8 @@ ms.custom:
   - devx-track-azurecli
   - build-2025
 ms.topic: overview
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 09/05/2026
 # Customer intent: As a cloud engineer with Basic public IP services, I need guidance and direction on migrating my workloads off basic to Standard SKUs
 ---

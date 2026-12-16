@@ -1,8 +1,8 @@
 ---
 title: Azure IoT support and help options
 description: How to obtain help and support for questions or problems when you create solutions using Azure IoT Services.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 services: iot
 ms.topic: concept-article

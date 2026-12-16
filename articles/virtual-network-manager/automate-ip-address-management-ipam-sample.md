@@ -1,8 +1,8 @@
 ---
 title: Automate virtual network IPAM with Azure IPAM pools
 description: This article provides a sample PowerShell script to automate the creation and management of VNets using IPAM pools in Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: sample
 ms.date: 07/29/2026

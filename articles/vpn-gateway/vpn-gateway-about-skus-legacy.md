@@ -1,11 +1,11 @@
 ---
 title: VPN Gateway Legacy SKUs
 description: How to work with the old virtual network gateway SKUs, called Standard and High Performance.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 2/27/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to manage legacy VPN gateway SKUs so that I can ensure continuity of service and plan for the upcoming deprecation of these SKUs before the migration deadline.
 ---
 # Work with VPN Gateway legacy SKUs

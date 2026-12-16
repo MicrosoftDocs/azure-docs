@@ -2,11 +2,11 @@
 title: 'Configure a VPN client for P2S Microsoft Entra ID authentication connections'
 titleSuffix: Azure VPN Gateway
 description: Learn how to configure the Azure VPN Client for Windows and macOS with Microsoft Entra ID authentication, and review the Linux client retirement guidance.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 08/31/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - linux-related-content
   - sfi-image-nochange

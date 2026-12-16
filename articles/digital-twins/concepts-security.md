@@ -2,8 +2,8 @@
 title: Security for Azure Digital Twins solutions
 titleSuffix: Azure Digital Twins
 description: Learn about Azure Digital Twins security best practices.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

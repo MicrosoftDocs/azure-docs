@@ -1,12 +1,12 @@
 ---
 title: Choose the right Azure Firewall SKU to meet your needs
 description: Quick comparison guide to help you choose between Azure Firewall Basic, Standard, and Premium SKUs based on your requirements.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 07/17/2026
 ai-usage: ai-assisted
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network security administrator, I want to compare Azure Firewall SKUs and use a decision framework, so that I can quickly choose the most suitable option for my organization's security and performance requirements.
 ---
 

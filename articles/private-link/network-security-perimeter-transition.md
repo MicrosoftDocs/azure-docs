@@ -2,8 +2,8 @@
 title: Transition to a Network Security Perimeter in Azure
 titleSuffix: Azure Private Link
 description: Learn how to transition to a network security perimeter in Azure, explore access modes, and secure your resources.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.topic: overview
 ms.date: 08/15/2025

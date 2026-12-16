@@ -5,7 +5,7 @@ author: asudbring
 ms.author: allensu
 ms.service: azure-bastion
 ms.topic: concept-article
-ms.date: 11/24/2025
+ms.date: 12/16/2026
 # Customer intent: As a cloud administrator, I want to compare Azure Bastion SKU tiers and understand their features, so that I can select the appropriate SKU for my organization's secure remote access requirements.
 ---
 
@@ -93,6 +93,17 @@ For production-level workloads, choose Basic, Standard, or Premium SKU based on 
 
 > [!WARNING]
 > Developer SKU isn't suitable for production workloads. It provides access to only one VM at a time and doesn't support virtual network peering.
+
+#### Session authorization and disconnection
+
+For Developer SKU, network access control lists (ACLs) control session initiation. Session authorization against the network ACL is evaluated only when a session is created. Removing a user's access from the network ACL doesn't disconnect an existing session.
+
+To disconnect an existing user session after revoking access:
+
+1. Remove the user's access from the network ACL.
+1. From a client allowed by the updated network ACL, establish a new session to any VM accessible through the same Bastion resource.
+
+Developer SKU allows only one active VM session per Bastion resource. Establishing the new session automatically disconnects the existing user session, even if the new session connects to a different VM.
 
 ### Basic SKU
 

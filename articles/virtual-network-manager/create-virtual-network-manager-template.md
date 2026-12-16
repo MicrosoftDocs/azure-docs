@@ -2,8 +2,8 @@
 title: 'Quickstart: Deploy a network topology with Azure Virtual Network Manager using Azure Resource Manager template - ARM template'
 description: In this article, you deploy various network topologies with Azure Virtual Network Manager using Azure Resource Manager template(ARM template).
 services: virtual-network-manager
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.date: 07/29/2026
 ms.topic: quickstart
 ms.service: azure-virtual-network-manager

@@ -4,7 +4,7 @@ description: Learn how you can view Azure Reservations as a Cloud Solution Provi
 ms.service: cost-management-billing
 ms.subservice: reservations
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.topic: how-to
 ms.date: 12/07/2026
 ms.author: benshy

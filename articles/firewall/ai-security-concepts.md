@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall AI Security concepts (preview)
 description: Learn how the Azure Firewall AI Security add-on relates to Firewall Premium, security profiles, application rules, and policy analysis.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.custom: references_regions

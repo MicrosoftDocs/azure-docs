@@ -1,8 +1,8 @@
 ---
 title: Manage secrets 
 description: Create, update, and manage secrets that are required to give your Arc-enabled Kubernetes cluster access to Azure resources.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 05/12/2026

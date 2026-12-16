@@ -1,9 +1,9 @@
 ---
  title: Include file
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 10/18/2023
- ms.author: duau
+ ms.author: diberry
 ---
 
 ### What certificate types does Azure VPN Gateway support for Point-to-Site (P2S) certificate authentication?

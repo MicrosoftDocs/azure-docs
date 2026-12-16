@@ -2,11 +2,11 @@
 title: Configure an MCP gateway for Application Gateway for Containers - Gateway API
 description: Learn how to configure an MCPRoute to publish and aggregate Model Context Protocol servers through Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 10/27/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a platform engineer, I want to configure Application Gateway for Containers as an MCP gateway, so that clients can reach one or more MCP servers through a stable, governed endpoint.
 ---
 

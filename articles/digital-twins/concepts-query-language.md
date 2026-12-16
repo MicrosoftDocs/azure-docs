@@ -2,8 +2,8 @@
 title: Query language
 titleSuffix: Azure Digital Twins
 description: Learn about the basics of the Azure Digital Twins query language.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

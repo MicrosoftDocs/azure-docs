@@ -3,12 +3,12 @@ title: "Quickstart: Create a public load balancer - ARM template"
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create a load balancer by using an Azure Resource Manager template.
 services: load-balancer
-author: mbender-ms
+author: diberry
 manager: KumudD
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 07/07/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - subject-armqs

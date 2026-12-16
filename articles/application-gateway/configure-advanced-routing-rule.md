@@ -3,11 +3,11 @@ title: 'Tutorial: Configure header-based routing with the Azure portal'
 titleSuffix: Azure Application Gateway
 description: Learn how to configure Application Gateway Advanced Rules in the Azure portal to route traffic based on HTTP headers.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: tutorial
 ms.date: 09/08/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 #Customer intent: As an IT administrator, I want to use the Azure portal to set up an application gateway with advanced routing rule, so I can efficiently route traffic based on the HTTP request headers.
 ---

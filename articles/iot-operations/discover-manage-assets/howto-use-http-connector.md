@@ -1,8 +1,8 @@
 ---
 title: How to use the connector for HTTP/REST
 description: Use the operations experience, Azure CLI, or Bicep to configure HTTP/REST devices, datasets, and management actions.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: how-to

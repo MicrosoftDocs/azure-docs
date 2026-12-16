@@ -6,7 +6,7 @@ author: duau
 ms.service: azure-firewall-manager
 ms.topic: tutorial
 ms.date: 01/29/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

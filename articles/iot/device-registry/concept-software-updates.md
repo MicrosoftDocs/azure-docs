@@ -2,8 +2,8 @@
 title: Software Updates Concepts (Preview)
 titleSuffix: Azure Device Registry
 description: Learn how software updates in Azure Device Registry let you import updates and deploy them over the air to your devices by using groups and jobs in a namespace.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: concept-article
 ms.date: 11/11/2026

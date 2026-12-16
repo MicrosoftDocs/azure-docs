@@ -2,12 +2,12 @@
 title: 'Configure User VPN clients - certificate authentication IKEv2 - Linux'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure an Ubuntu Linux strongSwan VPN client solution for User VPN Configurations that use certificate authentication.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.custom: linux-related-content
 ms.topic: how-to
 ms.date: 02/06/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure strongSwan VPN for User VPN P2S certificate authentication IKEv2 connections - Linux

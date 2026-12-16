@@ -2,11 +2,11 @@
 title: Cross-Origin Resource Sharing (CORS) and Application Gateway for Containers
 description: Learn how Cross-Origin Resource Sharing (CORS) works with Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 06/24/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to understand how Cross-Origin Resource Sharing (CORS) works with Application Gateway for Containers, so that I can allow trusted web applications to call my backend services securely from the browser."
 ---
 

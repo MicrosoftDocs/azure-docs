@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: circuits and peering'
 description: This page provides an overview of ExpressRoute circuits and routing domains/peering.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau 
+ms.author: diberry 
 ---
 
 # ExpressRoute circuits and peering

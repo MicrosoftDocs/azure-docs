@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute: Asymmetric routing'
 description: This article walks you through the issues you might face with asymmetric routing in a network that has multiple links to a destination.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 03/12/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Asymmetric routing with multiple network paths

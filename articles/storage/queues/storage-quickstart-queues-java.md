@@ -1,7 +1,7 @@
 ---
 title: 'Quickstart: Azure Queue Storage client library for Java'
 description: Learn how to use the Azure Queue Storage client library for Java to create a queue and add messages to it. Then learn how to read and delete messages from the queue. You also learn how to delete a queue.
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.date: 06/29/2023
 ms.topic: quickstart

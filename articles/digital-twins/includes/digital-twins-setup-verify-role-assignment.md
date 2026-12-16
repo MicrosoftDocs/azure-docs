@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for verifying role assignment in Azure Digital Twins setup
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 01/27/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 One way to check that you have successfully set up the role assignment is to view the role assignments for the Azure Digital Twins instance in the [Azure portal](https://portal.azure.com). 

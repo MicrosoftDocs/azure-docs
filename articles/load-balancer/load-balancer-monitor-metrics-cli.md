@@ -3,8 +3,8 @@ title: Get Load Balancer metrics with Azure Monitor CLI
 titleSuffix: Azure Load Balancer
 description: In this article, get started using the Azure Monitor CLI to collect health and usage metrics for Azure Load Balancer.
 services: load-balancer
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to 
 ms.date: 07/17/2026

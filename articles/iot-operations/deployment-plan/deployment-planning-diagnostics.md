@@ -1,8 +1,8 @@
 ---
 title: Deployment planning - Diagnostics
 description: Plan MQTT broker diagnostics settings for your Azure IoT Operations deployment.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-iot-operations
 ms.date: 04/21/2026

@@ -2,8 +2,8 @@
 ms.service: azure-virtual-network
 ms.topic: include
 ms.date: 07/01/2025
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 # Customer intent: 
 ---
 

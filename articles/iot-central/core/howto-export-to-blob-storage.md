@@ -2,8 +2,8 @@
 title: Export data to Blob Storage
 description: Learn how to use the IoT Central data export capability to continuously export your IoT data to Blob Storage
 services: iot-central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 04/25/2025
 ms.topic: how-to
 ms.service: azure-iot-central

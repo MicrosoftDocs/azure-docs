@@ -1,8 +1,8 @@
 ---
 title: Web Application Firewall for Azure networks
 description: Protect web applications from HTTP-layer attacks with Azure Web Application Firewall. Compare WAF on Application Gateway and Azure Front Door.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

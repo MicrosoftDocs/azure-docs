@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Connectivity models'
 description: Review connectivity between the customer's network, Microsoft Azure, and Microsoft 365 services. Customers can use MPLS providers, cloud exchanges, and Ethernet.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # ExpressRoute connectivity models

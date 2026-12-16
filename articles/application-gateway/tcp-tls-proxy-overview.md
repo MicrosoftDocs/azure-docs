@@ -2,11 +2,11 @@
 title: Application Gateway TCP/TLS proxy overview
 description: This article provides an overview of Azure Application Gateway's TCP/TLS (layer 4) proxy service. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 11/26/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a network architect, I want to implement TCP/TLS proxy capabilities on an application gateway, so that I can efficiently manage both HTTP and non-HTTP workloads while ensuring secure connections to backend servers.
 ---
 

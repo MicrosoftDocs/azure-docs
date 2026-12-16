@@ -1,8 +1,8 @@
 ---
 title: Design secure applications on Microsoft Azure
 description: This article discusses best practices to consider during the requirement and design phases of your web application project.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.date: 05/28/2025
 ms.topic: article
 ms.service: security

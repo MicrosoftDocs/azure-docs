@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall FQDN filtering in network rules
 description: Learn how to use FQDN filtering in Azure Firewall network rules to control outbound traffic by domain name for TCP/UDP protocols including NTP, SSH, and RDP.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

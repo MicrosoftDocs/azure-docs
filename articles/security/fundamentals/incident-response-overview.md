@@ -2,12 +2,12 @@
 title: Incident response overview for Azure
 description: Understand how to respond to security incidents in Azure environments by using Microsoft security services and best practices.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: Drop inbound routes by using Route Server route maps
 description: Learn how to use route maps for Azure Route Server to drop inbound BGP routes and filter unwanted prefixes before they propagate to peers and gateways.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ai-usage: ai-assisted

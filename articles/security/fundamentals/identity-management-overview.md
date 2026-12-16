@@ -2,14 +2,14 @@
 title: Azure identity management security overview
 description: Learn about Microsoft Entra ID security features for identity management, including SSO, MFA, Azure RBAC, and identity governance.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 5aa0a7ac-8f18-4ede-92a1-ae0dfe585e28
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: overview
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 # Customer intent: As an IT Pro or decision maker, I want to learn about identity management capabilities in Azure
 ---

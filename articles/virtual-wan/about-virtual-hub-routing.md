@@ -2,12 +2,12 @@
 title: 'About virtual hub routing'
 titleSuffix: Azure Virtual WAN
 description: Learn about Virtual WAN virtual hub routing.
-author: duongau
+author: diberry
 
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 12/10/2024
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - fasttrack-edit
   - sfi-image-nochange

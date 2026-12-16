@@ -1,8 +1,8 @@
 ---
 title: Create stateful WASM graphs with the state store
 description: Learn how to create stateful data flow graphs that persist and retrieve data across message processing by using the state store with WASM operators in Azure IoT Operations.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.date: 03/30/2026
 ms.service: azure-iot-operations

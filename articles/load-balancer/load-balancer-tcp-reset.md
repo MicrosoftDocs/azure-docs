@@ -3,12 +3,12 @@ title: Load Balancer TCP Reset and idle timeout in Azure
 titleSuffix: Azure Load Balancer
 description: With this article, learn about Azure Load Balancer with bidirectional TCP Reset packets on idle timeout.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 07/31/2024
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a network administrator, I want to enable TCP resets on idle timeout for load balancer rules, so that I can enhance application responsiveness by promptly notifying endpoints of closed connections."
 ---
 

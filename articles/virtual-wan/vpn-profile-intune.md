@@ -2,12 +2,12 @@
 title: 'Create an Intune profile for User VPN clients'
 titleSuffix: Azure Virtual WAN
 description: Learn how to create an Intune custom profile to deploy Azure Virtual WAN VPN client profiles
-author: duongau
+author: diberry
 
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 03/27/2025
-ms.author: duau
+ms.author: diberry
 
 ---
 # Create custom Intune profiles to deploy User VPN client profiles

@@ -1,8 +1,8 @@
 ---
 title: Manage organizations with the REST API in Azure IoT Central
 description: How to use the IoT Central REST API to manage organizations in an application. Organizations let you manage access to application resources.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

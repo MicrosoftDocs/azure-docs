@@ -2,11 +2,11 @@
 title: 'Tutorial: Enable the Ingress Controller add-on for a new AKS cluster with a new Azure application gateway'
 description: Use this tutorial to learn how to enable the Ingress Controller add-on for your new AKS cluster with a new application gateway instance.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: tutorial
 ms.date: 02/07/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-azurecli
 # Customer intent: As a cloud administrator, I want to deploy a new AKS cluster with the Ingress Controller enabled, so that I can efficiently manage application traffic using an Azure application gateway.
 ---

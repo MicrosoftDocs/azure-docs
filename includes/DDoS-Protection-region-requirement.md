@@ -1,9 +1,9 @@
 ---
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: include
 ms.date: 04/29/2022
-ms.author: duau
+ms.author: diberry
 ---
 
 >[!NOTE]

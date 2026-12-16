@@ -2,8 +2,8 @@
 title: Manage IoT Devices and Assets as Azure Resources
 titleSuffix: Azure Device Registry
 description: Learn how Azure Device Registry provides a unified control plane that represents your IoT devices and assets as Azure resources across Azure IoT services.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: overview
 ms.date: 11/09/2026

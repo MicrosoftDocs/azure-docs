@@ -2,11 +2,11 @@
 title: Configure end-to-end TLS with Azure Application Gateway
 description: This article describes how to configure end-to-end TLS with Azure Application Gateway by using PowerShell
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 07/16/2026
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 # Customer intent: As a cloud architect, I want to configure end-to-end TLS with an application gateway using PowerShell so that I can ensure secure communication between clients and backend servers.
 ---

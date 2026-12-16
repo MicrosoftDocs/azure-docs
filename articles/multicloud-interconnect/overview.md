@@ -1,8 +1,8 @@
 ---
 title: What is Azure Multicloud Interconnect?
 description: Learn how Azure Multicloud Interconnect provides private, high-throughput connectivity between Azure and a supported cloud service provider.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure
 ms.custom: references_regions
 ms.topic: overview

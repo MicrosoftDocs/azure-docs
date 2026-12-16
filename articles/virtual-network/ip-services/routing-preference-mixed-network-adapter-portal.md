@@ -3,8 +3,8 @@ title: 'Tutorial: Configure both routing preference options for a virtual machin
 titlesuffix: Azure Virtual Network
 description: Use this tutorial to learn how to configure both routing preference options for a virtual machine using the Azure portal.
 ms.date: 08/24/2023
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: tutorial

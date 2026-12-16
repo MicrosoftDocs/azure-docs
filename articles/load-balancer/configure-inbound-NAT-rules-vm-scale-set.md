@@ -1,8 +1,8 @@
 ---
 title: Configure Inbound NAT Rules for Virtual Machine Scale Sets
 description: Learn how to configure, update, and delete inbound NAT Rules for Virtual Machine Scale Set instances. Azure offers two options for Inbound NAT rules.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to 
 ms.date: 07/17/2026

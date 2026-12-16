@@ -2,11 +2,11 @@
 title: Configure a multi-team shared gateway with Gateway API ListenerSet
 description: Learn how to configure Application Gateway for Containers so platform teams can centrally manage gateway infrastructure while application teams independently manage listeners and routes.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/03/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a platform engineer, I want to authorize application teams to manage their own listeners and routes on a centrally managed gateway, so that I can provide self-service application onboarding while retaining control of the infrastructure.
 ---
 

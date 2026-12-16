@@ -6,7 +6,7 @@ author: Ajitbhu
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 05/27/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a Linux user, I want to migrate from the Azure VPN Client for Linux to a supported client so that I can securely connect to my organization's virtual network.
 ---
 # Azure VPN Client for Linux (Retired): Retirement overview and migration guide - Virtual WAN

@@ -1,8 +1,8 @@
 ---
 title: Monitoring security admin rules with virtual network flow logs
 description: This article covers using Network Watcher and Virtual Network Flow Logs to monitor traffic through security admin rules in Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-virtual-network-manager
 ms.date: 07/29/2026

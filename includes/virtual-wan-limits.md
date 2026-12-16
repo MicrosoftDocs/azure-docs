@@ -1,10 +1,10 @@
 ---
  description: include file
- author: duongau
+ author: diberry
  ms.service: azure-virtual-wan
  ms.topic: include
  ms.date: 04/07/2025
- ms.author: duau
+ ms.author: diberry
  ms.custom: include file
 ---
 | Resource |  Limit |

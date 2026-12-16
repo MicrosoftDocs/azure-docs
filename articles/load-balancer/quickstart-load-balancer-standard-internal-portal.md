@@ -3,11 +3,11 @@ title: "Quickstart: Create an internal load balancer - Azure portal"
 titleSuffix: Azure Load Balancer
 description: Learn to create an internal Azure Load Balancer and test it with two virtual machines. Learn how to configure traffic rules and health probes to distribute traffic across multiple VMs.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 07/17/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - mode-ui

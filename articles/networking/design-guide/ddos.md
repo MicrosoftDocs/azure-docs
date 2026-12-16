@@ -2,8 +2,8 @@
 title: DDoS protection for Azure networks
 description: Protect your Azure resources from distributed denial-of-service attacks. Compare DDoS infrastructure protection, Network Protection, and IP Protection options.
 #customer intent: As a network engineer, I want to understand Azure DDoS protection tiers so that I can choose the right level of protection for my workloads.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

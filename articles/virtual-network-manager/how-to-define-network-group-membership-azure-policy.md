@@ -1,8 +1,8 @@
 ---
 title: 'Define dynamic network group membership in Azure Virtual Network Manager with Azure Policy'
 description: This article explains how to use Azure Policy to create network groups with dynamic membership in Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to
 ms.date: 07/29/2026

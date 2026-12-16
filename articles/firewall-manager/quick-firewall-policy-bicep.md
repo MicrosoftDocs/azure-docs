@@ -2,8 +2,8 @@
 title: 'Quickstart: Create an Azure Firewall and a firewall policy - Bicep'
 description: In this quickstart, you deploy an Azure Firewall and a firewall policy using Bicep.
 services: firewall-manager
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.date: 01/08/2025
 ms.topic: quickstart
 ms.service: azure-firewall-manager

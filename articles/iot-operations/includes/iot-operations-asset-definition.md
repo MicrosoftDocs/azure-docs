@@ -1,6 +1,6 @@
 ---
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 01/02/2025
 ms.topic: include
 ms.service: azure-iot-operations

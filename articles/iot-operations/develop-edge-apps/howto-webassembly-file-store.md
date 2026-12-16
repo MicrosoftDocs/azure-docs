@@ -1,8 +1,8 @@
 ---
 title: Read and write files from WASM data flow graphs with the file store (preview)
 description: Learn how to read and write files backed by persistent volume claims from WebAssembly modules by using the file store host API in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows

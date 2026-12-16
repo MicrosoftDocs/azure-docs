@@ -5,7 +5,7 @@ author: BenShy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.author: benshy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.topic: troubleshooting
 ms.date: 12/07/2026
 ms.custom: sfi-image-nochange

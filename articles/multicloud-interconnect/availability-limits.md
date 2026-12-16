@@ -1,8 +1,8 @@
 ---
 title: Azure Multicloud Interconnect availability and limits
 description: Review supported cloud providers, regions, bandwidth, routing requirements, pricing, and known limitations for Azure Multicloud Interconnect Preview.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure
 ms.custom: references_regions
 ms.topic: concept-article

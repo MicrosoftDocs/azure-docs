@@ -2,8 +2,8 @@
 title: Create, change, or delete an Azure public IP address prefix
 titlesuffix: Azure Virtual Network
 description: Learn about public IP address prefixes and how to create, change, or delete them.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 01/08/2025
 ms.service: azure-virtual-network
 ms.subservice: ip-services

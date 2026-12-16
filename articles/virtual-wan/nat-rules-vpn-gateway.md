@@ -3,11 +3,11 @@ title: 'Configure VPN NAT rules for your gateway'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure NAT rules for your VWAN VPN gateway.
 services: virtual-wan
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 ---

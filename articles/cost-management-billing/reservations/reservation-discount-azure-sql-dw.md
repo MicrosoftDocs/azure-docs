@@ -2,7 +2,7 @@
 title: How reservation discounts apply to Azure Synapse Analytics (data warehousing only)
 description: Learn how reservation discounts apply to Azure Synapse Analytics to help you save money.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

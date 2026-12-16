@@ -2,11 +2,11 @@
 title: 'Configure a virtual network gateway for ExpressRoute using PowerShell'
 description: Learn how to add, resize, and remove a virtual network gateway for ExpressRoute using Azure PowerShell. This guide covers gateway creation, SKU selection, and configuration steps.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 09/05/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: devx-track-azurepowershell
 ---
 # Configure a virtual network gateway for ExpressRoute using PowerShell

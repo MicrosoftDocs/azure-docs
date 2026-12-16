@@ -2,9 +2,9 @@
 title: Scalability and performance targets for Queue Storage
 titleSuffix: Azure Storage
 description: Learn about scalability and performance targets for Queue Storage.
-author: akashdubey-ms
+author: diberry
 services: storage
-ms.author: akashdubey
+ms.author: diberry
 ms.date: 12/18/2019
 ms.topic: concept-article
 ms.service: azure-queue-storage

@@ -2,8 +2,8 @@
 title: 'Diagnostic logs for Network Security Perimeter'
 titleSuffix: Azure Private Link
 description: Learn the options for storing diagnostic logs for Network Security Perimeter and how to enable logging through the Azure portal.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.topic: concept-article
 ms.date: 08/01/2025

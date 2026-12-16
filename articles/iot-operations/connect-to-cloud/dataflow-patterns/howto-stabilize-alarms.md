@@ -1,8 +1,8 @@
 ---
 title: Alarm hysteresis
 description: Use separate raise and clear thresholds with waiting periods to prevent repeated alarm changes with a custom stateful data flow graph.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

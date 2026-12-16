@@ -1,13 +1,13 @@
 ---
 title: Azure security best practices and patterns
 description: Find Azure security best practices and patterns for identity, networking, data protection, operations, AI, PaaS, IaaS, and hybrid workloads.
-author: msmbaldwin
+author: diberry
 ms.assetid: 1cbbf8dc-ea94-4a7e-8fa0-c2cb198956c5
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 # Azure security best practices and patterns

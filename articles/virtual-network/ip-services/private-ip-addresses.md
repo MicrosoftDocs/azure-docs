@@ -2,8 +2,8 @@
 title: Private IP addresses in Azure
 titlesuffix: Azure Virtual Network
 description: Learn about private IP addresses in Azure.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 11/05/2024
 ms.service: azure-virtual-network
 ms.subservice: ip-services

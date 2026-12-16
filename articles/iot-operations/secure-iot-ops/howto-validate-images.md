@@ -1,8 +1,8 @@
 ---
 title: Validate images
 description: Validate that Azure IoT Operations docker and helm images are legitimate.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 07/02/2026

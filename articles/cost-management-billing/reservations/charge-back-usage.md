@@ -2,7 +2,7 @@
 title: Charge back Azure Reservation costs
 description: Learn how to view Azure Reservation costs for chargeback
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

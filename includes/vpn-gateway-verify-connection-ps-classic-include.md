@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 06/13/2022
- ms.author: duau
+ ms.author: diberry
 ---
 You can verify that your connection succeeded by using the 'Get-AzureVNetConnection' cmdlet.
 

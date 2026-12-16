@@ -1,8 +1,8 @@
 ---
 title: Plan to manage costs for Azure ExpressRoute
 description: Learn how to plan for and manage costs for Azure ExpressRoute by using cost analysis in the Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.custom: subject-cost-optimization
 ms.service: azure-expressroute
 ms.topic: how-to

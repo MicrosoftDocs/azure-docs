@@ -3,7 +3,7 @@ title: 'Assign Users IP Addresses from Defined Pools for P2S VPN Connections - A
 titleSuffix: Azure VPN Gateway
 description: Learn how to configure user groups and assign IP addresses from specific address pools based on identity or authentication credentials for VPN Gateway point-to-site (P2S) connections using Azure CLI.
 author: fabferri
-ms.author: duau
+ms.author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 07/16/2026

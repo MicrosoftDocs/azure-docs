@@ -1,9 +1,9 @@
 ---
-author: rothja
+author: diberry
 ms.service: entra-id
 ms.topic: include
 ms.date: 11/09/2018	
-ms.author: jroth
+ms.author: diberry
 ---
 | Resource | Default limit | Maximum limit |
 | --- | --- | --- |

@@ -2,11 +2,11 @@
 title: Configure JWT validation for Application Gateway for Containers - Gateway API
 description: Learn how to configure an AuthPolicy to require and validate JWT access tokens for an HTTPRoute in Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 10/26/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to configure JWT validation for an HTTPRoute, so that Application Gateway for Containers rejects unauthenticated requests before they reach my backend service.
 ---
 

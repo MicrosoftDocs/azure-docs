@@ -2,8 +2,8 @@
 title: Create an Azure virtual machine with a dual-stack network
 titleSuffix: Azure Virtual Network
 description: In this article, learn how to create a virtual machine with a dual-stack virtual network in Azure using the Azure portal, Azure CLI, or PowerShell.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: how-to

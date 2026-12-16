@@ -1,8 +1,8 @@
 ---
 title: About route maps for Azure Route Server
 description: Learn how Azure Route Server route maps control route advertisements for BGP peers, gateway connections, and peered spoke virtual network connections.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ai-usage: ai-assisted

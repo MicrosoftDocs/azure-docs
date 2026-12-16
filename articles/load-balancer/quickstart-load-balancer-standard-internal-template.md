@@ -2,10 +2,10 @@
 title: 'Quickstart: Create an internal load balancer - ARM template'
 description: This quickstart creates an internal Azure load balancer using an Azure Resource Manager template (ARM template).
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: quickstart
-ms.author: mbender
+ms.author: diberry
 ms.date: 01/28/2026
 ms.custom:
   - subject-armqs

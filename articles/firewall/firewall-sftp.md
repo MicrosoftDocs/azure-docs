@@ -1,8 +1,8 @@
 ---
 title: Access a storage account using SFTP over an Azure Firewall static public IP address
 description: Access a storage account container via SFTP by using Azure Firewall and Azure PowerShell.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 03/28/2026

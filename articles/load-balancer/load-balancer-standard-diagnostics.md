@@ -5,7 +5,7 @@ description: Learn how to use Azure Load Balancer metrics, alerts, and resource 
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 09/03/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a cloud administrator, I want to monitor and diagnose the health of my load balancer using metrics and alerts, so that I can ensure optimal performance and quickly address any availability issues."
 ---

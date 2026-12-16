@@ -1,8 +1,8 @@
 ---
 title: Use location data in an Azure IoT Central solution
 description: Learn how to use location data sent from a device connected to your IoT Central application. Plot location data on a map or create geofencing rules.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 04/24/2025
 ms.topic: how-to
 ms.service: azure-iot-central

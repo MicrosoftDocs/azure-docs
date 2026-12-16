@@ -2,11 +2,11 @@
 title: Azure Firewall features by SKU
 description: Comprehensive overview of Azure Firewall features across Basic, Standard, and Premium SKUs with detailed feature explanations.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 11/04/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network security administrator, I want to understand all Azure Firewall features across different SKUs, so that I can choose the right version and effectively implement network security for our Azure Virtual Network resources.
 ---
 

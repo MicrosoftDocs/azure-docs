@@ -2,11 +2,11 @@
 title: Azure Load Balancer algorithm
 description: Discover the concepts behind the Azure Load Balancer algorithm, including its five-tuple algorithm, session affinity modes, and traffic distribution strategies.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 07/17/2026
-ms.author: mbender
+ms.author: diberry
 ms.reviewer: mbender
 # Customer intent: As a cloud architect, I want to understand the load balancing algorithm used by Azure Load Balancer so that I can effectively distribute traffic and ensure high availability for my applications.
 ---

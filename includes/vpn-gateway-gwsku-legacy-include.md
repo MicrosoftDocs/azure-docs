@@ -1,9 +1,9 @@
 ---
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: include
 ms.date: 08/06/2024
-ms.author: duau
+ms.author: diberry
 ---
 The legacy (old) VPN Gateway SKUs are:
 
