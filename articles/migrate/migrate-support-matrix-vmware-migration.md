@@ -58,7 +58,7 @@ In the appliance configuration manager, turn on the toggle to use this appliance
 The appliance VM and source VMs must be managed by the same vCenter Server. Only one vCenter Server is supported per appliance for HotAdd migration. For discovery and assessment, a single appliance can connect to up to 10 vCenter Servers when the toggle is turned off.
 
 > [!IMPORTANT]
-> When you turn on the toggle, only the vCenter Server that manages the appliance VM remains in the appliance configuration manager. Other configured vCenter Server details are automatically removed. Previously discovered inventory from the removed vCenter Servers remains in the project but is no longer continuously updated and becomes stale.
+> When you turn on the toggle, validation succeeds only for the vCenter Server that manages the appliance VM. Validation fails for other configured vCenter Servers. Previously discovered inventory from these invalidated vCenter Servers remains in the project but is no longer continuously updated and becomes stale.
 
 #### Appliance VM settings
 
