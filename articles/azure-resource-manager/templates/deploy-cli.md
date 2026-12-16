@@ -126,10 +126,7 @@ az deployment group create \
   --query-string $sasToken
 ```
 
-If you provide `query-string`, it replaces any query string in the template URI,
-so put the whole SAS token in `query-string`.
-For more information, see
-[Use relative path for linked templates](./linked-templates.md#use-relative-path-for-linked-templates).
+If you provide `query-string`, it replaces any query string in the template URI, so put the whole SAS token in `query-string`. For more information, see [Use relative path for linked templates](./linked-templates.md#use-relative-path-for-linked-templates).
 
 ## Azure deployment template name
 
