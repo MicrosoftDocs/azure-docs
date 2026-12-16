@@ -1,7 +1,7 @@
 ---
 title: Choose an Azure Artifact Validation Service SDK
 description: Released Azure Artifact Validation Service management SDK packages, versions, and generated API references.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: overview
 author: vishalvms06
@@ -65,6 +65,6 @@ Use managed identity for Azure-hosted automation and `DefaultAzureCredential` fo
 
 For local development, sign in with `az login`; Azure CLI supplies Microsoft Entra access tokens for Azure Resource Manager unless an earlier configured credential takes precedence. The subscription ID and resource-name settings are configuration, not credentials.
 
-Configure [VHD storage access](setup.md#9-prepare-the-vhd) separately before running validation. Obtain and verify the service application (client) ID through the service team, or Azure Support if you don't have a direct team contact. Resolve its tenant-local service-principal object ID for role assignments; don't use the application ID as the assignee or select it solely by display name. Supply a plain HTTPS VHD URL without a SAS or credentials.
+Configure [VHD storage access](setup.md#9-prepare-the-vhd) separately before running validation. The service application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Follow [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd) to verify this ID and resolve its tenant-local service-principal object ID for role assignments; don't use the application ID as the assignee or select it solely by display name. The storage account and validation subscription must belong to the same Microsoft Entra tenant. Supply a plain HTTPS VHD URL without a SAS or credentials. Your SDK caller's credentials don't replace the service application's storage grants.
 
 Don't log access tokens, VHD query strings, plan configuration, plan snapshots, inputs, or raw provider diagnostics.

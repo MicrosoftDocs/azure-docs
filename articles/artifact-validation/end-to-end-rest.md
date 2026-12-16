@@ -1,7 +1,7 @@
 ---
 title: Follow the complete Azure Artifact Validation Service REST workflow
 description: Discover a public validation test, create a VHD validation plan, run it, read all results, and clean up with Microsoft.PlatformValidation REST APIs.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: tutorial
 author: vishalvms06
@@ -75,18 +75,27 @@ export PLATFORM_VALIDATION_VHD_URI="https://<storage-account>.blob.core.windows.
 
 For a plain VHD URL without a SAS signature, the storage account must be in the **same Microsoft Entra tenant as the validation subscription**. The service uses that tenant to generate a user-delegation SAS; storage role assignments in a different tenant don't satisfy this requirement. See [Prepare the VHD](setup.md#9-prepare-the-vhd).
 
-Obtain the verified Azure Artifact Validation Service application (client) ID from the service team before configuring access. If you don't have a direct service-team contact, open an Azure Support request for your target subscription. Stop until that ID is supplied and verified; don't guess it or select an application solely by display name. Perform the following administration in the tenant containing the VHD storage account. Grant access to that app's **local service-principal object ID**, not to the app-registration object in another tenant or to your own signed-in user.
+Use the following Azure Artifact Validation Service application:
 
-Replace the placeholder with the verified application ID and set `PLATFORM_VALIDATION_APPLICATION_ID` in the same Bash session. The check stops on a missing or placeholder value:
+| Identity | Value |
+| -------- | ----- |
+| Application name | `platformvalidation-rp-prod-app` |
+| Application (client) ID | `5194fa9f-2200-4c6f-915d-9503d9668942` |
+
+This application ID is a public identifier, not a credential. It identifies the service application across tenants and doesn't grant access by itself. Each tenant has its own enterprise application (service principal) with a different **object ID**. Grant access to that app's **local service-principal object ID**, not to the application ID, an app-registration object in another tenant, or your own signed-in user.
+
+To find and verify the service principal in the Azure portal:
+
+1. Switch to the Microsoft Entra tenant containing the VHD storage account and validation subscription.
+1. Go to **Microsoft Entra ID** > **Enterprise applications** > **All applications**.
+1. Set **Application type** to **All applications** and search for `platformvalidation-rp-prod-app`.
+1. Open the application and verify that **Application ID** is `5194fa9f-2200-4c6f-915d-9503d9668942` before granting access. Don't select an application solely by display name.
+
+Alternatively, an authorized tenant administrator can inspect the service principal by using Azure CLI. Set `PLATFORM_VALIDATION_APPLICATION_ID` to the published application ID in the same Bash session:
 
 ```bash
 set -euo pipefail
-export PLATFORM_VALIDATION_APPLICATION_ID="<verified-application-id-from-service-team>"
-: "${PLATFORM_VALIDATION_APPLICATION_ID:?Set the verified service application ID obtained from the service team}"
-if [[ ! "$PLATFORM_VALIDATION_APPLICATION_ID" =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]]; then
-  printf '%s\n' 'A verified application ID is required; stop and contact the service team or Azure Support.' >&2
-  exit 1
-fi
+export PLATFORM_VALIDATION_APPLICATION_ID="5194fa9f-2200-4c6f-915d-9503d9668942"
 ```
 
 Then sign in to the storage tenant, select the storage subscription, and inspect the enterprise application by application ID:
@@ -97,7 +106,7 @@ az account set --subscription "<storage-subscription-id>"
 az ad sp show --id "$PLATFORM_VALIDATION_APPLICATION_ID" --query "{displayName:displayName,appId:appId,objectId:id}" --output json
 ```
 
-Check that the returned `appId` matches the verified `PLATFORM_VALIDATION_APPLICATION_ID`. Stop on a mismatch, failed lookup, or missing object ID. If the service principal is confirmed absent, ask a tenant administrator to add the enterprise application by using the existing application ID, subject to your tenant's approval policy:
+Check that the returned `appId` matches the published application ID, `5194fa9f-2200-4c6f-915d-9503d9668942`. Stop on a mismatch, failed lookup, or missing object ID. If the service principal is confirmed absent, ask a tenant administrator to add the enterprise application by using the existing application ID, subject to your tenant's approval policy:
 
 ```azurecli
 az ad sp create --id "$PLATFORM_VALIDATION_APPLICATION_ID" --query "{displayName:displayName,appId:appId,objectId:id}" --output json
@@ -109,7 +118,7 @@ Using the local object ID returned earlier, assign the two roles. These Bash com
 
 ```bash
 set -euo pipefail
-: "${PLATFORM_VALIDATION_APPLICATION_ID:?Set the verified service application ID first}"
+: "${PLATFORM_VALIDATION_APPLICATION_ID:?Set the published service application ID shown above first}"
 RESOLVED_SP="$(az ad sp show --id "$PLATFORM_VALIDATION_APPLICATION_ID" --query '{appId:appId,objectId:id}' --output json)"
 jq -e --arg appId "$PLATFORM_VALIDATION_APPLICATION_ID" \
   '(.appId | ascii_downcase) == ($appId | ascii_downcase)' <<< "$RESOLVED_SP" >/dev/null
