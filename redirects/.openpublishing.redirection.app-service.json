@@ -1,6 +1,21 @@
 {
   "redirections": [
     {
+      "source_path_from_root": "/articles/app-service/overview-arc-integration.md",
+      "redirect_url": "/azure/app-service/migrate-app-service-arc",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/articles/app-service/manage-create-arc-environment.md",
+      "redirect_url": "/azure/app-service/migrate-app-service-arc",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/articles/app-service/quickstart-arc.md",
+      "redirect_url": "/azure/app-service/migrate-app-service-arc",
+      "redirect_document_id": false
+    },
+    {
       "source_path_from_root": "/articles/app-service/configure-authentication-provider-microsoft.md",
       "redirect_url": "/azure/app-service/configure-authentication-provider-aad",
       "redirect_document_id": false
