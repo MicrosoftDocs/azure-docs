@@ -9,6 +9,8 @@ items:
       - name: Microsoft Discovery & the Microsoft Discovery app
         href: concept-discovery-and-discovery-app.md
         displayName: Microsoft Discovery, services, app, overview
+      - name: Community tools and agents
+        href: https://github.com/microsoft/discovery
       - name: Service architecture overview
         href: overview-service-architecture.md
         displayName: Microsoft Discovery, service architecture, resource model, workspace, supercomputer, project
@@ -23,6 +25,9 @@ items:
         displayName: faq, frequently asked questions
   - name: Quickstarts
     items:
+      - name: Install the Microsoft Discovery app and start your first session
+        href: app/quickstart.md
+        displayName: Microsoft Discovery app, install, first session, getting started
       - name: Deploy infrastructure (portal or Bicep)
         href: quickstart-infrastructure.md
         displayName: Microsoft Discovery, quickstart, infrastructure, portal, Bicep, getting started
@@ -88,8 +93,26 @@ items:
         href: how-to-prompt-engineering.md
       - name: Data handling with tools and agents
         href: how-to-data-handling-with-tools-agents.md
+      - name: Agents and tools in the app
+        href: app/concept-agents-tools.md
+        displayName: Microsoft Discovery app, agents, tools, skills, bookshelf
+      - name: Create an agent in the app
+        href: app/how-to-create-agent.md
+        displayName: Microsoft Discovery app, agent, instructions, tools
   - name: Projects and shared sessions
     items:
+      - name: Projects, sessions, and files in the app
+        href: app/concept-projects-sessions-files.md
+        displayName: Microsoft Discovery app, projects, sessions, files
+      - name: Start and manage sessions in the app
+        href: app/how-to-manage-sessions.md
+        displayName: Microsoft Discovery app, sessions, models
+      - name: Work with files in a session
+        href: app/how-to-work-with-files.md
+        displayName: Microsoft Discovery app, files, attachments, outputs
+      - name: Visualize data in a session
+        href: app/how-to-visualize-data.md
+        displayName: Microsoft Discovery app, visualization, molecule viewer
       - name: Projects and shared sessions
         href: concept-projects-investigations.md
         displayName: Microsoft Discovery, projects, investigations, workspace, research, organization, shared sessions, Discovery Engine
@@ -148,6 +171,9 @@ items:
       - name: Deploy a tool to Microsoft Discovery
         href: how-to-deploy-tool-to-discovery.md
         displayName: Microsoft Discovery, tool, deploy, create tool, definition content, environment variables, REST API, portal
+      - name: Create and connect tools in the app
+        href: app/how-to-create-tools.md
+        displayName: Microsoft Discovery app, tools, skills, MCP server
   - name: Data and knowledge
     items:
       - name: Storage containers and storage assets
@@ -170,6 +196,12 @@ items:
       - name: Create a Bookshelf and index a knowledge base
         href: how-to-index-bookshelf-knowledgebase.md
         displayName: Microsoft Discovery, bookshelf, knowledgebase, indexing, LazyGraphRAG, storage, blob, managed identity
+      - name: Bookshelf and document indexing in the app
+        href: app/concept-bookshelf.md
+        displayName: Microsoft Discovery app, bookshelf, embeddings, limitations
+      - name: Create a bookshelf and index documents in the app
+        href: app/how-to-index-documents.md
+        displayName: Microsoft Discovery app, bookshelf, index, documents
   - name: Infrastructure and security
     items:
       - name: Plan and prepare
