@@ -120,6 +120,7 @@ The following table summarizes the Azure Catalyst appliance requirements for VMw
 **OVA verification** | The OVA template downloaded from project by checking the hash values.
 **PowerShell script** | Refer to this [article](./deploy-appliance-script.md#set-up-the-appliance-for-vmware) on how to deploy an appliance using the PowerShell installer script.<br/><br/> 
 **Hardware and network requirements** |  The appliance should run on server with Windows Server 2022 or Windows Server 2025, 32-GB RAM, 8 vCPUs, around 80 GB of disk storage, and an external virtual switch.<br/><br/> The onboarding script checks for Windows Server 2016 or earlier versions and blocks the appliance deployment on those systems.<br/><br/> The appliance requires internet access, either directly or through a proxy.<br/><br/> If you deploy the appliance using OVA template, you need enough resources on the vCenter Server to create a server that meets the hardware requirements.
+**Operating system locale** | English (en-US)
 **VMware requirements** | If you deploy the appliance as a server on vCenter Server, you  must deploy it on a vCenter Server running [!INCLUDE [vmware-discovery-supported-versions](includes/vmware-discovery-supported-versions.md)] and an ESXi host running version 5.5 or later.<br/><br/> 
 **VDDK (agentless migration)** | To use the appliance for agentless migration of servers, the VMware vSphere VDDK must be installed on the appliance server.
 
@@ -138,6 +139,7 @@ The following table summarizes the Azure Catalyst appliance requirements for VMw
 |**Hardware and network requirements**  |  The appliance should run on server with Windows Server 2022 or Windows Server 2025, 16-GB RAM, 8 vCPUs, around 80 GB of disk storage, and an external virtual switch.<br/> The appliance needs a static or dynamic IP address, and requires internet access, either directly or through a proxy.
 <br/><br/> If you run the appliance as a server running on a Hyper-V host, you need enough resources on the host to create a server that meets the hardware requirements.<br/><br/> The appliance runs on a server with Windows Server 2022 or Windows Server 2025. It needs 32 GB RAM, 8 vCPUs, around 80 GB of disk storage, and an external virtual switch.|
 |**Hyper-V requirements** | If you deploy the appliance with the VHD template, the appliance provided by Azure Catalyst is Hyper-V VM version 5.0.<br/><br/> The Hyper-V host must be running Windows Server 2019 or Windows Server 2022.|
+|**Operating system locale** | English (en-US)|
 
 ## Appliance - Physical
 
@@ -151,6 +153,7 @@ The following table summarizes the Azure Catalyst appliance requirements for VMw
 **PowerShell script** | Download the script (AzureMigrateInstaller.ps1) in a zip file from the project or from [here](https://go.microsoft.com/fwlink/?linkid=2140334). <br> <br> [Learn more](tutorial-discover-physical.md).
 **Script verification** | Verify the PowerShell installer script downloaded from project by checking the hash values.
 **Hardware and network requirements** |  The appliance runs on a server with Windows Server 2022 or Windows Server 2025. It needs 32 GB RAM, 8 vCPUs, about 80 GB of disk storage, and an external virtual switch.<br/><br/> The appliance uses a static or dynamic IP address and needs internet access, either directly or through a proxy.
+**Operating system locale** | English (en-US)
 
 ## URL access
 
