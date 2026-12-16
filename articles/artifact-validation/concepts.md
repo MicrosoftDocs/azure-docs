@@ -1,7 +1,7 @@
 ---
 title: How Azure Artifact Validation Service works
 description: Understand Azure Artifact Validation Service resources, image plan configuration, asynchronous execution, results, and security.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: concept-article
 author: vishalvms06
@@ -255,10 +255,12 @@ Manually grant storage access to the Azure Artifact Validation Service multitena
 | Identity | Value |
 | -------- | ----- |
 | Application name | `platformvalidation-rp-prod-app` |
-| Application (client) ID | Verified ID obtained from the service team; use `PLATFORM_VALIDATION_APPLICATION_ID` in CLI examples |
+| Application (client) ID | `5194fa9f-2200-4c6f-915d-9503d9668942` |
 | Role-assignment principal | The application's service principal in the tenant containing the VHD storage account |
 
-Obtain the verified application ID from the Azure Artifact Validation Service team, or Azure Support if you don't have a direct team contact. Stop until it is supplied and verified; don't guess it. The application ID identifies the app across tenants. Each tenant has its own enterprise application/service principal with a different **object ID**. Resolve that local object ID by using the application ID; don't copy an object ID from another tenant or select an app solely by display name.
+The application ID is a public identifier, not a credential. It identifies the app across tenants. Each tenant has its own enterprise application/service principal with a different **object ID**. Verify the application ID and resolve that local object ID by using the [portal or CLI steps](end-to-end-rest.md#grant-the-application-access-to-the-vhd); don't copy an object ID from another tenant or select an app solely by display name.
+
+The VHD storage account and validation subscription must belong to the **same Microsoft Entra tenant**. They can be in different subscriptions within that tenant.
 
 | Role | Scope | Purpose |
 | ---- | ----- | ------- |

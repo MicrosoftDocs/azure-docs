@@ -102,6 +102,12 @@ Azure Front Door Standard and Premium use a different resource provider namespac
 
 Azure Front Door Standard and Premium endpoints include a hash value to prevent your domain from being taken over. The format of the endpoint name is `<endpointname>-<hashvalue>.z01.azurefd.net`. The Front Door (classic) endpoint name continues to work after migration but replace it with the newly created endpoint name from your new Standard or Premium profile. For more information, see [Endpoint domain names](endpoint.md#endpoint-domain-names).
 
+### Front Door ID changes after migration
+
+When you migrate from Azure Front Door (classic) to Standard or Premium, Front Door sends the new profile's Front Door ID in the `X-Azure-FDID` header on requests to your origin. If your origin allows only the classic profile's ID, it rejects requests from the new profile.
+
+After the **Prepare** phase completes and before you commit the migration, get the Front Door ID from the new profile. Update each origin that validates `X-Azure-FDID` to allow both the classic ID and the new ID. After migration, verify that each origin accepts requests from the new profile, then remove the classic ID from the allowed values.
+
 ### Logs and metrics
 
 Diagnostic logs and metrics aren't migrated. Azure Front Door Standard and Premium log fields are different from Azure Front Door (classic). Standard and Premium tier has heath probe logging and you should enable diagnostic logging after you migrate. Standard and Premium tier also supports built-in reports that start displaying data once the migration is completed. For more information, see [Azure Front Door reports](standard-premium/how-to-reports.md).
