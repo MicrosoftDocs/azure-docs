@@ -144,7 +144,10 @@ New-AzResourceGroupDeployment `
   -QueryString "$sasToken"
 ```
 
-Put the whole SAS token in `QueryString`. The command fails if `TemplateUri` also includes a query string. For more information, see [Use relative path for linked templates](./linked-templates.md#use-relative-path-for-linked-templates).
+Put the whole SAS token in `QueryString`.
+The command fails if `TemplateUri` also includes a query string.
+For more information, see
+[Use relative path for linked templates](./linked-templates.md#use-relative-path-for-linked-templates).
 
 ## Deploy template spec
 
