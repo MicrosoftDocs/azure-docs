@@ -119,9 +119,9 @@ For example, consider a community with approval settings that require one approv
 
 ### 8. Why don't I see an enclave connection update approval request when endpoint update mode is automatic?
 
-When endpoint update mode is set to `Automatic`, endpoint-triggered connection updates are applied as part of the endpoint update flow. In this case, Azure Enclave doesn't create a separate **Enclave connection update** approval request, even if the approvals configuration **Enclave connection updates** is configured as required.
+When endpoint update mode is set to `Automatic`, Azure Enclave applies endpoint-triggered connection updates as part of the endpoint update flow. In this case, Azure Enclave doesn't create a separate **Enclave connection update** approval request, even if the approvals configuration **Enclave connection updates** is configured as required.
 
-If you want an approval before those automatic connection changes, require approvals on **Community endpoint updates** or **Enclave endpoint updates** so approval is collected before the endpoint and related connections are updated.
+If you want an approval before those automatic connection changes, require approvals on **Community endpoint updates** or **Enclave endpoint updates** so approval is collected before Azure Enclave updates the endpoint and related connections.
 
 ## References
 
