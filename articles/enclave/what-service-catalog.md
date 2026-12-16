@@ -142,7 +142,7 @@ You can create a resource (for example, a virtual machine) from the service cata
 
 1. Select `Go to template spec` next to the resource you want to create (for example, virtual machine).
 
-   :::image type="content" source="./media/service-catalog-resource-services-list.png" alt-text="Screenshot showing the service catalog overview page." border="True" lightbox="./media/service-catalog-resource-services-list.png":::
+   :::image type="content" source="./media/service-catalog-resource-services-list.png" alt-text="Screenshot showing the chosen resource from the list of service templates." border="True" lightbox="./media/service-catalog-resource-services-list.png":::
 
 1. Select **Deploy**.
 1. Enter the required information and customize the resource to your requirements. Then select **Review + Create** and **Create**. For more guidance, see the [Virtual Machine deployment guide](./deploy-virtual-machine-service-catalog.md).
