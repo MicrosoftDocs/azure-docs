@@ -2,7 +2,7 @@
 title: Microsoft Agent Prepurchase Plan
 description: Learn about Microsoft Agent Prepurchase Plan in Azure reservations.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

@@ -2,7 +2,7 @@
 title: Permissions to View and Manage Azure Reservations
 description: Learn how to view and manage Azure reservations in the Azure portal.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

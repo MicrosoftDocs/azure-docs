@@ -2,7 +2,7 @@
 title: Save costs with Azure DocumentDB Reservations
 description: Save costs with Azure DocumentDB Reservations by committing to a reservation for your vCore compute resources.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
