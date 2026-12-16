@@ -6,7 +6,7 @@ author: evachen96
 ms.service: azure-health-data-services
 ms.subservice: workspace
 ms.topic: reference
-ms.date: 04/10/2026
+ms.date: 12/16/2026
 ms.author: evach
 ms.custom:
   - references_regions
@@ -16,6 +16,11 @@ ms.custom:
 # Release notes 2026: Azure Health Data Services
 
 Release notes describe features, enhancements, and bug fixes released in 2026 for the FHIR&reg; service and DICOM&reg; service in Azure Health Data Services.
+
+## December 2026
+### DICOM service
+
+**Completed UPS Workitem expiry documentation**: Documentation published in December describes how to set per-Workitem expiry for completed UPS Workitems. To set expiry, include the `msdicom-expiry-time-milliseconds` duration header on the first successful transition from `IN PROGRESS` to `COMPLETED`. After expiry, cleanup is asynchronous with no fixed deletion deadline. Deleting a Workitem doesn't delete its referenced DICOM studies or instances. For more information, see [Automatically delete completed Workitems](dicom/dicom-services-conformance-statement-v2.md#automatically-delete-completed-workitems).
 
 ## November 2026
 ### FHIR service
