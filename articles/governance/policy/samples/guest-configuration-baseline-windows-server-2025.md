@@ -1,6 +1,6 @@
 ---
 title: Reference - Azure Policy guest configuration baseline for Windows Server 2025
-description: Details of the Windows baseline on Azure implemented through Azure Policy guest configuration.
+description: Details of the Windows Server 2005 baseline on Azure implemented through Azure Policy guest configuration.
 ms.date: 11/5/2025
 author: ABMFST
 ms.author: amirbredy
