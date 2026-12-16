@@ -173,7 +173,7 @@ Supply the VHD's plain HTTPS blob URL without a SAS, query string, or credential
 
 The service application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Verify this application ID and resolve its tenant-local service-principal object ID before granting access. The storage account and validation subscription must belong to the same Microsoft Entra tenant; their subscription IDs can differ.
 
-For the inline REST examples, enter the plain URL as `PLATFORM_VALIDATION_VHD_URI`; the JSON serialization command inserts it into the plan. Storage grants require separate, authorized administration, not a new app registration or client secret. An authorization error when looking up the enterprise application doesn't establish that it is absent; have an authorized tenant administrator resolve the error before continuing.
+For the inline REST examples, enter the plain URL as `PLATFORM_VALIDATION_VHD_URI`; the JSON serialization command inserts it into the plan. Storage grants require separate, authorized administration, not a new app registration or client secret. An authorization error when looking up the enterprise application doesn't establish that it's absent; an authorized tenant administrator must resolve the error before continuing.
 
 Keep the image and grants available throughout validation, including delays and retries. Storage firewall rules must also permit the required service access; RBAC doesn't bypass network restrictions. See [VHD preparation](setup.md#9-prepare-the-vhd) for image compatibility and access requirements.
 

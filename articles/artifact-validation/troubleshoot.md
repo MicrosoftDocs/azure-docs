@@ -106,7 +106,7 @@ This command checks JSON syntax only, not the plan contract. Compare the documen
 
 ## VHD access fails
 
-First verify the service identity in the tenant containing both the storage account and validation subscription. The application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Use the portal or `az ad sp show` steps in [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd) and check the returned application ID, not just the display name.
+First, verify the service identity in the tenant that contains both the storage account and validation subscription. The application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Use the portal or `az ad sp show` steps in [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd) and check the returned application ID, not just the display name.
 
 An authorization error doesn't prove the service principal is absent. Have an authorized tenant administrator resolve lookup permissions and confirm the tenant context. Only if the service principal is confirmed absent should the administrator add it by using the existing application ID, subject to tenant approval policies. Don't create a new app registration or client secret.
 
