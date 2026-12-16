@@ -4,7 +4,7 @@ description: Learn how to configure a custom container in Azure App Service. Thi
 author: btardif
 ms.author: byvinyal
 ms.topic: how-to
-ms.date: 10/08/2026
+ms.date: 12/16/2026
 ms.custom: devx-track-azurepowershell, devx-track-azurecli, linux-related-content
 zone_pivot_groups: app-service-containers-windows-linux
 ms.service: azure-app-service
@@ -149,11 +149,14 @@ The web app now uses managed identity to pull from Azure Container Registry.
 
 ## Use an image from a network-protected registry
 
-To connect and pull from a registry inside a virtual network or on-premises, your app must integrate with a virtual network. You also need virtual network integration for Azure Container Registry with a private endpoint. After you configure your network and DNS resolution, enable the routing of the image pull through the virtual network. Configure the `vnetImagePullEnabled` site setting:
+To connect and pull from a registry inside a virtual network or on-premises, your app must integrate with a virtual network. You also need virtual network integration for Azure Container Registry with a private endpoint. After you configure your network and DNS resolution, enable the routing of the image pull through the virtual network. Configure the `outboundVnetRouting.imagePullTraffic` site setting:
 
 ```azurecli-interactive
-az resource update --resource-group <group-name> --name <app-name> --resource-type "Microsoft.Web/sites" --set properties.vnetImagePullEnabled [true|false]
+az resource update --resource-group <group-name> --name <app-name> --resource-type "Microsoft.Web/sites" --set properties.outboundVnetRouting.imagePullTraffic=true
 ```
+
+> [!NOTE]
+> Starting with API version `2024-11-01`, the `outboundVnetRouting.imagePullTraffic` property replaces the legacy `vnetImagePullEnabled` property. Use `outboundVnetRouting.imagePullTraffic` in scripts and in ARM or Bicep templates that target current API versions. For more information, see [Container image pull](configure-vnet-integration-routing.md#container-image-pull).
 
 ### Troubleshoot what to do if you don't see the updated container
 
