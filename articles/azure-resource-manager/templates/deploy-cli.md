@@ -2,7 +2,7 @@
 title: Azure deployment templates with Azure CLI – Azure Resource Manager | Microsoft Docs
 description: Use Azure Resource Manager and Azure CLI to create and deploy resource groups to Azure. The resources are defined in an Azure deployment template.
 ms.topic: how-to
-ms.date: 06/26/2026
+ms.date: 12/16/2026
 ms.custom:
   - devx-track-azurecli
   - seo-azure-cli
@@ -126,7 +126,7 @@ az deployment group create \
   --query-string $sasToken
 ```
 
-For more information, see [Use relative path for linked templates](./linked-templates.md#linked-template).
+If the template URI already includes a query string, the `query-string` value replaces it, so put the whole SAS token in `query-string`. For more information, see [Use relative path for linked templates](./linked-templates.md#use-relative-path-for-linked-templates).
 
 ## Azure deployment template name
 

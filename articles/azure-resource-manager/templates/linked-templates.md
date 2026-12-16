@@ -2,7 +2,7 @@
 title: Link templates for deployment
 description: Describes how to use linked templates in an Azure Resource Manager template (ARM template) to create a modular template solution. Shows how to pass parameters values, specify a parameter file, and dynamically create URLs.
 ms.topic: article
-ms.date: 06/26/2026
+ms.date: 12/16/2026
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-arm-template
@@ -647,6 +647,8 @@ az deployment group create \
 ---
 
 Make sure there's no leading "?" in QueryString. The deployment adds one when assembling the URI for the deployments.
+
+If the template URI already includes a query string, the `QueryString` value replaces it. The two aren't combined, so put the whole SAS token in `QueryString`. The same applies to the `uri` and `queryString` properties of `templateLink` in a REST API request or a `Microsoft.Resources/deployments` resource. In Azure PowerShell, the command fails if `TemplateUri` includes a query string and you also set `QueryString`.
 
 ## Template specs
 
