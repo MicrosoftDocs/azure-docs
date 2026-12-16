@@ -78,7 +78,7 @@ az grafana update --name <grafana-workspace> ---resource-group <resource-group> 
 
 Once you disabled public access, set up a [private endpoint](../private-link/private-endpoint-overview.md) with Azure Private Link. Private endpoints allow access to your Azure Managed Grafana workspace using a private IP address from a virtual network.
 
-Even if the Grafana instance is configured to use private network only, the traffic to the SSO endpoint (used for Single Sign-on OAuth authentication), goes over public network. Before you integrate the private endpoint with a private DNS zone, read [Configure DNS for the private endpoint](#configure-dns-for-the-private-endpoint).
+Even if you configure the Grafana instance to use private network only, traffic to the SSO endpoint (used for Single Sign-on OAuth authentication) goes over the public network. Before you integrate the private endpoint with a private DNS zone, read [Configure DNS for the private endpoint](#configure-dns-for-the-private-endpoint).
 
 ### [Portal](#tab/azure-portal)
 
