@@ -213,6 +213,9 @@ items:
             displayName: Microsoft Discovery, plan, architecture, decisions, immutable settings, create-only, network, identities, customer-managed keys
           - name: Quota and capacity requirements
             href: concept-quota-reservation.md
+          - name: Model deployment types and data residency
+            href: concept-model-deployment-data-residency.md
+            displayName: Microsoft Discovery, data residency, Global Standard, Data Zone Standard, model deployment type, skuName, region, Foundry, prompts, EU Data Boundary
           - name: Limits and quotas
             href: reference-limits-quotas.md
           - name: Resource naming rules
@@ -302,6 +305,9 @@ items:
           - name: Data flows and threat model
             href: concept-data-flows-threat-model.md
             displayName: Microsoft Discovery, threat model, STRIDE, data flow, trust boundary, security review, OWASP
+          - name: Model deployment types and data residency
+            href: concept-model-deployment-data-residency.md
+            displayName: Microsoft Discovery, data residency, Global Standard, Data Zone Standard, model deployment type, skuName, region, Foundry, prompts, EU Data Boundary
           - name: SIG-based security and compliance FAQ
             href: faq-security-compliance-sig.yml
             displayName: Microsoft Discovery, security FAQ, compliance FAQ, security questionnaire, vendor assessment, CAIQ, SIG
