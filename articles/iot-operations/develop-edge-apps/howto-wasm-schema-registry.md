@@ -1,8 +1,8 @@
 ---
 title: Use schema registry with WASM modules
 description: Learn how to use schema registry validation with WASM modules to validate message formats and ensure data consistency in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.date: 03/30/2026
 ms.service: azure-iot-operations
