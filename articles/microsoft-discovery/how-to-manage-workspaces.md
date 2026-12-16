@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/14/2026
 ---
 
 # Manage workspaces in Microsoft Discovery
@@ -37,6 +37,9 @@ Before you begin, make sure the following requirements are met:
 ## Create a workspace
 
 For a complete step-by-step guide to creating a workspace along with all prerequisite resources, see [Quickstart: Get started with Microsoft Discovery Infrastructure](quickstart-infrastructure.md#4-create-a-workspace).
+
+> [!IMPORTANT]
+> If a subnet was attached to a deleted workspace, purge the associated soft-deleted Microsoft Foundry account before you reuse the subnet. Otherwise, workspace creation can fail with "Subnet is already in use". For the cause, required permissions, and purge instructions, see [Workspace creation fails with "Subnet is already in use"](known-issues.md#workspace-creation-fails-with-subnet-is-already-in-use).
 
 The following steps summarize the workspace creation process:
 
@@ -161,6 +164,8 @@ To delete a workspace:
 > [!NOTE]
 > Deleting a workspace doesn't delete the supercomputer resources or the storage accounts associated with it. Those resources must be deleted separately if no longer needed.
 
+The associated Microsoft Foundry account is soft-deleted and retains its subnet association. Before you create another workspace with the same subnet, [purge the soft-deleted Foundry account](known-issues.md#workspace-creation-fails-with-subnet-is-already-in-use). Purging is permanent and prevents recovery of that account.
+
 ## Troubleshooting common issues
 
 ### Workspace creation failures
@@ -168,6 +173,7 @@ To delete a workspace:
 - **Name conflict**: Workspace names must be globally unique and lowercase. Choose a different name if creation fails with a naming conflict.
 - **Insufficient permissions**: Ensure you have the **Microsoft Discovery Platform Administrator (Preview)** role or **Owner** role on the resource group.
 - **Subnet delegation**: Verify that `workspaceSubnet` and `agentSubnet` have the `Microsoft.App/environments` subnet delegation configured.
+- **Subnet is already in use**: If the subnet was attached to a deleted workspace, [purge the associated soft-deleted Foundry account](known-issues.md#workspace-creation-fails-with-subnet-is-already-in-use), and then retry workspace creation.
 - **Quota limitations**: Check that sufficient quotas are available in the target region. For more information, see [Quota reservations](concept-quota-reservation.md).
 
 ### Networking issues
