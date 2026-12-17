@@ -3,7 +3,7 @@ title: Use Key Vault References as App Settings
 description: Learn how to set up Azure App Service and Azure Functions to use Azure Key Vault references. Make Key Vault secrets available to your application code.
 author: btardif
 ms.topic: how-to
-ms.date: 04/09/2026
+ms.date: 12/16/2026
 ms.author: byvinyal
 #customer intent: As an app developer, I want to implement Azure Key Vault as part of my approach to apps in Azure App Service.
 ms.service: azure-app-service
@@ -39,19 +39,29 @@ If your vault is configured with [network restrictions](/azure/key-vault/general
 
 1. Make sure that the application has outbound networking capabilities configured, as described in [App Service networking features](./networking-features.md) and [Azure Functions networking options](../azure-functions/functions-networking-options.md).
 
-   With the exception of function apps running in the Flex Consumption plan, Linux applications that connect to private endpoints must be explicitly configured to route all traffic through the virtual network. When running in a Flex Consumption plan, this routing is done automatically, and additional configuration isn't required. Run the following command to configure virtual network routing by setting [vnetRouteAllEnabled](../azure-functions/functions-app-settings.md#vnetrouteallenabled) to `true`:
+   With the exception of function apps running in the Flex Consumption plan, Linux applications that connect to private endpoints must be explicitly configured to route all traffic through the virtual network. When running in a Flex Consumption plan, this routing is done automatically, and additional configuration isn't required. Run the following command to configure virtual network routing by setting the `outboundVnetRouting.applicationTraffic` site property to `true`. For more information, see [Configure application routing](./configure-vnet-integration-routing.md#configure-application-routing).
+
+   > [!NOTE]
+   > Starting with API version `2024-11-01`, use the `outboundVnetRouting.applicationTraffic` site property instead of the legacy `vnetRouteAllEnabled` site property.
 
    # [Azure CLI](#tab/azure-cli)
 
    ```azurecli
-   az webapp config set --resource-group <group-name>  --subscription <subscription> --name <app-name> --generic-configurations '{"vnetRouteAllEnabled": true}'
+   az resource update --resource-group <group-name> --name <app-name> --resource-type "Microsoft.Web/sites" --set properties.outboundVnetRouting.applicationTraffic=true
    ```
 
    # [Azure PowerShell](#tab/azure-powershell)
 
    ```azurepowershell
-   Update-AzFunctionAppSetting -Name <app-name> -ResourceGroupName <group-name> -AppSetting @{vnetRouteAllEnabled = $true}
+   $app = Get-AzResource -ResourceType "Microsoft.Web/sites" -ResourceGroupName <group-name> -ResourceName <app-name> -ApiVersion 2026-08-01
+   if (-not $app.Properties.outboundVnetRouting) {
+       $app.Properties | Add-Member -NotePropertyName "outboundVnetRouting" -NotePropertyValue ([pscustomobject]@{}) -Force
+   }
+   $app.Properties.outboundVnetRouting | Add-Member -NotePropertyName "applicationTraffic" -NotePropertyValue $true -Force
+   $app | Set-AzResource -ApiVersion 2026-08-01 -Force
    ```
+
+   Specify `-ApiVersion` on both cmdlets. Without it, Az.Resources uses the resource provider's default API version, which doesn't support `outboundVnetRouting`.
 
    ---
 
