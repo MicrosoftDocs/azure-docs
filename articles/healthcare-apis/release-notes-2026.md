@@ -40,12 +40,6 @@ Release notes describe features, enhancements, and bug fixes released in 2026 fo
 
 **Improved date search performance**: Search performance has been improved for full-day equality searches on date search parameters.
 
-#### Bug fixes:
-
-**Fix for `$reindex` error details**: Fixed an issue where `$reindex` failure details could include resource values. Error details now identify only the failing search parameter.
-
-**Fix for export usage and progress reporting**: Fixed an issue where large export jobs that were automatically split into smaller ranges could report duplicate usage and incorrect progress.
-
 ## November 2026
 ### FHIR service
 
