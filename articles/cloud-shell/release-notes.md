@@ -34,7 +34,6 @@ Tool updates
 - Azure Functions Core Tools CLI upgraded to v4.17.0
 - Azure PowerShell upgraded to v17.1.0
 - Bicep CLI upgraded to v0.49.2
-- Bundler upgraded to v4.1.0
 - CLI for Microsoft 365 upgraded to v12.1.0
 - GitHub CLI upgraded to v2.105.0
 - Helm upgraded to v4.3.3
