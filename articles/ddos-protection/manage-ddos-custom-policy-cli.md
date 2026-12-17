@@ -13,7 +13,7 @@ ms.date: 10/13/2026
 
 # Create an Azure DDoS Protection custom policy by using Azure CLI
 
-This article describes how to use Azure CLI to create an Azure DDoS Protection custom policy. A custom policy defines protocol-specific detection thresholds that override adaptive auto-tuning. For more information, see [What is Azure DDoS Protection custom policy?](ddos-custom-policy-overview.md)
+This article describes how to use Azure CLI to create an Azure DDoS Protection custom policy. A custom policy can define protocol-specific detection thresholds that override adaptive auto-tuning. For more information, see [What is Azure DDoS Protection custom policy?](ddos-custom-policy-overview.md)
 
 Azure CLI and Azure PowerShell provide different management paths to the same custom-policy capability. For a Standard Load Balancer, this Azure CLI example configures the policy on the associated public IP address. The [Azure PowerShell example](manage-ddos-custom-policy-powershell.md) uses the load balancer's frontend IP configuration. Both tools can associate a policy directly with an instance-level public IP address.
 
@@ -55,6 +55,8 @@ The `--packets-per-second` value must match the range for the selected `--traffi
 | `TcpSyn` | 1,000 | 100,000 |
 
 The `create` command sets a single detection rule. To tune more protocols, add rules from the policy's **Policy settings** page in the [Azure portal](manage-ddos-custom-policy-portal.md), or use an [ARM template](manage-ddos-custom-policy-template.md).
+
+To include source IP rules, use the `--mitigation-rules` parameter of [az network ddos-custom-policy create](/cli/azure/network/ddos-custom-policy#az-network-ddos-custom-policy-create). You can supply the list of mitigation rules in a JSON or YAML file. For the difference between **Permit** and **Deny**, see [Source-based mitigation rules](ddos-custom-policy-overview.md#source-based-mitigation-rules).
 
 ## View the custom policy
 

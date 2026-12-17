@@ -62,7 +62,7 @@ Detection thresholds apply to inbound traffic only. The underlying association d
 
 ## Add detection threshold rules
 
-Detection threshold rules let you override Azure DDoS Protection's default detection logic with a fixed, application-specific trigger threshold. A custom policy requires at least one detection threshold rule.
+Detection threshold rules let you override Azure DDoS Protection's default detection logic with a fixed, application-specific trigger threshold. In this portal example, add at least one detection threshold rule. To configure source-based mitigation rules, see [Configure source IP rules with Azure PowerShell](manage-ddos-custom-policy-powershell.md#configure-source-ip-rules).
 
 > [!NOTE]
 > When you configure a custom threshold for a protocol, Azure disables automatic tuning for that protocol on the protected resource and uses the configured value instead. Protocols you don't add a rule for continue to use adaptive auto-tuning.

@@ -27,7 +27,11 @@ Adaptive auto-tuning works well for most workloads. Consider a custom policy whe
 
 ## How a custom policy works
 
-A custom policy contains one or more *detection threshold rules*. Each rule specifies:
+A custom policy can contain detection threshold rules, mitigation rules, or both. Detection thresholds control when mitigation starts. Mitigation rules control how Azure handles traffic during mitigation.
+
+### Detection threshold rules
+
+Each detection threshold rule specifies:
 
 - A **protocol** to tune: TCP, UDP, or TCP SYN.
 - A **threshold** in packets per second that triggers DDoS mitigation for that protocol.
@@ -38,9 +42,18 @@ You associate the policy with supported public IP addresses or resource-specific
 Azure CLI and Azure PowerShell provide different management experiences for the same custom-policy capability. They don't represent different product association models. Use the resource-specific examples in the [Azure CLI](manage-ddos-custom-policy-cli.md) and [Azure PowerShell](manage-ddos-custom-policy-powershell.md) guides to create, verify, or remove an association.
 
 > [!NOTE]
-> When you configure a custom threshold for a protocol, Azure disables automatic tuning for that protocol on the protected resource and uses your configured value instead. Protocols that you don't define a rule for continue to use adaptive auto-tuning.
+> When you configure a custom threshold for a protocol, Azure disables automatic tuning for that protocol on the protected resource and uses your configured value instead. Protocols without a custom detection threshold continue to use adaptive auto-tuning.
 
 Because a custom threshold replaces adaptive tuning for that protocol, base your values on your application's anticipated traffic baseline. Start with conservative changes, validate the behavior in a nonproduction environment, and monitor mitigation telemetry after you apply a policy. For more information about telemetry, see [Monitor Azure DDoS Protection](monitor-ddos-protection.md).
+
+### Source-based mitigation rules
+
+For TCP or UDP traffic, use source IP prefixes in CIDR notation to match individual addresses or ranges. For example, `192.0.2.10/32` matches one IPv4 address. Each mitigation rule supports at most one override of each type:
+
+- **Deny** drops traffic from matching sources.
+- **Permit** skips source-level mitigations for matching sources. Destination-level mitigations still apply.
+
+For an example, see [Configure source IP rules with Azure PowerShell](manage-ddos-custom-policy-powershell.md#configure-source-ip-rules).
 
 ## Supported resources
 
