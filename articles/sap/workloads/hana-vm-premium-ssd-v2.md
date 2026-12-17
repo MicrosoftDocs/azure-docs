@@ -1,14 +1,13 @@
 ---
 title: SAP HANA Azure virtual machine Premium SSD v2 configurations | Microsoft Docs
 description: Storage recommendations HANA using Premium SSD v2.
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 keywords: 'SAP, Azure HANA, Storage Ultra Disk, Premium storage, Premium SSD v2'
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 11/04/2025
-ms.author: juergent
 ms.custom: H1Hack27Feb2017
 # Customer intent: As an SAP administrator, I want to configure storage for SAP HANA on Azure using Premium SSD v2, so that I can ensure optimal performance and cost-effectiveness for my workload while accommodating varying storage needs.
 ---

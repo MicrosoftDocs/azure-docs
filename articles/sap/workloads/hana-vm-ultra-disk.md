@@ -1,14 +1,13 @@
 ---
 title: SAP HANA Azure virtual machine Ultra Disk configurations | Microsoft Docs
 description: Storage recommendations for SAP HANA using Ultra Disk.
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 keywords: 'SAP, Azure HANA, Storage Ultra Disk, Premium storage'
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 11/04/2025
-ms.author: juergent
 ms.custom: H1Hack27Feb2017
 # Customer intent: "As an IT administrator managing SAP HANA on Azure, I want to configure Ultra Disk storage for optimal IOPS and throughput, so that I can ensure low latency and high performance for critical data processing workloads."
 ---

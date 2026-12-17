@@ -6,9 +6,8 @@ ms.subservice: sap-vm-workloads
 ms.custom: devx-track-azurepowershell
 ms.topic: concept-article
 ms.date: 02/12/2026
-ms.author: juergent
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 # Customer intent: As an SAP system administrator, I want to configure deployment options like proximity placement groups and virtual machine scale sets, so that I can minimize network latency between SAP application and database tiers to ensure optimal performance for business processes.
 ---
 

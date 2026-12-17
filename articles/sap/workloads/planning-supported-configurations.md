@@ -1,14 +1,13 @@
 ---
 title: 'SAP on Azure: Supported Scenarios with Azure VMs'
 description: Azure Virtual Machines supported scenarios with SAP workload
-author: msjuergent
-manager: bburns
+ms.author: radeltch
+author: rdeltcheva
 ms.assetid: d7c59cc1-b2d0-4d90-9126-628f9c7a5538
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 01/27/2022
-ms.author: juergent
 ms.custom: H1Hack27Feb2017
 # Customer intent: As an SAP architect, I want to design and deploy SAP workloads on Azure Virtual Machines, so that I can optimize performance and ensure high availability for our critical business applications while adhering to supported configurations and best practices.
 ---

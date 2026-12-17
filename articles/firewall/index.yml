@@ -29,8 +29,6 @@ landingContent:
         links:
           - text: Azure Firewall rule processing logic
             url: rule-processing.md
-          - text: Geolocation filtering
-            url: geo-ip-filtering.md
       - linkListType: concept
         links:
           - text: Azure Firewall NAT behaviors

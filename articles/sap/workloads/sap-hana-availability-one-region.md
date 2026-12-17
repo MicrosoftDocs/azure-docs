@@ -5,9 +5,8 @@ ms.custom: linux-related-content
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-manager: patfilot
-author: msjuergent
-ms.author: juergent
+ms.author: depadia
+author: dennispadia
 ms.date: 02/26/2026
 # Customer intent: As a cloud architect, I want to deploy SAP HANA on Azure with high availability configurations, so that I can ensure my applications remain operational during infrastructure failures.
 ---
