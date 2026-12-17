@@ -30,7 +30,7 @@ You can use mutual TLS along with other authorizations and authentication method
 
   - **Client certificate required but not validated:** Client certificate is mandatory. Azure Front Door doesn't perform any other validations. Azure Front Door drops requests that don't contain certificates. The origin must perform all validations. By default, Azure Front Door passes through the certificate to the backend via headers in this mode.
 
-    - **Client certificate validation if presented:** Client certificate isn't mandatory. Azure Front Door conducts full validation when a client certificate is present and forwards the client certificate to the origin via `X-Azure-ClientCertificate` header. If the client doesn't present a client certificate, Azure Front Door passes through the request to the origin for further validation.
+  - **Client certificate validation if presented:** Client certificate isn't mandatory. Azure Front Door conducts full validation when a client certificate is present and forwards the client certificate to the origin via `X-Azure-ClientCertificate` header. If the client doesn't present a client certificate, Azure Front Door passes through the request to the origin for further validation.
 
   - **mTLS passthrough to origin:** Client certificate isn't required. Azure Front Door doesn't perform any validations. The origin must perform all validations.
 
