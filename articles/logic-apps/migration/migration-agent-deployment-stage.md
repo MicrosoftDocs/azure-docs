@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: concept-article
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 09/13/2026
+ms.date: 12/14/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to learn how the Migration Agent extension in Visual Studio Code for Azure Logic Apps Standard deploys migrated Standard workflows to Azure during the Deployment stage.
 ---
 
@@ -38,7 +38,7 @@ Depending on the workflow, the deployment can also create resources such as an i
 
 ## Deployment stage actions
 
-The migration agent generates an ARM or Bicep template and uses `az deployment group create` to create the necessary infrastructure. The agent then uploads runtime content to the logic app's Azure Files content share and restarts the logic app. Version 1.12.1 supports the Workflow Service Plan deployment model. App Service Environment v3 and Hybrid are listed as future options but aren't supported.
+The migration agent generates an ARM or Bicep template and uses `az deployment group create` to create the necessary infrastructure. The agent then uploads runtime content to the logic app's Azure Files content share and restarts the logic app. In version 1.21.0, automated deployment supports only Workflow Service Plan. Selecting App Service Environment v3 or Hybrid during [Planning](migration-agent-planning-stage.md#planning-stage-actions) informs connector, identity, and infrastructure decisions. It doesn't enable automated deployment to those environments. Validate the generated project against the chosen host's requirements and deploy it separately.
 
 | Step | Action | Description |
 |------|--------|-------------|

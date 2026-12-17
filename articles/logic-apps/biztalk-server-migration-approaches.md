@@ -10,8 +10,8 @@ ms.author: hcampos
 ms.reviewers: estfan, azla
 ms.topic: concept-article
 ms.update-cycle: 180-days
-ms.date: 09/13/2026
-# Customer intent: As a BizTalk Server developer, I want to modernize my integrations as Azure Logic Apps Standard workflows by using the Azure Logic Apps Migration Agent.
+ms.date: 12/14/2026
+# Customer intent: As a BizTalk Server developer, I want to modernize my integrations as Azure Logic Apps Standard workflows by using the Azure Logic Apps Migration Agent. 
 ---
 
 # Migration for BizTalk Server with Azure Logic Apps Migration Agent
@@ -28,15 +28,17 @@ For an introduction and demonstration, see [Modernize any integration platform t
 
 ## Supported migration scope
 
-The following table describes the BizTalk Server source and Azure Logic Apps target support in Azure Logic Apps Migration Agent version 1.12.1. Check the [Migration Agent releases](https://github.com/Azure/logicapps-migration-agent/releases) for changes before you start a migration.
+The following table describes BizTalk Server source and Azure Logic Apps target support in [Azure Logic Apps Migration Agent version 1.21.0](https://github.com/Azure/logicapps-migration-agent/releases/tag/v1.21.0). Check the [Migration Agent releases](https://github.com/Azure/logicapps-migration-agent/releases) for changes before you start a migration.
 
-| Scope | Version 1.12.1 support |
+| Scope | Version 1.21.0 support |
 | --- | --- |
 | BizTalk Server source | BizTalk Server 2016 and 2020. Built-in parsers support project (`.btproj`), orchestration (`.odx`), map (`.btm`), schema (`.xsd`), pipeline (`.btp`), binding (`BindingInfo.xml`, `Binding*.xml`, or binding XML recognized by name or content), host data layout (`.hidx`), business rules (`.bre`, `.brl`), and web service (`.asmx`) files. |
 | Conversion target | Azure Logic Apps Standard project artifacts, including workflows, connections, configuration, and supporting code. You can adapt and deploy the generated project to a supported Standard hosting option. |
-| Automated deployment target | Workflow Service Plan. Migration Agent version 1.12.1 doesn't automate deployment to App Service Environment v3 or Hybrid hosting. Implement deployment to those hosting options separately by using the generated Standard project and the respective product guidance. |
+| Hosting and deployment | The agent can assess Workflow Service Plan, App Service Environment v3, or Hybrid hosting during Planning. Automated deployment supports only Workflow Service Plan. For the other hosting options, validate and deploy the generated project separately. |
 
 Parser support means that the extension can discover and represent the listed source artifacts. Missing dependencies, unsupported constructs, and application-specific code still require investigation and might require manual implementation. Generated analysis, plans, workflows, connections, configuration, and code require review and validation.
+
+For BizTalk Trading Partner Management (TPM), the public repository provides a [standalone Windows x64 TPM migrator package](https://github.com/Azure/logicapps-migration-agent/blob/v1.21.0/resources/tools/BizTalkTpmMigrator-win-x64.zip). This tool is separate from the extension's five-stage workflow.
 
 The Migration Agent architecture is extensible to other integration platforms through contributed parsers and platform-specific skills, but the extension doesn't provide complete migration support for every platform by default. For current platform status and extensibility guidance, see [Azure Logic Apps Migration Agent overview](migration/migration-agent-overview.md) and [Extend Azure Logic Apps Migration Agent to other platforms](migration/migration-agent-extend.md).
 
@@ -48,8 +50,8 @@ The extension organizes migration into five stages. Complete and review each app
 
 | Stage | Agent outcome | Your responsibility |
 | --- | --- | --- |
-| [Discovery](migration/migration-agent-discovery-stage.md) | Scans source artifacts, builds an inventory and dependency graph, organizes flow groups, identifies patterns and gaps, and produces architecture and message-flow views. | Confirm that artifacts, endpoints, dependencies, and flow boundaries are complete and accurate. |
-| [Planning](migration/migration-agent-planning-stage.md) | Maps source components to Azure Logic Apps patterns and generates target architecture, workflow definitions, Azure component requirements, action mappings, artifact dispositions, gap analysis, and integration patterns. | Select the target architecture, resolve gaps, adjust boundaries, define the hosting and cost assumptions, and approve the plan. |
+| [Discovery](migration/migration-agent-discovery-stage.md) | Catalogs artifacts and dependencies, groups related flows, and produces architecture and message-flow views. You can export a BizTalk discovery report for each analyzed flow. | Confirm that artifacts, endpoints, dependencies, and flow boundaries are complete and accurate. |
+| [Planning](migration/migration-agent-planning-stage.md) | Resolves hosting and other consequential choices first, then generates one plan per flow with the target architecture, workflow definitions, action mappings, and migration gaps. | Confirm the choices, resolve gaps, adjust boundaries, and approve the plan. |
 | [Conversion](migration/migration-agent-conversion-stage.md) | Generates Standard workflows, connections, supporting project files, and .NET local functions when required by the approved plan. | Inspect generated definitions and code, replace invalid configuration, and implement unresolved behavior. |
 | [Validation](migration/migration-agent-validation-stage.md) | Runs generated workflows and helps compare their behavior with source specifications and tests. | Provide representative inputs and expected outputs, test edge cases, and verify semantic equivalence. |
 | [Deployment](migration/migration-agent-deployment-stage.md) (optional) | After separate approval, prepares Azure resources and deploys the reviewed Azure Logic Apps Standard project to Workflow Service Plan. | Approve the environment, identity, network, configuration, security, cost, and production release plan. |
