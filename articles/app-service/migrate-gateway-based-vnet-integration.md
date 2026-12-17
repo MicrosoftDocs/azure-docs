@@ -3,7 +3,7 @@ title: Migrate from gateway-based to regional virtual network integration
 description: Learn how to migrate your App Service virtual network integration from legacy gateway-based integration to modern regional virtual network integration for improved performance and capabilities.
 author: btardif
 ms.topic: how-to
-ms.date: 01/30/2026
+ms.date: 12/16/2026
 ms.author: jordanselig
 ms.custom: devx-track-azurecli, devx-track-azurepowershell
 ms.service: azure-app-service
@@ -244,11 +244,17 @@ az webapp vnet-integration add \
 
 ```azurepowershell-interactive
 $subnetResourceId = "/subscriptions/<subscription-id>/resourceGroups/<vnet-resource-group>/providers/Microsoft.Network/virtualNetworks/<vnet-name>/subnets/<subnet-name>"
-$webApp = Get-AzResource -ResourceType Microsoft.Web/sites -ResourceGroupName <resource-group-name> -ResourceName <app-name>
+$webApp = Get-AzResource -ResourceType Microsoft.Web/sites -ResourceGroupName <resource-group-name> -ResourceName <app-name> -ApiVersion 2026-08-01
 $webApp.Properties.virtualNetworkSubnetId = $subnetResourceId
-$webApp.Properties.vnetRouteAllEnabled = 'true'
-$webApp | Set-AzResource -Force
+if (-not $webApp.Properties.outboundVnetRouting) {
+    $webApp.Properties | Add-Member -NotePropertyName "outboundVnetRouting" -NotePropertyValue ([pscustomobject]@{}) -Force
+}
+$webApp.Properties.outboundVnetRouting | Add-Member -NotePropertyName "applicationTraffic" -NotePropertyValue $true -Force
+$webApp | Set-AzResource -ApiVersion 2026-08-01 -Force
 ```
+
+> [!NOTE]
+> The `outboundVnetRouting.applicationTraffic` property replaces the legacy `vnetRouteAllEnabled` site property starting with API version `2024-11-01`. Keep the `-ApiVersion` parameter on both cmdlets. Without it, the cmdlets use an older default API version that doesn't support `outboundVnetRouting`. For more information, see [Configure application routing](./configure-vnet-integration-routing.md#configure-application-routing).
 
 ---
 
