@@ -6,9 +6,8 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-linux
-manager: bburns
-author: msjuergent
-ms.author: juergent
+ms.author: depadia
+author: dennispadia
 ms.date: 02/25/2026
 ms.custom:
   - devx-track-azurecli
