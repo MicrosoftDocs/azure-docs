@@ -296,7 +296,7 @@ Key benefits of encryption at host:
 - **No performance impact**: Encryption occurs at the host level without using VM CPU resources.
 - **Broad VM support**: Supported on most VM series and sizes.
 - **Customer-managed keys**: Optional integration with Azure Key Vault or Managed HSM for key control.
-- **Platform-managed keys by default**: No extra configuration required for encryption.
+- **Platform-managed keys by default**: After you enable encryption at host, temporary disks use platform-managed keys, and disk caches use the same key type as their disks.
 
 For more information, see [Encryption at host](/azure/virtual-machines/disk-encryption#encryption-at-host---end-to-end-encryption-for-your-vm-data) and [Overview of managed disk encryption options](/azure/virtual-machines/disk-encryption-overview).
 
