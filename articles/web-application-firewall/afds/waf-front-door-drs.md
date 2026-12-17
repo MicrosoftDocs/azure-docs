@@ -543,7 +543,7 @@ The following rule groups and rules are available when you use Azure Web Applica
 |99001017|Critical - 5|2|Attempted Apache Struts file upload exploitation [CVE-2023-50164](https://www.cve.org/CVERecord?id=CVE-2023-50164)|
 |99001018|Critical - 5|1|Attempted React2Shell remote code execution exploitation [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)|
 |99001019|Critical - 5|2|Attempted WP2Shell remote code execution exploitation [CVE-2026-63030](https://www.cve.org/CVERecord?id=CVE-2026-63030)|
-|99001020|Critical - 5|2|Malformed Base64 in query string, request body, JSON body or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
+|99001020|Critical - 5|2|Malformed Base64 in query string, request body, JSON body, or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
 |99001021|Critical - 5|2|Malformed Base64 in request header (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
 |99001022|Critical - 5|2|NemesIIS ASP.NET remote code execution exploitation [CVE-2026-142748](https://www.cve.org/CVERecord?id=CVE-2026-142748)|
 |99001023|Critical - 5|2|Path traversal via IIS cookieless session [CVE-2026-105519](https://www.cve.org/CVERecord?id=CVE-2026-105519)|
