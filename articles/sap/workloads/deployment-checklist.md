@@ -1,13 +1,12 @@
 ---
 title: SAP workload planning and deployment checklist
 description: Checklist for planning SAP workload deployments to Azure and deploying the workloads
-author: msjuergent
-manager: bburns
+ms.author: robiro
+author: msftrobiro
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 02/02/2026
-ms.author: juergent
 # Customer intent: "As an SAP solutions architect, I want to utilize a detailed checklist for deploying SAP workloads to Azure, so that I can ensure a smooth migration and optimize system performance throughout each project phase."
 ---
 
