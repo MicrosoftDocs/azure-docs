@@ -39,7 +39,7 @@ If your vault is configured with [network restrictions](/azure/key-vault/general
 
 1. Make sure that the application has outbound networking capabilities configured, as described in [App Service networking features](./networking-features.md) and [Azure Functions networking options](../azure-functions/functions-networking-options.md).
 
-   With the exception of function apps running in the Flex Consumption plan, Linux applications that connect to private endpoints must be explicitly configured to route all traffic through the virtual network. When running in a Flex Consumption plan, this routing is done automatically, and additional configuration isn't required. Run the following command to configure virtual network routing by setting the `outboundVnetRouting.applicationTraffic` site property to `true`. For more information, see [Configure application routing](./configure-vnet-integration-routing.md#configure-application-routing).
+   With the exception of function apps running in the Flex Consumption plan, Linux applications that connect to private endpoints must be explicitly configured to route all traffic through the virtual network. When running in a Flex Consumption plan, this routing is done automatically, and you don't need to configure it. Run the following command to configure virtual network routing by setting the `outboundVnetRouting.applicationTraffic` site property to `true`. For more information, see [Configure application routing](./configure-vnet-integration-routing.md#configure-application-routing).
 
    > [!NOTE]
    > Starting with API version `2024-11-01`, use the `outboundVnetRouting.applicationTraffic` site property instead of the legacy `vnetRouteAllEnabled` site property.
