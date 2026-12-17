@@ -7,7 +7,6 @@ ms.author: radeltch
 author: rdeltcheva
 ms.topic: article
 ms.date: 07/09/2026
-ms.author: juergent
 # Customer intent: "As an IT administrator, I want to deploy SAP workloads on Azure VMs, so that I can leverage Azure's scalability and automated management features for mission-critical applications."
 ---
 
