@@ -164,7 +164,7 @@ POST https://{{FHIR_URL}/{{RESOURCE}}/{{RESOURCE_ID}}/$reindex
 Running this `POST` call sets the indices for any search parameters defined for the resource instance specified in the request. This call makes a change to the FHIR service database. Now you can search and set the `x-ms-use-partial-indices` header to `true`. This setting causes the FHIR service to return results for any of the resources that have the search parameter indexed, even if not all resource instances of that type have it indexed. 
 
 > [!NOTE]
-> The `x-ms-use-partial-indices` header is honored only for callers that have permission to run `$reindex`. For other callers, including SMART on FHIR users, the header is ignored, and the search runs as if the header wasn't sent.
+> The `x-ms-use-partial-indices` header is honored only for callers that have permission to run `$reindex`. For other callers, including SMART on FHIR users, the header is ignored.
 
 Continuing with the example, you could index one patient to enable `SearchParameter`:
 

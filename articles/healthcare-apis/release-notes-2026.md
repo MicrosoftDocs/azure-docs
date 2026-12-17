@@ -24,31 +24,23 @@ Release notes describe features, enhancements, and bug fixes released in 2026 fo
 
 ### FHIR service
 
-**Stricter validation of SMART on FHIR scope constraints**: SMART on FHIR scopes that are constrained by parameters that don't filter results, such as `_text`, `_filter`, `_sort`, `_count`, `_summary`, or `_elements`, are now rejected with HTTP 400 Bad Request. Previously, these constraints weren't enforced, and the scope granted access to every resource of that type.
-
-**SMART on FHIR scope enforcement for chained and `_has` searches**: Patient compartment restrictions and SMART on FHIR v2 scope filters now apply to chained and `_has` searches, consistent with direct searches and searches that use `_include`.
-
-**Security enhancements for SMART on FHIR token search scopes**: SMART on FHIR v2 scopes that constrain token search parameters with codes that contain unsupported characters are now rejected, to help prevent a scope from granting access to resources with different codes.
+**SMART on FHIR scope enforcement updates**: SMART on FHIR scopes, including [search parameter constraints](fhir/smart-on-fhir.md#search-parameter-constraints-in-smart-v2-scopes), are now enforced more consistently:
+  - Scopes are rejected with HTTP 400 Bad Request if a constraint uses a parameter that doesn't filter results, such as `_text`, `_filter`, `_sort`, `_count`, `_summary`, or `_elements`, or a token code that contains unsupported characters. This helps prevent a scope from granting broader access than intended.
+  - Patient compartment restrictions and scope filters now apply to chained and `_has` searches, consistent with direct searches and `_include`.
+  - When a token has multiple filtered wildcard scopes, search results now match any of the scopes instead of only the first.
+  - `_history` requests made with `patient/*` scopes no longer return historical or deleted versions of Device resources that were assigned to another patient.
 
 **Permission requirement for the partial indices header**: The `x-ms-use-partial-indices` request header is now honored only for callers that have reindex permission. For other callers, the header is ignored.
 
 **Validation of the export container name**: The `_container` parameter of `$export` is now validated against Azure Blob Storage container naming rules. Requests with an invalid container name, or that name an existing container that allows anonymous public access, return HTTP 400 Bad Request, and no export job is created.
 
-**Security enhancements for resource references**: Improved handling of resource references that contain relative path segments, such as `..`, to help prevent access to resources outside the caller's granted scope.
+**Security enhancements**: Improved handling of resource references that contain relative path segments, such as `..`, helps prevent access to resources outside the caller's granted scope. Improved protections for HTML parsing help prevent unsafe content from being processed.
 
-**Security enhancements for HTML content**: Improved security protections for HTML parsing to help prevent unsafe content from being processed.
-
-**Warning for truncated search values**: Searches that use values that might be truncated, such as URI values of 256 or more characters, now include an informational warning in the search result bundle.
-
-**Improved error handling for long URI search values**: Previously, creating or updating a resource that contains two URI search values sharing the same first 256 characters returned HTTP 500 Internal Server Error. The error handling is improved to return HTTP 400 Bad Request. `$import` reports these resources as individual line errors instead of failing the whole file.
+**Improved handling of long search values**: Searches that use values that might be truncated, such as URI values of 256 or more characters, now include an informational warning in the search result bundle. Creating or updating a resource that has two values for the same URI search parameter that share the same first 256 characters now returns HTTP 400 Bad Request instead of HTTP 500 Internal Server Error, and `$import` reports these resources as individual line errors instead of failing the whole file. For more information, see [Long search values](fhir/overview-of-search.md#long-search-values).
 
 **Improved date search performance**: Search performance has been improved for full-day equality searches on date search parameters.
 
 #### Bug fixes:
-
-**Fix for SMART on FHIR searches with multiple wildcard scopes**: Fixed an issue where, when a token contained multiple filtered wildcard scopes, direct search results matched only the first scope. Results now match any of the granted scopes.
-
-**Fix for Device history with patient scopes**: Fixed an issue where `_history` requests made with `patient/*` scopes could return historical or deleted versions of Device resources that were assigned to another patient.
 
 **Fix for `$reindex` error details**: Fixed an issue where `$reindex` failure details could include resource values. Error details now identify only the failing search parameter.
 

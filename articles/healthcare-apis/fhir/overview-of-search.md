@@ -238,10 +238,10 @@ Similarly, you can do a reverse chained search with the `_has` parameter. This p
 
 ## Long search values
 
-The FHIR service compares search values up to a maximum indexed length. For example, only the first 256 characters of URI search values are compared. Values that differ only after that point are treated as matching.
+The FHIR service compares search values up to a maximum indexed length.
 
-- **Search warning**: When a search uses a value that might be truncated, such as a URI value of 256 or more characters in an equality, `:above`, `:below`, or chained search, the search might return broader results than expected. The search result bundle includes an `OperationOutcome` issue with severity `warning` and code `informational`, for example: "URI parameter '_profile' exceeds 256 characters. Evaluation is limited to the first 256 characters, which may return broader search results."
-- **Write validation**: A resource can't contain two different values for the same URI search parameter that share the same first 256 characters, such as two `meta.profile` entries. Create, update, and conditional requests for such a resource return HTTP 400 Bad Request with an `OperationOutcome` that names the search parameter. In a batch bundle, only that entry fails.
+- **Search warning**: When a search uses a value that might be truncated, such as a URI value of 256 or more characters, the search might return broader results than expected. The search result bundle includes an `OperationOutcome` issue with severity `warning` and code `informational`, for example: "URI parameter '_profile' exceeds 256 characters. Evaluation is limited to the first 256 characters, which may return broader search results."
+- **Write validation**: A resource can't contain two different values for the same URI search parameter that share the same first 256 characters. Create, update, and conditional requests for such a resource return HTTP 400 Bad Request with an `OperationOutcome` that names the search parameter.
 
 ## Pagination
 
