@@ -198,8 +198,8 @@ This article provides a detailed list of Azure, Dynamics 365, Microsoft 365, and
 | [Metrics Advisor](/azure/ai-services/metrics-advisor/) | &#x2705; | &#x2705; |
 | [Microsoft Azure Attestation](/azure/attestation/)| &#x2705; | &#x2705; |
 | [Microsoft Azure portal](https://azure.microsoft.com/features/azure-portal/)| &#x2705; | &#x2705; |
-| [Microsoft Defender Experts for Hunting](/defender-xdr/defender-experts/) | &#x2705; | &#x2705; |
-| [Microsoft Defender Experts for XDR](/defender-xdr/defender-experts/) | &#x2705; | &#x2705; |
+| [Microsoft Defender Experts for Hunting](defender-xdr/defender-experts/defender-experts-hunting-overview) | &#x2705; | &#x2705; |
+| [Microsoft Defender Experts for XDR](defender-xdr/defender-experts/defender-experts-mdr-overview) | &#x2705; | &#x2705; |
 | [Microsoft Defender for Cloud](/azure/defender-for-cloud/) (formerly Azure Security Center) | &#x2705; | &#x2705; |
 | [Microsoft Defender for Cloud Apps](/defender-cloud-apps/) (formerly Microsoft Cloud App Security) | &#x2705; | &#x2705; |
 | [Microsoft Defender for Endpoint](/microsoft-365/security/defender-endpoint/) (formerly Microsoft Defender Advanced Threat Protection) | &#x2705; | &#x2705; |
