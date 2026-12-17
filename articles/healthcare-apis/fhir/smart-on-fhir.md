@@ -76,12 +76,19 @@ The following interactions and operations aren't available to a user with only t
 
 ## Search parameter constraints in SMART v2 scopes
 
-SMART v2 scopes can limit access to resources that match a search parameter, for example `patient/Observation.rs?category=laboratory`. The FHIR service applies these rules:
+A SMART v2 scope can include search parameter constraints, which limit access to resources that match them. For the scope format, see [Finer-grained resource constraints using search parameters](https://hl7.org/fhir/smart-app-launch/STU2/scopes-and-launch-context.html#finer-grained-resource-constraints-using-search-parameters) in the SMART App Launch specification.
 
-- **Unsupported constraints are rejected.** A scope is rejected with HTTP 400 Bad Request if its constraint uses a parameter that doesn't filter results (`_text`, `_content`, `_query`, `_filter`, `_sort`, `_count`, `_summary`, `_elements`, `_contained`, or `_containedType`) or a token code that contains unsupported characters.
-- **Values are interpreted exactly as granted.** Encoded characters such as `&` or `=` are part of the value. A relative reference such as `subject=Patient/A` matches only the local `Patient/A`.
-- **Multiple wildcard scopes are combined.** Results include resources that match any filtered wildcard scope, such as `patient/*.rs?_tag=a` or `patient/*.rs?_tag=b`. Negated constraints, such as `:not` or `:missing=true`, aren't combined. If only negated wildcard scopes grant a resource type, the request is rejected.
-- **Constraints apply to related resources.** Constraints and patient compartment restrictions also apply to resources reached through `_include`, `_revinclude`, chained, and `_has` searches.
+The FHIR service returns HTTP 400 Bad Request if a constraint:
+
+- Uses a parameter that can't be enforced as a constraint: `_text`, `_content`, `_query`, `_filter`, `_sort`, `_count`, `_summary`, `_elements`, `_contained`, or `_containedType`.
+- Contains a code value with characters that the FHIR service doesn't support.
+
+The FHIR service applies constraints as follows:
+
+- Percent-encoded characters in a constraint value are decoded as literal characters. An encoded `&` or `=` isn't treated as a separator.
+- A relative reference in a constraint matches only references to resources on this FHIR service, not references to a resource with the same type and ID on another server.
+- If the access token has more than one wildcard (`*`) scope with constraints, a search returns resources that match any of those scopes.
+- Constraints and patient compartment restrictions also apply to resources reached through `_include`, `_revinclude`, chained, and `_has` parameters. Resources that don't meet them are left out of `_include` and `_revinclude` results and don't count as matches for chained or `_has` parameters.
 
 ## Identity provider support
 
