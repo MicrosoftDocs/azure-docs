@@ -173,7 +173,7 @@ The following best practices help you use encryption at host:
 When you apply encryption at host, you can satisfy the following business needs:
 
 - IaaS VMs are secured at rest through industry-standard encryption technology to address organizational security and compliance requirements.
-- IaaS VMs start under customer-controlled keys and policies, and you can audit their usage in your key management service.
+- When you use customer-managed keys, you control the keys and their access policies, and you can audit key usage in your key management service.
 
 ## Restrict direct internet connectivity
 Monitor and restrict VM direct internet connectivity. Attackers constantly scan public cloud IP ranges for open management ports and attempt "easy" attacks like common passwords and known unpatched vulnerabilities. The following table lists best practices to help protect against these attacks:
