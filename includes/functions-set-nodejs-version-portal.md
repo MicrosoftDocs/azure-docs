@@ -10,6 +10,6 @@ ms.author: glenga
 
 1. Select the **Function runtime settings** tab and verify that your function app is running on the latest version of the Functions runtime. 
 
-1. Select the **General settings** tab. Set **Node.js Version** to Node.js 26 for Linux apps or Node.js 24 for Windows apps. Node.js 26 isn't supported on Windows. Before you change the version, verify locally that your functions run on that version.
+1. Select the **General settings** tab. Set **Node.js Version** to Node.js 26 for Linux apps or Node.js 24 for Windows apps. On Windows, Node.js 26 is in preview. Before you change the version, verify locally that your functions run on that version.
 
 1. When notified about a restart, select **Continue**, and then select **Save**. 
