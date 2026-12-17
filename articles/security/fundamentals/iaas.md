@@ -8,7 +8,7 @@ ms.assetid: 02c5b7d2-a77f-4e7f-9a1e-40247c57e7e2
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 ---
@@ -150,25 +150,25 @@ Encrypt your virtual hard disks (VHDs) to help protect your boot volume and data
 
 [!INCLUDE [Azure Disk Encryption retirement notice](~/reusable-content/ce-skilling/azure/includes/security/azure-disk-encryption-retirement.md)]
 
-[Encryption at host](/azure/virtual-machines/disk-encryption) provides end-to-end encryption for your VM data by default, encrypting temporary disks, OS and data disk caches, and data flows to Azure Storage. By default, encryption at host uses platform-managed keys with no extra configuration required. Optionally, you can configure the solution to use customer-managed keys stored in [Azure Key Vault or Azure Key Vault Managed HSM](key-management.md) when you need to control and manage your own disk-encryption keys. The solution ensures that all data on the virtual machine disks are encrypted at rest in Azure Storage.
+[Encryption at host](/azure/virtual-machines/disk-encryption) provides end-to-end encryption for your VM data, encrypting temporary disks, OS and data disk caches, and data flows to Azure Storage. Encryption at host uses platform-managed keys by default. Optionally, you can configure the solution to use customer-managed keys stored in [Azure Key Vault or Azure Key Vault Managed HSM](key-management.md) when you need to control and manage your own disk-encryption keys. The solution ensures that all data on the virtual machine disks are encrypted at rest in Azure Storage.
 
 The following best practices help you use encryption at host:
 
-**Best practice**: Enable encryption at host on VMs by default.
+**Best practice**: Enable encryption at host on your VMs.
 
-**Detail**: Encryption at host is enabled by default for new VMs and provides transparent encryption by using platform-managed keys without requiring extra configuration. If you choose to use customer-managed keys, store them in Azure Key Vault or Azure Key Vault Managed HSM. Encryption at host requires Microsoft Entra authentication for access. For authentication purposes, use either client secret-based authentication or [client certificate-based Microsoft Entra authentication](/entra/identity/authentication/how-to-certificate-based-authentication).
+**Detail**: Encryption at host isn't on by default. Enable it on each VM, or set it in your VM templates and policies, after you register the feature for your subscription. Encryption at host uses platform-managed keys unless you configure customer-managed keys.
 
-**Best practice**: When using customer-managed keys, use a key encryption key (KEK) for an extra layer of security for encryption keys.
+**Best practice**: When using customer-managed keys, manage them through a disk encryption set.
 
-**Detail**: When using customer-managed keys, use the [Add-AzKeyVaultKey](/powershell/module/az.keyvault/add-azkeyvaultkey) cmdlet to create a key encryption key in Azure Key Vault or Managed HSM. You can also import a KEK from your on-premises hardware security module (HSM). For more information, see the [Key Vault documentation](/azure/key-vault/keys/hsm-protected-keys). When you specify a key encryption key, encryption at host uses that key to wrap the encryption secrets. Keeping an escrow copy of this key in an on-premises key management HSM offers extra protection against accidental deletion of keys.
+**Detail**: Create your key in Azure Key Vault or Managed HSM, or import it from your on-premises hardware security module (HSM). For more information, see [Import HSM-protected keys to Key Vault](/azure/key-vault/keys/hsm-protected-keys). Then create a disk encryption set that references the key. The disk encryption set uses a managed identity to access the key, and the key wraps the data encryption keys that protect your disks. Enable soft delete and purge protection on the key vault or managed HSM to guard against accidental deletion of keys. For more information, see [Server-side encryption of Azure Disk Storage](/azure/virtual-machines/disk-encryption#customer-managed-keys).
 
 **Best practice**: Take a [snapshot](/azure/virtual-machines/windows/snapshot-copy-managed-disk) or backup before making encryption configuration changes. Backups provide a recovery option if an unexpected failure happens.
 
 **Detail**: Back up VMs with managed disks regularly. For more information about how to back up and restore encrypted VMs, see the [Azure Backup](../../backup/backup-azure-vms-encryption.md) article.
 
-**Best practice**: When using customer-managed keys, ensure the encryption secrets don't cross regional boundaries by locating your key management service and VMs in the same region.
+**Best practice**: When using customer-managed keys, keep your key management service in the same region as your disks.
 
-**Detail**: When using customer-managed keys, create and use a key vault or managed HSM that's in the same region as the VM to be encrypted.
+**Detail**: When using customer-managed keys, create and use a key vault or managed HSM that's in the same region as the disks and disk encryption set. Customer-managed keys for managed disks require this.
 
 When you apply encryption at host, you can satisfy the following business needs:
 

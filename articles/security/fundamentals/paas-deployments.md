@@ -6,7 +6,7 @@ author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 ---
@@ -91,7 +91,7 @@ The following table lists the STRIDE threats and gives some example mitigations 
 | Threat | Security property | Potential Azure platform mitigations |
 | --- | --- | --- |
 | Spoofing | Authentication | Require HTTPS connections. |
-| Tampering | Integrity | Validate TLS/SSL certificates. |
+| Tampering | Integrity | Validate TLS certificates. |
 | Repudiation | Non-repudiation | Enable Azure [monitoring and diagnostics](/azure/architecture/best-practices/monitoring). |
 | Information disclosure | Confidentiality | Encrypt sensitive data at rest by using [service certificates](/azure/cloud-services/cloud-services-certs-create). |
 | Denial of service | Availability | Monitor performance metrics for potential denial-of-service conditions. Implement connection filters. |

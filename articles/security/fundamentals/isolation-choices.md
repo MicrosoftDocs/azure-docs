@@ -6,7 +6,7 @@ author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 
@@ -203,7 +203,7 @@ The collection of Azure hypervisor, root OS/FA, and customer VMs/GAs comprises a
 
 ![Azure Fabric Controller](./media/isolation-choices/azure-isolation-fig6.jpg)
 
-Communication from a fabric controller to an agent is unidirectional. The agent implements an SSL-protected service that only responds to requests from the controller. The agent can't initiate connections to the controller or other privileged internal nodes. The FC treats all responses as if they were untrusted.
+Communication from a fabric controller to an agent is unidirectional. The agent implements a TLS-protected service that only responds to requests from the controller. The agent can't initiate connections to the controller or other privileged internal nodes. The FC treats all responses as if they were untrusted.
 
 ![Fabric Controller](./media/isolation-choices/azure-isolation-fig7.png)
 
