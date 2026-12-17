@@ -100,7 +100,7 @@ For decentralized organizations where end users self-manage their VPN profiles:
 
 To check whether your VPN client package includes the updated certificate information for the DigiCert G1-to-G2 migration:
 
-1. Download the VPN client ZIP file for the affected gateway by following [How to update your VPN client profile](https://learn.microsoft.com/azure/vpn-gateway/point-to-site-user-vpn-profile-update?tabs=vpn-gateway).
+1. Download the VPN client ZIP file for the affected gateway by following [How to update your VPN client profile](point-to-site-user-vpn-profile-update.md?tabs=vpn-gateway).
 1. On Windows, right-click the downloaded ZIP file and select **Extract All**.
 1. In the extracted folder, open `Generic\VpnSettings.xml` in a text editor, such as Notepad.
 1. Locate the root certificate information and check for **DigiCert Global Root G2**. During the migration transition, the updated profile includes the G2 certificate information in addition to the existing G1 certificate information.
@@ -108,7 +108,7 @@ To check whether your VPN client package includes the updated certificate inform
 If the G2 certificate information is missing, download a new package for the affected gateway and repeat these checks. If it's still missing, contact Azure Support.
 
 > [!NOTE]
-> This check verifies the certificate information in the downloaded package. It doesn't confirm that the updated profile is installed on every user's device. Distribute and install the updated profile on all affected devices, and then verify connectivity by following the [profile-update instructions](https://learn.microsoft.com/azure/vpn-gateway/point-to-site-user-vpn-profile-update?tabs=vpn-gateway#distribute-and-install-the-updated-profile).
+> This check verifies the certificate information in the downloaded package. It doesn't confirm that the updated profile is installed on every user's device. Distribute and install the updated profile on all affected devices, and then verify connectivity by following the [profile-update instructions](point-to-site-user-vpn-profile-update.md?tabs=vpn-gateway#distribute-and-install-the-updated-profile).
 
 ### Connectivity and troubleshooting
 
