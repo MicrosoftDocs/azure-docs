@@ -20,7 +20,7 @@ Release notes describe features, enhancements, and bug fixes released in 2026 fo
 ## December 2026
 ### DICOM service
 
-**UPS Workitem expiry is supported**: You can schedule deletion of completed UPS Workitems by including the `msdicom-expiry-time-milliseconds` duration header on the first successful transition from `IN PROGRESS` to `COMPLETED`. Cleanup after expiry is asynchronous with no fixed deletion deadline. For more information, see [Automatically delete completed Workitems](dicom/dicom-services-conformance-statement-v2.md#automatically-delete-completed-workitems).
+**UPS Workitem expiry is supported**: You can schedule deletion of completed UPS Workitems by including the `msdicom-expiry-time-milliseconds` duration header. Cleanup after expiry is asynchronous with no fixed deletion deadline. For more information, see [Automatically delete completed Workitems](dicom/dicom-services-conformance-statement-v2.md#automatically-delete-completed-workitems).
 
 ## November 2026
 ### FHIR service
