@@ -3,6 +3,7 @@ title: Migrate Workloads to Azure
 description: Learn about migration resources that might help you transition workloads from AWS, Google Cloud Platform, and on-premises to Azure.
 author: diberry
 ms.author: diberry
+ai-usage: ai-assisted
 ms.date: 04/23/2026
 ms.topic: concept-article
 ms.service: azure
@@ -73,6 +74,22 @@ Every migration follows five phases. Some phases overlap, and you might revisit 
 | **Execute** | Migrate infrastructure, data, and application components. Perform iterative testing and cutover. | Workload components migrated to Azure. Production traffic redirected to Azure after successful validation of the workload. |
 | **Evaluate** | Validate that the migrated workload meets functional, performance, security, and cost requirements against the baseline that you set in phase 1. | Confirmation that the migration succeeds and the workload runs correctly on Azure. |
 | **Decommission** | Retire the source environment. Remove resources, cancel subscriptions, and shut down the old platform. | Source workload is shut down. Azure now runs the workload exclusively. |
+
+### Continue using Terraform on Azure
+
+If you manage AWS or Google Cloud infrastructure with Terraform, you can keep your `terraform plan` and `terraform apply` workflow. Continue to manage the source environment with its existing configuration and state.
+
+Moving Terraform state to another backend, such as [Azure Storage](/azure/developer/terraform/store-state-in-azure-storage), changes only where you store it. It doesn't convert source resources into Azure resources, move your workload, or copy application data.
+
+- **Plan:** Map the resources and dependencies in your Terraform configuration to Azure services. For example, map an Amazon S3 or Google Cloud Storage bucket to an Azure Blob Storage container.
+
+- **Prepare:** Use the [AzureRM or AzAPI provider](/azure/developer/terraform/provider-selection-azurerm-vs-azapi) to define Azure resources in a separate configuration with its own state. Before you apply the Terraform plan for Azure, verify that it doesn't change or delete any source resources.
+
+- **Execute:** Deploy the application and migrate its data. For example, copy the objects from the bucket to the container. After you test the workload and verify the data, switch production traffic to Azure.
+
+- **Evaluate:** Compare response times and error rates with your baseline. Keep the source environment available for rollback.
+
+- **Decommission:** After the workload meets your success criteria and the rollback window closes, use the source configuration to remove only the resources you no longer need.
 
 ## Migration guidance
 

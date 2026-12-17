@@ -24,6 +24,8 @@ landingContent:
         links:
           - text: Migrate a workload to Azure from Amazon Web Services (AWS)
             url:  ./migrate-workload-from-aws-introduction.md
+          - text: Continue using Terraform on Azure
+            url:  ./migrate-to-azure.md#continue-using-terraform-on-azure
 
   - title: Component migration
     linkLists:
