@@ -29,7 +29,7 @@ Use this article to map the current service catalog templates to deployment guid
 | Azure Virtual Desktop | `azureVirtualDesktopV2` | Deploys Azure Virtual Desktop components for remote desktop workloads. |  |
 | Common Dependencies | `commonDependencyV2` | Deploys shared prerequisites such as key, identity, and encryption dependencies commonly used by other resources. | [Deploy Common Dependencies from the service catalog](./deploy-common-dependencies-service-catalog.md) |
 | App Service Deployment Slot | `deploymentSlotV2` | Deploys deployment slot resources for staged App Service releases. |  |
-| Enclave Management | `enclaveMgmtV2` | A template to guide the creation of Azure Enclave environments. |  |
+| Enclave Management | `enclaveMgmtV2` | A template to guide the creation of Azure Enclave environments. | [Deploy Enclave Management from the service catalog](./deploy-enclave-management-service-catalog.md) |
 | Event Grid | `eventGridV2` | Deploys Event Grid resources for event routing and integration patterns. |  |
 | Event Hub | `eventHubV2` | Deploys Event Hubs resources for streaming ingestion scenarios. |  |
 | App Service Function App | `functionAppV2` | Deploys an Azure Functions app aligned to enclave deployment requirements. | [Deploy App Service Function App from the service catalog](./deploy-app-service-function-app-service-catalog.md) |

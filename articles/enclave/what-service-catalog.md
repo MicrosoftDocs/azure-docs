@@ -20,14 +20,14 @@ This is the mermaid definition for the above diagram. Use this definition to edi
 
 ```mermaid
 ---
-title: Service Catalog
+title: Service Catalog Overview
 config:
   theme: base
 ---
 flowchart TB
   User["👤 User/Admin"]
   Portal["Azure portal"]
-  subgraph SC["Service Catalog of Template Specs"]
+  subgraph SC["Service Catalog"]
     TS["📄 Templates"]
   end
   subgraph CMT1["Community"]
