@@ -44,6 +44,8 @@
       href: what-enclave.md
     - name: "What is a workload?"
       href: what-workload.md
+    - name: "What is the service catalog?"
+      href: what-service-catalog.md
     - name: "What is a community endpoint?"
       href: what-community-endpoint.md
     - name: "What is an enclave endpoint?"
@@ -54,14 +56,12 @@
       href: what-transit-hub.md
     - name: "What is a dedicated hub?"
       href: what-dedicated-hub.md
-  - name: Azure Enclave concepts
-    items:
-    - name: "What is the service catalog?"
-      href: what-service-catalog.md
-    - name: List of service catalog Templates
-      href: list-service-catalog-templates.md
     - name: "What are approvals?"
       href: what-approvals.md
+  - name: Azure Enclave concepts
+    items:
+    - name: List of service catalog Templates
+      href: list-service-catalog-templates.md
     - name: Best practices
       href: best-practices.md
     - name: Shared responsibility model
@@ -148,8 +148,8 @@
     href: manage-approvals.md
 - name: Service catalog (list 1)
   items:
-  - name: Deploy Workload Quickstart from the service catalog
-    href: deploy-workload-quickstart-service-catalog.md
+  - name: Deploy Enclave Management quickstart from the service catalog
+    href: deploy-enclave-management-service-catalog.md
   - name: Deploy Common Dependencies from the service catalog
     href: deploy-common-dependencies-service-catalog.md
   - name: Deploy an Admin Virtual Machine from the service catalog

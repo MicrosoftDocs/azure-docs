@@ -4,7 +4,7 @@ description: This article explains the concept of an immutable vault for Azure B
 ms.topic: overview
 ms.service: azure-backup
 ms.custom: references_regions, engagement-fy24, ignite-2024
-ms.date: 11/19/2026
+ms.date: 12/17/2026
 ms.update-cycle: 1095-days
 author: AbhishekMallick-MS
 ms.author: v-mallicka
@@ -75,7 +75,12 @@ When you enable immutability for a vault, choose how long recovery points remain
 
   For example, if a backup policy retains recovery points for 180 days and you configure immutability for a specific duration of 30 days, recovery points remain immutable for the first 30 days after creation. After that, they still exist until the 180-day retention expires, but they're no longer protected by immutability.
 
-  When you use this option, Azure Backup restricts you from reducing the backup policy retention period less than the configured immutability duration (30 days in this example). You can reduce retention to the immutability duration value, but not to a value lesser than it.
+  The effect of reducing policy retention below the configured immutability duration depends on the vault type:
+
+  - For a Recovery Services vault, you can't reduce policy retention below the configured immutability duration.
+  - For a Backup vault, you can lower the backup policy's retention setting below the configured immutability duration. This change applies only to newly created recovery points; it doesn't shorten the retention of existing recovery points, which keep their original retention and immutability settings. The configured duration doesn't enforce a minimum retention period for new recovery points.
+
+  For example, if a Backup vault has a 30-day immutability duration and you lower the backup policy's retention setting from 90 days to 7 days, existing recovery points remain subject to their original 90-day retention and immutability settings. Newly created recovery points have a 7-day retention period and can expire after 7 days.
 
   This option gives you flexibility to balance data protection with storage costs, especially when you lock immutability, because you aren't required to keep every recovery point immutable for the entire retention period.
 
@@ -91,8 +96,8 @@ Immutability prevents you from performing the following operations on the vault 
 | Operation type | Description |
 | --- | --- |
 | Stop protection with deletion of data | A protected item can't have its recovery points deleted before their respective expiry dates. However, you can still stop protection of the instances while retaining data forever or until their expiry. |
-| Modify a backup policy to reduce retention | Any actions that reduce the retention period in a backup policy are disallowed on an immutable vault. However, you can make policy changes that result in the increase of retention. You can also make changes to the schedule of a backup policy. <br><br>  The increase in retention can't be applied if any item has its backups suspended. <br><br> If immutability is enabled for a [specific duration](#immutability-enablement-options), retention can be reduced only up to the configured immutability duration, and not to a value lesser than it. |
-| Change a backup policy to reduce retention | Any attempt to replace a backup policy associated with a backup item with another policy that has retention lower than the existing one is blocked. However, you can replace a policy with the one that has higher retention. <br><br> If immutability is enabled for a [specific duration](#immutability-enablement-options), you can replace the policy with one that has retention lesser than the existing one, as long as the new retention isn't lesser than the configured immutability duration. |
+| Modify a backup policy to reduce retention | You can't reduce retention in a way that deletes an existing recovery point. You can increase retention or change the backup policy schedule. <br><br> You can't apply the increase in retention if any item has its backups suspended. <br><br> If immutability is enabled for a [specific duration](#immutability-enablement-options), you can reduce retention to the configured duration, but not below it. |
+| Change a backup policy to reduce retention | You can't replace a backup policy associated with a backup item with one that has lower retention if the change would delete an existing recovery point. You can replace a policy with one that has higher retention. <br><br> If immutability is enabled for a [specific duration](#immutability-enablement-options), you can replace the policy with one that has lower retention than the existing policy, as long as the new retention isn't below the configured immutability duration. |
 
 # [Backup vault](#tab/backup-vault)
 
