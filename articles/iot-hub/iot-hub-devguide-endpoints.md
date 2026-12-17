@@ -1,7 +1,7 @@
 ---
 title: Understand Azure IoT Hub endpoints
 description: This article provides information about IoT Hub device-facing and service-facing endpoints.
-author: Vindhya-Banda
+author: vindhyabanda
 ms.author: vindhyabanda
 ms.service: azure-iot-hub
 ms.topic: concept-article
