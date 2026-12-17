@@ -54,7 +54,7 @@ Be sure to have *one* of the following resources to use when you create an endpo
 
 ## Create a route and endpoint
 
-Routes send messages or event logs to an Azure service for storage or processing. Each route has a data source, where the messages or event logs originate, and an endpoint, where the messages or event logs end up. You can use routing queries to filter messages or events before they go to the endpoint. The endpoint can be an event hub, a Service Bus queue or topic, a storage account, or an Azure Cosmos DB resource.
+Routes send messages or event logs to an Azure service for storage or processing. Each route has a data source, where the messages or event logs originate, and an endpoint, where the messages or event logs end up. You can use routing queries to filter messages or events before they go to the endpoint. The endpoint can be an event hub, a Service Bus queue or topic, a storage account, or an Azure Cosmos DB resource. When you update an endpoint, or delete and recreate an endpoint, also update or delete and recreate the corresponding route.
 
 1. In the [Azure portal](https://portal.azure.com), go to your IoT hub.
 
@@ -172,8 +172,6 @@ To delete a route in the Azure portal:
    :::image type="content" source="media/how-to-routing-portal/delete-route-portal.png" alt-text="Screenshot that shows where and how to delete an existing IoT hub route." lightbox="media/how-to-routing-portal/delete-route-portal.png":::
 
 ## Update a custom endpoint
-
-When you update an endpoint, or delete and recreate an endpoint, also update or delete and recreate the corresponding route.
 
 To update a custom endpoint in the Azure portal:
 
