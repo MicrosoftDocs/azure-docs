@@ -6,7 +6,7 @@ author: expekesheth
 ms.service: azure-health-data-services
 ms.subservice: workspace
 ms.topic: reference
-ms.date: 12/16/2026
+ms.date: 12/17/2026
 ms.author: kesheth
 ms.custom:
   - references_regions
@@ -21,6 +21,38 @@ Release notes describe features, enhancements, and bug fixes released in 2026 fo
 ### DICOM service
 
 **UPS Workitem expiry is supported**: You can schedule deletion of completed UPS Workitems by including the `msdicom-expiry-time-milliseconds` duration header. Cleanup after expiry is asynchronous with no fixed deletion deadline. For more information, see [Automatically delete completed Workitems](dicom/dicom-services-conformance-statement-v2.md#automatically-delete-completed-workitems).
+
+### FHIR service
+
+**Stricter validation of SMART on FHIR scope constraints**: SMART on FHIR scopes that are constrained by parameters that don't filter results, such as `_text`, `_filter`, `_sort`, `_count`, `_summary`, or `_elements`, are now rejected with HTTP 400 Bad Request. Previously, these constraints weren't enforced, and the scope granted access to every resource of that type.
+
+**SMART on FHIR scope enforcement for chained and `_has` searches**: Patient compartment restrictions and SMART on FHIR v2 scope filters now apply to chained and `_has` searches, consistent with direct searches and searches that use `_include`.
+
+**Security enhancements for SMART on FHIR token search scopes**: SMART on FHIR v2 scopes that constrain token search parameters with codes that contain unsupported characters are now rejected, to help prevent a scope from granting access to resources with different codes.
+
+**Permission requirement for the partial indices header**: The `x-ms-use-partial-indices` request header is now honored only for callers that have reindex permission. For other callers, the header is ignored.
+
+**Validation of the export container name**: The `_container` parameter of `$export` is now validated against Azure Blob Storage container naming rules. Requests with an invalid container name, or that name an existing container that allows anonymous public access, return HTTP 400 Bad Request, and no export job is created.
+
+**Security enhancements for resource references**: Improved handling of resource references that contain relative path segments, such as `..`, to help prevent access to resources outside the caller's granted scope.
+
+**Security enhancements for HTML content**: Improved security protections for HTML parsing to help prevent unsafe content from being processed.
+
+**Warning for truncated search values**: Searches that use values that might be truncated, such as URI values of 256 or more characters, now include an informational warning in the search result bundle.
+
+**Improved error handling for long URI search values**: Previously, creating or updating a resource that contains two URI search values sharing the same first 256 characters returned HTTP 500 Internal Server Error. The error handling is improved to return HTTP 400 Bad Request. `$import` reports these resources as individual line errors instead of failing the whole file.
+
+**Improved date search performance**: Search performance has been improved for full-day equality searches on date search parameters.
+
+#### Bug fixes:
+
+**Fix for SMART on FHIR searches with multiple wildcard scopes**: Fixed an issue where, when a token contained multiple filtered wildcard scopes, direct search results matched only the first scope. Results now match any of the granted scopes.
+
+**Fix for Device history with patient scopes**: Fixed an issue where `_history` requests made with `patient/*` scopes could return historical or deleted versions of Device resources that were assigned to another patient.
+
+**Fix for `$reindex` error details**: Fixed an issue where `$reindex` failure details could include resource values. Error details now identify only the failing search parameter.
+
+**Fix for export usage and progress reporting**: Fixed an issue where large export jobs that were automatically split into smaller ranges could report duplicate usage and incorrect progress.
 
 ## November 2026
 ### FHIR service

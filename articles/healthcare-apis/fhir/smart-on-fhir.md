@@ -7,7 +7,7 @@ ms.subservice: fhir
 ms.topic: tutorial
 ms.author: kesheth
 author: expekesheth
-ms.date: 10/04/2026
+ms.date: 12/17/2026
 ms.custom: sfi-image-nochange
 ---
 
@@ -68,11 +68,22 @@ The following interactions and operations aren't available to a user with only t
 | --- | --- |
 | `$export` with `patient/` or `user/` scopes, or with scopes that carry search-parameter constraints | `$export` requires `system/` scopes without search-parameter constraints. |
 | `$member-match` | Not available to SMART users when the SMART member-match restriction is enabled. The system rejects the request as unauthorized. |
-| `_include`, `_revinclude`, chained searches (for example, `subject.name`), and reverse-chained searches (`_has`) that reach an uncovered resource type | The system rejects the search when it would return a resource type that the scopes in the token don't cover. |
+| `_include`, `_revinclude`, chained searches (for example, `subject.name`), and reverse-chained searches (`_has`) that reach an uncovered resource type | The system rejects the search when it would return a resource type that the scopes in the token don't cover. When the resource type is covered, patient compartment restrictions and scope search-parameter constraints also apply to the resources matched through the chain or `_has` condition. |
 | Create, update, patch, or delete a resource (`POST`, `PUT`, `PATCH`, `DELETE`) | Write interactions aren't supported. |
 
 > [!IMPORTANT]
 > A principal that holds the FHIR SMART User role and presents a token without SMART clinical scopes gets no data access at all, including read.
+
+## Search parameter constraints in SMART v2 scopes
+
+SMART v2 scopes can restrict access with search parameter constraints, for example `patient/Observation.rs?category=laboratory`. The FHIR service enforces these constraints as follows:
+
+- **Only filtering parameters are allowed.** A constraint must use a search parameter that filters results. Scopes constrained by `_text`, `_content`, `_query`, `_filter`, `_sort`, `_count`, `_summary`, `_elements`, `_contained`, or `_containedType` are rejected with HTTP 400 Bad Request. Scopes with an invalid constraint value, such as `_count=abc`, are also rejected with HTTP 400 Bad Request.
+- **Values are interpreted exactly as granted.** Encoded characters such as `&` or `=` inside a constraint value are treated as part of the value. They don't split the value into separate constraints.
+- **Token codes must use supported characters.** Scopes that constrain a token search parameter with a code that contains unsupported characters are rejected.
+- **Relative references match local resources only.** A constraint such as `subject=Patient/A` grants access only to resources that reference the local `Patient/A`, not a resource with the same type and ID on another server.
+- **Multiple wildcard scopes are combined.** When a token contains more than one filtered wildcard scope, such as `patient/*.rs?_tag=a` and `patient/*.rs?_tag=b`, search results include resources that match any of the scopes. Negated constraints, such as `:not` or `:missing=true`, can't be combined with other wildcard scopes. If a resource type is granted only by negated wildcard scopes, the request is rejected.
+- **Constraints apply to related resources.** Constraints and patient compartment restrictions apply to direct searches and to resources reached through `_include`, `_revinclude`, chained searches, and `_has` searches.
 
 ## Identity provider support
 

@@ -5,7 +5,7 @@ author: expekesheth
 ms.service: azure-health-data-services
 ms.subservice: fhir
 ms.topic: concept-article
-ms.date: 06/23/2026
+ms.date: 12/17/2026
 ms.author: kesheth
 ai-usage: ai-assisted
 ---
@@ -235,6 +235,13 @@ A [chained search](https://www.hl7.org/fhir/search.html#chaining) lets you perfo
 The `.` in the preceding request directs the path of the chained search to the target parameter (`name` in this case). 
 
 Similarly, you can do a reverse chained search with the `_has` parameter. This parameter retrieves resource instances by specifying criteria on other resources that reference the resources of interest. For examples of chained and reverse chained search, see the [FHIR search examples](search-samples.md) page. 
+
+## Long search values
+
+The FHIR service compares search values up to a maximum indexed length. For example, only the first 256 characters of URI search values are compared. Values that differ only after that point are treated as matching.
+
+- **Search warning**: When a search uses a value that might be truncated, such as a URI value of 256 or more characters in an equality, `:above`, `:below`, or chained search, the search might return broader results than expected. The search result bundle includes an `OperationOutcome` issue with severity `warning` and code `informational`, for example: "URI parameter '_profile' exceeds 256 characters. Evaluation is limited to the first 256 characters, which may return broader search results."
+- **Write validation**: A resource can't contain two different values for the same URI search parameter that share the same first 256 characters, such as two `meta.profile` entries. Create, update, and conditional requests for such a resource return HTTP 400 Bad Request with an `OperationOutcome` that names the search parameter. In a batch bundle, only that entry fails.
 
 ## Pagination
 
