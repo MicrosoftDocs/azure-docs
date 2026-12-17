@@ -3,7 +3,7 @@ description: >
   This article provides instructions for troubleshooting a private virtual network deployment of
   Azure Cloud Shell.
 ms.contributor: mbifeld
-ms.date: 11/09/2026
+ms.date: 12/17/2026
 ms.topic: troubleshooting
 title: Troubleshoot Azure Cloud Shell in a private virtual network
 ---
@@ -15,7 +15,21 @@ Cloud Shell. For best results, and to be supportable, following the deployment i
 
 ## Verify you have the correct permissions
 
-To configure Azure Cloud Shell in a virtual network, you must have the **Owner** role assignment on
+### Verify subnet access
+
+To connect to Cloud Shell in an existing virtual network, you need read access to the Cloud Shell
+container subnet. Without this access, you might see the following error:
+
+> `UserSubnetAuthorizationFailed`: The current user does not have permission to read the specified
+> Cloud Shell subnet.
+
+Ask your administrator to assign you the **Reader** role on the Cloud Shell container subnet,
+then try connecting again. This role includes the `Microsoft.Network/virtualNetworks/subnets/read`
+permission.
+
+### Verify deployment permissions
+
+To deploy Azure Cloud Shell in a virtual network, you must have the **Owner** role assignment on
 the subscription. To view and assign roles, see [List owners of a subscription][01].
 
 Unless otherwise noted, all the troubleshooting steps start in **Subscriptions** section of the
