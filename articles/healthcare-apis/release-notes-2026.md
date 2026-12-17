@@ -25,7 +25,7 @@ Release notes describe features, enhancements, and bug fixes released in 2026 fo
 ### FHIR service
 
 **SMART on FHIR scope enforcement updates**: SMART on FHIR scopes, including [search parameter constraints](fhir/smart-on-fhir.md#search-parameter-constraints-in-smart-v2-scopes), are now enforced more consistently:
-  - Scopes are rejected with HTTP 400 Bad Request if a constraint uses a parameter that doesn't filter results, such as `_text`, `_filter`, `_sort`, `_count`, `_summary`, or `_elements`, or a token code that contains unsupported characters. This helps prevent a scope from granting broader access than intended.
+  - Scopes are rejected with HTTP 400 Bad Request if they use a parameter that can't be enforced as a constraint, such as `_text`, `_filter`, `_sort`, `_count`, `_summary`, or `_elements`. Scopes are also rejected if they contain a code value with characters that the FHIR service doesn't support. This helps prevent a scope from granting broader access than intended.
   - Patient compartment restrictions and scope filters now apply to chained and `_has` searches, consistent with direct searches and `_include`.
   - When a token has multiple filtered wildcard scopes, search results now match any of the scopes instead of only the first.
   - `_history` requests made with `patient/*` scopes no longer return historical or deleted versions of Device resources that were assigned to another patient.
