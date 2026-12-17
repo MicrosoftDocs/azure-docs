@@ -1416,14 +1416,6 @@
       ]
     },
     {
-      "source_path": "articles/migrate/migrate-support-matrix-physical-migration.md",
-      "redirect_url": "/azure/migrate",
-      "redirect_document_id": false,
-      "monikers": [
-        "migrate"
-      ]
-    },
-    {
       "source_path": "articles/azure-functions/durable/durable-task-scheduler/durable-task-scheduler-dedicated-sku.md",
       "redirect_url": "/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler-billing",
       "redirect_document_id": false
