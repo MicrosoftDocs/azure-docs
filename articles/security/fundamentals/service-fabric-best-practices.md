@@ -155,7 +155,7 @@ The certificate must meet the following requirements for TLS certificates in Azu
 
 The HTTP protocol isn't secure and is subject to eavesdropping attacks. The web browser sends data transmitted over HTTP as plain text to the web server or between other endpoints. Attackers can intercept and view sensitive data sent through HTTP, such as credit card details and account logins. When a browser sends or posts data by using HTTPS, TLS encrypts sensitive information and keeps it secure from interception.
 
-To learn more about using TLS certificates, see [Configuring TLS for an application in Azure](/previous-versions/azure/cloud-services/cloud-services-configure-ssl-certificate-portal).
+For more information about using TLS certificates, see [Configuring TLS for an application in Azure](/previous-versions/azure/cloud-services/cloud-services-configure-ssl-certificate-portal).
 
 ## Use network isolation and security with Azure Service Fabric
 
