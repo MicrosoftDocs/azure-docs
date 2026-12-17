@@ -173,7 +173,7 @@ Configure virtual network integration for an app by using Azure PowerShell.
    Set-AzVirtualNetwork -VirtualNetwork $vnet
    ```
 
-1. Configure virtual network integration, and route application traffic through the connection:
+1. Configure virtual network integration, and route all traffic through the connection:
 
    ```azurepowershell
    # Set the subnet resource ID
@@ -185,18 +185,18 @@ Configure virtual network integration for an app by using Azure PowerShell.
    # Set the subnet ID
    $webApp.Properties | Add-Member -NotePropertyName "virtualNetworkSubnetId" -NotePropertyValue $subnetResourceId -Force
 
-   # Route outbound application traffic through the virtual network
+   # Route all outbound traffic through the virtual network
    if (-not $webApp.Properties.outboundVnetRouting) {
        $webApp.Properties | Add-Member -NotePropertyName "outboundVnetRouting" -NotePropertyValue ([pscustomobject]@{}) -Force
    }
-   $webApp.Properties.outboundVnetRouting | Add-Member -NotePropertyName "applicationTraffic" -NotePropertyValue $true -Force
+   $webApp.Properties.outboundVnetRouting | Add-Member -NotePropertyName "allTraffic" -NotePropertyValue $true -Force
 
    # Complete the integration
    $webApp | Set-AzResource -ApiVersion 2026-08-01 -Force
    ```
 
    > [!NOTE]
-   > - The `outboundVnetRouting.applicationTraffic` property replaces the legacy `vnetRouteAllEnabled` site property starting with API version `2024-11-01`. Keep the `-ApiVersion` parameter on both cmdlets. Without it, the cmdlets use an older default API version that doesn't support `outboundVnetRouting`. For more information, see [Configure application routing](configure-vnet-integration-routing.md#configure-application-routing).
+   > - The `outboundVnetRouting.allTraffic` property routes application traffic and configuration traffic, such as container image pulls, content share access, backups, and managed identity token requests, through the virtual network. It doesn't map one-to-one to the legacy `vnetRouteAllEnabled` site property, which routes only application traffic. Keep the `-ApiVersion` parameter on both cmdlets. Without it, the cmdlets use an older default API version that doesn't support `outboundVnetRouting`. For more information, see [Configure application routing](configure-vnet-integration-routing.md#configure-application-routing).
    > - If the virtual network is in a different subscription than the web app, you can use the `Set-AzContext -Subscription "<subscription-ID>"` command to set the current subscription context. Set the current subscription context to the subscription where the **web app** is deployed.
 
 ---
