@@ -407,6 +407,8 @@
           href: configure-access-control-lists.md
         - name: Manage SMB share ACLs in Azure NetApp Files
           href: manage-smb-share-access-control-lists.md
+        - name: Manage SMB open files in Azure NetApp Files
+          href: manage-smb-open-files.md
         - name: Configure network features for a volume
           href: configure-network-features.md
         - name: Configure customer-managed keys 
