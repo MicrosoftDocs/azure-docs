@@ -5,8 +5,8 @@ keywords: 'Azure, SQL Server, SAP, AlwaysOn, Always On'
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-ms.author: radeltch
-author: rdeltcheva
+ms.author: zamasiel
+author: zamasiel-msft
 ms.date: 02/18/2026
 ms.custom: H1Hack27Feb2017
 # Customer intent: As a database administrator, I want to deploy SQL Server on Azure Virtual Machines for SAP workloads, so that I can ensure high availability and optimal performance tailored to my organizational requirements.
