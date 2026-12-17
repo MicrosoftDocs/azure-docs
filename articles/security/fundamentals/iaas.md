@@ -150,7 +150,7 @@ Encrypt your virtual hard disks (VHDs) to help protect your boot volume and data
 
 [!INCLUDE [Azure Disk Encryption retirement notice](~/reusable-content/ce-skilling/azure/includes/security/azure-disk-encryption-retirement.md)]
 
-[Encryption at host](/azure/virtual-machines/disk-encryption) provides end-to-end encryption for your VM data, encrypting temporary disks, OS and data disk caches, and data flows to Azure Storage. Encryption at host uses platform-managed keys by default. Optionally, you can configure the solution to use customer-managed keys stored in [Azure Key Vault or Azure Key Vault Managed HSM](key-management.md) when you need to control and manage your own disk-encryption keys. The solution ensures that all data on the virtual machine disks are encrypted at rest in Azure Storage.
+[Encryption at host](/azure/virtual-machines/disk-encryption) provides end-to-end encryption for your VM data, encrypting temporary disks, OS and data disk caches, and data flows to Azure Storage. Encryption at host uses platform-managed keys by default. Optionally, you can configure the solution to use customer-managed keys stored in [Azure Key Vault or Azure Key Vault Managed HSM](key-management.md) when you need to control and manage your own disk-encryption keys. The solution ensures that all data on the virtual machine disks is encrypted at rest in Azure Storage.
 
 The following best practices help you use encryption at host:
 
