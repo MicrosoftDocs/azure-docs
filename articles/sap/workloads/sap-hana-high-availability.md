@@ -1,13 +1,12 @@
 ---
 title: High availability for SAP HANA on Azure VMs on SLES
 description: Learn how to set up and use high availability for SAP HANA on Azure VMs on SUSE Linux Enterprise Server.
-author: rdeltcheva
-manager: juergent
+ms.author: depadia
+author: dennispadia
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 07/22/2026
-ms.author: radeltch
 ms.custom:
   - devx-track-azurecli
   - devx-track-azurepowershell

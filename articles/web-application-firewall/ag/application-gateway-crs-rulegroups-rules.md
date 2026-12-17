@@ -505,6 +505,8 @@ The following rule groups and rules are available when you use Web Application F
 |99001017|Critical - 5|2|Attempted Apache Struts file upload exploitation [CVE-2023-50164](https://www.cve.org/CVERecord?id=CVE-2023-50164)|
 |99001018|Critical - 5|1|Attempted React2Shell remote code execution exploitation [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)|
 |99001019|Critical - 5|2|Attempted WP2Shell remote code execution exploitation [CVE-2026-63030](https://www.cve.org/CVERecord?id=CVE-2026-63030)|
+|99001020|Critical - 5|PL2|Malformed Base64 in query string, request body, JSON body, or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
+|99001021|Critical - 5|PL2|Malformed Base64 in request header (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
 
 
 ### <a name="drs99032-22"></a> MS-ThreatIntel-XSS
@@ -795,6 +797,9 @@ The following rule groups and rules are available when you use Web Application F
 |99001016|Critical - 5|PL2|Attempted Spring Cloud Gateway Actuator injection [CVE-2022-22947](https://www.cve.org/CVERecord?id=CVE-2022-22947)|
 |99001017*|Critical - 5|PL2|Attempted Apache Struts file upload exploitation [CVE-2023-50164](https://www.cve.org/CVERecord?id=CVE-2023-50164)|
 |99001018|Critical - 5|PL1|Attempted React2Shell remote code execution exploitation [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)|
+|99001019|Critical - 5|2|Attempted WP2Shell remote code execution exploitation [CVE-2026-63030](https://www.cve.org/CVERecord?id=CVE-2026-63030)|
+|99001020|Critical - 5|PL2|Malformed Base64 in query string, request body, JSON body, or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
+|99001021|Critical - 5|PL2|Malformed Base64 in request header (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
 
 
 *<sup>This rule's action is set to log by default. Set action to Block to prevent against Apache Struts vulnerability.</sup>
@@ -1174,6 +1179,9 @@ The following tabs list previous Core Rule Set versions. If you're using CRS 3.2
 |800113|Attempted Spring Cloud Gateway Actuator injection - [CVE-2022-22947](https://www.cve.org/CVERecord?id=CVE-2022-22947)|
 |800114*|Attempted Apache Struts file upload exploitation - [CVE-2023-50164](https://www.cve.org/CVERecord?id=CVE-2023-50164)|
 |800115|Attempted React2Shell remote code execution exploitation [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)|
+|800116|Critical - 5|2|Attempted WP2Shell remote code execution exploitation [CVE-2026-63030](https://www.cve.org/CVERecord?id=CVE-2026-63030)|
+|800117|Critical - 5|PL2|Malformed Base64 in query string, request body, JSON body or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
+|800118|Critical - 5|PL2|Malformed Base64 in request header (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
 
 *<sup>Older WAFs running CRS 3.1 only support logging mode for this rule. To enable block mode you need to upgrade to a newer ruleset version.</sup>
 

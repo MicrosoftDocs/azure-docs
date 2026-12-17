@@ -5556,6 +5556,11 @@
       "redirect_document_id": false
     },
     {
+      "source_path_from_root": "/articles/firewall/geo-ip-filtering.md",
+      "redirect_url": "/azure/firewall/overview",
+      "redirect_document_id": false
+    },
+    {
       "source_path_from_root": "/articles/firewall/premium-migrate.md",
       "redirect_url": "/azure/firewall/change-sku",
       "redirect_document_id": false
