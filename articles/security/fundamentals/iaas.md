@@ -156,7 +156,7 @@ The following best practices help you use encryption at host:
 
 **Best practice**: Enable encryption at host on your VMs.
 
-**Detail**: Encryption at host isn't on by default. Enable it on each VM, or set it in your VM templates and policies, after you register the feature for your subscription. Temporary disks and ephemeral OS disks always use platform-managed keys. OS and data disk caches use the same key type as their disks.
+**Detail**: Encryption at host isn't on by default. Enable it on each VM, or set it in your VM templates and policies, after you register the feature for your subscription. Temporary disks use platform-managed keys. Ephemeral OS disks use platform-managed keys unless you configure customer-managed keys. OS and data disk caches use the same key type as their disks.
 
 **Best practice**: When using customer-managed keys, manage them through a disk encryption set.
 
