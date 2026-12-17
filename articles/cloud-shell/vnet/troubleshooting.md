@@ -20,7 +20,7 @@ Cloud Shell. For best results, and to be supportable, following the deployment i
 To connect to Cloud Shell in an existing virtual network, you need read access to the Cloud Shell
 container subnet. Without this access, you might see the following error:
 
-> `UserSubnetAuthorizationFailed`: The current user does not have permission to read the specified
+> `UserSubnetAuthorizationFailed`: The current user doesn't have permission to read the specified
 > Cloud Shell subnet.
 
 Ask your administrator to assign you the **Reader** role on the Cloud Shell container subnet,
