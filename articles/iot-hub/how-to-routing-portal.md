@@ -173,7 +173,7 @@ To delete a route in the Azure portal:
 
 ## Update a custom endpoint
 
-When you update an endpoint, or delete and recreate an endpoint, also update the corresponding route or delete and recreate the route.
+When you update an endpoint, or delete and recreate an endpoint, also update or delete and recreate the corresponding route.
 
 To update a custom endpoint in the Azure portal:
 
