@@ -4,7 +4,7 @@ description: This article provides information about how to disable access key a
 author: terencefan
 
 ms.author: lianwei
-ms.date: 12/10/2026
+ms.date: 12/17/2026
 ms.service: azure-signalr-service
 ms.custom: devx-track-arm-template
 ms.topic: how-to
