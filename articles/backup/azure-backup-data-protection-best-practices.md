@@ -136,7 +136,7 @@ Cyber recovery essentials complements DR planning by helping you prepare for cyb
 - [Cross-tenant restore for backup data recovery (preview)](#cross-tenant-restore-for-backup-data-recovery-preview): Enables recovery of vaulted backup data into a different tenant when access to the source tenant is lost or compromised.
 ### Immutability for backup data
 
-Immutable vaults ensure that once backup data is stored, deletion remains blocked until the defined retention period expires. This protection preserves data integrity and safeguards backups from both insider and external threats. Immutable vaults also block destructive operations such as reducing retention, stopping backups, or deleting backup data.
+Immutable vaults ensure that once backup data is stored, deletion remains blocked until the defined retention period expires. This protection preserves data integrity and safeguards backups from both insider and external threats. Policy-retention changes depend on the vault type; see [immutability for Azure Backup](backup-azure-immutable-vault-concept.md) for details.
 
 Immutability applies at two layers: the storage layer through write‑once, read‑many (WORM) protection, and the management layer through two vault lock states - Enabled and Locked. In the Enabled state, a Backup Contributor can disable immutability when operational flexibility is required, such as adjusting retention or stopping backups. In the Locked state, immutability becomes irreversible, which prevents any destruction of backup data and automatically enforces WORM protection on the underlying storage. Organizations with compliance requirements for WORM‑based storage must use immutability in the Locked state.
 
@@ -146,7 +146,7 @@ The following diagram shows the workflow for data protection with immutable vaul
 
 As best practices:
 
-- Review all protected items and backup policies before locking immutability, because immutability applies at the vault level. After you lock immutability, you can't modify retention periods defined in backup policies or delete backup data before the configured retention expires.
+- Review all protected items and backup policies before locking immutability, because immutability applies at the vault level. After you lock immutability, you can't delete backup data before the configured retention expires.
 
 - Keep immutability in the Enabled state when flexibility is required, such as when backup policies remain undefined or when you anticipate the need to delete backup data. This state allows a Backup Contributor to adjust backup policies for protected items. Use Multi‑User Authorization (MUA) on the vault to selectively allow temporary disablement of immutability when required.
 
