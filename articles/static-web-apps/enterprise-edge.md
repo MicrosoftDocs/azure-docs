@@ -5,7 +5,7 @@ services: static-web-apps
 author: cjk7989
 ms.service: azure-static-web-apps
 ms.topic: how-to
-ms.date: 09/23/2024
+ms.date: 12/17/2026
 ms.author: jikunchen
 ---
 
@@ -85,13 +85,40 @@ az staticwebapp enterprise-edge enable --name my-static-webapp --resource-group 
 
 ---
 
+## Disable enterprise-grade edge
+
+# [Azure portal](#tab/azure-portal)
+
+1. Go to your static web app in the Azure portal.
+
+1. Select **Enterprise-grade edge** from the menu.
+
+1. Clear the box labeled **Enable enterprise-grade edge**.
+
+1. Select **Save**.
+
+# [Azure CLI](#tab/azure-cli)
+
+```azurecli
+az staticwebapp enterprise-edge disable --name my-static-webapp --resource-group my-resource-group
+```
+
+To check the current status, run `az staticwebapp enterprise-edge show --name my-static-webapp --resource-group my-resource-group`.
+
+---
+
+When you disable enterprise-grade edge, the status changes to **Disabling** and stays in that state for about 48 hours before the Azure Front Door endpoint is removed. During this period:
+
+- You can't create private endpoints for your static web app. Wait until the status is **Disabled** before you add a private endpoint.
+- If you re-enable enterprise-grade edge, the pending removal is canceled. If you then disable it again, the 48-hour period starts over. To avoid extending the wait, don't enable and disable the feature repeatedly.
+
 ## Considerations
 
 - Deleting a custom domain mapped to your account can take up to 48 hours to propagate.
 
 ## Limitations
 
-- Private Endpoint can't be used with enterprise-grade edge.
+- Private Endpoint can't be used with enterprise-grade edge. This restriction also applies while enterprise-grade edge is in the **Disabling** state.
 
 ## Next steps
 

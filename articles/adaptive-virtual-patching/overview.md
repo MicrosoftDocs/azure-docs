@@ -5,7 +5,7 @@ author: AlishaJyoti
 ms.author: alishajyoti
 ms.service: azure
 ms.topic: overview
-ms.date: 11/17/2026
+ms.date: 12/11/2026
 ms.custom: references_regions
 ---
 
@@ -70,6 +70,9 @@ Azure Adaptive Virtual Patching is available in the following regions for previe
 - Australia East
 - Southeast Asia
 - Japan East
+- West Europe
+- Switzerland West
+- UAE Central
 
 Early access (EUAP) regions are also available for testing:
 
@@ -81,7 +84,7 @@ Early access (EUAP) regions are also available for testing:
 - **Supported workloads**: Only VMs and uniform VMSS are supported. VMSS Flex, SoNiC devices, Kubernetes workloads, and containers aren't supported.
 - **Operating system**: Only Azure Linux and Ubuntu VMs and VMSS with kernel version 4.19 or later are supported. Windows OS isn't supported.
 - **Homogeneous resources**: You can't mix individual VMs and VM scale sets in the same Adaptive Shield.
-- **Capacity quota**: You can create up to two Adaptive Shields per subscription. Each Adaptive Shield can protect up to 40 individual VMs, or one or more VM scale sets with up to 40 VM instances combined. If the scale sets' combined instance count exceeds 40, service performance degrades.
+- **Capacity quota**: You can create up to two Adaptive Shields per subscription. Each Adaptive Shield can protect up to 20 individual VMs, or one or more VM scale sets with up to 20 VM instances combined. If the scale sets' combined instance count exceeds 20, service performance degrades.
 - **CVE inventory**: The inventory includes known CVEs from the last three months. Zero-day CVEs are added within 48 hours of disclosure.
 - **Severity threshold**: Only High and Critical findings that meet or exceed the configured severity threshold are available for mitigation.
 

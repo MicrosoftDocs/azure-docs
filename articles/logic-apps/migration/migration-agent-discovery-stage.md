@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: concept-article
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 09/13/2026
+ms.date: 12/14/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to learn how the Azure Logic Apps (Standard) Migration Agent in Visual Studio Code scans my source integration projects to find, catalog, and analyze integration artifacts during the Discovery stage.
 ---
 
@@ -73,6 +73,12 @@ The following example shows a sample flow visualization and results:
 You can switch between the interactive tabs to review your integration architecture. To learn more about this architecture, you can use the GitHub Copilot chat window to ask the `@migration-analyser` agent questions about the detected architecture, request corrections, and regenerate the analysis.
 
 For more information, see [Discovery stage - Step 3: Analyze source design](migration-agent-quickstart.md#step-3-analyze-source-design).
+
+### Export a BizTalk discovery report
+
+After you analyze a BizTalk flow, select **Export Report** on the flow's **Analysis** tab to save a Word document. The report covers the selected flow, not the entire BizTalk estate. It includes a summary, current architecture, artifact inventory, message flow, adapter and connectivity assessment, and migration risks and recommendations.
+
+The report includes details such as message types, frequency, processing mode, authentication, and TLS only when the analysis or matching source metadata records them. The export doesn't infer missing values or calculate a new complexity score. Review the report before sharing it or using it to make migration decisions.
 
 ## Related content
 

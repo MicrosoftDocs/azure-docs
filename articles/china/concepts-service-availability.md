@@ -96,7 +96,6 @@ This section outlines variations and considerations when using Azure Arc-enabled
 | Product | Unsupported, limited, and/or modified features | Notes |
 |---------|--------|------------|
 | API Management | API Management on Arc-enabled Kubernetes isn't supported for Azure in China ||
-| App service | App service on Arc-enabled Kubernetes isn't supported for Azure in China ||
 | Azure Monitor container insights | Azure Monitor container insights on Arc-enabled Kubernetes isn't supported for Azure in China ||
 | Container Apps | Container Apps on Arc-enabled Kubernetes isn't supported for Azure in China ||
 | Dapr | Dapr extension for Arc-enabled Kubernetes isn't supported for Azure in China ||
