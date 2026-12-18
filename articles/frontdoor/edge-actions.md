@@ -57,7 +57,7 @@ For more information about service limits, see [Azure Front Door Standard and Pr
 - Don't implement any unsupported methods in your code.
 - Edge Action code can run for up to 10 ms. If execution exceeds this limit, the service stops the code and continues without Edge Action processing.
 - You need to attach an Edge Action to the Azure Front Door route before it can execute against a client request or response.
-- Edge Actions always execute last. If a rule combines **Invoke Edge Action** with other actions, Azure Front Door runs the Edge Action after the rule's other actions complete, regardless of where it's positioned in the rule's action list. Likewise, if a rule containing **Invoke Edge Action** is one of several rules in a rule set, Azure Front Door processes that rule last, after all other rules run, regardless of the rule's configured order.
+- Within a rule set, Edge Actions always execute last. This doesn't change where Edge Actions run relative to the rest of Azure Front Door's request processing, such as caching or origin forwarding. If a rule combines **Invoke Edge Action** with other actions, Azure Front Door runs the Edge Action after the rule's other actions complete, regardless of where it's positioned in the rule's action list. Likewise, if a rule containing **Invoke Edge Action** is one of several rules in the rule set, Azure Front Door processes that rule last within the rule set, after all other rules in that rule set run, regardless of the rule's configured order.
 
 ## High-level flow with Edge Actions 
 
