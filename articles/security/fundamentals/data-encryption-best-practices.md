@@ -8,7 +8,7 @@ ms.assetid: 17ba67ad-e5cd-4a8f-b435-5218df753ca4
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 12/07/2026
+ms.date: 12/18/2026
 ms.author: diberry
 ai-usage: ai-assisted
 
@@ -56,9 +56,11 @@ Most Azure services, such as Azure Storage and Azure SQL Database, encrypt data 
 
 - **Use encryption to help mitigate risks related to unauthorized data access**: Encrypt your services before you write sensitive data to them.
 
-- **Understand key rotation behavior**: When you rotate a key encryption key (KEK), the service re-wraps the data encryption keys (DEKs) with the new key version. The underlying data itself isn't re-encrypted. Both old and new key versions must remain enabled until re-wrapping is complete. For more information, see [Configure key auto-rotation in Azure Key Vault](/azure/key-vault/keys/how-to-configure-key-rotation).
+- **Understand key rotation behavior**: When you rotate a key encryption key (KEK) in Azure Key Vault or Azure Key Vault Managed HSM, the key store creates a new key version, and the service re-wraps the data encryption keys (DEKs) with that version. The underlying data itself isn't re-encrypted. Keep older key versions enabled until re-wrapping is complete and no backups or replicas depend on them. For more information, see [Configure cryptographic key auto-rotation in Azure Key Vault](/azure/key-vault/keys/how-to-configure-key-rotation) and [Configure key autorotation in Azure Key Vault Managed HSM](/azure/key-vault/managed-hsm/key-rotation).
 
-- **Respond to suspected key compromise by rotating first**: If you suspect a customer-managed key is compromised, rotate to a new key and reconfigure dependent services before disabling or deleting the old key. Disabling or deleting a key immediately takes dependent services offline but doesn't re-encrypt any data encryption keys. The keys remain at risk of decryption by the compromised key encryption key. For the full incident response procedure, see [Backup security considerations](/azure/key-vault/general/backup#security-considerations).
+- **Respond to suspected key compromise by replacing the key before disabling it**: If you suspect a customer-managed key is compromised, revoke unneeded access to the vault, create a new key (not a new version of the compromised key) in a separate vault with tightly restricted access, and reconfigure dependent services before disabling or deleting the old key. Disabling or deleting a key immediately takes dependent services offline but doesn't re-encrypt any data encryption keys. The keys remain at risk of decryption by the compromised key encryption key. For more information, see [Security considerations](/azure/key-vault/general/backup#security-considerations).
+
+- **Plan key availability for recovery**: Backing up or replicating encrypted data doesn't ensure that you can decrypt it elsewhere. Make sure the keys that protect your data and backups are available in each region where you restore or fail over, and test recovery. For more information, see [Manage encryption keys across Azure regions](/azure/architecture/security/multiregion-keys).
 
 - **Use RSA-OAEP-256 for key wrapping**: Microsoft recommends RSA-OAEP-256 as the wrapping algorithm for customer-managed keys. RSA-OAEP without the `-256` suffix uses SHA-1 and is legacy. RSA-OAEP-256 is a classical algorithm, not a post-quantum migration path. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
 
@@ -71,6 +73,8 @@ Make protecting data in transit an essential part of your data protection strate
 For data moving between your on-premises infrastructure and Azure, consider appropriate safeguards such as HTTPS or VPN. When sending encrypted traffic between an Azure virtual network and an on-premises location over the public internet, use [Azure VPN Gateway](../../vpn-gateway/vpn-gateway-about-vpngateways.md).
 
 The following best practices apply to Azure VPN Gateway, TLS, and HTTPS.
+
+- **Use TLS 1.3 where supported**: Use TLS 1.2 or later, and enable TLS 1.3 where clients and services support it. Don't use TLS 1.1 or earlier. Hybrid post-quantum key exchange requires TLS 1.3, but setting TLS 1.3 as the minimum doesn't make hybrid key exchange mandatory. TLS 1.3 clients that support only classical key exchange can still connect unless a service's key exchange policy excludes classical methods. For more information, see [TLS encryption](encryption-overview.md#tls-encryption) and [Implement TLS 1.3 with hybrid post-quantum key exchange](/security/saf/foundations/tls-1-3).
 
 - **Secure access from multiple workstations located on-premises to an Azure virtual network**: Use [site-to-site VPN](../../vpn-gateway/tutorial-site-to-site-portal.md).
 
