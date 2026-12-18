@@ -848,7 +848,7 @@ If you don't have extra storage for initial onboarding and you want to attach to
 
 1. Ensure that data on any of the servers can't change during the onboarding process.
 
-1. Pre-seed Azure file shares with the server data by using any data transfer tool over SMB, such as Robocopy or AzCopy over REST.
+1. Pre-seed Azure file shares with the server data by using a data transfer tool, such as Robocopy over SMB or AzCopy over REST.
 
    If you use Robocopy, be sure to mount the Azure file shares by using the storage account access key. Don't use a domain identity.
 
