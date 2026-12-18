@@ -6,7 +6,7 @@ author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 ---
@@ -115,8 +115,8 @@ Use the following best practices for App Service.
 **Best practice**: Restrict incoming source IP addresses.
 **Detail**: [App Service Environment](/azure/app-service/environment/intro) has a virtual network integration feature that helps you restrict incoming source IP addresses through network security groups. Virtual networks enable you to place Azure resources in a non-internet, routable network that you control access to. To learn more, see [Integrate your app with an Azure virtual network](../../app-service/overview-vnet-integration.md). You can also use [private link (private endpoint)](../../app-service/overview-private-endpoint.md) and disable the public network to force the private network connection between App Service and other services.
 
-**Best practice**: Enforce HTTPS-only traffic and require TLS 1.2 or higher for all connections. Disable FTP access where possible. If file transfer is necessary, use FTPS to ensure secure, encrypted transfers.
-**Detail**: Configuring your App Service to accept only HTTPS traffic ensures data is encrypted in transit, protecting sensitive information from interception. Requiring TLS 1.2 or higher provides stronger security against vulnerabilities found in earlier protocol versions. Disabling FTP reduces the risk of credentials or data being transmitted unencrypted. If you require file transfer, enable only FTPS, which encrypts both credentials and data during transit.
+**Best practice**: Enforce HTTPS-only traffic and require TLS 1.2 or higher for all connections. Set the minimum to TLS 1.3 if all your clients support it. Disable FTP access where possible. If file transfer is necessary, use FTPS to ensure secure, encrypted transfers.
+**Detail**: Configuring your App Service to accept only HTTPS traffic ensures data is encrypted in transit, protecting sensitive information from interception. Requiring TLS 1.2 or higher provides stronger security against vulnerabilities found in earlier protocol versions. App Service automatically negotiates post-quantum hybrid key exchange with compatible TLS 1.3 clients in public Azure regions. For more information, see [What is TLS/SSL in Azure App Service?](../../app-service/overview-tls.md). Disabling FTP reduces the risk of credentials or data being transmitted unencrypted. If you require file transfer, enable only FTPS, which encrypts both credentials and data during transit.
 
 **Best practice**: Monitor the security state of your App Service environments.
 **Detail**: Use Microsoft Defender for Cloud to monitor your App Service environments. When Defender for Cloud identifies potential security vulnerabilities, it creates recommendations that guide you through the process of configuring the needed controls. Microsoft Defender for App Service provides threat protection for your App Service resources.

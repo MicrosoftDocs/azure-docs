@@ -8,7 +8,7 @@ ms.assetid: bedf411a-0781-47b9-9742-d524cf3dbfc1
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 07/20/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 #Customer intent: IT pros and decision makers need information on the network security controls available in Azure.
@@ -112,7 +112,7 @@ Learn more:
 
 ### Site-to-site VPN
 
-Site-to-site VPN Gateway connections establish secure cross-premises connectivity between your on-premises network and Azure virtual networks. Site-to-site VPNs use the highly secure IPsec tunnel mode VPN protocol.
+Site-to-site VPN Gateway connections establish secure cross-premises connectivity between your on-premises network and Azure virtual networks. Site-to-site VPNs use the IPsec tunnel mode VPN protocol.
 
 VPN Gateway is essential for hybrid IT scenarios where parts of a service are hosted both in Azure and on-premises.
 
