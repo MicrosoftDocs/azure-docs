@@ -160,7 +160,7 @@ az resource update --resource-group <group-name> --name <app-name> --resource-ty
 
 ### Troubleshoot what to do if you don't see the updated container
 
-For Linux containers, during an overlapped recycle, the existing container continues serving while the platform starts the replacement. If the replacement starts successfully, the platform switches to it and stops the existing container. If the replacement fails to start - for example, because the image tag is invalid or the registry credentials are incorrect - the platform may still complete the recycle and stop the existing container. The app can then return 503 errors until the configuration is corrected and the app starts successfully.
+For Linux containers, during an overlapped recycle, the existing container continues serving while the platform starts the replacement. If the replacement starts successfully, the platform switches to it and stops the existing container. If the replacement fails to start - for example, because the image tag is invalid or the registry credentials are incorrect - the platform may still complete the recycle and stop the existing container. The app can then return 503 errors until the configuration is corrected.
 
 To reduce the risk of downtime:
 
