@@ -6,7 +6,7 @@ author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 07/20/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 ---
@@ -52,7 +52,7 @@ Dangling DNS entries make it possible for threat actors to take control of the a
 
 - **Loss of control over the content of the subdomain**: Negative press about your organization's inability to secure its content, brand damage, and loss of trust.
 
-- **Cookie harvesting from unsuspecting visitors**: It's common for web apps to expose session cookies to subdomains (*.contoso.com). Any subdomain can access them. Threat actors can use subdomain takeover to build an authentic-looking page, trick unsuspecting users to visit it, and harvest their cookies (even secure cookies). A common misconception is that SSL certificates protect your site and your users' cookies from a takeover. However, a threat actor can use the hijacked subdomain to apply for and receive a valid SSL certificate. Valid SSL certificates grant them access to secure cookies and can further increase the perceived legitimacy of the malicious site.
+- **Cookie harvesting from unsuspecting visitors**: It's common for web apps to expose session cookies to subdomains (*.contoso.com). Any subdomain can access them. Threat actors can use subdomain takeover to build an authentic-looking page, trick unsuspecting users to visit it, and harvest their cookies (even secure cookies). A common misconception is that TLS certificates protect your site and your users' cookies from a takeover. However, a threat actor can use the hijacked subdomain to apply for and receive a valid TLS certificate. Valid TLS certificates grant them access to secure cookies and can further increase the perceived legitimacy of the malicious site.
 
 - **Phishing campaigns**: Malicious actors often exploit authentic-looking subdomains in phishing campaigns. The risk extends to both malicious websites and MX records. MX records could enable threat actors to receive emails directed to legitimate subdomains associated with trusted brands.
 

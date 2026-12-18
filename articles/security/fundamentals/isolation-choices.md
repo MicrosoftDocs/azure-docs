@@ -6,7 +6,7 @@ author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 
@@ -203,7 +203,7 @@ The collection of Azure hypervisor, root OS/FA, and customer VMs/GAs comprises a
 
 ![Azure Fabric Controller](./media/isolation-choices/azure-isolation-fig6.jpg)
 
-Communication from a fabric controller to an agent is unidirectional. The agent implements an SSL-protected service that only responds to requests from the controller. The agent can't initiate connections to the controller or other privileged internal nodes. The FC treats all responses as if they were untrusted.
+Communication from a fabric controller to an agent is unidirectional. The agent implements a TLS-protected service that only responds to requests from the controller. The agent can't initiate connections to the controller or other privileged internal nodes. The FC treats all responses as if they were untrusted.
 
 ![Fabric Controller](./media/isolation-choices/azure-isolation-fig7.png)
 
@@ -296,7 +296,7 @@ Key benefits of encryption at host:
 - **No performance impact**: Encryption occurs at the host level without using VM CPU resources.
 - **Broad VM support**: Supported on most VM series and sizes.
 - **Customer-managed keys**: Optional integration with Azure Key Vault or Managed HSM for key control.
-- **Platform-managed keys by default**: No extra configuration required for encryption.
+- **Platform-managed keys by default**: After you enable encryption at host, temporary disks use platform-managed keys, and disk caches use the same key type as their disks.
 
 For more information, see [Encryption at host](/azure/virtual-machines/disk-encryption#encryption-at-host---end-to-end-encryption-for-your-vm-data) and [Overview of managed disk encryption options](/azure/virtual-machines/disk-encryption-overview).
 
