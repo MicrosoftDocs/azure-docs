@@ -3,7 +3,7 @@ title: Transfer Azure product billing ownership to a Microsoft Customer Agreemen
 description: Learn how to transfer billing ownership of Azure subscriptions, reservations, and savings plans.
 ms.topic: how-to
 ms.date: 12/08/2026
-author: ChrisLodwig
+author: CLodwigDocs
 ms.author: clodwig
 ms.reviewer: clodwig
 ms.service: cost-management-billing
