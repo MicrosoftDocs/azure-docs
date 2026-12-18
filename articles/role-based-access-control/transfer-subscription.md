@@ -35,7 +35,7 @@ The following diagram shows the basic steps you must follow when you transfer a 
 1. Re-create resources in the target directory such as role assignments, custom roles, and managed identities
 
     ![Transfer subscription diagram](./media/transfer-subscription/transfer-subscription.png)
-
+   
 ### Deciding whether to transfer a subscription to a different directory
 
 The following are some reasons why you might want to transfer a subscription:
@@ -100,6 +100,10 @@ Several Azure resources have a dependency on a subscription or a directory. Depe
 > If you're using encryption at rest for a resource, such as a storage account or SQL database, that has a dependency on a key vault that is being transferred, it can lead to an unrecoverable scenario. If you have this situation, you should take steps to use a different key vault or temporarily disable customer-managed keys to avoid this unrecoverable scenario.
 
 To get a list of some of the Azure resources that are impacted when you transfer a subscription, you can also run a query in [Azure Resource Graph](../governance/resource-graph/overview.md). For a sample query, see [List impacted resources when transferring an Azure subscription](../governance/resource-graph/samples/samples-by-category.md#list-impacted-resources-when-transferring-an-azure-subscription).
+
+> [!IMPORTANT]
+> Certain locations may be unavailable for tenant transfers due to Azure System policies. 
+> [Resolve location ineligible errors - Azure Resource Manager](/azure/azure-resource-manager/troubleshooting/error-region-access-policy)
 
 ## Prerequisites
 
