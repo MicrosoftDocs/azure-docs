@@ -848,11 +848,11 @@ If you don't have extra storage for initial onboarding and you want to attach to
 
 1. Ensure that data on any of the servers can't change during the onboarding process.
 
-1. Pre-seed Azure file shares with the server data by using a data transfer tool, such as Robocopy over SMB or AzCopy over REST.
+1. Pre-seed Azure file shares with the server data by using Robocopy over SMB.
 
    If you use Robocopy, be sure to mount the Azure file shares by using the storage account access key. Don't use a domain identity.
 
-   If you use AzCopy, use version 10.34.3 or later. Set `--preserve-permissions=true` to preserve ACLs and `--preserve-info=true` to preserve SMB properties such as time stamps and attributes. In earlier versions, AzCopy doesn't close a handle after it reads the ACL of each source file or directory. During a large transfer, these handles can accumulate until the source server runs out of resources, and operations on the source fail with the error "Insufficient system resources."
+   Don't use AzCopy to pre-seed the shares if you plan to keep using Azure File Sync for hybrid access. AzCopy uses REST and might not preserve full file fidelity. For a comparison of copy tools, see [File-copy tools](../files/storage-files-migration-overview.md#file-copy-tools).
 
 1. Create an Azure File Sync topology with the desired server endpoints pointing to the existing shares.
 
