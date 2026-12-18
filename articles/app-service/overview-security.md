@@ -3,7 +3,7 @@ title: Secure your Azure App Service deployment
 description: Learn how to secure Azure App Service, with best practices for protecting your deployment.
 keywords: azure app service, web app, mobile app, api app, function app, security, secure, secured, compliance, compliant, certificate, certificates, https, ftps, tls, trust, encryption, encrypt, encrypted, ip restriction, authentication, authorization, authn, autho, msi, managed service identity, managed identity, secrets, secret, patching, patch, patches, version, isolation, network isolation, ddos, mitm
 ms.topic: best-practice
-ms.date: 09/03/2026
+ms.date: 12/15/2026
 ms.update-cycle: 1095-days
 ms.custom: UpdateFrequency3, horz-security
 author: diberry
@@ -72,7 +72,7 @@ Protecting data in transit and at rest is crucial for maintaining the confidenti
 
 - **Use post-quantum TLS protection**: Compatible TLS 1.3 clients can automatically negotiate hybrid post-quantum key exchange with App Service front ends. Other clients continue to use a supported classical key exchange. This platform-managed protection isn't a replacement for HTTPS, TLS version requirements, certificates, or mutual TLS authentication. For coverage and limitations, see [Post-quantum hybrid key exchange](overview-tls.md#post-quantum-hybrid-key-exchange).
 
-- **Manage TLS/SSL certificates**: Secure custom domains by using properly configured TLS/SSL certificates to establish trusted connections. App Service supports multiple certificate types: free App Service managed certificates, App Service certificates, third-party certificates, and certificates imported from Azure Key Vault. If you configure a custom domain, secure it with a TLS/SSL certificate so browsers can make secure HTTPS connections. For more information, see [Add and manage TLS/SSL certificates in Azure App Service](/azure/app-service/configure-ssl-certificate).
+- **Manage TLS certificates**: Secure custom domains by using properly configured TLS certificates to establish trusted connections. App Service supports multiple certificate types: free App Service managed certificates, App Service certificates, third-party certificates, and certificates imported from Azure Key Vault. If you configure a custom domain, secure it with a TLS certificate so browsers can make secure HTTPS connections. For more information, see [Add and manage TLS/SSL certificates in Azure App Service](/azure/app-service/configure-ssl-certificate).
 
 - **Store secrets in Key Vault**: Protect sensitive configuration values like database credentials, API tokens, and private keys by storing them in Azure Key Vault and accessing them using managed identities, rather than storing them in application settings or code. Your App Service app can securely access Key Vault using managed identity authentication. For more information, see [Use Key Vault references for App Service and Azure Functions](/azure/app-service/app-service-key-vault-references).
 
