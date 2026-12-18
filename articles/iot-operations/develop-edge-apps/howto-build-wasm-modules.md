@@ -95,7 +95,7 @@ docker pull eclipse-mosquitto
 
 # [Standard tools](#tab/tools)
 
-If you're developing using Rust, install Rust 1.88 or later and add the WASI Preview 2 target:
+If you're developing with Rust, install Rust 1.88 or later and add the WASI Preview 2 target:
 
 ```bash
 # Install Rust toolchain
