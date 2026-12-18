@@ -166,7 +166,7 @@ To reduce the risk of downtime:
 
 - Before changing the container settings, verify that the image exists in the registry and that the app's credentials or managed identity can pull it.
 - If your plan supports deployment slots, deploy the new container to a staging slot first. Swap it into production only after it starts successfully.
-- If the app returns 503 errors after a change, check the [diagnostic logs](#access-diagnostic-logs) for the reason the image pull or container start failed.
+- If the app returns 503 errors after a change, check the [diagnostic logs](#access-diagnostic-logs-1) for the reason the image pull or container start failed.
 
 ### Learn how container images are stored
 
