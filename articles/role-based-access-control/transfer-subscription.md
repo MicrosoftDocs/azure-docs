@@ -103,7 +103,7 @@ To get a list of some of the Azure resources that are impacted when you transfer
 
 > [!IMPORTANT]
 > Certain locations may be unavailable for tenant transfers due to Azure System policies. 
-> [Resolve location ineligible errors - Azure Resource Manager](/azure/azure-resource-manager/troubleshooting/error-region-access-policy)
+> [Resolve location ineligible errors](/azure/azure-resource-manager/troubleshooting/error-region-access-policy)
 
 ## Prerequisites
 
