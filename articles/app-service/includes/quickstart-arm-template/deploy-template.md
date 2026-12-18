@@ -14,12 +14,11 @@ az group create --name myResourceGroup --location "southcentralus"
 
 az deployment group create --resource-group myResourceGroup \
 --parameters language=".net" helloWorld="true" webAppName="<app-name>" \
-sku="P0v3" \
 --template-uri "https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.web/app-service-docs-windows/azuredeploy.json"
 ```
 
 > [!NOTE]
-> To use the Free tier instead, replace `sku="P0v3"` with `sku="F1"` in the deployment command.
+> To use the Free tier instead, add `sku="F1"` to the `--parameters` list in the deployment command.
 
 ::: zone-end
 
@@ -29,12 +28,13 @@ Run the following commands to create a Python app on Linux:
 ```azurecli-interactive
 az group create --name myResourceGroup --location "southcentralus"
 
-az deployment group create --resource-group myResourceGroup --parameters webAppName="<app-name>" sku="P0v3" linuxFxVersion="PYTHON|3.14" \
+az deployment group create --resource-group myResourceGroup \
+--parameters webAppName="<app-name>" linuxFxVersion="PYTHON|3.14" \
 --template-uri "https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.web/app-service-docs-linux/azuredeploy.json"
 ```
 
 > [!NOTE]
-> To use the Free tier instead, replace `sku="P0v3"` with `sku="F1"` in the deployment command.
+> To use the Free tier instead, add `sku="F1"` to the `--parameters` list in the deployment command.
 
 To deploy a different language stack, update `linuxFxVersion` with appropriate values. Samples are shown in the following table. To show current versions, run the following command in the Cloud Shell:
 
@@ -56,15 +56,17 @@ az webapp list-runtimes --os-type linux --support active --output table
 ::: zone-end
 
 ::: zone pivot="platform-windows-container"
-Run the following commands to deploy a [.NET app](https://mcr.microsoft.com/product/dotnet/samples/tags) on a Windows container.
-
-Download the linked template as *azuredeploy.json*. In the `Microsoft.Web/sites` resource's `siteConfig`, set `windowsFxVersion` to `DOCKER|mcr.microsoft.com/dotnet/framework/samples:aspnetapp` to use the supported .NET Framework sample. This sample listens on port 80, so change the `PORT` app setting in `siteConfig.appSettings` from `8080` to `80`.
+Run the following commands to deploy a [.NET Framework sample app](https://github.com/microsoft/dotnet-framework-docker/blob/main/README.samples.md#container-sample-run-a-web-application) in a Windows container.
 
 ```azurecli-interactive
 az group create --name myResourceGroup --location "southcentralus"
 
 az deployment group create --resource-group myResourceGroup \
---parameters appServiceWebAppName="<app-name>" skuTier="P1v3" \
---template-file azuredeploy.json
+--parameters appServiceWebAppName="<app-name>" \
+--template-uri "https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.web/app-service-docs-windows-container/azuredeploy.json"
 ```
+
+> [!NOTE]
+> The template uses the `P1v3` SKU by default. The Free (`F1`) tier doesn't support Windows containers.
+
 ::: zone-end
