@@ -1,11 +1,11 @@
 ---
 title: Customer Lockbox for Microsoft Azure alternate email notifications
 description: Learn how Customer Lockbox for Microsoft Azure alternate email notifications help approvers receive notifications for access requests.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ms.date: 07/21/2026
 ai-usage: ai-assisted
 ms.custom:

@@ -2,8 +2,8 @@
 title: Querying with the Azure Data Explorer plugin
 titleSuffix: Azure Digital Twins
 description: Learn about the Azure Digital Twins query plugin for Azure Data Explorer
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

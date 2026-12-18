@@ -4,8 +4,8 @@ description: This article contains important reference material you need when yo
 ms.date: 08/21/2024
 ms.custom: horz-monitor
 ms.topic: reference
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 # Customer intent: As a network administrator, I want to access detailed metrics and monitoring data for Azure Load Balancer, so that I can effectively manage performance and troubleshoot issues in my cloud infrastructure.
 ---

@@ -43,6 +43,8 @@ landingContent:
             url: what-enclave.md
           - text: "What is a workload?"
             url: what-workload.md
+          - text: "What is the service catalog?"
+            url: what-service-catalog.md
           - text: "What is a community endpoint?"
             url: what-community-endpoint.md
           - text: "What is an enclave endpoint?"
@@ -53,8 +55,6 @@ landingContent:
             url: what-transit-hub.md
           - text: "What is a dedicated hub?"
             url: what-dedicated-hub.md
-          - text: "What is the service catalog?"
-            url: what-service-catalog.md
           - text: "What are approvals?"
             url: what-approvals.md
       - linkListType: concept
@@ -86,6 +86,8 @@ landingContent:
             url: create-community-portal.md
           - text: Create a community endpoint
             url: create-community-endpoint-portal.md
+          - text: Create a service catalog resource
+            url: create-service-catalog-portal.md
           - text: Create an enclave
             url: create-enclave-portal.md
           - text: Create an enclave endpoint

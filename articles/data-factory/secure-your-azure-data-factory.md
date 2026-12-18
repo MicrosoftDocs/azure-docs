@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Data Factory deployment
 description: Learn how to secure Azure Data Factory, with best practices for network security, identity and access management, data protection, logging, governance, and recovery.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-data-factory
 ms.topic: best-practice
 ms.custom: horz-security

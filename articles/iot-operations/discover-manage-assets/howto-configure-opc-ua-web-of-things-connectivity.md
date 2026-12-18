@@ -1,8 +1,8 @@
 ---
 title: Configure OPC UA WoT connectivity
 description: Configure Web of Things (WoT) connectivity for the connector for OPC UA in Azure IoT Operations.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

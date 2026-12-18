@@ -2,8 +2,8 @@
 title: Configure a Virtual WAN hub for Azure Virtual Network Manager
 description: "Configure hub-and-spoke with Virtual WAN: Step-by-step instructions to specify a Virtual WAN hub as the hub in your Azure Virtual Network Manager topology."
 #customer intent: As a network admin, I want to specify a Virtual WAN hub as the central hub in a hub-and-spoke topology so that I can centralize connectivity for my virtual networks.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 07/29/2026
 ms.topic: article

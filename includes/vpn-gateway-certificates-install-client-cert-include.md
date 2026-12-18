@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: vpn-gateway
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 10/07/2024
- ms.author: duau
+ ms.author: diberry
  ms.custom: include file
 ---
 1. Once the client certificate is exported, locate and copy the *.pfx* file to the client computer.

@@ -2,11 +2,11 @@
 title: Create an Azure DDoS Protection custom policy with an Azure Resource Manager template
 description: Learn how to create an Azure DDoS Protection custom policy with protocol-specific detection thresholds by using an Azure Resource Manager template.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: how-to
 ms.custom: devx-track-arm-template
-ms.author: duau
+ms.author: diberry
 ms.date: 10/13/2026
 # Customer intent: As a network administrator, I want to create a DDoS Protection custom policy with an Azure Resource Manager template, so that I can deploy protocol-specific detection thresholds as code.
 ---

@@ -2,8 +2,8 @@
 title: What is an ontology?
 titleSuffix: Azure Digital Twins
 description: Learn about digital twin ontologies, how they're used in Azure Digital Twins, and how these DTDL ontologies can be used for modeling in the context of certain industries.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 12/12/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

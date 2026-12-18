@@ -2,8 +2,8 @@
 title: 'Tutorial: Create an Azure Global Load Balancer'
 titleSuffix: Azure Load Balancer
 description: Get started with this tutorial deploying an Azure Global Load Balancer with the Azure portal, Azure CLI, or Azure PowerShell.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 08/01/2024

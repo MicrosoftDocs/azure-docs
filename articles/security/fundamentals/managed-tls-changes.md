@@ -7,8 +7,8 @@ ms.subservice: security-fundamentals
 ms.topic: concept-article
 ms.date: 07/20/2026
 
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ai-usage: ai-assisted
 manager: femila
 ms.reviewer: quentinb

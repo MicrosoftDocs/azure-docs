@@ -1,8 +1,8 @@
 ---
 title: Fundamentals of Azure for On-Premises Experts
 description: Learn about the fundamentals of Azure for on-premises experts, including mental model shifts, common pitfalls, and how to plan for a successful migration.
-ms.author: rhackenberg
-author: reginahack
+ms.author: diberry
+author: diberry
 ms.date: 06/30/2026
 ms.topic: concept-article
 ms.custom: migration-hub

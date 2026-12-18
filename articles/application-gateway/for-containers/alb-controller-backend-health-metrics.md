@@ -2,11 +2,11 @@
 title: ALB Controller - Backend Health and Metrics
 description: Identify and troubleshoot issues using ALB Controller's backend health & metrics endpoints for Application Gateway for Containers.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 06/03/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a Kubernetes administrator, I want to access backend health and metrics endpoints of the ALB Controller, so that I can identify and troubleshoot issues with my applications running on the Application Gateway for Containers."
 ---
 

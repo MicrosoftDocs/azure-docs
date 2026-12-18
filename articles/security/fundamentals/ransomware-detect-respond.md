@@ -1,11 +1,11 @@
 ---
 title: Detect and respond to ransomware attacks
 description: Learn Azure-specific guidance for detecting, responding to, and recovering from ransomware attacks in cloud environments.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ms.date: 07/21/2026
 

@@ -1,8 +1,8 @@
 ---
 title: Use the REST API to manage devices in Azure IoT Central
 description: How to use the IoT Central REST API to control devices in an application by using properties and commands.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 09/29/2025
 ms.topic: how-to
 ms.service: azure-iot-central

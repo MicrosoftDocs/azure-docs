@@ -16,7 +16,7 @@ Two Azure resources are defined in the template:
 * [**Microsoft.Web/serverfarms**](/azure/templates/microsoft.web/serverfarms): create an App Service plan.
 * [**Microsoft.Web/sites**](/azure/templates/microsoft.web/sites): create an App Service app.
 
-The linked template defaults to F1. Override `sku` with `P0v3` as shown in the deployment command. Use the following parameter values for this quickstart:
+The template uses the `P0v3` SKU by default. The following table shows the parameter values for this quickstart:
 
 | Parameters | Type    | Value for this quickstart    | Description |
 |------------|---------|------------------------------|-------------|
@@ -38,7 +38,7 @@ Two Azure resources are defined in the template:
 * [**Microsoft.Web/serverfarms**](/azure/templates/microsoft.web/serverfarms): create an App Service plan.
 * [**Microsoft.Web/sites**](/azure/templates/microsoft.web/sites): create an App Service app.
 
-The linked template defaults to F1 and might specify an EOL runtime. Override `sku` and `linuxFxVersion` as shown in the deployment command. Use the following parameter values for this quickstart:
+The template defaults to the `P0v3` SKU and .NET 10. This quickstart sets `linuxFxVersion` to use Python 3.14 instead. The following table shows the parameter values for this quickstart:
 
 | Parameters | Type    | Value for this quickstart    | Description |
 |------------|---------|------------------------------|-------------|
@@ -52,7 +52,7 @@ The linked template defaults to F1 and might specify an EOL runtime. Override `s
 ::: zone-end
 
 ::: zone pivot="platform-windows-container"
-The template used in this quickstart is from [Azure Quickstart Templates](/samples/azure/azure-quickstart-templates/app-service-docs-windows-container/). It deploys an App Service plan and an App Service app on a Windows container.
+The template used in this quickstart is from [Azure Quickstart Templates](/samples/azure/azure-quickstart-templates/app-service-docs-windows-container/). It deploys an App Service plan and an App Service app that runs in a Windows container.
 
 :::code language="json" source="~/quickstart-templates/quickstarts/microsoft.web/app-service-docs-windows-container/azuredeploy.json":::
 
@@ -70,6 +70,6 @@ This template contains several parameters that are predefined for your convenien
 | location   | string  | `[resourceGroup().location]`| [App region](../../../azure-resource-manager/templates/template-functions-resource.md#resourcegroup) |
 | skuTier        | string  | `P1v3`                         | Instance size |
 
-The template's `windowsFxVersion` and `PORT` app setting are resource properties, not parameters. Set `windowsFxVersion` to `DOCKER|mcr.microsoft.com/dotnet/framework/samples:aspnetapp` and `PORT` to `80` as described in the deployment steps.
+The template uses the `mcr.microsoft.com/dotnet/framework/samples:aspnetapp` image and sets the `PORT` app setting to `80`, the port the sample listens on.
 
 ::: zone-end

@@ -6,8 +6,8 @@ ms.topic: best-practice
 ms.date: 12/15/2026
 ms.update-cycle: 1095-days
 ms.custom: UpdateFrequency3, horz-security
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-app-service
 ai-usage: ai-assisted
 ---

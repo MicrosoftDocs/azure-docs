@@ -1,8 +1,8 @@
 ---
 title: Tag routes with BGP communities by using route maps
 description: Learn how to use route maps for Azure Route Server to add BGP community tags to routes so downstream peers can make routing decisions based on route metadata.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ai-usage: ai-assisted

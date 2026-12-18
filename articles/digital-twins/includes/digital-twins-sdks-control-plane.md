@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for Azure Digital Twins - control plane SDKs
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 04/14/2023
-ms.author: baanders
+ms.author: diberry
 ---
 
 The control plane APIs are [ARM](/azure/azure-resource-manager/management/overview) APIs used to manage your Azure Digital Twins instance as a whole, so they cover operations like creating or deleting your entire instance. You'll also use these APIs to create and delete endpoints.

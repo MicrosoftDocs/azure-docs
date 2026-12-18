@@ -1,8 +1,8 @@
 ---
 title: Choose a secure network topology
 description: Learn how you can use a decision tree to help choose the best topology to secure your network.
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ms.service: azure-virtual-network
 ms.topic: how-to
 ms.date: 08/05/2026

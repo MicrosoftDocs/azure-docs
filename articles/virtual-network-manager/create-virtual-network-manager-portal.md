@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create a mesh network topology with Azure Virtual Network Manager - Azure portal'
 description: Learn to create a mesh virtual network topology with Azure Virtual Network Manager by using the Azure portal.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: quickstart
 ms.date: 07/29/2026

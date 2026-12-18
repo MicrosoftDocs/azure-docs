@@ -2,11 +2,11 @@
  title: include file
  description: include file for the portal steps to create an Azure Digital Twins instance
  services: digital-twins
- author: baanders
+ author: diberry
  ms.service: azure-digital-twins
  ms.topic: include
  ms.date: 2/12/2025
- ms.author: baanders
+ ms.author: diberry
  ms.custom: include file
 ---
 

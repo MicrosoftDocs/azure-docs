@@ -1,8 +1,8 @@
 ---
 title: Build an event-driven app with Dapr
 description: Learn how to create a Dapr application that aggregates data and publishing on another topic using MQTT broker.
-author: dominicbetts 
-ms.author: dobett 
+author: diberry 
+ms.author: diberry 
 ms.subservice: azure-mqtt-broker
 ms.topic: tutorial
 ms.date: 07/10/2026

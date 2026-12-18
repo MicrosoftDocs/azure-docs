@@ -1,8 +1,8 @@
 ---
 title: View effective routes in Azure Route Server
 description: Learn how to inspect the routes that Azure Route Server learns by using the Azure portal, Azure PowerShell, or the Azure CLI.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ms.date: 11/02/2026

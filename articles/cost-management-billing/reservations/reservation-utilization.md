@@ -2,7 +2,7 @@
 title: View Azure reservation utilization
 description: Learn how to get reservation utilization and details.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

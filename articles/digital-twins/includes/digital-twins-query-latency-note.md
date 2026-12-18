@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include for query API latency note
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 09/21/2021
-ms.author: baanders
+ms.author: diberry
 ---
 
 >[!NOTE]

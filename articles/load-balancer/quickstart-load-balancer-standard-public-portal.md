@@ -2,12 +2,12 @@
 title: "Quickstart: Create a public load balancer - Azure portal"
 titleSuffix: Azure Load Balancer
 description: Learn how to create a public load balancer using the Azure portal.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 07/07/2026
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - mode-ui

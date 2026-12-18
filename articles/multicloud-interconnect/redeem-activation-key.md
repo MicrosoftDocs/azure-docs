@@ -1,8 +1,8 @@
 ---
 title: Redeem an Azure Multicloud Interconnect activation key
 description: Learn how to redeem a provider-generated activation key in Azure to complete an Azure Multicloud Interconnect connection.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure
 ms.custom: references_regions
 ms.topic: how-to

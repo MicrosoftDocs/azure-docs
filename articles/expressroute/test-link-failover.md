@@ -1,8 +1,8 @@
 ---
 title: Test link failover for Azure ExpressRoute
 description: Test how your ExpressRoute circuit handles a link failure before planned maintenance or a disaster recovery exercise.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 09/28/2026

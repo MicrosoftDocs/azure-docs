@@ -2,8 +2,8 @@
 title: Endpoints and event routes
 titleSuffix: Azure Digital Twins
 description: Learn how to route Azure Digital Twins events, both within the service and externally to other Azure services.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

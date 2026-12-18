@@ -2,8 +2,8 @@
 title: 'Disaster recovery design for Azure Virtual WAN'
 description: Learn about architectural recommendations for disaster recovery while using Azure Virtual WAN.
 services: virtual-wan
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 08/27/2026

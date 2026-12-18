@@ -2,8 +2,8 @@
 title: Default Outbound Access in Azure
 titleSuffix: Azure Virtual Network
 description: Learn about default outbound access in Azure.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: concept-article

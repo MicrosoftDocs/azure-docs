@@ -2,11 +2,11 @@
 title: Guidance for virtual machine scale sets with Azure Standard Load Balancer
 description: Learn about working with virtual machine scale sets and Azure Standard Load Balancer.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: As a cloud architect, I want to implement Virtual Machine Scale Sets with Azure Load Balancer, so that I can efficiently manage application scalability and traffic distribution.
 ---

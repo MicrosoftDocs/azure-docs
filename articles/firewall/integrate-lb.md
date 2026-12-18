@@ -2,7 +2,7 @@
 title: Integrate Azure Firewall with Azure Standard Load Balancer
 description: You can integrate an Azure Firewall into a virtual network with an Azure Standard Load Balancer (either public or internal).
 author: ashjain
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 08/27/2026

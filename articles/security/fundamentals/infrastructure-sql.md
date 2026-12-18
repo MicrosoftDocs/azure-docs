@@ -2,14 +2,14 @@
 title: Azure SQL Database security features
 description: This article provides a general description of how Azure SQL Database protects customer data in Azure.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 61e95a87-39c5-48f5-aee6-6f90ddcd336e
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 12/03/2025
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

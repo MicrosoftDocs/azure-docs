@@ -2,11 +2,11 @@
 title:  Deploy an IPv6 dual stack application using Standard Internal Load Balancer in Azure - PowerShell
 description: This article shows how to deploy an IPv6 dual stack application with Standard Internal Load Balancer in Azure virtual network using Azure PowerShell.
 services: azure-load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - template-how-to

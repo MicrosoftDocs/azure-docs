@@ -2,7 +2,7 @@
 title: Examples for Azure role assignment conditions for Queue Storage
 titleSuffix: Azure Storage
 description: Example role assignment conditions and Azure attribute-based access control (Azure ABAC) for Azure Queue Storage.
-author: pauljewellmsft
+author: diberry
 
 ms.service: azure-queue-storage
 ms.topic: concept-article

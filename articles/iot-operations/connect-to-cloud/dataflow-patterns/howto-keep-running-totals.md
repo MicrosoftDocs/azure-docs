@@ -1,8 +1,8 @@
 ---
 title: Keep running totals
 description: Add each new reading to a running total for each sensor with a custom stateful data flow graph.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

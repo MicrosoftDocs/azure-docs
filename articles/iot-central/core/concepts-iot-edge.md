@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Edge and Azure IoT Central
 description: Understand how to use Azure IoT Edge with an IoT Central application including the different gateway patterns and IoT Edge management capabilities.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 05/23/2025
 ms.topic: concept-article
 ms.service: azure-iot-central

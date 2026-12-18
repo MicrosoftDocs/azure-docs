@@ -6,9 +6,8 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/25/2026
-ms.author: juergent
-author: msjuergent
-manager: bburns
+ms.author: radeltch
+author: rdeltcheva
 ms.custom: H1Hack27Feb2017, linux-related-content
 # Customer intent: As a database administrator, I want to deploy Oracle Database for SAP workloads on Azure so that I can optimize performance and ensure compatibility with SAP application requirements.
 ---

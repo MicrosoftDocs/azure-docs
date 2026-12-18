@@ -1,5 +1,5 @@
 ---
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: include
 ms.date: 08/14/2023

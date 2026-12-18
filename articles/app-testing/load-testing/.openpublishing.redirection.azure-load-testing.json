@@ -167,7 +167,7 @@
         },
         {
             "source_path_from_root": "/articles/load-testing/how-to-optimize-azure-functions.md",
-            "redirect_url": "/azure/app-testing/load-testing/how-to-optimize-azure-functions",
+            "redirect_url": "/azure/app-testing/load-testing/how-to-create-load-test-function-app",
             "redirect_document_id": false
         },
         {
@@ -288,6 +288,11 @@
         {
             "source_path_from_root": "/articles/load-testing/tutorial-identify-bottlenecks-azure-portal.md",
             "redirect_url": "/azure/app-testing/load-testing/tutorial-identify-bottlenecks-azure-portal",
+            "redirect_document_id": false
+        },
+        {
+            "source_path_from_root": "/articles/app-testing/load-testing/how-to-optimize-azure-functions.md",
+            "redirect_url": "/azure/app-testing/load-testing/how-to-create-load-test-function-app",
             "redirect_document_id": false
         }
     ]

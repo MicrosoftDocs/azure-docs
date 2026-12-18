@@ -1,9 +1,9 @@
 ---
 title: Highly available edge applications for Azure IoT Operations
 description: Learn how to develop highly available edge applications that work with Azure IoT Operations.
-author: dominicbetts
+author: diberry
 ms.subservice: azure-mqtt-broker
-ms.author: dobett
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: concept-article
 ms.date: 06/10/2026

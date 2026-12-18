@@ -2,11 +2,11 @@
 title: About ExpressRoute virtual network gateways
 description: Learn about virtual network gateways for ExpressRoute, including gateway SKUs, performance characteristics, features, and configuration considerations.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 09/05/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: references_regions
 ---
 

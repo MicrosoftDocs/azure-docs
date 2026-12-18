@@ -3,11 +3,11 @@ title: "Quickstart: Create a public load balancer - Bicep"
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create a load balancer using a Bicep file.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 01/28/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - subject-bicepqs

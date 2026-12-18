@@ -4,8 +4,8 @@ description: 'In this article, you create a mesh network topology with Azure Vir
 ms.service: azure-virtual-network-manager
 ms.topic: quickstart
 ms.custom: devx-track-terraform
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.date: 07/29/2026
 content_well_notification: 
   - AI-contribution

@@ -1,8 +1,8 @@
 ---
 title: Call services from WASM data flow graphs with the command invoker
 description: Learn how to call request-response services over MQTT from WebAssembly modules by using the command invoker (mRPC) host API in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows

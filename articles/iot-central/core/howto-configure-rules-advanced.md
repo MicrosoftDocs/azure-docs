@@ -1,8 +1,8 @@
 ---
 title: Use workflows to integrate Azure IoT Central
 description: How to configure rules and actions that integrate your IoT Central application with other cloud services by using Power Automate or Azure Logic Apps.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.service: azure-iot-central

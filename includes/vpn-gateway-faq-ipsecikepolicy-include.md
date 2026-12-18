@@ -1,9 +1,9 @@
 ---
  title: Include file
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 08/19/2026
- ms.author: duau
+ ms.author: diberry
 ---
 ### Is a custom IPsec/IKE policy supported on all Azure VPN Gateway SKUs?
 

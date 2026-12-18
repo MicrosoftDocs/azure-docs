@@ -2,11 +2,11 @@
 title: Locations and connectivity providers for Azure ExpressRoute
 description: This article provides a detailed overview of available providers and services per each ExpressRoute location to connect to Azure.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 09/16/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: references_regions, template-concept, engagement-fy23
 ---
 

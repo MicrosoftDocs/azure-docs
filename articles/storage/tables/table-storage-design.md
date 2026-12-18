@@ -3,8 +3,8 @@ title: Design scalable and performant tables in Azure Table storage.
 description: Learn to design scalable and performant tables in Azure Table storage. Review table partitions, Entity Group Transactions, and capacity and cost considerations.
 services: storage
 ms.service: azure-table-storage
-author: akashdubey-ms
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.topic: article
 ms.date: 03/09/2020
 # Customer intent: "As a cloud architect, I want to design efficient and scalable tables in a NoSQL system, so that I can optimize performance and cost for high-transaction cloud applications."

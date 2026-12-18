@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Virtual WAN deployment
 description: Learn how to secure Azure Virtual WAN by using best practices for network security, identity, data protection, and logging.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-wan
 ms.topic: best-practice
 ms.custom: horz-security

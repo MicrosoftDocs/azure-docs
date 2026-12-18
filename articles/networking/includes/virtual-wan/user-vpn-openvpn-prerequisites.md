@@ -1,9 +1,9 @@
 ---
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: include
 ms.date: 01/28/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 ## Prerequisites

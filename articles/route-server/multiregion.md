@@ -2,8 +2,8 @@
 title: Multi-region networking with Azure Route Server
 description: Learn how to design multi-region network architectures using Azure Route Server for high availability and disaster recovery scenarios.
 services: route-server
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 08/27/2026

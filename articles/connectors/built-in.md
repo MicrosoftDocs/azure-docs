@@ -1,6 +1,6 @@
 ---
 title: Built-In Connectors Overview
-description: Learn about connectors that run natively with the runtime in Azure Logic Apps.
+description: Learn how built-in connectors run with the Azure Logic Apps runtime and how they compare with managed connectors for performance, cost, networking, and deployment.
 services: logic-apps
 ms.suite: integration
 ms.reviewers: estfan, azla
@@ -8,14 +8,16 @@ ms.topic: concept-article
 ms.update-cycle: 1095-days
 ms.date: 03/09/2026
 ms.custom: engagement-fy23
-#Customer intent: As an integration developer who works with Azure Logic Apps, I want to learn about built-in connectors, which directly run alongside the runtime to provide better performance and throughput, compared to their counterparts that run in multitenant Azure.
+#Customer intent: As an integration developer who works with Azure Logic Apps, I want to understand how built-in connectors differ from managed connectors so I can choose the right connector for my workflow.
 ---
 
 # Built-in connectors in Azure Logic Apps
 
 Built-in connectors provide ways for you to control your workflow's schedule and structure, run your own code, manage or manipulate data, and complete other tasks in your workflows. Different from managed connectors, some built-in connectors aren't tied to a specific service, system, or protocol. For example, you can start almost any workflow on a schedule by using the Recurrence trigger. Or, you can have your workflow wait until called by using the Request trigger. All built-in connectors run natively on the Azure Logic Apps runtime. Some don't require that you create a connection before you use them.
 
-For a smaller number of services, systems, and protocols, Azure Logic Apps provides a built-in version alongside the managed version. The number and range of built-in connectors vary based on whether you create a Consumption logic app workflow that runs in multitenant Azure Logic Apps or a Standard logic app workflow that runs in single-tenant Azure Logic Apps. In most cases, the built-in version provides better performance, capabilities, pricing, and so on. In a few cases, some built-in connectors are available only in one logic app workflow type and not the other.
+For a smaller number of services, systems, and protocols, Azure Logic Apps provides a built-in version alongside the managed version. The number and range of built-in connectors vary based on whether you create a Consumption logic app workflow that runs in multitenant Azure Logic Apps or a Standard logic app workflow that runs in single-tenant Azure Logic Apps. In some cases, a built-in connector is available only in one workflow type. Built-in and managed versions can also differ in performance characteristics, capabilities, pricing, and configuration.
+
+When both versions are available, the built-in version can offer practical advantages. In Standard workflows, built-in operations run in the same process as the workflow runtime and don't incur per-call connector charges. When a connection is required, its configuration is stored with the logic app project. However, the available operations, authentication options, and network requirements vary by connector. Compare the specific connector references before choosing a version. For more information, see [Choose between built-in and managed connectors](#choose-between-built-in-and-managed-connectors).
 
 For example, a Standard workflow can use both managed connectors and built-in connectors for Azure Blob Storage, Azure Cosmos DB, Azure Event Hubs, Azure Service Bus, FTP, IBM DB2, IBM MQ, SFTP, and SQL Server. A Consumption workflow doesn't have the built-in versions. A Consumption workflow can use built-in connectors for Azure API Management, and Azure App Service, while a Standard workflow doesn't have these built-in connectors.
 
@@ -32,6 +34,24 @@ The following table lists the current and expanding galleries of built-in operat
 | Consumption | Standard |
 |-------------|----------|
 | Azure API Management <br>Azure App Service <br>Azure Functions <br>Azure Logic Apps <br>Batch Operations <br>Control <br>Data Operations <br>Date Time <br>Flat File <br>HTTP <br>Inline Code <br>Integration Account <br>Liquid Operations <br>Request <br>Schedule <br>Variables <br>XML Operations | AI Operations <br>AS2 (v2) <br>Azure Document Intelligence in Foundry Tools* <br>Azure AI Search* <br>Azure API Management <br>Azure Automation* <br>Azure Blob Storage* <br>Azure Container App (ACA) session* <br>Azure Cosmos DB* <br>Azure Event Grid Publisher* <br>Azure Event Hubs* <br>Azure File Storage* <br>Azure Functions <br>Azure Key Vault* <br>Azure OpenAI* <br>Azure Queue Storage* <br>Azure Service Bus* <br>Azure Table Storage* <br>Batch Operations <br>Confluent* <br>Control <br>Data Mapper Operations <br>Data Operations <br>Date Time <br>EDIFACT <br>File System* <br>Flat File <br>FTP* <br>HTTP <br>IBM 3270* <br>IBM CICS* <br>IBM DB2* <br>IBM Host File* <br>IBM IMS* <br>IBM MQ* <br>Inline Code <br>Integration Account <br>JDBC* <br>Liquid Operations <br>RabbitMQ <br>Request <br>RosettaNet <br>SAP* <br>Schedule <br>SFTP* <br>SMTP* <br>SQL Server* <br>SWIFT <br>Variables <br>Workflow Operations <br>X12 <br>XML Operations |
+
+<a name="choose-between-built-in-and-managed-connectors"></a>
+
+## Choose between built-in and managed connectors
+
+For Standard workflows, built-in and managed connectors differ in where they run, how connections are configured, and how connector operations are billed. The following table summarizes common differences. Connector-specific capabilities, authentication options, network requirements, and limits can vary.
+
+| Area | Built-in connector (Standard) | Managed connector |
+|------|-------------------------------|-------------------|
+| **Runtime and performance** | Runs in the same process as the single-tenant Azure Logic Apps runtime. This proximity can reduce connector-call latency. Throughput still depends on the workflow host, connector, and target service. | Runs separately from the workflow in shared Azure infrastructure. Calls cross from the workflow to the managed connector service and then to the target. |
+| **Connector charges** | Built-in operations don't incur per-call charges. Hosting, storage, and other applicable charges still apply. | Calls are metered and billed using [Standard or Enterprise connector pricing](../logic-apps/logic-apps-pricing.md#standard-operations). |
+| **Throttling and scale** | Throughput depends on the workflow's compute resources, connector behavior, and target service limits. | Throttling limits vary by connector and can apply to managed connector calls. See [connector throttling guidance](../logic-apps/handle-throttling-problems-429-errors.md#connector-throttling). |
+| **Network access** | A Standard workflow can use its virtual network integration to reach private resources when the connector and network configuration support the target endpoint. | Runs separately from the workflow host. Network access to private or on-premises resources depends on the managed connector's supported connectivity options. |
+| **Connection configuration and deployment** | Standard built-in connection configuration is stored with the logic app configuration, including the project's **connections.json** file and referenced app settings. It can be packaged with the logic app project. | A managed connection is a separate Azure API connection resource that you configure and deploy alongside the logic app. |
+
+Consider a managed connector when the operation, authentication method, or service availability you need isn't supported by the built-in version. Also consider the workflow type: most service provider-based built-in connectors are available only in Standard workflows. In Consumption workflows, built-in operations have a different pricing model: after the initial free built-in operations, executions are billed at the [Actions rate](../logic-apps/logic-apps-pricing.md#consumption-operations).
+
+Before switching between versions, compare the operations, parameters, authentication methods, and outputs in the [built-in connector reference](/azure/logic-apps/connectors/built-in/reference/) and the [managed connector reference](/connectors/connector-reference/connector-reference-logicapps-connectors). The versions aren't always feature-equivalent.
 
 <a name="service-provider-interface-implementation"></a>
 

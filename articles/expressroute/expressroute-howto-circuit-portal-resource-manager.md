@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create and modify ExpressRoute circuits - Azure portal'
 description: In this quickstart, you learn how to create, provision, verify, update, delete, and deprovision ExpressRoute circuits by using the Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.date: 03/12/2026
 ms.topic: quickstart
 ms.service: azure-expressroute

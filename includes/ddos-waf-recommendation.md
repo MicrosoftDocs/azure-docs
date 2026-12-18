@@ -2,11 +2,11 @@
  title: Include file
  description: Include file
  services: frontdoor
- author: duongau
+ author: diberry
  ms.service: azure-expressroute
  ms.topic: include
  ms.date: 06/15/2023
- ms.author: duau
+ ms.author: diberry
  ms.custom: include file
 ---
 

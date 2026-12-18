@@ -1,8 +1,8 @@
 ---
 title: Add multiple Virtual Machine Scale Set instances behind one Azure Load Balancer 
 description: learn how to configure multiple Virtual Machine Scale Set instances behind a single Azure load Balancer.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to 
 ms.date: 02/14/2024

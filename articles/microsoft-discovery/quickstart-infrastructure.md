@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: quickstart
-ms.date: 12/04/2026
+ms.date: 12/14/2026
 ms.custom:
   - template-quickstart
   - subject-armqs
@@ -78,6 +78,9 @@ Region support doesn't guarantee model or compute capacity.
 
 > [!NOTE]
 > You can associate a virtual network with only one Microsoft Discovery workspace. If you need multiple workspaces, create a separate virtual network and subnets for each one.
+
+> [!IMPORTANT]
+> If you reuse a subnet that was attached to a deleted workspace, first purge the associated soft-deleted Microsoft Foundry account. Otherwise, workspace creation can fail with "Subnet is already in use". Purging permanently deletes the Foundry account and its associated data and keys. For required permissions and instructions, see [Workspace creation fails with "Subnet is already in use"](known-issues.md#workspace-creation-fails-with-subnet-is-already-in-use).
 
 > [!IMPORTANT]
 > If you deploy the networking resources into a separate resource group from your other Discovery resources, make sure you assign yourself the appropriate permissions on the virtual network's resource group so that the supercomputer resource deploys successfully. The permissions to consider are **Network Contributor** and **Microsoft Discovery Platform Administrator (Preview)**. If you use the Bicep template, update it to create the virtual network in that separate resource group.

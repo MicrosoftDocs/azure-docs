@@ -5,7 +5,7 @@ ms.topic: concept-article
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.author: benshy
-ms.reviewer: primittal
+ms.reviewer: benshy
 author: BenShy
 ms.date: 12/07/2026
 

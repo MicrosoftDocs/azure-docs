@@ -3,8 +3,8 @@ title: Application delivery and performance
 titleSuffix: Azure Virtual Network
 description: Choose the right Azure load balancing service. Compare Azure Load Balancer, Application Gateway, and Front Door for regional and global traffic distribution.
 #customer intent: As a network architect, I want to compare Azure load balancing services so that I can choose the right one for my workload's traffic type and geographic scope.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.date: 08/28/2026
 ms.topic: concept-article
 ms.service: azure-virtual-network

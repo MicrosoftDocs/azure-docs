@@ -2,8 +2,8 @@
 title: Best practices for Azure Device Registry namespaces
 titleSuffix: Azure Device Registry
 description: Learn how to design Azure Device Registry namespaces for your IoT solution, including when to create new namespaces and when to reuse existing ones.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: best-practice
 ms.date: 11/09/2026

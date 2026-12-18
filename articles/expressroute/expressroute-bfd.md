@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute: Configure BFD'
 description: This article provides instructions on how to configure BFD (Bidirectional Forwarding Detection) over private-peering of an ExpressRoute circuit.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 03/12/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure BFD over ExpressRoute

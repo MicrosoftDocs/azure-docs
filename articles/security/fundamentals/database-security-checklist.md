@@ -2,13 +2,13 @@
 title: Azure database security checklist
 description: Use the Azure database security checklist to address important cloud database security controls for Azure SQL Database and Azure SQL Managed Instance.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 11/04/2025
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

@@ -2,11 +2,11 @@
 title: Add IPv6 to an IPv4 application in Azure virtual network - Azure CLI
 titlesuffix: Azure Load Balancer
 description: This article shows how to deploy IPv6 addresses to an existing application in an Azure virtual network for a Standard Load Balancer using Azure CLI.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 07/17/2026
-ms.author: mbender
+ms.author: diberry
 ms.devlang: azurecli
 ROBOTS: NOINDEX
 ms.custom:

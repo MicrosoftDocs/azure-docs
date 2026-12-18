@@ -2,8 +2,8 @@
 title: Metrics in Azure Network Security Perimeter
 description: Network security perimeter metrics help monitor approved and denied access in Azure. Learn to view metrics, build alerts, and spot unusual traffic.
 #customer intent: As a security admin, I want to view network security perimeter metrics in Azure Monitor so that I can track access activity for protected resources.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 10/02/2026
 ms.topic: how-to

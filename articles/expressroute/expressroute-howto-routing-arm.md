@@ -1,11 +1,11 @@
 ---
 title: 'Configure peering for ExpressRoute circuit - Azure PowerShell'
 description: This article shows you how to create and manage routing configuration for an ExpressRoute circuit in the Resource Manager deployment model using PowerShell.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/12/2026
-ms.author: duau 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 
 ---

@@ -2,11 +2,11 @@
 title: What's new in Azure Load Balancer
 description: Learn what's new with Azure Load Balancer, such as the latest release notes, known issues, bug fixes, deprecated functionality, and upcoming changes.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud infrastructure manager, I want to stay informed about the latest features, improvements, and known issues related to Azure Load Balancer, so that I can effectively manage performance, troubleshoot problems, and ensure optimal functionality of load balancing services in our environment."
 ---
 

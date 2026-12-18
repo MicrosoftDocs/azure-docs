@@ -3,11 +3,11 @@ title: 'Quickstart: Direct web traffic using CLI'
 titleSuffix: Azure Application Gateway
 description: In this quickstart, you learn how to use the Azure CLI to create an Azure Application Gateway that directs web traffic to virtual machines in a backend pool.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: quickstart
 ms.date: 02/25/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - devx-track-azurecli

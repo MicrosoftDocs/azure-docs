@@ -2,11 +2,11 @@
 title: 'Create a zone-redundant virtual network gateway in Azure availability zones'
 description: Learn how to deploy zone-redundant VPN Gateways and ExpressRoute gateways in Azure availability zones.
 titleSuffix: Azure VPN Gateway
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 03/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

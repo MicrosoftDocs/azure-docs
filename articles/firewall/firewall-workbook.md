@@ -2,7 +2,7 @@
 title: Use Azure Firewall workbooks
 description: Azure Firewall Workbooks provide a flexible canvas for Azure Firewall data analysis and the creation of rich visual reports within the Azure portal.
 author: gopimsft
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 03/28/2026

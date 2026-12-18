@@ -2,11 +2,11 @@
 title: 'User VPN (point-to-site) Concepts'
 titleSuffix: Azure Virtual WAN
 description: Learn about Virtual WAN  User VPN P2S VPN concepts.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 10/25/2024
-ms.author: duau
+ms.author: diberry
 
 ---
 # User VPN (point-to-site) concepts

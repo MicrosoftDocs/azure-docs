@@ -1,8 +1,8 @@
 ---
 title: 'Manage Configuration Deployments in Azure Virtual Network Manager'
 description: Learn how configuration deployments work in Azure Virtual Network Manager, and discover best practices to manage your network configurations effectively.
-author: mbender-ms    
-ms.author: mbender
+author: diberry    
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 07/29/2026

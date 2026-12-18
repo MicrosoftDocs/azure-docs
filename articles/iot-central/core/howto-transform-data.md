@@ -1,8 +1,8 @@
 ---
 title: Transform data for an IoT Central application
 description: IoT devices send data in various formats that you might need to transform. This article describes how to transform data both on the way in and out of IoT Central.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: how-to
 ms.service: azure-iot-central

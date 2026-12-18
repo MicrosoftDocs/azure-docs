@@ -1,8 +1,8 @@
 ---
 title: Deploy Azure IoT Operations to a Test Cluster
 description: Use the Azure CLI or Azure portal to deploy Azure IoT Operations to an Arc-enabled Kubernetes cluster for testing.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.custom: devx-track-azurecli

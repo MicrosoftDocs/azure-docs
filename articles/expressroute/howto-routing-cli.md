@@ -1,11 +1,11 @@
 ---
 title: 'Configure peering for Expressroute circuit - Azure CLI'
 description: This article shows you how to create and provision the private, public, and Microsoft peering of an ExpressRoute circuit. This article also shows you how to check the status, update, or delete peerings for your circuit.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/12/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: devx-track-azurecli
 # Customer intent: As a network engineer, I want to configure private and Microsoft peerings for an ExpressRoute circuit using CLI, so that I can manage high-performance connections between on-premises infrastructure and the cloud.
 ---

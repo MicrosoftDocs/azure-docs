@@ -3,8 +3,8 @@ title: 'Tutorial: Protect your application gateway with Azure DDoS Network Prote
 titleSuffix: Azure Application Gateway
 description: Learn how to set up an application gateway and protect it with Azure DDoS protection
 services: application-gateway
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.date: 08/04/2026
 ms.topic: quickstart
 ms.service: azure-application-gateway

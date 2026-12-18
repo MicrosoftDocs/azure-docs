@@ -2,11 +2,11 @@
 title: 'Tutorial: View Azure DDoS Protection logs in Log Analytics workspace'
 description: Learn how to view DDoS protection diagnostic logs in Log Analytics workspace.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: tutorial
 ms.date: 07/10/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: As a network administrator, I want to view DDoS protection diagnostic logs in a Log Analytics workspace, so that I can monitor attack notifications, mitigation reports, and flow logs to ensure effective security and response during DDoS attacks.
 ---

@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file for Azure Digital Twins - set up CLI and the IoT extension.
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/17/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 ### Set up CLI session

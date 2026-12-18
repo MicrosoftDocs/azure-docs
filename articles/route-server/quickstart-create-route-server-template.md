@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create an Azure Route Server using an ARM template'
 description: Learn how to deploy Azure Route Server using Azure Resource Manager templates to enable dynamic routing and BGP peering with network virtual appliances in your virtual network.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: quickstart
 ms.date: 09/17/2025

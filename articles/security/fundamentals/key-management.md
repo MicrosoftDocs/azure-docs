@@ -2,11 +2,11 @@
 title: Overview of key management in Azure
 description: Overview of Azure key management solutions. Compare Azure Key Vault, Managed HSM, Cloud HSM, Payment HSM, and Payment HSM v2 by compliance, pricing, and capabilities.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.topic: article
-ms.date: 11/09/2026
-ms.author: mbaldwin
+ms.date: 12/17/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ms.collection:
   - zerotrust-extra
@@ -38,7 +38,7 @@ Azure Key Vault standard tier is a FIPS 140-2 Level 1 validated multitenant clou
 
 ### Azure Key Vault (premium tier)
 
-Azure Key Vault premium tier is a FIPS 140-3 Level 3 validated, PCI-compliant, multitenant HSM offering. Use it to store asymmetric keys, secrets, and certificates, and to create HSM-protected symmetric keys (oct-HSM/AES) in public preview. It stores keys in a secure hardware boundary by using Marvell LiquidSecurity HSMs. Microsoft manages and operates the underlying HSM. Use keys stored in Azure Key Vault premium tier for encryption at rest and custom applications. Azure Key Vault premium tier also provides a modern API, broad regional deployments, and integrations with Azure services.
+Azure Key Vault premium tier is a FIPS 140-3 Level 3 validated, PCI-compliant, multitenant HSM offering. Use it to store asymmetric keys, secrets, and certificates, and to create HSM-protected symmetric keys (oct-HSM/AES). It stores keys in a secure hardware boundary by using Marvell LiquidSecurity HSMs. Microsoft manages and operates the underlying HSM. Use keys stored in Azure Key Vault premium tier for encryption at rest and custom applications. Azure Key Vault premium tier also provides a modern API, broad regional deployments, and integrations with Azure services. 256-bit AES keys are quantum-resistant. For more information, see [Quantum-resistant, quantum-safe, or post-quantum cryptography](/azure/key-vault/keys/about-keys#quantum-resistant-quantum-safe-or-post-quantum-cryptography).
 
 > [!IMPORTANT]
 > Azure Integrated HSM is a separate Azure infrastructure capability for cryptographic operations in supported virtual machines (VMs). This capability is generally available on supported AMD v7 VM SKUs for Windows Trusted Launch VMs with 8 vCPUs or more and requires customer opt-in. For more information, see [Azure Integrated HSM overview](azure-integrated-hardware-security-module-overview.md).

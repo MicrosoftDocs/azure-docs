@@ -1,8 +1,8 @@
 ---
 title: What is Azure virtual Network IP Services?
 description: Overview of Azure Virtual Network IP Services. Learn how IP services work and how to use IP resources in Azure.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 11/05/2024
 ms.service: azure-virtual-network
 ms.subService: ip-services

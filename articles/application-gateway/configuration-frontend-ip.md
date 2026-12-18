@@ -2,11 +2,11 @@
 title: Azure Application Gateway frontend IP address configuration
 description: This article describes how to configure the Azure Application Gateway frontend IP address.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 06/27/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a system administrator, I want to configure the frontend IP addresses for an application gateway, so that I can manage public and private access for clients and services according to our organizational requirements.
 ---
 

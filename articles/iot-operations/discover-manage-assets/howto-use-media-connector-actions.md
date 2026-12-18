@@ -1,8 +1,8 @@
 ---
 title: Use media connector mRPC management actions
 description: Register and invoke Azure IoT Operations media connector mRPC actions to start and stop tasks, probe endpoints, and query, extract, and copy stored media.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: how-to

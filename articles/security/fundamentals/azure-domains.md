@@ -2,8 +2,8 @@
 title: Reference list of Azure domains (not comprehensive)
 description: Review a partial reference list of Azure domains and wildcard subdomains for common Azure services and endpoint planning.
 services: security
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 
 ms.service: security
 ms.subservice: security-fundamentals

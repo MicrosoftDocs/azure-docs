@@ -4,8 +4,8 @@ description: Start here to learn how to monitor Azure ExpressRoute by using Azur
 ms.date: 07/27/2026
 ms.custom: horz-monitor, subject-monitoring, FY 23 content-maintenance
 ms.topic: concept-article
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 # Customer intent: "As a network administrator, I want to monitor Azure ExpressRoute metrics and logs, so that I can ensure optimal performance and troubleshoot connectivity issues effectively."
 ---

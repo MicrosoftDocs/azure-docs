@@ -10,7 +10,7 @@ ms.author: hcampos
 ms.reviewers: estfan, azla
 ms.topic: how-to
 ms.update-cycle: 1095-days
-ms.date: 09/14/2026
+ms.date: 12/14/2026
 ms.custom:
   - build-2025
   - sfi-image-nochange
@@ -23,7 +23,7 @@ ms.custom:
 
 When you want to integrate business logic with your Standard workflows in Azure Logic Apps, you can create and build an Azure Logic Apps Rules Engine project using Visual Studio Code. Rules govern the business logic for how business processes work.
 
-To run your rules from a workflow, use a local custom function for rulesets that include .NET facts. For rulesets that use only XML facts, you can instead use the built-in **Execute Rules Engine** action, which is currently in preview.
+To run your rules from a workflow, use a local custom function for rulesets that include .NET facts. For rulesets that use only XML facts, you can instead use the built-in **Execute Rules Engine** action, which is generally available (GA).
 
 This guide shows how to create an Azure Logic Apps Rules Engine project:
 
@@ -83,9 +83,9 @@ To reuse existing rules from Microsoft BizTalk Server, you can export them. Howe
 
 1. Confirm the server, database, and policy or vocabulary information, and select **Next**.
 
-1. After the import or export finishes, select **Next**.
+1. After the export finishes, select **Next**.
 
-1. Review the completion status for the import or export, and select **Finish**.
+1. Review the completion status for the export, and select **Finish**.
 
 ## Create an Azure Logic Apps Rules Engine project
 
@@ -428,7 +428,7 @@ For rulesets that use only XML facts, use the built-in **Execute Rules Engine** 
 
 > [!IMPORTANT]
 >
-> The **Execute Rules Engine** action is in preview and supports XML facts only. To use .NET facts, [call a local custom function](#call-net-facts-with-local-custom-functions).
+> The **Execute Rules Engine** action is generally available (GA) and supports XML facts only. To use .NET facts, [call a local custom function](#call-net-facts-with-local-custom-functions).
 
 1. In your workspace, under **LogicApp**, expand the **<*workflow-name*>** node, open the shortcut menu for **workflow.json**, and select **Open Designer**.
 

@@ -1,14 +1,14 @@
 ---
 title: Azure network security best practices
 description: Learn Azure network security best practices for segmentation, Zero Trust, routing, DDoS protection, remote access, and private connectivity.
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 7f6aa45f-138f-4fde-a611-aaf7e8fe56d1
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

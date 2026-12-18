@@ -1,8 +1,8 @@
 ---
 title: Understand OPC UA certificates infrastructure
 description: Describes the security concepts of OPC UA and how they can be managed in the context of the connector for OPC UA.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.subservice: azure-opcua-connector
 ms.topic: concept-article
 ms.date: 06/09/2026

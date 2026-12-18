@@ -2,8 +2,8 @@
 title: 'Tutorial: Establish a private peering connection from on-premises to an Azure virtual network using ExpressRoute'
 description: This tutorial walks you through how to set up a private connection from an on-premises network to a virtual network in Azure using ExpressRoute.
 services: expressroute
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 ms.topic: tutorial
 ms.date: 08/27/2026

@@ -2,11 +2,11 @@
 title: 'Download global (WAN-level) or hub User VPN client configuration profiles'
 titleSuffix: Azure Virtual WAN
 description: Learn about how to generate and download global and hub-level User VPN client configuration profiles.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

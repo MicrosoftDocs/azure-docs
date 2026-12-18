@@ -3,11 +3,11 @@ title: Retrieve load balancer and virtual machine IP metadata using Azure Instan
 titleSuffix: Azure Load Balancer
 description: Get started learning how to retrieve load balancer metadata using Azure Instance Metadata Service.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 01/29/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: template-how-to
 # Customer intent: As a cloud operator, I want to retrieve load balancer metadata using the Instance Metadata Service, so that I can analyze network traffic and manage IP configurations for virtual machines effectively.
 ---

@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Visualize data from Azure IoT Central
 description: In this tutorial, learn how to export data from IoT Central, and visualize insights in a Power BI dashboard.
-ms.author: dobett
-author: dominicbetts
+ms.author: diberry
+author: diberry
 ms.date: 08/07/2025
 services: iot-central
 ms.service: azure-iot-central

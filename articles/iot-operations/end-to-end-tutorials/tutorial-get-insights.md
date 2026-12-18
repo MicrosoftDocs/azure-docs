@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Get insights from your processed data"
 description: "Tutorial: Use a Real-Time Dashboard to capture insights from the OPC UA data you sent to Event Hubs."
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: tutorial

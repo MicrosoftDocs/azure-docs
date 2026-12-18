@@ -5,7 +5,7 @@ services: expressroute
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.author: rmareddy
-author: duongau
+author: diberry
 ms.date: 06/15/2026
 ms.custom: references_regions
 # Customer intent: As a network administrator, I want to understand the features of ExpressRoute FastPath so that I can determine if it meets my organization's performance needs.

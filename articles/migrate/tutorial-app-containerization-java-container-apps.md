@@ -17,7 +17,7 @@ ms.custom:
 ---
 # Containerize Java web apps and migrate to Azure Container Apps
 
-In this tutorial, you containerize an existing Java web application and migrate it to [Azure Container Apps](/azure/container-apps/overview). You create a Dockerfile, build the image in Azure Container Registry, and deploy the image to a serverless container platform that provides managed ingress, revisions, and scaling.
+In this tutorial, you containerize an existing Java web application and migrate it to [Azure Container Apps](/azure/container-apps/overview). You create a Dockerfile, build the image in Azure Container Registry, and deploy the image to a serverless container platform that provides managed ingress, revisions, and scaling. Alternatively, you can use [GitHub Copilot app modernization](/azure/container-apps/modernize-ai) tooling to containerize and deploy your applications to Azure.
 
 This article uses an Apache Tomcat application packaged as a web application archive (WAR). Adapt the build and startup steps if your application uses Spring Boot, Quarkus, WebSphere Liberty, JBoss EAP, or another Java runtime.
 

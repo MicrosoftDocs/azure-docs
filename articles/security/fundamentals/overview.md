@@ -2,12 +2,12 @@
 title: Introduction to Azure security
 description: Learn about Azure security services, controls, and guidance for protecting cloud workloads across compute, network, storage, and identity.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 08/03/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

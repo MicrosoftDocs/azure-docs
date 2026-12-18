@@ -2,7 +2,7 @@
 title: Understanding Azure Firewall TCP (Transmission Control Protocol) session management and idle timeout behavior
 description: Learn about the behavior of long-running sessions and TCP idle timeout for Azure Firewall.
 author: sujamiya
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

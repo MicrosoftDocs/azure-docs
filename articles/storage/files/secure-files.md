@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure file shares
 description: Learn how to secure classic and Microsoft.FileShares file shares with network controls, authentication, encryption, recovery, monitoring, and governance.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-file-storage
 ms.topic: best-practice
 ms.custom: horz-security

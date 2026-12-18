@@ -2,10 +2,10 @@
 title: Azure Application Gateway URL-based content routing overview
 description: This article provides an overview of the Azure Application Gateway URL-based content routing, UrlPathMap configuration and PathBasedRouting rule.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.date: 03/28/2023
-ms.author: mbender
+ms.author: diberry
 ms.topic: concept-article
 # Customer intent: "As a cloud architect, I want to configure URL-based routing rules on an application gateway, so that I can effectively direct traffic to specific backend server pools based on URL paths and optimize content delivery."
 ---

@@ -1,11 +1,11 @@
 ---
 title: 'Connect a virtual network gateway to an Azure Virtual WAN'
 description: Learn how to connect an Azure VPN gateway (virtual network gateway) to an Azure Virtual WAN VPN gateway.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 03/26/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 ---

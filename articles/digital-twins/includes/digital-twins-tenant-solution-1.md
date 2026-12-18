@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file describing a token solution to the cross-tenant limitation with Azure Digital Twins.
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 4/21/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 One way to do this is with the following CLI command, where `<home-tenant-ID>` is the ID of the Microsoft Entra tenant that contains the Azure Digital Twins instance:

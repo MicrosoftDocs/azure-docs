@@ -2,11 +2,11 @@
 title: ALB Controller Helm Chart
 description: This article documents the latest helm chart for Application Gateway for Containers' ALB Controller.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: release-notes
 ms.date: 6/23/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes operator, I want to install the ALB Controller using a Helm chart, so that I can manage Application Load Balancer resources effectively within my container environment.
 ---
 <!-- Custom Resource Definitions (CRDs) -->

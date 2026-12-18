@@ -2,7 +2,7 @@
  title: include file
  description: include file
  services: expressroute
- author: duongau
+ author: diberry
  ms.service: azure-expressroute
  ms.topic: include
  ms.date: 04/28/2026

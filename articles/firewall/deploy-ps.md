@@ -1,8 +1,8 @@
 ﻿---
 title: 'Deploy and configure Azure Firewall using Azure PowerShell'
 description: Deploy and configure Azure Firewall using Azure PowerShell.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 08/27/2026

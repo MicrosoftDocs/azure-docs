@@ -1,8 +1,8 @@
 ---
 title: 'Verify resource reachability with network verifier - Azure portal'
 description: 'Learn how to use network verifier in the Azure portal to verify the reachability from one VM to another VM based on your applied network policies.'
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.service: azure-virtual-network-manager
 ms.date: 07/29/2026

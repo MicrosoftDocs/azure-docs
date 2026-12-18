@@ -2,11 +2,11 @@
 title: Migrate from Application Gateway Ingress Controller (AGIC) to Application Gateway for Containers
 description: Learn how to move workloads from Application Gateway Ingress Controller (AGIC) to Application Gateway for Containers, with an annotation mapping, converted manifests, and a side-by-side cutover.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 12/08/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to migrate services from Application Gateway Ingress Controller to Application Gateway for Containers, so that I can use improved performance, scaling, and Gateway API without downtime during the transition.
 ---
 

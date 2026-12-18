@@ -2,11 +2,11 @@
 title: Customer provided public IP address support in secured hubs
 description: Learn how to use customer-provided public IP addresses with Azure Firewall in secured Virtual WAN hubs for enhanced control and DDoS protection.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 10/14/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As a network administrator, I want to associate customer-provided public IP addresses with secured hub firewalls, so that I can maintain control over IP address management and enhance DDoS protection in my virtual WAN deployments."
 ---
 

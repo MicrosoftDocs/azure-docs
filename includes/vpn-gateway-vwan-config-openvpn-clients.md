@@ -1,5 +1,5 @@
 ---
- author: duongau
+ author: diberry
  ms.service: vpn-gateway
 ms.custom: linux-related-content
  ms.topic: include

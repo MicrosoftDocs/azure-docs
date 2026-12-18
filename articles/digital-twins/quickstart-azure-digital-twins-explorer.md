@@ -2,8 +2,8 @@
 title: Quickstart - Get started with Azure Digital Twins Explorer
 titleSuffix: Azure Digital Twins
 description: Learn how to use Azure Digital Twins Explorer by following this demo, where you use models to instantiate twins and interact with the twin graph.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 2/27/2025
 ms.topic: quickstart
 ms.service: azure-digital-twins

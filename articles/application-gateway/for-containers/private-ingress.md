@@ -2,11 +2,11 @@
 title: Private ingress with Application Gateway for Containers
 description: Learn how Application Gateway for Containers supports private ingress through private frontends and Azure Private Link, the design patterns it enables, and the tradeoffs to consider when placing a firewall or CDN in front of your Kubernetes workloads.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 10/27/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a platform engineer, I want to provide private ingress to my Kubernetes applications so that only clients on trusted networks or through approved private endpoints can access them.
 ---
 

@@ -3,7 +3,7 @@ title: Authorize access to queues using Azure role assignment conditions
 titleSuffix: Azure Storage
 description: Authorize access to Azure queues using Azure role assignment conditions and Azure attribute-based access control (Azure ABAC). Define conditions on role assignments using Storage attributes.
 services: storage
-author: pauljewellmsft
+author: diberry
 
 ms.service: azure-queue-storage
 ms.topic: concept-article

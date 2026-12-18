@@ -7,7 +7,7 @@ ms.date: 12/07/2026
 ms.topic: how-to
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit
-ms.reviewer: primittal
+ms.reviewer: benshy
 ---
 
 # SQL IaaS extension registration options for Cost Management administrators

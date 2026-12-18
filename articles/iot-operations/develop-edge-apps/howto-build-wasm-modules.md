@@ -1,8 +1,8 @@
 ---
 title: Build WASM modules for data flows
 description: Learn how to build WebAssembly (WASM) modules for data flows using the Azure IoT Operations Data Flow extension for VS Code or the dataflow-dev CLI.
-author: dominicbetts 
-ms.author: dobett 
+author: diberry 
+ms.author: diberry 
 ms.topic: how-to
 ms.date: 06/24/2026
 ms.service: azure-iot-operations

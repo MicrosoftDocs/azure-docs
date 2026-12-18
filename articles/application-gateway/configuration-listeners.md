@@ -3,11 +3,11 @@ title: Azure Application Gateway listener configuration
 description: Learn how Application Gateway listeners handle incoming web requests efficiently. Configure protocols, certificates, HTTP2 support, and WebSocket connectivity for optimal performance.
 #customer intent: As a network administrator, I want to understand how to configure Application Gateway listeners so that I can properly handle incoming web requests for my organization's applications.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 08/18/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - ai-gen-docs-bap
   - ai-gen-description

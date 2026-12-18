@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Prerequisites'
 description: This page provides a list of requirements to be met before you can order an Azure ExpressRoute circuit. It includes a checklist.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 03/23/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # ExpressRoute prerequisites & checklist

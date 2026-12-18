@@ -6,7 +6,7 @@ author: duau
 ms.service: azure-firewall-manager
 ms.topic: concept-article
 ms.date: 10/14/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

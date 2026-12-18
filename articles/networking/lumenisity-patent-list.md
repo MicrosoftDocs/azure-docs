@@ -2,10 +2,10 @@
 title: Lumenisity University of Southampton Patents
 description: List of Lumenisity UoS Patents as of April 19, 2023.
 ms.service: azure
-author: duongau
+author: diberry
 ms.topic: concept-article
 ms.date: 05/31/2023
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As a researcher or engineer, I want to access the latest patents from Lumenisity at the University of Southampton, so that I can stay informed about innovations in hollow core fiber technology relevant to my work."
 ---
 

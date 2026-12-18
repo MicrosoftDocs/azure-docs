@@ -2,8 +2,8 @@
 title: "Cross-region and multicloud connectivity"
 titleSuffix: Azure Virtual Network
 description: Connect Azure resources across regions and to other clouds. Compare Global VNet Peering, Virtual WAN, ExpressRoute Global Reach, and cross-cloud VPN options.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

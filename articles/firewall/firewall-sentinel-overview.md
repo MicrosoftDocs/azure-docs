@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall with Microsoft Sentinel overview
 description: Learn how to integrate Azure Firewall with Microsoft Sentinel to detect threats, visualize firewall activity, and automate incident response.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

@@ -2,8 +2,8 @@
 title: 'Tutorial: Configure routing preference for an Azure Kubernetes Service - Azure CLI'
 titlesuffix: Azure virtual network
 description: Use this tutorial to learn how to configure routing preference for an Azure Kubernetes Service.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 08/12/2024
 ms.service: azure-virtual-network
 ms.subservice: ip-services

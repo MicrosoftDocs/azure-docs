@@ -2,7 +2,7 @@
 title: Understand reservations discount for Azure SQL Managed Instance
 description: Learn how a reservation discount is applied to running Azure SQL Managed Instance. The discount is applied to these instances on an hourly basis.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

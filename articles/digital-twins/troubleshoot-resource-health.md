@@ -2,8 +2,8 @@
 title: Troubleshoot resource health
 titleSuffix: Azure Digital Twins
 description: Learn how to use Azure Resource Health to check the health of your Azure Digital Twins instance.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 06/17/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

@@ -2,13 +2,13 @@
 title: Azure AI security best practices
 description: This article provides best practices for securing AI workloads in Azure, including Azure OpenAI Service, Azure AI Foundry, and Azure Machine Learning.
 services: security
-author: msmbaldwin
+author: diberry
 ms.assetid:
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 02/12/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

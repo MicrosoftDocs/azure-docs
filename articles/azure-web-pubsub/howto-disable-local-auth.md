@@ -3,7 +3,7 @@ title: Turn off local (access key) authentication
 description: Learn how to turn off local access key authentication and use only Microsoft Entra authorization for your Azure Web PubSub resource.
 author: terencefan
 ms.author: lianwei
-ms.date: 08/16/2024
+ms.date: 12/10/2026
 ms.service: azure-web-pubsub
 ms.custom: devx-track-arm-template
 ms.topic: how-to
@@ -19,11 +19,13 @@ Azure Web PubSub resources can authenticate requests in two ways:
 Microsoft Entra ID provides superior security and ease of use over an access key. If you use Microsoft Entra ID, you don't need to store the tokens in your code and risk potential security vulnerabilities. We recommend that you use Microsoft Entra ID for your Web PubSub resources when possible.
 
 > [!IMPORTANT]
-> Disabling local authentication might have the following results:
+> Disabling local authentication has the following effects:
 >
-> - The current set of access keys is permanently deleted.
-> - Tokens that are signed by using the current set of access keys become unavailable.
+> - You can't use tokens signed with access keys to authenticate requests while local authentication is disabled.
+> - The service keeps your primary and secondary access keys. If you re-enable local authentication, you can use the same keys again unless you regenerate them.
 > - A signature will *not* be attached in the upstream request header. Learn how to [validate an access token](./howto-use-managed-identity.md#validate-an-access-token).
+>
+> To revoke a potentially compromised key, regenerate it before re-enabling local authentication. To revoke both existing keys, regenerate the primary and secondary keys separately. For instructions, see [Rotate access keys](howto-secure-rotate-access-key.md).
 
 ## Turn off local authentication
 
