@@ -224,8 +224,10 @@ An App Service Environment stores customer data, including app content, settings
 
 ## Pricing tiers
 
-The following sections list the regional pricing tiers, or SKUs, availability for App Service Environment v3.
- 
+The following tables show regional SKU availability for App Service Environment v3.
+
+Memory-intensive Isolated v2 SKUs (`I1mv2` to `I5mv2`) are available for Windows code apps and Linux apps in the regions indicated in the following tables. Windows containers don't support these SKUs.
+
 ### Azure public regions
 
 | Region               | Standard     | Large       | Memory intensive  |
