@@ -28,7 +28,7 @@ Deploying Cloud Shell in a private virtual network offers these benefits:
 ## Things to consider before deploying Azure Cloud Shell in a virtual network
 
 - Starting Cloud Shell in a virtual network is typically slower than starting a standard session.
-  The session can take 3 to 5 minutes to connect.
+  The session can take three to five minutes to connect.
 - Virtual network isolation requires you to use [Azure Relay][02], which is a paid service. In the
   Cloud Shell scenario, one hybrid connection is used for each administrator while they're using
   Cloud Shell. The connection is automatically closed when the Cloud Shell session ends.
