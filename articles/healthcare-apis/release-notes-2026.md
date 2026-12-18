@@ -36,7 +36,10 @@ Release notes describe features, enhancements, and bug fixes released in 2026 fo
 
 **Security enhancements**: Improved handling of resource references that contain relative path segments, such as `..`, helps prevent access to resources outside the caller's granted scope. Improved protections for HTML parsing help prevent unsafe content from being processed.
 
-**Improved handling of long search values**: Searches that use values that might be truncated, such as URI values of 256 or more characters, now include an informational warning in the search result bundle. Creating or updating a resource that has two values for the same URI search parameter that share the same first 256 characters now returns HTTP 400 Bad Request instead of HTTP 500 Internal Server Error, and `$import` reports these resources as individual line errors instead of failing the whole file. For more information, see [Long search values](fhir/overview-of-search.md#long-search-values).
+**Improved handling of long search values**: The FHIR service indexes and compares some search values only up to a maximum length. Values that share the same indexed prefix can't be distinguished, so searches that use them might return broader or incomplete results. This applies to URI values of 256 or more characters, and to token systems, quantity systems, quantity codes, and reference base URIs that reach the search index's length limit. For more information, see [Long search values](fhir/overview-of-search.md#long-search-values).
+  - Searches that use these values now include an informational warning in the search result bundle that names the affected search parameters. The search still runs and returns the same resources as before.
+  - When a resource that contains these values is written or reindexed, the FHIR service logs the resource type and search parameter, but not the values.
+  - Creating or updating a resource that has two values for the same URI search parameter that share the same first 256 characters now returns HTTP 400 Bad Request instead of HTTP 500 Internal Server Error. `$import` reports these resources as individual line errors instead of failing the whole file.
 
 **Improved date search performance**: Search performance has been improved for full-day equality searches on date search parameters.
 
