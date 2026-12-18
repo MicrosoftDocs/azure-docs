@@ -55,7 +55,7 @@ Within a Storage Sync Service, you can deploy:
 > [!IMPORTANT]
 > You can make changes to the namespace of any cloud endpoint or server endpoint in the sync group and sync your files to the other endpoints in the sync group. If you make a change to the cloud endpoint (Azure file share) directly, an Azure File Sync change detection job first needs to discover changes. A change detection job for a cloud endpoint starts only once every 24 hours. For more information, see [Frequently asked questions about Azure Files and Azure File Sync](../files/storage-files-faq.md?toc=/azure/storage/filesync/toc.json#afs-change-detection).
 >
-> If you use AzCopy to copy data into an Azure file share that already has a cloud endpoint, you must use AzCopy version 10.34.3 or later. Earlier versions don't set the last write time (LWT) of a new file to the epoch when they create the file. Azure File Sync detects the new file, but doesn't detect data that AzCopy copies to the file afterward.
+> If you use AzCopy to copy data into an Azure file share that already has a cloud endpoint, you must use AzCopy version 10.34.3 or later. Earlier versions don't set the last write time (LWT) of a new file correctly when they create the file. Azure File Sync detects the new file, but doesn't detect data that AzCopy copies to the file afterward.
 
 ### Count of needed storage sync services
 
