@@ -252,7 +252,8 @@ reset your user settings:
 
    [![Screenshot of the Select virtual network configuration dialog.][24]][25]
 
-1. Click **Select** to continue.
+1. Click **Select** to start your Cloud Shell session. The session can take three to five minutes to
+   connect.
 
 ## Alternate way to get the Azure Container Instance ID
 
