@@ -852,7 +852,7 @@ If you don't have extra storage for initial onboarding and you want to attach to
 
    If you use Robocopy, be sure to mount the Azure file shares by using the storage account access key. Don't use a domain identity.
 
-   Use Robocopy. AzCopy uses REST and might not preserve full file fidelity. If you use AzCopy to copy data into a share that you plan to use as a cloud endpoint, you must use AzCopy version 10.34.3 or later. For a comparison of copy tools, see [File-copy tools](../files/storage-files-migration-overview.md#file-copy-tools).
+   Use Robocopy. AzCopy uses REST and might not preserve full file fidelity. For a comparison of copy tools, see [File-copy tools](../files/storage-files-migration-overview.md#file-copy-tools).
 
 1. Create an Azure File Sync topology with the desired server endpoints pointing to the existing shares.
 
