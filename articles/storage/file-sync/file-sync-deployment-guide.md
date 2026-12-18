@@ -4,7 +4,7 @@ description: Learn how to deploy the Azure File Sync storage sync service by usi
 author: normesta
 ms.service: azure-file-storage
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/18/2026
 ms.author: normesta
 ms.devlang: azurecli
 ms.custom:
@@ -852,7 +852,7 @@ If you don't have extra storage for initial onboarding and you want to attach to
 
    If you use Robocopy, be sure to mount the Azure file shares by using the storage account access key. Don't use a domain identity.
 
-   If you use AzCopy, be sure to set the appropriate switches to preserve ACL time stamps and attributes.
+   If you use AzCopy, use version 10.34.3 or later. Set `--preserve-permissions=true` to preserve ACLs and `--preserve-info=true` to preserve SMB properties such as time stamps and attributes. In earlier versions, AzCopy doesn't close a handle after it reads the ACL of each source file or directory. During a large transfer, these handles can accumulate until the source server runs out of resources, and operations on the source fail with the error "Insufficient system resources."
 
 1. Create an Azure File Sync topology with the desired server endpoints pointing to the existing shares.
 
