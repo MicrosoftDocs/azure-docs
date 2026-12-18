@@ -192,7 +192,7 @@ These binding extensions currently support identity-based connections:
 | [Azure Service Bus](functions-bindings-service-bus.md) | 5.0.0 | 3.3.0 |
 | [Azure SignalR](functions-bindings-signalr-service.md) | 1.7.0 | 3.6.1 |
 | [Azure SQL Database](functions-identity-access-azure-sql-with-managed-identity.md) | 3.0.0 | 3.3.0 |
-| [Durable Functions](./durable/durable-functions-configure-managed-identity.md) | 2.7.0 | 3.3.0 |
+| [Durable Functions](../durable-task/durable-functions/durable-functions-configure-managed-identity.md) | 2.7.0 | 3.3.0 |
 
 <sup>*</sup>Also supports the [Azure Cosmos DB Table API][cosmosv4]. 
 
@@ -315,7 +315,7 @@ The minimum role-based access permissions depend on the specific binding type. T
 6. Permissions are granted to your managed identity directly in the database. For more information, see [Grant SQL database access to the managed identity](functions-identity-access-azure-sql-with-managed-identity.md#grant-sql-database-access-to-the-managed-identity).
 7. To ensure one execution per event, locks are taken with blobs using the `AzureWebJobsStorage` connection.
 
-When you use the [Durable Functions extension](./durable/durable-functions-overview.md), grant the minimum storage account permissions provided by these roles:
+When you use the [Durable Functions extension](../durable-task/durable-functions/durable-functions-overview.md), grant the minimum storage account permissions provided by these roles:
 
 + [Storage Blob Data Contributor]
 + [Storage Queue Data Contributor]
