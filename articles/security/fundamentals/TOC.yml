@@ -161,7 +161,7 @@
       href: certificate-pinning.md
     - name: Managed TLS changes
       href: managed-tls-changes.md
-  - name: Disk encryption
+  - name: Data encryption
     items: 
     - name: Best practices
       href: data-encryption-best-practices.md

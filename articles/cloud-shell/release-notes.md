@@ -1,7 +1,7 @@
 ---
 title: Azure Cloud Shell release notes
 description: This article lists the new features and changes released in Azure Cloud Shell.
-ms.date: 10/30/2026
+ms.date: 12/17/2026
 ms.topic: release-notes
 ---
 
@@ -24,6 +24,27 @@ criteria, see [Cloud Shell Package inclusion guide][12].
 
 You can install any tool you need in your Cloud Shell session as long as it doesn't require root
 access. For installation instructions, consult the documentation for the package you require.
+
+## December 2026
+
+Tool updates
+
+- Azure CLI upgraded to v2.94.1
+- Azure Developer CLI upgraded to v1.41.0
+- Azure Functions Core Tools CLI upgraded to v4.17.0
+- Azure PowerShell upgraded to v17.1.0
+- Bicep CLI upgraded to v0.49.2
+- CLI for Microsoft 365 upgraded to v12.1.0
+- GitHub CLI upgraded to v2.105.0
+- Helm upgraded to v4.3.3
+- Inspektor Gadget (ig) upgraded to v0.59.1
+- istioctl upgraded to v1.32.1
+- kubectl upgraded to v1.38.0
+- .NET runtime upgraded to v11.0.1
+- .NET SDK upgraded to v11.0.101
+- Node.js upgraded to v24.24.0
+- npm upgraded to v11.21.3
+- PowerShell upgraded to v7.7.1
 
 ## October 2026
 

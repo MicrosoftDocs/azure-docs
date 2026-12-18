@@ -3,7 +3,7 @@ title: Azure VMware Solution Generation 2 private cloud design considerations
 description: Learn about Azure VMware Solution Generation 2 private cloud design considerations.
 ms.topic: concept-article
 ms.service: azure-vmware
-ms.date: 10/29/2026
+ms.date: 12/14/2026
 ms.custom:
   - build-2025
 # Customer intent: As a cloud administrator, I want to understand the design considerations for Azure VMware Solution Generation 2 private clouds so that I can effectively plan and implement my private cloud deployment while ensuring compliance with current limitations and requirements.
@@ -52,8 +52,6 @@ The following 1st-party and 3rd-party integrations aren't available:
 ## Delegated Subnets and Network Security Groups for Gen 2
 When an Azure VMware Solution (AVS) Gen 2 private cloud is deployed, Azure automatically creates several delegated subnets within the private cloud’s host virtual network. These subnets are used to isolate and protect the private cloud’s management components.
 
-Customers can manage access to these subnets using Network Security Groups (NSGs) that are visible in the Azure portal or through Azure CLI/PowerShell. In addition to customer-manageable NSGs, AVS applies extra system-managed NSGs to critical management interfaces. These system-managed NSGs aren't visible or editable by customers and exist to ensure that the private cloud remains secure by default.
-
 As part of the default security posture:
 - Internet access is disabled for the private cloud unless the customer explicitly enables it.
 - Only required management traffic is allowed to reach platform services.
@@ -91,11 +89,11 @@ Example /22 CIDR network address block **10.31.0.0/22** is divided into the foll
 | :-- | :-- | :-- | :-- |
 |VMware NSX Network | /27 | NSX Manager network. | 10.31.0.0/27 |
 |vCSA Network | /27 | vCenter Server network. | 10.31.0.32/27  |
-|avs-mgmt| /27|The management appliances (vCenter Server, NSX manager and HCX cloud manager) are behind the "avs-mgmt” subnet, programmed as secondary IP ranges on this subnet. You may need to adjust the route tables associated with this subnet if your network traffic, for your management appliances, needs to route through an NVA or firewall | 10.31.0.64/27  |
+|avs-mgmt| /27|The management appliances (vCenter Server, NSX manager, and HCX cloud manager) are behind the "avs-mgmt” subnet, programmed as secondary IP ranges on this subnet. You might need to adjust the route tables associated with this subnet if your network traffic, for your management appliances, needs to route through an NVA or firewall. Azure NSGs aren't supported on this subnet. | 10.31.0.64/27 |
 |avs-vnet-sync| /27 |Used by Azure VMware Solution Gen 2 to program routes created in VMware NSX into the virtual network. | 10.31.0.96/27 |
 |avs-services | /27 |Used for Azure VMware Solution Gen 2 provider services. Also used to configure private DNS resolution for your private cloud. | 10.31.0.224/27  |
-|avs-nsx-gw, avs-nsx-gw-1| /27 |The two avs-nsx-gw subnets handle all outbound traffic from Azure VMware Solution to the Virtual Network and beyond. Therefore, Azure route tables (UDR) and Network Security Groups (NSG) should be applied to these subnets in every scenario. In initial AVS Gen-2 private clouds, these subnets also manage incoming traffic, with all NSX segment subnets configured as secondary IPs. In current AVS Gen-2 private clouds, a third subnet known as "avs-network-infra-gw” is added to handle all incoming traffic. Now, all NSX segments are assigned to this subnet rather than the avs-nsx-gw subnets.  |10.31.0.128/27, 10.31.0.160/27 |
-|avs-network-infra-gw|/26|When this subnet is present, it handles incoming traffic for all NSX workloads from VNET and is used by Azure VMware Solution management to configure NSX segment subnets as secondary IPs. Avoid associating any Azure route table with this subnet; instead, use the "avs-nsx-gw” subnet to manage outbound AVS traffic, such as to Azure Firewall or third-party Network Virtual Appliances (NVA).|10.31.2.128/26|
+|avs-nsx-gw, avs-nsx-gw-1| /27 |The two avs-nsx-gw subnets handle all outbound traffic from Azure VMware Solution to the Virtual Network and beyond. In initial AVS Gen-2 private clouds, these subnets also manage incoming traffic, with all NSX segment subnets configured as secondary IPs. In current AVS Gen-2 private clouds, a third subnet known as "avs-network-infra-gw” is added to handle all incoming traffic. Now, all NSX segments are assigned to this subnet rather than the avs-nsx-gw subnets. Azure NSGs aren't supported on this subnet. |10.31.0.128/27, 10.31.0.160/27 |
+|avs-network-infra-gw|/26|When this subnet is present, it handles incoming traffic for all NSX workloads from VNET and is used by Azure VMware Solution management to configure NSX segment subnets as secondary IPs. Avoid associating any Azure route table with this subnet; instead, use the "avs-nsx-gw” subnet to manage outbound AVS traffic, such as to Azure Firewall or third-party Network Virtual Appliances (NVA). Azure NSGs aren't supported on this subnet.|10.31.2.128/26|
 |esx-mgmt-vmk1 | /25 |vmk1 is the management interface used by customers to access the host. IPs from the vmk1 interface come from these subnets. All of the vmk1 traffic for all hosts comes from this subnet range. | 10.31.1.0/25  |
 |esx-vmotion-vmk2 | /25 | vMotion VMkernel interfaces. | 10.31.1.128/25  |
 |esx-vsan-vmk3  | /25 | vSAN VMkernel interfaces and node communication. | 10.31.2.0/25 |
@@ -121,7 +119,7 @@ Azure VMware Solution Gen-2 includes two internal architectures, with slight var
 **Initial Gen-2 private cloud's:**
 -	Azure VNET has two base gateway subnets named "avs-nsx-gw” and doesn't have the "avs-network-infra-gw” subnet as in the current architecture.
 -	All AVS NSX segment subnets are programmed under "avs-nsx-gw” subnet as additional IPv4 address for connecting Azure to NSX workloads.
--	The route table (UDR) or Azure NSG for traffic from AVS to Azure VNET and beyond (say on-premises) need to be applied to the "avs-nsx-gw” subnet.
+-	The route table (UDR) for traffic from AVS to Azure VNET and beyond (say on-premises) need to be applied to the "avs-nsx-gw” subnet.
 
 **Current Gen-2 private cloud's:**
 
@@ -137,7 +135,7 @@ Be sure to take note of this change in behavior.
 
 -	Customers observe additional effective routes for AVS subnets within the peered VNET due to change in VNET peer sync behavior.
 -	If a customer uses an Azure route table (UDR) to send traffic from on‑premises to AVS through a firewall or network virtual appliance, they should update the UDR to use specific NSX subnet routes instead of the broad supernet address range used before. This is required to prevent traffic destined for AVS from taking more specific VNET subnet routes, bypassing intended firewall, due to longest prefix match [behavior of Azure routing](../virtual-network/virtual-networks-udr-overview.md#how-azure-selects-routes-for-traffic-routing). Otherwise, this can result in asymmetric routing, potentially causing connectivity problems.
--	However, the route table (UDR) or Azure NSG for traffic from AVS to Azure VNET and beyond (say on-premises) would continue to be applied to the "avs-nsx-gw” subnets, not "avs-network-infra-gw.” Customers shouldn't use the route table (UDR) on the "avs-network-infra-gw” subnet, even if NSX segment subnets are configured there as secondary IPs.
+-	However, the route table (UDR) for traffic from AVS to Azure VNET and beyond (say on-premises) would continue to be applied to the "avs-nsx-gw” subnets, not "avs-network-infra-gw.” Customers shouldn't use the route table (UDR) on the "avs-network-infra-gw” subnet, even if NSX segment subnets are configured there as secondary IPs.
 
 ## Next steps
 

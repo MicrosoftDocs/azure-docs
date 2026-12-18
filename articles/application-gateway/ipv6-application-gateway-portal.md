@@ -5,7 +5,7 @@ description: Learn how to configure Application Gateway with a frontend public I
 services: application-gateway
 author: diberry
 ms.topic: how-to
-ms.date: 08/04/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ms.service: azure-application-gateway
 ms.custom:
@@ -50,9 +50,9 @@ The IPv6 Application Gateway is available to all public cloud regions where Appl
 * IPv6-only Application Gateway is currently not supported. Application Gateway must be dual stack (IPv6 and IPv4)
 * Application Gateway Ingress Controller (AGIC) doesn't support IPv6 configuration
 * Existing IPv4 application gateways can't be upgraded to dual stack application gateways
-* The following limitations apply to WAF custom rules when IPv6 traffic is involved:
-    - Custom rules that use IP address-based match conditions do not support IPv6 traffic.
-    - Geo-based custom rules are not supported for IPv6 traffic.
+
+> [!NOTE]
+> Web Application Firewall (WAF) on a dual-stack Application Gateway inspects IPv6 traffic the same way it inspects IPv4 traffic, and custom rules support IPv6 addresses and ranges. Geo-based custom rules for IPv6 traffic require feature registration. For more information, see [IPv6 geo-based custom rules](../web-application-firewall/ag/custom-rules-geo-based-ipv6.md).
 
 ## Prerequisites
 
