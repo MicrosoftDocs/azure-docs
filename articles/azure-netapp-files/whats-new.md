@@ -17,9 +17,14 @@ ms.author: anfdocs
 
 Azure NetApp Files is updated regularly. This article provides a summary about the latest new features and enhancements.
 
+## December 2026
+
+* [Azure NetApp Files cache origin volumes](cache-origin-volumes.md) (preview) 
+
+    By using Azure NetApp Files cache origin volumes, your organization can maintain a single authoritative dataset in Azure while serving data through cache volumes located closer to applications and compute resources, including on-premises environments. This architecture helps reduce data duplication, improve access performance for read-intensive workloads, and simplify data management for AI/ML, EDA, HPC, analytics, and other large-scale data processing workloads.
 
 ## November 2026
-
+ 
 * [Azure NetApp Files asynchronous directory deletion](asynchronous-directory-deletion-concept.md) (preview)
 
     Azure NetApp Files now supports asynchronous directory deletion to help accelerate cleanup operations for large-scale workloads such as EDA, HPC, AI/ML, and other environments that frequently create and remove directories containing large numbers of files. 
@@ -72,13 +77,13 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
 
     The object REST API introduces native S3-compatible read/write access, allowing modern applications to interact with your data directly and efficiently. Enterprises benefit from simplified integration, enhanced productivity, and improved data security, as data remains in place and protected by Azure NetApp Files' robust security measures. This feature is ideal for organizations looking to leverage AI-driven insights, streamline workflows, and maintain compliance with industry standards.
 
-* [Azure NetApp Files cache volumes](configure-cache-volumes.md) is now generally available (GA)
+* [Azure NetApp Files cache volumes](configure-cache-volumes.md) are now generally available (GA)
 
     Azure NetApp Files now support cache volumes, which are cloud-based caches of an external origin volume, containing only the most actively accessed data on the volume. This brings data and files closer to the user for faster throughput with a smaller footprint. Azure NetApp Files cache volumes simplify file distribution, reduces WAN latency, and lowers WAN/ExpressRoute bandwidth costs.
 
 * [Support for Red Hat IdM, Oracle Unified Directory (OUD), and bind distinguished name authentication](configure-directory-server.md) (preview)
  
-    Azure NetApp Files now supports Red Hat IdM and Oracle Unified Directory, enabling seamless integration with widely used enterprise directory services. This capability allows organizations to leverage their existing LDAP-based identity infrastructure for authentication and access control providing simplified identity management, enhanced security and compliance, and improved scalability. This feature is ideal for enterprises-grade LDAP service with advanced scalability and security features. This feature is available in all Azure NetApp Files supported regions. This feature in currently in preview.
+    Azure NetApp Files now supports Red Hat IdM and Oracle Unified Directory, enabling seamless integration with widely used enterprise directory services. By using this capability, organizations can leverage their existing LDAP-based identity infrastructure for authentication and access control, providing simplified identity management, enhanced security and compliance, and improved scalability. This feature is ideal for enterprise-grade LDAP service with advanced scalability and security features. This feature is available in all Azure NetApp Files supported regions. This feature is currently in preview.
 
     This enhancement also supports bind distinguished name (Bind DN) authentication for additional LDAP services. When you provide Bind DN credentials during the LDAP configuration, the password is stored in Azure Key Vault. Azure NetApp Files service retrieves the password from the Azure Key Vault when establishing LDAP connections. 
  
@@ -145,7 +150,7 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
     
 * [Cross-zone-region replication](cross-zone-region-replication-configure.md) is now generally available (GA)
 
-    [Cross-zone-region replication](replication.md#cross-zone-region-replication) builds on the existing capabilities of cross-region replication and cross-zone replication. It enables you to replicate volumes across regions and across availability zones within the same region, combining disaster recovery and business continuance capabilities for volumes. To establish two protection volumes, you can create a cross-zone replication relationship and a cross-region replication relationship _or_ two cross-region replication relationships _or_ two cross-zone replication relationships. The source volume must in an availability zone for the cross-zone replication relationship. Cross-zone-region replication is now generally available.
+    [Cross-zone-region replication](replication.md#cross-zone-region-replication) builds on the existing capabilities of cross-region replication and cross-zone replication. It enables you to replicate volumes across regions and across availability zones within the same region, combining disaster recovery and business continuance capabilities for volumes. To establish two protection volumes, you can create a cross-zone replication relationship and a cross-region replication relationship _or_ two cross-region replication relationships _or_ two cross-zone replication relationships. The source volume must be in an availability zone for the cross-zone replication relationship. Cross-zone-region replication is now generally available.
     
 ## November 2025
 
@@ -171,7 +176,7 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
 
 * [Azure NetApp Files cache volumes](configure-cache-volumes.md) (preview)
 
-    Azure NetApp Files now support cache volumes, which are cloud-based caches of an external origin volume, containing only the most actively accessed data on the volume. This brings data and files closer to the user for faster throughput with a smaller footprint. Azure NetApp Files cache volumes simplify file distribution, reduces WAN latency, and lowers WAN/ExpressRoute bandwidth costs.
+    Azure NetApp Files now support cache volumes, which are cloud-based caches of an external origin volume, containing only the most actively accessed data on the volume. This brings data and files closer to the user for faster throughput with a smaller footprint. Azure NetApp Files cache volumes simplify file distribution, reduce WAN latency, and lower WAN/ExpressRoute bandwidth costs.
 
 * [Azure NetApp Files migration assistant portal experience](migrate-volumes.md?tabs=portal) (preview)
 
@@ -205,7 +210,7 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
 
 * [Support for FreeIPA, OpenLDAP, and Red Hat Directory Server](configure-directory-server.md) (preview)
  
-    Azure NetApp Files now supports FreeIPA, OpenLDAP, and Red Hat Directory Server, enabling seamless integration with widely used enterprise directory services. This capability allows organizations to leverage their existing LDAP-based identity infrastructure for authentication and access control providing simplified identity management, enhanced security and compliance, and improved scalability. This feature is ideal for enterprises running Linux-based workloads, HPC environments, and hybrid deployments that rely on LDAP for identity services. By supporting FreeIPA, OpenLDAP, and Red Hat Directory Server natively, Azure NetApp Files ensures compatibility with common enterprise standards, accelerating deployment and improving security posture. This feature is available in all Azure NetApp Files supported regions. This feature in currently in preview.
+    Azure NetApp Files now supports FreeIPA, OpenLDAP, and Red Hat Directory Server, so you can seamlessly integrate with widely used enterprise directory services. By using this capability, organizations can leverage their existing LDAP-based identity infrastructure for authentication and access control. This capability provides simplified identity management, enhanced security and compliance, and improved scalability. This feature is ideal for enterprises running Linux-based workloads, HPC environments, and hybrid deployments that rely on LDAP for identity services. By supporting FreeIPA, OpenLDAP, and Red Hat Directory Server natively, Azure NetApp Files ensures compatibility with common enterprise standards, accelerating deployment and improving security posture. This feature is available in all Azure NetApp Files supported regions. This feature is currently in preview.
     
 ## September 2025
 
@@ -433,7 +438,7 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
 
 * [Azure NetApp Files storage with cool access](cool-access-introduction.md) is now generally available (GA) and supported with the Standard, Premium, and Ultra service levels. Cool access is also now supported for destination volumes in cross-region/cross-zone relationships. 
 
-    With the announcement of cool access's general availability, you can now enable cool access for volumes in Premium and Ultra service level capacity pools, in addition to volumes in Standard service levels capacity pools. With cool access, you can transparently store data in a more cost effective manner on Azure storage accounts based on the data's access pattern. 
+    With the announcement of cool access's general availability, you can now enable cool access for volumes in Premium and Ultra service level capacity pools, in addition to volumes in Standard service level capacity pools. By using cool access, you can transparently store data in a more cost-effective manner on Azure storage accounts based on the data's access pattern. 
 
     The cool access feature provides the ability to configure a capacity pool with cool access, which moves cold (infrequently accessed) data transparently to Azure storage account to help you reduce the total cost of storage. There's a difference in data access latency as data blocks might be tiered to Azure storage account. The cool access feature provides options for the "coolness period" to optimize the days in which infrequently accessed data moves to cool tier and network transfer cost, based on your workload and read/write patterns. The "coolness period" feature is provided at the volume level. 
 
@@ -495,7 +500,7 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
 
 * [Large volumes](large-volumes-requirements-considerations.md) are now generally available (GA) with support for [cross-zone replication](replication-requirements.md) and [cross-region replication](replication-requirements.md).
 
-    Azure NetApp Files large volumes feature support the creation of new volumes between 50 TiB to 500 TiB in size. Regular Azure NetApp Files volumes are limited to 100 TiB in size. Large volumes enable a variety of use cases and workloads that require larger volumes with a single namespace such as High-Performance Computing (HPC) in the EDA and O&G space.
+    The Azure NetApp Files large volumes feature supports the creation of new volumes between 50 TiB to 500 TiB in size. Regular Azure NetApp Files volumes are limited to 100 TiB in size. Large volumes enable a variety of use cases and workloads that require larger volumes with a single namespace such as High-Performance Computing (HPC) in the EDA and O&G space.
     
     Azure NetApp Files' large volumes feature is now also supported with cross-zone and cross-region replication. This capability is particularly beneficial for HPC, AI/ML, and large file content repositories, ensuring data resilience and business continuity across various scenarios.
     
@@ -892,7 +897,7 @@ Azure NetApp Files is updated regularly. This article provides a summary about t
 
     The public preview of v5.1 brings the following new capabilities to AzAcSnap:
     * Oracle Database support
-    * Backint Co-existence
+    * Backint coexistence
     * Azure Managed Disk
     * RunBefore and RunAfter capability
 
