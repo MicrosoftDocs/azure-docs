@@ -25,7 +25,7 @@ The [inference transform](howto-inference-connector-dataflow-graph.md) sends eac
 [!INCLUDE [prereq-azure-cli](../../includes/prereq-azure-cli.md)]
 
 - An inference connector that serves at least one model with `mrpc` settings. To learn how to deploy the connector, see [Deploy the inference connector](howto-deploy-inference-connector.md). The examples in this article use a model named `object-detection`.
-- A Rust development environment with the `wasm32-wasip2` target. To set one up, see [Build WASM modules for data flows](../../develop-edge-apps/howto-build-wasm-modules.md).
+- Rust 1.88 or later with the `wasm32-wasip2` target. To set up your development environment, see [Build WASM modules for data flows](../../develop-edge-apps/howto-build-wasm-modules.md).
 - A container registry for the module and the graph definition, the ORAS CLI, and a registry endpoint for the registry. To learn more, see [Deploy WebAssembly (WASM) modules and graph definitions](../../develop-edge-apps/howto-deploy-wasm-graph-definitions.md) and [Configure registry endpoints](../../develop-edge-apps/howto-configure-registry-endpoint.md).
 
 [!INCLUDE [set-environment-variables](../../includes/set-environment-variables.md)]
@@ -40,7 +40,7 @@ CUSTOM_LOCATION_NAME=$(az iot ops show --name $AIO_INSTANCE_NAME --resource-grou
 
 ## How a module calls the connector
 
-The `command_invoker` module of the WASM SDK, `wasm_graph_sdk`, sends a command through the MQTT broker and waits for the response. To run inference on a message, a module:
+The `command_invoker` module of the `azure_iot_operations_wasm_graph` crate sends a command through the MQTT broker and waits for the response. To run inference on a message, a module:
 
 1. Creates a `predict` request, which is a JSON document with one or more input items.
 1. Sends the request to the command topic of the model, for example `aio/inference/command/predict/model_name/object-detection/fileRead/false`.
@@ -57,17 +57,14 @@ For the topics, payloads, and errors of the commands, see [Inference connector c
     cd my-inference
     ```
 
-1. Create a `.cargo/config.toml` file that configures the SDK registry and the WASM target.
+1. Create a `.cargo/config.toml` file that sets the WASM build target.
 
     ```toml
-    [registries]
-    aio-wg = { index = "sparse+https://pkgs.dev.azure.com/azure-iot-sdks/iot-operations/_packaging/preview/Cargo/index/" }
-
     [build]
     target = "wasm32-wasip2"
     ```
 
-1. Replace the contents of `Cargo.toml` with the following content. The example uses version 1.7.0 of `wasm_graph_sdk`, which includes the `command_invoker` module:
+1. Replace the contents of `Cargo.toml` with the following content. Cargo downloads the graph crate and its dependencies from crates.io:
 
     ```toml
     [package]
@@ -76,8 +73,8 @@ For the topics, payloads, and errors of the commands, see [Inference connector c
     edition = "2021"
 
     [dependencies]
-    wit-bindgen = "0.38"
-    wasm_graph_sdk = { version = "=1.7.0", registry = "aio-wg" }
+    azure_iot_operations_wasm_graph = "=1.6.7"
+    wit-bindgen = "0.41"
     serde = { version = "1", features = ["derive"] }
     serde_json = "1"
 
@@ -91,9 +88,9 @@ For the topics, payloads, and errors of the commands, see [Inference connector c
     use std::sync::Mutex;
 
     use serde::{Deserialize, Serialize};
-    use wasm_graph_sdk::command_invoker::{self, CommandRequest, FormatIndicator, SerializedPayload};
-    use wasm_graph_sdk::logger::{self, Level};
-    use wasm_graph_sdk::macros::map_operator;
+    use azure_iot_operations_wasm_graph::command_invoker::{self, CommandRequest, FormatIndicator, SerializedPayload};
+    use azure_iot_operations_wasm_graph::logger::{self, Level};
+    use azure_iot_operations_wasm_graph::macros::map_operator;
 
     static MODEL_NAME: Mutex<String> = Mutex::new(String::new());
 

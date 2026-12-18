@@ -1098,7 +1098,7 @@ Customize the transforms as needed for your cameras and models. For example:
 
 To deploy your version of a transform:
 
-1. Build the module. The modules use `wasm_graph_sdk` 1.7.4 and Rust 1.90, which the `rust-toolchain.toml` file of each module selects. To learn how to build modules, see [Build WASM modules for data flows](../../develop-edge-apps/howto-build-wasm-modules.md).
+1. Build the module. Each module's `rust-toolchain.toml` file selects Rust 1.90. The modules use `azure_iot_operations_wasm_graph` from crates.io. Only `yolov8-detections` requires the preview crate because it reads inference results from the file store. To learn how to build modules, see [Build WASM modules for data flows](../../develop-edge-apps/howto-build-wasm-modules.md).
 1. Push the module and its graph definition to your container registry. The graph definition references the module by its repository path and tag, so if you push the module to another path or tag, update the `module` value in the graph definition. To learn how, see [Deploy WebAssembly (WASM) modules and graph definitions](../../develop-edge-apps/howto-deploy-wasm-graph-definitions.md).
 1. In [Deploy the data flows](#deploy-the-data-flows), set `REGISTRY_ENDPOINT_NAME` to the name of the [registry endpoint](../../develop-edge-apps/howto-configure-registry-endpoint.md) for your registry, change the artifact references of the graph definitions if you changed their paths or tags, and deploy the data flows again.
 
