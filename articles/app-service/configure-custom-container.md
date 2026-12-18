@@ -158,15 +158,19 @@ az resource update --resource-group <group-name> --name <app-name> --resource-ty
 > [!NOTE]
 > Starting with API version `2024-11-01`, the `outboundVnetRouting.imagePullTraffic` property replaces the legacy `vnetImagePullEnabled` property. Use `outboundVnetRouting.imagePullTraffic` in scripts and in ARM or Bicep templates that target current API versions. For more information, see [Container image pull](configure-vnet-integration-routing.md#container-image-pull).
 
+::: zone pivot="container-linux"
+
 ### Troubleshoot what to do if you don't see the updated container
 
-For Linux containers, during an overlapped recycle, the existing container continues serving while the platform starts the replacement. If the replacement starts successfully, the platform switches to it and stops the existing container. If the replacement fails to start - for example, because the image tag is invalid or the registry credentials are incorrect - the platform may still complete the recycle and stop the existing container. The app can then return 503 errors until the configuration is corrected.
+During an overlapped recycle, the existing container continues serving while the platform starts the replacement. If the replacement starts successfully, the platform switches to it and stops the existing container. If the replacement fails to start - for example, because the image tag is invalid or the registry credentials are incorrect - the platform may still complete the recycle and stop the existing container. The app can then return 503 errors until the configuration is corrected.
 
 To reduce the risk of downtime:
 
 - Before changing the container settings, verify that the image exists in the registry and that the app's credentials or managed identity can pull it.
 - If your plan supports deployment slots, deploy the new container to a staging slot first. Swap it into production only after it starts successfully.
 - If the app returns 503 errors after a change, check the [diagnostic logs](#access-diagnostic-logs-1) for the reason the image pull or container start failed.
+
+::: zone-end
 
 ### Learn how container images are stored
 
