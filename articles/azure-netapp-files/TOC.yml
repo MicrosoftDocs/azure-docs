@@ -271,16 +271,20 @@
         href: replication-requirements.md
     - name: Understand caching
       items: 
-      - name: Understand Azure NetApp Files cache volumes
-        href: cache-volumes.md
-      - name: Requirements and considerations for Azure NetApp Files cache volumes
-        href: cache-requirements.md     
-      - name: Understand resizing guidelines for Azure NetApp Files cache volumes
-        href: cache-volumes-resize-guidelines.md
-      - name: Understand Azure NetApp Files cache origin volumes
-        href: cache-origin-volumes.md
-      - name: Requirements and considerations for Azure NetApp Files cache origin volumes
-        href: cache-origin-requirements.md
+      - name: Understand cache volumes
+        items:
+        - name: Understand Azure NetApp Files cache volumes
+          href: cache-volumes.md
+        - name: Requirements and considerations for Azure NetApp Files cache volumes
+          href: cache-requirements.md     
+        - name: Understand resizing guidelines for Azure NetApp Files cache volumes
+          href: cache-volumes-resize-guidelines.md
+      - name: Understand cache origin volumes
+        items:    
+        - name: Understand Azure NetApp Files cache origin volumes
+          href: cache-origin-volumes.md
+        - name: Requirements and considerations for Azure NetApp Files cache origin volumes
+          href: cache-origin-requirements.md
     - name: Understand ransomware protection
       items:
       - name: Understand Azure NetApp Files advanced ransomware protection
@@ -543,6 +547,8 @@
         href: test-disaster-recovery.md
     - name: Manage caching 
       items: 
+      - name: Manage cache volumes
+        items:
         - name: Manage cache volumes 
           href: configure-cache-volumes.md
         - name: Change the service level of an Azure NetApp Files cache volume
@@ -551,6 +557,8 @@
           href: break-file-locks-cache-volume.md
         - name: Reset SMB password for an Azure NetApp Files cache volume
           href: reset-password-cache-volumes.md
+      - name: Manage cache origin volumes
+        items:  
         - name: Configure a cache origin volume for Azure NetApp Files
           href: configure-cache-origin-volume.md
         - name: Monitor Azure NetApp Files cache origin volumes
