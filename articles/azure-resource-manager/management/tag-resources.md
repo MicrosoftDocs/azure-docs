@@ -26,7 +26,11 @@ Resource tags support all cost-accruing services. To ensure that cost-accruing s
 > Be careful when using non-English language in your tags. It can cause decoding progress failure while loading your virtual machine's metadata from IMDS (Instance Metadata Service).
 
 > [!IMPORTANT]
-> Tag names are case-insensitive for operations. An operation updates or retrieves a tag with a tag name, regardless of the casing. However, the resource provider might keep the casing you provide for the tag name. You see that casing in cost reports.
+> Tag names are case-insensitive for resource operations. When updating or retrieving tags, differences in capitalization do not affect how tag names are matched.
+>
+> However, resource providers might not preserve the original capitalization of tag names. As a result, tag names in cost reports might differ in capitalization from those configured on the resources.
+>
+> When using tags for cost allocation, reporting, or automated processing, do not rely on consistent tag name capitalization. Ensure that downstream systems and business rules account for potential differences in capitalization.
 >
 > Tag values are case-sensitive.
 
