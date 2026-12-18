@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Table Storage
 description: Learn how to secure Azure Table Storage, with best practices specific to tables, entities, and access authorization.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-table-storage
 ms.topic: best-practice
 ms.custom: horz-security

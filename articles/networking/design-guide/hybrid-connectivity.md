@@ -1,8 +1,8 @@
 ---
 title: "Plan hybrid connectivity: VPN vs ExpressRoute"
 description: Connect your on-premises network to Azure by using VPN Gateway or ExpressRoute. Compare options for bandwidth, latency, cost, and security.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

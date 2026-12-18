@@ -2,12 +2,12 @@
 title: 'Connect a VNet to a Virtual WAN hub - PowerShell'
 titleSuffix: Azure Virtual WAN
 description: Learn how to connect a VNet to a Virtual WAN hub using PowerShell.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 06/15/2023
-ms.author: duau
+ms.author: diberry
 ---
 # Connect a virtual network to a Virtual WAN hub - PowerShell
 

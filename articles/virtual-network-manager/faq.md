@@ -2,11 +2,11 @@
 title: Frequently asked questions about Azure Virtual Network Manager
 description: Find answers to frequently asked questions about Azure Virtual Network Manager.
 services: virtual-network-manager
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: faq
 ms.date: 07/08/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - references_regions
   - build-2025

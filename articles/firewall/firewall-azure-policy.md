@@ -2,7 +2,7 @@
 title: Use Azure Policy to help secure your Azure Firewall deployments
 description: Govern Azure Firewall configurations by applying Azure Policies that enforce security best practices and organizational compliance standards.
 author: duau
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 10/09/2026

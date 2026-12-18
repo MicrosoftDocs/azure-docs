@@ -2,8 +2,8 @@
 title: Create routes and filters
 titleSuffix: Azure Digital Twins
 description: Learn how to set up event routes and event filters to Azure Digital Twins endpoints
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 04/17/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

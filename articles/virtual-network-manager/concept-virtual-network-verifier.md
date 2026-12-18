@@ -1,8 +1,8 @@
 ---
 title: What is network verifier in Azure Virtual Network Manager?
 description: Learn how network verifier helps you verify your network policies allow or disallow traffic between your Azure network resources.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-virtual-network-manager
 ms.date: 07/29/2026

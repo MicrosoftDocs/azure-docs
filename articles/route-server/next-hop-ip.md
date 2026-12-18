@@ -1,8 +1,8 @@
 ---
 title: Next hop IP support in Azure Route Server
 description: Learn how Azure Route Server's next hop IP support enables Border Gateway Protocol (BGP) peering with network virtual appliances deployed behind Azure internal load balancers for improved availability and performance.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 09/17/2025

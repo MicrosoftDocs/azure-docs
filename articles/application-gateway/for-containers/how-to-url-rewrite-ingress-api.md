@@ -2,11 +2,11 @@
 title: URL Rewrite for Azure Application Gateway for Containers - Ingress API
 description: Learn how to rewrite URLs in Ingress API for Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to implement URL rewriting in the Ingress API for Application Gateway for Containers, so that I can efficiently manage and route client requests to the appropriate backend services based on URL patterns."
 ---
 

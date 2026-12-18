@@ -1,12 +1,12 @@
 ---
 title: What is a secured virtual hub?
 description: Learn about secured virtual hubs
-author: duongau
+author: diberry
 ms.service: azure-firewall-manager
 services: firewall-manager
 ms.topic: concept-article
 ms.date: 01/28/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # What is a secured virtual hub?

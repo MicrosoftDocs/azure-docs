@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create an Azure Route Server using Azure portal'
 description: Learn how to create and configure Azure Route Server with BGP peering to network virtual appliances using the Azure portal for dynamic routing in your virtual network.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: quickstart
 ms.date: 09/17/2025

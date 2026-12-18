@@ -21,6 +21,7 @@ In Standard logic app workflows, the following built-in, service provider-based 
 - Azure Service Bus
 - SAP
 - IBM MQ
+- NMS
 
 To run these connector operations in stateful mode, you must enable this capability. This how-to guide shows how to enable stateful mode for these connectors.
 
@@ -37,7 +38,7 @@ To run these connector operations in stateful mode, you must enable this capabil
 
 ## Enable stateful mode in the Azure portal
 
-If you use network security groups in your virtual network, stateful mode requires that you open [ports 20,000 to 30,000](/azure/app-service/overview-vnet-integration#private-ports).
+If you use a network security group (NSG) on the integration subnet, allow TCP and UDP traffic on [ports 20,000 to 30,000](/azure/app-service/overview-vnet-integration#private-ports) in both directions. App Service uses this range to route private-port traffic between instances. This requirement doesn't make your app generally accessible to inbound traffic.
 
 1. In the [Azure portal](https://portal.azure.com), open the Standard logic app resource where you want to enable stateful mode for these connector operations.
 
@@ -63,11 +64,11 @@ If you use network security groups in your virtual network, stateful mode requir
 
 ## Update website configuration for logic app
 
-After you enable virtual network integration for your logic app, you must update your logic app's underlying website configuration (**<*logic-app-name*>.azurewebsites.net**) by using one the following methods:
+After you enable virtual network integration for your logic app, update your logic app's underlying website configuration (**<*logic-app-name*>.azurewebsites.net**) by using one of the following methods:
 
-- [Azure portal](#azure-portal) (bearer token not required)
-- [Azure Resource Management API](#azure-resource-management-api) (bearer token required)
-- [Azure PowerShell](#azure-powershell) (bearer token *not* required)
+- [Azure portal](#azure-portal)
+- [Azure CLI](#azure-cli)
+- [Azure PowerShell](#azure-powershell)
 
 ### Azure portal
 
@@ -81,85 +82,68 @@ To configure virtual network private ports using the Azure portal, follow these 
 
    :::image type="content" source="media/enable-stateful-affinity-built-in-connectors/general-settings.png" alt-text="Screenshot shows Azure portal, Standard logic app menu, Settings, and Configuration with general settings tab selected.":::
 
-1. Under **Platform settings**, in the **VNet Private Ports** box, enter the ports that you want to use.
+1. Under **Platform settings**, in the **VNet Private Ports** box, specify the number of private ports to assign. This value is a count, not a list or range of port numbers. For example, `2` assigns two ports dynamically at runtime.
 
    :::image type="content" source="media/enable-stateful-affinity-built-in-connectors/vnet-private-ports.png" alt-text="Screenshot shows Azure portal, Standard logic app menu, Settings, and Configuration with general settings tab selected, and highlighted property named VNet Private Ports.":::
 
-### Azure Resource Management API
+### Azure CLI
 
-To complete this task with the [Azure Resource Management API - Update By Id](/rest/api/resources/resources/update-by-id), review the following requirements, syntax, and parameter values.
+To update the website configuration with Azure CLI, use `az rest`. The command uses your signed-in Azure CLI identity to authenticate; you don't need to retrieve or copy a bearer token.
 
-#### Requirements
+1. Sign in to Azure CLI and select the subscription that contains your logic app:
 
-OAuth authorization and the bearer token are required. To get the bearer token, follow these steps
+   ```azurecli
+   az login
+   az account set --subscription "<Azure-subscription-ID>"
+   ```
 
-1. While you're signed in to the Azure portal, open your web browser's developer tools (F12).
+1. Run the following command, replacing the subscription ID, resource group, and website name with your values:
 
-1. Get the token by sending any management request, for example, by saving a workflow in your Standard logic app.
+   ```azurecli
+   az rest --method patch --url "https://management.azure.com/subscriptions/<Azure-subscription-ID>/resourceGroups/<resource-group>/providers/Microsoft.Web/sites/<website-name>/config/web?api-version=2021-02-01" --body '{"properties":{"vnetPrivatePortsCount":2}}'
+   ```
 
-#### Syntax
-
-Updates a resource by using the specified resource ID:
-
-**`PATCH https://management.azure.com/<resource-ID>?api-version=2021-04-01`**
-
-#### Parameter values
-
-| Element | Value  |
-|---------|--------|
-| HTTP request method | **PATCH** |
-| **<*resource-ID*>** | **`subscriptions/<Azure-subscription-ID>/resourcegroups/<resource-group>/providers/Microsoft.Web/sites/<website-name>/config/web`** |
-| **<*Azure-subscription-ID*>** | The ID for your Azure subscription |
-| **<*resource-group*>** | The resource group that contains your logic app resource, which is **My-Standard-RG** in this example |
-| **<*website-name*>** | The name for your logic app resource, which is **mystandardlogicapp** in this example |
-| HTTP request body | **`{"properties": {"vnetPrivatePortsCount": "2"}}`** |
-
-#### Example
-
-**`https://management.azure.com/subscriptions/<Azure-subscription-ID>/resourcegroups/My-Standard-RG/providers/Microsoft.Web/sites/mystandardlogicapp/config/web?api-version=2021-02-01`**
+   The `vnetPrivatePortsCount` value is an integer that specifies the number of ports to assign dynamically at runtime. For more information, see [Web Apps - Update Configuration](/rest/api/appservice/web-apps/update-configuration?view=rest-appservice-2021-02-01).
 
 ### Azure PowerShell
 
-To complete this task with Azure PowerShell, review the following requirements, syntax, and values. This method doesn't require that you manually get the bearer token.
+To update the website configuration with Azure PowerShell, use `Invoke-AzRestMethod`. The cmdlet uses your signed-in Azure PowerShell context to authenticate; you don't need to retrieve or copy a bearer token.
 
-#### Syntax
+1. Sign in to Azure PowerShell and set the subscription context:
 
-```powershell
-Set-AzContext -Subscription <Azure-subscription-ID>
-$webConfig = Get-AzResource -ResourceId <resource-ID>
-$webConfig.Properties.vnetPrivatePortsCount = 2
-$webConfig | Set-AzResource -ResourceId <resource-ID>
-```
+   ```powershell
+   Connect-AzAccount
+   Set-AzContext -Subscription "<Azure-subscription-ID>"
+   ```
 
-For more information, see the following documentation:
+1. Run the following command, replacing the subscription ID, resource group, and website name with your values:
 
-- [Set-AzContext](/powershell/module/az.accounts/set-azcontext)
-- [Get-AzResource](/powershell/module/az.resources/get-azresource)
-- [Set-AzResource](/powershell/module/az.resources/set-azresource)
+   ```powershell
+   $resourcePath = "/subscriptions/<Azure-subscription-ID>/resourceGroups/<resource-group>/providers/Microsoft.Web/sites/<website-name>/config/web"
+   $payload = '{"properties":{"vnetPrivatePortsCount":2}}'
+   Invoke-AzRestMethod -Path "${resourcePath}?api-version=2021-02-01" -Method PATCH -Payload $payload
+   ```
 
-#### Parameter values
-
-| Element | Value  |
-|---------|--------|
-| **<*Azure-subscription-ID*>** | The ID for your Azure subscription |
-| **<*resource-ID*>** | **`subscriptions/<Azure-subscription-ID>/resourcegroups/<resource-group>/providers/Microsoft.Web/sites/<website-name>/config/web`** |
-| **<*resource-group*>** | The resource group that contains your logic app resource, which is **My-Standard-RG** in this example |
-| **<*website-name*>** | The name for your logic app resource, which is **mystandardlogicapp** in this example |
-
-#### Example
-
-**`https://management.azure.com/subscriptions/<Azure-subscription-ID>/resourcegroups/My-Standard-RG/providers/Microsoft.Web/sites/mystandardlogicapp/config/web?api-version=2021-02-01`**
+   The `vnetPrivatePortsCount` value is an integer that specifies the number of ports to assign dynamically at runtime. For more information, see [Invoke-AzRestMethod](/powershell/module/az.accounts/invoke-azrestmethod).
 
 #### Troubleshoot errors
 
 ##### Error: Reserved instance count is invalid
 
-If you get an error that says **Reserved instance count is invalid**, use the following workaround:
+Use this workaround only if you get the **Reserved instance count is invalid** error. Before changing the configuration, inspect and record both values. The workaround copies `reservedInstanceCount` to `preWarmedInstanceCount` and clears `reservedInstanceCount`; if `preWarmedInstanceCount` already has a value, confirm that replacing it is appropriate before proceeding.
+
+```powershell
+$resourcePath = "/subscriptions/<Azure-subscription-ID>/resourceGroups/<resource-group>/providers/Microsoft.Web/sites/<website-name>/config/web"
+$webConfig = Get-AzResource -ResourceId $resourcePath
+$webConfig.Properties | Select-Object reservedInstanceCount, preWarmedInstanceCount
+```
+
+After reviewing the values and confirming the change, run:
 
 ```powershell
 $webConfig.Properties.preWarmedInstanceCount = $webConfig.Properties.reservedInstanceCount
 $webConfig.Properties.reservedInstanceCount = $null
-$webConfig | Set-AzResource -ResourceId <resource-ID>
+$webConfig | Set-AzResource -ResourceId $resourcePath
 ```
 
 Error example:
@@ -198,7 +182,9 @@ Set-AzResource :
 
 ## Prevent context loss during resource scale-in events
 
-Resource scale-in events might cause the loss of context for built-in connectors with stateful mode enabled. To prevent this potential loss before such events can happen, fix the number of instances available for your logic app resource. This way, no scale-in events can happen to cause this potential context loss.
+Resource scale-in events might cause the loss of context for built-in connectors with stateful mode enabled. To reduce this risk, you can configure the minimum number of instances available for your logic app resource. This setting can reduce scale-in, but it doesn't guarantee that scale-in events won't occur.
+
+**Always Ready Instances** sets a minimum instance count. Setting it to match the maximum scale-out limit and maximum burst can keep that capacity allocated even when demand is low, which can increase costs. Use this mitigation only when the capacity and cost are acceptable, and verify that your hosting plan supports the scale settings described here.
 
 > [!NOTE]
 >

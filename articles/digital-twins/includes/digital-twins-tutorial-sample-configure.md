@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for Azure Digital Twins tutorials - configuring the sample project
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 5/25/2020
-ms.author: baanders
+ms.author: diberry
 ---
 
 ## Configure the sample project

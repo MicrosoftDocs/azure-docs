@@ -9,8 +9,8 @@ metadata:
   description: The Azure Internet of Things (IoT) is a collection of Microsoft-managed cloud services, edge components, and SDKs that let you connect, monitor, and control your IoT devices and assets at scale.
   ms.service: azure-iot
   ms.topic: hub-page
-  author: dominicbetts
-  ms.author: dobett
+  author: diberry
+  ms.author: diberry
   ms.date: 05/19/2026
 
 highlightedContent:

@@ -2,12 +2,12 @@
 title: Authorize access to queues using Active Directory
 titleSuffix: Azure Storage
 description: Authorize access to Azure queues using Microsoft Entra ID. Assign Azure roles for access rights. Access data with a Microsoft Entra account.
-author: akashdubey-ms
+author: diberry
 
 ms.service: azure-queue-storage
 ms.topic: concept-article
 ms.date: 03/17/2023
-ms.author: akashdubey
+ms.author: diberry
 
 # Customer intent: As a cloud architect, I want to implement Microsoft Entra ID for authorizing access to Azure queues, so that I can enhance security and manage permissions effectively using role-based access control.
 ---

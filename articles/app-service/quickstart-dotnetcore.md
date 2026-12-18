@@ -59,31 +59,13 @@ Alternatively, you can deploy an ASP.NET web app as part of a [Windows or Linux 
 
 :::zone target="docs" pivot="development-environment-vs"
 
-### [.NET 10](#tab/net10)
-
-- An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- <a href="https://www.visualstudio.com/downloads" target="_blank">Visual Studio 2026</a> with the **ASP.NET and web development** workload.
-
-### [.NET Framework 4.8](#tab/netframework48)
-
-- An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- <a href="https://www.visualstudio.com/downloads" target="_blank">Visual Studio 2026</a> with the **ASP.NET and web development** workload. Ensure the optional checkbox **.NET Framework project and item templates** is selected.
-
------
-
-If you already installed Visual Studio 2026:
-
-1. Install the latest updates in Visual Studio by selecting **Help** > **Check for Updates**.
-1. Add the workload by selecting **Tools** > **Get Tools and Features**.
+[!INCLUDE [prerequisites-visual-studio](includes/quickstart-dotnetcore/prerequisites-visual-studio.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-vscode"
 
-- An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- <a href="https://www.visualstudio.com/downloads" target="_blank">Visual Studio Code</a>.
-- The <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack" target="_blank">Azure Tools</a> extension.
-- <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">The latest .NET 10.0 SDK.</a>
+[!INCLUDE [prerequisites-visual-studio-code](includes/quickstart-dotnetcore/prerequisites-visual-studio-code.md)]
 
 :::zone-end
 
@@ -91,9 +73,10 @@ If you already installed Visual Studio 2026:
 :::zone target="docs" pivot="development-environment-cli"
 <!-- markdownlint-enable MD044 -->
 
-- An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- The <a href="/cli/azure/install-azure-cli" target="_blank">Azure CLI</a>.
-- <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">The latest .NET 10.0 SDK.</a>
+[!INCLUDE [prerequisites-azure-cli](includes/quickstart-dotnetcore/prerequisites-azure-cli.md)]
+
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app to App Service on Linux, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
 
 :::zone-end
 
@@ -101,16 +84,13 @@ If you already installed Visual Studio 2026:
 :::zone target="docs" pivot="development-environment-ps"
 <!-- markdownlint-enable MD044 -->
 
-- An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- The <a href="/powershell/azure/install-az-ps" target="_blank">Azure PowerShell</a>.
-- <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">The latest .NET 10.0 SDK.</a>
+[!INCLUDE [prerequisites-azure-powershell](includes/quickstart-dotnetcore/prerequisites-azure-powershell.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-azure-portal"
 
-- An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- A GitHub account [Create an account for free](https://github.com/).
+[!INCLUDE [prerequisites-azure-portal](includes/quickstart-dotnetcore/prerequisites-azure-portal.md)]
 
 :::zone-end
 
@@ -139,41 +119,7 @@ azd down
 
 :::zone target="docs" pivot="development-environment-vs"
 
-### [.NET 10](#tab/net10)
-
-1. Open Visual Studio and then select **Create a new project**.
-1. In **Create a new project**, find and select **Blazor Web App**, then select **Next**.
-1. In **Configure your new project**, name the application *MyFirstAzureWebApp*, and then select **Next**.
-1. Select **.NET 10.0 (Long Term Support)**.
-1. Ensure **Authentication type** is set to **None**. Select **Create**.
-
-   :::image type="content" source="media/quickstart-dotnetcore/vs-additional-info-net-10.png" alt-text="Screenshot of Visual Studio - Additional info when selecting .NET 10.0." lightbox="media/quickstart-dotnetcore/vs-additional-info-net-10.png" border="true":::
-
-1. From the Visual Studio menu, select **Debug** > **Start Without Debugging** to run the web app locally. If you see dialog boxes asking you to trust a self-signed certificate, select **Yes**.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" alt-text="Screenshot of Visual Studio - ASP.NET Core 10.0 running locally." lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true":::
-
-### [.NET Framework 4.8](#tab/netframework48)
-
-1. Open Visual Studio and then select **Create a new project**.
-1. In **Create a new project**, find and select **ASP.NET Web Application (.NET Framework)**, then select **Next**.
-1. In **Configure your new project**, name the application *MyFirstAzureWebApp*, and then select **Create**.
-
-   :::image type="content" source="media/quickstart-dotnet/configure-web-app-net-framework-48.png" alt-text="Screenshot of Visual Studio - Configure ASP.NET Framework 4.8 web app." lightbox="media/quickstart-dotnet/configure-web-app-net-framework-48.png" border="true":::
-
-1. Select the **MVC** template.
-1. Ensure **Authentication** is set to **No Authentication**. Select **Create**.
-
-   :::image type="content" source="media/quickstart-dotnetcore/vs-mvc-no-auth-net-framework-48.png" alt-text="Screenshot of Visual Studio - Select the MVC template." lightbox="media/quickstart-dotnetcore/vs-mvc-no-auth-net-framework-48.png" border="true":::
-
-1. From the Visual Studio menu, select **Debug** > **Start Without Debugging** to run the web app locally.
-
-   :::image type="content" source="media/quickstart-dotnetcore/vs-local-web-app-net-framework-48.png" alt-text="Screenshot of Visual Studio - ASP.NET Framework 4.8 running locally." lightbox="media/quickstart-dotnetcore/vs-local-web-app-net-framework-48.png" border="true":::
-
------
-
-> [!TIP]
-> If you have a GitHub Copilot account, try [getting GitHub Copilot features for Visual Studio](https://visualstudio.microsoft.com/github-copilot/).
+[!INCLUDE [create-app-visual-studio](includes/quickstart-dotnetcore/create-app-visual-studio.md)]
 
 :::zone-end
 
@@ -181,48 +127,13 @@ azd down
 :::zone target="docs" pivot="development-environment-vscode,development-environment-cli,development-environment-ps"
 <!-- markdownlint-enable MD044 -->
 
-1. Open a terminal window on your machine to a working directory. Create a new .NET web app using the [dotnet new webapp](/dotnet/core/tools/dotnet-new#web-options) command, and then change directories into the newly created app.
-
-   <!-- Please keep the following commands in two lines instead of one && separated line. The latter doesn't work in PowerShell -->
-
-   ```dotnetcli
-   dotnet new blazor -n MyFirstAzureWebApp --framework net10.0
-   cd MyFirstAzureWebApp
-   ```
-
-1. From the same terminal session, run the application locally using the [dotnet run](/dotnet/core/tools/dotnet-run) command.
-
-   ```dotnetcli
-   dotnet run --urls=https://localhost:5001/
-   ```
-
-1. Open a web browser, and navigate to the app at `https://localhost:5001`.
-
-   You see the template ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" alt-text="Screenshot of Visual Studio Code - ASP.NET Core 10.0 in local browser." lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true":::
+[!INCLUDE [create-app-command-line](includes/quickstart-dotnetcore/create-app-command-line.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-azure-portal"
 
-In this step, you fork a demo project to deploy.
-
-### [.NET 10](#tab/net10)
-
-1. Go to the [.NET 10.0 sample app](https://github.com/Azure-Samples/dotnetcore-docs-hello-world).
-1. Select the **Fork** button in the upper right on the GitHub page.
-1. Select the **Owner** and leave the default **Repository name**.
-1. Select **Create fork**.
-
-### [.NET Framework 4.8](#tab/netframework48)
-
-1. Go to the [.NET Framework 4.8 sample app](https://github.com/Azure-Samples/app-service-web-dotnet-get-started).
-1. Select the **Fork** button in the upper right on the GitHub page.
-1. Select the **Owner** and leave the default **Repository name**.
-1. Select **Create fork**.
-
------
+[!INCLUDE [create-app-azure-portal](includes/quickstart-dotnetcore/create-app-azure-portal.md)]
 
 :::zone-end
 
@@ -230,112 +141,17 @@ In this step, you fork a demo project to deploy.
 
 Follow these steps to create your App Service resources and publish your project:
 
+All deployment paths in this quickstart use the paid **P0v3 (Premium v3)** App Service plan.
+
 :::zone target="docs" pivot="development-environment-vs"
 
-1. In **Solution Explorer**, right-click the **MyFirstAzureWebApp** project and select **Publish**.
-1. In **Publish**, select **Azure** and then **Next**.
-
-   :::image type="content" source="media/quickstart-dotnetcore/vs-publish-target-azure.png" alt-text="Screenshot of Visual Studio - Publish the web app and target Azure." lightbox="media/quickstart-dotnetcore/vs-publish-target-azure.png" border="true":::
-
-1. Choose the **Specific target**, either **Azure App Service (Linux)** or **Azure App Service (Windows)**. Select **Next**.
-
-   > [!IMPORTANT]
-   > When targeting ASP.NET Framework 4.8, use **Azure App Service (Windows)**.
-
-1. Your options depend on whether you're signed in to Azure already and whether you have a Visual Studio account linked to an Azure account. Select either **Add an account** or **Sign in** to sign in to your Azure subscription. If you're already signed in, select the account you want.
-
-   :::image type="content" source="media/quickstart-dotnetcore/sign-in-azure.png" border="true" alt-text="Screenshot of Visual Studio - Select sign in to Azure dialog." lightbox="media/quickstart-dotnetcore/sign-in-azure.png" :::
-
-1. Select **Create new**.
-
-   :::image type="content" source="media/quickstart-dotnetcore/publish-new-app-service.png" border="true" alt-text="Screenshot of Visual Studio - New App Service app dialog." lightbox="media/quickstart-dotnetcore/publish-new-app-service.png" :::
-
-1. For **Subscription**, accept the subscription that is listed or select a new one from the drop-down list.
-1. For **Resource group**, select **New**. In **New resource group name**, enter *myResourceGroup* and select **OK**.
-1. For **Hosting Plan**, select **New**.
-1. In the **Hosting Plan: Create new** dialog, enter the values specified in the following table:
-
-   | Setting          | Suggested value          | Description                                                           |
-   |------------------|--------------------------|-----------------------------------------------------------------------|
-   | **Hosting Plan** | *MyFirstAzureWebAppPlan* | Name of the App Service plan.                                         |
-   | **Location**     | *West Europe*            | The datacenter where the web app is hosted.                           |
-   | **Size**         | Choose the lowest tier.                   | [Pricing tiers][app-service-pricing-tier] define hosting features. |
-
-1. In **Name**, enter a unique app name. Include only characters `a-z`, `A-Z`, `0-9`, and `-`. You can accept the automatically generated unique name. 
-1. Select **Create** to create the Azure resources.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-name.png" border="true" alt-text="Screenshot of Visual Studio - Create app resources dialog." lightbox="media/quickstart-dotnetcore/web-app-name.png" :::
-
-   When the process completes, the Azure resources are created for you. You're ready to publish your ASP.NET Core project.
-
-1. In the **Publish** dialog, ensure your new App Service app is selected, then select **Finish**, then select **Close**. Visual Studio creates a publish profile for you for the selected App Service app.
-
-1. In the **Publish** page, select **Publish**. If you see a warning message, select **Continue**.
-
-   Visual Studio builds, packages, and publishes the app to Azure, and then launches the app in the default browser.
-
-   ### [.NET 10](#tab/net10)
-
-   You see the ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true" alt-text="Screenshot of Visual Studio - ASP.NET Core 10.0 web app in Azure." :::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   You see the ASP.NET Framework 4.8 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/vs-azure-web-app-net-48.png" lightbox="media/quickstart-dotnetcore/vs-azure-web-app-net-48.png" border="true" alt-text="Screenshot of Visual Studio - ASP.NET Framework 4.8 web app in Azure.":::
-
-   -----
+[!INCLUDE [publish-visual-studio](includes/quickstart-dotnetcore/publish-visual-studio.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-vscode"
 
-<!-- :::image type="content" source="media/quickstart-dotnet/vscode-sign-in-to-Azure.png" alt-text="Screenshot of Visual Studio Code - Sign in to Azure." border="true"::: -->
-
-1. Open Visual Studio Code from your project's root directory.
-
-   ```terminal
-   code .
-   ```
-
-1. If prompted, select **Yes, I trust the authors.**
-
-   > [!TIP]
-   > If you have a GitHub Copilot account, try [getting GitHub Copilot features for Visual Studio Code](https://code.visualstudio.com/docs/copilot/overview).
-
-1. In Visual Studio Code, select **View** > **Command Palette** to open the [Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
-1. Search for and select *Azure App Service: Create New Web App (Advanced)*.
-1. Respond to the prompts as follows:
-
-   1. If prompted, sign in to your Azure account.
-   1. Select your **Subscription**.
-   1. Select a location near you.
-   1. Select **Secure unique default hostname**.
-   1. Select **Create new resource group** and provide a name like `myResourceGroup`.
-   1. Enter a name for the new web app.
-   1. When prompted to **Select a runtime stack**, select **.NET 10 (LTS)**.
-   1. Select an operating system (Windows or Linux).
-   1. Select **Create new App Service plan**, provide a name, and select the **Free (F1)** [pricing tier][app-service-pricing-tier].
-   1. For the Application Insights resource, select **Skip for now** for the Application Insights resource.
-
-    Wait for Visual Studio to finish creating the Azure resources.
-
-1. In Visual Studio Code, select **View** > **Command Palette** again.
-1. Search for and select *Azure App Service: Deploy to Web App*.
-   1. Select *MyFirstAzureWebApp* as the folder to deploy.
-   1. Select **Add Config** when prompted.
-   1. Select your **Subscription**.
-   1. Select your web app.
-   1. When prompted, select **Deploy**.
-
-1. In the dialog **Always deploy the workspace "MyFirstAzureWebApp" to \<app-name>"**, select **Yes** so that Visual Studio Code deploys to the same App Service app every time you're in that workspace.
-1. When publishing completes, select **Browse Website** in the notification.
-
-   You see the Blazor web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true" alt-text="Screenshot of Visual Studio Code - ASP.NET Core 10.0 web app in Azure.":::
+[!INCLUDE [publish-visual-studio-code](includes/quickstart-dotnetcore/publish-visual-studio-code.md)]
 
 :::zone-end
 
@@ -343,41 +159,7 @@ Follow these steps to create your App Service resources and publish your project
 :::zone target="docs" pivot="development-environment-cli"
 <!-- markdownlint-enable MD044 -->
 
-1. Sign into your Azure account by using the [az login](/cli/azure/reference-index#az-login) command and following the prompt:
-
-   ```azurecli
-   az login
-   ```
-
-   - If the `az` command isn't recognized, ensure that you have the Azure CLI installed as described in [Prerequisites](#prerequisites).
-
-1. Create a resource group, an App Service plan, and a web app. Replace `<app-name>` with a name that's unique across all of Azure (valid characters are `a-z`, `0-9`, and `-`). For Linux, run:
-
-   ```azurecli
-   az group create --name myResourceGroup --location eastus
-   az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux
-   az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "DOTNETCORE:10.0"
-   ```
-
-   For Windows, use the same commands but omit `--is-linux` from `az appservice plan create` and use `--runtime "DOTNET:10"` with `az webapp create`. The `--sku P0v3` argument selects the paid Premium v3 [pricing tier][app-service-pricing-tier]. Replace `eastus` with an available region, which you can list by using [`az account list-locations`](/cli/azure/account#az-account-list-locations).
-
-1. From the *MyFirstAzureWebApp* directory, publish the application and create a ZIP archive of the contents of the *publish* directory (not the directory itself):
-
-   ```dotnetcli
-   dotnet publish --configuration Release --output publish
-   ```
-
-   On Linux or macOS, run `cd publish && zip -r ../app.zip . && cd ..`. On Windows, run `Compress-Archive -Path publish\* -DestinationPath app.zip` in PowerShell.
-
-1. Deploy the archive by using [az webapp deploy](/cli/azure/webapp#az-webapp-deploy):
-
-   ```azurecli
-   az webapp deploy --resource-group myResourceGroup --name <app-name> --src-path app.zip --type zip
-   ```
-
-   Open `https://<app-name>.azurewebsites.net` in a browser. You see the ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true" alt-text="Screenshot of the CLI - ASP.NET Core 10.0 web app in Azure.":::
+[!INCLUDE [publish-azure-cli](includes/quickstart-dotnetcore/publish-azure-cli.md)]
 
 :::zone-end
 
@@ -385,136 +167,13 @@ Follow these steps to create your App Service resources and publish your project
 :::zone target="docs" pivot="development-environment-ps"
 <!-- markdownlint-enable MD044 -->
 
-> [!NOTE]
-> We recommend Azure PowerShell for creating apps on the Windows hosting platform. To create apps on Linux, use a different tool, such as [Azure CLI](quickstart-dotnetcore.md?pivots=development-environment-cli).
-
-1. Sign into your Azure account by using the [Connect-AzAccount](/powershell/module/az.accounts/connect-azaccount) command and following the prompt:
-
-   ```azurepowershell
-   Connect-AzAccount
-   ```
-1. Create a new app by using the [New-AzWebApp](/powershell/module/az.websites/new-azwebapp) command:
-
-   ```azurepowershell
-   New-AzWebApp -ResourceGroupName myResourceGroup -Name <app-name> -Location westeurope
-   ```
-
-   - Replace `<app-name>` with a name that's unique across all of Azure. Valid characters are `a-z`, `0-9`, and `-`. A combination of your company name and an app identifier is a good pattern.
-   - You can optionally include the parameter `-Location <location-name>` where `<location-name>` is an available Azure region. To get a list of allowable regions for your Azure account, run the [Get-AzLocation](/powershell/module/az.resources/get-azlocation) command.
-
-   The command might take a few minutes to complete. The command creates a resource group, an App Service plan, and the App Service resource.
-
-1. From the application root folder, run the [dotnet publish](/dotnet/core/tools/dotnet-publish) command to prepare your local *MyFirstAzureWebApp* application for deployment:
-
-   ```dotnetcli
-   dotnet publish --configuration Release
-   ```
-
-1. Change to the release directory and create a zip file from the contents:
-
-   ```powershell
-   cd bin\Release\net10.0\publish
-   Compress-Archive -Path * -DestinationPath deploy.zip
-   ```
-
-1. Publish the zip file to the Azure app using the [Publish-AzWebApp](/powershell/module/az.websites/publish-azwebapp) command:
-
-   ```azurepowershell
-   Publish-AzWebApp -ResourceGroupName myResourceGroup -Name <app-name> -ArchivePath (Get-Item .\deploy.zip).FullName -Force
-   ```
-
-   > [!NOTE]
-   > `-ArchivePath` needs the full path of the zip file.
-
-1. Open a web browser and navigate to the URL. You see the Blazor web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true" alt-text="Screenshot of the CLI - ASP.NET Core 10.0 web app in Azure.":::
+[!INCLUDE [publish-azure-powershell](includes/quickstart-dotnetcore/publish-azure-powershell.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-azure-portal"
 
-1. In the [Azure portal](https://portal.azure.com), type **app services** in the search. Under **Services**, select **App Services**.
-
-   :::image type="content" source="./media/quickstart-dotnetcore/portal-search.png" alt-text="Screenshot of portal search in the Azure portal." lightbox="./media/quickstart-dotnetcore/portal-search.png":::
-
-1. In the **App Services** page, select **Create** > **Web App**.
-
-1. In the **Basics** tab:
-
-   ### [.NET 10](#tab/net10)
-
-   - Under **Resource group**, select **Create new**. Enter *myResourceGroup* for the name.
-   - Under **Name**, enter a name for your web app.
-   - Under **Publish**, select *Code*.
-   - Under **Runtime stack** select *.NET 8 (LTS)*.
-   - Under **Operating System**, select **Windows**. If you select **Linux**, you can't configure GitHub deployment in the next step, but you can still do it after you create the app in the **Deployment Center** page.
-   - Select a **Region** you want to serve your app from.
-   - Under **App Service Plan**, select **Create new** and type *myAppServicePlan* for the name.
-   - Under **Pricing plan**, select **Free F1**.
-
-   :::image type="content" source="./media/quickstart-dotnetcore/app-service-details-net-10.png" lightbox="./media/quickstart-dotnetcore/app-service-details-net-10.png" alt-text="Screenshot of the Create Web App Basics tab in the Azure portal, showing the unique default hostname format for a new .NET 10 web app.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   - Under **Resource group**, select **Create new**. Enter *myResourceGroup* for the name.
-   - Under **Name**, enter a name for your web app.
-   - Under **Publish**, select *Code*.
-   - Under **Runtime stack** select *ASP.NET V4.8*.
-   - Select an **Operating System**, and a **Region** you want to serve your app from.
-   - Under **App Service Plan**, select **Create new** and type *myAppServicePlan* for the name.
-   - Under **Pricing plan**, select **Free F1**.
-
-   :::image type="content" source="./media/quickstart-dotnetcore/app-service-details-net-48.png" lightbox="./media/quickstart-dotnetcore/app-service-details-net-48.png" alt-text="Screenshot of the Create Web App Basics tab in the Azure portal, showing the unique default hostname format for a new .NET Framework 4.8 web app.":::
-   -----
-
-   > [!NOTE]
-   > New App Service resources created in the Azure portal use a secure unique default hostname in the format `<AppName>-<Hash>.<Region>.azurewebsites.net`. This hostname is generated automatically to help prevent subdomain takeover. To learn more, see [Prevent subdomain takeovers in Azure App Service](reference-dangling-subdomain-prevention.md).
-
-1. Select the **Deployment** tab at the top of the page
-
-1. Under **GitHub Actions settings**, set **Continuous deployment** to *Enable*.
-
-1. Under **GitHub Actions details**, authenticate with your GitHub account, and select the following options:
-
-   ### [.NET 10](#tab/net10)
-
-   - For **Organization**, select the organization where you forked the demo project.
-   - For **Repository**, select the *dotnetcore-docs-hello-world* project.
-   - For **Branch**, select *main*.
-
-   :::image type="content" source="media/quickstart-dotnetcore/app-service-deploy-10.png" lightbox="media/quickstart-dotnetcore/app-service-deploy-10.png" border="true" alt-text="Screenshot of the deployment options for an app using the .NET 10 runtime.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   - For **Organization**, select the organization where you forked the demo project.
-   - For **Repository**, select the *app-service-web-dotnet-get-started* project.
-   - For **Branch**, select *main*.
-
-   :::image type="content" source="media/quickstart-dotnet/app-service-deploy-48.png" lightbox="media/quickstart-dotnet/app-service-deploy-48.png" border="true" alt-text="Screenshot of the deployment options for an app using the .NET Framework 4.8 runtime.":::
-   -----
-
-   > [!NOTE]
-   > By default, the resource creation [disables basic authentication](configure-basic-auth-disable.md). It creates the GitHub Actions deployment by using a [user-assigned identity](deploy-continuous-deployment.md#what-does-the-user-assigned-identity-option-do-for-github-actions). If you get a permissions error during resource creation, your Azure account might not have [enough permissions](deploy-continuous-deployment.md#why-do-i-see-the-error-you-do-not-have-sufficient-permissions-on-this-app-to-assign-role-based-access-to-a-managed-identity-and-configure-federated-credentials). You can [configure GitHub Actions deployment later](deploy-continuous-deployment.md) with an identity generated for you by an Azure administrator, or you can enable basic authentication instead.
-
-1. Select **Review + create** at the bottom of the page.
-
-1. After validation runs, select **Create** at the bottom of the page.
-
-1. After deployment is complete, select **Go to resource**.
-
-   :::image type="content" source="./media/quickstart-dotnet/next-steps.png" alt-text="Screenshot of the next step of going to the resource.":::
-
-1. To browse to the created app, select the **default domain** in the **Overview** page. If you see the message *Your web app is running and waiting for your content*, GitHub deployment is still running. Wait a couple of minutes and refresh the page.
-
-   ### [.NET 10](#tab/net10)
-
-   :::image type="content" source="media/quickstart-dotnetcore/web-app-net-10.png" lightbox="media/quickstart-dotnetcore/web-app-net-10.png" border="true" alt-text="Screenshot of the deployed .NET 10.0 sample app.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   :::image type="content" source="media/quickstart-dotnet/browse-dotnet-48.png" lightbox="media/quickstart-dotnet/browse-dotnet-48.png" border="true" alt-text="Screenshot of the deployed .NET Framework 4.8 sample app.":::
-   -----
+[!INCLUDE [publish-azure-portal](includes/quickstart-dotnetcore/publish-azure-portal.md)]
 
 :::zone-end
 
@@ -524,99 +183,19 @@ Make a change to the default page and redeploy to see the changes.
 
 :::zone target="docs" pivot="development-environment-vs"
 
-1. In **Solution Explorer**, find the default page in your project and replace the content as follows:
-
-   ### [.NET 10](#tab/net10)
-
-   In *Components/Pages/Home.razor*, replace everything with the following code: 
-
-   ```html
-   @page "/"
-   
-   <PageTitle>Home</PageTitle>
-
-   <h1>.NET 💜 Azure</h1>
-   
-   Example .NET app to Azure App Service.
-   ```
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   In *Views/Home/Index.cshtml*, replace the first `<div>` element with the following code: 
-
-   ```html
-   <div class="jumbotron">
-       <h1>.NET 💜 Azure</h1>
-       <p class="lead">Example .NET app to Azure App Service.</p>
-   </div>
-   ```
-   -----
-
-    > [!TIP]
-    > With GitHub Copilot enabled in Visual Studio, try the following steps:
-    >
-    > 1. Type <kbd>Alt</kbd>+<kbd>/</kbd>.
-    > 1. Ask Copilot, "Change to a Bootstrap card that says .NET 💜 Azure."
-
-    Save your changes.
-
-1. To redeploy to Azure, right-click the **MyFirstAzureWebApp** project in **Solution Explorer** and select **Publish**.
-1. In the **Publish** summary page, select **Publish**.
-
-   When publishing completes, Visual Studio launches a browser to the URL of the web app.
-
-   ### [.NET 10](#tab/net10)
-
-   You see the updated ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/updated-azure-web-app-net.png" lightbox="media/quickstart-dotnetcore/updated-azure-web-app-net.png" border="true" alt-text="Screenshot of Visual Studio - Updated ASP.NET Core 10.0 web app in Azure.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   You see the updated ASP.NET Framework 4.8 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/vs-updated-azure-web-app-net-48.png" lightbox="media/quickstart-dotnetcore/vs-updated-azure-web-app-net-48.png" border="true" alt-text="Screenshot of Visual Studio - Updated ASP.NET Framework 4.8 web app in Azure.":::
-   -----
+[!INCLUDE [update-visual-studio](includes/quickstart-dotnetcore/update-visual-studio.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-vscode"
 
-1. In your workspace, find *Components/Pages/Home.razor* and replace everything with the following code: 
-
-   ```html
-   @page "/"
-   
-   <PageTitle>Home</PageTitle>
-
-   <h1>.NET 💜 Azure</h1>
-   
-   Example .NET app to Azure App Service.
-   ```
-
-   > [!TIP]
-   > Try this approach with GitHub Copilot:
-   >
-   > 1. Select the content and select :::image type="icon" source="media/quickstart-dotnetcore/github-copilot-in-editor.png" border="false":::.
-   > 1. Select **Modify**.
-   > 1. Enter "*Change to a Bootstrap card that says .NET 💜 Azure.*"
-
-   Save your changes.
-
-1. In Visual Studio Code, select **View** > **Command Palette** again.
-1. Search for and select *Azure App Service: Deploy to Web App*.
-1. Select the subscription and the web app you used earlier.
-1. When prompted, select **Deploy**.
-1. When publishing completes, select **Browse Website** in the notification.
-
-   You see the updated ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/updated-azure-web-app-net.png" lightbox="media/quickstart-dotnetcore/updated-azure-web-app-net.png" border="true" alt-text="Screenshot of Visual Studio Code - Updated ASP.NET Core 10.0 web app in Azure.":::
+[!INCLUDE [update-visual-studio-code](includes/quickstart-dotnetcore/update-visual-studio-code.md)]
 
 :::zone-end
 
 <!-- markdownlint-disable MD044 -->
 :::zone target="docs" pivot="development-environment-cli,development-environment-ps"
+
 > [!TIP]
 > To see how Visual Studio Code with GitHub Copilot helps improve your web development experience, see the Visual Studio Code steps.
 <!-- markdownlint-enable MD044 -->
@@ -627,37 +206,7 @@ Make a change to the default page and redeploy to see the changes.
 :::zone target="docs" pivot="development-environment-cli"
 <!-- markdownlint-enable MD044 -->
 
-1. In the local directory, find *Components/Pages/Home.razor* and replace everything with the following code: 
-
-   ```html
-   @page "/"
-   
-   <PageTitle>Home</PageTitle>
-
-   <h1>.NET 💜 Azure</h1>
-   
-   Example .NET app to Azure App Service.
-   ```
-
-1. Save your changes, then publish and redeploy the updated app:
-
-   ```azurecli
-   dotnet publish --configuration Release --output publish
-   ```
-
-   Re-create *app.zip* from the contents of *publish* as described in [Publish your web app](#publish-your-web-app), then run:
-
-   ```azurecli
-   az webapp deploy --resource-group myResourceGroup --name <app-name> --src-path app.zip --type zip
-   ```
-
-   Replace `<app-name>` with the name you used when you created the web app.
-
-1. After deployment completes, switch back to the browser window that opened in the **Browse to the app** step, and refresh.
-
-   You see the updated ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/updated-azure-web-app-net.png" lightbox="media/quickstart-dotnetcore/updated-azure-web-app-net.png" border="true" alt-text="Screenshot of the CLI - Updated ASP.NET Core 10.0 web app in Azure.":::
+[!INCLUDE [update-azure-cli](includes/quickstart-dotnetcore/update-azure-cli.md)]
 
 :::zone-end
 
@@ -665,129 +214,13 @@ Make a change to the default page and redeploy to see the changes.
 :::zone target="docs" pivot="development-environment-ps"
 <!-- markdownlint-enable MD044 -->
 
-1. In the local directory, open *Components/Pages/Home.razor* and replace everything with the following code: 
-
-   ```html
-   @page "/"
-   
-   <PageTitle>Home</PageTitle>
-
-   <h1>.NET 💜 Azure</h1>
-   
-   Example .NET app to Azure App Service.
-   ```
-
-1. From the application root folder, prepare your local *MyFirstAzureWebApp* application for deployment using the [dotnet publish](/dotnet/core/tools/dotnet-publish) command:
-
-   ```dotnetcli
-   dotnet publish --configuration Release
-   ```
-
-1. Change to the release directory and create a zip file from the contents:
-
-   ```powershell
-   cd bin\Release\net10.0\publish
-   Compress-Archive -Path * -DestinationPath deploy.zip -Force
-   ```
-
-1. Publish the zip file to the Azure app using the [Publish-AzWebApp](/powershell/module/az.websites/publish-azwebapp) command:
-
-   ```azurepowershell
-   Publish-AzWebApp -ResourceGroupName myResourceGroup -Name <app-name> -ArchivePath (Get-Item .\deploy.zip).FullName -Force
-   ```
-
-   > [!NOTE]
-   > `-ArchivePath` needs the full path of the zip file.
-
-1. After deployment completes, switch back to the browser window that opened in the **Browse to the app** step, and refresh.
-
-   You see the updated Blazor web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/updated-azure-web-app-net.png" lightbox="media/quickstart-dotnetcore/updated-azure-web-app-net.png" border="true" alt-text="Screenshot of the CLI - Updated ASP.NET Core 10.0 web app in Azure.":::
+[!INCLUDE [update-azure-powershell](includes/quickstart-dotnetcore/update-azure-powershell.md)]
 
 :::zone-end
 
 :::zone target="docs" pivot="development-environment-azure-portal"
 
-1. Browse to your GitHub fork of the sample code.
-
-1. On your repo page, create a codespace by selecting **Code** > **Create codespace on main**.
-
-   ### [.NET 10](#tab/net10)
-
-   :::image type="content" source="media/quickstart-dotnetcore/github-forked-dotnetcore-docs-hello-world-repo-create-codespace.png" alt-text="Screenshot showing how to create a codespace in the forked dotnetcore-docs-hello-world GitHub repo.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   :::image type="content" source="media/quickstart-dotnetcore/github-forked-app-service-web-dotnet-get-started-repo-create-codespace.png" alt-text="Screenshot showing how to create a codespace in the forked app-service-web-dotnet-get-started GitHub repo.":::
-   -----
-
-1. In **Solution Explorer**, find the default page in your project and replace the content as follows:
-
-   ### [.NET 10](#tab/net10)
-
-   In *Components/Pages/Home.razor*, replace everything with the following code. The changes are saved automatically. 
-
-   ```html
-   @page "/"
-   
-   <PageTitle>Home</PageTitle>
-
-   <h1>.NET 💜 Azure</h1>
-   
-   Example .NET app to Azure App Service.
-   ```
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   In *Views/Home/Index.cshtml*, replace the first `<div>` element with the following code. The changes are saved automatically.
-
-   ```html
-   <div class="jumbotron">
-       <h1>.NET 💜 Azure</h1>
-       <p class="lead">Example .NET app to Azure App Service.</p>
-   </div>
-   ```
-   -----
-
-    > [!TIP]
-    > Try this approach with GitHub Copilot:
-    >
-    > 1. Select all the content and select :::image type="icon" source="media/quickstart-dotnetcore/github-copilot-in-editor.png" border="false":::.
-    > 1. Ask Copilot, "Change to a Bootstrap card that says .NET 💜 Azure."
-
-1. From the **Source Control** menu, enter a commit message such as `Modify homepage`. Then, select **Commit** and confirm staging the changes by selecting **Yes**.
-
-   ### [.NET 10](#tab/net10)
-
-   :::image type="content" source="media/quickstart-dotnetcore/visual-studio-code-in-browser-commit-push-dotnetcore.png" alt-text="Screenshot of Visual Studio Code in the browser, Source Control panel with a commit message of 'We love Azure' and the Commit and Push button highlighted.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   :::image type="content" source="media/quickstart-dotnetcore/visual-studio-code-in-browser-commit-push-dotnet-framework.png" alt-text="Screenshot of Visual Studio Code in the browser, Source Control panel with a commit message of 'We love Azure' and the Commit and Push button highlighted.":::
-   -----
-
-    > [!TIP]
-    > Let GitHub Copilot create a commit message for you by selecting :::image type="icon" source="media/quickstart-dotnetcore/github-copilot-in-editor.png" border="false"::: in the message box.
-
-1. Select **Sync changes 1**, then confirm by selecting **OK**.
-
-1. It takes a few minutes for the deployment to run. To view the progress, navigate to `https://github.com/<your-github-alias>/dotnetcore-docs-hello-world/actions`.
-
-1. Return to the browser window that opened during the **Browse to the app** step, and refresh the page.
-
-   ### [.NET 10](#tab/net10)
-
-   You see the updated ASP.NET Core 10.0 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnetcore/updated-azure-web-app-net.png" lightbox="media/quickstart-dotnetcore/updated-azure-web-app-net.png" border="true" alt-text="Screenshot of the CLI - Updated ASP.NET Core 10.0 web app in Azure.":::
-
-   ### [.NET Framework 4.8](#tab/netframework48)
-
-   You see the updated ASP.NET Framework 4.8 web app displayed in the page.
-
-   :::image type="content" source="media/quickstart-dotnet/updated-azure-webapp-net-48.png" lightbox="media/quickstart-dotnet/updated-azure-webapp-net-48.png" border="true" alt-text="Screenshot of the CLI - Updated ASP.NET Framework 4.8 web app in Azure.":::
-   -----
+[!INCLUDE [update-azure-portal](includes/quickstart-dotnetcore/update-azure-portal.md)]
 
 :::zone-end
 
@@ -869,4 +302,3 @@ Advance to the next article to learn how to create a .NET Framework app and conn
 
 -----
 
-[app-service-pricing-tier]: https://azure.microsoft.com/pricing/details/app-service/?ref=microsoft.com&utm_source=microsoft.com&utm_medium=docs&utm_campaign=visualstudio

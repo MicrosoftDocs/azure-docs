@@ -1,7 +1,7 @@
 ### YamlMime:Landing
 
 title: Microsoft Discovery documentation
-summary: Microsoft Discovery is an extensible platform that brings together agentic orchestration, advanced reasoning, a graph-based knowledge foundation, and high-performance computing for scientific research and R&D workflows. These articles cover the Microsoft Discovery enterprise platform unless otherwise noted, visit GitHub for app-specific guidance.
+summary: Microsoft Discovery is an extensible platform for scientific research and R&D workflows. Explore Microsoft Discovery services for enterprise deployment or the Microsoft Discovery app for local research. Articles outside the app documentation section cover services unless otherwise noted.
 
 metadata:
   title: Microsoft Discovery documentation
@@ -9,7 +9,7 @@ metadata:
   ms.service: azure
   ms.topic: landing-page
   ms.author: mukeshdua
-  ms.date: 10/24/2026
+  ms.date: 11/13/2026
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | tutorial | video | whats-new
 
@@ -24,7 +24,7 @@ landingContent:
             url: overview-key-scenarios.md
           - text: Microsoft Discovery and the Microsoft Discovery app
             url: concept-discovery-and-discovery-app.md
-          - text: Microsoft Discovery app GitHub
+          - text: Community tools, agents, and support
             url: https://github.com/microsoft/discovery
           - text: Service architecture overview
             url: overview-service-architecture.md
@@ -38,6 +38,8 @@ landingContent:
             url: quickstart-infrastructure.md
           - text: Run your first agent and shared session
             url: quickstart-agents-studio.md
+          - text: Install the app and start your first session
+            url: app/quickstart.md
       - linkListType: tutorial
         links:
           - text: Tutorials & how-to videos

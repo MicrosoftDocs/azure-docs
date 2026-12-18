@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall web categories
 description: Learn about the web categories available in Azure Firewall Premium for filtering user access to websites by category.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: reference
 ms.date: 03/28/2026

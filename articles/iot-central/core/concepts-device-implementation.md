@@ -1,8 +1,8 @@
 ---
 title: Device implementation
 description: This article introduces the key concepts and best practices for implementing a device that connects to your IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: best-practice
 ms.service: azure-iot-central

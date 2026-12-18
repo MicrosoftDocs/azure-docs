@@ -1,8 +1,8 @@
 ---
 title: Use Azure IoT Central audit logs
 description: Learn how to use audit logs in IoT Central to track changes made by users or programmatically in an IoT Central application
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

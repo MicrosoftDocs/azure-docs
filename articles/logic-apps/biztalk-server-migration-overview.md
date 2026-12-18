@@ -68,7 +68,7 @@ Cost-effectiveness depends on workload volume, required isolation, existing infr
 Use the following practices when you build the target cost model:
 
 - Group related workflows with compatible security, lifecycle, and scaling requirements in the same Standard logic app so they can share reserved compute and supporting resources. Keep workloads separate when they need independent scaling, isolation, deployment, or ownership.
-- Prefer built-in connector operations when they meet your requirements. The Standard model includes unlimited built-in operation executions, while managed connector operations are billed per call.
+- Prefer built-in connector operations when they meet your requirements. Standard built-in operations don't incur per-call connector charges, while managed connector operations are billed per call. Hosting, storage, and other applicable charges still apply.
 - Keep workflow-scoped .NET code in local functions when appropriate. Local functions use the Logic Apps Standard application boundary and don't require a separate Function App, endpoint, authentication flow, deployment pipeline, or monitoring boundary. The code still consumes capacity in the Standard plan.
 - Right-size Workflow Service Plan capacity and review utilization as migration waves move into production. The plan is billed for reserved capacity even when workflows are idle.
 - Use App Service Environment v3 when isolation, dedicated networking, compliance, or consolidation requirements justify an Isolated v2 App Service Plan. Don't assume that ASE v3 is the lowest-cost option for smaller workloads.
@@ -79,11 +79,11 @@ For pricing details, see [Azure Logic Apps pricing and billing models](logic-app
 
 ## Choose a hosting option
 
-Azure Logic Apps has separate Consumption and Standard resource types. For BizTalk migration, use Azure Logic Apps Standard capabilities and choose an Azure-hosted or hybrid hosting option based on your requirements.
+The Migration Agent targets Azure Logic Apps Standard, not Consumption. During Planning, you can choose Workflow Service Plan, App Service Environment v3, or Hybrid hosting. The agent's built-in automated deployment path supports Workflow Service Plan. For ASE v3 or Hybrid, validate the generated project against the selected host's requirements and follow that host's deployment procedures.
 
 > [!IMPORTANT]
 >
-> If you currently use Azure Logic Apps Consumption and plan to migrate BizTalk Server workloads, you must migrate to Azure Logic Apps Standard. BizTalk migration capabilities aren't supported for Consumption workflows.
+> The Migration Agent generates Standard project artifacts; it doesn't target Consumption workflows. We do not recommend running BizTalk workloads in Consumption workflows.
 
 | Hosting option | Best fit | Cost and ownership | Key considerations |
 | --- | --- | --- | --- |
@@ -124,6 +124,7 @@ For detailed feature availability, see [Azure Logic Apps connectors](/connectors
 ### Architecture and reliability
 
 - Start with Azure Logic Apps Standard as the target application. Use native workflow capabilities, built-in connectors, and local functions where appropriate, and add other Azure Integration Services only when a specific architectural requirement justifies them.
+- Prefer a built-in connector when it supports the required operations, authentication method, and hosting option. Built-in operations run with the Standard runtime and don't incur per-call connector charges. In hybrid deployments, they can reduce dependency on Azure-hosted connector services during connectivity interruptions, but the target system must still be reachable. Use a managed connector when the required connector or capability is available only in that version, and plan for its Azure connectivity and authentication requirements. For a feature-by-feature comparison, see [Built-in connectors in Azure Logic Apps](../connectors/built-in.md#choose-between-built-in-and-managed-connectors).
 - For publish-subscribe patterns, use a message broker such as Azure Service Bus, RabbitMQ, or Apache Kafka rather than reproducing the BizTalk MessageBox inside a workflow.
 - Design for retries and at-least-once processing. Use idempotency, deduplication, and safe writes to prevent duplicate effects when operations are retried or runs are resubmitted.
 - Review message and connector limits. For large payloads, use connector chunking where supported or implement the [claim-check pattern](/azure/architecture/patterns/claim-check).

@@ -2,8 +2,8 @@
 title: What is IP address management (IPAM) in Azure Virtual Network Manager?
 description: Learn about IP address management (IPAM) in Azure Virtual Network Manager to efficiently manage IP addresses in your virtual networks.
 #customer intent: As a network administrator, I want to learn about IP address management in Azure Virtual Network Manager so that I can efficiently manage IP addresses in my virtual networks.  
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to
 ms.date: 07/29/2026

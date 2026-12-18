@@ -1,14 +1,13 @@
 ---
 title: SAP HANA Azure virtual machine ANF configuration | Microsoft Docs
 description: Azure NetApp Files Storage recommendations for SAP HANA.
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 keywords: 'SAP, Azure, ANF, HANA, Azure NetApp Files, snapshot'
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 01/13/2026
-ms.author: juergent
 ms.custom: H1Hack27Feb2017, linux-related-content
 # Customer intent: "As an SAP administrator, I want to configure Azure NetApp Files for optimal SAP HANA performance, so that I can ensure low latency and meet the required throughput for data and log volumes."
 ---

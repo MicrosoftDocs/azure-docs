@@ -1,8 +1,8 @@
 ---
 title: Map and transform data in data flow graphs
 description: Learn how to define map rules that rename, restructure, compute, and copy fields in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

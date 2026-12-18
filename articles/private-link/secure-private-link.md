@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Private Link deployment
 description: Learn how to secure Azure Private Link, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.topic: best-practice
 ms.custom: horz-security

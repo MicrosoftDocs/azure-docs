@@ -1,8 +1,8 @@
 ---
 title: Monitor OPC UA server availability with heartbeat monitoring
 description: Learn how the connector for OPC UA uses server heartbeat monitoring to detect whether an OPC UA server is alive and report inbound endpoint health.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: concept-article

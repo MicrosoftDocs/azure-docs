@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Designing for disaster recovery'
 description: This page provides architectural recommendations for disaster recovery while using Azure ExpressRoute.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 06/23/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network architect, I want to implement disaster recovery plans using geo-redundant ExpressRoute circuits, so that I can ensure continuous connectivity and business operations during regional outages or failures."
 ---

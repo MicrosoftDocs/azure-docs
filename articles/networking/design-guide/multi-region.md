@@ -2,8 +2,8 @@
 #customer intent: As a network architect, I want to understand multiregion network design patterns so that I can build highly available Azure deployments that survive regional outages.
 title: Multi-region network design
 description: Design Azure networks that span multiple regions for high availability and disaster recovery. Compare hub-per-region and Virtual WAN multi-hub approaches.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

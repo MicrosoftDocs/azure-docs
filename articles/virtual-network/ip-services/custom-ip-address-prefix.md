@@ -3,8 +3,8 @@ title: Custom IP address prefix (BYOIP)
 titleSuffix: Azure Virtual Network
 description: Learn about what an Azure custom IP address prefix is and how it enables customers to utilize their own ranges in Azure.
 services: virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: concept-article

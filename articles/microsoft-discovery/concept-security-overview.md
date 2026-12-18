@@ -5,7 +5,7 @@ author: yousefi-msft
 ms.author: yousefi
 ms.service: azure
 ms.topic: concept-article
-ms.date: 11/18/2026
+ms.date: 12/14/2026
 ms.custom: security, compliance
 #CustomerIntent: As a security reviewer or deployer, I want to understand the security and compliance posture of Microsoft Discovery so that I can complete a security assessment and deploy the platform safely.
 ---
@@ -25,7 +25,7 @@ Microsoft Discovery deploys resources into your own Azure subscription and Micro
 
 This deployment model has direct security implications:
 
-- Customer data and the resources that store it stay within your subscription and tenant boundary.
+- The resources that store customer data stay within your subscription and tenant boundary. Model inference is a separate consideration: Microsoft hosts the models, and the model deployment type determines where Foundry processes prompts and responses. See [Data residency](#data-residency).
 - You own identity, network, and access-control configuration for the surrounding environment.
 - You pay for and govern the underlying Azure resources, and you can apply your own Azure Policy, logging, and monitoring.
 
@@ -74,7 +74,7 @@ The Shared Assessments Standardized Information Gathering (SIG) questionnaire or
 | Physical and Environmental Security | Provided by Azure datacenters and independently audited as part of the Azure platform. | [Service Trust Portal](https://servicetrust.microsoft.com/) |
 | Human Resources Security | Microsoft personnel screening, training, and access governance operated and documented centrally. | [Service Trust Portal](https://servicetrust.microsoft.com/) |
 | Supply Chain Risk Management / Nth-Party Management | Built on named Azure services; subprocessor list and supply-chain assurance published centrally. | [Trust Center](https://www.microsoft.com/trust-center/privacy) |
-| Privacy Management | Resources deploy in your subscription; control-plane regions and cross-region data-plane deployment support residency. | [Data residency](#data-residency), [Trust Center privacy](https://www.microsoft.com/trust-center/privacy) |
+| Privacy Management | Resources deploy in your subscription, and control-plane regions and cross-region data-plane deployment support residency of stored data. The model deployment type determines where prompts and responses are processed. | [Data residency](#data-residency), [Model deployment types and data residency](concept-model-deployment-data-residency.md), [Trust Center privacy](https://www.microsoft.com/trust-center/privacy) |
 
 > [!NOTE]
 > The SIG questionnaire also includes an Environmental, Social, and Governance (ESG) domain. Microsoft addresses ESG at the corporate level; see the [Microsoft Trust Center](https://www.microsoft.com/trust-center) and Microsoft sustainability and corporate responsibility resources rather than the Microsoft Discovery product documentation.
@@ -147,7 +147,11 @@ Microsoft Discovery supports the following home regions for its control-plane re
 
 Region support doesn't guarantee model or compute capacity.
 
-You can deploy managed resource group (data-plane) resources in other regions through cross-region deployment, which can help you meet data-residency or capacity requirements. You select the Azure regions for these data-plane resources in your subscription. For the current, authoritative statement of Microsoft data-residency and data-handling commitments, see the [Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy) and your applicable Microsoft product terms.
+You can deploy managed resource group (data-plane) resources in other regions through cross-region deployment, which can help you meet data-residency or capacity requirements. You select the Azure regions for these data-plane resources in your subscription.
+
+The region that you choose doesn't determine where Foundry processes prompts and responses. Discovery creates model deployments with the [Global Standard](/azure/foundry/foundry-models/concepts/deployment-types#global-standard) deployment type by default. With Global Standard, Foundry can process prompts and responses in any Azure geography where the model is deployed. [Data Zone Standard](/azure/foundry/foundry-models/concepts/deployment-types#data-zone-standard) keeps processing within a Microsoft-defined data zone, such as the EU data zone. You set the deployment type when you create the resource, and you can't change it afterward. For details, see [Model deployment types and data residency](concept-model-deployment-data-residency.md).
+
+For the current, authoritative statement of Microsoft data-residency and data-handling commitments, see the [Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy) and your applicable Microsoft product terms.
 
 ## Compliance and certifications
 
@@ -169,5 +173,6 @@ To evaluate compliance for your scenario:
 - [Role assignments](concept-role-assignments.md)
 - [Observability](concept-observability.md)
 - [Responsible AI in Microsoft Discovery](concept-responsible-ai.md)
+- [Model deployment types and data residency](concept-model-deployment-data-residency.md)
 - [Business continuity and disaster recovery](concept-discovery-business-continuity-disaster-recovery.md)
 - [SIG-based security and compliance FAQ](faq-security-compliance-sig.yml)

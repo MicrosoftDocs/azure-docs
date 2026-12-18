@@ -37,8 +37,8 @@ This article shows you how to view the telemetry emitted by your feature flags i
     > ![Screenshot of the Azure portal, navigate to telemetry tab from app insights blade of App Configuration resource.](./media/howto-telemetry/app-insights-view-details-link.png)
 
 > [!NOTE]
-> You can also access this tab by going to the **Feature manager** and selecting **View events** in the telemetry column for the feature flag.
-> ![Screenshot of the Azure portal, view events from feature manager.](./media/howto-telemetry/feature-manager-view-events.png)   
+> You can also access this tab by going to **Feature flags** and selecting **View events** in the telemetry column for the feature flag.
+> ![Screenshot of the Azure portal, view events from the Feature flags page.](./media/howto-telemetry/feature-manager-view-events.png)   
 
 
 ### Verify variant assignments
@@ -64,7 +64,7 @@ Users might receive a variant for different reasons. Ensure that your variant as
 > [!div class="mx-imgBorder"]
 > ![Screenshot of the Azure portal, view total events by assignment reason in telemetry tab.](./media/howto-telemetry/unique-user-count-by-assignment-reason.png)
 
-1. Disable the feature flag by going to the feature manager and toggling the feature flag **Enable** switch. 
+1. Disable the feature flag by going to **Feature flags** and turning off the **Enabled** toggle. 
 1. In the  telemetry column, click **View events** to go to telemetry tab in read-only mode. 
 1. View **Unique user count by Variant**. You should see that all assignments for **Long** and **Simple** go to zero. Only the **None** variant, which is the default in this case, is assigned to users.
     > [!div class="mx-imgBorder"]

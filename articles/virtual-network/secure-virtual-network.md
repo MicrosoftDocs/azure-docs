@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Virtual Network deployment
 description: Learn how to secure Azure Virtual Network deployments by using network isolation, access control, monitoring, and threat protection.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network
 ms.topic: best-practice
 ms.custom: horz-security

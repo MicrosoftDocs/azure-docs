@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Router configuration samples'
 description: Use these interface and routing configuration samples for Cisco IOS-XE, Juniper MX series, and Arista routers as examples to work with Azure ExpressRoute.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 06/08/2026
-ms.author: duau
+ms.author: diberry
 ai-usage: ai-assisted
 
 customer-intent: As a network engineer, I want to find router configuration samples for connecting my Cisco, Arista, or Juniper router to Azure ExpressRoute so that I can set up peering, BGP, and routing correctly.

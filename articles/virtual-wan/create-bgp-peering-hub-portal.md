@@ -2,11 +2,11 @@
 title: 'Configure BGP peering to an NVA: Azure portal'
 titleSuffix: Azure Virtual WAN
 description: Learn how to create a BGP peering with Virtual WAN hub router.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 10/30/2023
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 ---

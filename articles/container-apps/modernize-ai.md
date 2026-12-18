@@ -52,6 +52,13 @@ The app modernization tooling is built on GitHub Copilot agent mode and features
 
 1. **Deployment:** Containerize and deploy applications to Azure Container Apps with Infrastructure as Code assets.
 
+## Quickstarts for Java
+
+Follow these quickstarts to containerize a Java project and then deploy it to Azure:
+
+1. [Containerize your Java project with GitHub Copilot modernization](/azure/developer/java/migration/migrate-github-copilot-app-modernization-for-java-quickstart-containerization).
+1. [Deploy your Java project to Azure with GitHub Copilot modernization](/azure/developer/java/migration/migrate-github-copilot-app-modernization-for-java-quickstart-deploy-to-azure).
+
 ## Related content
 
 See the following articles for step-by-step guidance on modernizing your applications to Azure Container Apps.

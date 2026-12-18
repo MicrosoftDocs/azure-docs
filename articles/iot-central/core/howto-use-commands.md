@@ -1,8 +1,8 @@
 ---
 title: How to use device commands in an Azure IoT Central solution
 description: How to use device commands in Azure IoT Central solution. Learn how to define and call device commands from IoT Central, and respond in a device.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.service: azure-iot-central

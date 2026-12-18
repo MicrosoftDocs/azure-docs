@@ -1,9 +1,9 @@
 ---
  title: Include file
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 10/18/2023
- ms.author: duau
+ ms.author: diberry
 ---
 ### Is BGP supported on all Azure VPN Gateway SKUs?
 

@@ -14,6 +14,7 @@ The following tables list the limits that apply to the Azure Device Registry res
 | Resource type | Limit type | Limit |
 |---------------|------------|-------|
 | Azure Device Registry namespaces | Count per Azure subscription | 100 |
+| Azure Device Registry namespaces | Count per Kubernetes cluster | 1 |
 | IoT Hub instances | Count per namespace | 10 |
 
 ### Assets and devices

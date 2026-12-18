@@ -15,7 +15,9 @@ A template spec is a resource type for storing an Azure Resource Manager templat
 To deploy the template spec, use standard Azure tools like PowerShell, Azure CLI, the Azure portal, REST, and other supported SDKs and clients. You use the same commands as you would for the template or the Bicep file.
 
 > [!NOTE]
-> To use template specs in Bicep with [Azure PowerShell](/powershell/azure/install-azure-powershell), you must install version 6.3.0 or later. To use it with [Azure CLI](/cli/azure/install-azure-cli), use version 2.27.0 or later.
+> To publish a Bicep file as a template spec, use [Azure PowerShell](/powershell/azure/install-azure-powershell) version 6.3.0 or later or [Azure CLI](/cli/azure/install-azure-cli) version 2.27.0 or later. Azure CLI compiles the file with its own copy of the Bicep CLI. Azure PowerShell uses the Bicep CLI on your `PATH`, so you must [install the Bicep CLI manually](install.md#install-manually).
+
+Publishing and deploying are separate operations. Publishing creates or updates a template spec version that stores the compiled JSON template. It doesn't deploy the resources in the template. Deploying runs a deployment from a published version and requires read access to the template spec plus permission to deploy its resources.
 
 When designing your deployment, always consider the lifecycle of the resources and group the resources that share similar lifecycle into a single template spec. For instance, your deployments include multiple instances of Azure Cosmos DB with each instance containing its own databases and containers. Given the databases and the containers don't change much, you want to create one template spec to include a Cosmo DB instance and its underlying databases and containers. You can then use conditional statements in your Bicep along with copy loops to create multiple instances of these resources.
 
@@ -190,7 +192,7 @@ id=$(az ts show --name storageSpec --resource-group templateSpecRG --version "1.
 
 az deployment group create \
   --resource-group demoRG \
-  --template-spec $id
+  --template-spec "$id"
 ```
 
 ---
@@ -249,7 +251,13 @@ az deployment group create \
 
     # [Azure PowerShell](#tab/azure-powershell)
 
-   You can't use PowerShell to deploy a template spec with a [`.bicepparam` file](./parameter-files.md) at this time.
+    ```azurepowershell
+    New-AzResourceGroupDeployment `
+      -ResourceGroupName demoRG `
+      -TemplateParameterFile "./mainTemplate.bicepparam"
+    ```
+
+    You don't need to specify the `-TemplateSpecId` parameter because of the `using` statement in the `.bicepparam` file. This feature requires Azure PowerShell 10.4.0 or later.
 
     # [Azure CLI](#tab/azure-cli)
 

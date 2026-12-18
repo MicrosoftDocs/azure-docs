@@ -2,12 +2,12 @@
 title: 'Azure ExpressRoute Template: Create an ExpressRoute circuit'
 description: Learn how to create an Azure ExpressRoute circuit by deploying an Azure Resource Manager template by using Azure PowerShell.
 services: expressroute
-author: duongau
+author: diberry
 
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 07/10/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: devx-track-azurepowershell, devx-track-arm-template
 ---
 

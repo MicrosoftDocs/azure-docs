@@ -2,11 +2,11 @@
 title: 'QuickStart: Create and configure Azure DDoS IP Protection - ARM template'
 description: Learn how to create and enable Azure DDoS IP Protection using an Azure Resource Manager template (ARM template).
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: quickstart
 ms.custom: mode-arm, devx-track-arm-template
-ms.author: duau
+ms.author: diberry
 ms.date: 03/05/2026
 # Customer intent: As a network administrator, I want to deploy a DDoS IP Protection using an ARM template, so that I can safeguard my public IP addresses against distributed denial-of-service attacks.
 ---

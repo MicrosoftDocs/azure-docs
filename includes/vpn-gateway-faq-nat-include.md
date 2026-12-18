@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 06/10/2026
- ms.author: duau
+ ms.author: diberry
 ---
 ### Is NAT supported on all Azure VPN Gateway SKUs?
 

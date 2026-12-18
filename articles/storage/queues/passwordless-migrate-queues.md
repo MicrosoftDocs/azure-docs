@@ -2,7 +2,7 @@
 title: Migrate applications to use passwordless authentication with Azure Queue Storage
 titleSuffix: Azure Storage
 description: Learn to migrate existing applications away from Shared Key authorization with the account key to instead use Microsoft Entra ID and Azure RBAC for enhanced security with Azure Storage Queues.
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.date: 07/28/2025
 ms.service: azure-queue-storage

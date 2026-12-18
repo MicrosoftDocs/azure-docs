@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Create a secured hub-and-spoke network with Azure Virtual Network Manager'
 description: In this tutorial, you learn how to create a hub-and-spoke network topology for your virtual networks using Azure Virtual Network Manager. Then you secure your network by blocking outbound traffic on ports 80 and 443.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: tutorial
 ms.date: 07/29/2026

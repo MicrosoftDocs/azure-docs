@@ -2,11 +2,11 @@
 title: Overview of mutual authentication on Azure Application Gateway
 description: Learn about mutual authentication (mTLS) on Application Gateway, including strict mode and passthrough mode options.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.date: 04/27/2026
 ms.topic: concept-article
-ms.author: mbender
+ms.author: diberry
 
 # Customer intent: "As an IT security engineer, I want to implement mutual authentication on Application Gateway so that I can enhance security by ensuring that both the client and the gateway validate each other's identities during connections."
 ---

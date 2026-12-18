@@ -1,8 +1,8 @@
 ---
 title: How to switch Azure DDoS Protection tiers using Azure portal
 description: In this guide, we walk through the steps to switch Azure DDoS Protection tiers using Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 ms.topic: how-to 
 ms.date: 03/05/2026

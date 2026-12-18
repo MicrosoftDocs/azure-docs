@@ -1,8 +1,8 @@
 ---
 title: Akri connectors
 description: Learn about Akri connectors and the options to create custom connectors.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: concept-article

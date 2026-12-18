@@ -23,7 +23,7 @@ ms.custom:
 
 In this quickstart, you learn how to create and deploy your first Node.js ([Express](https://www.expressjs.com)) web app to [Azure App Service](overview.md). App Service supports various versions of Node.js on both Linux and Windows.
 
-The Azure CLI steps in this quickstart use the paid Premium v3 tier. The Visual Studio Code and Azure portal steps show how to use the Free tier.
+This quickstart uses the paid **P0v3 (Premium v3)** App Service plan in all deployment paths.
 
 This video shows you how to deploy a Node.js web app in Azure.
 > [!VIDEO c66346dd-9fde-4cef-b135-47d3051d5db5]
@@ -46,7 +46,7 @@ The steps in the video are also described in the following sections.
 
 - Have an Azure account with an active subscription. If you don't have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Install [Node.js LTS](https://nodejs.org). Run the command `node --version` to verify that Node.js is installed.
-- Install [Azure CLI](/cli/azure/install-azure-cli), which you can use to run commands in a shell to create and configure Azure resources.
+- The [Azure CLI](/cli/azure/install-azure-cli) installed locally. If it's already installed, run `az upgrade` to update to the latest version.
 
 ::: zone-end
 
@@ -132,7 +132,7 @@ Before you continue, ensure that you have all the prerequisites installed and co
 1. Right-click **App Services** and select **Create new Web App**. A Linux container is used by default. 
 1. Type a globally unique name for your web app and select **Enter**. The name must be unique across all of Azure and use only alphanumeric characters (`A-Z`, `a-z`, and `0-9`) and hyphens (`-`).
 1. In **Select a runtime stack**, select the Node.js version you want. **Node 24 LTS** is recommended.
-1. In **Select a pricing tier**, select **Free (F1)** and wait for the resources to be created in Azure.
+1. In **Select a pricing tier**, select **Premium v3 (P0v3)** and wait for Azure to create the resources. To use the Free tier instead, select **Free (F1)**.
 1. In the popup **Always deploy the workspace "myExpressApp" to \<app-name>"**, select **Yes**. Doing so ensures that, as long as you're in the same workspace, Visual Studio Code deploys to the same App Service app each time.
 
     While Visual Studio Code creates the Azure resources and deploys the code, it shows [progress notifications](https://code.visualstudio.com/api/references/extension-guidelines#notifications).
@@ -148,7 +148,7 @@ Before you continue, ensure that you have all the prerequisites installed and co
 1. Type a globally unique name for your web app and then select **Enter**. The name must be unique across all of Azure and use only alphanumeric characters (`A-Z`, `a-z`, and `0-9`) and hyphens (`-`).
 1. Select the Node.js version you want. **Node 24 LTS** is recommended.
 1. Select **Windows** for the operating system.
-1. Select **Create new App Service plan**, enter a name for the plan (such as *AppServiceQS-plan*), and then select **F1 Free** for the pricing tier.
+1. Select **Create new App Service plan**, enter a name for the plan (such as *AppServiceQS-plan*), and then select **Premium v3 (P0v3)** for the pricing tier. To use the Free tier instead, select **Free (F1)**.
 1. For **Select an Application Insights resource for your app**, select **Skip for now**. Wait for the resources to be created in Azure.
 1. In the popup **Always deploy the workspace "myExpressApp" to \<app-name>"**, select **Yes**. Doing so ensures that, as long as you're in the same workspace, Visual Studio Code deploys to the same App Service app each time.
 
@@ -184,6 +184,9 @@ In the terminal, ensure you're in the *myExpressApp* directory. Replace `<app-na
 
 # [Deploy to Linux](#tab/linux)
 
+> [!NOTE]
+> If you use an AI coding agent that supports plugins, such as GitHub Copilot CLI or Claude Code, to deploy your app, use the [App Service deployment skill](/azure/developer/azure-skills/skills/app-service-deploy). To install it, run `/plugin marketplace add microsoft/azure-skills`, then `/plugin install azure@azure-skills` in your agent. These commands install the Azure plugin, which includes the skill. For prerequisites, see the [plugin setup instructions](https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-skills/README.md#setup).
+
 ```azurecli
 az group create --name myResourceGroup --location eastus
 az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux
@@ -195,8 +198,9 @@ az webapp config appsettings set --name <app-name> --resource-group myResourceGr
 
 ```azurecli
 az group create --name myResourceGroup --location eastus
-az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3
-az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "NODE:24LTS"
+az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku P0v3 --is-linux false
+az webapp create --name <app-name> --resource-group myResourceGroup --plan myAppServicePlan --runtime "NODE:26"
+az webapp config set --name <app-name> --resource-group myResourceGroup --use-32bit-worker-process false
 az webapp config appsettings set --name <app-name> --resource-group myResourceGroup --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
 
@@ -204,8 +208,9 @@ az webapp config appsettings set --name <app-name> --resource-group myResourceGr
 
 - If the `az` command isn't recognized, ensure you have the Azure CLI installed as described in [Set up your initial environment](#set-up-your-initial-environment).
 - Replace `<app-name>` with a name that's unique across all of Azure (valid characters are `a-z`, `0-9`, and `-`).
-- The `--sku P0v3` argument selects the paid Premium v3 pricing tier. Replace `eastus` with your preferred region; list available regions with [`az account list-locations`](/cli/azure/account#az-account-list-locations).
-- `--is-linux` selects a Linux plan. Omit it for a Windows plan, as shown in the Windows tab.
+- The `--sku P0v3` argument selects the paid Premium v3 pricing tier. To use the Free tier instead, replace `--sku P0v3` with `--sku F1`. Replace `eastus` with your preferred region. To list regions that support your plan's SKU, run [`az appservice list-locations`](/cli/azure/appservice#az-appservice-list-locations) with `--sku P0v3` (or `--sku F1`). For Linux plans, also add `--linux-workers-enabled`.
+- `--is-linux` selects a Linux plan. Use `--is-linux false` for a Windows plan, as shown in the Windows tab.
+- On Windows, `--use-32bit-worker-process false` runs the app in a 64-bit worker process. Node.js 24 and later are available only as 64-bit builds on Windows.
 
 Create a ZIP archive of the files in *myExpressApp*, not the enclosing directory. On Linux or macOS, run `zip -r ../app.zip . -x '*/node_modules/*' '*/.git/*' '*/.env*'` from *myExpressApp*. On Windows, run `Compress-Archive -Path (Get-ChildItem -Force -Name | Where-Object { $_ -notin @('node_modules', '.git') -and $_ -notlike '.env*' }) -DestinationPath ..\app.zip` in PowerShell from *myExpressApp*. Then deploy the archive:
 
@@ -233,7 +238,7 @@ Browse to `https://<app-name>.azurewebsites.net` to see the app.
 
     :::image type="content" source="./media/quickstart-nodejs/instance-details.png" alt-text="Screenshot of the Instance Details section.":::
 
-1. Under **Pricing plans**, select **Create new** to create an App Service plan. Type **myAppServicePlan** for the name. To change to the Free tier, select **Free F1** in the **Pricing plan** list. 
+1. Under **Pricing plans**, select **Create new** to create an App Service plan. Type **myAppServicePlan** for the name. Select **Premium v3 P0v3** in the **Pricing plan** list. To use the Free tier instead, select **Free F1**.
 
     :::image type="content" source="./media/quickstart-nodejs/app-service-plan-details.png" alt-text="Screenshot of the App Service Plan section.":::
 

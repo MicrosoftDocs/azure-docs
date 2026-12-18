@@ -3,8 +3,8 @@ title: Built-in policy definitions for Azure networking services
 description: Lists Azure Policy built-in policy definitions for Azure networking services. These built-in policy definitions provide common approaches to managing your Azure resources.
 ms.date: 02/06/2024
 ms.topic: reference
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network
 ms.custom: subject-policy-reference
 # Customer intent: "As a network administrator, I want to access the list of built-in policy definitions for Azure networking services, so that I can efficiently manage and enforce compliance across my Azure resources."

@@ -1,10 +1,10 @@
 ---
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.custom: devx-track-azurepowershell
 ms.topic: include
 ms.date: 08/04/2026
-ms.author: mbender
+ms.author: diberry
 ---
 ## Prerequisite: Install the Azure PowerShell module
 

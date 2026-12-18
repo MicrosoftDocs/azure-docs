@@ -1,11 +1,11 @@
 ---
 title: Azure Load Balancer portal settings
 description: Get started learning about Azure Load Balancer portal settings.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 07/15/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - template-how-to
   - engagement-fy23

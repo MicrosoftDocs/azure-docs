@@ -1,8 +1,8 @@
 ---
 title: Migrate Networking from Amazon Web Services (AWS) to Azure
 description: Learn about concepts, how-tos, and best practices for migrating networking services from Amazon Web Services (AWS) to Azure.
-author: reginahack
-ms.author: rhackenberg
+author: diberry
+ms.author: diberry
 ms.reviewer: rhackenberg
 ms.topic: concept-article
 ms.date: 12/01/2026

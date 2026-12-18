@@ -2,7 +2,7 @@
 title: Persist output data to Azure Storage with .NET File Conventions library
 description: Learn how to persist Azure Batch task and job output to Azure Storage by using the Batch File Conventions library for .NET.
 ms.topic: how-to
-ms.date: 06/16/2026
+ms.date: 12/08/2026
 ms.devlang: csharp
 ms.custom: H1Hack27Feb2017, devx-track-csharp, devx-track-dotnet
 # Customer intent: "As a .NET developer, I want to use the Batch File Conventions library to persist task and job output data to Azure Storage, so that I can manage and retrieve output files efficiently without needing to know their exact names or locations."
@@ -54,7 +54,7 @@ You can persist job and task output data with the File Conventions library. Firs
 
 For more information about working with containers and blobs in Azure Storage, see [Get started with Azure Blob storage using .NET](../storage/blobs/storage-quickstart-blobs-dotnet.md).
 
-All job and task outputs persisted with the File Conventions library are stored in the same container. If a large number of tasks try to persist files at the same time, Azure Storage throttling limits might be enforced. For more information, see [Performance and scalability checklist for Blob storage](../storage/blobs/storage-performance-checklist.md).
+All job and task outputs persisted by using the File Conventions library are stored in the same container. If a large number of tasks try to persist files at the same time, Azure Storage throttling limits might be enforced. For more information, see [Performance and scalability checklist for Blob storage](../storage/blobs/storage-designing-for-best-practices-blob.md).
 
 ### Create storage container
 

@@ -1,8 +1,8 @@
 ---
 title: Configure the media connector for Azure IoT Operations
 description: Configure assets and devices in Azure IoT Operations to capture snapshots and video clips from media sources such as IP cameras.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: how-to

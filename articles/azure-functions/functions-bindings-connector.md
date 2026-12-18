@@ -153,7 +153,7 @@ If your function only needs to perform actions on external services and doesn't 
 npm install "@azure/connectors@latest"
 ```
 
-For popular connectors, the SDK provides strongly typed clients for invoking connector actions from your functions; see the [Azure Connectors SDK for Node.js API reference](https://azure.github.io/Connectors-NodeJS-SDK/).
+For popular connectors, the SDK provides strongly typed clients for invoking connector actions from your functions; see the [Azure Connectors SDK for Node.js API reference](/javascript/api/@azure/connectors/?view=azure-node-latest).
 
 ::: zone-end
 
@@ -202,7 +202,7 @@ If your function only needs to perform actions on external services and doesn't 
 python -m pip install "azure-connectors>=1.0.0"
 ```
 
-For popular connectors, the SDK provides strongly typed clients for invoking connector actions from your functions; see the [Azure Connectors SDK for Python API reference](https://azure.github.io/connectors-python-sdk/).
+For popular connectors, the SDK provides strongly typed clients for invoking connector actions from your functions; see the [Azure Connectors SDK for Python API reference](/python/api/azure-connectors/azure.connectors?view=azure-python).
 
 For current package versions and complete projects, see the [Azure Functions connector samples for Python](https://github.com/Azure-Samples/functions-connectors-python).
 

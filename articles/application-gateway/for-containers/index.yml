@@ -9,8 +9,8 @@ metadata:
   services: application-gateway
   ms.service: azure-application-gateway-containers
   ms.topic: landing-page
-  author: mbender-ms
-  ms.author: mbender
+  author: diberry
+  ms.author: diberry
   ms.date: 06/23/2026
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | tutorial | whats-new

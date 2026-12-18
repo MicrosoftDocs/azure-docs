@@ -1,8 +1,8 @@
 ---
 title: Quickstart - Configure Azure IoT Central rules and actions
 description: In this quickstart, you learn how to configure telemetry-based rules and actions in your IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: quickstart
 ms.service: azure-iot-central

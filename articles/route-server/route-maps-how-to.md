@@ -1,8 +1,8 @@
 ---
 title: Configure route maps for Azure Route Server
 description: Learn how to create and configure route maps for Azure Route Server by using the Azure portal or Azure PowerShell to control route advertisements.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ai-usage: ai-assisted

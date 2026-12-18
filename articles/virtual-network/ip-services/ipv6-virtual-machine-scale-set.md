@@ -3,8 +3,8 @@ title: Deploy virtual machine scale sets with IPv6 in Azure
 titlesuffix: Azure Virtual Network
 description: This article shows how to deploy virtual machine scale sets with IPv6 in an Azure virtual network.
 services: virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 01/08/2025
 ms.service: azure-virtual-network
 ms.topic: how-to

@@ -1,10 +1,10 @@
 ---
 ms.topic: include
 ms.custom: include file
-author: dominicbetts
+author: diberry
 ms.topic: include
 ms.date: 01/06/2026
-ms.author: dobett
+ms.author: diberry
 ms.service: azure-iot-operations
 ---
 

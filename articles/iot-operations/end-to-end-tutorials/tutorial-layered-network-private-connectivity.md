@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Deploy Azure IoT Operations in a layered network with private connectivity"
 description: "Tutorial: Deploy Azure IoT Operations in a Purdue/ISA-95 layered network with private Azure connectivity using ExpressRoute, Private Link, and explicit proxy routing."
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.topic: tutorial
 ms.date: 08/03/2026
 

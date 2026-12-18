@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 06/30/2025
- ms.author: duau
+ ms.author: diberry
 ---
 
 1. On the page for your virtual network, on the left pane, select **Subnets** to open the **Subnets** page.

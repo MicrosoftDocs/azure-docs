@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Use the REST API to manage an application
 description: In this tutorial you use the REST API to create and manage an IoT Central application, add a device, and configure data export.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/20/2024
 ms.topic: tutorial
 ms.service: azure-iot-central

@@ -45,7 +45,7 @@ When you're implementing HA architectures for production workloads, consider the
 
 - If you're currently using Azure Front Door-managed certifications, you must migrate to bring-your-own (BYO) certificates. By using your own certificate, you can keep the TLS certificates consistent regardless of which ingress path the traffic follows.
 
-  Ensure that your TLS certificates are compatible with Azure Front Door. For more information, see [Configure HTTPS on an Azure Front Door custom domain](/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain) and [TLS encryption with Azure Front Door](/azure/frontdoor/end-to-end-tls).
+  Ensure that your TLS certificates are compatible with Azure Front Door. For more information, see [Certificate requirements](/azure/frontdoor/domain#certificate-requirements) and [TLS encryption with Azure Front Door](/azure/frontdoor/end-to-end-tls).
 
 - Always test failover procedures in non-production environments first.
 
@@ -205,7 +205,7 @@ For capacity planning and autoscaling strategy, see [Architecture best practices
 - Origin servers accessible from Azure virtual networks.
 
 > [!IMPORTANT]
-> If you're currently using Azure Front Door-managed certificates, you must migrate to BYO certificates before implementing this solution. Azure Front Door-managed certificates can't be exported and installed on alternative CDNs. For more information, see [Configure HTTPS on an Azure Front Door custom domain](/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain).
+> If you're currently using Azure Front Door-managed certificates, you must migrate to BYO certificates before implementing this solution. Azure Front Door-managed certificates can't be exported and installed on alternative CDNs. For more information, see [Use your own certificate](/azure/frontdoor/domain#use-your-own-certificate).
 
 #### Step 2: Deploy Application Gateway in the first region
 
@@ -496,7 +496,7 @@ Configure your secondary CDN provider with:
 - A custom domain that can modify DNS records.
 
 > [!IMPORTANT]
-> If you're currently using Azure Front Door-managed certificates, you must migrate to BYO certificates before implementing this HA solution. Azure Front Door-managed certificates can't be exported and installed on alternative CDNs. For more information and configuration instructions for BYO certificates, see [Configure HTTPS on an Azure Front Door custom domain](/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain).
+> If you're currently using Azure Front Door-managed certificates, you must migrate to BYO certificates before implementing this HA solution. Azure Front Door-managed certificates can't be exported and installed on alternative CDNs. For more information and configuration instructions for BYO certificates, see [Use your own certificate](/azure/frontdoor/domain#use-your-own-certificate).
 
 #### Step 2: Configure an alternative CDN
 

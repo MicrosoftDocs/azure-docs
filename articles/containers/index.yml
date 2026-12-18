@@ -5,7 +5,7 @@ brand: azure
 metadata:
   title: Microsoft Azure container services documentation | Microsoft Docs
   description: Learn how to use Azure container services to manage and develop cloud-based container applications.
-  ms.author: rayoflores
+  ms.author: diberry
   ms.topic: hub-page
   ms.date: 09/17/2024
   ms.service: azure

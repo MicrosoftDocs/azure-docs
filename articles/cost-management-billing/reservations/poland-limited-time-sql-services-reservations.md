@@ -2,7 +2,7 @@
 title: Save on select Azure SQL Services in Poland Central for a limited time
 description: Learn how to save up to 66 percent on select Azure SQL Services in Poland Central for a limited time.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: article

@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Operations in Azure Government (preview)
 description: Explore support for Azure IoT Operations deployments in Azure Government (preview).
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: overview
 ms.date: 10/23/2026

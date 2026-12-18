@@ -2,8 +2,8 @@
 title: Anycast routing with Azure Route Server
 titleSuffix: Azure Route Server
 description: Learn how to implement anycast routing to advertise the same route from different regions using Azure Route Server for improved application availability and performance.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 09/17/2025

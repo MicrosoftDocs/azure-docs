@@ -3,7 +3,7 @@ title: Quickstart - Configure vaulted backup for an Azure Kubernetes Service (AK
 description: Learn how to quickly configure backup for a Kubernetes cluster using Azure Bicep.
 ms.service: azure-backup
 ms.topic: quickstart
-ms.date: 01/09/2026
+ms.date: 12/09/2026
 ms.custom:
   - devx-track-terraform
   - devx-track-extended-azdevcli
@@ -170,6 +170,8 @@ resource backupExtension 'Microsoft.KubernetesConfiguration/extensions@2023-05-0
       'configuration.backupStorageLocation.config.resourceGroup': backupResourceGroupName
       'configuration.backupStorageLocation.config.subscriptionId': subscription().subscriptionId
       'credentials.tenantId': subscription().tenantId
+      'configuration.backupStorageLocation.config.useAAD' : true
+      'configuration.backupStorageLocation.config.storageAccountURI' : azurerm_storage_account.backupsa.primary_blob_endpoint
     }
   }
   dependsOn: [

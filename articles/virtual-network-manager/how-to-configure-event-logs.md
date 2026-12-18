@@ -1,8 +1,8 @@
 ---
 title: Configure event logs for Azure Virtual Network Manager
 description: This article describes how to configure and view event logs for Azure Virtual Network Manager. This includes how to access event logs in a Log Analytics workspace and a storage account.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.service: azure-virtual-network-manager
 ms.date: 07/29/2026

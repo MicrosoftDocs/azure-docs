@@ -1,12 +1,12 @@
 ---
 title: Azure Firewall Premium features implementation guide
 description: Detailed implementation guide for Azure Firewall Premium advanced threat protection features including TLS inspection, IDPS, URL filtering, and web categories.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 services: firewall
 ms.topic: concept-article
 ms.date: 10/09/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - references_regions
   - sfi-image-nochange

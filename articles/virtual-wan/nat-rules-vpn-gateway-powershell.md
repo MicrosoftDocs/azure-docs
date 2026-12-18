@@ -3,12 +3,12 @@ title: 'Configure VPN NAT rules for your gateway using PowerShell'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure NAT rules for your Virtual WAN VPN gateway using PowerShell.
 services: virtual-wan
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure NAT Rules for your Virtual WAN VPN gateway using PowerShell

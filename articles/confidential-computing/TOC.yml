@@ -141,6 +141,8 @@
     items:
     - name: Azure AI Search on confidential compute
       href: /azure/search/search-security-best-practices#optional-enable-confidential-computing
+    - name: Azure Application Gateway Confidential Compute (preview)
+      href: /azure/application-gateway/confidential-compute-overview
     - name: Azure Attestation
       href: /azure/attestation/quickstart-portal
     - name: Azure Confidential Clean Rooms (preview)
@@ -165,8 +167,6 @@
       href: /azure/service-bus-messaging/confidential-computing
     - name: Azure Virtual Desktop on confidential VMs
       href: /azure/virtual-desktop/deploy-azure-virtual-desktop
-    - name: Confidential inferencing with Azure OpenAI Whisper (preview)
-      href: https://techcommunity.microsoft.com/blog/azureconfidentialcomputingblog/azure-ai-confidential-inferencing-technical-deep-dive/4253150
     - name: Confidential VMs for SQL Server
       href: /azure/azure-sql/virtual-machines/windows/sql-vm-create-confidential-vm-how-to
     - name: SQL Always Encrypted with secure enclaves

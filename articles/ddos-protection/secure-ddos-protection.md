@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure DDoS Protection deployment
 description: Learn how to secure Azure DDoS Protection, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 ms.topic: best-practice
 ms.custom: horz-security

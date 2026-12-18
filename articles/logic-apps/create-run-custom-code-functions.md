@@ -7,7 +7,7 @@ ms.reviewers: estfan, azla, hcampos
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.update-cycle: 1095-days
-ms.date: 09/15/2026
+ms.date: 12/14/2026
 ms.custom:
   - devx-track-dotnet
   - sfi-image-nochange
@@ -56,7 +56,9 @@ This guide shows how to create, build, call, debug, and deploy local .NET functi
 
 - The most recent Visual Studio Code with the **Azure Logic Apps (Standard)** extension.
 
-  For prerequisites, see [Create Standard workflows in single-tenant Azure Logic Apps with Visual Studio Code](create-single-tenant-workflows-visual-studio-code.md#prerequisites).
+  For prerequisites, see [Create Standard workflows in single-tenant Azure Logic Apps with Visual Studio Code](create-standard-workflows-visual-studio-code.md#prerequisites).
+
+  The [.NET 10 announcement](https://techcommunity.microsoft.com/blog/integrationsonazureblog/logic-apps-standard-custom-code-now-supports-net-10/4570808) identifies Azure Logic Apps (Standard) extension version `5.1013.4` and Logic Apps Standard extension bundle version `1.194.31`. Check the extension's release notes for newer supported versions. After dependency setup completes, verify that the .NET 10 SDK and runtime are installed in the extension's managed dependency location. On Windows, the default location is `%USERPROFILE%\.azurelogicapps\dependencies\DotNetSDK`. If you customized the dependency location, check that location instead of relying on the `dotnet` command elsewhere on your `PATH`.
 
   The extension provides the following capabilities and benefits:
 
@@ -69,7 +71,7 @@ This guide shows how to create, build, call, debug, and deploy local .NET functi
 
 ## Limitations
 
-- You can author local functions only in Visual Studio Code running on Windows. This capability supports .NET Framework and .NET 8 for Standard workflows hosted on Workflow Service Plan, App Service Environment v3 (ASE v3), or Hybrid.
+- You can author local functions only in Visual Studio Code running on Windows. New custom-code projects created with the current extension target .NET 10. Existing projects can use earlier targets, including .NET Framework and .NET 8. Hosting and runtime requirements vary by target framework.
 
 - You can't use custom functions authoring in the Azure portal. However, to work with outputs from custom functions in your workflow, follow these steps:
 
@@ -80,6 +82,36 @@ This guide shows how to create, build, call, debug, and deploy local .NET functi
   1. Use subsequent workflow actions to reference the custom function outputs, like you can in any other workflow. You can view the built-in action's run history, inputs, and outputs.
 
 For general limitations, see [Limits and configuration reference for Azure Logic Apps](logic-apps-limits-and-config.md).
+
+## Migrate an existing .NET 8 project to .NET 10
+
+Updating the Azure Logic Apps (Standard) extension doesn't retarget an existing .NET 8 project. Back up your workspace, including local configuration, then update the custom-code project and Logic Apps project settings. Paths in the following steps are relative to the project folders.
+
+In the custom-code project's `.csproj` file:
+
+- Set `TargetFramework` to `net10.0` and keep the project as a library.
+- Set `CopyLocalLockFileAssemblies` to `true`.
+- Keep the build-triggered publication step that copies the function output into the Logic Apps project.
+- Update SDK packages to versions compatible with .NET 10. The configuration tested in the announcement used `Microsoft.Azure.Workflows.Webjobs.Sdk` `1.4.1` and `Microsoft.Azure.Functions.Worker.Sdk` `2.0.7`. It also used `Microsoft.Azure.Functions.Worker` `2.51.0` and `Microsoft.Extensions.Logging` and `Microsoft.Extensions.Logging.Abstractions` `10.0.0`. These are tested versions, not a universal minimum dependency set; resolve the packages your project requires.
+
+In the custom-code project's `.vscode\settings.json`, update the framework segment in `azureFunctions.deploySubpath` to `net10.0`.
+
+In the Logic Apps project, set the following values in `local.settings.json` for local execution. For an Azure deployment, configure the same application settings on the Logic Apps resource:
+
+| Setting | Value |
+| --- | --- |
+| `LOGIC_APPS_CUSTOMCODE_DOTNETVERSION` | `net10.0` |
+| `FUNCTIONS_INPROC_NET8_ENABLED` | `1` |
+
+Keep `FUNCTIONS_WORKER_RUNTIME` set to `dotnet`. The custom-code target framework is separate from the Logic Apps host runtime; don't change the host to `dotnet-isolated` for this migration. A local settings file configures local development only. If you deploy with a pipeline, explicitly set both application settings in Azure.
+
+If your workflow uses the C# code action, set `LOGIC_APPS_CUSTOMCODE_DOTNETVERSION` to `net10.0` in the Logic Apps project settings and in the Azure application settings for deployment.
+
+`LOGIC_APPS_CUSTOMCODE_DOTNETVERSION` applies to the whole logic app. All .NET 8 and .NET 10 custom code projects in the same logic app must target the same framework, so migrate them together. Functions that target a different framework don't load.
+
+After you update the project, restore and build it. Confirm that the function assemblies are published under `lib\custom\net10.0`, then run the workflow locally and verify the function call and debugger breakpoint. For coordinated VS Code debugging, configure the launch profile to use `type=logicapp`, `request=launch`, `funcRuntime=coreclr`, `customCodeRuntime=coreclr`, and `isCodeless=true`.
+
+For extension installation details and the ready-made migration skill, see the [announcement for .NET 10 custom code support](https://techcommunity.microsoft.com/blog/integrationsonazureblog/logic-apps-standard-custom-code-now-supports-net-10/4570808).
 
 ## 1: Create a code project
 
@@ -121,7 +153,7 @@ To create a code project, follow these steps:
 
    :::image type="content" source="media/create-run-custom-code-functions/project-template.png" alt-text="Screenshot that shows the Create new logic app workspace prompt with template list and option selected for Logic app with custom code project.":::
 
-1. For the **Select a target framework** prompt, select either **.NET Framework** or **.NET 8**.
+1. For the **Select a target framework** prompt, select **.NET 10** for a new custom-code project.
 
 1. Follow the subsequent prompts to provide the following information:
 
@@ -297,7 +329,7 @@ This example continues with the original sample code, assuming no changes.
 
 ## 3: Compile and build your code
 
-After you finish writing your code, compile it to make sure no build errors exist. Your .NET functions project automatically includes build tasks that compile and add your code to the **lib\custom** folder in your logic app project. Workflows look for custom functions in this folder. Depending on your .NET version, these tasks put the assemblies in the **lib\custom\net472** or **lib\custom\net8** folder.
+After you finish writing your code, compile it to ensure there are no build errors. Your .NET functions project automatically includes build tasks that compile and add your code to the **lib\custom** folder in your logic app project. Workflows look for custom functions in this folder. Depending on your .NET version, these tasks put the assemblies in the **lib\custom\net472**, **lib\custom\net8**, or **lib\custom\net10.0** folder.
 
 Follow these steps:
 
@@ -311,7 +343,7 @@ Follow these steps:
 
 1. Confirm that the following items exist in your logic app project:
 
-   - In your workspace, expand the following folders: **<*your-logic-app*>** > **lib\custom** > **net472** or **net8**, based on your .NET version. Confirm that the **net472** or **net8** subfolder contains the assembly (DLL) files required to run your code, including a file named *<*function-name*>.dll*.
+   - In your workspace, expand the following folders: **<*your-logic-app*>** > **lib\custom** > **net472**, **net8**, or **net10.0**, based on your .NET version. Confirm that the appropriate subfolder contains the assembly (DLL) files required to run your code, including a file named *<*function-name*>.dll*.
 
    - In your workspace, expand the following folders: **<*your logic app*>** > **lib\custom** > **<*function-name*>**. Confirm that the **<*function-name*>** subfolder contains a *function.json* file, which includes the metadata about the function code that you wrote. The workflow designer uses this file to determine the necessary inputs and outputs when calling your code.
 
@@ -410,11 +442,13 @@ Deploy your custom functions the same way you deploy your logic app project. Whe
 
 - .NET 8: **lib/custom/net8** folder
 
-For more information, see [Deploy Standard workflows from Visual Studio Code to Azure](create-single-tenant-workflows-visual-studio-code.md#deploy-azure).
+- .NET 10: **lib/custom/net10.0** folder
+
+For more information, see [Deploy Standard workflows from Visual Studio Code to Azure](create-standard-workflows-visual-studio-code.md#deploy-azure).
 
 ## Dependency injection
 
-When you choose **.NET 8**, custom .NET code in Standard workflows supports *dependency injection (DI)*. This capability lets you register services once, which makes them automatically available to your custom code functions at runtime, rather than create dependencies inside each function.
+Custom .NET code in Standard workflows that targets .NET 8 or .NET 10 supports *dependency injection (DI)*. This capability lets you register services once, which makes them automatically available to your custom code functions at runtime, rather than create dependencies inside each function.
 
 > [!NOTE]
 >
@@ -532,7 +566,7 @@ To fix this problem, from the **Run and Debug** list, select **Attach to logic a
 
 ### Package not imported correctly
 
-If the Output window shows an error similar to the following message, make sure that you have at least .NET 6.0 installed. If you have this version installed, try uninstalling and then reinstalling.
+The following legacy error can occur when the .NET SDK or worker metadata generator required by an older custom-code project is missing. For projects targeting .NET 10, first verify that the Logic Apps extension's managed .NET 10 SDK and runtime are installed as described in [Prerequisites](#prerequisites), and that the project uses compatible worker SDK packages. Don't rely on a separate .NET installation elsewhere on your `PATH`.
 
 `C:\Users\yourUserName\.nuget\packages\microsoft.net.sdk.functions\4.2.0\build\Microsoft.NET.Sdk.Functions.targets(83,5): warning : The ExtensionsMetadataGenerator package was not imported correctly. Are you missing 'C:\Users\yourUserName\.nuget\packages\microsoft.azure.webjobs.script.extensionsmetadatagenerator\4.0.1\build\Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator.targets' or 'C:\Users\yourUserName\.nuget\packages\microsoft.azure.webjobs.script.extensionsmetadatagenerator\4.0.1\build\Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator.props'? [C:\Desktop\...\custom-code-project\MyLogicAppWorkspace\Function\WeatherForecast.csproj] WeatherForecast -> C:\Desktop\...\custom-code-project\MyLogicAppWorkspace\Function\\bin\Debug\net472\WeatherForecast.dll C:\Users\yourUserName\.nuget\packages\microsoft.net.sdk.functions\4.2.0\build\Microsoft.NET.Sdk.Functions.Build.targets(32,5): error : It was not possible to find any compatible framework version [C:\Desktop\...\custom-code-project\MyLogicAppWorkspace\Function\WeatherForecast.csproj] C:\Users\yourUserName\.nuget\packages\microsoft.net.sdk.functions\4.2.0\build\Microsoft.NET.Sdk.Functions.Build.targets(32,5): error : The specified framework 'Microsoft.NETCore.App', version '6.0.0' was not found. [C:\Desktop\...\custom-code-project\MyLogicAppWorkspace\Function\WeatherForecast.csproj] C:\Users\yourUserName\.nuget\packages\microsoft.net.sdk.functions\4.2.0\build\Microsoft.NET.Sdk.Functions.Build.targets(32,5): error : - Check application dependencies and target a framework version installed at: [C:\Desktop\...\custom-code-project\MyLogicAppWorkspace\Function\WeatherForecast.csproj]`
 
@@ -561,4 +595,4 @@ The following example shows how the `Run` method signature appears:
 
 ## Related content
 
-[Create Standard logic app workflows with Visual Studio Code](create-single-tenant-workflows-visual-studio-code.md)
+[Create Standard logic app workflows with Visual Studio Code](create-standard-workflows-visual-studio-code.md)

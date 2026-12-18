@@ -1,8 +1,8 @@
 ---
 title: Customer data residency in Azure IoT Central
 description: This article describes customer data residency in Azure IoT Central applications and how it relates to Azure geographies.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: concept-article
 ms.service: azure-iot-central

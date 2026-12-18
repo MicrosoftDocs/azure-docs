@@ -2,14 +2,14 @@
 title: Azure identity management and access control best practices
 description: This article provides a set of best practices for identity management and access control using built-in Azure capabilities.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 07d8e8a8-47e8-447c-9c06-3a88d2713bc1
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: best-practice
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

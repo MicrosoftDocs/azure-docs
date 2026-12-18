@@ -2,11 +2,11 @@
 title: 'Configure a virtual network gateway for ExpressRoute using the Azure portal'
 description: Learn how to create, configure, and manage virtual network gateways for ExpressRoute using the Azure portal. This guide covers gateway creation, SKU upgrades, and configuration settings.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 09/05/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - reference_regions
   - sfi-image-nochange

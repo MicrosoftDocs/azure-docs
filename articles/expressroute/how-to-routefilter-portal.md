@@ -6,7 +6,7 @@ author: duau
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 07/10/2025
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - template-tutorial
   - sfi-image-nochange

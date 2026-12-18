@@ -2,8 +2,8 @@
 metadata:
   title: "Azure IoT Central frequently asked questions"
   description: "Azure IoT Central frequently asked questions (FAQ) and answers"
-  author: dominicbetts
-  ms.author: dobett
+  author: diberry
+  ms.author: diberry
   ms.date: 08/06/2025
   ms.topic: faq
   ms.service: azure-iot-central

@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 03/10/2025
- ms.author: duau
+ ms.author: diberry
 ---
 
 1. In the portal, go to the virtual network gateway that you want to reset.

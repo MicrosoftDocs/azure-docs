@@ -131,8 +131,6 @@ items:
               href: load-testing/how-to-create-load-test-app-service.md
             - name: Test Azure Functions
               href: load-testing/how-to-create-load-test-function-app.md
-            - name: Optimize Azure Functions
-              href: load-testing/how-to-optimize-azure-functions.md   
     - name: Samples
       items:
         - name: Contoso Traders cloud testing demo

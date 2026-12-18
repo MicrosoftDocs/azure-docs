@@ -3,7 +3,7 @@ title: Choose a file access strategy for Azure Functions
 description: Compare storage bindings and Azure Files storage mounts to choose the right file access approach for your function app.
 ms.service: azure-functions
 ms.topic: concept-article
-ms.date: 07/11/2026
+ms.date: 12/02/2026
 ms.custom:
   - devx-track-azurecli
 #customer intent: As a developer, I want to compare file access options (storage bindings and Azure Files mounts) so I can choose the right approach for my function app.
@@ -180,7 +180,7 @@ def analyze_data(item: str) -> dict:
 
 **Security considerations:**
 
-- **Storage account key**: Azure Files storage mounts on Flex Consumption authenticate by using a storage account access key configured in the function app's mount settings. Managed identity with `Storage File Data SMB Share Contributor` RBAC isn't supported for SMB mounts on Azure Functions. Keep the access key secure and rotate it periodically.
+- **Storage account key (SMB)**: SMB Azure Files storage mounts authenticate by using a storage account access key configured in the function app's mount settings. Managed identity with `Storage File Data SMB Share Contributor` RBAC isn't supported for SMB mounts on Azure Functions. Keep the access key secure and rotate it periodically.
 - **Read-only option**: If your workload doesn't need to write, restrict the mount to read-only.
 - **Quotas**: Set Azure Files share quotas to prevent runaway costs if instances write large files.
 
@@ -341,7 +341,7 @@ These limits vary by supported hosting plan:
 | Limit | Flex Consumption | Elastic Premium | Dedicated (App Service) |
 | --- | --- | --- | --- |
 | Mount points per app | 5 | 5 | 5 |
-| Protocols | SMB only | SMB, NFS, Azure Blobs (read-only) | SMB, NFS, Azure Blobs (read-only) |
+| Protocols | SMB, NFS, Azure Blobs (read-only) | SMB, NFS, Azure Blobs (read-only) | SMB, NFS, Azure Blobs (read-only) |
 
 To prevent runaway storage costs, set a quota on your Azure Files share:
 
@@ -416,7 +416,7 @@ The following table lists common issues with Azure Files storage mounts on funct
 | Issue | Resolution |
 | --- | --- |
 | **Binary or file not found on mount path** | Verify the file is in the correct Azure Files share. Check that the mount path configured on the function app matches the path your code references. In the Azure portal, check **Settings** > **Configuration** > **Path Mappings**. |
-| **Permission denied when accessing mounted files** | Storage mounts authenticate by using a storage account access key. Verify the key in the mount configuration is correct and wasn't rotated. When you rotate keys, update the mount configuration on every function app that references the account. |
+| **Permission denied when accessing mounted files** | SMB storage mounts authenticate by using a storage account access key. For SMB mounts, verify the key in the mount configuration is correct and wasn't rotated. When you rotate keys, update the mount configuration on every function app that references the account. |
 | **Binary lacks execute permissions** | Azure Files preserves POSIX permissions set at upload time. Re-upload the binary after running `chmod +x` locally, or set permissions after upload. |
 | **Mount adds latency to cold starts** | SMB mount initialization adds approximately 200-500 ms on first execution. Subsequent invocations reuse the mount. For latency-sensitive apps, consider the [always-ready instances](./flex-consumption-plan.md) feature. |
 

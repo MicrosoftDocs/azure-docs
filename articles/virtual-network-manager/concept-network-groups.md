@@ -1,8 +1,8 @@
 ---
 title: "What is a network group in Azure Virtual Network Manager?"
 description: Learn about how Network groups can help you manage your virtual networks.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 07/29/2026

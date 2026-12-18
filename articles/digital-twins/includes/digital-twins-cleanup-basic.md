@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for cleaning up an Azure Digital Twins instance
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 2/4/2021
-ms.author: baanders
+ms.author: diberry
 ---
 
 * If you do not need any of the resources you created in this tutorial, you can delete the Azure Digital Twins instance and all other resources from this article with the [az group delete](/cli/azure/group#az-group-delete) CLI command. This deletes all Azure resources in a resource group, as well as the resource group itself.

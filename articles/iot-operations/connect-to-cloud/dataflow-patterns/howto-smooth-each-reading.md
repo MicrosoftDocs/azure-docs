@@ -1,8 +1,8 @@
 ---
 title: Reduce noise with an exponential moving average
 description: Reduce sensor noise by combining each new reading with the previous smoothed value using an exponential moving average.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

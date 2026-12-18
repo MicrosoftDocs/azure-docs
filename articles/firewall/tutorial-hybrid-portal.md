@@ -6,7 +6,7 @@ author: duau
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 01/28/2026
-ms.author: duau
+ms.author: diberry
 #Customer intent: As an administrator, I want to control network access from an on-premises network to an Azure virtual network.
 # Customer intent: As a network administrator, I want to deploy and configure Azure Firewall in a hybrid network, so that I can effectively control and secure access between on-premises and Azure virtual networks.
 ---

@@ -2,12 +2,12 @@
 title: Azure encryption overview
 description: Learn how Azure protects data by using encryption at rest, encryption in transit, and key management with Azure Key Vault.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 12/07/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

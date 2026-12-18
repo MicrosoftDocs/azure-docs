@@ -86,8 +86,7 @@ Make sure machines comply with requirements for migration to Azure.
 > [!NOTE]
 > When you migrate physical machines, the Migration and modernization tool uses the same replication architecture as agent-based disaster recovery in Azure Site Recovery. Some components share the same code base. Some content might link to Site Recovery documentation.
 
-1. [Verify](migrate-support-matrix-physical-migration.md#physical-server-requirements) physical server requirements.
-1. Verify that on-premises machines that you replicate to Azure comply with [Azure VM requirements](migrate-support-matrix-physical-migration.md#azure-vm-requirements).
+1. Verify that on-premises machines that you replicate to Azure comply with [Azure VM requirements](migrate-support-matrix-physical-migration.md).
 1. Some changes are needed on VMs before you migrate them to Azure:
 
     - For some operating systems, Azure Catalyst makes these changes automatically.
@@ -223,6 +222,67 @@ You can install the Mobility service using the Mobility service agent software. 
 
 ## Execute migrations
 
+Azure Catalyst supports two ways to run migrations after discovery and planning. You can group applications and workloads into a migration wave and execute their migration together, or start migrations for selected servers without creating a wave.
+
+### Orchestrate agent-based migrations for physical servers using waves
+
+Use Azure Catalyst to orchestrate agent-based migrations for physical servers through waves. A wave is a logical group of resources that you want to migrate together. It brings together migration steps, dependencies, automation, and approval decisions to help coordinate migration activities across applications, workloads, and teams. For each wave, Azure Catalyst automatically generates an execution plan based on the resources, target Azure services, and migration methods configured in the wave. The execution plan defines the sequence of migration activities for that wave. You can review and customize the plan, configure the required inputs, and start execution when you're ready. For more information, see:
+
+ - [Overview of wave migrations](wave-migrations-overview.md).
+ - [How wave migrations work](wave-migrations.md).
+ - [Configure and customize waves](configure-customize-wave.md).
+
+Follow these steps to configure and orchestrate agent-based migrations to Azure VMs.
+
+1. Configure workload settings
+    - In your Azure Catalyst project, go to **Execute** > **Waves**.
+    - Open the wave containing the physical servers you want to migrate and select **Overview**.
+    - Select **Configure settings** > **Configure workload settings**.
+    - Select **Export file** to download a ZIP file containing:
+        - A CSV file with the current workload settings.
+        - A README file with instructions for updating the settings.
+    - Extract the ZIP file and open the CSV file. Follow the README instructions to configure the target service and migration method for the physical servers.
+        - For agent-based migration of physical servers to Azure VMs, specify the following values:
+        
+		| Setting | Value |
+        |---|---|
+        | **Target Service** | `Azure VM` |
+        | **Migration method** | `ServerMigrationAgentBased` |
+
+   > [!IMPORTANT]
+   > Preserve the original CSV file structure, including column names and formatting.
+
+    - Save the updated file in CSV format.
+
+2. Validate and save workload settings
+
+    - Return to **Configure workload settings** and select **Browse** to upload the updated CSV file.
+    - Select **Validate file** to validate the workload settings.
+    - If validation fails, download the errors file, correct the reported issues in the CSV, and upload the corrected file for validation again.
+    - After validation succeeds, select **Save settings** to save the configuration.
+
+3. Generate and review the execution plan
+
+    - Open the **Execution plan** tab for the wave.
+    - Azure Catalyst automatically generates the initial execution plan once all workloads in the wave have a target Azure service and migration method configured.
+    - Review the generated execution plan, including the migration steps, dependencies, and required inputs.
+    - Customize the execution plan and configure the required input parameters for each step.
+    - For detailed instructions on configuring the required input parameters for each agent-based migration step, see [Agent-based rehost](azure-catalyst-server-rehost-agent-based-1-1.md).
+
+   > [!IMPORTANT]
+   > If you modify the target Azure service or migration method after generating the execution plan, regenerate the plan before customizing its steps or configuring inputs.
+
+4. Start wave execution
+
+    - Verify that you configured the execution plan and required input parameters.
+    - Start the **execution run** for the wave.
+    - Azure Catalyst orchestrates the migration steps defined in the execution plan, including agent-based migration for servers configured with the `ServerMigrationAgentBased` method.
+
+
+### Execute direct agent-based migrations for physical servers
+
+For servers, you can also directly execute migrations without using waves.
+
 > [!NOTE]
 > In the portal you can select up to 10 machines at once for replication. If you need to replicate more, then group them in batches of 10.
 
@@ -313,7 +373,9 @@ You can install the Mobility service using the Mobility service agent software. 
 
 ## Track and migrate replicating servers
 
-This section explains how to track replicating servers and perform test and final migrations.
+To track overall migration progress, including wave migrations, see [Track wave migrations](track-wave-migrations.md).
+
+You can also track server replication specific information as follows:
 
 1. In your Azure Catalyst project, go to **Manage** > **Server replication**. Navigate to **Other**.
 2. The following columns show the replication and migration status of your servers for which you initiated replication:
@@ -335,7 +397,7 @@ This section explains how to track replicating servers and perform test and fina
         
 After validation is complete, select the menu on the right of the server, and then select **Clean up test migration** to remove the test VM and associated resources.
 
-1.  **Migration**:
+4.  **Migration**:
     - Servers that are ready for migration show as **Ready to migrate** under the column **Migration status**.
     - To perform migration for these servers, select **Migrate** in the **Server replication** page.
     - In the **Migrate** page,
@@ -344,16 +406,26 @@ After validation is complete, select the menu on the right of the server, and th
        - Choose to shut down virtual machines if you want to perform a planned migration with no data loss.
        - After configuring the above settings, select **Migrate**.
   
-2. View the status and migration completion time for migrated servers in the **Migration status** column.
-3. . **Optional replication actions**:
+5. View the status and migration completion time for migrated servers in the **Migration status** column.
+6. . **Optional replication actions**:
    The following actions are optional and needed only for specific replication or recovery scenarios. You can access them from the menu for each server.    
      - **Stop replication**: Stops replication for the server when you no longer want to replicate or migrate it.
      - **Resynchronize**: Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source.
   
+  >[!NOTE]
+  > - **Pause replication**, **Resume replication**, and **Complete migration** operations are not supported for agent-based migrations using replication appliance. They are only supported for VMWare agentless migrations.
+  
+7. Update **Compute**, **Network**, and **Disk** settings after initiating replication: You can update the Compute, Network, and Disk settings (OS disk selection and disk name only) of a replicating VM when no replication or migration operations are actively running.
+     - **Delta sync**: Settings can be updated when the VM is in the Delta sync state and no delta synchronization cycle is in progress.
+     - **Initial replication**: If initial replication is queued or in progress, wait for the initial replication cycle to complete before updating the settings.
+     - **Active delta sync**: If a delta synchronization cycle is in progress, wait for the cycle to complete before making changes.
+     - **Migration**: Settings can't be updated once final migration has been initiated. Does not apply to Test Migration.
+       
     > [!NOTE]
-    > You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
-    >- Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
-    >- Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.hs.
+    > - After initiating final migration, you can't modify the Compute, Network, or Disk settings. To change these settings, stop replication and reinitiate it with the required configuration.
+    > - You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
+    > - Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
+    > - Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.
 
 ## Post-migration best practices
 

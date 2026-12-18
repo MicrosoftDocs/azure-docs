@@ -4,7 +4,8 @@ description: Learn to deploy app packages, discrete libraries, static files, or 
 author: btardif
 ms.author: byvinyal
 ms.topic: how-to
-ms.date: 04/08/2026
+ms.date: 12/11/2026
+ai-usage: ai-assisted
 ms.custom: devx-track-azurecli
 
 #customer intent: As a web app developer, I want to deploy my Azure App Service code as a ZIP, WAR, JAR, or EAR package or deploy individual files.
@@ -106,6 +107,15 @@ By default, the deployment engine assumes that a ZIP package is ready to run as-
 ```azurecli
 az webapp config appsettings set --resource-group <group-name> --name <app-name> --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
+
+> [!NOTE]
+> The command output shows `"value": null` for every app setting because the Azure CLI doesn't return app setting values, to protect secrets. The setting is still saved. To confirm the stored value, run:
+>
+> ```azurecli
+> az webapp config appsettings list --resource-group <group-name> --name <app-name> --query "[?name=='SCM_DO_BUILD_DURING_DEPLOYMENT'].value | [0]" --output tsv
+> ```
+>
+> The command returns `true`. If you use a deployment slot, add `--slot <slot-name>`. For more information, see [Configure app settings](configure-common.md#configure-app-settings).
 
 For more information, see [Kudu documentation](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file-or-url).
 

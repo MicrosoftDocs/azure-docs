@@ -20,6 +20,8 @@ ms.custom:
 
 The Blob storage trigger starts a function when a new or updated blob is detected. The blob contents are provided as [input to the function](./functions-bindings-storage-blob-input.md).
 
+[!INCLUDE [functions-hosted-skills-trigger-tip](../../includes/functions-hosted-skills-trigger-tip.md)]
+
 ## Choose a Blob storage trigger implementation
 
 Azure Functions provides two implementations of the Blob storage trigger:

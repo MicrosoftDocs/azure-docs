@@ -2,11 +2,11 @@
 title: TLS termination with Azure Key Vault certificates
 description: Learn how you can integrate Azure Application Gateway with Key Vault for server certificates that are attached to HTTPS-enabled listeners.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 09/15/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to integrate Application Gateway with Key Vault for managing TLS certificates, so that I can enhance security and automate certificate renewal without manual intervention."
 ---
 

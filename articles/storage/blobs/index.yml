@@ -172,7 +172,7 @@ landingContent:
           - text: Scalability and performance
             url: scalability-targets.md
           - text: Performance and scalability checklist
-            url: storage-performance-checklist.md
+            url: storage-designing-for-best-practices-blob.md
       - linkListType: tutorial
         links:
           - text: Optimize for performance and scalability

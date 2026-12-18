@@ -3,11 +3,11 @@ title: Create a custom probe using the portal
 titleSuffix: Azure Application Gateway
 description: Learn how to create a custom probe for Application Gateway by using the portal
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 08/04/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: As an IT administrator, I want to create a custom health probe for the application gateway using the portal, so that I can monitor the health of backend resources effectively.
 ---

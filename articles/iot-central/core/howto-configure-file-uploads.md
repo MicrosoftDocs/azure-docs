@@ -2,8 +2,8 @@
 title: Upload files from devices to Azure storage
 description: How to configure, implement, and manage file uploads from your devices to your IoT Central application.
 services: iot-central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 05/23/2025
 ms.topic: how-to
 ms.service: azure-iot-central

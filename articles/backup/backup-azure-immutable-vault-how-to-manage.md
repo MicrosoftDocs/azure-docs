@@ -3,7 +3,7 @@ title: How to manage Azure Backup Immutable vault operations
 description: This article explains how to manage Azure Backup Immutable vault operations.
 ms.topic: how-to
 ms.service: azure-backup
-ms.date: 11/19/2026
+ms.date: 12/17/2026
 author: AbhishekMallick-MS
 ms.author: v-mallicka
 ms.custom: engagement-fy24, ignite-2024
@@ -42,7 +42,7 @@ To enable Immutable vault for a Recovery Services vault, follow these steps:
 1. Choose how you want immutability to apply to recovery points:
 
    - **Enable based on backup policy**: The immutability duration matches the retention period configured in the backup policy for each protected item.
-   - **Enable for specific duration**: Immutability applies only for the number of days you specify, irrespective of the overall retention period in the backup policy. After the specified duration passes, recovery points continue to exist as per the policy retention, but they're no longer immutable. When you choose this option, you can't reduce the backup policy retention period to less than the configured immutability duration.
+   - **Enable for specific duration**: Immutability applies for the number of days you specify, irrespective of the overall retention period in the backup policy. After the specified duration passes, recovery points continue to exist as per the policy retention, but they're no longer immutable. For how policy retention changes behave, see [the time-based immutability guidance](backup-azure-immutable-vault-concept.md#immutability-enablement-options).
 
    Learn more about these [immutability enablement options](backup-azure-immutable-vault-concept.md#immutability-enablement-options).
 
@@ -74,7 +74,7 @@ To enable Immutable vault for a Backup vault, follow these steps:
 1. Choose how you want immutability to apply to recovery points. Both options are available in all Azure regions:
 
    - **Enable based on backup policy**: The immutability duration matches the retention period configured in the backup policy for each protected item.
-   - **Enable for specific duration**: Immutability applies only for the number of days you specify, irrespective of the overall retention period in the backup policy. After the specified duration passes, recovery points continue to exist as per the policy retention, but they're no longer immutable. When you choose this option, you can't reduce the backup policy retention period to less than the configured immutability duration.
+   - **Enable for specific duration**: Immutability applies for the number of days you specify, irrespective of the overall retention period in the backup policy. After the specified duration passes, recovery points continue to exist as per the policy retention, but they're no longer immutable. For how policy retention changes behave, see [the time-based immutability guidance](backup-azure-immutable-vault-concept.md#immutability-enablement-options).
 
    Learn more about these [immutability enablement options](backup-azure-immutable-vault-concept.md#immutability-enablement-options).
 
@@ -94,7 +94,7 @@ As per the [Restricted operations](backup-azure-immutable-vault-concept.md#restr
 
 ### Perform restricted operations
 
-[Restricted operations](backup-azure-immutable-vault-concept.md#restricted-operations) are disallowed on the vault. Consider the following example when trying to modify a policy to reduce its retention in a vault with immutability enabled. This example shows operation on the Recovery Services vaults; however, similar experiences apply for other operations and operations on the Backup vaults.
+[Restricted operations](backup-azure-immutable-vault-concept.md#restricted-operations) depend on the vault type. The following example shows a Recovery Services vault blocking a policy change that would reduce retention below the configured immutability duration. In a Backup vault, you can lower the policy's retention setting while immutability is enabled, but the change affects only newly created recovery points; it doesn't shorten the retention of existing points. See the [time-based immutability guidance](backup-azure-immutable-vault-concept.md#immutability-enablement-options) for details.
 
 Consider a policy with a daily backup point retention of *35 days* and weekly backup point retention of *two weeks*, as shown in the following screenshot.
 
@@ -102,7 +102,7 @@ Consider a policy with a daily backup point retention of *35 days* and weekly ba
 
 Now, let's try to reduce the retention of daily backup points to *30 days*, reducing by *5 days*, and save the policy.
 
-You'll see that the operation fails with the information that the vault has immutability enabled, and therefore, any changes that could reduce retention of recovery points are disallowed.
+You'll see that the operation fails because the new retention period is below the Recovery Services vault's configured immutability duration.
 
 :::image type="content" source="./media/backup-azure-immutable-vault/modify-policy-to-reduce-retention.png" alt-text="Screenshot showing how to modify backup policy to reduce backup retention.":::
 

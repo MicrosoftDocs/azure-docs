@@ -2,7 +2,7 @@
 title: Software plan discount - Azure
 description: Learn how software plan discounts are applied to software on virtual machines.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

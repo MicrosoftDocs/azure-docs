@@ -2,7 +2,7 @@
 title: Reservations software costs for Azure
 description: Learn which software meters aren't included in Azure Reserved virtual machine (VM) Instance costs.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

@@ -2,8 +2,8 @@
 title: Network monitoring and observability
 description: Monitor and troubleshoot Azure networks with Network Watcher, Traffic Analytics, flow logs, and Azure Monitor. Plan your network observability strategy.
 #customer intent: As a network engineer, I want to understand Azure network monitoring tools so that I can plan an observability strategy for my environment.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

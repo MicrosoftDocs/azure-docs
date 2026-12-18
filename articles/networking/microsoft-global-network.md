@@ -1,11 +1,11 @@
 ---
 title: 'Microsoft Global Network: Azure Backbone'
 description: Learn how the Microsoft global network, one of the world's largest backbones, delivers reliable, high-performance connectivity for Azure services.
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network
 ms.topic: concept-article
 ms.date: 08/26/2026
-ms.author: mbender
+ms.author: diberry
 ai-usage: ai-assisted
 # Customer intent: "As a network architect, I want to understand Microsoft's global network infrastructure, so that I can leverage its capabilities to optimize connectivity and performance for my organization's cloud services."
 ---

@@ -2,11 +2,11 @@
 title: "Tutorial: Protect your public load balancer with Azure DDoS Protection"
 titleSuffix: Azure Load Balancer
 description: Learn how to set up a public load balancer and protect it with Azure DDoS protection.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 09/30/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - template-tutorial
   - sfi-image-nochange

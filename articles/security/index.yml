@@ -9,8 +9,8 @@ metadata:
   description: Azure offers security advantages that support your compliance efforts, provide cost-effective security for your organization, and help protect your hybrid and multicloud platforms, applications, and data.
   ms.service: security
   ms.topic: hub-page
-  author: msmbaldwin
-  ms.author: mbaldwin
+  author: diberry
+  ms.author: diberry
   ms.date: 02/12/2026
 
 highlightedContent:

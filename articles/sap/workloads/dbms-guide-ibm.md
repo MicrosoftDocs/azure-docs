@@ -6,9 +6,8 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/10/2026
-ms.author: juergent
-author: msjuergent
-manager: bburns
+ms.author: radeltch
+author: rdeltcheva
 ms.custom:
   - H1Hack27Feb2017
   - linux-related-content

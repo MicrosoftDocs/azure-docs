@@ -4,7 +4,7 @@ description: Learn about ways to improve performance and throughput for SSD (pre
 author: normesta
 ms.service: azure-file-storage
 ms.topic: concept-article
-ms.date: 10/06/2026
+ms.date: 12/15/2026
 ms.author: normesta
 ms.custom:
   - build-2025
@@ -310,40 +310,63 @@ The load was generated against a single 128 GiB file. With SMB Multichannel enab
 
 ## Metadata caching for SSD file shares
 
-Metadata caching is an enhancement for SSD Azure file shares that reduces metadata latency and raises metadata scale limits. The feature increases latency consistency and available IOPS, and it boosts network throughput. Both Windows and Linux clients can use it.
+Metadata caching enhances the performance and scalability of SSD Azure file shares by reducing metadata operation latency, improving latency consistency, and increasing achievable IOPS and throughput. The feature supports both Windows and Linux SMB clients.
 
-This feature improves the performance of the following metadata APIs:
+Metadata caching improves the performance of the following metadata operations:
 
 - Create
 - Open
 - Close
 - Delete
 
-Currently, the feature is only available for SSD file shares. There are no extra costs associated with using this feature. You can also [register to increase file handle limits for SSD file shares (preview)](#register-for-increased-file-handle-limits-preview).
+Metadata caching is available exclusively for SSD file shares at no additional cost. To further increase metadata scalability, you can also [register for increased file handle limits for SSD file shares (preview)](#register-for-increased-file-handle-limits-preview).
 
-### Register for the metadata caching feature
+### Region support
 
-To get started, register for the feature using the Azure portal or Azure PowerShell.
+Azure Files is transitioning from subscription-level opt-in registration to enabling metadata caching by default through a phased regional rollout.
+
+In the following Azure regions, Azure Files automatically enables metadata caching for all new and existing SSD storage accounts. You don't need to register or take any action.
+
+- Australia Central
+- Australia Central 2
+- Brazil Southeast
+- Germany North
+- Korea South
+- Mexico Central
+- North Central US
+- Norway East
+- Norway West
+- South Africa West
+- West Central US
+
+Microsoft will add more regions as the rollout progresses.
+
+### Register for metadata caching
+
+For regions where Azure Files doesn't yet enable metadata caching by default, you can register your subscription to enable the feature ahead of the regional rollout.
+
+You can register by using either the Azure portal or Azure PowerShell.
 
 # [Azure portal](#tab/portal)
 
 1. Sign in to the [Azure portal](https://portal.azure.com?azure-portal=true).
-1. Search for and select **Preview features**.
-1. Select the **Type** filter and select **Microsoft.Storage**.
-1. Select **Azure Premium Files Metadata Cache** and then select **Register**.
+2. Search for and select **Preview features**.
+3. Select the **Type** filter and select **Microsoft.Storage**.
+4. Select **Azure Premium Files Metadata Cache** and then select **Register**.
 
 # [Azure PowerShell](#tab/powershell)
 
-To register your subscription using Azure PowerShell, run the following commands. Replace `<your-subscription-id>` and `<your-tenant-id>` with your own values. 
+To register your subscription by using Azure PowerShell, run the following commands. Replace `<your-subscription-id>` and `<your-tenant-id>` with your own values. 
 
 ```azurepowershell-interactive
 Connect-AzAccount -SubscriptionId <your-subscription-id> -TenantId <your-tenant-id> 
 Register-AzProviderFeature -FeatureName AzurePremiumFilesMetadataCacheFeature -ProviderNamespace Microsoft.Storage 
 ```
+
 ---
 
 > [!IMPORTANT]
-> Although listed under Preview Features, we honor GA SLAs. After registering the feature, contact the [Azure Files team](mailto:azfilespreview@microsoft.com) for further instructions.
+> Although listed under Preview Features, the feature follows GA SLAs. Contact the [Azure Files team](mailto:azfilespreview@microsoft.com) for further questions.
 
 ### Performance improvements with metadata caching
 

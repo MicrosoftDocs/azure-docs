@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file describing how to configure an Azure function to work with Azure Digital Twins - CLI instructions
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/13/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 Run the following commands in [Azure Cloud Shell](https://shell.azure.com) or a [local Azure CLI](/cli/azure/install-azure-cli).

@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a researcher or scientist, I want to write effective prompts for my Discovery agents so that I can get accurate, reliable, and well-structured outputs for scientific workflows.
 ---
@@ -144,7 +144,7 @@ For analytical agents that handle complex reasoning:
 ```
 <reasoning_controls>
 - Think step-by-step before presenting conclusions.
-- Show your reasoning chain for statistical calculations.
+- For statistical calculations, provide inputs, formulas, any code you executed, and results that I can independently check.
 - When comparing hypotheses, list evidence for and against each.
 - Keep final summaries under five bullets.
 </reasoning_controls>

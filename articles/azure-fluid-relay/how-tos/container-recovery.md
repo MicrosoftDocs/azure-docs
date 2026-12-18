@@ -8,6 +8,8 @@ ms.topic: reference
 
 # Recovering container data
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 In this scenario, we explore data recovery. We consider data to be corrupted when container reaches an invalid state where it can't process further user actions. The outcome of corrupted state is container being unexpectedly closed. Often it's transient state, and upon reopening, the container may behave as expected. In a situation where a container fails to load even after multiple retries, we offer APIs and flows you can use to recover your data, as described below.
 
 ## How Fluid Framework and Azure Fluid Relay save state

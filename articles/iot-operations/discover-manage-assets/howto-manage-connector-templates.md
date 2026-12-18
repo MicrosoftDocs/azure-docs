@@ -1,8 +1,8 @@
 ---
 title: Create and manage connector template instances
 description: Learn how an IT administrator creates and manages connector template instances in Azure IoT Operations so OT users can connect devices to built-in connectors.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 10/27/2026

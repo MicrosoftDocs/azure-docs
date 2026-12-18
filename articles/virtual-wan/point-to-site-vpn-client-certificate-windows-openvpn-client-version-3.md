@@ -2,11 +2,11 @@
 title: 'Configure P2S VPN clients: certificate authentication: OpenVPN Client 3.x series - Windows'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure VPN clients for P2S User VPN configurations that use certificate authentication. This article applies to Windows and the OpenVPN Client 3.x series.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 02/04/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure OpenVPN Connect 3.x clients for P2S User VPN certificate authentication connections - Windows

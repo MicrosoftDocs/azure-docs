@@ -1,7 +1,7 @@
 ---
 description: This article provides step-by-step instructions to deploy Azure Cloud Shell in a private virtual network.
 ms.contributor: mbifeld
-ms.date: 10/28/2026
+ms.date: 12/17/2026
 ms.topic: how-to
 ms.custom: devx-track-arm-template
 title: Deploy Azure Cloud Shell in a virtual network with quickstart templates
@@ -228,7 +228,8 @@ subscription.
 ## 5. Configure Cloud Shell to use a virtual network
 
 After you deploy your private Cloud Shell instance, each Cloud Shell user must change their
-configuration to use the new private instance.
+configuration to use the new private instance. To connect, each user needs read access to the
+Cloud Shell container subnet.
 
 If you used the default Cloud Shell instance before you deployed the private instance, you must
 reset your user settings:

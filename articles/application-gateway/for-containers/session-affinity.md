@@ -2,11 +2,11 @@
 title: Session affinity overview for Azure Application Gateway for Containers
 description: Learn how to configure session affinity for Azure Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 07/02/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud administrator, I want to configure session affinity in the application gateway for my containers, so that I can ensure user requests are consistently routed to the same server for improved data management and application performance.
 ---
 

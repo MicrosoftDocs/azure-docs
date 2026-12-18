@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 ms.service: azure-digital-twins
 description: include for a note about property errors in visual experiences
 ms.topic: include
 ms.date: 03/06/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 >[!NOTE]

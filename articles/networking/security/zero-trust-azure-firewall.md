@@ -1,8 +1,8 @@
 ---
 title: Zero Trust recommendations for Azure Firewall
 description: Review Zero Trust security recommendations for Azure Firewall to help enforce network security policies across your virtual networks.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: best-practice
 ms.date: 03/17/2026

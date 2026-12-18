@@ -1,13 +1,13 @@
 ---
 title: Secure your IoT solutions
 description: Learn how to secure IoT solutions, with best practices for cloud-connected and edge-connected solutions. Includes recommendations for assets, devices, data, and infrastructure.
-author: dominicbetts
+author: diberry
 ms.service: azure-iot
 services: iot
 ms.topic: best-practice
 ms.custom: horz-security
 ms.date: 07/07/2026
-ms.author: dobett
+ms.author: diberry
 # Customer intent: As a solution builder, I want a high-level overview of the key concepts around securing a typical Azure IoT solution.
 ---
 

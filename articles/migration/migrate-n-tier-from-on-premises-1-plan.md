@@ -1,8 +1,8 @@
 ---
 title: Plan your n-tier workload migration from on-premises to Azure
 description: Learn how to plan an n-tier workload migration from on-premises to Azure, including scope, assumptions, and target architecture decisions.
-ms.author: rhackenberg
-author: reginahack
+ms.author: diberry
+author: diberry
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub

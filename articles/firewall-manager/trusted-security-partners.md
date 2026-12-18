@@ -1,12 +1,12 @@
 ---
 title: What are Azure Firewall Manager security partner providers?
 description: Learn about Azure Firewall Manager security partner providers
-author: duongau
+author: diberry
 ms.service: azure-firewall-manager
 services: firewall-manager
 ms.topic: concept-article
 ms.date: 01/09/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

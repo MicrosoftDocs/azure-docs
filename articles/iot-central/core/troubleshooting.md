@@ -2,8 +2,8 @@
 title: Troubleshooting in Azure IoT Central
 description: Troubleshoot and resolve issues with device connections and data export configurations in your IoT Central application
 services: iot-central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/07/2025
 ms.topic: troubleshooting
 ms.service: azure-iot-central

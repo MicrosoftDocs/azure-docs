@@ -1,8 +1,8 @@
 ---
 title: Overview of Azure Firewall service tags
 description: A service tag represents a group of IP address prefixes to help minimize complexity for security rule creation.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

@@ -2,7 +2,7 @@
 title: Use .NET to manage ACLs in Azure Data Lake Storage
 titleSuffix: Azure Storage
 description: Use .NET to manage access control lists (ACL) in storage accounts that has hierarchical namespace (HNS) enabled.
-author: pauljewellmsft
+author: diberry
 
 ms.service: azure-data-lake-storage
 ms.date: 09/06/2024

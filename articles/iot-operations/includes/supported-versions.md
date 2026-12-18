@@ -1,11 +1,11 @@
 ---
 title: Include file
 description: Include file with details of currently supported versions
-author: dominicbetts
+author: diberry
 ms.topic: include
 ms.date: 05/06/2026
 ms.service: azure-iot-operations
-ms.author: dobett
+ms.author: diberry
 ---
 
 Microsoft supports three generally available (GA) versions of Azure IoT Operations at any time: the latest version, and the two previous minor versions. Additionally, preview versions are available for testing new features.

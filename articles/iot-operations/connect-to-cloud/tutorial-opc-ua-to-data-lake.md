@@ -1,10 +1,10 @@
 ---
 title: "Tutorial: Send data from an OPC UA server to Azure Data Lake Storage Gen 2 using Azure IoT Operations"
 description: Learn how to send data from an OPC UA server to Azure Data Lake Storage Gen 2 using Azure IoT Operations.
-author: dominicbetts
+author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
-ms.author: dobett
+ms.author: diberry
 ms.topic: tutorial
 ms.date: 06/26/2026
 ms.custom: sfi-image-nochange

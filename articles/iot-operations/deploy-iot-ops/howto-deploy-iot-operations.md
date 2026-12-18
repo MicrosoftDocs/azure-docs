@@ -1,8 +1,8 @@
 ---
 title: Deploy Azure IoT Operations to a Production Cluster
 description: Use the Azure portal or follow the Azure CLI-only deployment path to deploy Azure IoT Operations with secure settings.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.custom: ignite-2023, devx-track-azurecli

@@ -1,12 +1,12 @@
 ---
 title: Introduction to Azure IoT
 description: Introduction explaining Azure IoT on Azure, including how IoT Hub and Azure IoT Operations are part of the Azure IoT portfolio and the adaptive cloud approach.
-author: dominicbetts
+author: diberry
 ms.service: azure-iot
 services: iot
 ms.topic: overview
 ms.date: 04/15/2026
-ms.author: dobett
+ms.author: diberry
 #Customer intent: As a newcomer to IoT, I want to understand what IoT is, what services are available, and examples of business cases so I can figure out where to start.
 
 ---

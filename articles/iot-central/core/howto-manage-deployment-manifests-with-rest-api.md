@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Central deployment manifests and the REST API
 description: How to use the IoT Central REST API to manage IoT Edge deployment manifests in an IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 03/04/2024
 ms.topic: how-to
 ms.service: azure-iot-central

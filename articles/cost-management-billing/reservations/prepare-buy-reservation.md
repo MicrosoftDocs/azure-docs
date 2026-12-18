@@ -2,7 +2,7 @@
 title: Buy an Azure reservation
 description: Learn about important points to help you buy an Azure reservation.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

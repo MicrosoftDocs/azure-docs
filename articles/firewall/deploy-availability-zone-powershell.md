@@ -2,11 +2,11 @@
 title: Deploy Azure Firewall with Availability Zones
 description: Learn how to deploy Azure Firewall with platform-managed zone redundancy, without specifying availability zones, and review regional rollout coverage.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 10/09/2026
-ms.author: duau 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell, references_regions
 # Customer intent: "As a cloud administrator, I want to deploy Azure Firewall across multiple Availability Zones, so that I can ensure high availability and enhance the reliability of my network security infrastructure."
 ---

@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 02/12/2025
- ms.author: duau
+ ms.author: diberry
 
 #Customer intent: this file is used for both virtual wan and vpn gateway articles.
 ---

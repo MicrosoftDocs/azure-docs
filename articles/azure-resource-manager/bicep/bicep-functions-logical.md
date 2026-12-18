@@ -3,7 +3,7 @@ title: Bicep functions - logical
 description: Describes the functions to use in a Bicep file to determine logical values.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 
 # Logical functions for Bicep
@@ -24,7 +24,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
-| arg1 |Yes |string or int |The value to convert to a boolean. String value "true" with any combination of upper and lower case characters (for example "True", "TRUE", "tRue", "true") are considered to be equivalent and represent the boolean value of `true`, otherwise `false`. Integer value 0 is considered to be `false` and all other integers are considered to be `true`.  |
+| arg1 |Yes |string, int, or bool |The value to convert to a boolean. Case-insensitive strings `"true"` and `"false"` (with optional leading or trailing whitespace) convert to `true` and `false`, respectively; other strings (such as `'foo'` or `'1'`) fail with a conversion error at deployment time (or with `BCP338` when evaluated in a `.bicepparam` file). Integer `0` converts to `false`, and all other integers convert to `true`. Boolean values are returned unchanged. |
 
 ### Return value
 
@@ -56,7 +56,7 @@ The output from the preceding example with the default values is:
 | trueInt2 | Bool | true |
 | trueInt1 | Bool | true |
 | trueIntNeg1 | Bool | true |
-| falseInt | Bool | false |
+| falseInt0 | Bool | false |
 
 ## Next steps
 

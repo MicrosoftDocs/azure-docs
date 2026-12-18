@@ -1,8 +1,8 @@
 ---
 title: Configure storage and retention for the media connector
 description: Configure storage roots, persistent volumes, retention policies, and publication limits for the Azure IoT Operations media connector.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: how-to

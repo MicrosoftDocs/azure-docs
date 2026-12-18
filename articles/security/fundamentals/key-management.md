@@ -2,11 +2,11 @@
 title: Overview of key management in Azure
 description: Overview of Azure key management solutions. Compare Azure Key Vault, Managed HSM, Cloud HSM, Payment HSM, and Payment HSM v2 by compliance, pricing, and capabilities.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.topic: article
 ms.date: 11/09/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ms.collection:
   - zerotrust-extra

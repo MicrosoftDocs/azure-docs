@@ -3,12 +3,12 @@ title: What is Azure Load Balancer?
 titleSuffix: Azure Load Balancer
 description: Learn what Azure Load Balancer is, its key features, and how it supports scalable, highly available cloud workloads. Discover scenarios and benefits for your organization.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: overview
 ms.date: 07/07/2026
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 ms.custom: portfolio-consolidation-2025
 #customer intent: As an IT administrator, I want to understand what Azure Load Balancer is so that I can decide if it fits my organization's needs.
 ---

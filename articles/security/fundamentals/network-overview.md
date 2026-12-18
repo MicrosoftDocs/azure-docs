@@ -2,14 +2,14 @@
 title: Azure network security overview
 description: Learn about Azure network security concepts, including access control, Azure Firewall, secure remote access, load balancing, DNS, and DDoS protection.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: bedf411a-0781-47b9-9742-d524cf3dbfc1
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 #Customer intent: IT pros and decision makers need information on the network security controls available in Azure.
 

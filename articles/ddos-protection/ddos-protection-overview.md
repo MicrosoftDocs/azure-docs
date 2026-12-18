@@ -2,11 +2,11 @@
 title: Azure DDoS Protection Overview
 description: Get always-on traffic monitoring, adaptive real-time tuning, and DDoS mitigation analytics with Azure DDoS Protection. Sign up now.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: overview
 ms.date: 10/21/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: references_regions
 # Customer intent: As a cloud infrastructure manager, I want to implement DDoS protection for my applications, so that I can enhance security and ensure high availability during potential DDoS attacks.
 ---

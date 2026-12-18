@@ -1,8 +1,8 @@
 ---
 title: Best practices for Azure Service Fabric security
 description: Learn best practices for securing Azure Service Fabric clusters, certificates, TLS, network isolation, Key Vault, and role assignments.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ai-usage: ai-assisted
 ms.service: security
 ms.subservice: security-fundamentals

@@ -2,14 +2,14 @@
 title: Migration Checklist - Azure App Service on Arc-enabled Kubernetes to Azure Container Apps on Arc-enabled Kubernetes
 description: Learn what needs to be done to migrate from Azure App Service on Arc-enabled Kubernetes to Azure Container Apps on Arc-enabled Kubernetes.
 ms.topic: how-to
-ms.date: 09/02/2025
+ms.date: 12/15/2026
 ms.author: anwestg
 author: btardif
 ms.service: azure-app-service
 ---
 # Migrate from Azure App Service on Arc-enabled Kubernetes to Azure Container Apps on Arc-enabled Kubernetes
 
-This article provides a checklist of items and considerations for you to work through in migrating from Azure App Service on Arc-enabled Kubernetes.
+[Azure App Service on Arc-enabled Kubernetes was retired on March 31, 2026](https://azure.microsoft.com/updates/?id=500016). This article provides a checklist of considerations for migrating workloads to Azure Container Apps on Arc-enabled Kubernetes.
 
 ## Assessment and planning
 
@@ -25,12 +25,12 @@ resources
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli-interactive
-az graph query -q "resources | where type =~ 'microsoft.web/sites" and kind contains 'app,linux,kubernetes'"
+az graph query -q "resources | where type =~ 'microsoft.web/sites' and kind contains 'app,linux,kubernetes'"
 ```
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell-interactive
-Search-AzGraph -Query "resources | where type=~ 'microsoft.web/sites" and kind contains 'app,linux,kubernetes'"
+Search-AzGraph -Query "resources | where type =~ 'microsoft.web/sites' and kind contains 'app,linux,kubernetes'"
 ```
 ---
 
@@ -59,30 +59,30 @@ Search-AzGraph -Query "resources | where type=~'microsoft.web/kubeenvironments'"
 KubernetesConfigurationResources 
 | where type =~ 'microsoft.kubernetesconfiguration/extensions' 
 | where properties.ExtensionType == 'microsoft.web.appservice' 
-| project clusterresourceid = trim_end('/providers/Microsoft.KubernetesConfiguration/Extensions/.*', ['id']), name, location
+| project clusterresourceid = trim_end('(?i)/providers/microsoft.kubernetesconfiguration/extensions/.*', id), name, location
 ```
 
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli-interactive
-az graph query -q "KubernetesConfigurationResources | where type =~ 'microsoft.kubernetesconfiguration/extensions' | where properties.ExtensionType == 'microsoft.web.appservice' | project clusterresourceid = trim_end('/providers/Microsoft.KubernetesConfiguration/Extensions/.*', ['id']), name, location"
+az graph query -q "KubernetesConfigurationResources | where type =~ 'microsoft.kubernetesconfiguration/extensions' | where properties.ExtensionType == 'microsoft.web.appservice' | project clusterresourceid = trim_end('(?i)/providers/microsoft.kubernetesconfiguration/extensions/.*', id), name, location"
 ```
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell-interactive
-Search-AzGraph -Query "KubernetesConfigurationResources | where type =~ 'microsoft.kubernetesconfiguration/extensions' | where properties.ExtensionType == 'microsoft.web.appservice' | project clusterresourceid = trim_end('/providers/Microsoft.KubernetesConfiguration/Extensions/.*', ['id']), name, location"
+Search-AzGraph -Query "KubernetesConfigurationResources | where type =~ 'microsoft.kubernetesconfiguration/extensions' | where properties.ExtensionType == 'microsoft.web.appservice' | project clusterresourceid = trim_end('(?i)/providers/microsoft.kubernetesconfiguration/extensions/.*', id), name, location"
 ```
 ---
 
 ## Remove Application Services extension from Arc-enabled Kubernetes clusters 
 
-The Azure Container Apps on Arc-enabled Kubernetes extension can't be installed on a cluster that already has the Application services extension installed on it. You must either remove the Application services extension from your connected cluster first or install the Azure Container Apps on Arc-enabled Kubernetes extension on a new cluster.
+You can't install the Azure Container Apps on Arc-enabled Kubernetes extension on a cluster that already has the Application Services extension installed. Use a new cluster to migrate workloads before removing the old extension, or plan for downtime while removing it from the existing cluster. Review the [Container Apps on Azure Arc requirements](../container-apps/azure-arc-overview.md#limitations) before proceeding.
 
 ### Uninstall the extension to use the same cluster
 
 To uninstall the Application services extension, you must:
 
-1. Delete any App Service Kubernetes Environments, associated Web Applications, and App Service Plans from the connected cluster.
+1. Back up or migrate your workloads, then delete the associated Web Applications and App Service Plans and the App Service Kubernetes Environments.
 1. Uninstall the Application services extension from your connected cluster.
 
 ## Set up Azure Container Apps on Arc-enabled Kubernetes
@@ -93,17 +93,17 @@ To uninstall the Application services extension, you must:
 1. The cluster **must** be connected to one of the supported [Azure Regions](../container-apps/azure-arc-overview.md#limitations).
 1. All Container Apps must be deployed in Linux containers. No Windows support is available.
 
-If your cluster satisfies these requirements, then follow the documentation to [Enable Azure Container Apps on Azure Arc-enabled Kubernetes](../container-apps/azure-arc-enable-cluster.md)).
+If your cluster satisfies these requirements, follow the documentation to [enable Azure Container Apps on Azure Arc-enabled Kubernetes](../container-apps/azure-arc-enable-cluster.md).
 
 ## Create Container Apps
 
-For any applications that you're migrating from Azure App Service on Arc-enabled Kubernetes to Azure Container Apps on Arc-enabled Kubernetes, you must containerize them before deploying.
+Azure Container Apps runs applications in containers. Prepare a container image for each application you're migrating.
 
-You can deploy your application from an [existing container image](https://aka.ms/acaonarck8sup), [deploy from code](https://aka.ms/acaonarck8sup), or [deploy from code in GitHub](https://aka.ms/acaonarck8sup) 
+For deployment steps, see [Create a container app on Azure Arc-enabled Kubernetes](../container-apps/azure-arc-create-container-app.md).
 
 ## Related content
 
-* [Azure Container Apps on Azure Arc=enabled Kubernetes - Overview](../container-apps/azure-arc-overview.md)
+* [Azure Container Apps on Azure Arc-enabled Kubernetes - Overview](../container-apps/azure-arc-overview.md)
 * [Setup Azure Container Apps on Azure Arc-enabled Kubernetes](../container-apps/azure-arc-enable-cluster.md)
 * [Tutorial: Create an Azure Container App on Azure Arc-enabled Kubernetes](../container-apps/azure-arc-create-container-app.md)
 

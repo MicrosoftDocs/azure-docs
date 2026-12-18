@@ -1,8 +1,8 @@
 ---
 title: Connect devices with X.509 certificates to your application
 description: This article describes how devices can use X.509 certificates to authenticate to your application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.service: azure-iot-central

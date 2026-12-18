@@ -2,8 +2,8 @@
 title: Use Azure Digital Twins Explorer (preview)
 titleSuffix: Azure Digital Twins
 description: Learn how to use all the features of Azure Digital Twins Explorer (preview)
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 03/06/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

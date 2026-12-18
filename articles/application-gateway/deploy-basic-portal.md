@@ -3,10 +3,10 @@ title: Deploy Application Gateway Basic (Preview)
 titleSuffix: Azure Application Gateway
 description: Learn how to deploy Application Gateway Basic. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.topic: how-to
 ms.date: 08/04/2026
-ms.author: mbender
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.custom:
   - mvc

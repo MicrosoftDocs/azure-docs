@@ -5,8 +5,8 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/09/2026
-ms.author: juergent
-author: msjuergent
+ms.author: radeltch
+author: rdeltcheva
 # Customer intent: As an IT professional deploying SAP Business One, I want to follow best practices for configuring Azure Virtual Machines, so that I can ensure optimal performance and reliability for the application and its database.
 ---
 

@@ -248,7 +248,7 @@ Event Grid webhooks require validation when you create them. You can validate by
    curl -X GET https://my-azure-webapp.azurewebsites.net
    ```
 
-1. Open the **Azure portal** and navigate to your App Configuration resource associated with your application. Select **Configuration Explorer** under **Operations** and update the values of the following keys:
+1. Open the **Azure portal** and navigate to your App Configuration resource associated with your application. Select **Configuration explorer** under **Configuration management** and update the values of the following keys:
 
     | Key | Value |
     |---|---|

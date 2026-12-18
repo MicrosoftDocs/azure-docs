@@ -1,8 +1,8 @@
 ---
 title: Common use cases and patterns for data flow graphs
 description: Choose data flow graph patterns for enrichment, correlation, noise reduction, routing, prediction, and model updates.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: concept-article

@@ -3,8 +3,8 @@ title: Use the REST API to manage IoT Central applications
 description: This article describes how to create and manage your IoT Central applications with the REST API. Includes managing dashboards and file uploads.
 services: iot-central
 ms.service: azure-iot-central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.custom: sfi-ropc-nochange

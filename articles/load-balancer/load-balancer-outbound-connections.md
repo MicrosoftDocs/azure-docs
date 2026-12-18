@@ -3,11 +3,11 @@ title: Source Network Address Translation (SNAT) for outbound connections
 titleSuffix: Azure Load Balancer
 description: Learn how Azure Load Balancer is used for outbound internet connectivity using Source Network Address Translation (SNAT).
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 07/07/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to configure Source Network Address Translation (SNAT) for my virtual machines, so that I can ensure secure and reliable outbound internet connectivity while managing SNAT port allocation effectively to avoid exhaustion."
 ---
 

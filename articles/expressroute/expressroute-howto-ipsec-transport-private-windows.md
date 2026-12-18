@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute private peering: Configure IPsec transport mode - Windows hosts'
 description: How to enable IPsec transport mode between Azure Windows VMs and on-premises Windows hosts through ExpressRoute private peering using GPOs and OUs.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure IPsec transport mode for ExpressRoute private peering

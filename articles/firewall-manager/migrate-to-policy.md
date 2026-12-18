@@ -1,12 +1,12 @@
 ---
 title: Migrate Azure Firewall configurations to Azure Firewall policy using PowerShell
 description: Learn How to migrate Azure Firewall configurations to Azure Firewall policy
-author: duongau
+author: diberry
 ms.service: azure-firewall-manager
 services: firewall-manager
 ms.topic: how-to
 ms.date: 01/10/2025
-ms.author: duau 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 ---
 

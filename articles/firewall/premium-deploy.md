@@ -2,7 +2,7 @@
 title: Deploy and configure Azure Firewall Premium
 description: Learn how to deploy and configure Azure Firewall Premium.
 author: duau
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 03/28/2026

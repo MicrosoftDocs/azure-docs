@@ -1,8 +1,8 @@
 ---
 title: Health status reason codes reference
 description: Reference guide for health status reason codes used by Azure IoT Operations components to report runtime health issues.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.date: 11/05/2026
 ms.topic: reference

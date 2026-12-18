@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Operations versions, support, and licensing
 description: Explore supported versions, environments, dependencies, and licensing for Azure IoT Operations deployments.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: overview
 ms.date: 11/19/2026

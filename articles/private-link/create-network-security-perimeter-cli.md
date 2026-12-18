@@ -2,8 +2,8 @@
 title: Quickstart - Create a network security perimeter - Azure CLI
 titleSuffix: Azure Private Link
 description: Learn how to create a network security perimeter for an Azure resource using Azure CLI. This example demonstrates the creation of a network security perimeter for an Azure Key Vault.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.custom:
   - ignite-2024

@@ -1,8 +1,8 @@
 ---
 title: Event log options for Azure Virtual Network Manager
 description: This article covers the event log options for Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-virtual-network-manager
 ms.date: 07/17/2026

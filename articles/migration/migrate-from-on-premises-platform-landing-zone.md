@@ -1,8 +1,8 @@
 ---
 title: Azure landing zones for on-premises experts
 description: Learn about the platform landing zone decisions and build tasks that prepare Azure to receive workloads migrating from on-premises.
-ms.author: rhackenberg
-author: reginahack
+ms.author: diberry
+author: diberry
 ms.date: 08/21/2026
 ms.topic: concept-article
 ms.custom: migration-hub

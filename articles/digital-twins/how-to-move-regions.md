@@ -2,8 +2,8 @@
 title: Move instance to a different Azure region
 titleSuffix: Azure Digital Twins
 description: Learn how to move an Azure Digital Twins instance from one Azure region to another.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 06/19/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

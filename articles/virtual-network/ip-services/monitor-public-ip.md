@@ -3,8 +3,8 @@ title: Monitor Public IP addresses
 description: Start here to learn how to monitor Azure Public IP addresses by using Azure Monitor.
 ms.date: 07/21/2024
 ms.topic: concept-article
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.custom:

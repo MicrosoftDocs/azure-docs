@@ -320,7 +320,7 @@ Add one or more decorators to each of the following elements:
 The following table lists the decorators:
 
 | Decorator | Apply to element | Apply to data type | Argument | Description |
-| --------- | ---- | ----------- | ------- |
+| --------- | ---- | ----------- | ------- | ------- |
 | allowed | [param](./parameters.md#allowed-values) | all | array | Use this decorator to make sure the user provides correct values. This decorator is permitted only on `param` statements. To declare that a property must be one of a set of predefined values in a [`type`](./user-defined-data-types.md) or [`output`](./outputs.md) statement, use [union type syntax](./data-types.md#union-types). You can also use union type syntax in `param` statements.|
 | batchSize |[module](./modules.md#batchsize), [resource](./resource-declaration.md#batchsize) | N/A | integer | Set up instances to deploy sequentially. |
 | retryOn | [resource](./resource-declaration.md#retryon) | N/A | array, int | Retry a resource deployment when specified error codes are returned. Accepts a list of error code strings and an optional retry count. ARM stops at that count or at its service retry limit, whichever is lower. For more information, see [Handle optional resources and transient failures](./resilient-optional-resources.md#pattern-retry-transient-resource-failures). |
@@ -332,6 +332,8 @@ The following table lists the decorators:
 | metadata | [func](./user-defined-functions.md#metadata), [output](./outputs.md#metadata), [param](./parameters.md#metadata), [type](./user-defined-data-types.md#metadata) | all | object | Custom properties to apply to the elements. Can include a description property that's equivalent to the description decorator. |
 | minLength | [param](./parameters.md#length-constraints), [output](./outputs.md#length-constraints), [type](./user-defined-data-types.md#length-constraints) | array, string | int | The minimum length for string and array elements. The value is inclusive. |
 | minValue | [param](./parameters.md#integer-constraints), [output](./outputs.md#integer-constraints), [type](./user-defined-data-types.md#integer-constraints) | int | int | The minimum value for the integer elements. This value is inclusive. |
+| nullIfNotFound | [existing resource](./resource-declaration.md#nullifnotfound) | N/A | none | Evaluate the resource symbol to `null` when the existing resource isn't found, instead of failing the deployment. |
+| onlyIfNotExists | [resource](./resource-declaration.md#onlyifnotexists) | N/A | none | Create the resource only if it doesn't exist. An existing resource is left unchanged. |
 | sealed | [param](./parameters.md#sealed), [type](./user-defined-data-types.md#sealed), [output](./outputs.md#sealed) | object | none | Elevate [BCP089](./diagnostics/bcp089.md) from a warning to an error when a property name of a user-defined data type is likely a typo. For more information, see [Elevate error level](./user-defined-data-types.md#elevate-error-level). |
 | secure | [param](./parameters.md#secure-parameters), [type](./user-defined-data-types.md#secure-types) | string, object | none | Marks the parameter as secure. The value for a secure parameter isn't saved to the deployment history and isn't logged. For more information, see [Secure strings and objects](data-types.md#secure-strings-and-objects). |
 

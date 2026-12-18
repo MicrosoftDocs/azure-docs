@@ -8,8 +8,8 @@ metadata:
   description: Learn how to use Azure Load Balancer to efficiently distribute traffic and improve application scalability. Explore quickstarts, tutorials, and how-to guides for deploying load balancers in virtual machines, cloud resources, and cross-premises networks.
   ms.service: azure-load-balancer
   ms.topic: landing-page
-  author: mbender-ms
-  ms.author: mbender
+  author: diberry
+  ms.author: diberry
   ms.date: 01/28/2026
   ms.custom: engagement-fy23, seo-FY24Q2
 

@@ -1,8 +1,8 @@
 ---
 title: Deploy Azure IoT Operations by using Azure CLI
 description: Deploy Azure IoT Operations to an Arc-enabled Kubernetes cluster using Azure CLI. Create dependencies, select a runtime, and configure secure settings.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.custom: devx-track-azurecli

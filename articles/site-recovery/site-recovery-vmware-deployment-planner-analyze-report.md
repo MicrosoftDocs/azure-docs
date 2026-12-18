@@ -5,7 +5,7 @@ author: diberry
 ms.service: azure-site-recovery
 ms.topic: concept-article
 ms.author: diberry
-ms.date: 04/06/2026
+ms.date: 12/07/2026
 ms.custom: sfi-image-nochange
 
 # Customer intent: "As an IT administrator, I want to analyze the Deployment Planner report for VMware disaster recovery to Azure, so that I can determine the necessary resources and bandwidth required to ensure a successful migration and maintain an effective disaster recovery strategy."
@@ -177,7 +177,7 @@ You might have a situation where you know that you cannot set a bandwidth of mor
 
 **Log Storage Account Type**: All the replication logs are stored in a standard storage account.
 
-**Suggested Prefix for Storage Account**: The suggested three-character prefix that can be used for naming the cache storage account. You can use your own prefix, but the tool's suggestion follows the [partition naming convention for storage accounts](../storage/blobs/storage-performance-checklist.md).
+**Suggested Prefix for Storage Account**: The suggested three-character prefix that can be used for naming the cache storage account. You can use your own prefix, but the tool's suggestion follows the [partition naming convention for storage accounts](../storage/blobs/storage-designing-for-best-practices-blob.md).
 
 **Suggested Log Account Name**: The storage-account name after you include the suggested prefix. Replace the name within the angle brackets (< and >) with your custom input.
 

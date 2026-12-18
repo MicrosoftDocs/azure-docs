@@ -1,8 +1,8 @@
 ---
 title: Decommission Your Amazon Web Services (AWS) Workload After You Migrate to Azure
 description: Learn how to decommission AWS resources after you migrate a single workload from AWS to Azure. Create final backups, delete resources, and establish new baselines.
-ms.author: rhackenberg
-author: reginahack
+ms.author: diberry
+author: diberry
 ai-usage: ai-assisted
 ms.date: 02/13/2026
 ms.topic: concept-article

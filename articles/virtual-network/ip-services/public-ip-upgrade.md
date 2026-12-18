@@ -1,8 +1,8 @@
 ---
 title: 'Upgrade a public IP address'
 description: Learn to upgrade a basic SKU public IP address to a standard SKU ip address using the Azure portal, Azure CLI, or Azure PowerShell.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 09/05/2025
 ms.service: azure-virtual-network
 ms.subservice: ip-services

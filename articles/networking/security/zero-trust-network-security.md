@@ -1,8 +1,8 @@
 ---
 title: Azure network security Zero Trust recommendations
 description: Review Zero Trust security recommendations for Azure network security services including Azure DDoS Protection, Azure Firewall, and Azure Web Application Firewall.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: best-practice
 ms.date: 03/17/2026

@@ -1,8 +1,8 @@
 ---
 title: "Quickstart: Get insights from your processed data"
 description: "Quickstart: Use a real-time dashboard to capture insights from the OPC UA data you sent to Event Hubs."
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: quickstart
 ms.date: 10/28/2026

@@ -1,9 +1,9 @@
 ---
-author: baanders
+author: diberry
 description: include file for Azure Digital Twins - model instructions for command line tutorial
 ms.topic: include
 ms.date: 3/5/2021
-ms.author: baanders
+ms.author: diberry
 ---
 
 1. Update the version number, to indicate that you are providing a more-updated version of this model. Do this by changing the *1* at the end of the `@id` value to a *2*. Any number greater than the current version number will also work.

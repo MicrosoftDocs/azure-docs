@@ -1,8 +1,8 @@
 ---
 title: Choose an Azure IoT service
 description: Describes the collection of services and technologies you can use to build Azure IoT cloud-based and edge-based solutions.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 services: iot
 ms.topic: product-comparison

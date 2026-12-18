@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall SNAT private IP address ranges
 description: Learn how to configure SNAT private IP address ranges and auto-learn SNAT routes in Azure Firewall.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 08/31/2026
