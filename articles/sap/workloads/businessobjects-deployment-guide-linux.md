@@ -3,7 +3,6 @@ title: SAP BusinessObjects BI platform deployment on Azure for Linux | Microsoft
 description: Deploy and configure SAP BusinessObjects BI platform on Azure for Linux
 services: virtual-machines-windows,virtual-network,storage,azure-netapp-files,azure-files,mysql
 author: dennispadia
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
