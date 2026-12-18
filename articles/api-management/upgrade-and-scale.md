@@ -5,7 +5,7 @@ description: This article describes how to upgrade and scale an Azure API Manage
 
 ms.service: azure-api-management
 ms.topic: how-to
-ms.date: 11/11/2025
+ms.date: 12/17/2026
 ms.custom:
   - engagement-fy23
   - build-2025
@@ -99,10 +99,6 @@ You can use the portal to scale your API Management instance. How you scale depe
 
 ## Downtime during scaling up and down
 If you're scaling from or to the **Developer** tier, there will be downtime. Otherwise, there is no downtime. 
-
-## Compute isolation
-
-If your security requirements include [compute isolation](../azure-government/azure-secure-isolation-guidance.md#compute-isolation), you can use the **Isolated** pricing tier. This tier ensures the compute resources of an API Management service instance consume the entire physical host and provide the necessary level of isolation required to support, for example, US Department of Defense Impact Level 5 (IL5) workloads. To get access to the Isolated tier, [create a support request](/azure/azure-portal/supportability/how-to-create-azure-support-request). 
 
 ## Related content
 
