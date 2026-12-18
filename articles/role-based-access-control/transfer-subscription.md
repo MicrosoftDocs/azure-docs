@@ -102,7 +102,7 @@ Several Azure resources have a dependency on a subscription or a directory. Depe
 To get a list of some of the Azure resources that are impacted when you transfer a subscription, you can also run a query in [Azure Resource Graph](../governance/resource-graph/overview.md). For a sample query, see [List impacted resources when transferring an Azure subscription](../governance/resource-graph/samples/samples-by-category.md#list-impacted-resources-when-transferring-an-azure-subscription).
 
 > [!IMPORTANT]
-> Certain locations may be unavailable for tenant transfers due to Azure System policies. 
+> Certain locations might be unavailable for tenant transfers due to Azure System policies. 
 > [Resolve location ineligible errors](/azure/azure-resource-manager/troubleshooting/error-region-access-policy)
 
 ## Prerequisites
