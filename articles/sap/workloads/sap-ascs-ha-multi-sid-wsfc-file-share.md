@@ -2,7 +2,6 @@
 title: SAP ASCS/SCS instance multi-SID high availability with Windows Server Failover Clustering and file share on Azure
 description:  Multi-SID high availability for SAP ASCS/SCS instances with Windows Server Failover Clustering and file share on Azure
 author: rdeltcheva
-manager: juergent
 ms.assetid: cbf18abe-41cb-44f7-bdec-966f32c89325
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
