@@ -4,7 +4,6 @@ description: Learn about using Azure Files SSD NFS and SMB for SAP workloads.
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-manager: msjuergent
 author: msftrobiro
 ms.author: robiro
 ms.date: 03/12/2026

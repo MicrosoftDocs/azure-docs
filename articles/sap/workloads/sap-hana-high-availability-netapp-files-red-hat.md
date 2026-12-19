@@ -3,7 +3,6 @@ title: High availability of SAP HANA scale-up with Azure NetApp Files on RHEL | 
 description: Establish high availability of SAP HANA with Azure NetApp Files on Azure Virtual Machines.
 services: virtual-machines-linux
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article

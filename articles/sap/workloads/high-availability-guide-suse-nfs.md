@@ -3,13 +3,10 @@ title: High availability for NFS on Azure VMs on SUSE Linux Enterprise Server | 
 description: High availability for NFS on Azure VMs on SUSE Linux Enterprise Server
 services: virtual-machines-windows,virtual-network,storage
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
-
 ms.date: 02/02/2026
-
 ms.author: radeltch
 ms.custom:
   - linux-related-content

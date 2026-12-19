@@ -3,7 +3,6 @@ title: Azure Files NFS Encryption in Transit for SAP on Azure Systems
 description: Setup guide for Azure Files NFS Encryption In Transit for SAP on Azure Systems
 services: virtual-machines-windows,virtual-network,storage
 author: anjanbanerjee
-manager: rdeltcheva
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: tutorial

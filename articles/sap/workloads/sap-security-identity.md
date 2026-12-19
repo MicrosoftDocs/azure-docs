@@ -3,7 +3,6 @@ title: Secure Azure Identity for SAP Applications
 description: This article provides a link collection and guidance about secure identity for SAP applications.
 services: virtual-machines-windows,virtual-network,storage
 author: cgardin
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
