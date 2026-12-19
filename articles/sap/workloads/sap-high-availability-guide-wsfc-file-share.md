@@ -7,7 +7,6 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-windows
-manager: juergent
 author: rdeltcheva
 ms.author: radeltch
 ms.date: 03/03/2026
