@@ -3,7 +3,6 @@ title: Azure VMs high availability for SAP NW on SLES with Azure NetApp Files| M
 description: High-availability guide for SAP NetWeaver on SUSE Linux Enterprise Server with Azure NetApp Files for SAP applications
 services: virtual-machines-windows,virtual-network,storage
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
