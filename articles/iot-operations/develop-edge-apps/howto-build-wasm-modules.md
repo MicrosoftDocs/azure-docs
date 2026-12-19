@@ -95,7 +95,7 @@ docker pull eclipse-mosquitto
 
 # [Standard tools](#tab/tools)
 
-If you're developing using Rust, install the Rust toolchain and add the WASI Preview 2 target:
+If you're developing with Rust, install Rust 1.88 or later and add the WASI Preview 2 target:
 
 ```bash
 # Install Rust toolchain
@@ -316,7 +316,7 @@ Open the `operators/filter/src/lib.rs` file and replace the contents with the fo
 
 ```rust
 mod filter_operator {
-    use wasm_graph_sdk::macros::filter_operator;
+    use azure_iot_operations_wasm_graph::macros::filter_operator;
     use serde_json::Value;
 
     fn filter_init(_configuration: ModuleConfiguration) -> bool {
@@ -356,11 +356,12 @@ mod filter_operator {
 }
 ```
 
-Open the `operators/filter/Cargo.toml` file and add the following dependencies:
+In `operators/filter/Cargo.toml`, use the following dependencies. If the extension generated an older project, [update the Rust dependencies](#update-an-existing-rust-module) before you build.
 
 ```toml
 [dependencies]
-# ...
+azure_iot_operations_wasm_graph = "=1.6.7"
+wit-bindgen = "0.41"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 ```
@@ -387,20 +388,17 @@ cargo new --lib temperature-converter
 cd temperature-converter
 ```
 
-Create `.cargo/config.toml` to configure the SDK registry:
+Create `.cargo/config.toml` to set the default build target:
 
 ```toml
-[registries]
-aio-wg = { index = "sparse+https://pkgs.dev.azure.com/azure-iot-sdks/iot-operations/_packaging/preview/Cargo/index/" }
-
 [build]
 target = "wasm32-wasip2"
 ```
 
 > [!TIP]
-> Adding `[build] target = "wasm32-wasip2"` to your `.cargo/config.toml` means you don't need to pass `--target wasm32-wasip2` on every `cargo build` command. The [Azure Samples dataflow graphs repository](https://github.com/Azure-Samples/azure-edge-extensions-aio-dataflow-graphs) uses this pattern.
+> If you pass `--target wasm32-wasip2` on every `cargo build` command, you can omit this file.
 
-Edit `Cargo.toml`:
+Edit `Cargo.toml`. Cargo downloads the [WASM graph crate](https://docs.rs/azure_iot_operations_wasm_graph) from crates.io. Include `wit-bindgen` directly because the operator macros generate bindings in your module.
 
 ```toml
 [package]
@@ -409,8 +407,8 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-wit-bindgen = "0.38"
-wasm_graph_sdk = { version = "=1.1.8-20260731-main-c31eb62", registry = "aio-wg" }
+azure_iot_operations_wasm_graph = "=1.6.7"
+wit-bindgen = "0.41"
 serde = { version = "1", default-features = false, features = ["derive"] }
 serde_json = { version = "1", default-features = false, features = ["alloc"] }
 
@@ -423,8 +421,8 @@ Write `src/lib.rs`:
 ```rust
 use serde_json::{json, Value};
 
-use wasm_graph_sdk::logger::{self, Level};
-use wasm_graph_sdk::macros::map_operator;
+use azure_iot_operations_wasm_graph::logger::{self, Level};
+use azure_iot_operations_wasm_graph::macros::map_operator;
 
 fn fahrenheit_to_celsius_init(_configuration: ModuleConfiguration) -> bool {
     logger::log(Level::Info, "temperature-converter", "Init invoked");
@@ -639,6 +637,17 @@ When you have your WASM modules built and your graph application configured, you
 - [Configure WebAssembly (WASM) graph definitions for data flow graphs and connectors](howto-configure-wasm-graph-definitions.md)
 - [Deploy WebAssembly (WASM) modules and graph definitions](howto-deploy-wasm-graph-definitions.md)
 
+## Update an existing Rust module
+
+If your project uses `wasm_graph_sdk`, switch to the published crate the next time you build the module. You don't need to rebuild an already deployed component just because the crate name changed.
+
+1. Use Rust 1.88 or later, including in your build container. You can keep Rust edition 2021.
+1. In `Cargo.toml`, replace the old dependency with `azure_iot_operations_wasm_graph = "=1.6.7"` and set `wit-bindgen = "0.41"`. For preview APIs such as [File Store](howto-webassembly-file-store.md), use `azure_iot_operations_wasm_graph = "=1.7.7-beta1"` and a host that supports those APIs.
+1. Change `wasm_graph_sdk::` to `azure_iot_operations_wasm_graph::` in Rust code. Remove the old graph registry entry from `.cargo/config.toml` and any corresponding registry settings in your build container if no other dependencies use them. Keep your build target settings.
+1. Run `cargo build --release --target wasm32-wasip2` to update the dependency lock file and build the component.
+
+The Cargo version isn't the graph's API or runtime version. Set `moduleRequirements` according to the [interfaces your graph needs](howto-configure-wasm-graph-definitions.md#version-compatibility).
+
 ## Troubleshoot
 
 ### Build errors
@@ -646,7 +655,7 @@ When you have your WASM modules built and your graph application configured, you
 | Error | Cause | Fix |
 |---|---|---|
 | `error[E0463]: can't find crate for std` | Missing WASM target | Run `rustup target add wasm32-wasip2` |
-| `error: no matching package found` for `wasm_graph_sdk` | Missing cargo registry | Add the `[registries]` block to `.cargo/config.toml` as shown in [Run a graph application locally](#run-a-graph-application-locally) |
+| `error: no matching package found` for `wasm_graph_sdk` | The project references the old crate. | [Update the module to use crates.io](#update-an-existing-rust-module). |
 | `componentize-py` can't find WIT files | Schema path wrong | Use `-d` flag with the full path to the schema directory. All `.wit` files must be present because they reference each other. |
 | `componentize-py` version mismatch | Bindings generated with different version | Delete the generated bindings directory and regenerate with the same `componentize-py` version |
 | `wasm-tools` component check fails | Wrong target or missing component adapter | Ensure you're using `wasm32-wasip2` (not `wasm32-wasi` or `wasm32-unknown-unknown`) |
