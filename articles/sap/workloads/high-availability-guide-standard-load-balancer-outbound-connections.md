@@ -6,7 +6,6 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: how-to
 ms.tgt_pltfrm: vm-windows
-manager: juergent
 author: rdeltcheva
 ms.author: radeltch
 ms.date: 04/06/2026

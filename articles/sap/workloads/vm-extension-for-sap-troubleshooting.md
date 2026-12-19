@@ -1,14 +1,13 @@
 ---
 title: Troubleshoot the Azure VM Extension for SAP
 description: Troubleshoot common issues with the Azure VM Extension for SAP, including missing performance counters, empty installation directories, and error codes.
-author: mareusch
-manager: juergent
+author: OliverDoMS
 ms.custom: devx-track-azurepowershell, devx-track-azurecli, linux-related-content
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: troubleshooting-general
 ms.date: 04/02/2026
-ms.author: mareusch
+ms.author: oldoll
 # Customer intent: As a system administrator managing SAP workloads on virtual machines, I want to troubleshoot the Azure VM Extension for SAP, so that I can ensure accurate performance metrics collection and maintain optimal performance of my applications.
 ---
 

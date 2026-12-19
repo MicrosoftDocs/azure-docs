@@ -8,7 +8,6 @@ ms.subservice: sap-vm-workloads
 ms.topic: how-to
 ms.tgt_pltfrm: vm-windows
 author: rdeltcheva
-manager: juergent
 ms.author: radeltch
 ms.date: 03/11/2026
 ms.custom: H1Hack27Feb2017
