@@ -4,7 +4,6 @@ description: Learn about SAP HANA operations and requirements for Azure native V
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-manager: patfilot
 author: msjuergent
 ms.author: juergent
 ms.date: 02/26/2026

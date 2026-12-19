@@ -3,7 +3,6 @@ title: High availability of SAP HANA scale-up with Azure NetApp Files on SLES | 
 description: Learn how to establish high availability of SAP HANA with Azure NetApp Files on SLES Azure VMs.
 services: virtual-machines-windows,virtual-network,storage
 author: apmsft
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: tutorial
