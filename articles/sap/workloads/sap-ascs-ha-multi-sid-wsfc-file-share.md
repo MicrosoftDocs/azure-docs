@@ -8,7 +8,7 @@ ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.tgt_pltfrm: vm-windows
 ms.date: 03/07/2026
-ms.author: juergent
+ms.author: radeltch
 ms.custom:
   - H1Hack27Feb2017
   - sfi-image-nochange
