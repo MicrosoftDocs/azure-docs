@@ -152,8 +152,6 @@
     href: deploy-enclave-management-service-catalog.md
   - name: Deploy Common Dependencies from the service catalog
     href: deploy-common-dependencies-service-catalog.md
-  - name: Deploy an Admin Virtual Machine from the service catalog
-    href: deploy-admin-vm-service-catalog.md
   - name: Deploy App Service Function App from the service catalog
     href: deploy-app-service-function-app-service-catalog.md
   - name: Deploy App Service Web App from the service catalog
@@ -168,8 +166,6 @@
   items:
   - name: Deploy Azure SQL from the service catalog
     href: deploy-azure-sql-service-catalog.md
-  - name: Deploy ExpressRoute Connection from the service catalog
-    href: deploy-express-route-connection-service-catalog.md
   - name: Deploy Key Vault from the service catalog
     href: deploy-key-vault-service-catalog.md
   - name: Deploy Private DNS Zones from the service catalog
@@ -180,8 +176,6 @@
     href: deploy-storage-account-service-catalog.md
   - name: Deploy Virtual Machine from the service catalog
     href: deploy-virtual-machine-service-catalog.md
-  - name: Deploy VPN Connection from the service catalog
-    href: deploy-vpn-connection-service-catalog.md
   - name: Deploy service catalog Template from Azure CLI
     href: deploy-template-service-catalog-azure-cli.md
   - name: Install application on a Remote App Virtual Machine

@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 12/14/2026
+ms.date: 12/19/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to automate the migration process for my integration project to Standard workflows in Azure Logic Apps by using the Migration Agent extension in Visual Studio Code.
 ---
 
@@ -92,6 +92,10 @@ The migration agent determines your source platform based on file patterns. Exam
 The following screenshot shows the identified platform with example detected artifacts and dependencies:
 
 :::image type="content" source="media/migration-agent-quickstart/discovery-stage.png" alt-text="Screenshot that shows the Azure Logic Apps Migration Agent extension and the Discovery stage with the detected artifacts and dependencies." lightbox="media/migration-agent-quickstart/discovery-stage.png":::
+
+> [!TIP]
+>
+> If your platform has only basic built-in parser support, customize the parser and add your own skills by using your own artifacts. Parsers for Dell Boomi and IBM App Connect Enterprise (ACE) are coming soon. Check the [public repository](https://go.microsoft.com/fwlink/?linkid=2363903) for availability. For more information, see [Extend the migration agent](migration-agent-extend.md).
 
 ### Step 2: Scan source files
 

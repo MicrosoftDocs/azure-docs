@@ -6,7 +6,7 @@ ms.suite: integration
 ms.reviewers: estfan, azla
 ms.topic: concept-article
 ms.update-cycle: 1095-days
-ms.date: 03/09/2026
+ms.date: 12/19/2026
 ms.custom: engagement-fy23
 #Customer intent: As an integration developer who works with Azure Logic Apps, I want to understand how built-in connectors differ from managed connectors so I can choose the right connector for my workflow.
 ---
@@ -33,7 +33,7 @@ The following table lists the current and expanding galleries of built-in operat
 
 | Consumption | Standard |
 |-------------|----------|
-| Azure API Management <br>Azure App Service <br>Azure Functions <br>Azure Logic Apps <br>Batch Operations <br>Control <br>Data Operations <br>Date Time <br>Flat File <br>HTTP <br>Inline Code <br>Integration Account <br>Liquid Operations <br>Request <br>Schedule <br>Variables <br>XML Operations | AI Operations <br>AS2 (v2) <br>Azure Document Intelligence in Foundry Tools* <br>Azure AI Search* <br>Azure API Management <br>Azure Automation* <br>Azure Blob Storage* <br>Azure Container App (ACA) session* <br>Azure Cosmos DB* <br>Azure Event Grid Publisher* <br>Azure Event Hubs* <br>Azure File Storage* <br>Azure Functions <br>Azure Key Vault* <br>Azure OpenAI* <br>Azure Queue Storage* <br>Azure Service Bus* <br>Azure Table Storage* <br>Batch Operations <br>Confluent* <br>Control <br>Data Mapper Operations <br>Data Operations <br>Date Time <br>EDIFACT <br>File System* <br>Flat File <br>FTP* <br>HTTP <br>IBM 3270* <br>IBM CICS* <br>IBM DB2* <br>IBM Host File* <br>IBM IMS* <br>IBM MQ* <br>Inline Code <br>Integration Account <br>JDBC* <br>Liquid Operations <br>RabbitMQ <br>Request <br>RosettaNet <br>SAP* <br>Schedule <br>SFTP* <br>SMTP* <br>SQL Server* <br>SWIFT <br>Variables <br>Workflow Operations <br>X12 <br>XML Operations |
+| Azure API Management <br>Azure App Service <br>Azure Functions <br>Azure Logic Apps <br>Batch Operations <br>Control <br>Data Operations <br>Date Time <br>Flat File <br>HTTP <br>Inline Code <br>Integration Account <br>Liquid Operations <br>Request <br>Schedule <br>Variables <br>XML Operations | AI Operations <br>AS2 (v2) <br>Azure Document Intelligence in Foundry Tools* <br>Azure AI Search* <br>Azure API Management <br>Azure Automation* <br>Azure Blob Storage* <br>Azure Container App (ACA) session* <br>Azure Cosmos DB* <br>Azure Event Grid Publisher* <br>Azure Event Hubs* <br>Azure File Storage* <br>Azure Functions <br>Azure Key Vault* <br>Azure OpenAI* <br>Azure Queue Storage* <br>Azure Service Bus* <br>Azure Table Storage* <br>Batch Operations <br>Confluent* <br>Control <br>Data Mapper Operations <br>Data Operations <br>Date Time <br>EDIFACT <br>File System* <br>Flat File <br>FTP* <br>HL7 <br>HTTP <br>IBM 3270* <br>IBM CICS* <br>IBM DB2* <br>IBM Host File* <br>IBM i Program Call* <br>IBM IMS* <br>IBM MQ* <br>Inline Code <br>Integration Account <br>JDBC* <br>Liquid Operations <br>MLLP* (preview) <br>MSMQ* (preview) <br>NMS* (preview) <br>Oracle Database* (preview) <br>RabbitMQ <br>Request <br>RosettaNet <br>SAP* <br>Schedule <br>SFTP* <br>SMTP* <br>SQL Server* <br>SWIFT <br>Variables <br>Workflow Operations <br>X12 <br>XML Operations |
 
 <a name="choose-between-built-in-and-managed-connectors"></a>
 
@@ -303,6 +303,47 @@ You can use the following built-in connectors to access specific services and sy
         <br><br>Connect to your SQL Server on premises or an Azure SQL Database in the cloud so that you can manage records, run stored procedures, or perform queries.
     :::column-end:::
 :::row-end:::
+:::row:::
+    :::column:::
+        [**Azure Container App (ACA) session**][azure-aca-session-doc]<br>(*Standard workflow only*)
+        <br><br>Run code in Azure Container Apps sessions from your workflow.
+    :::column-end:::
+    :::column:::
+        [**Azure Document Intelligence in Foundry Tools**][azure-document-intelligence-doc]<br>(*Standard workflow only*)
+        <br><br>Connect to Azure Document Intelligence so that you can extract text, key-value pairs, and structure from documents in your workflow.
+    :::column-end:::
+    :::column:::
+        [**Confluent Kafka**][confluent-kafka-doc]<br>(*Standard workflow only*)
+        <br><br>Connect to Apache Kafka on Confluent Cloud or Confluent Platform to send and receive messages.
+    :::column-end:::
+    :::column:::
+        [**IBM i Program Call**][ibm-i-doc]<br>(*Standard workflow only*)
+        <br><br>Call COBOL and RPG programs on IBM midrange systems from your workflow.
+    :::column-end:::
+    :::column:::
+        [**MLLP**][mllp-doc]<br>(*Standard workflow with hybrid deployment only*)<br>(*Preview*)
+        <br><br>Send and receive HL7 messages over TCP by using the Minimal Lower Layer Protocol (MLLP).
+    :::column-end:::
+:::row-end:::
+:::row:::
+    :::column:::
+        [**MSMQ**][msmq-doc]<br>(*Standard workflow only*)<br>(*Preview*)
+        <br><br>Send messages to Microsoft Message Queuing (MSMQ) queues, or start a workflow when a message becomes available.
+    :::column-end:::
+    :::column:::
+        [**NMS**][nms-doc]<br>(*Standard workflow only*)<br>(*Preview*)
+        <br><br>Connect to AMQP 1.0 and ActiveMQ Classic brokers to send and receive queue and topic messages by using Apache .NET Messaging API (NMS).
+    :::column-end:::
+    :::column:::
+        [![Oracle Database icon][oracle-db-icon]][oracle-db-doc]
+        <br><br>[**Oracle Database**][oracle-db-doc]<br>(*Standard workflow only*)<br>(*Preview*)
+        <br><br>Connect to Oracle Database so that you can run queries and stored procedures, and manage table rows.
+    :::column-end:::
+    :::column:::
+        [**RabbitMQ**][rabbitmq-doc]<br>(*Standard workflow only*)
+        <br><br>Connect to a RabbitMQ server to send and receive messages.
+    :::column-end:::
+:::row-end:::
 
 ## Run code from workflows
 
@@ -317,7 +358,7 @@ Azure Logic Apps provides the following built-in actions for running your own co
     :::column:::
         [![Inline Code action icon][inline-code-icon]][inline-code-doc]
         <br><br>[**Inline Code**][inline-code-doc]
-        <br><br>- [**Execute JavaScript code**](../logic-apps/logic-apps-add-run-inline-code.md) from your Consumption or Standard workflow.
+        <br><br>- [**Execute JavaScript code**](../logic-apps/add-run-javascript.md) from your Consumption or Standard workflow.
         <br><br>- [**Execute C# script code**](../logic-apps/add-run-csharp-scripts.md) from your Standard workflow.
         <br><br>- [**Execute PowerShell script code**](../logic-apps/add-run-powershell-scripts.md) from your Standard workflow.
     :::column-end:::
@@ -429,28 +470,28 @@ Azure Logic Apps provides the following built-in actions for working with data o
 
 ## Business-to-business (B2B) built-in operations
 
-Azure Logic Apps supports business-to-business (B2B) communication scenarios through various B2B built-in operations. Based on whether you have a Consumption or Standard workflow and the B2B operations that you want to use, [you might have to create and link an integration account to your logic app resource](../logic-apps/logic-apps-enterprise-integration-create-integration-account.md). You then use this integration account to define your B2B artifacts, such as trading partners, agreements, maps, schemas, certificates, and so on.
+Azure Logic Apps supports business-to-business (B2B) communication scenarios through various B2B built-in operations. Depending on whether you use a Consumption or Standard workflow and the B2B operations you want to use, [you might have to create and link an integration account to your logic app resource](../logic-apps/enterprise-integration/create-integration-account.md). Use this integration account to define your B2B artifacts, such as trading partners, agreements, maps, schemas, certificates, and more.
 
 * Consumption workflows
 
-  Before you can use any B2B operations in a workflow, [you must create and link an integration account to your logic app resource](../logic-apps/logic-apps-enterprise-integration-create-integration-account.md). After you create your integration account, you must then define your B2B artifacts, such as trading partners, agreements, maps, schemas, certificates, and so on. You can then use the B2B operations to encode and decode messages, transform content, and more.
+  Before you can use any B2B operations in a workflow, [you must create and link an integration account to your logic app resource](../logic-apps/enterprise-integration/create-integration-account.md). After you create your integration account, define your B2B artifacts, such as trading partners, agreements, maps, schemas, certificates, and more. You can then use the B2B operations to encode and decode messages, transform content, and more.
 
 * Standard workflows
 
-  Some B2B operations require that you [create and link an integration account to your logic app resource](../logic-apps/logic-apps-enterprise-integration-create-integration-account.md). Linking lets you share artifacts across multiple Standard workflows and their child workflows. Based on the B2B operation that you want to use, complete one of the following steps before you use the operation:
+  Some B2B operations require that you [create and link an integration account to your logic app resource](../logic-apps/enterprise-integration/create-integration-account.md). Linking lets you share artifacts across multiple Standard workflows and their child workflows. Based on the B2B operation that you want to use, complete one of the following steps before you use the operation:
 
   * For operations that require maps or schemas, you can either:
 
     * Upload these artifacts to your logic app resource using the Azure portal or Visual Studio Code. You can then use these artifacts across all child workflows in the *same* logic app resource. For more information, review [Add maps to use with workflows in Azure Logic Apps](../logic-apps/logic-apps-enterprise-integration-maps.md?tabs=standard) and [Add schemas to use with workflows in Azure Logic Apps](../logic-apps/logic-apps-enterprise-integration-schemas.md?tabs=standard).
 
-    * [Link your logic app resource to your integration account](../logic-apps/logic-apps-enterprise-integration-create-integration-account.md).
+    * [Link your logic app resource to your integration account](../logic-apps/enterprise-integration/create-integration-account.md).
 
   * For operations that require a connection to your integration account, create the connection when you add the operation to your workflow.
 
 For more information, review the following documentation:
 
 * [Business-to-business (B2B) enterprise integration workflows](../logic-apps/logic-apps-enterprise-integration-overview.md)
-* [Create and manage integration accounts for B2B workflows](../logic-apps/logic-apps-enterprise-integration-create-integration-account.md)
+* [Create and manage integration accounts for B2B workflows](../logic-apps/enterprise-integration/create-integration-account.md)
 
 :::row:::
     :::column:::
@@ -505,6 +546,8 @@ For more information, review the following documentation:
         <br><br>**Validate XML**: Validate inbound or outbound XML using a schema.
     :::column-end:::
     :::column:::
+        [**HL7**][hl7-doc]<br>(*Standard workflow only*)
+        <br><br>Encode and decode Health Level 7 (HL7) v2.x healthcare messages.
     :::column-end:::
 :::row-end:::
 
@@ -550,6 +593,7 @@ For more information, review the following documentation:
 [inline-code-icon]: ./media/apis-list/inline-code.png
 [jdbc-icon]: ./media/apis-list/jdbc.png
 [local-function-icon]: ./media/apis-list/local-function.png
+[oracle-db-icon]: ./media/apis-list/oracle-db.png
 [sap-icon]: ./media/apis-list/sap.png
 [schedule-icon]: ./media/apis-list/recurrence.png
 [scope-icon]: ./media/apis-list/scope.png
@@ -575,12 +619,14 @@ For more information, review the following documentation:
 [xml-validate-icon]: ./media/apis-list/xml-validation.png
 
 <!--Built-in doc links-->
+[azure-aca-session-doc]: /azure/logic-apps/connectors/built-in/reference/acasession/ "Run code in Azure Container Apps sessions from your workflow"
 [azure-ai-search-doc]: https://techcommunity.microsoft.com/blog/integrationsonazureblog/public-preview-of-azure-openai-and-ai-search-in-app-connectors-for-logic-apps-st/4049584 "Connect to AI Search so that you can perform document indexing and search operations in your workflow"
 [azure-api-management-doc]: ../api-management/get-started-create-service-instance.md "Create an Azure API Management service instance for managing and publishing your APIs"
 [azure-app-service-doc]: ../logic-apps/logic-apps-custom-api-host-deploy-call.md "Integrate logic app workflows with App Service API Apps"
 [azure-automation-doc]: /azure/logic-apps/connectors/built-in/reference/azureautomation/ "Connect to your Azure Automation accounts so you can create and manage Azure Automation jobs"
 [azure-blob-storage-doc]: /azure/logic-apps/connectors/built-in/reference/azureblob/ "Manage files in your blob container with Azure Blob storage"
 [azure-cosmos-db-doc]: /azure/logic-apps/connectors/built-in/reference/azurecosmosdb/ "Connect to Azure Cosmos DB so you can access and manage Azure Cosmos DB documents"
+[azure-document-intelligence-doc]: /azure/logic-apps/connectors/built-in/reference/documentintelligence/ "Extract text, key-value pairs, and structure from documents"
 [azure-event-grid-publisher-doc]: /azure/logic-apps/connectors/built-in/reference/eventgridpublisher/ "Connect to Azure Event Grid for event-based programming using pub-sub semantics"
 [azure-event-hubs-doc]: /azure/logic-apps/connectors/built-in/reference/eventhub/ "Connect to Azure Event Hubs so that you can receive and send events between logic app workflows and Event Hubs"
 [azure-file-storage-doc]: /azure/logic-apps/connectors/built-in/reference/azurefile/ "Connect to Azure File Storage so you can create and manage files in your Azure storage account"
@@ -592,6 +638,7 @@ For more information, review the following documentation:
 [azure-table-storage-doc]: /azure/logic-apps/connectors/built-in/reference/azuretables/ "Connect to Azure Storage so you can create, update, and query tables and more"
 [batch-doc]: ../logic-apps/logic-apps-batch-process-send-receive-messages.md "Process messages in groups, or as batches"
 [condition-doc]: ../logic-apps/logic-apps-control-flow-conditional-statement.md "Evaluate a condition and run different actions based on whether the condition is true or false"
+[confluent-kafka-doc]: /azure/logic-apps/connectors/built-in/reference/confluentkafka/ "Connect to Confluent Kafka to send and receive messages"
 [data-operations-doc]: ../logic-apps/logic-apps-perform-data-operations.md "Perform data operations such as filtering arrays or creating CSV and HTML tables"
 [file-system-doc]: /azure/logic-apps/connectors/built-in/reference/filesystem/ "Connect to a file system on your network machine to create and manage files"
 [for-each-doc]: ../logic-apps/logic-apps-control-flow-loops.md#foreach-loop "Perform the same actions on every item in an array"
@@ -605,13 +652,19 @@ For more information, review the following documentation:
 [ibm-cics-doc]: /azure/connectors/integrate-cics-apps-ibm-mainframe "Integrate CICS programs on IBM mainframes with Azure"
 [ibm-db2-doc]: /azure/logic-apps/connectors/built-in/reference/db2/ "Connect to IBM DB2 in the cloud or on-premises. Update a row, get a table, and more"
 [ibm-host-file-doc]: /azure/logic-apps/connectors/built-in/reference/hostfile/ "Connect to your IBM host to work with offline files"
+[ibm-i-doc]: ./integrate-ibmi-apps-distributed-program-calls.md "Access COBOL and RPG programs on IBM midrange systems from Standard workflows"
 [ibm-ims-doc]: /azure/connectors/integrate-ims-apps-ibm-mainframe "Integrate IMS programs on IBM mainframes with Azure"
 [ibm-mq-doc]: /azure/logic-apps/connectors/built-in/reference/mq/ "Connect to IBM MQ on-premises or in Azure to send and receive messages"
-[inline-code-doc]: ../logic-apps/logic-apps-add-run-inline-code.md "Add and run JavaScript code snippets from your logic app workflows"
+[inline-code-doc]: ../logic-apps/add-run-javascript.md "Add and run JavaScript code snippets from your logic app workflows"
 [jdbc-doc]: /azure/logic-apps/connectors/built-in/reference/jdbc/ "Connect to a relational database using JDBC drivers"
 [local-function-doc]: ../logic-apps/create-run-custom-code-functions.md "Create and run .NET Framework code from your workflow"
+[mllp-doc]: ../logic-apps/connectors/integrate-healthcare-systems.md "Send and receive HL7 messages over MLLP from Standard workflows"
+[msmq-doc]: ./connectors-create-api-message-queue.md "Connect to MSMQ from Standard workflows"
+[nms-doc]: ./connectors-create-net-messaging-api.md "Connect to AMQP 1.0 and ActiveMQ Classic brokers from Standard workflows"
 [nested-logic-app-doc]: ../logic-apps/logic-apps-http-endpoint.md "Integrate logic app workflows with nested workflows"
+[oracle-db-doc]: ./connectors-create-api-oracledatabase.md "Connect to Oracle Database from workflows"
 [query-doc]: ../logic-apps/logic-apps-perform-data-operations.md#filter-array-action "Select and filter arrays with the Query action"
+[rabbitmq-doc]: /azure/logic-apps/connectors/built-in/reference/rabbitmq/ "Connect to a RabbitMQ server to send and receive messages"
 [sap-doc]: /azure/logic-apps/connectors/built-in/reference/sap/ "Connect to SAP so you can send or receive messages and invoke actions"
 [schedule-doc]: ../logic-apps/concepts-schedule-automated-recurring-tasks-workflows.md "Run logic app workflows based a schedule"
 [schedule-delay-doc]: ./connectors-native-delay.md "Delay running the next action"
@@ -632,6 +685,7 @@ For more information, review the following documentation:
 [as2-doc]: ../logic-apps/logic-apps-enterprise-integration-as2.md "Encode and decode messages that use the AS2 protocol"
 [edifact-doc]: ../logic-apps/logic-apps-enterprise-integration-edifact.md "Encode and decode messages that use the EDIFACT protocol"
 [flat-file-doc]:../logic-apps/logic-apps-enterprise-integration-flatfile.md "Encode and decode XML content with a flat file schema"
+[hl7-doc]: ../logic-apps/connectors/integrate-healthcare-systems.md "Encode and decode HL7 messages"
 [integration-account-doc]: ../logic-apps/logic-apps-enterprise-integration-metadata.md "Manage metadata for integration account artifacts"
 [liquid-transform-doc]: ../logic-apps/logic-apps-enterprise-integration-liquid-transform.md "Transform JSON or XML content with Liquid templates"
 [rosettanet-doc]: ../logic-apps/logic-apps-enterprise-integration-rosettanet.md "Exchange RosettaNet messages in your workflow"

@@ -92,7 +92,6 @@ The RemoteApp template supports scripting to automate the process of installing 
 
 1. For `Service`, select `Virtual Machine`.
 
-![Screenshot showing Virtual Machine selected from the service catalog list.](./media/service-catalog-list-virtual-machine.png)
 
 1. Confirm the resource group selection, and then select **Next**.
 1. Basics Tab:
