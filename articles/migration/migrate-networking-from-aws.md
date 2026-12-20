@@ -37,6 +37,8 @@ Use the following migration guides as examples to help structure your migration 
 | [Migrate Network Load Balancing from AWS to Azure](/azure/load-balancer/network-load-balancing-aws-to-azure-how-to) | AWS Network Load Balancer to Azure Standard Load Balancer | Demonstrates how to migrate an AWS Network Load balancer (NLB) to an Azure Load Balancer. |
 | [Migrate Amazon API Gateway to Azure](/azure/api-management/migrate-amazon-api-gateway-to-api-management) | Amazon API Gateway to Azure API Management | Demonstrates how to migrate an Amazon API Gateway to Azure API Management, including APIs and API configurations. |
 
+If your AWS networking service uses [post-quantum TLS key exchange](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/), verify that the Azure target supports the required protection before cutover. TLS 1.3 support alone doesn't confirm hybrid post-quantum key exchange, and Azure Load Balancer doesn't terminate TLS. Map each TLS termination point and connection, and verify the negotiated key-exchange group on every connection that requires post-quantum protection. For more information, see [Use hybrid cryptography for data in transit](/security/saf/foundations/hybrid-cryptography-data-in-transit).
+
 ## Related workload components
 
 Networking makes up only part of your workload. Explore other components that you might migrate:
