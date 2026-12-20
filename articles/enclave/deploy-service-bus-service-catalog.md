@@ -7,7 +7,7 @@ ms.author: aserfass
 ms.topic: how-to
 ms.service: azure-enclave
 ai-usage: ai-assisted
-ms.date: 6/16/2025
+ms.date: 12/16/2026
 ---
 
 # Deploy Service Bus from the service catalog into a workload
@@ -24,47 +24,40 @@ Azure Enclave is a cloud networking service that provides organizations with hig
 - This quickstart assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Concepts and best practices of Azure Enclave](./best-practices.md).
 
 - You need an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/free/).
+- You need a service catalog that includes the Service Bus template. For steps, see [Create a service catalog resource from the Azure portal](./create-service-catalog-portal.md).
 
 - You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group) and permissions to create resources inside the workload resource group.
 
-- Enable `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave so you can add the Private Link resources to your enclave managed resource group.
+- Enable the required [maintenance mode](./maintenance-mode.md) (for example, `General` mode) for your enclave.
 
 ## Prerequisites
-There are guardrail requirements on the enclaves to ensure enclave resources are using Customer-Managed Keys (CMK) encryption. This requires a key and identity to access the key to be accessible in the enclave. Create the CMK (optional Key Vault) and Managed Identity in the [Common Dependencies service catalog template](./deploy-common-dependencies-service-catalog.md)
+- If you don't already have one, create a service catalog resource before deploying service templates. You only need to create the catalog resource once, and then you can reuse it for subsequent service deployments. For setup steps, see [Create a service catalog resource](./create-service-catalog-portal.md).
 
-1. Subnet for Private Endpoints: You had the option to create subnets during enclave creation or you can [create new subnets](./create-new-enclave-subnet.md) after enclave creation. The private endpoint subnet should have no [subnet delegation](/azure/virtual-network/subnet-delegation-overview) for the private endpoints to work properly.
-1. Quickly create these [Private DNS Zones](./deploy-private-dns-zones-service-catalog.md) based on what you create next:
-    - `Key Vault` required when creating a Key Vault from this template or the more customizable [Key Vault template](./deploy-key-vault-service-catalog.md).
-    - `privatelink.servicebus.windows.net` under `Additional Private DNS Zone names` which is required to access Service Bus privately. 
-1. A Key Vault, Customer Managed Key (CMK), and Managed Identity are required for this template. Create a Key Vault, CMK, and Managed Identity in the [Common Dependencies service catalog quickstart](./deploy-common-dependencies-service-catalog.md) or create your own.
-    - These resources should be created inside a [workload resource group](./create-workload-portal.md#add-workload-resource-groups).
-    - After creating the User Managed Identity, ensure it has access to the CMK key
-        - Assign the `Key Vault Crypto Service Encryption User` RBAC role to the managed identity scoped to the key vault with [these instructions](./create-user-managed-identity.md#assign-a-role-to-the-managed-identity). By using this role, you can assign the managed identity to another resource, like a Virtual Machine. The Virtual Machine can encrypt the operating system disk by using the CMK in the key vault without having permissions to perform other operations on the key vault, following least privilege.
+- Subnet for private endpoints: Use subnets you created during enclave creation, or [create new subnets](./create-new-enclave-subnet.md). The private endpoint subnet must not have [subnet delegation](/azure/virtual-network/subnet-delegation-overview).
+
+The deployment form requires a customer-managed key (CMK), a Key Vault, and a managed identity. You can create or select these resources in the form. If you create the identity or Key Vault, the deploying identity needs permission to create Key Vault role assignments. If you use both an existing identity and an existing Key Vault, assign the identity the Key Vault Crypto User role on the vault before deployment.
+
+If you choose manual DNS registration, have the Service Bus private DNS zone available or create it with the [Private DNS Zones template](./deploy-private-dns-zones-service-catalog.md). When creating a Key Vault, its private DNS registration can require a separate zone or resource group.
 
 ## Deploy the template
 1. Navigate to the workload for the intended deployment.
-1. Select `Add Service` button.
-1. Select the `Service Bus` service template from the [service catalog list](./list-service-catalog-templates.md) dropdown, confirm the version you need (default: `latest`), and select `Next`.
+1. Select **+Add an Azure service**. In **Service catalog**, select your service catalog from the [service catalog list](./list-service-catalog-templates.md). In **Template spec**, select **Mission Platform V2 - Common - Service Bus**. The **Version** defaults to the most recently published version and shows its version number instead of `latest`.
+1. After the policy check finishes, select **Next** if it's available.
 
-![Screenshot showing the Service Bus template selected from the service catalog list.](./media/service-catalog-list-service-bus.png)
 
-1. Go through each tab and enter all the required parameters.
-1. Adjust any of the prepopulated parameters as needed.
-1. Select `Review + Create` then `Create`.
+1. If prompted, select `Yes, I trust the authors`.
+1. Select the subscription, enclave, workload, and workload resource group. The enclave selection populates the workload and workload resource groups. Confirm that the displayed maintenance mode is `General` or `Advanced`.
+1. Enter **Service Bus Name**.
+1. Confirm the **Subnet**. If a new Service Bus private DNS zone is required, select its resource group in **Service Bus DNS Zone Resource Group**.
+1. Select or create a **CMK Managed Identity** and **CMK Key Vault**. For an existing vault, select an existing key in **CMK - Key Name** or use **Create New Key**.
+1. If you create a Key Vault and **Key Vault DNS Zone Resource Group** appears, select a resource group.
+1. Review the remaining parameters and customize them as needed. Keep the default values for a first deployment if no customization is required.
+1. Select `Review + Create`. If validation passes, select `Create`.
 
 It can take up to 30 minutes to finish all resource creation. Wait for the deployment to be successfully completed before you take any actions within your deployed resources.
 
 ## Validate the deployment
-Go to the specified resource group to confirm the intended resources were created. Including: Service Bus
-
-### Connect
-Via the Admin VM:
-The Admin VM is used for administrator access the resources within the enclave boundary from outside the boundary. The Admin VM might also be called a "jumpbox".
-1. Sign-in to the Admin VM you have deployed for your enclave or [create a new Admin VM](./deploy-admin-vm-service-catalog.md)
-1. From the start menu, type `RDP`, and open the RDP window
-1. Enter the Virtual Machine IP address as the destination IP address for the RDP connection.
-1. Enter Virtual Machine credentials and select `Accept/Yes` to warnings about a new connection.
-1. From the Virtual Machine desktop, validate any VM settings set during the deployment. Otherwise, start using your new resources.
+Go to the specified resource group and confirm that the Service Bus namespace and private endpoint were created. From an authorized client with network access to the enclave, verify that the namespace resolves to its private endpoint and that you can connect with an authorized identity.
 
 ## Delete the deployment
 If you don't plan on keeping these resources, clean up unnecessary resources to avoid Azure charges. If no other deployments exist in the resource group, the whole resource group can be deleted.

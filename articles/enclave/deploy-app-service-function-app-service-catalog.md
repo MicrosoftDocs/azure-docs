@@ -6,7 +6,7 @@ author: aserfass-msft
 ms.author: aserfass
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 4/1/2025
+ms.date: 12/16/2026
 ---
 
 # Deploy an App Service Function App from the service catalog into a workload
@@ -23,47 +23,41 @@ Azure Enclave is a cloud networking service that provides organizations with hig
 - This article assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Best practices of Azure Enclave](./best-practices.md).
 
 - You need an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/free/).
+- You need a service catalog that includes the App Service Function App template. For steps, see [Create a service catalog resource from the Azure portal](./create-service-catalog-portal.md).
 
 - You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group) and permissions to create resources inside the workload resource group.
 
-- Enable `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave so you can add the Private Link resources to your enclave managed resource group.
+- Enable the required [maintenance mode](./maintenance-mode.md) (for example, `General` mode) for your enclave.
 
 ## Prerequisites
-There are guardrail requirements on the enclaves to ensure enclave resources are using Customer-Managed Keys (CMK) encryption. This requires a key and identity to access the key to be accessible in the enclave. Create the CMK (optional Key Vault) and Managed Identity in the [Common Dependencies service catalog template](./deploy-common-dependencies-service-catalog.md)
+- If you don't already have one, create a service catalog resource before deploying service templates. You only need to create the catalog resource once, and then you can reuse it for subsequent service deployments. For setup steps, see [Create a service catalog resource](./create-service-catalog-portal.md).
 
-1. Subnet for Private Endpoints: You had the option to create subnets during enclave creation or you can [create new subnets](./create-new-enclave-subnet.md) after enclave creation. The private endpoint subnet should have no [subnet delegation](/azure/virtual-network/subnet-delegation-overview) for the private endpoints to work properly.
-  - Use the subnet management feature of the enclave so you have two subnets with size `/26` (for example, 10.0.2.0/26 [10.0.2.0 - 10.0.2.63] and 10.0.2.128/26 [10.0.2.128 - 10.0.2.191])
-  - The first subnet is used for the "Subnet Name" template parameter. Create a subnet name with a name like `FunctionAppSubnet` and use the name in deployment step 5 below.
-    - Add subnet delegation `Microsoft.Web/serverFarms`
-  - The second subnet is used for the "Private Link Subnet Name" template parameter. Create a subnet name like `PrivateLinkSubnet` and use the name in deployment step 5 below.
+- Subnets for private endpoints and App Service integration: Use subnets you created during enclave creation, or [create new subnets](./create-new-enclave-subnet.md). The private endpoint subnet must not have [subnet delegation](/azure/virtual-network/subnet-delegation-overview).
+  - Create a subnet for Function App integration, and configure subnet delegation `Microsoft.Web/serverFarms`.
+  - Create a separate subnet for private endpoint resources.
 
   > [!NOTE]
   > 
   > You can't resize a subnet once resources are deployed inside the subnet.
   > Two "/26" subnets leave space in the enclave subnet for more subnets (for example another "/26"). If these two subnets are the only subnets needed in the enclave, they can be resized according to your needs.
 
-1. Quickly create these [Private DNS Zones](./deploy-private-dns-zones-service-catalog.md) based on what you create next:
-    - `Key Vault` required when creating a Key Vault from this template or the more customizable [Key Vault template](./deploy-key-vault-service-catalog.md).
-    - `Storage File`, `Storage Queue`, `Storage Blob`, and `Storage Table` are required when making a Storage Account from this template or the more customizable [Storage Account template](./deploy-storage-account-service-catalog.md).
-    - `privatelink.azurewebsites.net` under `Additional Private DNS Zone names` which is required to access Function Apps privately.
-1. A Key Vault, Customer Managed Key (CMK), and Managed Identity are required for this template. Create a Key Vault, CMK, and Managed Identity in the [Common Dependencies service catalog quickstart](./deploy-common-dependencies-service-catalog.md) or create your own.
-    - These resources should be created inside a [workload resource group](./create-workload-portal.md#add-workload-resource-groups).
-    - After creating the User Managed Identity, ensure it has access to the CMK key
-        - Assign the `Key Vault Crypto Service Encryption User` RBAC role to the managed identity scoped to the key vault with [these instructions](./create-user-managed-identity.md#assign-a-role-to-the-managed-identity). By using this role, you can assign the managed identity to another resource, like a Virtual Machine. The Virtual Machine can encrypt the operating system disk with the CMK in the key vault without having permissions to do other operations on the key vault following least privilege.
+The deployment form includes optional encryption and private DNS registration choices. You can create or select the supported key, Key Vault, and managed identity resources in the form. If you choose manual DNS registration, have the cloud-appropriate private DNS zone available or create it with the [Private DNS Zones template](./deploy-private-dns-zones-service-catalog.md).
 
 ## Deploy the template
 1. Navigate to the workload for the intended deployment.
-1. Select `Add Service` button.
-1. Select the `Function App` service template from the [service catalog list](./list-service-catalog-templates.md) dropdown, confirm the version you need (default: `latest`), and select `Next`.
+1. Select **+Add an Azure service**. In **Service catalog**, select your service catalog from the [service catalog list](./list-service-catalog-templates.md). In **Template spec**, select **Mission Platform V2 - Common - Function App**. The **Version** defaults to the most recently published version and shows its version number rather than `latest`.
+1. After the policy check finishes, select **Next** if it's available.
 
-![Screenshot showing the Function App template selected from the service catalog list.](./media/service-catalog-list-function-app.png)
 
-1. On the Basics tab, enter all the required parameters. The Storage Account name is the name of the new storage account.
-1. Once the two subnets are created, enter the new subnet names on the Networking tab.
-1. On the Encryption tab, enter the name of the new key added to the Key Vault for the Customer Managed Key (CMK) setup.
-1. Enter the User Managed Identity Name created during the CMK setup.
-1. Adjust any of the prepopulated or default parameters as needed.
-1. Select `Review + Create` then `Create`.
+1. If prompted, select `Yes, I trust the authors`.
+1. Select the subscription, enclave, workload, and workload resource group. The enclave selection populates the workload and workload resource groups. Confirm that the displayed maintenance mode is `General` or `Advanced`.
+1. Select the **VNet Integration Subnet (Outbound)** and **Private Endpoint Subnet (Inbound)**.
+1. Select a resource group for **Private DNS Zone RG**.
+1. Enter **Function App Name**.
+1. Enter an **App Service Plan Name** and **New Storage Account Name**.
+1. For CMK encryption, select **CMK Managed Identity**, **CMK Key Vault**, and **CMK - Key Name**. Use **Create New** options when you need to create those resources.
+1. Review the remaining parameters and customize them as needed. Keep the default values for a first deployment if no customization is required.
+1. Select `Review + Create`. If validation passes, select `Create`.
 
 It can take 10 minutes to finish all resource creation. Wait for the deployment to be successfully completed before you take any actions within your deployed resources.
 

@@ -166,12 +166,8 @@ landingContent:
         links:
           - text: List of service catalog templates
             url: list-service-catalog-templates.md
-          - text: Deploy Workload Quickstart from the service catalog
-            url: deploy-workload-quickstart-service-catalog.md
           - text: Deploy Common Dependencies from the service catalog
             url: deploy-common-dependencies-service-catalog.md
-          - text: Deploy an Admin Virtual Machine from the service catalog
-            url: deploy-admin-vm-service-catalog.md
           - text: Deploy Private DNS Zones from the service catalog
             url: deploy-private-dns-zones-service-catalog.md
           - text: Deploy a Storage Account from the service catalog
