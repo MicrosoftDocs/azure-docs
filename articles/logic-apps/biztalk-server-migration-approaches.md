@@ -10,7 +10,7 @@ ms.author: hcampos
 ms.reviewers: estfan, azla
 ms.topic: concept-article
 ms.update-cycle: 180-days
-ms.date: 12/14/2026
+ms.date: 12/19/2026
 # Customer intent: As a BizTalk Server developer, I want to modernize my integrations as Azure Logic Apps Standard workflows by using the Azure Logic Apps Migration Agent. 
 ---
 
@@ -40,7 +40,7 @@ Parser support means that the extension can discover and represent the listed so
 
 For BizTalk Trading Partner Management (TPM), the public repository provides a [standalone Windows x64 TPM migrator package](https://github.com/Azure/logicapps-migration-agent/blob/v1.21.0/resources/tools/BizTalkTpmMigrator-win-x64.zip). This tool is separate from the extension's five-stage workflow.
 
-The Migration Agent architecture is extensible to other integration platforms through contributed parsers and platform-specific skills, but the extension doesn't provide complete migration support for every platform by default. For current platform status and extensibility guidance, see [Azure Logic Apps Migration Agent overview](migration/migration-agent-overview.md) and [Extend Azure Logic Apps Migration Agent to other platforms](migration/migration-agent-extend.md).
+The Migration Agent is extensible to other integration platforms, but for platforms other than BizTalk Server, built-in parser coverage is a starting point, not complete migration support. We recommend that you customize the parsers and create your own migration skills by using your own artifacts, so that the agent reflects how your organization builds integrations. Parsers for Dell Boomi and IBM App Connect Enterprise (ACE) are coming soon. Check the [public repository](https://github.com/Azure/logicapps-migration-agent) for availability. For current platform status and guidance, see [Azure Logic Apps Migration Agent overview](migration/migration-agent-overview.md#customize-the-agent-for-your-platform) and [Extend Azure Logic Apps Migration Agent to other platforms](migration/migration-agent-extend.md).
 
 ## How the Migration Agent works
 
