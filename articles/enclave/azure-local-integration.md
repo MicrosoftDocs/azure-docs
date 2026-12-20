@@ -21,8 +21,8 @@ You can use the two services together when local infrastructure needs to exchang
 
 Azure Local resources can connect to an enclave through a community [transit hub](./what-transit-hub.md). The transit hub provides the connection from the external network to the community's virtual WAN. Use one of the following connection types:
 
-- **VPN Gateway** for a site-to-site VPN connection. See the [VPN Gateway connection template](./deploy-vpn-connection-service-catalog.md).
-- **ExpressRoute Gateway** for a private connection through ExpressRoute. See the [ExpressRoute connection template](./deploy-express-route-connection-service-catalog.md).
+- **VPN Gateway** for a site-to-site VPN connection.
+- **ExpressRoute Gateway** for a private connection through ExpressRoute.
 
 After the connection is established, configure the appropriate community endpoint and enclave connection rules. Azure Firewall and the enclave's network security groups continue to govern traffic according to the enclave configuration.
 
@@ -30,7 +30,7 @@ The local environment can host applications, virtual machines, or other services
 
 ### Manage local resources with Azure Arc
 
-You can use Azure Arc to [manage supported Azure Local resources](/azure/azure-local/manage/manage-arc-virtual-machines?view=azloc-2609&tabs=azureportal) from Azure. Azure Enclave policy configuration allows the Azure Local resource providers by default. This enables customers to use Azure Arc when it meets their management and governance requirements.
+You can use Azure Arc to [manage supported Azure Local resources](/azure/azure-local/manage/manage-arc-virtual-machines?preserve-view=true&view=azloc-2609&tabs=azureportal) from Azure. Azure Enclave policy configuration allows the Azure Local resource providers by default. This enables customers to use Azure Arc when it meets their management and governance requirements.
 
 Azure Arc management doesn't change where a workload runs. Azure Local resources remain on the local infrastructure, and Azure Enclave resources remain in Azure.
 

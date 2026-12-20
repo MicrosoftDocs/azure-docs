@@ -8341,6 +8341,26 @@
       "redirect_document_id": false
     },
     {
+      "source_path": "articles/enclave/deploy-admin-vm-service-catalog.md",
+      "redirect_url": "/azure/enclave/understand-admin-vm",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-express-route-connection-service-catalog.md",
+      "redirect_url": "/azure/enclave/azure-local-integration",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-vpn-connection-service-catalog.md",
+      "redirect_url": "/azure/enclave/azure-local-integration",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-workload-quickstart-service-catalog.md",
+      "redirect_url": "/azure/enclave/1-4-use-service-catalog-create-azure-resources-workloads",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "articles/automation/automation-availability-zones.md",
       "redirect_url": "/azure/reliability/reliability-automation",
       "redirect_document_id": false

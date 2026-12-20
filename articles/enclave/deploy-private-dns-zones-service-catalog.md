@@ -55,7 +55,6 @@ The template deploys the private DNS zones and virtual network links to the sele
 1. Select the `+Add an Azure Service` button.
 1. Select the `Private DNS Zones` service template from the [service catalog list](./list-service-catalog-templates.md) dropdown, confirm the version you need (default: `latest`), and select `Next`.
 
-![Screenshot showing the private DNS zones template selected from the service catalog list.](./media/service-catalog-list-private-dns-zones.png)
 
 > [!NOTE]
 > 

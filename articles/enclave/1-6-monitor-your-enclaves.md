@@ -52,7 +52,7 @@ Review network activity through the enclave or community Log Analytics workspace
 
 Review workload activity through the enclave Log Analytics workspace. Access to workload logs depends on your network configuration and RBAC permissions.
 
-1. Sign in to an [Admin VM](./deploy-admin-vm-service-catalog.md) or another VM with network access to the enclave network.
+1. Sign in to an admin VM or another VM with network access to the enclave network.
 1. In the Azure portal from an Admin VM, navigate to your enclave managed resource group.
 1. Open the `Log Analytics Workspace` linked to your enclave.
 1. Select `Logs` from the left navigation menu.

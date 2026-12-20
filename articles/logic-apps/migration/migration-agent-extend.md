@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 12/14/2026
+ms.date: 12/19/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to extend the Migration Agent extension support to other integration platforms so I can migrate my integration solutions to Azure Logic Apps Standard.
 ---
 
@@ -18,7 +18,9 @@ ms.date: 12/14/2026
 
 [!INCLUDE [logic-apps-sku-standard](../includes/logic-apps-sku-standard.md)]
 
-If your organization uses an integration platform that the Azure Logic Apps Migration Agent extension in Visual Studio Code doesn't currently support, such as IBM IIB/ACE, Dell Boomi, or Workato, you can extend the agent by creating and adding a custom parser for that platform. The extension includes built-in parsers for BizTalk Server and partial parser coverage for MuleSoft Anypoint and TIBCO BusinessWorks. Its parser registry supports both built-in and external parsers.
+If your organization uses an integration platform that the Azure Logic Apps Migration Agent extension in Visual Studio Code doesn't currently support, such as Workato, you can extend the agent by creating and adding a custom parser for that platform. Parsers for Dell Boomi and IBM App Connect Enterprise (ACE) are coming soon. Check the [public repository](https://go.microsoft.com/fwlink/?linkid=2363903) for availability. The extension includes built-in parsers for BizTalk Server and partial parser coverage for MuleSoft Anypoint and TIBCO BusinessWorks. Its parser registry supports both built-in and external parsers.
+
+Because every environment is different, customize parsers and create your own skills with your own artifacts, rather than relying only on the built-in parsers. This recommendation applies most to platforms other than BizTalk Server.
 
 This article shows how to create and add a custom parser that transforms your source integration platform's artifacts into the migration agent's common Intermediate Representation (IR) format. This JSON document describes artifacts in a platform-neutral way. A built-in parser with the required platform-specific skills can participate in all five migration stages. An external parser extension covers only Discovery.
 
@@ -250,6 +252,16 @@ export async function activate(context: vscode.ExtensionContext) {
 | `getParserRegistry()` | Directly access the parser registry. |
 | `hasParser(id)` | Check whether a parser is registered. |
 | `getExternalParsers()` | Get information about registered external parsers. |
+
+## Guidelines for customizing
+
+Follow these guidelines when you customize parsers or create skills:
+
+- Develop and test with your own artifacts on your own machine.
+- Remove secrets, credentials, and business data from any sample that you share or contribute.
+- Use public vendor documentation and samples as references. Don't include vendor source code, reverse-engineered material, or copied vendor content in parsers or skills.
+- Use platform names only to describe compatibility, for example, "parser for MuleSoft Anypoint artifacts". Don't present your parser or skills as a vendor product, and don't use vendor logos.
+- To share your parser or skills, contribute them to the [extension's GitHub repository](https://go.microsoft.com/fwlink/?linkid=2363903).
 
 ## Related content
 
