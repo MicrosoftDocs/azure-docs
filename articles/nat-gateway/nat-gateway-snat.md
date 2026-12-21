@@ -51,7 +51,7 @@ After a SNAT port is released, it's available for use by any virtual machine wit
 
 NAT gateway selects a SNAT port at random out of the available inventory of ports to make new outbound connections. If NAT gateway doesn't find any available SNAT ports, then it reuses a SNAT port. The same SNAT port can be used to connect to multiple different destinations at the same time.
 
-A SNAT port can be reused to connect to the same destination endpoint. Before the port is reused, Standard V1 NAT gateway places a SNAT port reuse timer for cool down on the port after the connection closes. This timer does not apply to Standard V2 NAT Gateway, where the SNAT port can be reused immediately.
+A SNAT port can be reused to connect to the same destination endpoint. Before the port is reused, Standard NAT gateway places a SNAT port reuse timer for cool down on the port after the connection closes. This timer does not apply to StandardV2 NAT Gateway, where the SNAT port can be reused immediately.
 
 The SNAT port reuse timer helps prevent ports from being selected too quickly for connecting to the same destination. This process is helpful when destination endpoints have firewalls or other services configured that place a cool down timer on source ports. SNAT port reuse timers vary based on how a connection flow was closed. To learn more, see [Port Reuse Timers](/azure/nat-gateway/nat-gateway-resource#timers).
 
