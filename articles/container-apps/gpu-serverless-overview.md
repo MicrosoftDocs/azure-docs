@@ -9,7 +9,7 @@ ms.custom:
   - build-2025
   - references_regions
 ms.topic: how-to
-ms.date: 09/21/2026
+ms.date: 12/21/2026
 ms.author: cshoe
 ---
 
@@ -150,7 +150,7 @@ Serverless GPUs run on consumption GPU workload profiles. You manage a consumpti
 ## Request serverless GPU quota
 
 > [!NOTE]
-> Customers with enterprise agreements and pay-as-you-go customers have A100 and T4 quota enabled by default.
+> Subscriptions with an Enterprise Agreement (EA) have A100 and T4 serverless GPU quota enabled by default. Pay-as-you-go subscriptions don't have default serverless GPU quota. For these subscriptions, the **Managed Environment Consumption NCA100 GPUs** and **Managed Environment Consumption T4 GPUs** quotas show `0 of 0`, so you must submit a quota request before you can use serverless GPUs.
 
 You need serverless GPU quota to access this feature. First, create a workload profiles environment in one of the [supported regions](#supported-regions), and then check the environment's **Quota** page. If the available quota is insufficient, request an increase for either **Managed Environment Consumption NCA100 GPUs** or **Managed Environment Consumption T4 GPUs**. For instructions, see [Submit a managed environment quota request](./quota-requests.md#submit-a-managed-environment-quota-request).
 
