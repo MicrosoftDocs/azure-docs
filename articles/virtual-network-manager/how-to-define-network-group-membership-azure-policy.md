@@ -265,7 +265,7 @@ In this example, a conditional statement is created that finds virtual networks 
    ```
 
    > [!NOTE]
-   > the expression can be used both with **value** or **operator**
+   > The expression can be used both with **value** or **operator**.
 
 ## Next steps
 
