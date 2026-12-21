@@ -5,7 +5,7 @@ services: container-apps
 author: craigshoemaker
 ms.service: azure-container-apps
 ms.topic: concept-article
-ms.date: 10/27/2025
+ms.date: 12/21/2026
 ms.author: cshoe
 ms.custom: build-2023
 ---
@@ -184,6 +184,9 @@ These parameters include:
 - [Revision suffix](#name-suffix)
 - Container configuration and images
 - Scale rules for the container application
+
+> [!NOTE]
+> In single revision mode, saving a revision-scoped change doesn't update the currently active revision. If the new revision doesn't become ready, the previous revision remains active with its own settings, even if the app's saved configuration shows the new settings. To see which settings are in effect, check the active revision's configuration in [Revision management](revisions-manage.md).
 
 ### Application-scope changes
 
