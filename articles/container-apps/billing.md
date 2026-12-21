@@ -1,4 +1,4 @@
-﻿---
+---
 title: Billing in Azure Container Apps
 description: Learn how billing is calculated in Azure Container Apps
 services: container-apps

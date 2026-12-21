@@ -1,4 +1,4 @@
-﻿---
+---
 title: Scaling in Azure Container Apps
 description: Learn how applications scale in and out in Azure Container Apps.
 services: container-apps
