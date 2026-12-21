@@ -1,8 +1,8 @@
 ---
 title: "Evaluate your n-tier workload migration from on-premises to Azure"
 description: Learn how to evaluate production evidence after migrating an n-tier workload from on-premises to Azure.
-ms.author: diberry
-author: diberry
+ms.author: rhackenberg
+author: reginahack
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub
