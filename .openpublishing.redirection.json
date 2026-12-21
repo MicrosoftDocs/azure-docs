@@ -8361,6 +8361,11 @@
       "redirect_document_id": false
     },
     {
+      "source_path": "articles/enclave/application-deployment-using-remote-app-vm.md",
+      "redirect_url": "/azure/enclave/2-3-deploy-virtual-desktop-workload",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "articles/automation/automation-availability-zones.md",
       "redirect_url": "/azure/reliability/reliability-automation",
       "redirect_document_id": false

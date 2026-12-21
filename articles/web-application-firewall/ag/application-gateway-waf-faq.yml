@@ -6,7 +6,7 @@ metadata:
   ms.author: gunjanj
   ms.service: azure-web-application-firewall
   ms.topic: faq
-  ms.date: 09/24/2026
+  ms.date: 12/17/2026
 title: Frequently asked questions for Azure Web Application Firewall on Application Gateway
 summary: This article answers common questions about features and functionality for Azure Web Application Firewall on Azure Application Gateway. 
 
@@ -35,6 +35,15 @@ sections:
           Does the WAF support air-gapped clouds?
         answer: |
           Yes, air-gapped clouds are supported. However, geo-filtering custom rules, bot protection rulesets, and rate limiting custom rules aren't supported on air-gapped clouds.
+
+      - question: |
+          Does the WAF support IPv6?
+        answer: |
+          Yes. When Application Gateway v2 is deployed with a dual-stack (IPv4 and IPv6) frontend, the WAF inspects IPv6 traffic the same way it inspects IPv4 traffic. Managed rule sets and custom rules with IPv6 address and range matching apply to IPv6 traffic, and WAF logs and monitoring include it.
+          
+          Geo-based custom rules for IPv6 traffic require feature registration. For more information, see [IPv6 geo-based custom rules](custom-rules-geo-based-ipv6.md).
+          
+          IPv6-only Application Gateways aren't supported, and an existing IPv4-only Application Gateway can't be converted to dual stack. For more information, see [Configure Application Gateway with a frontend public IPv6 address](../../application-gateway/ipv6-application-gateway-portal.md).
 
       - question: |
           How do I monitor the WAF?
