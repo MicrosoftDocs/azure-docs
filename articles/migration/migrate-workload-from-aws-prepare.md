@@ -36,7 +36,7 @@ During this phase, you build your Azure environment, refactor any code if needed
 
 - **Set up migration tools.** If you plan to use Azure Catalyst for the execution phase, deploy the Azure Catalyst appliance and configure your Azure Catalyst project. This approach ensures that all target Azure resources and discovery processes are ready before you cut over.
 
-- **Deploy and configure Azure infrastructure.** Use infrastructure as code (IaC) to deploy your resources. This approach ensures consistency and repeatability. To [continue using Terraform on Azure](./migrate-to-azure.md#continue-using-terraform-on-azure), define your Azure resources in a separate configuration with its own state. If your existing deployment scripts use [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/), then use [Bicep](/azure/azure-resource-manager/bicep/) to deploy on Azure. Focus on nonproduction environments first and validate everything before you move on to production environments.
+- **Deploy and configure Azure infrastructure.** Use infrastructure as code (IaC) to deploy your resources. This approach ensures consistency and repeatability. To continue using Terraform, [choose an Azure provider](/azure/developer/terraform/provider-selection-azurerm-vs-azapi) and define your Azure resources in a separate configuration with its own state. If your existing deployment scripts use [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/), then use [Bicep](/azure/azure-resource-manager/bicep/) to deploy on Azure. Focus on nonproduction environments first and validate everything before you move on to production environments.
 
 - **Update CI/CD pipelines for Azure to keep environments aligned.**
 
