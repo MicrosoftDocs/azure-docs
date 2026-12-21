@@ -5,7 +5,7 @@ author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
-ms.date: 04/30/2026
+ms.date: 12/17/2026
 ms.custom: devx-track-azurepowershell
 
 # Customer intent: As a WAF administrator, I want to create and manage custom rules for the Web Application Firewall on the Application Gateway, so that I can enhance security by controlling traffic based on specific conditions and actions.
@@ -113,13 +113,13 @@ Turn this rule on or off. Custom rules are enabled by default.
 
 ### Rule type [required]
 
-Currently, must be **MatchRule**.
+Must be **MatchRule** or **RateLimitRule**. For rate limit rules, see [Rate limiting](rate-limiting-overview.md).
 
 ### Match variable [required]
 
 Must be one of the variables:
 
-- RemoteAddr – IPv4 address or range of the remote computer connection
+- RemoteAddr – IPv4 or IPv6 address or range of the remote computer connection
 - RequestMethod – HTTP request method
 - QueryString – Variable in the URI
 - PostArgs – Arguments sent in the POST body. Custom rules that use this match variable apply only if the 'Content-Type' header is set to 'application/x-www-form-urlencoded' or 'multipart/form-data.' CRS version 3.2 or greater supports an additional content type of `application/json`, along with bot protection rule set and geo-match custom rules. 
@@ -136,7 +136,7 @@ Describes the field of the matchVariable collection. For example, if the matchVa
 
 Use one of the following operators:
 
-- `IPMatch` - Use only when the Match Variable is *RemoteAddr* and it supports only IPv4.
+- `IPMatch` - Use only when the Match Variable is *RemoteAddr*. Supports IPv4 and IPv6 addresses and ranges.
 - `Equal` - Use when the input is the same as the MatchValue.
 - `Any` - Use when there's no MatchValue. It's recommended for Match Variable with a valid Selector.
 - `Contains` - Use when MatchValue is an explicit value only. Wildcard and regex aren't supported.
@@ -151,7 +151,7 @@ Use one of the following operators:
 
 ### Negate condition [optional]
 
-Negates the current condition.
+Negates the match for each match variable. With multiple match variables, the condition is true if any one of them does not match.
 
 ### Transform [optional]
 
