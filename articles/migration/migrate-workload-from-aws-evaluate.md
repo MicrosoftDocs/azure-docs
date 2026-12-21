@@ -1,8 +1,8 @@
 ---
 title: Evaluate your Workload from Amazon Web Services (AWS) After You Migrate to Azure
 description: Learn how to evaluate the migration of a single workload from AWS to Azure. Monitor performance, verify baselines, and confirm data cutover.
-ms.author: diberry
-author: diberry
+ms.author: rhackenberg
+author: reginahack
 ai-usage: ai-assisted
 ms.date: 02/13/2026
 ms.topic: concept-article

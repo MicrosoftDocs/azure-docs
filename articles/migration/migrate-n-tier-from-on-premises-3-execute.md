@@ -1,8 +1,8 @@
 ---
 title: "Execute your n-tier workload migration from on-premises to Azure"
 description: Learn how to rehearse, cut over, and validate an n-tier workload migration from on-premises to Azure, including rollback control.
-ms.author: diberry
-author: diberry
+ms.author: rhackenberg
+author: reginahack
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub
