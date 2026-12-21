@@ -7,12 +7,13 @@ ms.service: azure-container-apps
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-azurecli
+  - devx-track-bicep
   - ignite-2024
   - build-2025
 ms.topic:  how-to
-ms.date: 05/02/2025
+ms.date: 12/14/2026
 ms.author: cshoe
-zone_pivot_groups: azure-cli-or-portal
+zone_pivot_groups: azure-portal-cli-bicep
 ---
 
 # Use a private endpoint with an Azure Container Apps environment
@@ -294,6 +295,166 @@ az containerapp up \
 
 ::: zone-end
 
+::: zone pivot="bicep"
+
+## Prerequisites
+
+- An Azure account with an active subscription. If you don't have one, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
+- The latest [Azure CLI](/cli/azure/install-azure-cli) and [Bicep CLI](../azure-resource-manager/bicep/install.md#azure-cli). Run the Azure CLI commands in Bash.
+
+## Create the Bicep file
+
+The template creates a workload profiles environment with a Consumption profile and public network access disabled. The environment uses a Microsoft-managed network. The virtual network in the template hosts the private endpoint, not the environment.
+
+The private endpoint targets the `managedEnvironments` subresource. A [private DNS zone group](../private-link/private-endpoint-dns-integration.md#private-dns-zone-group) manages the DNS record for the private endpoint, and a virtual network link makes the zone available to clients in the virtual network.
+
+The container app uses external ingress so clients outside the Container Apps environment can reach it through the private endpoint. Disabling public network access on the environment prevents those clients from reaching the app over the public internet.
+
+Save the following template as `main.bicep`.
+
+```bicep
+param location string = resourceGroup().location
+param vnetName string
+param subnetName string
+
+resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
+  name: vnetName
+  location: location
+  properties: {
+    addressSpace: {
+      addressPrefixes: ['10.0.0.0/16']
+    }
+    subnets: [
+      {
+        name: subnetName
+        properties: {
+          addressPrefix: '10.0.0.0/24'
+          privateEndpointNetworkPolicies: 'Disabled'
+        }
+      }
+    ]
+  }
+}
+
+resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2025-07-01' = {
+  name: 'my-environment'
+  location: location
+  properties: {
+    publicNetworkAccess: 'Disabled'
+    workloadProfiles: [
+      {
+        name: 'Consumption'
+        workloadProfileType: 'Consumption'
+      }
+    ]
+  }
+}
+
+resource containerApp 'Microsoft.App/containerApps@2025-07-01' = {
+  name: 'my-container-app'
+  location: location
+  properties: {
+    environmentId: containerAppsEnvironment.id
+    workloadProfileName: 'Consumption'
+    configuration: {
+      ingress: {
+        external: true
+        targetPort: 80
+      }
+    }
+    template: {
+      containers: [
+        {
+          name: 'quickstart'
+          image: 'mcr.microsoft.com/k8se/quickstart:latest'
+          resources: {
+            cpu: json('0.25')
+            memory: '0.5Gi'
+          }
+        }
+      ]
+    }
+  }
+}
+
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-05-01' = {
+  name: 'my-private-endpoint'
+  location: location
+  properties: {
+    subnet: {
+      id: vnet.properties.subnets[0].id
+    }
+    privateLinkServiceConnections: [
+      {
+        name: 'container-apps-connection'
+        properties: {
+          privateLinkServiceId: containerAppsEnvironment.id
+          groupIds: ['managedEnvironments']
+        }
+      }
+    ]
+  }
+}
+
+resource privateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
+  name: 'privatelink.${location}.azurecontainerapps.io'
+  location: 'global'
+}
+
+resource dnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
+  parent: privateDnsZone
+  name: 'my-dns-link'
+  location: 'global'
+  properties: {
+    registrationEnabled: false
+    virtualNetwork: {
+      id: vnet.id
+    }
+  }
+}
+
+resource dnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = {
+  parent: privateEndpoint
+  name: 'default'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'container-apps'
+        properties: {
+          privateDnsZoneId: privateDnsZone.id
+        }
+      }
+    ]
+  }
+}
+
+output containerAppFqdn string = containerApp.properties.configuration.ingress.fqdn
+```
+
+## Deploy the Bicep file
+
+Sign in to Azure with `az login` if you're running the Azure CLI locally. In the directory where you saved `main.bicep`, create a resource group and deploy the template.
+
+```azurecli
+RESOURCE_GROUP="my-container-apps"
+LOCATION="centralus"
+VNET_NAME="my-vnet"
+SUBNET_NAME="my-subnet"
+
+az group create --name "$RESOURCE_GROUP" --location "$LOCATION"
+
+az deployment group create \
+    --resource-group "$RESOURCE_GROUP" \
+    --template-file main.bicep \
+    --parameters vnetName="$VNET_NAME" subnetName="$SUBNET_NAME" \
+    --query properties.outputs.containerAppFqdn.value \
+    --output tsv
+```
+
+Save the fully qualified domain name (FQDN) returned by the deployment. Use it as `<CONTAINER_APP_ENDPOINT>` when you test the connection.
+
+::: zone-end
+
 ## Verify the private endpoint connection
 
 In this section, you create a virtual machine associated to your VNet so you can access the container app you defined using your private endpoint.
@@ -339,7 +500,7 @@ Begin by signing in to the [Azure portal](https://portal.azure.com).
 
 ::: zone-end
 
-::: zone pivot="azure-cli"
+::: zone pivot="azure-cli,bicep"
 
 ### Set environment variables
 
@@ -418,7 +579,7 @@ The administrator password has the following requirements:
 
 If you're not going to continue to use this application, you can remove the **my-container-apps** resource group. This action deletes the Azure Container Apps instance and all associated services.
 
-::: zone pivot="azure-cli"
+::: zone pivot="azure-cli,bicep"
 
 > [!CAUTION]
 > The following command deletes the specified resource group and all resources contained within it. If resources outside the scope of this guide exist in the specified resource group, they'll also be deleted.
