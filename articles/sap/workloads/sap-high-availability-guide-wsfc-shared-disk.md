@@ -3,7 +3,6 @@ title: Cluster SAP ASCS/SCS instance on WSFC using shared disk in Azure | Micros
 description: Learn how to cluster an SAP ASCS/SCS instance on a Windows failover cluster by using a shared disk.
 services: virtual-machines-windows,virtual-network,storage
 author: rdeltcheva
-manager: juergent
 ms.assetid: f6fb85f8-c77a-4af1-bde8-1de7e4425d2e
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads

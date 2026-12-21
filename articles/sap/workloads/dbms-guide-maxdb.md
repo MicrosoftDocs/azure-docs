@@ -4,9 +4,8 @@ description: Learn about SAP MaxDB, liveCache, and Content Server deployments on
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-manager: patfilot
-author: msjuergent
-ms.author: juergent
+ms.author: radeltch
+author: rdeltcheva
 ms.date: 02/18/2026
 ms.custom: H1Hack27Feb2017
 # Customer intent: As a system administrator deploying SAP MaxDB, liveCache, and Content Server on Azure, I want to configure storage and backup strategies according to best practices, so that I can ensure performance, reliability, and efficient management of my SAP workloads in the cloud environment.

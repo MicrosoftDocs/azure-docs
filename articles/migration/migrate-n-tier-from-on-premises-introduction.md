@@ -1,8 +1,8 @@
 ---
 title: "Migrate an n-tier workload from on-premises to Azure"
 description: Get an overview of the five-phase approach to migrating an n-tier workload from on-premises to Azure.
-ms.author: diberry
-author: diberry
+ms.author: rhackenberg
+author: reginahack
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub

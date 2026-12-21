@@ -1428,6 +1428,17 @@ groups:
   - id: azure-cli
     title: Azure CLI
 # Owner: cshoe
+- id: azure-portal-cli-bicep
+  title: Interaction type
+  prompt: Select how you want to interact with Azure
+  pivots:
+  - id: azure-portal
+    title: Azure portal
+  - id: azure-cli
+    title: Azure CLI
+  - id: bicep
+    title: Bicep
+# Owner: cshoe
 - id: arm-azure-cli-portal
   title: Interaction type
   prompt: Select how you want to interact with Azure

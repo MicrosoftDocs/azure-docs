@@ -6,7 +6,6 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-linux
-manager: timlt
 author: mattmcinnes
 ms.author: mattmcinnes
 ms.date: 03/12/2026

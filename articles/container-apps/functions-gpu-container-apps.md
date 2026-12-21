@@ -4,7 +4,7 @@ description: Learn how to create and deploy GPU-accelerated function apps on Azu
 author: deepganguly
 ms.author: deepganguly
 ms.service: azure-container-apps
-ms.date: 05/14/2026
+ms.date: 12/21/2026
 ms.topic: how-to
 ms.custom:
   - build-2025
@@ -35,7 +35,7 @@ GPU-enabled functions require:
 Before you start, verify that you have the following items:
 
 - An Azure subscription with an active account. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account).
-- GPU quota approved for your subscription. [Request GPU quota](gpu-serverless-overview.md#request-serverless-gpu-quota) if needed. Enterprise and pay-as-you-go subscriptions typically have A100 and T4 quota enabled by default.
+- GPU quota approved for your subscription. Enterprise Agreement subscriptions typically have A100 and T4 quota enabled by default. Pay-as-you-go subscriptions start with no serverless GPU quota, so [request GPU quota](gpu-serverless-overview.md#request-serverless-gpu-quota) before you begin.
 - [Azure CLI](/cli/azure/install-azure-cli) version 2.62.0 or later.
 - [Azure Functions Core Tools](../azure-functions/functions-run-local.md) version 4.x.
 - [Docker](https://docs.docker.com/get-docker/) installed locally to build container images.

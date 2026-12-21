@@ -1,8 +1,8 @@
 ---
 title: Prepare Your Workload Migration from Amazon Web Services (AWS) to Azure
 description: Learn how to prepare a single workload for migration from AWS to Azure. Deploy infrastructure, refactor code, and test security for a smooth transition.
-ms.author: diberry
-author: diberry
+ms.author: rhackenberg
+author: reginahack
 ai-usage: ai-assisted
 ms.date: 02/13/2026
 ms.topic: concept-article

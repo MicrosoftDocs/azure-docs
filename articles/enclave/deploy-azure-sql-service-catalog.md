@@ -6,7 +6,7 @@ author: aserfass-msft
 ms.author: aserfass
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 6/16/2025
+ms.date: 12/16/2026
 ---
 
 # Deploy Azure SQL from the service catalog into a workload
@@ -23,41 +23,41 @@ In this article, you:
 - This article assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Best practices of Azure Enclave](./best-practices.md).
 
 - You need an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/free/).
+- You need a service catalog that includes the Azure SQL template. For steps, see [Create a service catalog resource from the Azure portal](./create-service-catalog-portal.md).
 
 - You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group) and permissions to create resources inside the workload resource group.
 
-- Enable `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave so you can add the Private Link resources to your enclave managed resource group.
+- Enable `General` or `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave. For `General` mode, add the deploying identity to the maintenance-mode principals.
 
 ## Prerequisites
-There are guardrail requirements on the enclaves to ensure enclave resources are using Customer-Managed Keys (CMK) encryption. This requires a key and identity to access the key to be accessible in the enclave. Create the CMK (optional Key Vault) and Managed Identity in the [Common Dependencies service catalog template](./deploy-common-dependencies-service-catalog.md)
+- If you don't already have one, create a service catalog resource before deploying service templates. You only need to create the catalog resource once, and then you can reuse it for subsequent service deployments. For setup steps, see [Create a service catalog resource](./create-service-catalog-portal.md).
 
-1. Subnet for Private Endpoints: You had the option to create subnets during enclave creation or you can [create new subnets](./create-new-enclave-subnet.md) after enclave creation.
-1. Quickly create these [Private DNS Zones](./deploy-private-dns-zones-service-catalog.md) based on what you create next:
-    - `Key Vault` required when creating a Key Vault from this template or the more customizable [Key Vault template](./deploy-key-vault-service-catalog.md).
-    - `Storage File`, `Storage Queue`, `Storage Blob`, and `Storage Table` are required when making a Storage Account from this template or the more customizable [Storage Account template](./deploy-storage-account-service-catalog.md).
-    - `Azure SQL` which is required to access Azure SQL privately.
-1. A Key Vault, Customer Managed Key (CMK), and Managed Identity are required for this template. Create a Key Vault, CMK, and Managed Identity in the [Common Dependencies service catalog quickstart](./deploy-common-dependencies-service-catalog.md) or create your own.
-    - These resources should be created inside a [workload resource group](./create-workload-portal.md#add-workload-resource-groups).
-    - After creating the User Managed Identity, ensure it has access to the CMK key
-        - Assign the `Key Vault Crypto Service Encryption User` RBAC role to the managed identity scoped to the key vault with [these instructions](./create-user-managed-identity.md#assign-a-role-to-the-managed-identity). By using this role, you can assign the managed identity to another resource, like a Virtual Machine. The Virtual Machine can encrypt the operating system disk with the CMK in the key vault without having permissions to do other operations on the key vault following least privilege.
-1. The Administrators tab requires sign in info. Here's an example of some input: 
-   - Microsoft Entra User sign in: `core-enclave-admins`
-   - Microsoft Entra User SID: `c0a11793-2fa9-4d7f-894f-0f7f72615a97`
-   - Microsoft Entra User Tenant ID: `aaaabbbb-0000-cccc-1111-dddd2222eeee`
-   - Microsoft Entra User Principal Type: `Group`
+- Subnet for private endpoints: Use subnets you created during enclave creation, or [create new subnets](./create-new-enclave-subnet.md). The private endpoint subnet must not have [subnet delegation](/azure/virtual-network/subnet-delegation-overview).
+
+- If you plan to enter the Microsoft Entra administrator manually for a new server, have the user's principal name and object ID ready.
+
+- If you enable Microsoft Defender for SQL, the deploying identity needs permissions to configure advanced threat protection, vulnerability assessments, and security alert policies on the SQL server. The Contributor and Owner roles include these permissions.
 
 ## Deploy the template
 1. Navigate to the workload for the intended deployment.
-1. Select `+Add an Azure Service` button.
-1. Select the `Azure SQL` service template from the [service catalog list](./list-service-catalog-templates.md) dropdown, confirm the version you need (default: `latest`), and select `Next`.
+1. Select **+Add an Azure service**. In **Service catalog**, select your service catalog from the [service catalog list](./list-service-catalog-templates.md). In **Template spec**, select **Mission Platform V2 - Common - SQL Database**. The **Version** defaults to the most recently published version, displayed as its version number rather than `latest`.
+1. After the policy check finishes, select **Next** if it's available.
 
-![Screenshot showing the Azure SQL template selected from the service catalog list.](./media/service-catalog-list-azure-sql.png)
 
-1. Go through each tab and enter all the required parameters.
-1. Adjust any of the prepopulated parameters as needed.
-1. Select `Review + Create` then `Create`.
+1. If prompted, select `Yes, I trust the authors`.
+1. Select the subscription, enclave, workload, and workload resource group. The enclave selection populates the workload and workload resource groups. Confirm that the displayed maintenance mode is `General` or `Advanced`.
+1. For `SQL Server`, choose **Create New** or **Use Existing**.
+1. If you create a new server, confirm the `Subnet`. If `Private DNS Zone RG` appears, select a resource group.
+1. If you create a new server, enter `SQL Server Name` and select a Microsoft Entra user as the administrator. If you enter the administrator manually, provide `Entra Administrator User Principal Name` and `Entra Administrator User Object ID`.
+1. For a new server, select or create a `CMK Managed Identity` and `CMK Key Vault`. If you use an existing vault and key, select or enter `CMK - Key Name`.
+1. If you use an existing server, choose it in `Select Existing SQL Server`.
+1. If you create a database, enter `SQL Database Name`.
+1. Review the remaining parameters and customize them as needed. Keep the default values for a first deployment if no customization is required.
+1. Select `Review + Create`. If validation passes, select `Create`.
 
 It can take up to 30 minutes to finish all resource creation. Wait for the deployment to be successfully completed before you take any actions within your deployed resources.
+
+When Microsoft Defender for SQL is enabled, the template doesn't initiate an on-demand vulnerability assessment scan in an enclave. Scheduled assessments remain enabled and normally run weekly, so initial results and policy compliance can take up to seven days.
 
 ## Validate the deployment
 Go to the specified resource group to confirm the intended resources were created.

@@ -70,7 +70,7 @@ This section describes the network security perimeter specific properties in the
 | **serviceFqdn** | Fully Qualified Domain Name of PaaS resource emitting network security perimeter access logs. |
 | **profile** | Name of the network security perimeter profile associated to the resource. |
 | **parameters** | List of optional PaaS resource properties in JSON string format. E.g., { {Param1}: {value1}, {Param2}: {value2}, ...}. |
-| **appId** | Unique GUID representing the app ID of resource in the Azure Active Directory. |
+| **appId** | Unique GUID representing the app ID of resource in Microsoft Entra ID. |
 | **matchedRule** | JSON property bag containing matched accessRule name, {"accessRule" : "{ruleName}"}. It can be either network security perimeter access rule Name or resource rule name (not the ArmId). |
 | **source** | JSON property bag describing source of the inbound connection. |
 | **destination** | JSON property bag describing destination of the outbound connection. |
@@ -87,7 +87,7 @@ Properties describing source of inbound connection.
 | **port** | Port number of inbound connection. May not exist for all resource types. |
 | **protocol** | Application & transport layer protocols for inbound connection in format {AppProtocol}:{TptProtocol}. E.g., HTTPS:TCP. May not exist for all resource types. |
 | **perimeterGuids** | List of perimeter GUIDs of source resource. It should be specified only if allowed based on perimeter GUID. |
-| **appId** | Unique GUID representing the app ID of source in the Azure Active Directory. |
+| **appId** | Unique GUID representing the app ID of source in Microsoft Entra ID. |
 | **parameters** | List of optional source properties in JSON string format. E.g., { {Param1}: {value1}, {Param2}: {value2}, ...}. |
 
 ## Destination properties

@@ -5,7 +5,6 @@ services: virtual-machines-windows,virtual-network,storage
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: how-to
-manager: juergent
 author: rdeltcheva
 ms.author: radeltch
 ms.date: 03/02/2026

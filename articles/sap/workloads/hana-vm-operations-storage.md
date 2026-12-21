@@ -1,16 +1,13 @@
 ---
 title: SAP HANA Azure virtual machine storage configurations | Microsoft Docs
 description: General Storage recommendations for VM that have SAP HANA deployed.
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 keywords: 'SAP, Azure HANA, Storage Ultra Disk, Premium storage'
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
-
 ms.date: 02/2/2026
-
-ms.author: juergent
 ms.custom: H1Hack27Feb2017, linux-related-content
 # Customer intent: As an SAP HANA administrator, I want to configure optimal Azure storage solutions for my virtual machines, so that I can ensure high performance and reliability for my database workloads.
 ---

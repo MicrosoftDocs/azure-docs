@@ -5,8 +5,8 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/24/2026
-ms.author: juergent
-author: msjuergent
+ms.author: radeltch
+author: rdeltcheva
 ms.custom:
   - devx-track-azurecli
   - devx-track-azurepowershell

@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: concept-article
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 09/13/2026
+ms.date: 12/14/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to learn how the Azure Logic Apps Standard Migration Agent in Visual Studio Code converts source artifacts into workflows, connections, and other supporting files during the Conversion stage.
 ---
 
@@ -88,6 +88,10 @@ If you have source platform components that don't have a direct connector equiva
 - Complex parsing or validation rules
 - Calls to on-premises systems through custom protocols
 - Business rules evaluation
+
+For BizTalk flows that depend on Entity Framework Designer (`.edmx`) models, the [BizTalk EDMX conversion skill](https://github.com/Azure/logicapps-migration-agent/blob/v1.21.0/resources/skills/edmx-to-efcore-functions/biztalk/SKILL.md) guides the agent in moving the data model and its custom data-access code to a .NET local function that uses Entity Framework Core. Provide the model and the code that uses it, and verify that the generated function preserves database behavior.
+
+Use the local-function result contract from the [reviewed plan](migration-agent-planning-stage.md#review-and-adjust-the-plans). Check that downstream actions use the specific result property they need. For example, an action that expects an integer should use the function's integer result property, not the entire result object.
 
 <a id="check-completeness"></a>
 

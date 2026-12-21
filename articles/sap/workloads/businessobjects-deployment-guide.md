@@ -2,7 +2,6 @@
 title: SAP BusinessObjects BI platform on Azure overview
 description: Learn about the architecture, components, Azure resources, and sizing considerations for SAP BusinessObjects BI platform on Azure.
 author: dennispadia
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article

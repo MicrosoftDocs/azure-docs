@@ -5556,6 +5556,11 @@
       "redirect_document_id": false
     },
     {
+      "source_path_from_root": "/articles/firewall/geo-ip-filtering.md",
+      "redirect_url": "/azure/firewall/overview",
+      "redirect_document_id": false
+    },
+    {
       "source_path_from_root": "/articles/firewall/premium-migrate.md",
       "redirect_url": "/azure/firewall/change-sku",
       "redirect_document_id": false
@@ -8333,6 +8338,31 @@
     {
       "source_path": "articles/enclave/preview-terms.md",
       "redirect_url": "/azure/enclave/azure-enclave-faq#is-azure-enclave-generally-available",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-admin-vm-service-catalog.md",
+      "redirect_url": "/azure/enclave/understand-admin-vm",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-express-route-connection-service-catalog.md",
+      "redirect_url": "/azure/enclave/azure-local-integration",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-vpn-connection-service-catalog.md",
+      "redirect_url": "/azure/enclave/azure-local-integration",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-workload-quickstart-service-catalog.md",
+      "redirect_url": "/azure/enclave/1-4-use-service-catalog-create-azure-resources-workloads",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/application-deployment-using-remote-app-vm.md",
+      "redirect_url": "/azure/enclave/2-3-deploy-virtual-desktop-workload",
       "redirect_document_id": false
     },
     {

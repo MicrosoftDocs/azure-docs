@@ -4,9 +4,8 @@ description: An overview of availability considerations when running SAP HANA on
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-manager: patfilot
-ms.author: juergent
-author: msjuergent
+ms.author: depadia
+author: dennispadia
 ms.date: 02/26/2026
 # Customer intent: As an IT architect, I want to design SAP HANA availability across multiple Azure regions, so that I can meet my organization's disaster recovery requirements while managing network latency and ensuring minimal downtime during failovers.
 ---

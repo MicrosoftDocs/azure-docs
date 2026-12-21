@@ -1,10 +1,10 @@
 ---
 title: Conclude Your Workload Migration from Amazon Web Services (AWS) to Azure
 description: Learn about the next steps after you migrate a single workload from AWS to Azure. Access training resources and explore example workload migrations.
-ms.author: diberry
+ms.author: rhackenberg
 ai-usage: ai-assisted
 ms.date: 02/13/2026
-author: diberry
+author: reginahack
 ms.topic: concept-article
 ms.custom: migration-hub
 ms.service: azure

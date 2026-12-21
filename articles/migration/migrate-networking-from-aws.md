@@ -1,8 +1,8 @@
 ---
 title: Migrate Networking from Amazon Web Services (AWS) to Azure
 description: Learn about concepts, how-tos, and best practices for migrating networking services from Amazon Web Services (AWS) to Azure.
-author: diberry
-ms.author: diberry
+author: reginahack
+ms.author: rhackenberg
 ms.reviewer: rhackenberg
 ms.topic: concept-article
 ms.date: 12/01/2026
@@ -37,6 +37,8 @@ Use the following migration guides as examples to help structure your migration 
 | [Migrate Application Load Balancing from AWS to Azure](/azure/application-gateway/application-load-balancing-aws-to-azure-how-to) | AWS Application Load Balancer to Azure Application Gateway | Demonstrates how to migrate an AWS Application Load Balancer (ALB) to an Azure Application Gateway, including HTTP and HTTPS protocols. |
 | [Migrate Network Load Balancing from AWS to Azure](/azure/load-balancer/network-load-balancing-aws-to-azure-how-to) | AWS Network Load Balancer to Azure Standard Load Balancer | Demonstrates how to migrate TCP and UDP workloads from an AWS Network Load Balancer (NLB) to a public Azure Standard Load Balancer. |
 | [Migrate Amazon API Gateway to Azure](/azure/api-management/migrate-amazon-api-gateway-to-api-management) | Amazon API Gateway to Azure API Management | Demonstrates how to migrate an Amazon API Gateway to Azure API Management, including APIs and API configurations. |
+
+If your AWS networking service uses [post-quantum TLS key exchange](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/), verify that the Azure target supports the required protection before cutover. TLS 1.3 support alone doesn't confirm hybrid post-quantum key exchange, and Azure Load Balancer doesn't terminate TLS. Map each TLS termination point and connection, and verify the negotiated key-exchange group on every connection that requires post-quantum protection. For more information, see [Use hybrid cryptography for data in transit](/security/saf/foundations/hybrid-cryptography-data-in-transit).
 
 ## Related workload components
 

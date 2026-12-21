@@ -8,7 +8,7 @@ ms.assetid: a5a7f60a-97e2-49b4-a8c5-7c010ff27ef8
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: overview
-ms.date: 09/18/2026
+ms.date: 12/17/2026
 ms.author: diberry
 ai-usage: ai-assisted
 
@@ -58,10 +58,10 @@ For comprehensive network security guidance and best practices, see [Azure netwo
 |[Azure Storage Service Encryption](../../storage/common/storage-service-encryption.md)|Automatic AES 256 encryption for all data at rest in Azure Blob storage, Azure Files, Queue storage, and Table storage.|
 |[Azure SQL Database Transparent Data Encryption (TDE)](/azure/azure-sql/database/transparent-data-encryption-tde-overview)| Real-time encryption of databases, backups, and transaction logs at rest. Enabled by default with support for customer-managed keys.|
 |[Always Encrypted](/sql/relational-databases/security/encryption/always-encrypted-database-engine)|Client-side encryption for Azure SQL Database ensuring data remains encrypted throughout its lifecycle, even from database administrators.|
-|[Azure Disk Encryption](/azure/virtual-machines/disk-encryption-overview)|Encryption for OS and data disks using platform-managed keys, customer-managed keys, or double encryption with both.|
+|[Azure managed disk encryption](/azure/virtual-machines/disk-encryption)|Server-side encryption for OS and data disks using platform-managed keys, customer-managed keys, or double encryption with both.|
 |[Azure Cosmos DB encryption](/azure/cosmos-db/database-encryption-at-rest)|Automatic encryption at rest using service-managed keys with optional customer-managed key (CMK) support.|
 |[Azure Data Lake encryption](/azure/data-lake-store/data-lake-store-encryption)|Transparent encryption at rest enabled by default with options for Microsoft-managed or customer-managed keys.|
-|[TLS encryption in transit](encryption-overview.md#tls-encryption)|Transport Layer Security (TLS 1.2+) for all Azure service communications with Perfect Forward Secrecy (PFS).|
+|[TLS encryption in transit](encryption-overview.md#tls-encryption)|Transport Layer Security (TLS 1.2 or later) for Azure service communications, with Perfect Forward Secrecy (PFS) where supported.|
 |[MACsec data-link encryption](encryption-overview.md#data-link-layer-encryption)|Point-to-point encryption using IEEE 802.1AE for all Azure traffic between datacenters.|
 
 For detailed encryption options and best practices, see [Azure encryption overview](encryption-overview.md).
@@ -72,7 +72,7 @@ For detailed encryption options and best practices, see [Azure encryption overvi
 |--------|--------|
 |[Azure Key Vault](/azure/key-vault/general/overview)| Secure storage for keys, secrets, and certificates. Premium tier supports HSM-protected keys backed by FIPS 140 validated HSMs.|
 |[Azure Key Vault Managed HSM](/azure/key-vault/managed-hsm/overview)| Single-tenant, FIPS 140-3 Level 3 validated HSM service offering full customer control with confidential key support. Integrates with Azure PaaS services.|
-|[Azure Cloud HSM](/azure/cloud-hsm/overview)| Fully managed, single-tenant FIPS 140-3 Level 3 validated HSM cluster supporting PKCS#11, SSL/TLS offloading, and on-premises migration scenarios. IaaS only.|
+|[Azure Cloud HSM](/azure/cloud-hsm/overview)| Fully managed, single-tenant FIPS 140-3 Level 3 validated HSM cluster supporting PKCS#11, TLS offloading, and on-premises migration scenarios. IaaS only.|
 |[Azure Payment HSM](/azure/payment-hsm/overview)| Single-tenant, FIPS 140-2 Level 3 validated, PCI HSM v3 compliant HSM for payment processing operations.|
 |[Azure Payment HSM v2](/azure/payment-hsm-v2/overview)| Single-tenant, FIPS 140-3 Level 3 certified, PCI DSS, PCI 3DS, and PCI PIN compliant Microsoft-managed payment HSM cluster for payment processing operations. In preview.|
 
