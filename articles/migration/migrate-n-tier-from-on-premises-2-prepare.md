@@ -1,8 +1,8 @@
 ---
 title: "Prepare your n-tier workload migration from on-premises to Azure"
 description: Learn how to prepare your Azure environment and validate migration paths before executing an n-tier workload migration from on-premises.
-ms.author: diberry
-author: diberry
+ms.author: rhackenberg
+author: reginahack
 ms.date: 11/03/2026
 ms.topic: concept-article
 ms.custom: migration-hub
