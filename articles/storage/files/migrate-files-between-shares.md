@@ -33,7 +33,7 @@ The file copy tool you should choose depends on whether you want to copy files b
 You can use AzCopy, a command-line utility, to copy files between Azure file shares. AzCopy uses server-to-server APIs, so data is copied directly between storage servers. The instructions are different depending on whether you're using SMB or NFS file shares.
 
 > [!IMPORTANT]
-> If the target Azure file share is already a cloud endpoint in a sync group, use the AzCopy v10.34.3 or greater to copy the data.
+> If the target Azure file share is already a cloud endpoint in a sync group, use AzCopy v10.34.3 or later to copy the data.
 
 Although AzCopy doesn't require mounting the file shares to a VM, it does require a lightweight VM to run its binaries and orchestrate the copy between the two file shares via REST.
 
