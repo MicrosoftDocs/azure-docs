@@ -4,7 +4,7 @@ titleSuffix: Microsoft Azure Maps
 description: Release notes for the Azure Maps Web SDK. 
 author: sinnypan
 ms.author: sipa
-ms.date: 12/15/2026
+ms.date: 12/21/2026
 ms.topic: reference
 ms.service: azure-maps
 ms.subservice: web-sdk
@@ -16,7 +16,7 @@ This document contains information about new features and other changes to the M
 
 ## v4 (next)
 
-### [4.0.0-preview.3] (CDN: December 16, 2026, npm: TBD)
+### [4.0.0-preview.3] (CDN: December 16, 2026, npm: December 21, 2026)
 
 #### New features
 * Added 3D globe projection support:
