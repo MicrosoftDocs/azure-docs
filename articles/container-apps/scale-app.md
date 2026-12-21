@@ -1,4 +1,4 @@
----
+﻿---
 title: Scaling in Azure Container Apps
 description: Learn how applications scale in and out in Azure Container Apps.
 services: container-apps
@@ -6,7 +6,7 @@ author: craigshoemaker
 ms.service: azure-container-apps
 ms.custom: devx-track-azurecli
 ms.topic: concept-article
-ms.date: 05/19/2026
+ms.date: 12/21/2026
 ms.author: cshoe
 zone_pivot_groups: arm-azure-cli-portal-bicep
 ---
@@ -45,7 +45,7 @@ As you define your scaling rules, consider the following items:
 - You aren't billed usage charges if your container app scales to zero.
 - Replicas that aren't processing but remain in memory might be billed at a lower "idle" rate. For more information, see [Billing](./billing.md).
 - If you want to ensure that an instance of your revision is always running, set the minimum number of replicas to 1 or higher.
-- During platform upgrades or maintenance, you might temporarily see more replicas than expected. Container Apps ensures your production workload isn't affected by pre-warming new replicas before shifting traffic, similar to default Kubernetes behavior. The extra replicas are removed automatically once the operation completes.
+- During platform upgrades or maintenance, you might temporarily see more replicas than expected. Container Apps ensures your production workload isn't affected by pre-warming new replicas before shifting traffic, similar to default Kubernetes behavior. The extra replicas are removed automatically once the new replicas are ready. If the new replicas never become ready, the extra replicas remain until the revision becomes healthy, the revision is deactivated, or the app is stopped. For billing details, see [Billing](./billing.md#more-than-the-minimum-number-of-replicas-are-running).
 
 ## Scale rules
 

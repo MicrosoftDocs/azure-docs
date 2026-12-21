@@ -1,4 +1,4 @@
----
+﻿---
 title: Billing in Azure Container Apps
 description: Learn how billing is calculated in Azure Container Apps
 services: container-apps
@@ -8,7 +8,7 @@ ms.custom:
   - ignite-2023
   - ignite-2024
 ms.topic: concept-article
-ms.date: 12/09/2025
+ms.date: 12/21/2026
 ms.author: cshoe
 ---
 
@@ -89,6 +89,9 @@ When a replica is idle, resource consumption charges are calculated at the reduc
 ##### More than the minimum number of replicas are running
 
 When a revision is scaled above the [minimum replica count](scale-app.md), all of its running replicas are charged for resource consumption at the active rate.
+
+> [!NOTE]
+> During platform upgrades or maintenance, Container Apps might temporarily run more replicas than your configured minimum. For more information, see [Scale an app](scale-app.md#scale-definition). These extra replicas are billed, and because the revision is above its minimum replica count, all of its running replicas are charged at the active rate. The extra replicas are removed once the new replicas are ready. If the new replicas never become ready, the extra replicas remain until the revision becomes healthy, the revision is deactivated, or the app is stopped.
 
 #### Jobs
 
