@@ -5,7 +5,7 @@ services: application-gateway
 author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: release-notes
-ms.date: 11/25/2026
+ms.date: 12/21/2026
 ms.author: diberry
 # Customer intent: As a Kubernetes operator, I want to access the release notes for the ALB Controller, so that I can understand the latest updates and changes to optimize my configuration and deployments of Application Gateway for Containers.
 ---
@@ -39,6 +39,7 @@ The Application Gateway for Containers add-on uses a pinned version of ALB Contr
 | ------------------- | ---------------------- |
 | v1.26.x – v1.35.x   | v1.10.x                |
 | v1.36.x and later   | v1.11.x                |
+| v1.37.x and later   | v1.13.x                |
 
 Reference: [AKS Managed Gateway API installation](/azure/aks/managed-gateway-api#supported-kubernetes-versions-for-gateway-api-bundle-versions)
 
