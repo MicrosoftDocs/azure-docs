@@ -13,9 +13,9 @@ ms.author: anfdocs
 
 An ongoing replication (with [cross-zone](create-cross-zone-replication.md) or [cross-region replication](cross-region-replication-create-peering.md)) between the source and the destination volumes prepares you for a disaster recovery event. 
 
-When such an event occurs, you can [fail over to the destination volume](#fail-over-to-destination-volume), enabling the client to read and write to the destination volume. 
+If the source volume should become unavailable or damaged, the replication needs to be halted so the destination volume becomes available to resume production. For clarity, this article will continue to use the term **destination volume** for the disaster recovery volume, you failover to, and **source volume** for the volume you run normally run your production against. In the disaster recovery condition, the destination volume will have newer data than the source volume, and this can be updated to the source volume with a reverse resync operation.
 
-After disaster recovery, you can perform a [resync](#resync-replication) operation to fail back to the source volume. You then [reestablish the source-to-destination replication](#reestablish-source-to-destination-replication) and remount the source volume for the client to access. 
+After disaster recovery, you can perform a [resync](#resync-replication) operation to fail back to the source volume. You then [resume the source-to-destination replication](#resume-source-to-destination-replication) and remount the source volume for the client to access. 
 
 >[!NOTE]
 > When performing a disaster recovery test in Azure NetApp Files, you have to [manually delete the common snapshot](snapshots-delete.md) after completing the test. 
@@ -72,9 +72,9 @@ After disaster recovery, you can reactivate the source volume by performing a re
     * Mirrored State: *Mirrored*  
     * Transfer State: *Idle*  
 
-## Reestablish source-to-destination replication
+## Resume source-to-destination replication
 
-After the resync operation from destination to source is complete, you need to break replication peering again to reestablish source-to-destination replication. You should also remount the source volume so that the client can access it.  
+After the resync operation from destination to source is complete, you need to break replication peering again to resume source-to-destination replication. You should also remount the source volume so that the client can access it.  
 
 1. Break the replication peering:  
     a. Select the *destination* volume. Select **Replication** under Storage Service.  
@@ -89,7 +89,7 @@ After the resync operation from destination to source is complete, you need to b
     c. Select **Break Peering**.   
     d. Type **Yes** when prompted then select **Break**.  
 
-2. Resync the source volume with the destination volume:  
+2. Resume the source to destination volume replication:  
     a. Select the *destination* volume. Select **Replication** under Storage Service. Then select **Reverse Resync**.   
     b. Type **Yes** when prompted then select **OK**.
 
