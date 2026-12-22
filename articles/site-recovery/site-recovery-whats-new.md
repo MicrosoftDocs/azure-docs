@@ -53,7 +53,7 @@ For Site Recovery components, we support N-4 versions, where N is the latest rel
 **Update** | **Details**
 --- | ---
 **Mobility Agent** | Version 9.69.8009.1 for Windows and Linux.
-**Issue fixes and improvements** | Fixed NVMe temporary disk exclusion, Microsoft SQL Server VSS component mode for application consistency, and resynchronization handling when a disk is restored. Fixed replication being blocked on Windows VMs when application consistency tags are partially inserted or when the VM has more than 256 GB of RAM.
+**Issue fixes and improvements** | Fixed NVMe temporary disk exclusion, Microsoft SQL Server VSS component mode for application consistency, and resynchronization handling when a disk is restored. Fixed replication being blocked on Windows VMs when application consistency tags are partially inserted or when the VM has more than 256 GB of RAM. Added support for multiple NVMe controllers on Windows VMs. Fixed handling of VMGS changes made by writers during the application consistency phase on TVMs.
 **Azure VM disaster recovery** | Added support for Red Hat Enterprise Linux, AlmaLinux, Rocky Linux, and Oracle Linux 9.9 and 10.3. Added kernel support for Debian 13; SUSE Linux Enterprise Server 12, 15, and 16; and Ubuntu 18.04, 20.04, 22.04, 24.04, and 26.04.
 **NVMe support** | Added support for Debian 12, Oracle Linux 8, Red Hat Enterprise Linux 7 and 8, and Ubuntu 18.04 and 20.04.
 **Premium churn support** | Added support for Debian 12, Oracle Linux 8, Red Hat Enterprise Linux 7 and 8, SUSE Linux Enterprise Server 12, and Ubuntu 18.04, 20.04, and 22.04.
