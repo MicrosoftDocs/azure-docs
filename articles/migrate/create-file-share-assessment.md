@@ -6,8 +6,9 @@ ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
-ms.date: 11/05/2025
+ms.date: 12/21/2026
 ms.update-cycle: 365-days
+ai-usage: ai-assisted
 # Customer intent: As a cloud architect, I want to create an application assessment using Azure Catalyst, so that I can evaluate migration strategies, identify optimal targets, and understand the cost and readiness of my application workloads for the cloud transition.
 ---
 
@@ -30,6 +31,16 @@ Before you create a file share assessment, ensure that:
 - At least one discovery cycle completed, so that capacity and protocol metadata is populated.
 
 For more information about prerequisites, see [Prerequisites for assessments](assessment-prerequisites.md).
+
+### Supported file-share discovery sources
+
+File-share discovery is intended and validated for supported on-premises, network-accessible shares hosted on file servers or NAS appliances. For example, use an SMB share on a supported on-premises Windows file server, an NFS export on an on-premises Linux file server, or an SMB or NFS share on a supported NAS system.
+
+Local disk folders exposed over SMB on an Azure VM aren't a supported or validated test configuration for file-share discovery. Discovering the Azure VM as a server doesn't establish that shares hosted on it are supported discovery sources. Network accessibility alone doesn't make this configuration supported.
+
+To validate discovery, use a supported on-premises file server or NAS share rather than an Azure VM with a locally shared folder. After configuring the source, allow a discovery cycle and portal synchronization to complete before checking for the share. If it doesn't appear, follow [File shares aren't discovered](troubleshoot-discovery.md#file-shares-arent-discovered).
+
+### Choose a sizing basis
 
 After discovery, decide which sizing basis you want before you start:
 

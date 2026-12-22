@@ -15,7 +15,7 @@ By using Azure NetApp Files migration assistant, you can peer and migrate volume
 
 ## Requirements 
 
-* In ONTAP or Cloud Volumes ONTAP, you must be running ONTAP 9.10.0 or later.
+* In ONTAP or Cloud Volumes ONTAP, you must be running ONTAP 9.14.1 or later.
 * SnapMirror license entitlement needs to be obtained and applied to the on-premises ONTAP or Cloud Volumes ONTAP cluster. Work with your account team to involve an Azure Technology Specialist in applying the license to the on-premises storage cluster.
 * Snapshot locking must be turned off for volumes in the source cluster. If snapshot locking is enabled, you receive a `Last transfer error` message. To disable snapshot locking, see [ONTAP documentation](https://docs.netapp.com/us-en/ontap/snaplock/snapshot-lock-concept.html#enable-snapshot-locking-when-creating-a-volume).
 * Ensure your [network topology](azure-netapp-files-network-topologies.md) is supported for Azure NetApp Files. Ensure you have established connectivity from your on-premises storage to Azure NetApp Files. 

@@ -1094,10 +1094,10 @@ The following rule groups and rules are available when you use Azure Web Applica
 |99001016|Attempted Spring Cloud Gateway Actuator injection [CVE-2022-22947](https://www.cve.org/CVERecord?id=CVE-2022-22947)|
 |99001017|Attempted Apache Struts file upload exploitation [CVE-2023-50164](https://www.cve.org/CVERecord?id=CVE-2023-50164)|
 |99001018|Attempted React2Shell remote code execution exploitation [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)|
-|99001020|Critical - 5|2|Malformed Base64 in query string, request body, JSON body, or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
-|99001021|Critical - 5|2|Malformed Base64 in request header (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
-|99001022|Critical - 5|2|NemesIIS ASP.NET remote code execution exploitation [CVE-2026-142748](https://www.cve.org/CVERecord?id=CVE-2026-142748)|
-|99001023|Critical - 5|2|Path traversal via IIS cookieless session [CVE-2026-105519](https://www.cve.org/CVERecord?id=CVE-2026-105519)|
+|99001020|Malformed Base64 in query string, request body, JSON body, or XML body attribute value (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
+|99001021|Malformed Base64 in request header (Java4Shell) [CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938)|
+|99001022|NemesIIS ASP.NET remote code execution exploitation [CVE-2026-142748](https://www.cve.org/CVERecord?id=CVE-2026-142748)|
+|99001023|Path traversal via IIS cookieless session [CVE-2026-105519](https://www.cve.org/CVERecord?id=CVE-2026-105519)|
 
 
 ### <a name="drs99006-20"></a> MS-ThreatIntel-Response-CVEs
