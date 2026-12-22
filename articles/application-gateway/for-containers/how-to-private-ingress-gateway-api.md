@@ -151,6 +151,19 @@ EOF
 
 [!INCLUDE [application-gateway-for-containers-frontend-naming](../../../includes/application-gateway-for-containers-frontend-naming.md)]
 
+After the ALB Controller provisions the private frontend, get the Application Gateway for Containers resource ID and list its frontends. Set `FRONTEND_NAME` to the frontend created for `gateway-01` whose `access` is `disabled`.
+
+```bash
+RESOURCE_ID=$(kubectl get applicationloadbalancer alb-test -n alb-test-infra \
+  -o jsonpath='{.status.conditions[?(@.type=="Deployment")].message}' | sed 's/^alb-id=//')
+
+az rest --method GET \
+  --url "https://management.azure.com${RESOURCE_ID}/frontends?api-version=2026-03-01" \
+  --query "value[].{name:name, access:properties.publicNetworkAccess}" -o table
+
+FRONTEND_NAME='<name of the private frontend>'
+```
+
 ---
 
 After you create the `Gateway` resource, verify the status is valid and the listener is `Programmed`:
@@ -353,15 +366,20 @@ To remove all resources created in this guide:
 
 ```azurecli-interactive
 # Delete the test VNet and VM resource group
-az group delete --name $PE_RESOURCE_GROUP --yes --no-wait
-
-# Remove the private frontend
-az network alb frontend delete -g $RESOURCE_GROUP --alb-name $AGFC_NAME -n $FRONTEND_NAME --yes
+az group delete --name $PE_RESOURCE_GROUP --yes
 
 # Remove Kubernetes resources
 kubectl delete httproute http-route -n test-infra
 kubectl delete gateway gateway-01 -n test-infra
 ```
+
+For BYO deployments only, delete the private frontend:
+
+```azurecli-interactive
+az network alb frontend delete -g $RESOURCE_GROUP --alb-name $AGFC_NAME -n $FRONTEND_NAME --yes
+```
+
+For ALB managed deployments, the ALB Controller removes the private frontend when you delete the `Gateway`.
 
 ## Troubleshooting
 
