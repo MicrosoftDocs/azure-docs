@@ -103,9 +103,6 @@ This scenario assumes an initial ingest of 2,000,000 files totaling 102,400 GB i
 | **Cost to rehydrate (cost to retrieve + cost to read)**         | **$33.53**  | **$33.53**  | **$33.53**  | **$402.34**      |
 | **Total cost (write + storage + rehydrate)**                    | **$260.33** | **$238.33** | **$238.33** | **$2,881.94**    |
 
-> [!TIP]
-> To model costs over 12 months, open the **One-Time Backup** tab of this [workbook](https://azure.github.io/Storage/docs/backup-and-archive/azure-archive-storage-cost-estimation/azure-archive-storage-cost-estimation.xlsx). You can update the prices and values in that worksheet to estimate your costs.  
-
 ## Scenario: Continuous tiering
 
 This scenario assumes that you plan to periodically move data to the archive tier. Perhaps you're using [Blob Storage inventory reports](blob-inventory.md) to gauge which blobs are accessed less frequently, and then using [lifecycle management policies](lifecycle-management-overview.md) to automate the archival process.
@@ -134,9 +131,6 @@ This scenario assumes a monthly ingest of 200,000 files totaling 10,240 GB in si
 | **Cost to rehydrate (cost to retrieve + cost to read)**         | **$3.35**  | **$6.71**  | **$10.06** | **$261.52**      |
 | **Total cost**                                                  | **$26.03** | **$49.87** | **$73.70** | **$1,885.36**    |
 
-> [!TIP]
-> To model costs over 12 months, open the **Continuous Tiering** tab of this [workbook](https://azure.github.io/Storage/docs/backup-and-archive/azure-archive-storage-cost-estimation/azure-archive-storage-cost-estimation.xlsx). You can update the prices and values in that worksheet to estimate your costs. 
-
 ## Archive versus cold and cool
 
 Archive storage is the lowest cost tier. However, it can take up to 15 hours to rehydrate 10-GiB files. To learn more, see [Blob rehydration from the archive tier](archive-rehydrate-overview.md). The archive tier might not be the best fit if your workloads must read data quickly. The cool tier offers a near real-time read latency with a lower price than that the hot tier. Understanding your access requirements helps you to choose between the cool, cold, and archive tiers.
@@ -159,9 +153,6 @@ The following table compares the cost of archive storage with the cost of cool a
 | **Cost to read (operations * price to read)**               | **$11.00** | **$.20**   | **$.02**    |
 | **Cost to rehydrate (cost to retrieve + cost to read)**     | **$30.48** | **$30.92** | **$10.26**  |
 | **Monthly cost**                                            | **$42.62** | **$71.38** | **$167.91** |
-
-> [!TIP]
-> To model your costs, open the **Choose Tiers** tab of this [workbook](https://azure.github.io/Storage/docs/backup-and-archive/azure-archive-storage-cost-estimation/azure-archive-storage-cost-estimation.xlsx). You can update the prices and values in that worksheet to estimate your costs.  
 
 The following chart shows the impact on monthly spending given various read percentages. This chart assumes a monthly ingest of 1,000,000 files totaling 10,240 GB in size. Assuming sample pricing, this chart shows a break-even point at or around the 25% read level. After that level, the cost of archive storage begins to rise relative to the cost of cool storage.
 

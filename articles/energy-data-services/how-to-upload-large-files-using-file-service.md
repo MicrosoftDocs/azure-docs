@@ -47,7 +47,7 @@ Consider an Azure Data Manager for Energy resource named "medstest" with a data 
 The SignedURL key in the response object can be then used to upload files into Azure Blob Storage. The expiry time of the SignedURL for File service and Dataset service is 1 hour as per [security enhancements from OSDU](https://community.opengroup.org/osdu/platform/system/file/-/issues/78).
 
 ## Upload files with size less than 5 GB
-In order to upload file sizes less than 5 GB one can directly use [PUT blob API](https://azure.github.io/Storage/docs/application-and-user-data/basics/azure-blob-storage-upload-apis/#put-blob) call to upload their files into Azure Blob Storage
+In order to upload file sizes less than 5 GB one can directly use [PUT blob API](/rest/api/storageservices/put-blob) call to upload their files into Azure Blob Storage
 
 ### Sample Curl Request
 ```bash
@@ -59,7 +59,7 @@ In order to upload file sizes less than 5 GB one can directly use [PUT blob API]
 If the upload is successful, we get a `201 Created` status code in response
 
 ## Upload files with size greater or equal to 5 GB
-To upload files with sizes >= 5 GB, we would need [azcopy](https://github.com/Azure/azure-storage-azcopy)utility as a single PUT blob call can't be greater than 5 GB [doc link](https://azure.github.io/Storage/docs/application-and-user-data/basics/azure-blob-storage-upload-apis/#put-blob)
+To upload files with sizes >= 5 GB, we would need [azcopy](https://github.com/Azure/azure-storage-azcopy)utility as a single PUT blob call can't be greater than 5 GB [doc link](/rest/api/storageservices/put-blob)
 
 ### Steps
 1. Download `azcopy` using this [link](https://github.com/Azure/azure-storage-azcopy#download-azcopy)
