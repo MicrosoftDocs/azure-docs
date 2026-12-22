@@ -5,7 +5,7 @@ services: application-gateway
 author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
-ms.date: 11/03/2026
+ms.date: 12/22/2026
 ms.author: diberry
 # Customer intent: "As a cloud engineer, I want applications running in AKS to be accessible from trusted networks without exposing them to the public internet."
 ---
@@ -28,7 +28,7 @@ For a conceptual overview of how private ingress works, see [Private ingress wit
 
 ## Prerequisites
 
-1. If following the BYO deployment strategy, ensure you set up your Application Gateway for Containers resources and ALB Controller ([Add-on](quickstart-deploy-application-gateway-for-containers-alb-controller-addon.md) or [Helm](quickstart-deploy-application-gateway-for-containers-alb-controller-helm.md)).
+1. If following the BYO deployment strategy, ensure you set up your Application Gateway for Containers resources and ALB Controller ([Add-on](quickstart-deploy-application-gateway-for-containers-alb-controller-addon.md) or [Helm](quickstart-deploy-application-gateway-for-containers-alb-controller-helm.md)). ALB Controller version 1.13 or later is required to enable private ingress.
 2. If following the ALB managed deployment strategy, ensure you provisioned your ALB Controller ([Add-on](quickstart-deploy-application-gateway-for-containers-alb-controller-addon.md) or [Helm](quickstart-deploy-application-gateway-for-containers-alb-controller-helm.md)) and provisioned the Application Gateway for Containers resources via the  [ApplicationLoadBalancer custom resource](quickstart-create-application-gateway-for-containers-managed-by-alb-controller.md).
 3. Deploy sample HTTP application:<br>
   Apply the following deployment.yaml file on your cluster to create a sample web application to demonstrate traffic splitting / weighted round robin support.
@@ -73,7 +73,7 @@ During preview, configure private frontends by using the Azure REST API with API
          \"publicNetworkAccess\": \"disabled\",
          \"association\": {
             \"id\": \"/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/${RESOURCE_GROUP}/providers/Microsoft.ServiceNetworking/trafficControllers/${AGFC_NAME}/associations/${AGFC_ASSC_NAME}\"
-          },
+          }
        }
      }"
    ```
@@ -265,7 +265,7 @@ az network private-endpoint create \
   --name $PE_NAME \
   --vnet-name $PE_VNET_NAME \
   --subnet $PE_SUBNET_NAME \
-  --private-connection-resource-id $AGFC_RESOURCE_ID \
+  --private-connection-resource-id $RESOURCE_ID \
   --group-id $FRONTEND_NAME \
   --connection-name $PE_CONNECTION_NAME
 ```
@@ -280,7 +280,7 @@ Retrieve and approve the pending private endpoint connection on the Application 
 ```azurecli-interactive
 # Retrieve the pending connection ID
 PENDING_CONNECTION_ID=$(az rest --method GET \
-  --url "https://management.azure.com${AGFC_RESOURCE_ID}/frontends/${FRONTEND_NAME}?api-version=2026-03-01" \
+  --url "https://management.azure.com${RESOURCE_ID}/frontends/${FRONTEND_NAME}?api-version=2026-03-01" \
   --query "properties.privateEndpointConnections[?properties.privateLinkServiceConnectionState.status=='Pending'].id | [0]" \
   -o tsv)
 
@@ -315,7 +315,7 @@ To resolve the Application Gateway for Containers private frontend FQDN to the p
 
    ```azurecli-interactive
    AGC_FQDN=$(az rest --method GET \
-     --url "https://management.azure.com${AGFC_RESOURCE_ID}/frontends/${FRONTEND_NAME}?api-version=2026-03-01" \
+     --url "https://management.azure.com${RESOURCE_ID}/frontends/${FRONTEND_NAME}?api-version=2026-03-01" \
      --query "properties.fqdn" -o tsv)
 
    echo "AGC frontend FQDN: $AGC_FQDN"
