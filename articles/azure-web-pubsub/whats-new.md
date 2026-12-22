@@ -13,6 +13,12 @@ ms.custom: mode-other
 
 On this page, you can read about recent updates about Azure Web PubSub. As we make continuous improvements to the capabilities and developer experience of the service, we welcome any feedback and suggestions. Reach out to the service team at **awps@microsoft.com**
 
+## Q4 2026
+### Web PubSub chat is now generally available
+> [!div class="nextstepaction"]
+> [Learn more about Web PubSub chat](./chat-overview.md)
+
+
 ## Q3 2026
 
 ### Web PubSub chat is now available in public preview

@@ -33,14 +33,14 @@ For a walkthrough, see [Get started with Azure Web PubSub Chat](chat-quickstart.
 Chat service SDKs wrap the data-plane REST API in language-specific clients. They run in a trusted server environment and can authenticate with a connection string, an access key, or Microsoft Entra ID.
 
 > [!IMPORTANT]
-> Azure Web PubSub Chat and the available Chat service SDKs are in preview. Beta SDK APIs can change before general availability.
+> Some of Azure Web PubSub Chat and the available Chat service SDKs are in preview. Beta SDK APIs can change before general availability.
 
 | Language | Package | Status | Reference |
 | --- | --- | --- | --- |
 | Python | [`azure-messaging-webpubsubchatservice`](https://pypi.org/project/azure-messaging-webpubsubchatservice/) | Preview | [Chat service SDK for Python](/python/api/overview/azure/messaging-webpubsubchatservice-readme) |
-| JavaScript | [`@azure/web-pubsub-chat`](https://www.npmjs.com/package/@azure/web-pubsub-chat) | Preview | [Chat service SDK for JavaScript](/javascript/api/overview/azure/web-pubsub-chat-readme) |
+| JavaScript | [`@azure/web-pubsub-chat`](https://www.npmjs.com/package/@azure/web-pubsub-chat) | Generally available | [Chat service SDK for JavaScript](/javascript/api/overview/azure/web-pubsub-chat-readme) |
 | .NET | [`Azure.Messaging.WebPubSub.Chat`](https://www.nuget.org/packages/Azure.Messaging.WebPubSub.Chat/) | Preview | [Chat service SDK for .NET](/dotnet/api/overview/azure/messaging.webpubsub.chat-readme) |
-| Java | [`com.azure:azure-messaging-webpubsub-chat`](https://central.sonatype.com/artifact/com.azure/azure-messaging-webpubsub-chat) | Preview | [Chat service SDK for Java](/java/api/overview/azure/messaging-webpubsub-chat-readme) |
+| Java | [`com.azure:azure-messaging-webpubsub-chat`](https://central.sonatype.com/artifact/com.azure/azure-messaging-webpubsub-chat) | Generally available | [Chat service SDK for Java](/java/api/overview/azure/messaging-webpubsub-chat-readme) |
 
 The standard Web PubSub service SDKs don't expose Chat-specific resources. Use a Chat service SDK or the Chat REST API when you work with roles, users, rooms, members, conversations, or persisted messages.
 

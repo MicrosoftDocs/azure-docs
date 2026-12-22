@@ -60,7 +60,7 @@ To delete a session:
 
 Deleting a session doesn't delete any data generated within that session.
 
-:::image type="content" source="../media/app/how-to-manage-sessions/chat-session-delete.png" alt-text="Screenshot of a Microsoft Discovery app project chat session with a sample prompt." lightbox="../media/app/how-to-manage-sessions/chat-session-delete.png":::
+:::image type="content" source="../media/app/how-to-manage-sessions/chat-session-delete.png" alt-text="Screenshot of deleting a Microsoft Discovery app project chat session." lightbox="../media/app/how-to-manage-sessions/chat-session-delete.png":::
 
 ## Choose the right context
 

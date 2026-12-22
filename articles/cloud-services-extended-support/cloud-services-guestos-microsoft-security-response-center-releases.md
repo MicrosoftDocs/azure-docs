@@ -1498,7 +1498,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 |  Rel 23-08 |  5028970  |  .NET Framework 3.5 Security and Quality Rollup LKG | [4.121] | Aug 8, 2023 |
 |  Rel 23-08 |  5028962  |  .NET Framework 4.7.2 Cumulative Update LKG  | [4.121] | Aug 8, 2023 |
 |  Rel 23-08 |  5028967  |  .NET Framework 3.5 Security and Quality Rollup LKG | [3.129] | Aug 8, 2023 |
-|  Rel 23-08 |  [5028961]  |  .NET Framework 4.7.2 Cumulative Update LKG | [3.129] | Aug 8, 2023 |
+|  Rel 23-08 |  5028961  |  .NET Framework 4.7.2 Cumulative Update LKG | [3.129] | Aug 8, 2023 |
 |  Rel 23-08 |  [5028960]  |  .NET Framework DotNet | [6.61] | Aug 8, 2023 |
 |  Rel 23-08 |  [5028956]  |  .NET Framework 4.8 Security and Quality Rollup LKG | [7.30] | Aug 8, 2023 |
 |  Rel 23-08 |  [5029296]  |  Monthly Rollup | [2.141] | Aug 8, 2023 |
@@ -1518,7 +1518,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5029250]: https://support.microsoft.com/kb/5029250
 [5029242]: https://support.microsoft.com/kb/5029242
 [5028963]: https://support.microsoft.com/kb/5028963
-[5028961]: https://support.microsoft.com/kb/5028961
 [5028960]: https://support.microsoft.com/kb/5028960
 [5028956]: https://support.microsoft.com/kb/5028956
 [5029296]: https://support.microsoft.com/kb/5029296
