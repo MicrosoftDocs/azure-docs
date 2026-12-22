@@ -1116,6 +1116,17 @@ groups:
     title: Previous
   - id: service-latest
     title: Latest
+# Owner: farazgis
+- id: azure-maps-database-options
+  title: Azure Databases
+  prompt: Choose an Azure Database
+  pivots:
+  - id: sql-database
+    title: SQL Database
+  - id: cosmos-db
+    title: Cosms DB
+  - id: postgresql-postgis
+    title: PostgreSQL (PostGIS)
 # Owner: duau
 - id: azure-portal-powershell-cli
   title: Deployment method

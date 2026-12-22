@@ -78,7 +78,7 @@ Embed a map in a web page using the map control npm package.
 2. Install the latest release of the [azure-maps-control] package.
   
     ```powershell
-  npm install azure-maps-control@latest
+    npm install azure-maps-control@latest
     ```
 
 3. Install webpack and other dev dependencies.
