@@ -571,7 +571,7 @@ This feature isn't implemented at this time.
 
 ## View managed resources in deployment stack
 
-The deployment stack service doesn't yet have an Azure portal graphical user interface (GUI). To view the managed resources inside a deployment stack, use the following Azure PowerShell/Azure CLI commands:
+To view the managed resources in a deployment stack, use Azure PowerShell, Azure CLI, or the Azure portal (for resource group and subscription scopes).
 
 To view managed resources at the resource group scope:
 
