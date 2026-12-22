@@ -571,7 +571,7 @@ This feature isn't implemented at this time.
 
 ## View managed resources in deployment stack
 
-The deployment stack service doesn't yet have an Azure portal graphical user interface (GUI). To view the managed resources inside a deployment stack, use the following Azure PowerShell/Azure CLI commands:
+To view the managed resources in a deployment stack, use Azure PowerShell, Azure CLI, or the Azure portal (for resource group and subscription scopes).
 
 To view managed resources at the resource group scope:
 
@@ -684,7 +684,7 @@ The Azure PowerShell includes these parameters to customize the deny-assignment:
 - `DenySettingsMode`: Defines the operations that are prohibited on the managed resources to safeguard against unauthorized security principals attempting to delete or update them. This restriction applies to everyone unless you explicitly grant access. The values include: `None`, `DenyDelete`, and `DenyWriteAndDelete`.
 - `DenySettingsApplyToChildScopes`: When specified, the deny setting mode configuration also applies to the child scope of the managed resources, which includes child resources that the stack doesn't manage. Without this switch, the deny settings don't apply to those child resources. For example, a Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.Sql/servers/databases_ resource (child). If you create a deployment stack by using the Bicep file with the `DenySettingsApplyToChildScopes` setting enabled and the `DenySettingsMode` set to `DenyWriteAndDelete`, you can't add any extra child resources to either the _Microsoft.Sql/servers_ resource or the _Microsoft.Sql/servers/databases_ resource. This setting doesn't apply to a resource group that the stack manages. For more information, see [Deny settings on managed resource groups](#deny-settings-on-managed-resource-groups).
 - `DenySettingsExcludedAction`: List of role-based management operations that are excluded from the deny settings. Up to 200 actions are permitted.
-- `DenySettingsExcludedPrincipal`: List of Microsoft Entra principal IDs excluded from the lock. Up to five principals are permitted.
+- `DenySettingsExcludedPrincipal`: List of Microsoft Entra principal IDs excluded from the lock. Up to five principals are supported. For more information, see [Exclude principals from deny settings](#exclude-principals-from-deny-settings).
 
 # [CLI](#tab/azure-cli)
 
@@ -693,7 +693,7 @@ The Azure CLI includes these parameters to customize the deny-assignment:
 - `deny-settings-mode`: Defines the operations that are prohibited on the managed resources to safeguard against unauthorized security principals attempting to delete or update them. This restriction applies to everyone unless they're explicitly granted access. The values include: `none`, `denyDelete`, and `denyWriteAndDelete`.
 - `deny-settings-apply-to-child-scopes`: When specified, the deny setting mode configuration also applies to the child scope of the managed resources, which includes child resources that the stack doesn't manage. Without this parameter, the deny settings don't apply to those child resources. For example, a Bicep file defines a _Microsoft.Sql/servers_ resource (parent) and a _Microsoft.Sql/servers/databases_ resource (child). If you create a deployment stack by using the Bicep file with the `deny-settings-apply-to-child-scopes` setting enabled and the `deny-settings-mode` set to `denyWriteAndDelete`, you can't add any extra child resources to either the _Microsoft.Sql/servers_ resource or the _Microsoft.Sql/servers/databases_ resource. This setting doesn't apply to a resource group that the stack manages. For more information, see [Deny settings on managed resource groups](#deny-settings-on-managed-resource-groups).
 - `deny-settings-excluded-actions`: List of RBAC management operations excluded from the deny settings. Up to 200 actions are allowed.
-- `deny-settings-excluded-principals`: List of Microsoft Entra principal IDs excluded from the lock. Up to five principals are allowed.
+- `deny-settings-excluded-principals`: List of Microsoft Entra principal IDs excluded from the lock. Up to five principals are supported. For more information, see [Exclude principals from deny settings](#exclude-principals-from-deny-settings).
 
 # [Portal](#tab/azure-portal)
 
@@ -728,7 +728,7 @@ Use the excluded principals setting (`DenySettingsExcludedPrincipal` in Azure Po
 When you exclude a group, the deny setting doesn't apply to the principals in that group. Managing exclusions through group membership is the recommended approach, because you can change who's excluded by updating the group rather than updating the deployment stack. Identities that are commonly excluded include CI/CD service connections and workload identities, platform team or break-glass administrator groups, and policy remediation identities.
 
 > [!IMPORTANT]
-> You can exclude a maximum of **five** principals. Specifying more than five principals doesn't return an error, so confirm that the list contains no more than five entries. To exclude more identities than the limit allows, consolidate them into one or more Microsoft Entra **groups** and exclude the groups instead of the individual principals.
+> Up to **five** principals are supported in the excluded principals list. Although the API doesn't currently reject a list with more than five entries and passes extra entries to the deny assignment, exceeding the documented five-principal limit isn't supported and can cause deployments or stack updates to fail if API validation enforces the limit in the future. To exempt more identities within the supported limit and avoid updating the stack whenever membership changes, consolidate them into one or more Microsoft Entra **groups** and exclude the groups instead of the individual principals.
 
 When you exclude a group, the deny setting is evaluated against that group's membership. If you use nested groups, test the configuration to confirm that the principals you intend to exclude are exempted before you rely on the deny setting.
 
