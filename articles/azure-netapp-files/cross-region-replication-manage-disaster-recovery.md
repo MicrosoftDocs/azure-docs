@@ -13,7 +13,7 @@ ms.author: anfdocs
 
 An ongoing replication (with [cross-zone](create-cross-zone-replication.md) or [cross-region replication](cross-region-replication-create-peering.md)) between the source and the destination volumes prepares you for a disaster recovery event. 
 
-If the source volume should become unavailable or damaged, the replication needs to be halted so the destination volume becomes available to resume production. For clarity, this article will continue to use the term **destination volume** for the disaster recovery volume, you failover to, and **source volume** for the volume you run normally run your production against. In the disaster recovery condition, the destination volume will have newer data than the source volume, and this can be updated to the source volume with a reverse resync operation.
+If the source volume becomes unavailable or damaged, you need to stop the replication so the destination volume becomes available to resume production. For clarity, this article uses the term **destination volume** for the disaster recovery volume you fail over to, and **source volume** for the volume you normally run your production against. In the disaster recovery condition, the destination volume has newer data than the source volume, and you can update this data to the source volume by using a reverse resync operation.
 
 After disaster recovery, you can perform a [resync](#resync-replication) operation to fail back to the source volume. You then [resume the source-to-destination replication](#resume-source-to-destination-replication) and remount the source volume for the client to access. 
 
