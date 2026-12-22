@@ -177,7 +177,8 @@ The [Bicep linter](linter.md) checks Bicep files for syntax errors and best prac
 
 You can enable experimental features by adding the following section to your _bicepconfig.json_ file. Using experimental features automatically enables [language version 2.0](../templates/syntax.md#languageversion-20) code generation.
 
-[!INCLUDE [Bicep-experimental-features-not-supported](../../../includes/resource-manager-experimental-features.md)]
+> [!WARNING]
+> Microsoft Customer Support doesn't provide assistance for issues resulting from the use of [Bicep experimental features](https://github.com/Azure/bicep/tree/main/docs/experimental); use them at your own risk.
 
 Here's an example of enabling features 'assertions' and 'testFramework`. 
 

@@ -12,8 +12,6 @@ Bicep is Azure's native infrastructure-as-code (IaC) language. You describe the 
 
 Bicep is designed from the ground up for Azure. It gives you day-zero access to every Azure resource type and API version, rich editor tooling with type safety and IntelliSense, AI-assisted authoring, reusable modules, and safe, repeatable deployments with no state files to manage. Bicep is free, open source, and fully supported by Microsoft.
 
-[!INCLUDE [Bicep-experimental-features-not-supported](../../../includes/resource-manager-experimental-features.md)]
-
 ## Why Bicep?
 
 ### Clean, readable code
