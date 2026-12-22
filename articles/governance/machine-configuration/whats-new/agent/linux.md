@@ -36,7 +36,7 @@ for each section includes the specific version for that release and the date for
 ### Updated
 
 - Updated bundled PowerShell from version 7.6.9 to 7.6.11.
-- Updated OpenSSL from version 3.5.9 to 3.5.10 on the long-term support (LTS) branch.
+- Updated OpenSSL from version 3.5.9 to 3.5.10.
 
 ## Version 1.26.122 - November 2026
 
