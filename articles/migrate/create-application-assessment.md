@@ -6,7 +6,8 @@ ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
-ms.date: 11/05/2024
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.update-cycle: 1825-days
 # Customer intent: As a cloud architect, I want to create an application assessment using Azure Catalyst, so that I can evaluate migration strategies, identify optimal targets, and understand the cost and readiness of my application workloads for the cloud transition.
 ---
@@ -16,6 +17,8 @@ ms.update-cycle: 1825-days
 This article shows you how to create an application assessment to migrate or modernize your application workloads using Azure Catalyst. Creating an application assessment for your application provides you with multiple migration strategies that you can use to migrate your workloads identify the recommended as well as alternative targets and key insights such as **readiness**, **target right-sizing**, and **cost** to host and run these workloads on Azure month over month.  
 
 You can also create a cross-workload assessment using the following steps. A cross-workload assessment can constitute multiple workloads that do not necessarily combine to form just one application, it can be a group of multiple applications or it can be just a group of heterogeneous workloads in your datacenter.  
+
+Web apps included in an application assessment support performance-based sizing when performance data is available. See [Target right-sizing for web apps](create-web-app-assessment.md#target-right-sizing-for-web-apps).
 
 In this article, you’ll learn how to:  
 
@@ -42,7 +45,7 @@ Learn about the assessment prerequisites and how to implement them.
     
     1. If you're exploring the inventory of workloads from the **All inventory** blade, you can start by selecting the desired workloads and selecting **Create assessment**.
 
-    1.	On the Azure Catalyst project overview page, under **Decide and Plan** > **Assessments** > **Create assessment**.
+    1.	On the Azure Catalyst project overview page, under **Plan** > **Assessments** > **Create assessment**.
 
 2. Provide a suitable name for the assessment and select **Add workloads** to add workloads to the assessment scope.
 

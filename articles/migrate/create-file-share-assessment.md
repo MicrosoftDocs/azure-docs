@@ -153,7 +153,7 @@ A notification confirms that creation is in progress. Recommendations typically 
 
 ## View the assessment
 
-1. In the project, select **Decide and plan** > **Assessments** > **Workloads**.
+1. In the project, select **Plan** > **Assessments** > **Workloads**.
 1. Use the workload filter to find the assessment, and then select it.
 
 ## Things to know

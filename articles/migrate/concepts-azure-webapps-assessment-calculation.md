@@ -3,7 +3,8 @@ title: Azure App Service assessments in Azure Catalyst Discovery and assessment 
 description: Learn about Azure App Service assessments in Azure Catalyst Discovery and assessment tool
 ms.topic: concept-article
 ms.service: azure-migrate
-ms.date: 09/26/2024
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.reviewer: v-gajeronika
 ms.custom: engagement-fy23, devx-track-extended-java
 # Customer intent: As a cloud architect, I want to assess the readiness and cost of migrating my on-premises ASP.NET and Java web apps to Azure App Service, so that I can determine the best strategy for a seamless transition to the cloud.
@@ -28,15 +29,18 @@ There are four types of assessments you can create using the Azure Catalyst: Dis
 **Azure App Service** | Assessments to migrate your on-premises ASP.NET web apps running on IIS web servers or Java web apps running on Tomcat servers to Azure App Service.
 **Azure VMware Solution (AVS)** | Assessments to migrate your on-premises servers to [Azure VMware Solution (AVS)](../azure-vmware/introduction.md). <br/><br/> You can assess your on-premises [VMware VMs](how-to-set-up-appliance-vmware.md) for migration to Azure VMware Solution (AVS) using this assessment type. [Learn more](concepts-azure-vmware-solution-assessment-calculation.md)
 
-An Azure App Service assessment provides one sizing criteria:
+An Azure App Service assessment supports two sizing criteria:
 
 **Sizing criteria** | **Details** | **Data**
 --- | --- | ---
-**Configuration-based** | Assessments that make recommendations based on collected configuration data | The Azure App Service assessment takes only configuration data in to consideration for assessment calculation. Performance data for web apps isn't collected.
+**Performance-based** | Recommendations based on available performance and configuration data | Uses workload-level performance data when available, or hosting VM performance data as a proxy. If no performance data is available, recommendations fall back to as-is on-premises sizing.
+**As on-premises** | Recommendations based on collected configuration data | Uses workload configuration without performance-based right-sizing.
+
+For data collection and sizing details, see [Target right-sizing for web apps](create-web-app-assessment.md#target-right-sizing-for-web-apps).
 
 ## How do I assess my on-premises ASP.NET/Java web apps?
 
-You can assess your on-premises web apps by using the configuration data collected by a lightweight Azure Catalyst appliance. The appliance discovers on-premises web apps and sends the configuration data to Azure Catalyst. [Learn More](how-to-set-up-appliance-vmware.md).
+You can assess your on-premises web apps by using the configuration and available performance data collected by the Azure Catalyst appliance. For the supported sizing methods, see [Target right-sizing for web apps](create-web-app-assessment.md#target-right-sizing-for-web-apps).
 
 ## How do I assess with the appliance?
 

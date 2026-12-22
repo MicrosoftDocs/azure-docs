@@ -5,7 +5,7 @@ author: ankitsurkar06
 ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
-ms.date: 12/16/2026
+ms.date: 12/22/2026
 ms.reviewer: v-gajeronika
 ms.update-cycle: 1825-days
 ai-usage: ai-assisted
@@ -56,6 +56,8 @@ Workload-specific settings refine which target configurations Azure Catalyst con
 
 Support for an individual workload override varies by setting and sheet. A setting shown in the workbook might be read-only or not applicable for that workload type.
 
+For SQL-specific settings, including optimization preference, service tiers, VM series, storage, and availability options, see [Azure SQL assessment settings](concepts-azure-sql-assessment-calculation.md#what-properties-are-used-to-create-and-customize-an-azure-sql-assessment).
+
 ## Ways to update assessment settings
 
 You can update assessment settings in two ways:
@@ -76,7 +78,7 @@ Use the portal when you want to set the baseline for all workloads and apps in a
 ### Set defaults when you create an assessment
 
 1. Open your Azure Catalyst project in the Azure portal.
-1. Under **Decide and Plan**, select **Assessments** > **Create assessment**.
+1. Under **Plan**, select **Assessments** > **Create assessment**.
 1. Name the assessment, select **Add workloads**, and choose the workloads to assess. Review the selected workloads, and then select **Next**.
 1. On the **General** tab, configure the target, sizing, pricing, and security properties described in [Assessment settings](#assessment-settings).
 1. Select **Next** to open the **Advanced** tab.

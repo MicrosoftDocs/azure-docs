@@ -6,7 +6,7 @@ ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
-ms.date: 04/17/2025
+ms.date: 12/22/2026
 ms.update-cycle: 365-days
 # Customer intent: "As a cloud architect, I want to review the assessment of on-premises VMs for Azure migration, so that I can ensure readiness, optimize sizing, and estimate costs effectively before proceeding with migration."
 ---
@@ -17,7 +17,7 @@ This article describes the various components of an Azure VM assessment and how 
 
 ## Overview
 
-Once you create the Azure VM assessment, you can review it at **Decide and plan** > **Assessments** > **Workloads**.  
+Once you create the Azure VM assessment, you can review it at **Plan** > **Assessments** > **Workloads**.
 
 If it's a performance-based assessment with servers discovered using appliance, you can review the confidence rating of the assessment before you look at the report. The confidence rating is an indicator of the quality of the data that was available for creating assessments. [Learn more](confidence-ratings.md).
 
