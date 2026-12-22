@@ -726,6 +726,7 @@ Stay up to date on Azure Maps:
 > [!div class="nextstepaction"]
 > [Azure Maps Blog]
 
+[4.0.0-preview.3]: https://www.npmjs.com/package/azure-maps-control/v/4.0.0-preview.3
 [4.0.0-preview.2]: https://www.npmjs.com/package/azure-maps-control/v/4.0.0-preview.2
 [4.0.0-preview.1]: https://www.npmjs.com/package/azure-maps-control/v/4.0.0-preview.1
 [3.7.4]: https://www.npmjs.com/package/azure-maps-control/v/3.7.4
