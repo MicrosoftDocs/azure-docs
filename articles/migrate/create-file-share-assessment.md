@@ -55,7 +55,7 @@ For more details, see [Performance vs. As-is on-premises assessments](target-rig
 > Where deep-discovery metrics aren't available for a share, Azure Catalyst calculates performance values from predefined formulas rather than from measurement. A performance-based assessment still returns a result in that case, so confirm whether the underlying values were measured or derived before you rely on the sizing.
 
 > [!NOTE]
-> Azure Catalyst doesn’t support file share discovery and TCO assessment on Windows Server 2008 R2. This limitation exists because the operating system lacks the required PowerShell capabilities and system APIs needed to discover file shares and collect assessment data. Hidden file shares aren't supported and are excluded from file-share discovery.
+> Azure Catalyst doesn't support file share discovery and TCO assessment on Windows Server 2008 R2. This limitation exists because the operating system lacks the required PowerShell capabilities and system APIs needed to discover file shares and collect assessment data. Hidden file shares aren't supported and are excluded from file-share discovery.
 
 ## Create an assessment
 
