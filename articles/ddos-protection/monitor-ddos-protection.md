@@ -4,8 +4,8 @@ description: Learn how to monitor Azure DDoS Protection using Azure Monitor, inc
 ms.date: 10/21/2026
 ms.custom: horz-monitor
 ms.topic: concept-article
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 # Customer intent: "As a security administrator, I want to monitor Azure DDoS Protection metrics and logs so that I can analyze attack patterns and ensure the effectiveness of my DDoS mitigation strategies."
 ---

@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Create and manage rules in Azure IoT Central
 description: This tutorial shows you how Azure IoT Central rules let you monitor your devices in near real time and automatically invoke actions when a rule triggers.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/07/2025
 ms.topic: tutorial
 ms.service: azure-iot-central

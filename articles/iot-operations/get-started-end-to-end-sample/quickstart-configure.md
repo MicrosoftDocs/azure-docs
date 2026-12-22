@@ -1,8 +1,8 @@
 ---
 title: "Quickstart: Configure your cluster"
 description: "Quickstart: Configure devices, assets, and data flows in your cluster to process and route data from a simulated OPC PLC server to the cloud."
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: quickstart
 ms.date: 10/28/2026

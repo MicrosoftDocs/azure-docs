@@ -2,8 +2,8 @@
 title: 'Tutorial: Configure routing preference for a virtual machine'
 description: Learn how to create a virtual machine with a public IP address with routing preference choice using the Azure portal.
 ms.date: 02/24/2026
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: tutorial

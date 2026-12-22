@@ -2,8 +2,8 @@
 title: Azure Virtual WAN network topology
 description: Design your network with Azure Virtual WAN for managed global transit. Compare it with hub-and-spoke for branch connectivity and multi-region routing.
 #customer intent: As a network architect, I want to understand Azure Virtual WAN hub topology so that I can decide whether to use Virtual WAN or traditional hub-and-spoke for my environment.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

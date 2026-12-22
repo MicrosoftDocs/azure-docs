@@ -2,13 +2,13 @@
 title: Azure production network
 description: Learn about the Azure production network. See security access methods and protection mechanisms for establishing a connection to the network.
 services: security
-author: msmbaldwin
+author: diberry
 ms.assetid: 61e95a87-39c5-48f5-aee6-6f90ddcd336e
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

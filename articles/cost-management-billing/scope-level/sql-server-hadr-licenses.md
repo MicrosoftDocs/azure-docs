@@ -7,7 +7,7 @@ ms.date: 12/07/2026
 ms.topic: concept-article
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit
-ms.reviewer: primittal
+ms.reviewer: benshy
 ---
 
 # SQL Server HADR and centrally managed Azure Hybrid Benefit coexistence

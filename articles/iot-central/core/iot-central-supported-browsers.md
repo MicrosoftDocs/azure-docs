@@ -1,8 +1,8 @@
 ---
 title: Supported browsers for Azure IoT Central
 description: Azure IoT Central can be accessed across modern desktops, tablets, and browsers. This article outlines the list of supported browsers.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: reference
 ms.service: azure-iot-central

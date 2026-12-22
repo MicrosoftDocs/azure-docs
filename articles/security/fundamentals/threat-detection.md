@@ -2,12 +2,12 @@
 title: Azure threat protection
 description: Learn about built-in threat protection functionality for Azure, such as Microsoft Defender for Cloud, Microsoft Sentinel, and Microsoft Entra ID Protection.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

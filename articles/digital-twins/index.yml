@@ -8,8 +8,8 @@ metadata:
   description: Learn how to use Azure Digital Twins to connect people, places, and things, and to build IoT solutions with spatial intelligence.
   ms.service: azure-digital-twins
   ms.topic: landing-page
-  author: baanders
-  ms.author: baanders
+  author: diberry
+  ms.author: diberry
   ms.date: 05/8/2025
 
 landingContent:

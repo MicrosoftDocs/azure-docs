@@ -16,8 +16,8 @@ Use this article to map the current service catalog templates to deployment guid
 
 | Template | Template ID | Description | Deployment guide |
 |--|--|--|--|
-| AI Foundry | `aiFoundryV2` | Deploys Azure AI Foundry resources for AI workload scenarios in an enclave-aligned architecture. |  |
-| AI Search | `aiSearchV2` | Deploys Azure AI Search resources for indexing and query scenarios. |  |
+| AI Foundry | `aiFoundryV2` | Deploys Azure AI Foundry resources for AI workload scenarios in an enclave-aligned architecture. | [Deploy Azure AI Foundry from the service catalog](./deploy-ai-foundry-service-catalog.md) |
+| AI Search | `aiSearchV2` | Deploys Azure AI Search resources for indexing and query scenarios. | [Deploy Azure AI Search from the service catalog](./deploy-ai-search-service-catalog.md) |
 | Azure Kubernetes Service (AKS) | `aksV2` | Deploys an AKS cluster aligned to Azure Enclave deployment patterns. | [Deploy Azure Kubernetes Service from the service catalog](./deploy-azure-kubernetes-service-service-catalog.md) |
 | Azure Container Instance | `azureContainerInstanceV2` | Deploys Azure Container Instances for lightweight container workloads. |  |
 | Azure Container Registry | `azureContainerRegistryV2` | Deploys Azure Container Registry (ACR) for container image storage. | [Deploy Azure Container Registry from the service catalog](./deploy-azure-container-registry-service-catalog.md) |
@@ -29,7 +29,7 @@ Use this article to map the current service catalog templates to deployment guid
 | Azure Virtual Desktop | `azureVirtualDesktopV2` | Deploys Azure Virtual Desktop components for remote desktop workloads. |  |
 | Common Dependencies | `commonDependencyV2` | Deploys shared prerequisites such as key, identity, and encryption dependencies commonly used by other resources. | [Deploy Common Dependencies from the service catalog](./deploy-common-dependencies-service-catalog.md) |
 | App Service Deployment Slot | `deploymentSlotV2` | Deploys deployment slot resources for staged App Service releases. |  |
-| Enclave Management | `enclaveMgmtV2` | A template to guide the creation of Azure Enclave environments. |  |
+| Enclave Management | `enclaveMgmtV2` | A template to guide the creation of Azure Enclave environments. | [Deploy Enclave Management from the service catalog](./deploy-enclave-management-service-catalog.md) |
 | Event Grid | `eventGridV2` | Deploys Event Grid resources for event routing and integration patterns. |  |
 | Event Hub | `eventHubV2` | Deploys Event Hubs resources for streaming ingestion scenarios. |  |
 | App Service Function App | `functionAppV2` | Deploys an Azure Functions app aligned to enclave deployment requirements. | [Deploy App Service Function App from the service catalog](./deploy-app-service-function-app-service-catalog.md) |
@@ -37,10 +37,10 @@ Use this article to map the current service catalog templates to deployment guid
 | Key Vault | `keyVaultV2` | Deploys Azure Key Vault for secrets, keys, and certificate management. | [Deploy Key Vault from the service catalog](./deploy-key-vault-service-catalog.md) |
 | Log Analytics | `logAnalyticsV2` | Deploys Log Analytics workspace resources for centralized monitoring. |  |
 | Logic Apps | `logicAppV2` | Deploys Logic Apps resources for integration and automation workflows. |  |
-| Machine Learning | `machineLearningV2` | Deploys Azure Machine Learning resources for model training and inference workflows. |  |
-| Azure OpenAI | `openaiV2` | Deploys Azure OpenAI resources for generative AI workloads. |  |
-| PostgreSQL | `postgresqlV2` | Deploys Azure Database for PostgreSQL resources. |  |
-| Azure Cache for Redis | `redisCacheV2` | Deploys Azure Cache for Redis for low-latency caching workloads. |  |
+| Machine Learning | `machineLearningV2` | Deploys Azure Machine Learning resources for model training and inference workflows. | [Deploy Azure Machine Learning from the service catalog](./deploy-machine-learning-service-catalog.md) |
+| Azure OpenAI | `openaiV2` | Deploys Azure OpenAI resources for generative AI workloads. | [Deploy Azure OpenAI from the service catalog](./deploy-azure-openai-service-catalog.md) |
+| PostgreSQL | `postgresqlV2` | Deploys Azure Database for PostgreSQL resources. | [Deploy Azure Database for PostgreSQL from the service catalog](./deploy-postgresql-service-catalog.md) |
+| Azure Cache for Redis | `redisCacheV2` | Deploys Azure Cache for Redis for low-latency caching workloads. | [Deploy Azure Cache for Redis from the service catalog](./deploy-redis-cache-service-catalog.md) |
 | Service Bus | `serviceBusV2` | Deploys Azure Service Bus messaging resources. | [Deploy Azure Service Bus from the service catalog](./deploy-service-bus-service-catalog.md) |
 | Static Web App | `staticWebAppV2` | Deploys Azure Static Web Apps resources for static front-end hosting. |  |
 | Storage Account | `storageAccountV2` | Deploys Azure Storage Account resources aligned to enclave policy controls. | [Deploy a Storage Account from the service catalog](./deploy-storage-account-service-catalog.md) |

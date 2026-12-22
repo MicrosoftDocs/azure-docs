@@ -2,11 +2,11 @@
 title: 'Configure NAT on VPN Gateway'
 titleSuffix: Azure VPN Gateway
 description: Learn how to configure NAT for Azure VPN Gateway.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 10/16/2024
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 # Customer intent: As a network engineer, I want to configure NAT settings on a VPN gateway, so that I can manage IP address translations for seamless connectivity between overlapping networks.

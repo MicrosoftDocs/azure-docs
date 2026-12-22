@@ -2,11 +2,11 @@
 title: Health monitoring overview for Azure Application Gateway
 description: Azure Application Gateway monitors the health of all resources in its backend pool and automatically removes any resource considered unhealthy from the pool.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 08/03/2026
-ms.author: mbender 
+ms.author: diberry 
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

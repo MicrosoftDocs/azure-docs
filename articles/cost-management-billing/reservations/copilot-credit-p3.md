@@ -2,11 +2,11 @@
 title: Copilot Credit P3
 description: Learn about Copilot Credit P3 in Azure reservations.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to
-ms.date: 12/07/2026
+ms.date: 12/15/2026
 ms.author: benshy
 ---
 
@@ -17,7 +17,7 @@ ms.author: benshy
 >
 > Starting January 1, 2027, new purchases of Copilot Credit pre-purchase plans will be available only through eligible Enterprise Agreements (EA). New purchases through Microsoft Customer Agreement for enterprise (MCA-E), Cloud Solution Provider (CSP) partners, and direct online channels will no longer be available.
 >
-> Renewals of existing pre-purchase plan commitments will no longer be supported through any channel, including EA, starting January 1, 2027. Built-in tiered volume discounts will no longer apply to new purchases.
+> Plans purchased on or after January 1, 2027, are eligible for renewal. Plans purchased before that date aren't eligible for renewal.
 >
 > Existing pre-purchase plan commitments remain valid through their terms. You can continue using your remaining balance until your plan expires. Any unused balance at expiration is forfeited.
 >

@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: firewall
- author: duongau
+ author: diberry
  ms.service: azure-firewall
  ms.topic: include
  ms.date: 10/14/2026
- ms.author: duau
+ ms.author: diberry
  ms.custom: include file
 ---
 

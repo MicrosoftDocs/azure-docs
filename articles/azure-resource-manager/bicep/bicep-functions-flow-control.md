@@ -1,9 +1,9 @@
 ---
 title: Bicep functions - flow control
-description: Describes the functions that incluence execution flow.
+description: Describes the functions that influence execution flow.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 
 # Flow control functions for Bicep
@@ -16,7 +16,7 @@ The `fail` function is primarily used for enforcing constraints and terminating 
 
 `fail(arg1)`
 
-The `fail` function is useful for enforcing constraints in expressions, but it can only be used within short-circuiting functions—operations that stop execution as soon as the outcome is determined.
+Raises a runtime error with the provided message and terminates deployment or parameter-file evaluation when evaluated. Typically, use `fail` inside short-circuiting expressions—operations that stop evaluation as soon as the outcome is determined—so the failure is triggered only when a constraint isn't met.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -25,6 +25,10 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | arg1 |Yes |string|A descriptive error message that explains why the failure occurred.|
+
+### Return value
+
+`never`. The `fail` function never returns a value because it terminates evaluation. In Bicep's type system, `never` is assignable to any type, which allows expressions such as `x != 0 ? y / x : fail(...)` to type-check as `int`.
 
 ### Examples
 

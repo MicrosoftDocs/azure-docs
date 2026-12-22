@@ -3,11 +3,11 @@ title: Configure Azure Application Gateway Private Link
 description: Learn how-to to set up Azure Application Gateway Private Link using the Azure portal, PowerShell, or CLI.
 #customer intent: As a network administrator, I want to configure Azure Application Gateway Private Link so that I can securely connect workloads across VNets and subscriptions. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 11/18/2025
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - devx-track-azurecli, devx-track-azurepowershell
   - ai-gen-docs-bap

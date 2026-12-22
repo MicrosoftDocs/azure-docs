@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for permission prerequisite in Azure Digital Twins setup 
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 2/12/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 To be able to complete all the following steps, you need to have a [role in your subscription](../../role-based-access-control/rbac-and-directory-admin-roles.md) that has the following permissions:

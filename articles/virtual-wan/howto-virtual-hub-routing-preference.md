@@ -2,11 +2,11 @@
 title: 'Configure virtual hub routing preference: Azure portal'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure Virtual WAN virtual hub routing preference using the Azure portal.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 03/26/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 # Configure virtual hub routing preference - Azure portal

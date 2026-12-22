@@ -4,7 +4,7 @@ description: Learn how to configure common settings for an Azure App Service app
 keywords: azure app service, web app, app settings, environment variables
 ms.assetid: 9af8a367-7d39-4399-9941-b80cbc5f39a0
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 12/11/2026
 ai-usage: ai-assisted
 ms.devlang: azurecli
 author: btardif
@@ -82,7 +82,7 @@ az webapp config appsettings set --resource-group <group-name> --name <app-name>
 Replace `<setting-name>` with the name of the setting. Replace `<value>` with the value to assign to the setting.
 
 > [!NOTE]
-> The Azure CLI redacts app setting values in the output of `az webapp config appsettings set` and `az webapp config appsettings delete`, so they appear as `"value": null`. A `null` value in this output doesn't mean that the command failed. To see stored values, use the `list` command in the next step.
+> To prevent secrets from leaking into logs, such as CI/CD pipeline output, `az webapp config appsettings set` and `az webapp config appsettings delete` don't return app setting values. The output lists every app setting on the app, including settings that the command didn't change, with `"value": null`. A `null` value doesn't mean that the command failed or that it cleared the setting. To see stored values, use the `list` command in the next step.
 
 Show all settings and their values by using [az webapp config appsettings list](/cli/azure/webapp/config/appsettings#az-webapp-config-appsettings-list):
 
@@ -273,6 +273,9 @@ az webapp config connection-string set --resource-group <group-name> --name <app
 ```
 
 Replace `<string-name>` with the name of the connection string. Replace `<value>` with the value to assign to the connection string. For possible values of `<type>` such as `SQLAzure`, see the [CLI command documentation](/cli/azure/webapp/config/connection-string#az-webapp-config-connection-string-set).
+
+> [!NOTE]
+> To prevent secrets from leaking into logs, `az webapp config connection-string set` and `az webapp config connection-string delete` don't return connection string values. The output shows `"value": null` for each connection string. To see stored values, use the `list` command in the next step.
 
 Show all connection strings and their values by using [az webapp config connection-string list](/cli/azure/webapp/config/connection-string#az-webapp-config-connection-string-list):
 

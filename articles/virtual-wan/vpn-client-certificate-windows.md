@@ -2,11 +2,11 @@
 title: 'Configure User VPN clients: certificate authentication: Azure VPN client: Windows'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure the Azure VPN Client on a Windows operating system for P2S configurations that use certificate authentication.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 03/20/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

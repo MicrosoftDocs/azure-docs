@@ -3,7 +3,7 @@ title: Calculate EA reservations cost savings
 titleSuffix: Microsoft Cost Management
 description: Learn how Enterprise Agreement users can manually calculate reservation savings by downloading data, preparing an Excel worksheet, and performing calculations.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: how-to

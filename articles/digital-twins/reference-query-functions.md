@@ -2,8 +2,8 @@
 title: Azure Digital Twins query language reference - Functions
 titleSuffix: Azure Digital Twins
 description: Reference documentation for the Azure Digital Twins query language functions
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: reference
 ms.service: azure-digital-twins

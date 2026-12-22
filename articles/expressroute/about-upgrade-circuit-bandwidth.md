@@ -2,11 +2,11 @@
 title: About upgrading circuit bandwidth | Azure ExpressRoute
 description: Learn the best practices for upgrading the ExpressRoute circuit bandwidth.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 07/28/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to upgrade the bandwidth of my ExpressRoute circuit, so that I can ensure sufficient capacity for my production workloads and maintain optimal connectivity to Microsoft's global network.
 ---
 

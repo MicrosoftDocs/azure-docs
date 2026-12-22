@@ -1,8 +1,8 @@
 ---
 title: Azure ExpressRoute support and help options 
 description: How to obtain help and support for questions or problems when you create solutions using Azure ExpressRoute. 
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 ms.topic: troubleshooting
 ms.date: 03/03/2026

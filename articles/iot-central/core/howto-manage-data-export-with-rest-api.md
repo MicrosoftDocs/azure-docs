@@ -1,8 +1,8 @@
 ---
 title: Use the REST API to manage data export in Azure IoT Central
 description: How to use the IoT Central REST API to manage data export in an application. Export data to destinations such as blob storage, event hubs, and service bus.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

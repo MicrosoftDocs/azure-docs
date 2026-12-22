@@ -2,11 +2,11 @@
  title: include file
  description: Include file for selecting between versions of Azure Digital Twins setup article.
  services: digital-twins
- author: baanders
+ author: diberry
  ms.service: azure-digital-twins
  ms.topic: include
  ms.date: 4/21/2025
- ms.author: baanders
+ ms.author: diberry
  ms.custom: include file
 ---
 

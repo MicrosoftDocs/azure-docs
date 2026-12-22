@@ -1,8 +1,8 @@
 ---
 title: Configure WAF exclusion lists for Azure Front Door
 description: Learn how to configure a web application firewall (WAF) exclusion list for an existing Azure Front Door endpoint.
-author: johndowns
-ms.author: jodowns
+author: diberry
+ms.author: diberry
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
 ms.date: 10/18/2022

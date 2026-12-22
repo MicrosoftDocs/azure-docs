@@ -8,6 +8,8 @@ ms.service: fluid-framework
 
 # Azure Fluid Relay token contract
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 Requests sent to Azure Fluid Relay should contain a JWT in the authorization header. This token should be [signed by the tenant key](../concepts/authentication-authorization.md).
 
 ## Claims

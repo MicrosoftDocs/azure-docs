@@ -3,9 +3,9 @@ title: Manage IPAM Pool Recommendations for Virtual Networks
 titleSuffix: Azure Virtual Network Manager
 description: Discover how to associate virtual networks to IPAM pools efficiently using Azure Virtual Network Manager. Use recommendations to manage address spaces and optimize your network setup.
 #customer intent: As a network administrator, I want to understand how to use the Pool Association Recommendation Blade so that I can efficiently associate virtual networks with IPAM pools.
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network-manager
-ms.author: mbender
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 07/29/2026
 ms.topic: how-to

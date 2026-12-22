@@ -2,11 +2,11 @@
 title: Model Context Protocol (MCP) capabilities in Application Gateway for Containers
 description: Learn how to use Application Gateway for Containers as an MCP gateway to route, aggregate, secure, and operate Model Context Protocol servers.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 11/03/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a platform engineer, I want to understand MCP routing in Application Gateway for Containers so that I can expose MCP servers through a governed, scalable gateway.
 ---
 

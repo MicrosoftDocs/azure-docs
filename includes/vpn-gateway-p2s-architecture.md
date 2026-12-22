@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 08/07/2023
- ms.author: duau
+ ms.author: diberry
 
 ---
 P2S Azure certificate authentication connections use the following items:

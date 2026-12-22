@@ -8,7 +8,7 @@ ms.reviewer: cshoe
 ms.service: azure-container-apps
 ms.collection: ce-skilling-ai-copilot
 ms.topic: tutorial
-ms.date: 12/12/2025
+ms.date: 12/21/2026
 ---
 
 # Deploy OpenAI gpt-oss models with Ollama on Azure Container Apps serverless GPUs
@@ -29,7 +29,7 @@ By the end of this article, you can:
 ## Prerequisites
 
 * **An Azure subscription**: If you don't have one, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-* **Quota for serverless GPUs**: If you don't have quota, [request a GPU quota](gpu-serverless-overview.md#request-serverless-gpu-quota).
+* **Quota for serverless GPUs**: Pay-as-you-go subscriptions don't have serverless GPU quota by default. If you don't have quota, [request a GPU quota](gpu-serverless-overview.md#request-serverless-gpu-quota).
 
 ## What are Azure Container Apps serverless GPUs?
 
@@ -107,7 +107,7 @@ Choose your deployment region based on the model you want to use and GPU availab
    | **GPU type** | Select **A100** for gpt-oss:120b, select **T4**, or **A100** for gpt-oss:20b |
 
    > [!IMPORTANT]
-   > By default, pay-as-you-go and enterprise agreement customers have quota. If you don't have quota for serverless GPUs in Azure Container Apps, [request a GPU quota](gpu-serverless-overview.md#request-serverless-gpu-quota).
+   > Enterprise Agreement customers have serverless GPU quota by default. Pay-as-you-go subscriptions start with no serverless GPU quota. If you don't have quota for serverless GPUs in Azure Container Apps, [request a GPU quota](gpu-serverless-overview.md#request-serverless-gpu-quota).
 
 ### Step 3: Configure ingress
 

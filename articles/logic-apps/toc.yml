@@ -180,6 +180,34 @@ items:
                     href: set-up-prompt-chain-agent-workflow.md
                   - name: Hand off AI agent loop tasks with chat continuity
                     href: set-up-handoff-agent-workflow.md
+          - name: Scalability patterns
+            items:
+               - name: Service Bus message processing
+                 items:
+                   - name: Overview
+                     href: scalability-patterns/messaging-patterns/overview.md
+                   - name: Concepts
+                     items:
+                       - name: How Service Bus triggers work
+                         href: scalability-patterns/messaging-patterns/service-bus-triggers.md
+                       - name: Service Bus trigger settings
+                         href: scalability-patterns/messaging-patterns/service-bus-listener-settings.md
+                       - name: Scale Service Bus workflows
+                         href: scalability-patterns/messaging-patterns/scaling-standard.md
+                   - name: Design patterns
+                     items:
+                       - name: Process messages in parallel
+                         href: scalability-patterns/messaging-patterns/pattern-01-process-messages-parallel.md
+                       - name: Pace message releases
+                         href: scalability-patterns/messaging-patterns/pattern-02-batch-trigger.md
+                       - name: Limit concurrent runs
+                         href: scalability-patterns/messaging-patterns/pattern-03-limit-concurrent-runs.md
+                       - name: Handle large messages
+                         href: scalability-patterns/messaging-patterns/pattern-04-large-messages.md
+                       - name: Process messages in strict order
+                         href: scalability-patterns/messaging-patterns/pattern-05-strict-order.md
+                       - name: Process long-running work and handle redelivery
+                         href: scalability-patterns/messaging-patterns/pattern-06-peek-lock-long-running.md
           - name: Develop for rules engine integration
             items:
               - name: Overview for rules engine integration
@@ -462,6 +490,8 @@ items:
             href: connectors/dataverse.md
           - name: Microsoft Message Queuing (MSMQ)
             href: ../connectors/connectors-create-api-message-queue.md
+          - name: NMS (ActiveMQ and AMQP)
+            href: ../connectors/connectors-create-net-messaging-api.md
           - name: Office 365 Outlook
             href: ../connectors/connectors-create-api-office365-outlook.md
           - name: Oracle Database

@@ -2,8 +2,8 @@
 #customer intent: As a network architect, I want to design DNS for Azure networks so that I can ensure private name resolution, hybrid connectivity, and DNS-layer security.
 title: DNS security and private name resolution
 description: Design DNS for Azure networks with private DNS zones, DNS Private Resolver, and security patterns. Plan resolution for hybrid and private endpoint scenarios.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

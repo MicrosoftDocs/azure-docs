@@ -220,7 +220,7 @@ For configuration steps, see [Integrate a NAT gateway with an internal load bala
 
 * When the sender of traffic on the nonexistent connection flow receives the Azure NAT Gateway TCP RST packet, the connection is no longer usable.
 
-* SNAT ports aren't readily available for reuse to the same destination endpoint after a connection closes. Azure NAT Gateway places SNAT ports in a cooldown state before they can be reused to connect to the same destination endpoint.
+* For Standard NAT Gateway, SNAT ports aren't readily available for reuse to the same destination endpoint after a connection closes. Azure NAT Gateway places SNAT ports in a cooldown state before they can be reused to connect to the same destination endpoint. This cooldown period does not apply to StandardV2 NAT Gateway, where SNAT ports can be reused immediately.
 
 * SNAT port reuse (cooldown) timer durations vary for TCP traffic, depending on how the connection closes. To learn more, see [Port reuse timers](./nat-gateway-resource.md#port-reuse-timers).
 

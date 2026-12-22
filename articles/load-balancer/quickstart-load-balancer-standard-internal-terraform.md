@@ -3,12 +3,12 @@ title: 'Quickstart: Create an internal load balancer - Terraform'
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create an internal load balancer by using Terraform.
 services: load-balancer
-author: mbender-ms
+author: diberry
 manager: kumud
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 01/28/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-terraform
 #Customer intent: I want to create an internal load balancer by using Terraform so that I can load balance internal traffic to VMs.
 # Customer intent: As a cloud engineer, I want to create an internal load balancer with Terraform so that I can efficiently manage and distribute internal traffic to virtual machines.

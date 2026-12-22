@@ -8,6 +8,8 @@ ms.service: fluid-framework
 
 # Azure Fluid Relay overview
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 The [Fluid Framework](https://fluidframework.com/) is an open source, platform independent framework. [Azure Fluid Relay](../overview/overview.md) is a managed offering for the Fluid Framework that helps developers build real-time collaborative experiences and replicate state across connected JavaScript clients in real-time.
 
 ## What is the Fluid Framework?

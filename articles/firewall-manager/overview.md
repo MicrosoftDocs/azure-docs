@@ -1,12 +1,12 @@
 ---
 title: What is Azure Firewall Manager?
 description: Learn about Azure Firewall Manager features.
-author: duongau
+author: diberry
 ms.service: azure-firewall-manager
 services: firewall-manager
 ms.topic: overview
 ms.date: 02/26/2024
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

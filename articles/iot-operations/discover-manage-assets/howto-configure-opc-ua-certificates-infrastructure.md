@@ -1,8 +1,8 @@
 ---
 title: Configure OPC UA certificates infrastructure
 description: How to configure and manage the OPC UA certificates trust relationship in the context of the connector for OPC UA.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.subservice: azure-opcua-connector
 ms.custom: devx-track-azurecli
 ms.topic: how-to

@@ -1,11 +1,11 @@
 ---
 title: Connecting Azure to public clouds
 description: Describe various ways to connect Azure to other public clouds 
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Connecting Azure with public clouds

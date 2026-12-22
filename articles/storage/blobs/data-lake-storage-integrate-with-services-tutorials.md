@@ -31,7 +31,7 @@ This article contains links to tutorials that show you how to use various Azure 
 | HDInsight | [Extract, transform, and load data by using Apache Hive on Azure HDInsight](data-lake-storage-tutorial-extract-transform-load-hive.md) |
 | Power BI | [Analyze data in Data Lake Storage using Power BI](/power-query/connectors/datalakestorage) |
 | Azure Data Explorer | [Query data in Azure Data Lake using Azure Data Explorer](/azure/data-explorer/data-lake-query-data) |
-| Azure Cognitive Search | [Index and search Azure Data Lake Storage documents (preview)](/azure/search/search-howto-index-azure-data-lake-storage) |
+| Azure Cognitive Search | [Index and search Azure Data Lake Storage documents](/azure/search/search-howto-index-azure-data-lake-storage) |
 
 > [!NOTE]
 > This table doesn't reflect the complete list of Azure services that support Data Lake Storage. To see a list of supported Azure services, their level of support, see [Azure services that support Azure Data Lake Storage](data-lake-storage-supported-azure-services.md). To see how services organized into categories such as ingest, download, process, and visualize, see [Ingest, process, and analyze](./data-lake-storage-best-practices.md#ingest-process-and-analyze).

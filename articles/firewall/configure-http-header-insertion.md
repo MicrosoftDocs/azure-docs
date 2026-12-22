@@ -5,7 +5,7 @@ author: rastogideva
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 07/20/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to configure HTTP header insertion in Azure Firewall, so that I can enforce security policies, embed authentication tokens, and integrate outbound web traffic with backend services.
 ---
 

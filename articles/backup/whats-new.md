@@ -202,9 +202,7 @@ For more information, see [Azure Elastic SAN volume operational backup](azure-el
 
 ## Time-based immutability for Recovery Services vaults and Backup vaults
 
-Azure Backup now supports time-based immutability for both Recovery Services vaults and Backup vaults in all Azure regions, so you can configure immutability for a specific duration that's independent of the backup policy retention period. Recovery points stay immutable for the duration you set and continue to be retained according to the backup policy. This feature prevents backup policy retention from being shorter than the immutability duration you set. It provides greater flexibility to balance data protection requirements with storage costs, especially when immutability is locked.
-
-For more information, see [Immutable vault for Azure Backup](backup-azure-immutable-vault-concept.md#immutability-enablement-options).
+Azure Backup supports time-based immutability for both Recovery Services vaults and Backup vaults in all Azure regions. This feature lets you configure an immutability duration independently of the backup policy's retention period. The policy continues to define how long recovery points are retained, while the immutability setting defines the period for immutability. Keeping these settings independent lets you align protection and retention with your needs without requiring every recovery point to remain immutable for its full policy retention. The way policy retention changes interact with this duration differs by vault type. For details, see [time-based immutability](backup-azure-immutable-vault-concept.md#immutability-enablement-options).
 
 ## Auto-protection support for Azure Blob backup for up to 1,000 containers
 

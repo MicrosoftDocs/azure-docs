@@ -72,5 +72,5 @@ You can use the Azure portal to onboard an apex domain on your Azure Front Door 
 ## Related content
 
 - [Create an Azure Front Door profile](create-front-door-portal.md)
-- [Configure HTTPS on your custom domain](standard-premium/how-to-configure-https-custom-domain.md)
+- [Configure HTTPS on your custom domain](domain.md#configure-https-for-a-custom-domain)
 - [Azure Front Door routing architecture](front-door-routing-architecture.md)

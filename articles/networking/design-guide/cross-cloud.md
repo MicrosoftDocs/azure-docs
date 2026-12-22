@@ -2,8 +2,8 @@
 #customer intent: As a network architect, I want a sequenced reading path for cross-cloud connectivity so that I can design secure Azure networking to AWS or Google Cloud.
 title: Azure Networking Design Guide - Cross-cloud
 description: A guided reading path through the Azure Networking Design Guide for customers connecting Azure to AWS, Google Cloud, or migrating from another cloud.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network
 ms.topic: concept-article

@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute Overview: Connect over a private connection'
 description: The ExpressRoute Technical Overview explains how an ExpressRoute connection works to extend your on-premises network to Azure over a private connection.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: overview
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # What is Azure ExpressRoute?

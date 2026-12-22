@@ -99,5 +99,5 @@ Start with **Standard** unless your requirements call for a different selection.
 
 - [Configure an Azure Front Door TLS policy](tls-policy.md)
 - [TLS encryption with Azure Front Door](end-to-end-tls.md)
-- [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md)
+- [Configure HTTPS on an Azure Front Door custom domain](domain.md#configure-https-for-a-custom-domain)
 - [Domains in Azure Front Door](domain.md)

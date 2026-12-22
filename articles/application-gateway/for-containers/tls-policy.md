@@ -2,11 +2,11 @@
 title: TLS policy overview for Azure Application Gateway for Containers
 description: Learn how to configure TLS policy for Azure Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 09/22/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to configure a custom TLS policy for the Application Gateway in my Kubernetes environment, so that I can enhance security and compliance by controlling the TLS version and cipher suites used for secure connections.
 ---
 

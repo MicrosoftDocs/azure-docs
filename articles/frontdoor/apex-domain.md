@@ -50,13 +50,9 @@ For example, suppose you want to use the apex domain `contoso.com` with Azure Fr
 
 This section describes renewal of existing managed certificates. It doesn't change the DNS TXT validation requirements when you first add an apex domain.
 
-Azure Front Door Standard and Premium support automatic renewal of managed TLS certificates for apex domains by using HTTP file-token validation. Front Door starts renewing managed certificates 45 days before they expire. When automatic validation succeeds, you don't need to update a DNS TXT record for that renewal.
+Azure Front Door Standard and Premium support automatic renewal of managed TLS certificates for apex domains by using HTTP file-token validation when traffic reaches Front Door. When automatic validation succeeds, you don't need to update a DNS TXT record for that renewal.
 
-Automatic validation requires traffic for the apex domain to reach Front Door. If traffic is routed to another service instead, validation can fail. Front Door retries periodically and can complete renewal after traffic returns to Front Door.
-
-If automatic validation doesn't complete, you can revalidate domain ownership by using a DNS TXT record. When the domain shows **Pending revalidation**, select that status and then select **Regenerate**. Update the `_dnsauth` TXT record at your DNS provider with the newly generated validation value, rather than a value from a previous renewal. You can use this method even while traffic is routed to another service.
-
-For more information about renewal conditions and certificate-expiration monitoring, see [Renew Azure Front Door-managed certificates](domain.md#renew-azure-front-door-managed-certificates).
+If automatic validation doesn't complete, use DNS TXT revalidation. For renewal timing, validation conditions, and the revalidation procedure, see [Renew Azure Front Door-managed certificates](domain.md#renew-azure-front-door-managed-certificates). For expiration reports and alerts, see [Monitor certificate expiration](domain.md#monitor-certificate-expiration).
 
 ## Next steps
 

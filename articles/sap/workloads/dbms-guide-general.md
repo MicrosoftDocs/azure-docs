@@ -5,9 +5,9 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/17/2026
-author: msjuergent
-ms.author: juergent
-ms.reviewer: juergent
+author: rdeltcheva
+ms.author: radeltch
+
 # Customer intent: "As an IT administrator responsible for deploying SAP workloads, I want to implement a robust and efficient DBMS on Azure virtual machines, so that I can ensure high availability, performance, and compliance with my organization's infrastructure requirements."
 ---
 

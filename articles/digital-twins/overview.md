@@ -2,8 +2,8 @@
 title: What is Azure Digital Twins?
 titleSuffix: Azure Digital Twins
 description: Overview of the Azure Digital Twins IoT platform, including its features and value.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: overview
 ms.service: azure-digital-twins

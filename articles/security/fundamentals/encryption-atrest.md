@@ -2,14 +2,14 @@
 title: Azure data encryption at rest - Azure Security
 description: This article provides an overview of Azure data encryption at rest, the overall capabilities, and general considerations.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 9dcb190e-e534-4787-bf82-8ce73bf47dba
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 12/08/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

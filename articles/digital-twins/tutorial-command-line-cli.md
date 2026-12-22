@@ -2,8 +2,8 @@
 title: 'Tutorial: Create a graph in Azure Digital Twins (CLI)'
 titleSuffix: Azure Digital Twins
 description: Tutorial that shows how to build an Azure Digital Twins scenario using the Azure CLI
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 4/17/2025
 ms.topic: tutorial
 ms.service: azure-digital-twins

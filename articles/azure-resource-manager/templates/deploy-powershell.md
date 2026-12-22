@@ -2,7 +2,7 @@
 title: Deploy resources with PowerShell and template
 description: Use Azure Resource Manager and Azure PowerShell to deploy resources to Azure. The resources are defined in a Resource Manager template.
 ms.topic: how-to
-ms.date: 06/26/2026
+ms.date: 12/16/2026
 ms.custom: devx-track-azurepowershell, devx-track-arm-template
 ---
 
@@ -144,7 +144,7 @@ New-AzResourceGroupDeployment `
   -QueryString "$sasToken"
 ```
 
-For more information, see [Use relative path for linked templates](./linked-templates.md#linked-template).
+Put the whole SAS token in `QueryString`. The command fails if `TemplateUri` also includes a query string. For more information, see [Use relative path for linked templates](./linked-templates.md#use-relative-path-for-linked-templates).
 
 ## Deploy template spec
 

@@ -1,8 +1,8 @@
 ---
 title: Build and deploy custom Akri connectors
 description: Learn how to build and deploy custom Akri connectors for Azure IoT Operations. This example shows how to build a REST connector.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: how-to

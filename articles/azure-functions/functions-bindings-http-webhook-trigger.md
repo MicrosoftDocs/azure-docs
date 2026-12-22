@@ -36,6 +36,8 @@ For more information about HTTP bindings, see the [overview](./functions-binding
 ::: zone-end
 
 
+[!INCLUDE [functions-hosted-skills-trigger-tip](../../includes/functions-hosted-skills-trigger-tip.md)]
+
 ## Example
 
 ::: zone pivot="programming-language-csharp"

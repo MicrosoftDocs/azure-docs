@@ -8,8 +8,8 @@ ms.assetid: 9dcb190e-e534-4787-bf82-8ce73bf47dba
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 07/21/2026
-ms.author: mbaldwin
+ms.date: 12/17/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 # Improve ransomware defenses with Azure Firewall Premium
@@ -36,7 +36,7 @@ The IDPS signatures apply to both application and network-level traffic (Layers 
 - Azure Firewall has early access to vulnerability information from [Microsoft Active Protections Program (MAPP)](https://www.microsoft.com/msrc/mapp) and [Microsoft Security Response Center (MSRC)](https://www.microsoft.com/msrc/).
 - Azure Firewall releases 30 to 50 new signatures each day.
 
-Today, organizations use modern encryption (SSL/TLS) globally to secure internet traffic. Attackers use encryption to carry their malicious software into the victim’s network. Inspect encrypted traffic like any other traffic.
+Today, organizations use modern encryption (TLS) globally to secure internet traffic. Attackers use encryption to carry their malicious software into the victim’s network. Inspect encrypted traffic like any other traffic.
 
 Azure Firewall Premium IDPS helps you detect attacks in all ports and protocols for non-encrypted traffic. However, when Azure Firewall needs to inspect HTTPS traffic, it can use its TLS inspection capability to decrypt the traffic and accurately detect malicious activities.
 

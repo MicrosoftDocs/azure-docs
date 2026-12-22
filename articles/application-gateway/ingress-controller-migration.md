@@ -2,11 +2,11 @@
 title: How to migrate from Azure Application Gateway Ingress Controller Helm to AGIC add-on
 description: This article provides instructions on how to migrate from AGIC deployed through Helm to AGIC deployed as an AKS add-on
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 02/28/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to migrate from AGIC deployed through Helm to the AGIC add-on, so that I can utilize the latest features and improve the management of my Application Gateway within my AKS cluster.
 ---
 

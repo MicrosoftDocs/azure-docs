@@ -2,8 +2,8 @@
 title: Deploy a software update to a device group
 titleSuffix: Azure Device Registry
 description: Deploy a software update to a group of IoT Hub-connected devices in Azure Device Registry by creating and running a job in the Azure portal, with the Azure CLI, or with Bicep.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: how-to
 ms.date: 10/05/2026

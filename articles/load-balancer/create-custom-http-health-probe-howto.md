@@ -3,11 +3,11 @@ title: Create a custom HTTP/HTTPS health probe for Azure Load Balancer
 titleSuffix: Azure Load Balancer
 description: Learn to create a custom HTTP/HTTPS health probe for Azure Load Balancer using python and FLASK restful server library.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: troubleshooting
 ms.date: 07/17/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - devx-track-python
   - sfi-image-nochange

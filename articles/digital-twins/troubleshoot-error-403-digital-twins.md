@@ -3,8 +3,8 @@ title: "Troubleshoot Azure Digital Twins: Error 403 (Forbidden)"
 titleSuffix: Azure Digital Twins
 description: Learn how to diagnose and resolve error 403 (Forbidden) failed service requests from Azure Digital Twins.
 ms.service: azure-digital-twins
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: troubleshooting
 ms.date: 01/27/2025
 ms.custom: sfi-image-nochange

@@ -1,8 +1,8 @@
 ---
 title: Connectivity Configurations in Azure Virtual Network Manager
 description: Learn how Azure Virtual Network Manager simplifies connectivity configurations with mesh and hub-and-spoke topologies to optimize network performance and security.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article

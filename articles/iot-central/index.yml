@@ -6,8 +6,8 @@ metadata:
   description: Azure IoT Central application simplifies the creation of IoT solutions. Learn how to create, customize, administer, and use an Azure IoT Central application.
   ms.service: azure-iot-central
   ms.topic: landing-page
-  author: dominicbetts
-  ms.author: dobett
+  author: diberry
+  ms.author: diberry
   ms.date: 04/15/2025
 landingContent:
   - title: Get started

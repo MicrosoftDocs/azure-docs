@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Send messages from your asset to the cloud using a data flow"
 description: "Tutorial: Use a data flow to send asset messages from the MQTT broker to an event hub in the cloud."
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.topic: tutorial
 ms.custom:
   - ignite-2023

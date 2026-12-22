@@ -2,11 +2,11 @@
 title: Multi-team shared gateway for Application Gateway for Containers
 description: Learn how platform teams can centrally manage Application Gateway for Containers while application teams independently manage listeners and routes.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 11/03/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a platform engineer, I want application teams to manage their own listeners and routes on a centrally managed gateway, so that I can provide self-service application onboarding while retaining control of the infrastructure.
 ---
 

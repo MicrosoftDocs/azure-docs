@@ -1,8 +1,8 @@
 ---
 title: "Private access to Azure PaaS services"
 description: Connect to Azure PaaS services over private network connections. Compare Service Endpoints, Private Endpoints, and Private Link for secure data access.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

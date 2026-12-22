@@ -3,13 +3,13 @@ title: Azure Virtual Machines security overview
 titleSuffix: Azure security
 description: This article provides an overview of the core Azure security features that you can use with Azure Virtual Machines.
 services: security
-author: msmbaldwin
+author: diberry
 ms.assetid: 467b2c83-0352-4e9d-9788-c77fb400fe54
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.date: 12/17/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 
@@ -62,11 +62,11 @@ Azure provides several encryption options for managed disks:
 
 - **Server-side encryption (SSE)**: Also called encryption at rest or Azure Storage encryption, SSE is always enabled and automatically encrypts data on Azure managed disks (OS and data disks) when persisting to storage clusters. SSE transparently encrypts data by using 256-bit AES encryption, which is FIPS 140-2 compliant. SSE doesn't affect disk performance and has no extra cost. However, SSE doesn't encrypt temp disks or disk caches.
 
-- **Encryption at host**: Enhances SSE by encrypting temp disks and disk caches at rest, with data flowing encrypted to storage clusters. This encryption provides end-to-end encryption for your VM data. Encryption at host doesn't use your VM's CPU and doesn't affect performance. Temp disks and ephemeral OS disks are encrypted with platform-managed keys. OS and data disk caches are encrypted with either customer-managed or platform-managed keys, depending on the disk encryption type.
+- **Encryption at host**: Enhances SSE by encrypting temp disks and disk caches at rest, with data flowing encrypted to storage clusters. This encryption provides end-to-end encryption for your VM data. Encryption at host doesn't use your VM's CPU and doesn't affect performance. Temp disks are encrypted with platform-managed keys. Ephemeral OS disks use platform-managed keys unless you configure customer-managed keys. OS and data disk caches are encrypted with either customer-managed or platform-managed keys, depending on the disk encryption type.
 
 - **Confidential disk encryption**: For confidential VMs, this encryption binds disk encryption keys to the VM's TPM, making protected disk content accessible only to the VM.
 
-By default, managed disks use platform-managed keys with no extra configuration required. For customer-managed keys, you can use Azure Key Vault, Azure Key Vault Managed HSM, or Azure Cloud HSM to control and manage your own encryption keys.
+By default, managed disks use platform-managed keys with no extra configuration required. For customer-managed keys, you can use Azure Key Vault or Azure Key Vault Managed HSM to control and manage your own encryption keys.
 
 For more information, see [Overview of managed disk encryption options](/azure/virtual-machines/disk-encryption-overview) and [Server-side encryption of Azure Disk Storage](/azure/virtual-machines/disk-encryption).
 

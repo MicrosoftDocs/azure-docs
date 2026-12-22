@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Configure Global Reach'
 description: This article helps you link ExpressRoute circuits together to make a private network between your on-premises networks and enable Global Reach.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 01/31/2025
-ms.author: duau 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 ---
 

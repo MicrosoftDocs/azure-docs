@@ -1,6 +1,11 @@
 {
     "redirections": [
         {
+            "source_path_from_root": "/articles/logic-apps/scalability-patterns/messaging-patterns/pattern-01-process-each-message.md",
+            "redirect_url": "/azure/logic-apps/scalability-patterns/messaging-patterns/pattern-01-process-messages-parallel",
+            "redirect_document_id": true
+        },
+        {
             "source_path_from_root": "/articles/logic-apps/logic-apps-securing-a-logic-app.md",
             "redirect_url": "/azure/logic-apps/set-up-security-permissions",
             "redirect_document_id": true

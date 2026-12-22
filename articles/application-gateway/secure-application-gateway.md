@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Application Gateway deployment
 description: Learn how to secure Azure Application Gateway with network controls, firewall protection, identity, data protection, monitoring, governance, and recovery.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.topic: best-practice
 ms.custom: horz-security

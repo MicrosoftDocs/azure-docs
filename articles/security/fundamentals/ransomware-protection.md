@@ -1,11 +1,11 @@
 ---
 title: Ransomware protection in Azure
 description: Learn about Azure-native ransomware protections, attack vectors, and defenses for cloud resources and workloads.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ms.date: 07/21/2026
 

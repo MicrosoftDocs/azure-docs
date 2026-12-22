@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for setting up local authentication for DefaultAzureCredential in Azure Digital Twins samples - with intro
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 08/15/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 ### Set up local Azure credentials

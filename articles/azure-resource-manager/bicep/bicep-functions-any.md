@@ -3,17 +3,17 @@ title: Bicep functions - any()
 description: Describes the any() function that's available in Bicep to convert types.
 ms.topic: article
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 
 # any() function (Bicep)
 
-Bicep supports a function named `any()` that suppresses type check errors. Use the Bicep `any()` function to cast a value to a type that's compatible with any data type. For example, use the `any()` function when a property requires a number but you need to provide a string, like `'0.5'`.
+Bicep supports a function named `any()` that suppresses type check errors. Use the Bicep `any()` function to cast a value to a type that's compatible with any data type. For example, use the `any()` function when a resource type definition expects a number, but the resource provider also accepts a string value like `'0.5'`.
 
-This function doesn't exist in the Azure Resource Manager template runtime. The Bicep `any()` function only affects compile-time type checking. It doesn't convert values at runtime and isn't emitted into the JSON for an Azure Resource Manager template.
+This function doesn't exist in the Azure Resource Manager template runtime. The Bicep `any()` function only affects compile-time type checking. It doesn't convert values at runtime and isn't emitted into the JSON for an Azure Resource Manager template. For example, `any('0.5')` emits the JSON string `"0.5"`, not a floating-point number; if you need an actual JSON number literal such as `0.5`, use `json('0.5')` instead.
 
 > [!NOTE]
-> To help resolve type errors, let us know when missing or incorrect types required you to use the `any()` function. Add your details to the [missing type validation/inaccuracies](https://github.com/Azure/bicep/issues/784) GitHub issue.
+> To help resolve type errors, let us know when missing or incorrect types required you to use the `any()` function. Report resource type inaccuracies at [aka.ms/bicep-type-issues](https://aka.ms/bicep-type-issues).
 
 ## Syntax for the Bicep any() function
 
@@ -72,5 +72,5 @@ publicIPAddress: any((pipId == '') ? null : {
 
 For more complex uses of the `any()` function, see the following examples:
 
-* [Child resources that require a specific names](https://github.com/Azure/bicep/blob/62eb8109ae51d4ee4a509d8697ef9c0848f36fe4/docs/examples/201/api-management-create-all-resources/main.bicep#L247)
+* [Child resources that require specific names](https://github.com/Azure/bicep/blob/62eb8109ae51d4ee4a509d8697ef9c0848f36fe4/docs/examples/201/api-management-create-all-resources/main.bicep#L247)
 * [A resource property not defined in the resource's type, even though it exists](https://github.com/Azure/azure-quickstart-templates/blob/master/quickstarts/microsoft.insights/log-analytics-with-solutions-and-diagnostics/main.bicep#L26)

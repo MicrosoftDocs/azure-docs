@@ -2,11 +2,11 @@
 title: 'About active-active VPN gateways'
 titleSuffix: Azure VPN Gateway
 description: Learn about active-active VPN gateways, including configuration and design.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 # Customer intent: "As a network administrator, I want to configure an active-active VPN gateway so that I can ensure continuous connectivity and minimize interruption during maintenance or outages."

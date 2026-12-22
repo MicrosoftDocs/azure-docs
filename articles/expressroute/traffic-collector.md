@@ -3,11 +3,11 @@ title: Azure ExpressRoute Traffic Collector
 titleSuffix: Azure ExpressRoute
 description: Learn about ExpressRoute Traffic Collector and the different use cases where this feature is helpful.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: references_regions
 # Customer intent: As a network administrator, I want to collect and analyze flow logs from ExpressRoute circuits, so that I can monitor network performance, optimize costs, and conduct forensics on network traffic.
 ---

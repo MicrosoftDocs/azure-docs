@@ -3,8 +3,8 @@ title: 'Quickstart: Direct web traffic using the portal'
 titleSuffix: Azure Application Gateway
 description: Use the Azure portal to create an Azure Application Gateway that directs web traffic to virtual machines in a backend pool.
 services: application-gateway
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.date: 11/11/2026
 ms.topic: quickstart
 ms.service: azure-application-gateway

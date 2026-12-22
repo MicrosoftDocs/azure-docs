@@ -1,11 +1,11 @@
 ---
 title: 'How to view and configure alerts for Azure ExpressRoute circuit maintenance'
 description: Learn how to configure custom alerts for ExpressRoute circuit maintenance using the Service Health page in the Azure portal.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: As a network administrator, I want to configure alerts for ExpressRoute circuit maintenance, so that I can proactively manage my network and minimize service disruptions.
 ---

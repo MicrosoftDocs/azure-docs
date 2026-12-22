@@ -2,8 +2,8 @@
 title: Build a unified namespace with asset definitions
 titleSuffix: Azure IoT Operations
 description: Use Azure IoT Operations asset definitions and the built-in MQTT broker to publish data into an ISA-95-aligned unified namespace (UNS) across your organization.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 06/19/2026

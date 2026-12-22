@@ -11,6 +11,8 @@ ms.custom:
 
 # How to: Provision an Azure Fluid Relay service
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 Before you can connect your app to an Azure Fluid Relay, you must provision an Azure Fluid Relay server resource in your Azure account. This article walks through the steps to get your Azure Fluid Relay service provisioned and ready to use. 
 
 ## Prerequisites

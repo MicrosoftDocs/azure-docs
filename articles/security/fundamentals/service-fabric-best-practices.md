@@ -1,13 +1,13 @@
 ---
 title: Best practices for Azure Service Fabric security
 description: Learn best practices for securing Azure Service Fabric clusters, certificates, TLS, network isolation, Key Vault, and role assignments.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ai-usage: ai-assisted
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 12/03/2025
+ms.date: 12/17/2026
 ---
 # Best practices for Azure Service Fabric security
 
@@ -135,9 +135,9 @@ Replicator configurations configure the replicator responsible for making the Ac
 The server authentication process [authenticates](/azure/service-fabric/service-fabric-cluster-creation-via-arm) the cluster management endpoints to a management client. The management client then recognizes that it's talking to the real cluster. This certificate also provides [TLS](/azure/service-fabric/service-fabric-cluster-creation-via-arm) for the HTTPS management API and for Service Fabric Explorer over HTTPS.
 You must obtain a custom domain name for your cluster. When you request a certificate from a certificate authority, the certificate's subject name must match the custom domain name that you use for your cluster.
 
-To configure TLS for an application, first obtain an SSL/TLS certificate that a CA signs. The CA is a trusted third party that issues certificates for TLS security purposes. If you don't already have an SSL/TLS certificate, obtain one from a company that sells SSL/TLS certificates.
+To configure TLS for an application, first obtain a TLS certificate that a CA signs. The CA is a trusted third party that issues certificates for TLS security purposes. If you don't already have a TLS certificate, obtain one from a company that sells TLS certificates.
 
-The certificate must meet the following requirements for SSL/TLS certificates in Azure:
+The certificate must meet the following requirements for TLS certificates in Azure:
 
 -   The certificate must contain a private key.
 
@@ -149,13 +149,13 @@ The certificate must meet the following requirements for SSL/TLS certificates in
     - Request a certificate from a CA with a subject name that matches your service's custom domain name. For example, if your custom domain name is __contoso__**.com**, the certificate from your CA should have the subject name **.contoso.com** or __www__**.contoso.com**.
 
     > [!NOTE]
-    > You can't obtain an SSL/TLS certificate from a CA for the __cloudapp__**.net** domain.
+    > You can't obtain a TLS certificate from a CA for the __cloudapp__**.net** domain.
 
 -   The certificate must use a minimum of 2,048-bit encryption.
 
-The HTTP protocol isn't secure and is subject to eavesdropping attacks. The web browser sends data transmitted over HTTP as plain text to the web server or between other endpoints. Attackers can intercept and view sensitive data sent through HTTP, such as credit card details and account logins. When a browser sends or posts data by using HTTPS, SSL encrypts sensitive information and keeps it secure from interception.
+The HTTP protocol isn't secure and is subject to eavesdropping attacks. The web browser sends data transmitted over HTTP as plain text to the web server or between other endpoints. Attackers can intercept and view sensitive data sent through HTTP, such as credit card details and account logins. When a browser sends or posts data by using HTTPS, TLS encrypts sensitive information and keeps it secure from interception.
 
-To learn more about using SSL/TLS certificates, see [Configuring TLS for an application in Azure](/previous-versions/azure/cloud-services/cloud-services-configure-ssl-certificate-portal).
+For more information, see [Configuring TLS for an application in Azure](/previous-versions/azure/cloud-services/cloud-services-configure-ssl-certificate-portal).
 
 ## Use network isolation and security with Azure Service Fabric
 

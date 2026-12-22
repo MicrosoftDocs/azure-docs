@@ -32,6 +32,8 @@ includes a direct link to the relevant release for more information.
 
 | Platform |   Version    |  Release date  |                   Link                   |
 |:--------:|:------------:|:--------------:|:----------------------------------------:|
+| Windows  | `1.29.124.0` | December 2026  | [Release notes](./windows.md#1.29.124.0) |
+|  Linux   | `1.26.123`   | December 2026  |   [Release notes](./linux.md#1.26.123)   |
 | Windows  | `1.29.123.0` | November 2026  | [Release notes](./windows.md#1.29.123.0) |
 |  Linux   | `1.26.122`   | November 2026  |   [Release notes](./linux.md#1.26.122)   |
 | Windows  | `1.29.122.0` |  October 2026  | [Release notes](./windows.md#1.29.122.0) |

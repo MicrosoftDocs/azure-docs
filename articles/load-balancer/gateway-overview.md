@@ -3,8 +3,8 @@ title: Gateway load balancer
 titleSuffix: Azure Load Balancer
 description: Overview of gateway load balancer SKU for Azure Load Balancer.
 ms.service: azure-load-balancer
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.date: 07/17/2026
 ms.topic: concept-article
 ai-usage: ai-assisted

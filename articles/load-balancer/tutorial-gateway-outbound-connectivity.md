@@ -2,8 +2,8 @@
 title: 'Tutorial: Configure outbound connectivity with a gateway load balancer'
 titleSuffix: Azure Load Balancer
 description: Learn how to deploy Azure Gateway Load Balancer for higher scalability and performance on outbound connections when using network virtual appliances.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 11/26/2024

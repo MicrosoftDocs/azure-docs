@@ -1,11 +1,11 @@
 ---
 title: Azure Firewall best practices for performance
 description: Learn how to configure Azure Firewall to maximize performance and minimize latency using best practices for rules, SNAT, IDPS, and monitoring.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 10/14/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to implement best practices for Azure Firewall configuration, so that I can optimize its performance and ensure efficient network traffic management while maintaining security.
 ---
 

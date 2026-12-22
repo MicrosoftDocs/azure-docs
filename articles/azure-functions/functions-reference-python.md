@@ -2,7 +2,7 @@
 title: Python developer reference for Azure Functions
 description: Understand how to develop, validate, and deploy your Python code projects to Azure Functions using the Python library for Azure Functions.
 ms.topic: article
-ms.date: 09/10/2026
+ms.date: 12/14/2026
 ms.devlang: python
 ms.custom:
   - devx-track-python
@@ -514,6 +514,12 @@ For more information, see [supported SDK type bindings](./functions-triggers-bin
 [!INCLUDE [functions-agent-bindings-preview](../../includes/functions-agent-bindings-preview.md)]
 
 Agent bindings let you inject an Agent object into a function while retaining standard Azure Functions triggers, bindings, and application logic. You can use Agent bindings to combine deterministic code with agentic reasoning, including in Durable Functions orchestrations. For more information, see [Agent bindings for Python function apps](functions-agent-bindings.md).
+
+### Hosted Skill bindings
+
+[!INCLUDE [functions-hosted-skills-preview](../../includes/functions-hosted-skills-preview.md)]
+
+[Azure Functions hosted skills](functions-hosted-skills.md) run in Python v2 function apps. A Hosted Skill binding lets your function call a hosted skill when it needs AI reasoning, while your code keeps control of validation, branching, and the response. For more information, see [Hosted Skill bindings for Python in Azure Functions](functions-hosted-skills-bindings.md).
 
 ::: zone-end
 

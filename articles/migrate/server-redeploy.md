@@ -27,7 +27,7 @@ This article describes the prerequisites and step-by-step process for redeployin
   
   >[!NOTE]
   > - Server redeploy by using Azure Catalyst doesn't automatically migrate applications, configurations, or dependencies. You must manually deploy and configure applications on the target VM, validate their functionality, and approve cutover to Azure.
-  > - Migration waves in Azure Catalyst support adding custom steps and scripts to automate application deployment and configuration on target VMs as part of the orchestrated execution flow. [Learn more](configure-customize-wave.md#add-steps-if-needed).
+  > - For application installation and configuration, you can add manual, custom steps and scripts to automate application deployment and configuration on target VMs as part of the orchestrated execution flow. [Learn more](configure-customize-wave.md#add-steps-if-needed).
 
 
 ## Prerequisites and supported scenarios for server redeploy in Azure Catalyst
@@ -140,13 +140,17 @@ By default, redeploying servers to Azure VMs with data copy via Azure Catalyst i
    | **10. Update VM Redeploy migration status** | This step updates the migration status as completed and proceeds to clean up staging resources step if exists. |
    | **11. Clean up staging resources** | This step removes workload-specific staging data and temporary migration resources that are no longer required after a successful migration. This step is optional. You can delete this step if you want to keep the staging data on the staging storage account and manually clean up. |   
 
-For more information about wave configuration, execution plan generation, wave execution, and progress tracking, see the following articles:
- - [Configure and customize a migration wave](configure-customize-wave.md).
- - [Execute a migration wave](execute-wave-migration.md).
- - [Track and troubleshoot wave migrations](track-wave-migrations.md).
+Refer [server redeploy to Azure Virtual machines using Azure catalyst wave migrations](azure-catalyst-server-redeploy-1-0.md) for more detailed information such as how to configure each steps required input parameters.
 
 ## Related documentation
- - [Constrained role-assignment delegation](../role-based-access-control/delegate-role-assignments-overview.md).
+- For more information about wave configuration, execution plan generation, wave execution, and progress tracking, see the following articles:   
+    - [Overview of wave migrations](wave-migrations-overview.md).
+    - [How wave migrations work](wave-migrations.md).
+    - [Configure and customize a migration wave](configure-customize-wave.md).
+    - [Execute a migration wave](execute-wave-migration.md).
+    - [Track and troubleshoot wave migrations](track-wave-migrations.md).
+
+- For more information, see [Constrained role-assignment delegation](../role-based-access-control/delegate-role-assignments-overview.md).
 
 
 

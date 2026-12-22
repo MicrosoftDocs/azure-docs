@@ -3,13 +3,13 @@ title: List of updates applied to the Azure Guest OS | Microsoft Docs
 description: This article lists the Microsoft Security Response Center updates applied to different Azure Guest OS. See if an update applies to your Guest OS.
 services: cloud-services
 ms.subservice: guest-os-patching
-author: kumarjai
+author: jjdeshay
 ms.assetid: d0a272a9-ed01-4f4c-a0b3-bd5e841bdd77
 ms.service: azure-cloud-services-classic
 ms.topic: concept-article
-ms.date: 12/10/2026
+ms.date: 12/18/2026
 ms.update-cycle: 3650-days
-ms.author: kumarjai
+ms.author: jjdeshay
 ms.custom: compute-evergreen
 ---
 
@@ -19,6 +19,34 @@ ms.custom: compute-evergreen
 > As of March 31, 2025, cloud Services (extended support) is deprecated and will be fully retired on March 31, 2027. [Learn more](https://aka.ms/csesretirement) about this deprecation and [how to migrate](https://aka.ms/cses-retirement-march-2025).
 
 The following tables show the Microsoft Security Response Center (MSRC) updates applied to the Azure Guest OS. Search this article to determine if a particular update applies to your Guest OS. Updates always carry forward for the particular [family][family-explain] they were introduced in.
+
+## December 2026 Guest OS (out-of-band)
+
+| Product Category | Parent KB Article | Vulnerability Description | Guest OS | Date First Introduced |
+| --- | --- | --- | --- | --- |
+| Rel 26-12 | [5143581] | Latest Cumulative Update (LCU), out-of-band | [5.125] | 10-Dec-26 |
+| Rel 26-12 | [5143582] | Latest Cumulative Update (LCU), out-of-band | [6.101] | 10-Dec-26 |
+| Rel 26-12 | [5143584] | Latest Cumulative Update (LCU), out-of-band | [7.71] | 10-Dec-26 |
+| Rel 26-12 | [5137295] | Cumulative Update for .NET Framework 4.8 | [5.125] | 08-Dec-26 |
+| Rel 26-12 | [5137290] | Cumulative Update for .NET Framework 3.5 and 4.7.2 | [6.101] | 08-Dec-26 |
+| Rel 26-12 | [5137287] | Cumulative Update for .NET Framework 3.5 and 4.8 | [7.71] | 08-Dec-26 |
+| Rel 26-12 | [5134638] | Servicing Stack Update (SSU) | [5.125] | 08-Dec-26 |
+| Rel 26-12 | [5134639] | Servicing Stack Update (SSU) | [6.101] | 08-Dec-26 |
+| Rel 26-12 | [5134643] | Servicing Stack Update (SSU) | [7.71] | 08-Dec-26 |
+
+[5143581]: https://support.microsoft.com/help/5143581
+[5143582]: https://support.microsoft.com/help/5143582
+[5143584]: https://support.microsoft.com/help/5143584
+[5137295]: https://support.microsoft.com/help/5137295
+[5137290]: https://support.microsoft.com/help/5137290
+[5137287]: https://support.microsoft.com/help/5137287
+[5134638]: https://support.microsoft.com/help/5134638
+[5134639]: https://support.microsoft.com/help/5143582
+[5134643]: https://support.microsoft.com/help/5143584
+
+[5.125]: ./cloud-services-guestos-update-matrix.md#family-5-releases
+[6.101]: ./cloud-services-guestos-update-matrix.md#family-6-releases
+[7.71]: ./cloud-services-guestos-update-matrix.md#family-7-releases
 
 ## October 2026 Guest OS
 
@@ -1470,7 +1498,7 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 |  Rel 23-08 |  5028970  |  .NET Framework 3.5 Security and Quality Rollup LKG | [4.121] | Aug 8, 2023 |
 |  Rel 23-08 |  5028962  |  .NET Framework 4.7.2 Cumulative Update LKG  | [4.121] | Aug 8, 2023 |
 |  Rel 23-08 |  5028967  |  .NET Framework 3.5 Security and Quality Rollup LKG | [3.129] | Aug 8, 2023 |
-|  Rel 23-08 |  [5028961]  |  .NET Framework 4.7.2 Cumulative Update LKG | [3.129] | Aug 8, 2023 |
+|  Rel 23-08 |  5028961  |  .NET Framework 4.7.2 Cumulative Update LKG | [3.129] | Aug 8, 2023 |
 |  Rel 23-08 |  [5028960]  |  .NET Framework DotNet | [6.61] | Aug 8, 2023 |
 |  Rel 23-08 |  [5028956]  |  .NET Framework 4.8 Security and Quality Rollup LKG | [7.30] | Aug 8, 2023 |
 |  Rel 23-08 |  [5029296]  |  Monthly Rollup | [2.141] | Aug 8, 2023 |
@@ -1490,7 +1518,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5029250]: https://support.microsoft.com/kb/5029250
 [5029242]: https://support.microsoft.com/kb/5029242
 [5028963]: https://support.microsoft.com/kb/5028963
-[5028961]: https://support.microsoft.com/kb/5028961
 [5028960]: https://support.microsoft.com/kb/5028960
 [5028956]: https://support.microsoft.com/kb/5028956
 [5029296]: https://support.microsoft.com/kb/5029296

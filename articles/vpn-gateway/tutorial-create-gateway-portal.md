@@ -2,8 +2,8 @@
 title: 'Tutorial – Create & manage a VPN gateway – Azure portal'
 titleSuffix: Azure VPN Gateway
 description: In this tutorial, learn how to create and manage an Azure VPN gateway by using the Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: tutorial
 ms.date: 06/24/2025

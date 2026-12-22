@@ -3,7 +3,7 @@ title: Azure Functions Flex Consumption plan hosting
 description: Running your function code in the Azure Functions Flex Consumption plan provides virtual network integration, dynamic scale (to zero), and reduced cold starts.
 ms.service: azure-functions
 ms.topic: concept-article
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ms.custom:
   - references_regions
   - build-2024
@@ -161,7 +161,7 @@ Flex Consumption lets you mount Azure Files shares as local directories in your 
 + **Share reference data across instances**: All instances read ML models, lookup tables, or corpus data from the same share without per-request downloads.
 + **Share files between apps**: A producer app writes and a consumer app reads from the same mount.
 
-Only Server Message Block (SMB) shares are supported (NFS isn't available). Mounts authenticate by using a storage account access key. For more information, see [Choose a file access strategy](./concept-file-access-options.md).
+Server Message Block (SMB) and Network File System (NFS) Azure Files shares are supported, as are read-only Azure Blobs containers. SMB mounts authenticate by using a storage account access key. For more information, see [Choose a file access strategy](./concept-file-access-options.md).
 
 To learn how to configure storage mounts, see [Mount file shares](./storage-considerations.md#mount-file-shares).
 
@@ -216,7 +216,7 @@ This table shows the language stack versions that are currently supported for Fl
 | --- | :-----: |
 | C# (isolated worker model)<sup>1</sup> | .NET 8, .NET 9, .NET 10, .NET 11 |
 | Python | Python 3.10, Python 3.11, Python 3.12, Python 3.13, Python 3.14, Python 3.15 | 
-| Node.js | Node.js 22, Node.js 24, Node.js 26 (Preview) |
+| Node.js | Node.js 22, Node.js 24, Node.js 26 |
 | Go | Go 1.24 or later |
 | Java | Java 8, Java 11, Java 17, Java 21, Java 25 |
 | PowerShell | PowerShell 7.4, PowerShell 7.6 |
@@ -276,7 +276,6 @@ Keep these considerations in mind when using the Flex Consumption plan:
 + **Triggers**: Code-package apps support all triggers in a Flex Consumption plan, but the Blob storage trigger only supports the [Event Grid source](./functions-event-grid-blob-trigger.md). During the container image preview, the Azure Service Bus extension and Durable Functions aren't supported. For more information, see [HTTP and non-HTTP triggers](flex-consumption-os-level-dependencies.md#http-and-non-http-triggers). Non-C# function apps must use version `[4.0.0, 5.0.0)` of the [extension bundle](./extension-bundles.md), or a later version.
 + **Regions**: While the Flex Consumption plan is available in many Azure regions, it doesn't currently support all regions. To learn more, see [View currently supported regions](flex-consumption-how-to.md#view-currently-supported-regions).
 + **Deployments**: Deployment slots aren't currently supported. For code-package deployments, see [Site update strategies in Flex Consumption](flex-consumption-site-updates.md) and [Recover from a bad Flex Consumption plan deployment](functions-rollback-deployments.md). For container image updates and rollback guidance, see [Update and roll back an image](flex-consumption-os-level-dependencies.md#update-and-roll-back-an-image).
-+ **Azure Storage as a local share**: Network File System (NFS) file shares aren't available for Flex Consumption. Only Server Message Block (SMB) and Azure Blobs (read-only) are supported. For more information, see [Mount file shares](#mount-file-shares).
 + **Scale**: The lowest maximum scale is currently `1`. The highest currently supported value is `1000`.
 + **PowerShell managed dependencies**: Flex Consumption doesn't support [managed dependencies in PowerShell](functions-reference-powershell.md#managed-dependencies-feature). You must instead [upload modules with app content](functions-reference-powershell.md#including-modules-in-app-content).
 + **Certificates**: Flex Consumption uses site-scoped certificates, a model where certificates are scoped to your individual app rather than shared across a webspace. Managed certificates and App Service certificates are supported. For more information, see [Configure site-scoped certificates](flex-consumption-how-to.md#configure-site-scoped-certificates).

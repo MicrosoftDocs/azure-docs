@@ -1,8 +1,8 @@
 ---
 title: Services that support customer-managed keys in Azure
 description: Find services that support customer-managed keys with Azure Key Vault and Azure Key Vault Managed HSM for server-side encryption.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.date: 11/09/2026
 ms.service: security
 ms.subservice: security-fundamentals

@@ -1,8 +1,8 @@
 ---
 title: Design a secure hub-spoke network for regional web applications in Azure
 description: Learn how to build a secure-by-default network foundation for regional web applications using a minimal hub-spoke topology with Application Gateway, WAF, DDoS Protection, Bastion, NSGs, and virtual network peering.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network
 ms.topic: concept-article

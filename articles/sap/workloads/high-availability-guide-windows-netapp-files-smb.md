@@ -3,7 +3,6 @@ title: Azure VMs HA for SAP NW on Windows with Azure NetApp Files (SMB)| Microso
 description: High availability for SAP NetWeaver on Azure VMs on Windows with Azure NetApp Files (SMB) for SAP applications
 services: virtual-machines-windows,virtual-network,storage
 author: rdeltcheva
-manager: juergent
 ms.assetid: 5e514964-c907-4324-b659-16dd825f6f87
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads

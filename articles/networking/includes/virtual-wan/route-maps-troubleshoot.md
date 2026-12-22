@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-virtual-wan
  ms.topic: include
  ms.date: 03/01/2024
- ms.author: duau
+ ms.author: diberry
 ---
 
 ### Route map has entered the failed state

@@ -1,7 +1,7 @@
 ---
 title: Upload and analyze a file with Azure Functions and Blob Storage
 description: Learn how to upload an image to Azure Blob Storage and analyze its content using Azure Functions and Foundry Tools
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.service: azure-blob-storage
 ms.topic: tutorial

@@ -6,7 +6,7 @@ ms.author: v-gajeronika
 ms.manager: abhemraj
 ms.service: azure-migrate
 ms.topic: how-to
-ms.date: 05/08/2025
+ms.date: 12/22/2026
 ms.custom: engagement-fy23
 # Customer intent: "As a cloud architect, I want to create SQL assessments for migration using Azure Catalyst, so that I can evaluate target environments, understand readiness, right-sizing, and cost implications for running SQL applications in the cloud."
 ---
@@ -23,7 +23,7 @@ This article to create SQL assessments for migration to Azure, targeting differe
 
 ## Create a workload assessment for webapps
 
-1. On the **Azure Catalyst** project overview page, under **Decide and plan**, select **Assessments**.
+1. On the **Azure Catalyst** project overview page, under **Plan**, select **Assessments**.
 
     :::image type="content" source="./media/how-to-create-sql-assessment/assessment.png" alt-text=" Screenshot of assessment page on how to sql create an assessment.":::
 

@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: vpn-gateway
  ms.topic: include
  ms.date: 05/04/2023
- ms.author: duau
+ ms.author: diberry
 ms.custom: include file, linux-related-content
 #Customer intent: This file is duplicated as vpn-gateway-config-openvpn-linux.md. If the steps and screenshots in this file are updated, they need to be also updated in the other file unless specific to Virtual WAN.
 ---

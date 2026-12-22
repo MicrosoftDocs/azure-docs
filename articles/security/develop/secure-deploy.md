@@ -1,8 +1,8 @@
 ---
 title: Deploy secure applications on Microsoft Azure
 description: This article discusses best practices to consider during the release and response phases of your web application project.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.date: 12/03/2025
 ms.topic: article
 ms.service: security

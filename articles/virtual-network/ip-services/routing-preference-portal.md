@@ -3,8 +3,8 @@ title: Configure routing preference for a public IP address
 description: Learn how to create a public IP with an Internet traffic routing preference using the Azure portal, Azure PowerShell, or Azure CLI.
 services: virtual-network
 ms.date: 07/25/2024
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.topic: how-to
 ms.custom: sfi-image-nochange

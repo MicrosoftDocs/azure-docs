@@ -2,11 +2,11 @@
 title: About ExpressRoute Metro
 description: This article provides an overview of ExpressRoute Metro and how it works.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 08/12/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - references_regions
   - ai-usage

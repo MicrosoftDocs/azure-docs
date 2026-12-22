@@ -1,8 +1,8 @@
 ---
 title: Plan maintenance for Azure VMware Solution
 description: Learn how to schedule & plan maintenance for Azure VMware Solution.
-author: mattmcinnes
-ms.author: mattmcinnes
+author: jobingeorge-microsoft
+ms.author: jobingeorge
 ms.topic: how-to
 ms.service: azure-vmware
 ms.date: 03/17/2026
@@ -27,7 +27,7 @@ To schedule maintenance, follow these steps:
 
 1.	Access the Maintenance pane by clicking the Schedule link in the banner. You see a list of upcoming maintenance events.
 
-    :::image type="content" source="media/self-service-orchestration/schedule-maintenance.png" alt-text="Screenshot showing the Maintenance pane with upcoming maintenance events and the Schedule button highlighted." lightbox="media/self-service-orchestration/schedule-maintenance.png":::
+    :::image type="content" source="media/maintenance-orchestration/schedule-maintenance.png" alt-text="Screenshot showing the Maintenance pane with upcoming maintenance events and the Schedule button highlighted." lightbox="media/maintenance-orchestration/schedule-maintenance.png":::
 
 2. Hover over the info icon near the **Schedule** button to view the scheduling deadline for each maintenance event.
     
@@ -58,7 +58,22 @@ Once rescheduled, the system updates the schedule with the new date, visible in 
 ## Multi-activity maintenance
 Multi-activity maintenance provides a simpler and more transparent experience for planned maintenance in Azure VMware Solution by grouping multiple related maintenance activities under a single maintenance schedule. You can see the activities included in the maintenance event without tracking each activity as a separate schedule. This approach provides a consolidated view of the planned work and makes it easier to understand and plan for maintenance that affects your environment.
 
-:::image type="content" source="media/self-service-orchestration/multiple-activity-maintenance.png" alt-text="Screenshot showing multiple activities consolidated together for a simpler and transparent experience." lightbox="media/self-service-orchestration/multiple-activity-maintenance.png":::
+:::image type="content" source="media/maintenance-orchestration/multiple-activity-maintenance.png" alt-text="Screenshot showing multiple activities consolidated together for a simpler and transparent experience." lightbox="media/maintenance-orchestration/multiple-activity-maintenance.png":::
+
+## Create alerts for planned maintenance and advisories
+Create email, phone, and ITSM alerts for upcoming planned maintenance operations and health advisories. Keep individuals and teams informed about maintenance on AVS and any action required from their side. To create an alert:
+1. Sign in to the Azure portal and navigate to your AVS private cloud.
+1. Select **Maintenance** under **Operations**.
+
+    :::image type="content" source="media/maintenance-orchestration/configure-alerts.png" alt-text="Screenshot showing navigation for creating alerts for planned maintenance." lightbox="media/maintenance-orchestration/configure-alerts.png":::
+
+1. Select **Configure service health alerts**.
+1. Select **Planned maintenance** on the left navigation menu to show the list of all planned maintenance operations.
+1. Select **Create service health alert** and then provide the email ID or action group to send the notifications on a particular channel or email.
+1. Ensure you choose **Azure VMware Solution** in the **Services** drop-down and **Planned maintenance** in the **Event types**. Choose **Health advisories** to get notified about action required to unblock maintenance operations.
+1. Select **Create** to create the alert.
+
+:::image type="content" source="media/maintenance-orchestration/alerts.png" alt-text="Screenshot showing configuring alerts for planned maintenance." lightbox="media/maintenance-orchestration/alerts.png":::
 
 
 ## Errors and restrictions

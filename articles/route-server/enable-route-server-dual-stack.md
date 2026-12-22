@@ -1,8 +1,8 @@
 ---
 title: Enable IPv4/IPv6 dual-stack mode on Azure Route Server
 description: Learn how to add an IPv6 prefix to an existing Azure Route Server subnet and enable dual-stack mode in the Azure portal.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ms.date: 11/05/2026

@@ -1,8 +1,8 @@
 ---
 title: Choose a secure application delivery service
 description: Learn how you can use a decision tree to help choose a secure application delivery service.
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 08/05/2026

@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: concept-article
-ms.date: 12/04/2026
+ms.date: 12/14/2026
 
 #CustomerIntent: As a platform administrator, I want to understand quota requirements so that I can prepare my Azure subscription for a successful Microsoft Discovery deployment.
 ---
@@ -209,7 +209,11 @@ The Copilot Service requires the following GPT model for agents. Ensure that eac
 > [!NOTE]
 > GPT-5.4 is the recommended model. Other models available in the [Azure AI Foundry Model Catalog](https://ai.azure.com) can also be supported. If you choose a different model, ensure the corresponding model quota is reserved in your subscription.
 
-By default, **Global Standard** is the deployment mode for model deployments. If data residency is required, **Data Zone Standard** is supported as an alternative deployment mode. For more information, see [Data Zone Standard deployment type](/azure/foundry/foundry-models/concepts/deployment-types#data-zone-standard).
+By default, Discovery creates model deployments with the **Global Standard** deployment type. With Global Standard, Foundry can process prompts and responses in any Azure geography where the model is deployed, regardless of the region that you choose for your Discovery resources. If you have data-residency requirements, **Data Zone Standard** is supported as an alternative. It keeps processing within the Microsoft-defined data zone, such as the EU data zone. You set the deployment type when you create the resource, and you can't change it afterward.
+
+Foundry tracks quota separately for each deployment type, so Global Standard quota doesn't count toward a Data Zone Standard deployment. For some models, Foundry manages quota at the subscription level, and Data Zone Standard deployments of the same model share one quota pool per data zone. For other models, quota is per region. If you use Data Zone Standard, confirm that the model and quota are available for that type in your workload region or data zone. See [Foundry Models quotas and limits](/azure/foundry/foundry-models/quotas-limits#subscription-level-quota-management) and [Region availability for Foundry Models sold by Azure](/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability#data-zone-standard). The onboarding tool's documented 450,000 TPM requirement is for Global Standard. Contact your Microsoft account team before you run the onboarding tool with Data Zone Standard.
+
+For more information, see [Model deployment types and data residency](concept-model-deployment-data-residency.md) and [Data Zone Standard deployment type](/azure/foundry/foundry-models/concepts/deployment-types#data-zone-standard).
 
 ### Supported model variants
 

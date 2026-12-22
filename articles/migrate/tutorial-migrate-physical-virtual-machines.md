@@ -86,8 +86,7 @@ Make sure machines comply with requirements for migration to Azure.
 > [!NOTE]
 > When you migrate physical machines, the Migration and modernization tool uses the same replication architecture as agent-based disaster recovery in Azure Site Recovery. Some components share the same code base. Some content might link to Site Recovery documentation.
 
-1. [Verify](migrate-support-matrix-physical-migration.md#physical-server-requirements) physical server requirements.
-1. Verify that on-premises machines that you replicate to Azure comply with [Azure VM requirements](migrate-support-matrix-physical-migration.md#azure-vm-requirements).
+1. Verify that on-premises machines that you replicate to Azure comply with [Azure VM requirements](migrate-support-matrix-physical-migration.md).
 1. Some changes are needed on VMs before you migrate them to Azure:
 
     - For some operating systems, Azure Catalyst makes these changes automatically.
@@ -223,6 +222,67 @@ You can install the Mobility service using the Mobility service agent software. 
 
 ## Execute migrations
 
+Azure Catalyst supports two ways to run migrations after discovery and planning. You can group applications and workloads into a migration wave and execute their migration together, or start migrations for selected servers without creating a wave.
+
+### Orchestrate agent-based migrations for physical servers using waves
+
+Use Azure Catalyst to orchestrate agent-based migrations for physical servers through waves. A wave is a logical group of resources that you want to migrate together. It brings together migration steps, dependencies, automation, and approval decisions to help coordinate migration activities across applications, workloads, and teams. For each wave, Azure Catalyst automatically generates an execution plan based on the resources, target Azure services, and migration methods configured in the wave. The execution plan defines the sequence of migration activities for that wave. You can review and customize the plan, configure the required inputs, and start execution when you're ready. For more information, see:
+
+ - [Overview of wave migrations](wave-migrations-overview.md).
+ - [How wave migrations work](wave-migrations.md).
+ - [Configure and customize waves](configure-customize-wave.md).
+
+Follow these steps to configure and orchestrate agent-based migrations to Azure VMs.
+
+1. Configure workload settings
+    - In your Azure Catalyst project, go to **Execute** > **Waves**.
+    - Open the wave containing the physical servers you want to migrate and select **Overview**.
+    - Select **Configure settings** > **Configure workload settings**.
+    - Select **Export file** to download a ZIP file containing:
+        - A CSV file with the current workload settings.
+        - A README file with instructions for updating the settings.
+    - Extract the ZIP file and open the CSV file. Follow the README instructions to configure the target service and migration method for the physical servers.
+        - For agent-based migration of physical servers to Azure VMs, specify the following values:
+        
+		| Setting | Value |
+        |---|---|
+        | **Target Service** | `Azure VM` |
+        | **Migration method** | `ServerMigrationAgentBased` |
+
+   > [!IMPORTANT]
+   > Preserve the original CSV file structure, including column names and formatting.
+
+    - Save the updated file in CSV format.
+
+2. Validate and save workload settings
+
+    - Return to **Configure workload settings** and select **Browse** to upload the updated CSV file.
+    - Select **Validate file** to validate the workload settings.
+    - If validation fails, download the errors file, correct the reported issues in the CSV, and upload the corrected file for validation again.
+    - After validation succeeds, select **Save settings** to save the configuration.
+
+3. Generate and review the execution plan
+
+    - Open the **Execution plan** tab for the wave.
+    - Azure Catalyst automatically generates the initial execution plan once all workloads in the wave have a target Azure service and migration method configured.
+    - Review the generated execution plan, including the migration steps, dependencies, and required inputs.
+    - Customize the execution plan and configure the required input parameters for each step.
+    - For detailed instructions on configuring the required input parameters for each agent-based migration step, see [Agent-based rehost](azure-catalyst-server-rehost-agent-based-1-1.md).
+
+   > [!IMPORTANT]
+   > If you modify the target Azure service or migration method after generating the execution plan, regenerate the plan before customizing its steps or configuring inputs.
+
+4. Start wave execution
+
+    - Verify that you configured the execution plan and required input parameters.
+    - Start the **execution run** for the wave.
+    - Azure Catalyst orchestrates the migration steps defined in the execution plan, including agent-based migration for servers configured with the `ServerMigrationAgentBased` method.
+
+
+### Execute direct agent-based migrations for physical servers
+
+For servers, you can also directly execute migrations without using waves.
+
 > [!NOTE]
 > In the portal you can select up to 10 machines at once for replication. If you need to replicate more, then group them in batches of 10.
 
@@ -313,7 +373,9 @@ You can install the Mobility service using the Mobility service agent software. 
 
 ## Track and migrate replicating servers
 
-This section explains how to track replicating servers and perform test and final migrations.
+To track overall migration progress, including wave migrations, see [Track wave migrations](track-wave-migrations.md).
+
+You can also track server replication specific information as follows:
 
 1. In your Azure Catalyst project, go to **Manage** > **Server replication**. Navigate to **Other**.
 2. The following columns show the replication and migration status of your servers for which you initiated replication:

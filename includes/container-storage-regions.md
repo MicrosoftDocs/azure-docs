@@ -23,6 +23,7 @@ Azure Container Storage is only available for a subset of Azure regions:
 - (Europe) UK South
 - (Europe) Sweden Central
 - (Europe) Switzerland North
+- (Europe) Spain Central
 - (Middle East) UAE North
 - (North America) East US
 - (North America) East US 2

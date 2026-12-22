@@ -1,8 +1,8 @@
 ---
 title: How to use the connector for ONVIF
 description: Use the operations experience web UI to discover and configure assets and devices to use media streams from ONVIF compliant cameras.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: how-to

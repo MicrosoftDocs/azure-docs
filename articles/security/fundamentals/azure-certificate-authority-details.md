@@ -7,8 +7,8 @@ ms.subservice: security-fundamentals
 ms.custom: devx-track-extended-java
 ms.topic: concept-article
 ms.date: 09/10/2026
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 manager: femila
 ms.reviewer: quentinb
 ai-usage: ai-assisted

@@ -1,9 +1,9 @@
 ---
  title: include file
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.date: 09/26/2023
- ms.author: duau
+ ms.author: diberry
 ---
 This FAQ applies to P2S connections that use the classic deployment model.
 

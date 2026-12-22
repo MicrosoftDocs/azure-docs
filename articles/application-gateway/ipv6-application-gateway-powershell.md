@@ -2,11 +2,11 @@
 title: Configure Application Gateway with a frontend public IPv6 address using Azure PowerShell 
 description: Learn how to configure Application Gateway with a frontend public IPv6 address using Azure PowerShell.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
-ms.date: 02/08/2024
-ms.author: mbender
+ms.date: 12/17/2026
+ms.author: diberry
 ms.custom: mvc, devx-track-azurepowershell
 # Customer intent: As a network engineer, I want to configure a public IPv6 address for an Application Gateway using Azure PowerShell, so that I can enable dual-stack connectivity for managing and securing web traffic to my backend servers.
 ---
@@ -50,11 +50,9 @@ The IPv6 Application Gateway is available to all public cloud regions where Appl
 * IPv6-only Application Gateway is currently not supported. Application Gateway must be dual stack (IPv6 and IPv4)
 * Application Gateway Ingress Controller (AGIC) doesn't support IPv6 configuration
 * Existing IPv4 Application Gateways can't be upgraded to dual stack Application Gateways
-* WAF custom rules with an IPv6 match condition are not currently supported
 
-
-
-
+> [!NOTE]
+> Web Application Firewall (WAF) on a dual-stack Application Gateway inspects IPv6 traffic the same way it inspects IPv4 traffic, and custom rules support IPv6 addresses and ranges. Geo-based custom rules for IPv6 traffic require feature registration. For more information, see [IPv6 geo-based custom rules](../web-application-firewall/ag/custom-rules-geo-based-ipv6.md).
 
 ## Create a resource group
 

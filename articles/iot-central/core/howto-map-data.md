@@ -1,8 +1,8 @@
 ---
 title: Transform telemetry on ingress to IoT Central
 description: To use complex telemetry from devices, you can use mappings to transform it as it arrives in your IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 07/12/2024
 ms.topic: how-to
 ms.service: azure-iot-central

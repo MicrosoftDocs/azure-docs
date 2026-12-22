@@ -2,7 +2,6 @@
 title: Azure Virtual Machines HA for SAP NW on RHEL with Azure NetApp Files| Microsoft Docs
 description: Establish high availability (HA) for SAP NetWeaver on Azure Virtual Machines Red Hat Enterprise Linux (RHEL) with Azure NetApp Files.
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article

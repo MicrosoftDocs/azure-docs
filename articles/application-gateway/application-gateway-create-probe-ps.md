@@ -3,11 +3,11 @@ title: Create a custom probe using PowerShell
 titleSuffix: Azure Application Gateway
 description: Learn how to create a custom probe for Application Gateway by using PowerShell in Resource Manager
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 08/04/2026
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell, devx-track-arm-template
 # Customer intent: "As a cloud administrator, I want to create and manage custom health probes for an application gateway using PowerShell, so that I can ensure optimal health monitoring of my backend services and improve application reliability."
 ---

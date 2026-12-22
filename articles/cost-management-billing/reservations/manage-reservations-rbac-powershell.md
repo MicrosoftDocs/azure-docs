@@ -2,7 +2,7 @@
 title: Grant RBAC Access to Reservations by Using PowerShell
 description: Learn how to delegate access management for Azure reservations by using PowerShell.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.custom: devx-track-azurepowershell

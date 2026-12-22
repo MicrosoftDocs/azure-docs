@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Managed Grafana deployment
 description: Learn how to secure Azure Managed Grafana, with best practices for protecting your resource.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-managed-grafana
 ms.topic: best-practice
 ms.custom: horz-security

@@ -1,8 +1,8 @@
 ---
 title: Deployment planning - Internal traffic encryption
 description: Plan internal traffic encryption settings for your Azure IoT Operations MQTT broker before deployment.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-iot-operations
 ms.date: 04/21/2026

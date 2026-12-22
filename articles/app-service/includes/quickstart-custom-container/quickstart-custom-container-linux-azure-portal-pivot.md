@@ -22,7 +22,7 @@ For more information about containerized applications in a serverless environmen
 
 ## Clone the sample repository
 
-Clone the [the .NET 6.0 sample app](https://github.com/Azure-Samples/dotnetcore-docs-hello-world) by using the following command:
+Clone the [.NET 10.0 sample app](https://github.com/Azure-Samples/dotnetcore-docs-hello-world) by using the following command:
 
 ```bash
 git clone https://github.com/Azure-Samples/dotnetcore-docs-hello-world.git
@@ -82,7 +82,10 @@ Make sure that you're in the cloned repository's root folder, which contains a `
 
    :::image type="content" source="../../media/quickstart-custom-container/instance-details-linux.png" alt-text="Screenshot that shows the instance details section where you provide a name for the virtual machine and select its region, image, and size.":::
 
-1. Under **App Service Plan**, select **Create new**. Enter **myAppServicePlan** for the name. To change to the Free tier, select **Change size** > **Dev/Test** > **F1** > **Apply**.
+1. Under **App Service Plan**, select **Create new**. Enter **myAppServicePlan** for the name. Select **Change size** and choose **P0v3** in the **Premium v3** tier, then select **Apply**. This paid plan incurs a cost in your Azure subscription.
+
+   > [!NOTE]
+   > To use the Free tier instead, select **Change size** > **Dev/Test** > **F1** > **Apply**.
 
    :::image type="content" source="../../media/quickstart-custom-container/app-service-plan-details-linux.png" alt-text="Screenshot that shows plan options.":::
 

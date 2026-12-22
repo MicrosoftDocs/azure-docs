@@ -2,8 +2,8 @@
 title: Azure networking plan and design overview
 description: Learn how to plan and design your Azure network. This overview introduces the Azure networking design guide and helps you navigate to the right articles.
 #customer intent: As a network administrator or cloud architect, I want to understand what Azure networking services are available so that I can choose the right services for my workload design.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: overview

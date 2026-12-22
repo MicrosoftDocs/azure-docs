@@ -1,11 +1,11 @@
 ---
 title: Trusted Hardware Identity Management
 description: Technical overview of Trusted Hardware Identity Management, which handles cache management of certificates and provides a trusted computing base.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ms.date: 03/26/2026
 ai-usage: ai-assisted
 ---

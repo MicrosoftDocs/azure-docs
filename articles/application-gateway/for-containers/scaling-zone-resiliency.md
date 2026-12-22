@@ -2,12 +2,12 @@
 title: Scaling and Zone-redundant Application Gateway for Containers
 description: This article defines Application Gateway for Containers Autoscaling and Zone-redundant features.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.custom: references_regions
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 3/12/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As an application architect, I want to configure autoscaling for the Application Gateway for Containers, so that I can ensure high availability and performance while optimizing costs based on traffic demands.
 ---
 

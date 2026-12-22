@@ -6,7 +6,8 @@ ms.author: ankitsurkar
 ms.topic: tutorial
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
-ms.date: 04/17/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.update-cycle: 1095-days
 ms.custom: engagement-fy24
 # Customer intent: As a database administrator, I want to review SQL assessments created for migration to Azure SQL services, so that I can understand readiness and cost estimates for my SQL deployments and make informed decisions for the migration process.
@@ -20,7 +21,7 @@ This article describes the various components of a SQL assessment and how you ca
 
 Follow these steps to view the assessment that you created.
 
-1. In **Servers, databases and web apps** > **Azure Catalyst: Discovery and assessment**, select the number next to Azure SQL assessment.
+1. In your Azure Catalyst project, open **Plan** > **Assessments** > **Workloads**.
 2. Select the assessment name, which you wish to view. *For example*, estimations and costs.
       
       :::image type="content" source="./media/tutorial-assess-sql/assessment-sql-summary-inline.png" alt-text="Screenshot of Overview of SQL assessment." lightbox="./media/tutorial-assess-sql/assessment-sql-summary-expanded.png":::
@@ -104,7 +105,7 @@ You can review readiness reports for different migration strategies:
 ### Review cost estimates
 The assessment summary shows the estimated monthly compute and storage costs for Azure SQL configurations corresponding to the recommended SQL Server on Azure VM and/or Azure SQL Managed Instances and/or Azure SQL Database deployment type.
 
-1. Review the monthly total costs. Costs are aggregated for all SQL instances in the assessed group.
+1. Review the monthly total costs. Costs are aggregated for all SQL instances in the assessment scope.
     - Cost estimates are based on the recommended Azure SQL configuration for an instance/server/database.
     - Estimated total(compute and storage) monthly costs are displayed. As an example:
     
@@ -116,11 +117,9 @@ The assessment summary shows the estimated monthly compute and storage costs for
 
 ### Review performance coverage
 
-Azure Catalyst assigns a performance coverage to all Azure SQL assessments based on the availability of the performance/utilization data points needed to compute the assessment for all the assessed SQL instances and databases. 
-The performance coverage helps you estimate the reliability of size recommendations in the assessment. Confidence ratings are as follows:
+For performance-based Azure SQL assessments, performance coverage is a percentage from 0% to 100% that reflects the availability of the performance data points needed for the assessed SQL instances and databases. Right-sizing uses the available performance data, including hosting VM data as a proxy when workload-level data isn't available. If no performance data is available, recommendations fall back to as-is on-premises sizing, based on the discovered workload configuration. Coverage doesn't apply to as-on-premises sizing.
 
-
-[Learn more](assessment-report.md#coverage) about performance coverage. 
+For guidance on improving low coverage, see [Low performance coverage](confidence-ratings.md#low-performance-coverage).
 
 ## Next steps
 

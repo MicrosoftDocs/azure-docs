@@ -2,11 +2,11 @@
 title: Request mirroring with Application Gateway for Containers - Gateway API
 description: Learn how to configure request mirroring with Application Gateway for Containers.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 9/9/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud engineer, I want to mirror requests with the Application Gateway for Containers, so I can validate new workloads without affecting production traffic."
 ---
 # Request mirroring with Application Gateway for Containers – Gateway API

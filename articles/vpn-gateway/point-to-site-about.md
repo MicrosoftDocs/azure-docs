@@ -2,11 +2,11 @@
 title: About Azure Point-to-Site VPN connections
 titleSuffix: Azure VPN Gateway
 description: Learn about Point-to-Site VPN.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: concept-article
 ms.date: 08/17/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - linux-related-content
   - sfi-image-nochange

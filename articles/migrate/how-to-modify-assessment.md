@@ -4,7 +4,8 @@ description: Describes how to customize assessments created with Azure Catalyst
 ms.service: azure-migrate
 ms.topic: how-to
 ms.reviewer: v-gajeronika
-ms.date: 3/22/2024
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.custom: engagement-fy23
 
 # Customer intent: As a cloud migration specialist, I want to customize assessments for migrating on-premises workloads to Azure, so that I can ensure accurate sizing and cost estimations based on performance data and specific criteria for a successful transition to the cloud.
@@ -43,7 +44,7 @@ An assessment done in Azure Catalyst Discovery and assessment has three stages. 
 **Property** | **Details**
 --- | ---
 **Target location** | The Azure location to which you want to migrate.<br/> Azure VM assessment currently supports these target regions: Australia East, Australia Southeast, Brazil South, Canada Central, Canada East, Central India, Central US, China East, China North, East Asia, East US, East US2, Germany Central, Germany Northeast, Japan East, Japan West, Korea Central, Korea South, North Central US, North Europe, South Central US, Southeast Asia, South India, UK South, UK West, US Gov Arizona, US Gov Texas, US Gov Virginia, West Central US, West Europe, West India, West US, and West US2.
-**Storage type** | You can use this property to specify the type of disks you want to move to, in Azure.<br/><br/> For as-on-premises sizing, you can specify the target storage type either as Premium-managed disks, Standard SSD-managed disks or Standard HDD-managed disks. For performance-based sizing, you can specify the target disk type either as Automatic, Premium-managed disks, Standard HDD-managed disks, or Standard SSD-managed disks.<br/><br/> When you specify the storage type as automatic, the disk recommendation is done based on the performance data of the disks (IOPS and throughput). If you specify the storage type as premium/standard, the assessment will recommend a disk SKU within the storage type selected. If you want to achieve a single instance VM SLA of 99.9%, you may want to specify the storage type as Premium-managed disks. This ensures that all disks in the assessment are recommended as Premium-managed disks. Azure
+**Target storage disk** | Select the disk types that the assessment can consider: Premium-managed disks, Standard HDD-managed disks, Standard SSD-managed disks, or Ultra Disks. Performance-based sizing considers disk capacity, IOPS, and throughput when recommending a disk from the selected types. As-is on-premises sizing uses the source disk capacity without performance-based right-sizing. See [VM assessment properties](vm-assessment-properties.md).
 **Reserved Instances (RI)** | This property helps you specify if you have [Reserved Instances](https://azure.microsoft.com/pricing/reserved-vm-instances/) in Azure, cost estimations in the assessment are then done taking into RI discounts. Reserved instances are currently only supported for pay-as-you-go offer in Azure Catalyst.
 **Sizing criterion** | The criterion to be used to right-size VMs for Azure. You can either do *performance-based* sizing or size the VMs *as on-premises*, without considering the performance history.
 **Performance history** | The duration to consider for evaluating the performance data of machines. This property is only applicable when sizing criterion is *performance-based*.
@@ -100,7 +101,11 @@ Here's what's included in Azure SQL assessment properties:
 
 ## Edit assessment properties
 
-To edit assessment properties after creating an assessment, do the following:
+For workload assessments, open **Plan** > **Assessments** > **Workloads**, and select the assessment. Open its assessment settings to update general defaults or workload-specific defaults, save the changes, and review the recalculated results.
+
+Portal defaults apply across the assessment unless a supported workload-level override exists. To use different settings for individual workloads, follow [Update settings for individual workloads with Excel](assessment-properties.md#update-settings-for-individual-workloads-with-excel). You can't change an existing assessment's scope; create a new assessment to assess different workloads.
+
+For assessment experiences that expose **Edit properties**, such as the Discovery and assessment experience, use the following procedure:
 
 1. In the Azure Catalyst project, select **Servers, databases and web apps**.
 2. In **Azure Catalyst: Discovery and assessment**, select the assessments count.

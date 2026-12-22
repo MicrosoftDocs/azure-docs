@@ -2,14 +2,14 @@
 title: Best practices for protecting secrets
 description: Learn best practices for discovering, storing, accessing, rotating, monitoring, and protecting secrets in Azure workloads.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 1cbbf8dc-ea94-4a7e-8fa0-c2cb198956c5
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: best-practice
-ms.date: 07/08/2026
-ms.author: mbaldwin
+ms.date: 12/18/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 
@@ -35,7 +35,7 @@ Protecting secrets requires secure storage mechanisms and proper encryption at a
 
 - **Use secure key stores**: Services such as [Azure Key Vault](/azure/key-vault) and [Azure Key Vault Managed HSM](/azure/key-vault/managed-hsm) provide security features, including access control, logging, and automatic rotation. This approach centralizes secret management and reduces the risk of unauthorized access. For highly sensitive or critical secrets, use a hardware security module (HSM)-backed key store for enhanced protection compared to software-based secret stores. For customer-managed key scenarios, use Azure Key Vault Premium tier, which is HSM-backed, at minimum. Use Azure Key Vault Managed HSM for key sovereignty requirements. For an overview of Azure key management offerings and guidance on which to choose, see [Key management in Azure](key-management.md) and [How to choose the right key management solution](key-management-choose.md).
 
-- **Encrypt secrets at rest and in transit**: [Azure Key Vault](/azure/key-vault/general/overview) securely stores secrets through envelope encryption, where key encryption keys encrypt data encryption keys to provide another layer of security. Use secure communication protocols such as HTTPS to encrypt data in transit between your applications and the key vault. In Azure, various services implement encryption at rest by using AES 256 encryption. TLS and MACsec secure data in transit. For more information, see [Encryption at rest and in transit](encryption-atrest.md).
+- **Encrypt secrets at rest and in transit**: [Azure Key Vault](/azure/key-vault/general/overview) encrypts secrets at rest by using a hierarchy of encryption keys, all protected by FIPS-validated modules. Use secure communication protocols such as HTTPS to encrypt data in transit between your applications and the key vault. In Azure, various services implement encryption at rest by using AES 256 encryption. TLS and MACsec secure data in transit. For more information, see [Azure data encryption at rest](encryption-atrest.md) and [Encryption in transit](encryption-overview.md#encryption-in-transit).
 
 - **Implement network isolation**: Configure [firewalls and network security groups](/azure/key-vault/general/network-security) to restrict access to your key vaults. Allow only trusted applications and services to access your secrets. This approach minimizes the attack surface and helps prevent unauthorized access. Consider using multiple key vaults to create isolation boundaries for different components. If attackers compromise one component, the component can't gain control of other secrets or the entire workload.
 

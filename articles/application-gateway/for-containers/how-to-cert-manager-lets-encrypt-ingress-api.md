@@ -6,7 +6,7 @@ author: philwelz
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 2/20/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to automate the issuance and renewal of SSL/TLS certificates for my Application Gateway for Containers using cert-manager and Let's Encrypt, so that I can securely manage traffic for my applications without manual intervention.
 ---
 

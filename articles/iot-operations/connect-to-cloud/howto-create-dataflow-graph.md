@@ -1,8 +1,8 @@
 ---
 title: Create data flow graphs in Azure IoT Operations
 description: Learn how to create a data flow graph in Azure IoT Operations to transform data with map, filter, branch, window, and other composable transforms.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

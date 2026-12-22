@@ -32,6 +32,8 @@ Source code for the timer extension package is in the [azure-webjobs-sdk-extensi
 
 For a complete end-to-end example of using the timer trigger, see [Run scheduled tasks using Azure Functions](scenario-scheduled-tasks.md).
 
+[!INCLUDE [functions-hosted-skills-trigger-tip](../../includes/functions-hosted-skills-trigger-tip.md)]
+
 ## Example
 
 ::: zone pivot="programming-language-csharp"

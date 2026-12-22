@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Central integration guide
 description: This guide describes how to integrate your IoT Central application with other services to extend its capabilities.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 04/15/2025
 ms.topic: concept-article
 ms.service: azure-iot-central

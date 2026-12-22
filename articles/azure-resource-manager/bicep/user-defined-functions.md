@@ -3,7 +3,7 @@ title: User-defined functions in Bicep
 description: Describes how to define and use user-defined functions in Bicep.
 ms.topic: article
 ms.custom: devx-track-bicep
-ms.date: 12/22/2025
+ms.date: 12/14/2026
 ---
 
 # User-defined functions in Bicep
@@ -21,6 +21,8 @@ A function body can use the function's own arguments, other user-defined functio
 A function body can't reference the file's parameters directly ([BCP057](./bicep-core-diagnostics.md#BCP057)); pass the parameter value as an argument instead. It can't use the [reference](bicep-functions-resource.md#reference) function, any of the [list](bicep-functions-resource.md#list) functions, runtime resource properties such as `storage.properties.primaryEndpoints`, or variables whose values depend on them ([BCP341](./bicep-core-diagnostics.md#BCP341)). It also can't call `utcNow()` or `newGuid()`, which are valid only in parameter default values ([BCP065](./bicep-core-diagnostics.md#BCP065)).
 
 Function arguments can't have default values.
+
+Recursive and mutually recursive (cyclic) user-defined functions aren't supported ([BCP079](./bicep-core-diagnostics.md#BCP079), [BCP080](./bicep-core-diagnostics.md#BCP080)). For iterative transformations, use [lambda functions](./bicep-functions-lambda.md) or [iterative loops](./loops.md).
 
 Bicep compiles user-defined functions to [ARM template user-defined functions](../templates/user-defined-functions.md) in a template that uses [language version 2.0](../templates/syntax.md#languageversion-20). The restrictions that apply to handwritten JSON templates that don't use language version 2.0 don't apply to Bicep files.
 
@@ -132,7 +134,7 @@ var sharedPrefix = 'Contoso'
 You can import this variable into your main Bicep file and use it inside a user-defined function:
 
 ```bicep
-import shared from './shared.bicep'
+import * as shared from './shared.bicep'
 
 func makeResourceName(suffix string) string => '${shared.sharedPrefix}-${suffix}'
 
@@ -181,12 +183,12 @@ If you have custom properties that you want to apply to a user-defined function,
 You might use this decorator to track information about the function that doesn't make sense to add to the [description](#description).
 
 ```bicep
-@description('Configuration values that are applied when the application starts.')
+@description('Formats a resource name with a standard prefix.')
 @metadata({
-  source: 'database'
-  contact: 'Web team'
+  owner: 'Platform team'
+  category: 'naming'
 })
-type settings object
+func formatResourceName(prefix string, suffix string) string => '${prefix}-${suffix}'
 ```
 
 When you provide a `@metadata()` decorator with a property that conflicts with another decorator, that decorator always takes precedence over anything in the `@metadata()` decorator. So, the conflicting property within the `@metadata()` value is redundant and will be replaced. For more information, see [No conflicting metadata](./linter-rule-no-conflicting-metadata.md).

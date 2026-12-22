@@ -1,8 +1,8 @@
 ---
 title: Deployment planning for Azure IoT Operations
 description: Plan your Azure IoT Operations deployment by reviewing architecture, sizing, broker configuration, and security decisions that must be made before deployment.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.service: azure-iot-operations
 ms.date: 04/21/2026
