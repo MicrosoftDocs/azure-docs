@@ -322,8 +322,13 @@ Select-AzSubscription -Subscription <subscription_id> or <subscription_name>
 Register-AzProviderFeature -FeatureName AFWEnableTcpConnectionLogging -ProviderNamespace Microsoft.Network
 Register-AzResourceProvider -ProviderNamespace Microsoft.Network
 ```
+Feature registration can take several minutes. Before updating the firewall, use the commands in [Check registration status](#check-registration-status) to confirm that the feature's registration state is `Registered`. Then update the firewall to apply the feature. Run the following Azure PowerShell commands, replacing the placeholders with your values:
 
-It can take several minutes for this change to take effect. Once the feature is registered, consider performing an update on Azure Firewall for the change to take effect immediately.
+```powershell
+Set-AzContext -SubscriptionName <SubscriptionName>
+$firewall = Get-AzFirewall -ResourceGroupName <ResourceGroupName> -Name <FirewallName>
+Set-AzFirewall -AzureFirewall $firewall
+```
 
 #### Check registration status
 
