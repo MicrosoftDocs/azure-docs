@@ -1,8 +1,8 @@
 ---
 title: Manage IP Addresses with Azure Virtual Network Manager
 description: Manage IP addresses in Azure Virtual Network Manager to prevent overlapping CIDR ranges. Learn how to create pools, allocate CIDRs, and delegate IPAM access.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network-manager
 ms.topic: how-to

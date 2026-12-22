@@ -2,11 +2,11 @@
 title: About custom traffic selectors
 description: Learn about custom traffic selectors for VPN Gateway.
 titleSuffix: Azure VPN Gateway
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 12/1/2026
-ms.author: duau
+ms.author: diberry
 ms.reviewer: duau, tcsougan
 ---
 # Custom traffic selectors for VPN Gateway

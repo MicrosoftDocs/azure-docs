@@ -1,8 +1,8 @@
 ---
 title: Deploy a global load balancer with Azure Resource Manager templates | Microsoft Docs
 description: Deploy a global load balancer with Azure Resource Manager templates
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial 
 ms.date: 07/22/2024

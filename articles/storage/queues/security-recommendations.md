@@ -2,9 +2,9 @@
 title: Security recommendations for Queue Storage
 titleSuffix: Azure Storage
 description: Learn about security recommendations for Queue Storage. Implementing this guidance will help you fulfill your security obligations as described in our shared responsibility model.
-author: akashdubey-ms
+author: diberry
 services: storage
-ms.author: akashdubey
+ms.author: diberry
 ms.date: 03/04/2025
 ms.topic: concept-article
 ms.service: azure-queue-storage

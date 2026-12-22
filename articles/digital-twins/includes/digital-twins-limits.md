@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file for Azure Digital Twins limits
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/3/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 ### Functional limits

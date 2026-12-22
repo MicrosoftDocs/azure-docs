@@ -2,11 +2,11 @@
 title: JWT validation for Application Gateway for Containers
 description: Learn how Application Gateway for Containers uses AuthPolicy resources to validate JSON Web Tokens and protect backend applications.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 10/26/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to understand how JWT validation works at the gateway, so that I can protect backend applications consistently.
 ---
 

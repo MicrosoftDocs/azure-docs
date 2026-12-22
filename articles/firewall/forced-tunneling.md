@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall forced tunneling
 description: You can configure forced tunneling to route Internet-bound traffic to another firewall or network virtual appliance for further processing.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

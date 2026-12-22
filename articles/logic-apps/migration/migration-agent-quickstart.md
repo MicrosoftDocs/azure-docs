@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 09/13/2026
+ms.date: 12/19/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to automate the migration process for my integration project to Standard workflows in Azure Logic Apps by using the Migration Agent extension in Visual Studio Code.
 ---
 
@@ -93,6 +93,10 @@ The following screenshot shows the identified platform with example detected art
 
 :::image type="content" source="media/migration-agent-quickstart/discovery-stage.png" alt-text="Screenshot that shows the Azure Logic Apps Migration Agent extension and the Discovery stage with the detected artifacts and dependencies." lightbox="media/migration-agent-quickstart/discovery-stage.png":::
 
+> [!TIP]
+>
+> If your platform has only basic built-in parser support, customize the parser and add your own skills by using your own artifacts. Parsers for Dell Boomi and IBM App Connect Enterprise (ACE) are coming soon. Check the [public repository](https://go.microsoft.com/fwlink/?linkid=2363903) for availability. For more information, see [Extend the migration agent](migration-agent-extend.md).
+
 ### Step 2: Scan source files
 
 The migration agent scans the detected source files by using the built-in parser for your platform. After the scan completes, the `@migration-analyser` Copilot agent analyzes the discovered artifacts and detects logical flow groups, which are sets of artifacts that work together.
@@ -156,7 +160,7 @@ After the migration agent completes scanning and shows the resulting logical flo
    |--------|-------------|
    | **Suggest a Change** | Request direct changes to the analysis. <br><br>**Tip**: To discuss potential updates or corrections to any flow group, in the flow visualizer, use the Copilot chat window. Select a flow group and ask the `@migration-analyser` agent questions about the detected architecture. Provide information about any missing gaps, and then regenerate the analysis. |
    | **Regenerate Analysis** | After you update the analysis, such as add a missing dependency, artifact, or specification, rerun the analysis. |
-   | **Export Report** | Generate a report with the discovery results in a shareable format. |
+   | **Export Report** | Save the selected flow's analysis as a Word document. For BizTalk flows, see [Export a BizTalk discovery report](migration-agent-discovery-stage.md#export-a-biztalk-discovery-report). |
 
    Or, to analyze more flows, select the **Home** tab or the home page icon.
 
@@ -170,7 +174,9 @@ After you finish your analysis, start the Planning stage by creating a migration
 
    :::image type="content" source="media/migration-agent-quickstart/plan-logic-app-design-stage.png" alt-text="Screenshot that shows migration agent home page with Plan Logic App Design selected." lightbox="media/migration-agent-quickstart/plan-logic-app-design-stage.png":::
 
-   The `@migration-planner` agent generates a migration plan that usually includes the following sections:
+   Answer any prompts about hosting or other choices that affect the design, such as broker selection or whether to preserve custom code. The agent reuses saved answers. Canceling pauses planning without discarding the answers you already entered.
+
+   The `@migration-planner` agent generates one plan based on your choices. The plan usually includes the following sections:
 
    - **Architecture**
    - **Additional Azure components**
@@ -186,7 +192,7 @@ After you finish your analysis, start the Planning stage by creating a migration
 
    For more information, see [Planning stage action](migration-agent-planning-stage.md#planning-stage-actions).
 
-1. Before you continue to the Conversion stage, review each plan carefully. Make any updates as necessary.
+1. Before you continue to the Conversion stage, review each plan carefully. In **Summary**, review the decisions and modernization opportunities, and expand **Planning details** for the rationale. Use **Regenerate Plan** to rerun planning with the same choices or **Suggest a Change** to request different choices.
 
    The accuracy of your plan greatly affects the quality of the conversion output. 
    
@@ -360,7 +366,7 @@ Make sure you finished migration agent stages 1 (Discovery) through 4 (Validatio
    | **Location** | `logicAppsMigrationAgent.azure.location` | The Azure region for provisioning resources. | `eastus` | Change this value to the region you want. |
    | **Resource Group** | `logicAppsMigrationAgent.azure.resourceGroup` | The Azure resource group for provisioning and testing. | `integration-migration-tool-test-rg` | Change this value to the resource group name you want. |
    | **Subscription ID** | `logicAppsMigrationAgent.azure.subscriptionId` | The Azure subscription ID for deployment. | (empty) | Enter the GUID for your Azure subscription. |
-   | **Deployment Model** | `logicAppsMigrationAgent.deploymentModel` | The target deployment model for Azure Logic Apps Standard. | `workflow-service-plan` | Keep the default value. Although App Service Environment v3 and Hybrid are listed as future options, version 1.12.1 doesn't support these options. |
+   | **Deployment Model** | `logicAppsMigrationAgent.deploymentModel` | The target deployment model for Azure Logic Apps Standard. | `workflow-service-plan` | Use this value for automated deployment. App Service Environment v3 and Hybrid are planning choices only. If your plan targets one of these hosts, validate and deploy it separately. |
 
 ### Step 2: Start the deployment process
 

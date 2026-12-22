@@ -2,8 +2,8 @@
 title: Azure Digital Twins high availability and disaster recovery
 titleSuffix: Azure Digital Twins
 description: Learn about high availability and disaster recovery features for Azure Digital Twins.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 4/17/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

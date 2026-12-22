@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: concept-article
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 09/13/2026
+ms.date: 12/14/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to learn how the Azure Logic Apps (Standard) Migration Agent in Visual Studio Code verifies the generated workflows, connections, and other supporting files against the source behavior during the Validation stage.
 ---
 
@@ -43,6 +43,8 @@ The Validation stage tests your generated Standard workflows against the origina
 | 4 | **Report and resolve discrepancies** | Treats incorrect, empty, or truncated output values as failures, records expected and actual results, fixes the cause, and reruns affected tests. |
 
 Validation isn't complete until all required tests pass and the agent creates `TEST-REPORT.md` in the generated project root. Review this report for per-workflow results, field-level checks, test adaptations, design deviations, provisioned Azure resources, and exact retest commands.
+
+For workflows that call .NET local functions, test both the function result and the downstream action that uses it. Check the type and value of the result property passed to the action. The [planning-stage contract check](migration-agent-planning-stage.md#review-and-adjust-the-plans) catches some mapping errors before conversion but doesn't verify runtime behavior.
 
 ## Related content
 

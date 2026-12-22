@@ -24,7 +24,7 @@ This diagram shows networking connections within Azure Enclave. The diagram shou
 [ ![Diagram showing an example community with two regions, three enclaves, and 4 workloads.](./media/mermaid-azure-enclave-network-links.svg) ](./media/mermaid-azure-enclave-network-links.svg#lightbox)
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the preceding diagram. Use this definition to edit and regenerate the preceding image.
 
 ```mermaid
 ---

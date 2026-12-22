@@ -1,8 +1,8 @@
 ---
 title: MQTT feature support in MQTT broker
 description: MQTT feature and control support in MQTT broker.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.subservice: azure-mqtt-broker
 ms.topic: reference
 ms.date: 07/30/2026

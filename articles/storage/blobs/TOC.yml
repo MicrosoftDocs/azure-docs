@@ -622,18 +622,12 @@ items:
         items:
           - name: Designing for scalability and performance with Azure Blob Storage
             href: storage-designing-for-best-practices-blob.md
-          - name: Designing for Best Practices for Object Storage
-            href: storage-designing-for-best-practices-blob.md
-          - name: Optimize data partitions
-            href: storage-designing-for-best-practices-blob.md
           - name: Mitigate hot partitions
             href: storage-performance-mitigate-hot-partitions.md
-          - name: Latency in Blob storage
+          - name: Latency in Blob Storage
             href: storage-blobs-latency.md
           - name: Performance and scale targets
             items:
-              - name: Blob storage
-                href: ../common/scalability-targets-standard-account.md
               - name: Standard storage accounts
                 href: ../common/scalability-targets-standard-account.md?toc=/azure/storage/blobs/toc.json&bc=/azure/storage/blobs/breadcrumb/toc.json
               - name: Premium block blob storage accounts

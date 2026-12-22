@@ -1,8 +1,8 @@
 ---
 title: Create a private endpoint for Azure IoT Central
 description: Learn how to create and configure a private endpoint to securely connect your devices to IoT Central over a private virtual network.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

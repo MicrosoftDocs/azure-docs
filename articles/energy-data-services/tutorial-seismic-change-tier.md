@@ -28,15 +28,12 @@ In this tutorial, you'll learn how to:
 
 ## Understand storage tiers
 
-Seismic DDMS supports the following storage tiers, which map to the underlying cloud provider's storage classes:
+Seismic DDMS supports the following storage tiers:
+- `Hot` - Active projects, recent acquisitions
+- `Cool` - Completed projects, periodic reprocessing
+- `Cold` - Completed projects, periodic reprocessing
 
-| Tier | Access frequency | Access latency | Storage cost | Use case |
-| --- | --- | --- | --- | --- |
-| **Hot** | Frequently accessed | Milliseconds | Highest | Active projects, recent acquisitions |
-| **Cool** | Infrequently accessed (30+ days) | Milliseconds | Lower | Completed projects, periodic reprocessing |
-| **Cold** | Rarely accessed (90+ days) | Milliseconds to hours | Lowest | Long-term storage, regulatory compliance |
-
-Each tier has a minimum retention period. Moving data out of a tier before the minimum retention period elapses might incur early deletion charges.
+See [Azure Blob Storage access tiers overview](../storage/blobs/access-tiers-overview.md) for more details.
 
 ## Prerequisites
 

@@ -3,8 +3,8 @@
 title: "Developer and admin access to Azure VMs"
 titleSuffix: Azure Virtual Network
 description: Securely access Azure virtual machines for administration. Compare Azure Bastion, Point-to-Site VPN, and Just-in-Time access for SSH and RDP connectivity.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

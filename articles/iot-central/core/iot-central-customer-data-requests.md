@@ -1,8 +1,8 @@
 ---
 title: Customer data request features​ in Azure IoT Central
 description: This article describes identifying, deleting, and exporting customer data in Azure IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/13/2025
 ms.topic: concept-article
 ms.service: azure-iot-central

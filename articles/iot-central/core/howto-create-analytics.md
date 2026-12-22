@@ -1,8 +1,8 @@
 ---
 title: Analyze device data in your Azure IoT Central application
 description: Analyze device data in your Azure IoT Central application by using device groups and the built-in data explorer.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.service: azure-iot-central

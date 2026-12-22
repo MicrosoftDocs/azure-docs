@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create an Azure Firewall and IP Groups - Terraform'
 description: In this quickstart, you learn how to use Terraform to create an Azure Firewall and IP Groups.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: quickstart
 ms.date: 03/29/2026

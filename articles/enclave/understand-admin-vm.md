@@ -14,7 +14,7 @@ ms.date: 8/6/2026
 An admin VM is a virtual machine you create to securely access enclave resources for administrative purposes. Deploy admin VMs to the enclave's management subnet and access them remotely through [Azure Bastion](https://aka.ms/bastion). They serve as your access point for focused, privileged enclave administration. Use them for time-limited administrative tasks, not persistent workloads.
 
 ## Create an Admin VM
-Use the [Admin VM](./deploy-admin-vm-service-catalog.md) to quickly create a VM that can access and configure your enclave resources.
+Use an admin VM to quickly access and configure your enclave resources.
 
 ## When to use an admin VM
 
@@ -82,7 +82,7 @@ For sizing recommendations, see [Virtual Machine sizing](/azure/virtual-machines
 
 By default, Azure Enclave deploys Admin VMs by using the Windows Server Datacenter image from the Azure Marketplace. Use a custom image if you need preconfigured tools, security configurations, or organizational standards.
 
-To use a custom image, provide the image resource ID in the **Advanced** tab when deploying the Admin VM from the [service catalog template](./deploy-admin-vm-service-catalog.md).
+To use a custom image, provide the image resource ID in the **Advanced** tab when you configure the admin VM deployment.
 
 ## References
 
@@ -93,7 +93,6 @@ To use a custom image, provide the image resource ID in the **Advanced** tab whe
 - [Best practices](./best-practices.md)
 
 ### Related tasks
-- [Deploy an Admin VM from the service catalog](./deploy-admin-vm-service-catalog.md)
 - [Create enclave endpoints](./create-enclave-endpoint-portal.md)
 - [Connect using Azure Bastion](/azure/bastion/bastion-connect-vm-rdp-windows)
 

@@ -6,7 +6,7 @@ author: jomore
 ms.topic: tutorial
 ms.service: azure-firewall-manager
 ms.date: 01/29/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

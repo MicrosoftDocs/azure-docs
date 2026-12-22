@@ -2,8 +2,8 @@
 title: Centralized management with Azure Virtual Network Manager
 description: Manage Azure virtual networks at scale with Azure Virtual Network Manager. Learn about network groups, connectivity, security admin rules, and IPAM.
 #customer intent: As a network administrator, I want to understand Azure Virtual Network Manager capabilities so that I can centrally govern network topology, security, and IP addressing across my organization.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

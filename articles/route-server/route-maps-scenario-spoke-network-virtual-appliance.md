@@ -1,8 +1,8 @@
 ---
 title: Apply Azure Route Server route maps to an NVA in a spoke
 description: Learn when a spoke NVA needs an Azure Route Server virtual network connection and how to apply a route map to change its route prefixes and BGP attributes.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ms.date: 10/30/2026

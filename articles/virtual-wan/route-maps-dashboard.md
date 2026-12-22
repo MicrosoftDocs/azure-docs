@@ -3,11 +3,11 @@
 title: 'Monitor Route-maps using the Route Map Dashboard'
 titleSuffix: Azure Virtual WAN
 description: Learn how to use the Route Map dashboard to monitor routes, AS Path, and BGP communities.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 03/04/2024
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 ---

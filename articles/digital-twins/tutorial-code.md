@@ -2,8 +2,8 @@
 title: 'Tutorial: Code a client app'
 titleSuffix: Azure Digital Twins
 description: Follow this tutorial to learn how to write the minimal code for an Azure Digital Twins client app, using the .NET (C#) SDK.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 2/14/2025
 ms.topic: tutorial
 ms.service: azure-digital-twins

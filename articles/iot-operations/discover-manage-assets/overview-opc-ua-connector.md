@@ -1,8 +1,8 @@
 ---
 title: What is the connector for OPC UA?
 description: Learn how the connector for OPC UA connects industrial assets, manages OPC UA sessions, and exchanges data with the MQTT broker.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: overview

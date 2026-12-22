@@ -6,7 +6,7 @@ ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
-ms.date: 11/05/2024
+ms.date: 12/22/2026
 ms.custom: subject-cost-optimization
 ms.update-cycle: 1825-days
 # Customer intent: As a migration planner, I want to conduct an Azure Files assessment for my file shares, so that I can determine the best migration strategies and prepare for a successful transition to Azure.
@@ -23,14 +23,14 @@ An Azure Catalyst assessment evaluates on‑premises workloads or workloads host
 Results are organized as migration paths. Each path represents one way to move the assessed estate: everything to a single service, or a mixed recommendation that sends each share to its best-fit target. You can compare readiness and cost across paths before committing to a plan.
 
 > [!NOTE]
-> Azure Catalyst doesn’t support file share discovery and TCO assessment on Windows Server 2008 R2. This limitation exists because the operating system lacks the required PowerShell capabilities and system APIs needed to discover file shares and collect assessment data.  
+> Azure Catalyst doesn't support file share discovery and TCO assessment on Windows Server 2008 R2. This limitation exists because the operating system lacks the required PowerShell capabilities and system APIs needed to discover file shares and collect assessment data. Hidden file shares aren't supported and are excluded from file-share discovery.
  
 
 ## Review an assessment
 
 To review a file share assessment, follow these steps: 
 
-1. On the Azure Catalyst project **Overview** page, under **Decide and Plan**, select **Assessments**.
+1. On the Azure Catalyst project **Overview** page, under **Plan**, select **Assessments**.
    :::image type="content" source="./media/review-application-assessment/overview.png" alt-text="The screenshot that shows where the user can select assessments." lightbox="./media/review-application-assessment/overview.png":::
    
 1. Use the **Workloads** filter to search for the assessment, and then select it.

@@ -4,7 +4,6 @@ description: Learn how to implement multi-SID high-availability for SAP NetWeave
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: how-to
-manager: juergent
 author: rdeltcheva
 ms.author: radeltch
 ms.date: 03/05/2026

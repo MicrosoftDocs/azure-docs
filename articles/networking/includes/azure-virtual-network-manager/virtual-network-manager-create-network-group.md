@@ -2,11 +2,11 @@
 title: include file
 description: include file
 services: virtual-network-manager
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: include
 ms.date: 03/23/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: include file
 ---
 

@@ -1,6 +1,6 @@
 ---
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: include

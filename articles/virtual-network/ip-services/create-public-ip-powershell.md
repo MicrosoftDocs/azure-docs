@@ -2,8 +2,8 @@
 title: 'Quickstart: Create a public IP - PowerShell'
 titleSuffix: Azure Virtual Network
 description: In this quickstart, learn how to create a public IP using Azure PowerShell
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: quickstart

@@ -65,6 +65,13 @@ The requirements for replicating an Azure NetApp Files volume to another Azure r
 - Create the target Azure NetApp Files volume.
 - Transfer the source data to the target volume by using your preferred file copy tool.
 
+### Can I transfer a subscription that contains Azure NetApp Files resources to a different Microsoft Entra tenant?
+
+No. Transferring a subscription with Azure NetApp Files resources to a different Microsoft Entra tenant isn't currently supported. You also can't move Azure NetApp Files resources between resource groups, subscriptions, or regions.
+
+To move workloads to another tenant, create a NetApp account, capacity pools, and volumes in a subscription in the target tenant. Then copy the data by using a file-based tool such as rsync for NFS or robocopy for SMB. You can't use cross-zone and cross-region replication for this migration, because replication is only supported between subscriptions in the same tenant.
+
+
 ## Migration assistant
 
 To migrate volumes hosted on ONTAP or Cloud Volumes ONTAP, you can use the Azure NetApp Files [migration assistant](migrate-volumes.md). Migration assistant utilizes SnapMirror technology to efficiently migrate your volumes including all metadata and snapshots for faster migrations with flexible cut-over capabilities.

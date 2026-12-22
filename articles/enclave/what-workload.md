@@ -32,7 +32,7 @@ This diagram shows two example workloads. The `Shared Workload` is linked to thr
 [ ![Diagram showing two example workloads linked to both the other Azure Enclave resources and their workload resource groups.](./media/mermaid-workloads-example.svg) ](./media/mermaid-workloads-example.svg#lightbox)
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the above diagram. Use this to edit and regenerate the image above.
 
 ```mermaid
 ---

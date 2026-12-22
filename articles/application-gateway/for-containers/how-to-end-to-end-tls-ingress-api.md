@@ -2,11 +2,11 @@
 title: End-to-end TLS Azure Application Gateway for Containers - Ingress API
 description: Learn how to encrypt traffic to and from Application Gateway for Containers using Ingress API.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to implement end-to-end TLS for my applications using Application Gateway for Containers, so that I can ensure secure communication between clients and backend services.
 ---
 

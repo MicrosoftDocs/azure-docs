@@ -202,5 +202,4 @@ You can enable Azure Storage logs in Azure Monitor through the Azure portal, Pow
 
 - [Executive strategy for unifying your data](/azure/cloud-adoption-framework/data/executive-strategy-unify-data-platform)
 - [Access control model in Azure Data Lake Storage](data-lake-storage-access-control-model.md)
-- [The hitchhiker's guide to the Data Lake](https://azure.github.io/Storage/docs/analytics/hitchhikers-guide-to-the-datalake/)
 - [Overview of Azure Data Lake Storage](data-lake-storage-introduction.md)

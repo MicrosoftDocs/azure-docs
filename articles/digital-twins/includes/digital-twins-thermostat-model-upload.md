@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file to upload a model to Azure Digital Twins instance
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/13/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 The model looks like this:

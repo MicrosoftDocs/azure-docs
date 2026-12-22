@@ -3,11 +3,11 @@ title: 'Configure a packet capture for Virtual WAN site-to-site connections'
 description: Learn how to perform packet capture on a Virtual WAN site-to-site VPN gateway using PowerShell.
 services: virtual-wan
 titleSuffix: Azure Virtual WAN
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 11/21/2023
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

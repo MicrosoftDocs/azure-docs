@@ -6,7 +6,7 @@ ms.topic: article
 author: diberry
 ms.author: diberry
 recommendations: false
-ms.date: 01/28/2022
+ms.date: 12/18/2026
 ---
 
 # Considerations for naming Azure resources
@@ -25,7 +25,7 @@ Data stored or processed in customer VMs, storage accounts, databases, Azure Imp
 - Data in HTTP headers sent to the REST API in search/query strings as part of the API.
 - Device/policy/application and [other metadata](/mem/intune/protect/privacy-data-collect) sent to Intune.
 
-Azure resource names include information provided by you, or on your behalf, that is used to identify or configure cloud service resources, such as software, systems, or containers. However, it does **not** include customer-created content or metadata inside the resource (for example, database column/table names). Azure resource names include the names you assign to Azure Resource Manager level objects and resources deployed in Azure. Examples include the names of resources such as virtual networks, virtual hard disks, database servers and databases, virtual network interface, network security groups, key vaults, and others.
+Azure resource names include information that you or someone acting on your behalf provides to identify or configure cloud service resources, such as software, systems, or containers. Azure resource names include the names you assign to Azure Resource Manager level objects and resources deployed in Azure. Examples include the names of resources such as virtual networks, virtual hard disks, database servers and databases, virtual network interface, network security groups, key vaults, and others. For more information, see [Azure Resource Names](https://aka.ms/AzureResourceNames).
 
 > [!NOTE]
 > The above examples are but a subset of the types of resources you can name. This list is not meant to be fully exhaustive and the types of resources could change in the future as new cloud services are added.

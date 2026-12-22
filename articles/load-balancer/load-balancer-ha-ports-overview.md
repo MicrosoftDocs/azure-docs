@@ -2,11 +2,11 @@
 title: High availability ports overview in Azure
 titleSuffix: Azure Load Balancer
 description: Learn about high availability ports load balancing on an internal load balancer.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 06/26/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom: template-concept, engagement-fy23
 # Customer intent: As a network engineer, I want to configure high availability ports on an internal load balancer, so that I can efficiently load-balance all traffic across multiple ports for enhanced reliability and performance of network virtual appliances.
 ---

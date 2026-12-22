@@ -2,8 +2,8 @@
 title: 'Tutorial: Load balance multiple IP configurations'
 titleSuffix: Azure Load Balancer
 description: In this article, learn about load balancing across primary and secondary NIC configurations using the Azure portal, Azure CLI, and Azure PowerShell.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: tutorial
 ms.date: 05/06/2025

@@ -5,7 +5,7 @@ author: rastogideva
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 07/29/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to configure an explicit proxy on Azure Firewall, so that I can manage outbound traffic efficiently without using a user-defined route.
 ---
 

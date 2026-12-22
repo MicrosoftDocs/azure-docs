@@ -2,8 +2,8 @@
 title: "Hub-and-spoke network topology"
 titleSuffix: Azure Virtual Network
 description: Design a hub-and-spoke network in Azure. Learn about shared services, spoke isolation, routing patterns, and when to use this topology.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 09/16/2026
 ms.topic: concept-article

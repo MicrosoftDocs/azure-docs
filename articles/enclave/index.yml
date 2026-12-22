@@ -43,6 +43,8 @@ landingContent:
             url: what-enclave.md
           - text: "What is a workload?"
             url: what-workload.md
+          - text: "What is the service catalog?"
+            url: what-service-catalog.md
           - text: "What is a community endpoint?"
             url: what-community-endpoint.md
           - text: "What is an enclave endpoint?"
@@ -53,8 +55,6 @@ landingContent:
             url: what-transit-hub.md
           - text: "What is a dedicated hub?"
             url: what-dedicated-hub.md
-          - text: "What is the service catalog?"
-            url: what-service-catalog.md
           - text: "What are approvals?"
             url: what-approvals.md
       - linkListType: concept
@@ -86,6 +86,8 @@ landingContent:
             url: create-community-portal.md
           - text: Create a community endpoint
             url: create-community-endpoint-portal.md
+          - text: Create a service catalog resource
+            url: create-service-catalog-portal.md
           - text: Create an enclave
             url: create-enclave-portal.md
           - text: Create an enclave endpoint
@@ -164,12 +166,8 @@ landingContent:
         links:
           - text: List of service catalog templates
             url: list-service-catalog-templates.md
-          - text: Deploy Workload Quickstart from the service catalog
-            url: deploy-workload-quickstart-service-catalog.md
           - text: Deploy Common Dependencies from the service catalog
             url: deploy-common-dependencies-service-catalog.md
-          - text: Deploy an Admin Virtual Machine from the service catalog
-            url: deploy-admin-vm-service-catalog.md
           - text: Deploy Private DNS Zones from the service catalog
             url: deploy-private-dns-zones-service-catalog.md
           - text: Deploy a Storage Account from the service catalog
@@ -178,8 +176,6 @@ landingContent:
             url: deploy-azure-kubernetes-service-service-catalog.md
           - text: Deploy Virtual Machine from the service catalog
             url: deploy-virtual-machine-service-catalog.md
-          - text: Install application on a Remote App Virtual Machine
-            url: application-deployment-using-remote-app-vm.md
       - linkListType: deploy
         links:
           - text: Deploy Azure App Service from the service catalog

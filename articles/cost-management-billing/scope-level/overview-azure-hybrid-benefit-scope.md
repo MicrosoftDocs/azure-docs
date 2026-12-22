@@ -7,7 +7,7 @@ ms.date: 12/07/2026
 ms.topic: overview
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.custom: cpx
 ---
 

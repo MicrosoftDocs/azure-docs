@@ -1,8 +1,8 @@
 ---
 title: Manage users and roles in Azure IoT Central application
 description: Create, edit, delete, and manage users and roles in your Azure IoT Central application to control access to resources.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.service: azure-iot-central

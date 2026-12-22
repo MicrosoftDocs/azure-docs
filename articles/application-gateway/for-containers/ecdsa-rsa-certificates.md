@@ -2,11 +2,11 @@
 title: ECDSA and RSA Certificates for Azure Application Gateway for Containers
 description: Learn how to configure a listener with both ECDSA and RSA certificates for Azure Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 05/09/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to configure both RSA and ECDSA certificates on the Application Gateway for Containers, so that I can ensure secure connections for both legacy and modern clients while optimizing performance and security.
 ---
 

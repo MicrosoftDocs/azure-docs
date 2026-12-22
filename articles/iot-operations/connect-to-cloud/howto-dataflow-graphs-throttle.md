@@ -2,8 +2,8 @@
 title: Throttle MQTT message rate in data flow graphs
 titleSuffix: Azure IoT Operations
 description: Learn how to limit the message rate per MQTT topic using the throttle transform in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

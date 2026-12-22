@@ -2,11 +2,11 @@
 title: 'Tutorial: Secure your hub virtual network using Azure Firewall Manager'
 description: In this tutorial, you learn how to secure your virtual network with Azure Firewall Manager using the Azure portal.
 services: firewall-manager
-author: duongau
+author: diberry
 ms.service: azure-firewall-manager
 ms.topic: tutorial
 ms.date: 01/21/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

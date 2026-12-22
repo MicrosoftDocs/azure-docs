@@ -22,7 +22,7 @@ Custom Windows containers don't have these restrictions. Developers can use cust
 
 ## Clone the sample repository
 
-Clone the [the .NET 6.0 sample app](https://github.com/Azure-Samples/dotnetcore-docs-hello-world) by using the following command:
+Clone the [.NET 10.0 sample app](https://github.com/Azure-Samples/dotnetcore-docs-hello-world) by using the following command:
 
 ```bash
 git clone https://github.com/Azure-Samples/dotnetcore-docs-hello-world.git
@@ -85,7 +85,10 @@ Make sure you're in the cloned repository's root folder. This repository contain
 
    :::image type="content" source="../../media/quickstart-custom-container/instance-details-windows.png" alt-text="Screenshot that shows the Instance details section where you provide a name for the virtual machine and select its region, image, and size.":::
 
-1. Under **App Service Plan**, select **Create new**. Enter `myAppServicePlan` for the name. To change the tier, select **Explore pricing plans**, select a plan, and choose **Select** at the bottom of the pane.
+1. Under **App Service Plan**, select **Create new**. Enter `myAppServicePlan` for the name. Select **Explore pricing plans**, select **P1v3** in the **Premium v3** tier, and choose **Select** at the bottom of the pane. This paid plan incurs a cost in your Azure subscription.
+
+    > [!NOTE]
+    > The Free (F1) tier isn't available for Windows containers. To use the Free tier, deploy a Linux container instead.
 
     :::image type="content" source="../../media/quickstart-custom-container/app-service-plan-details-windows.png" alt-text="Screenshot that shows App Service plan options.":::
 

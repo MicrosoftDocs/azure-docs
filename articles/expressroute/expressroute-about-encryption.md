@@ -2,13 +2,13 @@
 title: 'About encryption for Azure ExpressRoute'
 description: Learn about the use of encryption with Azure ExpressRoute.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.custom:
   - ignite-2023
 ms.topic: concept-article
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 # About encryption for Azure ExpressRoute

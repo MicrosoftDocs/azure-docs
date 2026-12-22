@@ -3,12 +3,12 @@ title: Assign an Azure role for access to table data
 titleSuffix: Azure Storage
 description: Learn how to assign permissions for table data to a Microsoft Entra security principal with Azure role-based access control (Azure RBAC). Azure Storage supports built-in and Azure custom roles for authentication and authorization via Microsoft Entra ID.
 services: storage
-author: akashdubey-ms
+author: diberry
 
 ms.service: azure-table-storage
 ms.topic: how-to
 ms.date: 08/28/2024
-ms.author: akashdubey
+ms.author: diberry
 ms.reviewer: nachakra
 ms.custom: devx-track-azurepowershell, devx-track-azurecli 
 ms.devlang: azurecli

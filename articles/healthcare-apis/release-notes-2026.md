@@ -2,12 +2,12 @@
 title: Release notes for 2026 Azure Health Data Services monthly releases
 description: 2026 - Stay updated with the latest features and improvements for the FHIR, DICOM, and MedTech services in Azure Health Data Services in 2026. Read the monthly release notes and learn how to get the most out of healthcare data.
 services: healthcare-apis
-author: evachen96
+author: expekesheth
 ms.service: azure-health-data-services
 ms.subservice: workspace
 ms.topic: reference
-ms.date: 04/10/2026
-ms.author: evach
+ms.date: 12/17/2026
+ms.author: kesheth
 ms.custom:
   - references_regions
   - build-2026
@@ -16,6 +16,32 @@ ms.custom:
 # Release notes 2026: Azure Health Data Services
 
 Release notes describe features, enhancements, and bug fixes released in 2026 for the FHIR&reg; service and DICOM&reg; service in Azure Health Data Services.
+
+## December 2026
+### DICOM service
+
+**UPS Workitem expiry is supported**: You can schedule deletion of completed UPS Workitems by including the `msdicom-expiry-time-milliseconds` duration header. Cleanup after expiry is asynchronous with no fixed deletion deadline. For more information, see [Automatically delete completed Workitems](dicom/dicom-services-conformance-statement-v2.md#automatically-delete-completed-workitems).
+
+### FHIR service
+
+**SMART on FHIR scope enforcement updates**: SMART on FHIR scopes, including [search parameter constraints](fhir/smart-on-fhir.md#search-parameter-constraints-in-smart-v2-scopes), are now enforced more consistently:
+  - Scopes are rejected with HTTP 400 Bad Request if they use a parameter that can't be enforced as a constraint, such as `_text`, `_filter`, `_sort`, `_count`, `_summary`, or `_elements`. Scopes are also rejected if they contain a code value with characters that the FHIR service doesn't support. This helps prevent a scope from granting broader access than intended.
+  - Patient compartment restrictions and scope filters now apply to chained and `_has` searches, consistent with direct searches and `_include`.
+  - When a token has multiple filtered wildcard scopes, search results now match any of the scopes instead of only the first.
+  - `_history` requests made with `patient/*` scopes no longer return historical or deleted versions of Device resources that were assigned to another patient.
+
+**Permission requirement for the partial indices header**: The `x-ms-use-partial-indices` request header is now honored only for callers that have reindex permission. For other callers, the header is ignored.
+
+**Validation of the export container name**: The `_container` parameter of `$export` is now validated against Azure Blob Storage container naming rules. Requests with an invalid container name, or that name an existing container that allows anonymous public access, return HTTP 400 Bad Request, and no export job is created.
+
+**Security enhancements**: Improved handling of resource references that contain relative path segments, such as `..`, helps prevent access to resources outside the caller's granted scope. Improved protections for HTML parsing help prevent unsafe content from being processed.
+
+**Improved handling of long search values**: The FHIR service indexes and compares some search values only up to a maximum length. Values that share the same indexed prefix can't be distinguished, so searches that use them might return broader or incomplete results. This applies to URI values of 256 or more characters, and to token systems, quantity systems, quantity codes, and reference base URIs that reach the search index's length limit. For more information, see [Long search values](fhir/overview-of-search.md#long-search-values).
+  - Searches that use these values now include an informational warning in the search result bundle that names the affected search parameters. The search still runs and returns the same resources as before.
+  - When a resource that contains these values is written or reindexed, the FHIR service logs the resource type and search parameter, but not the values.
+  - Creating or updating a resource that has two values for the same URI search parameter that share the same first 256 characters now returns HTTP 400 Bad Request instead of HTTP 500 Internal Server Error. `$import` reports these resources as individual line errors instead of failing the whole file.
+
+**Improved date search performance**: Search performance has been improved for full-day equality searches on date search parameters.
 
 ## November 2026
 ### FHIR service

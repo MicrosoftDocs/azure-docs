@@ -4,8 +4,8 @@ metadata:
   title: Manage a public IP address with an Azure Virtual Machine
   titleSuffix: Azure Virtual Network
   description: Learn about the ways a public IP address is used with Azure Virtual Machines and how to change the configuration.
-  author: mbender-ms
-  ms.author: mbender
+  author: brianlehr
+  ms.author: blehr
   ms.date: 08/24/2023
   ms.service: azure-virtual-network
   ms.subservice: ip-services

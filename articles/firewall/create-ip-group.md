@@ -1,8 +1,8 @@
 ---
 title: Create IP Groups in Azure Firewall
 description: Create IP Groups to group and manage IP addresses for Azure Firewall rules.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 03/28/2026

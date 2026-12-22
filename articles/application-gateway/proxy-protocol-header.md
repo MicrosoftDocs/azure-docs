@@ -2,11 +2,11 @@
 title: Client IP preservation with Layer 4 proxy in Azure Application Gateway
 description: This article explains the details of Client IP preservation with Azure Application Gateway's TLS/TCP proxy.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 11/17/2025
-ms.author: mbender
+ms.author: diberry
 ---
 
 # Client IP preservation on Layer 4 Application Gateway 

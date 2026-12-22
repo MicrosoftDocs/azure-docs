@@ -1,8 +1,8 @@
 ---
 title: Configure rules and actions in Azure IoT Central
 description: This how-to article shows you, as a builder, how to configure telemetry-based rules and actions in your Azure IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 04/25/2025
 ms.topic: how-to
 ms.service: azure-iot-central

@@ -4,7 +4,8 @@ description: Assessments of ASP.NET web apps to Azure Kubernetes Service using A
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.topic: tutorial
-ms.date: 02/05/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 zone_pivot_groups: web-apps-assessment-aks
 ms.custom:
   - template-tutorial
@@ -63,63 +64,18 @@ In this tutorial, you learn how to:
 
 ## Create an assessment
 
-1. Sign into the [Azure portal](https://ms.portal.azure.com/#home) and search for Azure Catalyst.
-1. On the **Azure Catalyst** page, under **Migration goals**, select **Servers, databases and web apps**.
-1. On the **Servers, databases and web apps** page, under **Assessments tools**, select **Web apps on Azure** from the **Assess** dropdown menu.
+Follow [Create a workload assessment for web apps](create-web-app-assessment.md#create-a-workload-assessment-for-web-apps). This procedure is independent of the source environment.
 
-    :::image type="content" source="./media/tutorial-assess-aspnet-aks/hub-assess-webapps.png" alt-text="Screenshot of selecting web app assessments.":::
+Select your discovered ASP.NET or Java web apps through **Add workloads**. Configure shared pricing and sizing on the **General settings** tab. On the **Advanced settings** tab, select **Edit defaults** for web apps to review target-specific settings. A single assessment evaluates Azure App Service, AKS, and Azure Container Apps together.
 
-1. On the **Create assessment** page, under **Basics** tab, do the following:
-    1. **Scenario**: Select **Web apps to AKS**.
-
-    :::image type="content" source="./media/tutorial-assess-aspnet-aks/create-basics-scenario.png" alt-text="Screenshot of selecting the scenario for web app assessment.":::
-
-    2. Select **Edit** to modify assessment settings. See the table to update the various assessment settings.
-
-    :::image type="content" source="./media/tutorial-assess-aspnet-aks/create-basics-settings.png" alt-text="Screenshot of changing the target settings for web app assessment.":::
-
-    | Setting | Possible Values | Comments |
-    | --- | --- | --- |
-    | Target Location | All locations supported by AKS | Used to generate regional cost for AKS. |
-    | Environment Type | Production <br> Dev/Test | Allows you to toggle between pay-as-you-go and pay-as-you-go Dev/Test [offers](https://azure.microsoft.com/support/legal/offer-details/). |
-    | Offer/Licensing program | Pay-as-you-go <br> Enterprise Agreement | Allows you to toggle between pay-as-you-go and Enterprise Agreement [offers](https://azure.microsoft.com/support/legal/offer-details/). |
-    | Currency | All common currencies such as USD, INR, GBP, Euro | We generate the cost in the currency selected here. |
-    | Discount Percentage | Numeric decimal value | Use this to factor in any custom discount agreements with Microsoft. This is disabled if Savings options are selected. |
-    | EA subscription | Subscription ID | Select the subscription ID for which you have an Enterprise Agreement. |
-    | Savings options | 1 year reserved <br> 3 years reserved <br> 1 year savings plan <br> 3 years savings plan <br> None | Select a savings option if you've opted for [Reserved Instances](../cost-management-billing/reservations/save-compute-costs-reservations.md) or [Savings Plan](https://azure.microsoft.com/pricing/offers/savings-plans?cid=msft_learn). |
-    | Category | All <br> Compute optimized <br> General purpose <br> GPU <br> High performance compute <br> Isolated <br> Memory optimized <br> Storage optimized | Selecting a particular SKU category ensures we recommend the best AKS Node SKUs from that category. |
-    | AKS pricing tier | Standard | Pricing tier for AKS |
-
-1. After reviewing the assessment settings, select **Next: Select servers to assess**.
-
-1. Under the **Select servers to assess** tab, do the following:
-    - **Assessment name**: Specify a name for the assessment.
-    - **Select or create a group**: Select **Create New** and specify a group name. You can also use an existing group.
-    - **Appliance name**: Select the appliance.
-    ::: zone pivot="asp-net"
-    - **Web app type**: Select **ASP.NET**.
-    ::: zone-end
-    ::: zone pivot="java"
-    - **Web app type**: Select **Java**.
-    ::: zone-end
-    - Select the servers, which host the web apps to be assessed from the table.
-    - Select **Next** to review the high-level assessment details.
-
-        :::image type="content" source="./media/tutorial-assess-aspnet-aks/create-server-selection.png" alt-text="Screenshot of selecting servers containing the web apps to be assessed.":::
-
-1. Under **Review + create assessment** tab, review the assessment details, and select **Create assessment** to create the group and run the assessment.
-
-    :::image type="content" source="./media/tutorial-assess-aspnet-aks/create-review.png" alt-text="Screenshot of reviewing the high-level assessment details before creation.":::
+Review the AKS node category, pricing tier, and consolidation settings in the [shared web app assessment guide](create-web-app-assessment.md), then review the scope and create the assessment.
 
 ## View assessment insights
 
 The assessment can take around 10 minutes to complete.
 
-1. On the **Azure Catalyst** page, under **Migration goals**, select **Servers, databases and web apps**.
-1. On the **Servers, databases and web apps** page, under **Assessment tools** > **Assessments**, select the number next to the Web apps on Azure assessment. 
+1. In your project, open **Plan** > **Assessments** > **Workloads**.
 1. On the **Assessments** page, select a desired assessment name to view from the list of assessments.
-
-    :::image type="content" source="./media/tutorial-assess-aspnet-aks/hub-view-assessments.png" alt-text="Screenshot of selecting the hyperlink to see the list of web app assessments.":::
 
 2. Use the search bar to filter for your assessment. It should be in the **Ready** state. 
 

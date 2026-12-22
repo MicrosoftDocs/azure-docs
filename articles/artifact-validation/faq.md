@@ -1,7 +1,7 @@
 ---
 title: Azure Artifact Validation Service preview FAQ
 description: Frequently asked questions about Azure Artifact Validation Service, VM-image support, SDKs, results, security, and preview limitations.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.service: azure-resource-manager
 ms.topic: faq
 ms.custom: references_regions
@@ -171,7 +171,9 @@ The catalog LIST APIs accept `$filter`, but not every OData expression or return
 
 Supply the VHD's plain HTTPS blob URL without a SAS, query string, or credentials in `parameters.certificationPackageReference.storageProfile.osDiskImage.sourceVhdUri`. Grant the service application's storage-tenant service principal **Storage Blob Data Reader** on each VHD container and **Storage Blob Delegator** on each corresponding storage account. Follow [Grant the application access to the VHD](end-to-end-rest.md#grant-the-application-access-to-the-vhd) for the application identity and scoped commands.
 
-For the inline REST examples, enter the plain URL as `PLATFORM_VALIDATION_VHD_URI`; the JSON serialization command inserts it into the plan. Storage grants require separate, authorized administration. Obtain the verified application ID from the service team (or Azure Support if you don't have a direct team contact) before resolving the tenant-local service principal.
+The service application is `platformvalidation-rp-prod-app`, with application (client) ID `5194fa9f-2200-4c6f-915d-9503d9668942`. Verify this application ID and resolve its tenant-local service-principal object ID before granting access. The storage account and validation subscription must belong to the same Microsoft Entra tenant; their subscription IDs can differ.
+
+For the inline REST examples, enter the plain URL as `PLATFORM_VALIDATION_VHD_URI`; the JSON serialization command inserts it into the plan. Storage grants require separate, authorized administration, not a new app registration or client secret. An authorization error when looking up the enterprise application doesn't establish that it's absent; an authorized tenant administrator must resolve the error before continuing.
 
 Keep the image and grants available throughout validation, including delays and retries. Storage firewall rules must also permit the required service access; RBAC doesn't bypass network restrictions. See [VHD preparation](setup.md#9-prepare-the-vhd) for image compatibility and access requirements.
 

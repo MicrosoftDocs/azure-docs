@@ -3,7 +3,7 @@ title: Develop a deployment script in Bicep
 description: Learn how to develop a deployment script within a Bicep file or store one externally as a separate file.
 ms.custom: devx-track-bicep
 ms.topic: article
-ms.date: 08/18/2026
+ms.date: 12/01/2026
 ---
 
 # Develop a deployment script in Bicep
@@ -550,10 +550,17 @@ You can set environment variables (`EnvironmentVariable`) in your container inst
 
 The maximum allowed size for environment variables is 64 KB.
 
+Use a [secure parameter](parameters.md#secure-parameters) for the password and assign it to `secureValue`, not `value`. The `@secure()` decorator prevents the parameter value from being stored in deployment history, and `secureValue` protects the environment variable value from being displayed in container properties. Neither protects a secret hardcoded in your source file or prevents a script from writing the value to logs or outputs.
+
+The following examples check that the password is available without printing it. Bash environment variable names are case-sensitive; in PowerShell, access environment variables through `$Env:`. In your own script, pass the secret only to the operation that requires it. Don't print it, enable tracing that reveals it, or include it in script outputs such as `$AZ_SCRIPTS_OUTPUT_PATH` or `$DeploymentScriptOutputs`.
+
 # [CLI](#tab/CLI)
 
 ```bicep
 param location string = resourceGroup().location
+
+@secure()
+param password string
 
 resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'passEnvVariablesCLI'
@@ -568,10 +575,17 @@ resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
       }
       {
         name: 'Password'
-        secureValue: 'jDolePassword'
+        secureValue: password
       }
     ]
-    scriptContent: 'echo "Username is :$Username"; echo "Password is: $Password"'
+    scriptContent: '''
+      if [ -z "$Password" ]; then
+        echo "Password environment variable is required." >&2
+        exit 1
+      fi
+      echo "Username is: $UserName"
+      echo "Password environment variable is available."
+    '''
     retentionInterval: 'P1D'
   }
 }
@@ -581,6 +595,9 @@ resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
 
 ```bicep
 param location string = resourceGroup().location
+
+@secure()
+param password string
 
 resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'passEnvVariablesPS'
@@ -595,12 +612,15 @@ resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
       }
       {
         name: 'Password'
-        secureValue: 'jDolePassword'
+        secureValue: password
       }
     ]
     scriptContent: '''
-      Write-output "Username is :$Username"
-      Write-output "Password is: $Password"
+      if ([string]::IsNullOrEmpty($Env:Password)) {
+        throw "Password environment variable is required."
+      }
+      Write-Output "Username is: $Env:UserName"
+      Write-Output "Password environment variable is available."
     '''
     retentionInterval: 'P1D'
   }

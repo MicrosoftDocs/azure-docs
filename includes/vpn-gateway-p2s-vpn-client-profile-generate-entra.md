@@ -1,5 +1,5 @@
 ---
- author: duongau
+ author: diberry
  ms.service: vpn-gateway
 ms.custom: devx-track-azurepowershell
  ms.topic: include

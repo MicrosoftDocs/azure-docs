@@ -2,12 +2,12 @@
 title: 'Configure P2S VPN clients - certificate authentication - OpenVPN - Linux'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure a Linux VPN client solution for Virtual WAN P2S configurations that use certificate authentication and an OpenVPN client.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.custom: linux-related-content
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure OpenVPN client for User VPN P2S certificate authentication connections - Linux

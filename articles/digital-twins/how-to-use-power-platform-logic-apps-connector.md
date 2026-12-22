@@ -2,8 +2,8 @@
 title: Integrate with Power Platform and Logic Apps
 titleSuffix: Azure Digital Twins
 description: Learn how to connect Power Platform and Logic Apps to Azure Digital Twins using the connector
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 03/12/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

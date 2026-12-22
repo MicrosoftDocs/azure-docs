@@ -1,11 +1,11 @@
 ---
 title: Zero Trust security in Azure
 description: Learn how to apply Zero Trust principles to Azure infrastructure, identity, networking, data protection, threat detection, and applications.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: concept-article
-ms.author: mbaldwin
+ms.author: diberry
 ms.date: 07/21/2026
 ai-usage: ai-assisted
 ---

@@ -81,7 +81,7 @@ If you're following another tutorial to use the App Configuration store, you can
 
 ### [Portal](#tab/azure-portal)
 
- 1. Select **Operations** > **Configuration explorer** > **Create** > **Key-value** to add a key-value to a store. For example:
+ 1. Select **Configuration management** > **Configuration explorer** > **Create** > **Key-value** to add a key-value to a store. For example:
 
     | Key                                | Value                               |
     |------------------------------------|-------------------------------------|

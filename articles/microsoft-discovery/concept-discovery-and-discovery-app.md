@@ -3,18 +3,22 @@ ms.service: azure
 ms.author: reburkea
 author: reburkea
 title: Microsoft Discovery & the Microsoft Discovery app
-description: Conceptual overview comparing Microsoft Discovery and the Microsoft Discovery app
+description: Learn what the Microsoft Discovery app is, what you can do with it, and how it compares with Microsoft Discovery.
 ms.topic: concept-article
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ---
 
 # Microsoft Discovery & the Microsoft Discovery app
 
 Microsoft Discovery is available in two complementary experiences: the enterprise cloud service (called Microsoft Discovery) and a standalone desktop application (called the Microsoft Discovery app). Both serve the same core purpose of accelerating scientific discovery but differ in deployment, scale, and features.
 
-The Microsoft Discovery platform is a cloud-based, production-grade platform deployed in Azure. It provides enterprise-scale capabilities, robust governance, and multi-user collaboration for mission-critical R&D projects. The Microsoft Discovery app is free to download and provides a local experience, enabling individuals to start using Discovery's core features with just a GitHub Copilot account.
+The Microsoft Discovery platform is a cloud-based, production-grade platform deployed in Azure. It provides enterprise-scale capabilities, robust governance, and multi-user collaboration for mission-critical R&D projects.
 
-## ⬇️ Download the Discovery app
+The Microsoft Discovery app is a desktop application for scientific research and R&D workflows. It helps you organize your research in projects, use AI agents and tools, convert data into curated graphs by using Bookshelves, and explore results in interactive chat sessions. The app is free to download and provides a local experience, enabling individuals to start using Discovery's core features with just a GitHub Copilot account.
+
+:::image type="content" source="media/app/overview/app-home.png" alt-text="Screenshot of the Microsoft Discovery app home page with a project, session navigation, and a prompt box." lightbox="media/app/overview/app-home.png":::
+
+## ⬇️ Download the app
 
 <table>
   <tr>
@@ -24,19 +28,53 @@ The Microsoft Discovery platform is a cloud-based, production-grade platform dep
   </tr>
   <tr>
     <td align="center">
-      <a href="https://aka.ms/discovery/download/current">
+      <a href="https://aka.ms/discovery/download/x64/current">
         <img src="media/concept-discovery-and-discovery-app/windows-download-card.svg" width="310" height="80" alt="Download Discovery app button.">
       </a>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <strong>User Installer</strong> <strong>Windows:</strong> <a href="https://aka.ms/discovery/download/current"><strong>x64</strong></a> <a href="https://aka.ms/discovery/download/arm64/current"><strong>Arm64</strong></a> <strong>macOS:</strong> <a href="https://aka.ms/discovery/download/osx/current"><strong>Arm64</strong></a> <strong>RHEL:</strong> <a href="https://github.com/microsoft/discovery/blob/main/docs/discovery-app/install.md"><strong>x64 installation guidance</strong></a>
+      <strong>User Installer</strong> <strong>Windows:</strong> <a href="https://aka.ms/discovery/download/x64/current"><strong>x64</strong></a> <a href="https://aka.ms/discovery/download/arm64/current"><strong>Arm64</strong></a> <strong>macOS:</strong> <a href="https://aka.ms/discovery/download/osx/current"><strong>Arm64</strong></a> <strong>RHEL:</strong> <a href="https://aka.ms/discovery/download/rhel/current"><strong>RHEL</strong></a>
     </td>
   </tr>
 </table>
 
-For prerequisites and setup instructions, see [Install Microsoft Discovery](https://github.com/microsoft/discovery/blob/main/docs/discovery-app/install.md).
+To install the app and start your first session, see the [quickstart](app/quickstart.md).
+
+## What you can do with the app
+
+By using the Microsoft Discovery app, you can:
+
+- Create projects and start sessions to explore scientific research questions.
+- Create knowledge graphs using your documents in Bookshelf and use them to ground responses.
+- Create agents and connect tools for research scenarios.
+- Visualize data and work with files in a session.
+
+Use the following guides for your next task:
+
+| Goal | Guide |
+|---|---|
+| Ground answers in a collection of documents | [Create a bookshelf and index documents](app/how-to-index-documents.md). |
+| Package reusable instructions and tools | [Create an agent](app/how-to-create-agent.md). |
+| Extend available capabilities | [Create and connect tools](app/how-to-create-tools.md). |
+| Work on a research question | [Start and manage sessions](app/how-to-manage-sessions.md). |
+| Visualize data in a session | [Visualize data in a session](app/how-to-visualize-data.md). |
+| Attach a source or inspect an output | [Work with files in a session](app/how-to-work-with-files.md). |
+
+## How the app is organized
+
+The app organizes your research into local **projects**. Each project provides access to **sessions**, **data**, and **AI capabilities**. AI capabilities include **Agents**, **Bookshelves**, and **Tools**.
+
+Use a session to ask a question, attach files, choose an agent, and inspect results. Use Bookshelf when you want to index a collection of documents as your knowledge base for retrieval rather than attach a file or folder as context to a single question.
+
+For details, see [Projects, sessions, and files](app/concept-projects-sessions-files.md), [Bookshelf](app/concept-bookshelf.md), and [Agents and tools](app/concept-agents-tools.md).
+
+## Data and network considerations
+
+The app uses GitHub sign-in for the documented workflows. Bookshelf sends document chunks and query text to GitHub through your Copilot account to generate embeddings. The selected answer-generation model generates Bookshelf answers. External tools can also connect to their own services.
+
+Review the [Bookshelf limitations](app/concept-bookshelf.md#important-notes-and-known-limitations) and [Agents and tools considerations](app/concept-agents-tools.md#considerations) before indexing a collection or adding a tool.
 
 ## Single platform strategy
 Microsoft Discovery and the Discovery app share core concepts and features such as an agentic framework, the ability to invoke models and tools, a Bookshelf for indexing and reasoning over knowledge, and a Discovery Engine for orchestration. As a lightweight on-ramp to agentic R&D, the Discovery app enables rapid, bottom-up experimentation and exploration, while the Discovery platform enables enterprise-grade scale.
@@ -69,7 +107,7 @@ The following table provides a side-by-side comparison of the two experiences:
 
 | Category | Feature | Discovery | Discovery app |
 |---|---|---|---|
-| **Differences** | Availability | Generally available | In preview |
+| **Differences** | Availability | Generally available | See the [app quickstart](app/quickstart.md) for installation guidance. |
 | | Support & SLA | Fully supported for production use under Microsoft's enterprise support agreements | Community-based support via GitHub |
 | | Deployment & setup | Requires an Azure subscription and enterprise cloud resources for setup | Downloadable app for Windows, macOS, and Red Hat Enterprise Linux (RHEL) x64; only requires a GitHub Copilot account for setup (any tier) |
 | | IT/Admin experience | Manage cloud resources in Azure portal. Manage project resources in [Discovery Studio](/azure/microsoft-discovery/concept-studio) | N/A |
@@ -123,10 +161,17 @@ In many cases, an individual or team will start with the Discovery app and then 
 
 * **This dual-model strategy aligns speed of innovation with enterprise trust.** The local app and cloud service work in tandem: one maximizes agility and speed, the other ensures trust, scale, and governance. Together, they meet users where they are and guide them from idea to impact.
 
-## Next steps
+You can begin your journey with whichever experience fits your current needs, knowing that both are part of the same Microsoft Discovery family. As your projects advance, you can seamlessly move from local exploration to enterprise-grade deployments, applying the strengths of each to accelerate your R&D.
+
+## Next step
+
+> [!div class="nextstepaction"]
+> [Install the app and start your first session](app/quickstart.md)
+
+## Related content
 
 * **Get started with the Microsoft Discovery platform:** Contact your Microsoft account representative. 
 
-* **Get started with the Microsoft Discovery app:** Follow the [Microsoft Discovery app installation guide](https://github.com/microsoft/discovery/blob/main/docs/discovery-app/install.md). Ensure you have a GitHub Copilot account (or a compatible license) before launching the app.
+* **Get started with the Microsoft Discovery app:** Follow the [app quickstart](app/quickstart.md) to download the app, sign in, and start your first session. Ensure you have a GitHub Copilot account (or a compatible license) before launching the app.
 
-You can begin your journey with whichever experience fits your current needs, knowing that both are part of the same Microsoft Discovery family. As your projects advance, you can seamlessly move from local exploration to enterprise-grade deployments, applying the strengths of each to accelerate your R&D.
+* **Community resources:** The [Microsoft Discovery community repository](https://github.com/microsoft/discovery) hosts community resources, agents, tools, and support guidance. Explore examples and their documented requirements. Don't include credentials, private research data, or other sensitive information in public issues or screenshots.

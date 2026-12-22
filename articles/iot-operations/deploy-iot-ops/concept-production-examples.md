@@ -1,8 +1,8 @@
 ---
 title: Production deployment examples
 description: Describes some example deployments to help you understand how to scale your solution.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: concept-article
 ms.date: 11/24/2026
 ms.service: azure-iot-operations

@@ -3,12 +3,12 @@ metadata:
   title: Azure Firewall FAQ
   description: FAQ for Azure Firewall. A managed, cloud-based network security service that protects your Azure Virtual Network resources.
   services: firewall
-  author: duongau
+  author: diberry
   ms.service: azure-firewall
   ms.custom: devx-track-azurepowershell
   ms.topic: faq
   ms.date: 10/14/2026
-  ms.author: duau
+  ms.author: diberry
 title: Azure Firewall FAQ
 summary: |
 

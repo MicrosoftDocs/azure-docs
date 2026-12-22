@@ -5,7 +5,7 @@ author: diberry
 ms.author: diberry
 ms.service: azure
 ms.topic: concept-article
-ms.date: 11/10/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a researcher or deployer, I want to understand Microsoft Discovery and its intended purpose, capabilities, and limitations so that I can make informed decisions about adoption and use.
 ---
@@ -178,7 +178,7 @@ Refer to the Discovery Code of Conduct, the Microsoft Enterprise AI Services Cod
 - **Temporal relevance of data:** Scientific knowledge evolves rapidly. If Discovery relies on static or outdated datasets, it might surface obsolete findings or miss recent developments. (This risk is especially significant in fast-moving fields such as synthetic biology or AI-driven drug discovery.) Regularly assess the currency of your data sources and treat outputs accordingly, especially for time-sensitive research.
 - **Performance variability and inaccurate output risk:** When users query customer‑provided knowledge bases, response quality and groundedness depend heavily on the structure, completeness, and relevance of the underlying data, and how agents are configured to retrieve and reason over that data. In scenarios where the knowledge base is sparse, poorly structured, or weakly scoped, the system might produce responses that are incomplete or insufficiently grounded.
 
-    To help reduce this risk, Microsoft provides a reference sample agent in a GitHub repository that demonstrates recommended patterns for querying knowledge bases and enforcing grounding constraints. Use this sample as a starting point when you build custom agents and workflows, and to apply extra validation and human review for high‑impact use cases. For more information, see Section 10.
+    To help reduce this risk, Microsoft provides a reference sample agent in a GitHub repository that demonstrates recommended patterns for querying knowledge bases and enforcing grounding constraints. Use this sample as a starting point when you build custom agents and workflows, and to apply extra validation and human review for high‑impact use cases. For more information, see [Best practices for integrating and deploying Discovery](#best-practices-for-integrating-and-deploying-discovery).
 
 - **Toolchain compatibility:** Discovery integrates with various computational tools and models. Mismatches in tool assumptions (for example, input formats, parameter ranges, or versioning) can lead to execution failures or misleading results. Test and validate tool orchestration workflows carefully, especially when you integrate custom or non-Microsoft components.
 - **Customer data:** You're responsible for managing data sensitivity and access controls when you use the service. Don't input regulated, classified, or highly sensitive data unless appropriate controls and agreements are in place.

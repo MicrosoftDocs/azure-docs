@@ -2,11 +2,11 @@
 title: 'Enable MFA for VPN users: Microsoft Entra ID authentication'
 description: Learn how to enable Microsoft Entra multifactor authentication (MFA) for VPN users by using Microsoft Entra authentication.
 services: virtual-wan
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 01/17/2025
-ms.author: duau
+ms.author: diberry
 
 ---
 # Enable multifactor authentication (MFA) for P2S VPN - Microsoft Entra ID authentication

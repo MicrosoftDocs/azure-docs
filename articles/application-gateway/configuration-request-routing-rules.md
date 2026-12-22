@@ -2,11 +2,11 @@
 title: Azure Application Gateway request routing rules configuration
 description: This article describes how to configure the Azure Application Gateway request routing rules.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 08/20/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to configure request routing rules for an application gateway, so that I can effectively manage and direct client traffic to appropriate backend pools based on URL patterns and optimize application performance.
 ---
 

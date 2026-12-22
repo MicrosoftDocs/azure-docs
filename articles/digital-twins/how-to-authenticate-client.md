@@ -2,8 +2,8 @@
 title: Write app authentication code
 titleSuffix: Azure Digital Twins
 description: Learn how to write authentication code in a client application
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 02/24/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

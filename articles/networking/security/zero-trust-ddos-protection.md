@@ -1,8 +1,8 @@
 ---
 title: Zero Trust recommendations for Azure DDoS Protection
 description: Review Zero Trust security recommendations for Azure DDoS Protection to help secure your public-facing resources.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 ms.topic: best-practice
 ms.date: 03/17/2026

@@ -2,11 +2,11 @@
 title: Use with Internal Load Balancer - Azure Application Gateway
 description: This article provides instructions to create, configure, start, and delete an Azure application gateway with internal load balancer (ILB)
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 09/13/2022
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 # Customer intent: As a cloud engineer, I want to create and configure an application gateway with an internal load balancer, so that I can efficiently manage traffic for internal applications without exposing them to the Internet.
 ---

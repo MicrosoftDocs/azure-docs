@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: Configure MACsec'
 description: This article helps you configure MACsec to secure the connections between your edge routers and Microsoft's edge routers.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 01/31/2025
-ms.author: duau 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 ---
 

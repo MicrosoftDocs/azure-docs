@@ -1,8 +1,8 @@
 ---
 title: Secure your VPN Gateway deployment
 description: Learn how to secure VPN Gateway, with best practices for network security, identity management, data protection, and threat detection.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: best-practice
 ms.custom: horz-security

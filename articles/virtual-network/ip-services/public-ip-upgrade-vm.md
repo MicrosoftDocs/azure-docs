@@ -2,8 +2,8 @@
 title: 'Upgrade public IP addresses attached to a VM from Basic to Standard'
 titleSuffix: Azure Virtual Network
 description: This article shows you how to upgrade a public IP address attached to a VM to a standard public IP address
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 11/20/2025
 ms.service: azure-virtual-network
 ms.subservice: ip-services

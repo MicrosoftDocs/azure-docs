@@ -9,8 +9,8 @@ metadata:
   description: Azure network security services provide security for your resources in Azure. 
   ms.service: azure-firewall
   ms.topic: hub-page
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   manager: kumudD
   ms.date: 03/04/2025
   ms.custom: portfolio-consolidation-2025

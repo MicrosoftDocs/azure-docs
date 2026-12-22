@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: iot-central
- author: dominicbetts
+ author: diberry
  ms.service: azure-iot-central
  ms.topic: include
  ms.date: 10/16/2022
- ms.author: dobett
+ ms.author: diberry
  ms.custom:
    - include file
    - sfi-image-nochange

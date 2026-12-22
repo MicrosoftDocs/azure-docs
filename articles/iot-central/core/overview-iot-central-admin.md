@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Central application administration guide
 description: How to administer your IoT Central application. Application administration includes users, organization, security, and automated deployments.
-author: dominicbetts 
-ms.author: dobett 
+author: diberry 
+ms.author: diberry 
 ms.date: 08/13/2025
 ms.topic: concept-article
 ms.service: azure-iot-central

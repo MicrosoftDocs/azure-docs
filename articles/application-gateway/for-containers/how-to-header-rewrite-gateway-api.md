@@ -2,11 +2,11 @@
 title: Header rewrite for Azure Application Gateway for Containers - Gateway API
 description: Learn how to rewrite headers in Gateway API for Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/25/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to implement HTTP header rewrites in Application Gateway for Containers, so that I can modify request and response headers for backend services to better handle client requests.
 ---
 

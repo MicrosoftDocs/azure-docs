@@ -1,11 +1,11 @@
 ---
 title: 'Connect a virtual network to an ExpressRoute circuit - Azure PowerShell'
 description: This article provides an overview of how to link virtual networks (VNets) to ExpressRoute circuits by using the Resource Manager deployment model and Azure PowerShell.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 04/20/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: devx-track-azurepowershell
 ---
 # Connect a virtual network to an ExpressRoute circuit using Azure PowerShell

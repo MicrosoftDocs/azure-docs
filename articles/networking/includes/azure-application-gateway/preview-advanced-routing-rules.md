@@ -2,11 +2,11 @@
 title: include file
 description: include file
 services: application-gateway
-ms.author: mbender
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.topic: include
 ms.date: 09/23/2026
-author: mbender-ms
+author: diberry
 ms.custom: include file
 ---
 

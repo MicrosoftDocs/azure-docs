@@ -2,8 +2,8 @@
 title: Use the REST API to query devices in Azure IoT Central
 description: How to use the IoT Central REST API to query devices in an application, including filters, aggregation, and sorting.
 titleSuffix: Azure IoT Central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: how-to
 ms.service: azure-iot-central

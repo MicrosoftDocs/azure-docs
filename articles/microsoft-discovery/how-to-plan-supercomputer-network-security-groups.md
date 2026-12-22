@@ -5,7 +5,7 @@ author: leijgao
 ms.author: leijiagao
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 ms.custom: networking
 
 #CustomerIntent: As a Discovery administrator, I want to plan network security group rules for a hardened supercomputer so that I control egress without breaking cluster connectivity.
@@ -59,7 +59,7 @@ The following examples use this addressing. Substitute your own ranges, and use 
 |---|---|---|
 | `aksSubnet` | `10.0.2.0/24` | Supercomputer AKS system node pool. Matches the `aksSubnet` you select for the supercomputer in the [infrastructure quickstart](quickstart-infrastructure.md) |
 | `supercomputerNodepoolSubnet` | `10.0.1.0/24` | Supercomputer workload node pools. Matches the `supercomputerNodepoolSubnet` you select for the node pools in the quickstart |
-| `managementSubnet` | `10.0.7.0/24` | API server internal load balancer. A new subnet delegated to `Microsoft.ContainerService/managedClusters`, required for `UserDefinedRouting`. It isn't part of the quickstart |
+| `managementSubnet` | `10.0.7.0/24` | API server internal load balancer. A new subnet delegated to `Microsoft.ContainerService/managedClusters`, required for `UserDefinedRouting`. The Bicep quickstart supplies `sc-mgmt`; prepare a management subnet separately for the portal path |
 | Pod CIDR | `10.244.0.0/16` | Azure CNI Overlay default. Not a subnet |
 
 In the following tables, *node subnets* means both `aksSubnet` and `supercomputerNodepoolSubnet`.

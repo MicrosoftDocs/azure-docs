@@ -8,8 +8,8 @@ metadata:
   description: Learn how to deploy Azure Firewall, a cloud-based network security service.
   ms.service: azure-firewall
   ms.topic: landing-page
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   ms.date: 05/30/2025
   ms.custom: e2e-hybrid
 
@@ -29,8 +29,6 @@ landingContent:
         links:
           - text: Azure Firewall rule processing logic
             url: rule-processing.md
-          - text: Geolocation filtering
-            url: geo-ip-filtering.md
       - linkListType: concept
         links:
           - text: Azure Firewall NAT behaviors

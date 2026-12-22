@@ -3,8 +3,8 @@ title: Manage a custom IP address prefix
 titleSuffix: Azure Virtual Network
 description: Learn about custom IP address prefixes and how to manage and delete them.
 services: azure-virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 01/08/2025
 ms.service: azure-virtual-network
 ms.subservice: ip-services

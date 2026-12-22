@@ -2,11 +2,11 @@
 title: What is Application Gateway Ingress Controller?
 description: Learn about Application Gateway Ingress Controller (AGIC), a Kubernetes application that enables AKS clusters to use Azure Application Gateway as a Layer 7 load balancer.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 03/04/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As an AKS administrator, I want to deploy the Application Gateway Ingress Controller, so that I can efficiently manage ingress traffic and leverage Azure's L7 load-balancer capabilities for improved performance and security."
 ---
 

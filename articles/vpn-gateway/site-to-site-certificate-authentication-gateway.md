@@ -2,11 +2,11 @@
 title: Configure a certificate-authenticated site-to-site VPN connection
 titleSuffix: Azure VPN Gateway
 description: Learn how to start configuring a certificate-authenticated site-to-site VPN connection by using the Azure portal, Azure PowerShell, or Azure CLI.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 08/16/2026
-ms.author: duau
+ms.author: diberry
 zone_pivot_groups: azure-portal-powershell-cli
 ---
 

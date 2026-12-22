@@ -37,9 +37,10 @@ Migrate your applications to Azure App Service for a fully managed platform that
 
 ## Migrate to Azure Container Apps
 
-Migrate Java web applications to Azure Container Apps for a serverless container platform with managed ingress, revisions, and scaling.
+Azure Container Apps provides a serverless container platform with managed ingress, revisions, and scaling. Choose the migration approach that fits your application.
 
-- **Containerize Java web apps and migrate to Azure Container Apps**: Prepare and containerize an existing Java web app, build the image in Azure Container Registry, and deploy it to Azure Container Apps. [Learn more](tutorial-app-containerization-java-container-apps.md).
+- **Migrate manually**: [Containerize a Java web app and deploy it to Azure Container Apps](tutorial-app-containerization-java-container-apps.md). Create a Dockerfile and build the image in Azure Container Registry before deploying.
+- **Migrate with GitHub Copilot**: [Use GitHub Copilot modernization with Azure Container Apps](../container-apps/modernize-ai.md) to assess, containerize, and deploy Java or .NET applications.
 
 ## Migrate web apps using GitHub Copilot
 

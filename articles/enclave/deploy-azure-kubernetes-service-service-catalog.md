@@ -6,13 +6,13 @@ author: aserfass-msft
 ms.author: aserfass
 ms.service: azure-enclave
 ms.topic: how-to
-ms.date: 09/23/2026
+ms.date: 12/16/2026
 ai-usage: ai-assisted
 ---
 
 # Deploy Azure Kubernetes Service (AKS) from the service catalog into a workload
 
-Azure Enclave is a cloud networking service that provides organizations with highly sensitive data the ability to quickly deploy and manage workloads across Commercial and air-gapped Azure clouds at scale. In this quickstart, you:
+Azure Enclave is a cloud networking service that helps organizations with highly sensitive data quickly deploy and manage workloads across Commercial and air-gapped Azure clouds at scale. In this article, you:
 
 - Deploy a service catalog template for Azure Kubernetes Service (AKS) into an existing workload from the Portal.
 
@@ -21,53 +21,27 @@ Azure Enclave is a cloud networking service that provides organizations with hig
 > This sample deployment is just for demo purposes and doesn't represent all the best practices for network, systems, or applications administration.
 
 ## Before you begin
-- This quickstart assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Best practices of Azure Enclave](./best-practices.md).
+- This article assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Best practices of Azure Enclave](./best-practices.md).
 
 - You need an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/free/).
+- You need a service catalog that includes the Azure Kubernetes Service (AKS) template. For steps, see [Create a service catalog resource from the Azure portal](./create-service-catalog-portal.md).
 
 - You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group) and permissions to create resources inside the workload resource group.
 
-- Enable `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave so you can add the Private Link resources to your enclave managed resource group.
+- Enable `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave.
 
 ## Prerequisites
-There are guardrail policies on the enclaves to ensure enclave resources are using Customer-Managed Keys (CMK) encryption. This policy requires a key and identity to access the key to be accessible in the enclave. Create the CMK (optional Key Vault) and Managed Identity in the [Common Dependencies service catalog template](./deploy-common-dependencies-service-catalog.md)
+- If you don't already have one, create a service catalog resource before deploying service templates. You only need to create the catalog resource once, and then you can reuse it for subsequent service deployments. For setup steps, see [Create a service catalog resource](./create-service-catalog-portal.md).
 
-1. Subnet for Private Endpoints: You can create subnets during enclave creation or you can [create new subnets](./create-new-enclave-subnet.md) after enclave creation. The private endpoint subnet should have no [subnet delegation](/azure/virtual-network/subnet-delegation-overview) for the private endpoints to work properly.
-  - Create new subnet `AzureVirtualEnclaveSubnet /26 [example: 10.0.2.0 - 10.0.2.63]`
-    - Add Network Security Group (NSG) rule set
-    - Don't delegate this subnet
-    - Use this subnet for private endpoint resources
-  - Create new subnet `aksSubnet /26 [example: 10.0.2.64 - 10.0.2.127]`
-    - Use this subnet for Azure Kubernetes Service agent pools
-  - Create new subnet `agentSubnet /26 [example: 10.0.2.128 - 10.0.2.191]`
-    - Use this subnet for Azure Kubernetes Service managed cluster API server
-  - For a 30 pod cluster with a max node count of 3, a /26 subnet is required. Use the following equation to calculate the minimum subnet size including an extra node for upgrade operations: `(node count + 1) + ((node count + 1) * maximum pods per node that you configure)`.
+- Use the enclave virtual network. An existing node subnet must have no [subnet delegation](/azure/virtual-network/subnet-delegation-overview), have an associated route table, and have enough available IP addresses. When offered, the form can instead create a node subnet and prepare its connections. Plan subnet capacity for the node pools and expected scale; you can't resize a subnet after resources are deployed in it.
+- Plan a `Service CIDR` that doesn't overlap your network address plan and a `DNS Service IP` within that CIDR.
+- Decide how to handle AKS API server private DNS. The form can register with a zone linked to the virtual network, use a manually selected zone, or leave DNS registration disabled. An `Existing linked AKS DNS zone` must already be linked to the virtual network; manual selection uses an existing regional AKS zone. This setting is separate from PLx DNS forwarding; configure forwarding separately when your clients need it.
+- The form can create a Key Vault, encryption key, and disk encryption set, or use an existing disk encryption set. It can also create or use an existing AKS managed identity, so you don't need to pre-create these dependencies when you choose the create options.
+- Ensure the deployment identity can create role assignments on the node subnet and disk encryption set, for example through the Owner or User Access Administrator role at the appropriate scope.
+- If you enable private DNS registration, make sure the deployment identity can update the enclave's maintenance-mode principals, unless the selected AKS identity is already listed. An enclave supports up to five principals.
 
-  > [!NOTE]
-  > 
-  > You can't resize a subnet once resources are deployed inside the subnet.
-
-1. Quickly create these [Private DNS Zones](./deploy-private-dns-zones-service-catalog.md) based on what you create next:
-    - `Key Vault` required when creating a Key Vault from this template or the more customizable [Key Vault template](./deploy-key-vault-service-catalog.md).
-    - `Storage File`, `Storage Queue`, `Storage Blob`, and `Storage Table` are required when making a Storage Account from this template or the more customizable [Storage Account template](./deploy-storage-account-service-catalog.md).
-    - `privatelink.{regionName}.azmk8s.io` under `Additional Private DNS Zone names`, which is required to access AKS privately.
-1. Create an RSA key for SSH named **aks-ssh-public-key** and store it as a secret in your key vault. Create the public key type use ssh-keygen from PowerShell: `ssh-keygen -t RSA -f test`
-    - Two files are created and you use the public key. (located in test.pub)
-    - Save the key as a secret named 'aks-ssh-public-key' in your keyvault
-
-    > [!NOTE]
-    >
-    > You must create or use a Key Vault for your AKS cluster. If using Key Vault for secret management, it needs to be configured for Role Base Access Control (RBAC) by enabling the `RBAC Access Policy`. The RBAC roles for the AKS identity need to be set to `Key Vault Admin` and the disk encryption set you created needs the `Key Vault Crypto Service Encryption User` role.
-
-1. A Key Vault, Customer Managed Key (CMK), Managed Identity, and Disk Encryption Set are required for this template. Create a Key Vault, CMK, Managed Identity, and Disk Encryption Set in the [Common Dependencies service catalog quickstart](./deploy-common-dependencies-service-catalog.md) or create your own.
-    - These resources should be created inside a [workload resource group](./create-workload-portal.md#add-workload-resource-groups).
-    - After creating the User Managed Identity, ensure it has access to the CMK key
-        - Assign the `Key Vault Crypto Service Encryption User` RBAC role to the managed identity scoped to the key vault with [these instructions](./create-user-managed-identity.md#assign-a-role-to-the-managed-identity). This assignment allows you to then assign the managed identity to another resource, like a Virtual Machine. That Virtual Machine can encrypt the operating system disk with the CMK in the key vault without having permissions to do other operations on the key vault (a least privilege best practice).
-        - Assign `Virtual Machine Contributor` access on the enclave managed resource group containing the Virtual Network 
-        - Assign `Key Vault Contributor` access to the resource group containing the ssh-key.
-        - (Optional) Azure Container Registry: Typical configuration requires granting the `Acr Pull` role to the AKS managed identity for the container registry resource. In addition if the container registry is configured to use a public storage account, that URL must be added as a community endpoint to create the firewall policy.
-    - External services using the enclave Virtual Network: If using the enclave Virtual Network as the dedicated subnet for the cluster service, you also need to grant the managed identity `Contributor` on the Virtual Network resource group.
-1. In order to deploy AKS, you must deploy to a subscription that allows `EncryptionAtHost`. To do this setting, first set your azContext to ensure you're using the correct subscription, and then execute:
+The template's network preparation options and selected resources determine which additional fields are displayed.
+- To deploy AKS, you must deploy to a subscription that allows `EncryptionAtHost`. To set this setting, first set your azContext to ensure you're using the correct subscription, and then execute:
 `Register-AzProviderFeature -FeatureName "EncryptionAtHost" -ProviderNamespace "Microsoft.Compute"`.
 
 > [!NOTE]
@@ -75,18 +49,17 @@ There are guardrail policies on the enclaves to ensure enclave resources are usi
 > This command might take several minutes, to check on the status of this registration run:
 `Get-AzProviderFeature -FeatureName "EncryptionAtHost" -ProviderNamespace "Microsoft.Compute"`
 
-1. In order to deploy AKS within an Azure Enclave, you must deploy to a subscription that allows `EnableAPIServerVnetIntegrationPreview`. First set your azContext to ensure you're using the correct subscription, and then execute: `Register-AzProviderFeature -FeatureName EnableAPIServerVnetIntegrationPreview -ProviderNamespace Microsoft.ContainerService`.
+- To deploy AKS within an Azure Enclave, you must deploy to a subscription that allows `EnableAPIServerVnetIntegrationPreview`. First set your azContext to ensure you're using the correct subscription, and then execute: `Register-AzProviderFeature -FeatureName EnableAPIServerVnetIntegrationPreview -ProviderNamespace Microsoft.ContainerService`.
 
 > [!NOTE]
 > 
 > This command might take several minutes, to check on the status of this registration run: `Get-AzProviderFeature -FeatureName EnableAPIServerVnetIntegrationPreview -ProviderNamespace Microsoft.ContainerService`
 
-1. Add the following Firewall rule to your community firewall policy as an Application rule:
-    - Source: 10.0.2.0/23
-    - Protocol: Https:443
-    - Destination type: FQDN
-    - Target FQDNs: `mcr.microsoft.com,*.hcp.useast2.azmk8s.io,*.data.mcr.microsoft.com,management.azure.com,login.microsoftonline.com,packages.microsoft.com,acs-mirror.azureedge.net`
-1. Add the following outbound rule to your enclave NSG:
+- Ensure your egress configuration allows the AKS endpoints required for your Azure cloud and region. When configuring rules manually, use the actual node subnet address range as the source. See [Control egress traffic for cluster nodes in Azure Kubernetes Service](/azure/aks/outbound-rules-control-egress) for endpoint requirements.
+
+  When available, `Enclave network preparation` can prepare enclave connections and, if you choose to create missing community endpoints, create baseline endpoint rules. Existing endpoint definitions aren't replaced; review their rules and add any required connectivity separately. Network preparation isn't offered for PLx or MSISR deployments.
+
+- Add the following outbound rule to your enclave NSG:
     - source: any
     - sourcePortRanges: *
     - Destination: Service Tag
@@ -106,21 +79,28 @@ More information about these rules can be found in this [documentation](/azure/a
 > Make sure the AKS cluster version is supported in the location where the AKS resource is being deployed. Run `az aks get-versions --location <location-name>` to get a list of supported versions for a given location.
 
 1. Navigate to the workload for the intended deployment.
-1. Select `+Add an Azure Service` button.
-1. Select the `Private AKS Cluster` service template from the [service catalog list](./list-service-catalog-templates.md) dropdown. Confirm the version you need (default: `latest`) and select `Next`.
+1. Select **+Add an Azure service**. In **Service catalog**, select your service catalog from the [service catalog list](./list-service-catalog-templates.md); in **Template spec**, select **Mission Platform V2 - Common - Azure Kubernetes Service**. The **Version** defaults to the most recently published version, displayed as its version number rather than `latest`.
+1. After the policy check finishes, select **Next** if it's available.
 
-![Screenshot showing the Azure Kubernetes Service template selected from the service catalog list.](./media/service-catalog-list-azure-kubernetes-service.png)
 
-1. Go through each tab and enter all the required parameters.
-1. Use `172.16.0.0/16` for the serviceCidr and `172.16.0.10` for the dnsServiceIP
-1. Adjust any of the prepopulated parameters as needed.
-1. Select `Review + Create` then `Create`.
+1. If prompted, select `Yes, I trust the authors`.
+1. Select the subscription, enclave, workload, and workload resource group. The enclave selection populates the workload and workload resource groups. Confirm that the displayed maintenance mode is `Advanced`.
+1. If you choose **Entra ID authentication with Kubernetes RBAC**, select one to ten **Entra ID admin security groups** or enter their object IDs.
+1. Enter **AKS Cluster Name**.
+1. For **Disk Encryption Set**, choose **Use Existing** or **Create New**. The create option asks for **New Disk Encryption Set Name**, **New Key Vault Name**, and **New Encryption Key Name**.
+1. Select **Node VM Size**.
+1. For **AKS Managed Identity**, choose **Use Existing** or **Create New**.
+1. If **Enclave network preparation** is displayed, choose whether to use existing networking, prepare connections for an existing subnet, or create a node subnet and prepare its connections. Select the **Node Subnet** when using an existing subnet.
+1. If you customize the network settings, choose a **Service CIDR** that doesn't overlap your network address plan and a **DNS Service IP** within that CIDR.
+1. For **Private DNS registration**, select **Register with DNS zone linked to Virtual Network**, **Register with manually selected DNS zone**, or **Do not register (current behavior)**. For linked-zone registration, choose **Use existing linked zone** or **Create new in workload resource group**. For manual registration, select **Select an existing AKS private DNS zone**.
+1. Review the remaining parameters and customize them as needed. Keep the default values for a first deployment if no customization is required.
+1. Select `Review + Create`. If validation passes, select `Create`.
 
 It can take up to 30 minutes to finish all resource creation. Wait for the deployment to be successfully completed before you take any actions within your deployed resources.
 
 > [!IMPORTANT]
 >
-> If you're deploying an AKS cluster within an Azure Enclave, you need to make sure that the user assigned managed identity has sufficient permissions to perform operations within an enclave. Add the managed identity to the enclave's [Maintenance Mode](./maintenance-mode.md) principals configuration. This permission ensures that the user assigned managed identity doesn't get blocked by any enclave deny assignments.
+> When **Private DNS registration** is enabled, the template adds the selected AKS identity to the enclave's [maintenance-mode](./maintenance-mode.md) principals if it isn't already listed. The deployment identity needs write access to the enclave for this update. The enclave must also have an available principal slot.
 
 ### (Optional) Associating AKS resource groups to workload
 
@@ -160,13 +140,17 @@ Use a currently supported `Microsoft.Mission` API version for the workload resou
 Go to the specified resource group to confirm the intended resources were created.
 
 ### Connect
-Via the Admin VM:
-The Admin VM is used for administrator access the resources within the enclave boundary from outside the boundary. The Admin VM is also called a "jumpbox."
-1. Sign-in to the Admin VM you deployed for your enclave or [create a new Admin VM](./deploy-admin-vm-service-catalog.md)
-1. From the start menu, type `RDP`, and open the RDP window
-1. Enter the Virtual Machine IP address as the destination IP address for the RDP connection.
-1. Enter Virtual Machine credentials and select `Accept/Yes` to warnings about a new connection.
-1. From the Virtual Machine desktop, validate any VM settings set during the deployment. Otherwise, start using your new resources.
+
+Connect to an [administrative VM](./deploy-virtual-machine-service-catalog.md) with network and DNS access to the private AKS API server. Install Azure CLI, `kubectl`, and `kubelogin` on the VM. Sign in to Azure CLI with an identity authorized to retrieve cluster credentials and list nodes.
+
+1. Get the cluster credentials and configure authentication:
+
+   ```azurecli
+   az aks get-credentials --subscription <subscription-id> --resource-group <workload-resource-group> --name <aks-cluster-name>
+   kubelogin convert-kubeconfig -l azurecli
+   ```
+
+1. Run `kubectl get nodes` and confirm that the nodes report `Ready`.
 
 ## Delete the deployment
 If you don't plan on keeping these resources, clean up unnecessary resources to avoid Azure charges. If no other deployments exist in the resource group, the whole resource group can be deleted.

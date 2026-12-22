@@ -2,8 +2,8 @@
 title: DTDL models
 titleSuffix: Azure Digital Twins
 description: Learn how Azure Digital Twins uses custom models to describe entities in your environment and how to define these models using the Digital Twin Definition Language (DTDL).
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 08/10/2026
 ms.topic: concept-article
 ms.service: azure-digital-twins

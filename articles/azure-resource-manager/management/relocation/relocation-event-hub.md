@@ -8,7 +8,7 @@ ms.custom: subject-relocation
 
 # Relocate Azure Event Hubs to another region
 
-This article shows you how to to copy an Event Hubs namespace and configuration settings to another region.
+This article shows you how to copy an Event Hubs namespace and configuration settings to another region.
 
 If you have other resources in the Azure resource group that contains the Event Hubs namespace, you can export the template at the resource group level so that all related resources can be moved to the new region in one step.  To learn how to export a **resource group** to the template, see [Move resources across regions(from resource group)](/azure/resource-mover/move-region-within-resource-group).
 

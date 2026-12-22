@@ -2,11 +2,11 @@
 title: 'About Azure ExpressRoute Global Reach'
 description: Learn how Azure ExpressRoute Global Reach can link ExpressRoute circuits together to make a private network between your on-premises networks.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 06/23/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - references_regions
   - sfi-image-nochange

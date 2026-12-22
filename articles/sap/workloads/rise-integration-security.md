@@ -7,7 +7,6 @@ ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-linux
 author: msftrobiro
-manager: juergent
 ms.author: robiro
 ms.date: 03/09/2026
 ms.custom: sfi-image-nochange

@@ -14,11 +14,16 @@ along with recommended workarounds when available.
 ## Known limitations
 
 - You can create up to **800 deployment stacks** within a single scope.
+- A deployment stack name can have up to **90 characters**. For the other naming rules, see
+  [Name deployment stacks](./deployment-stacks-best-practices.md#name-deployment-stacks).
 - You can have up to **2,000 deny-assignments** at any given scope.
 - The deployment stack doesn't manage implicitly created resources. As a result, you can't use
   [deny-assignments](/azure/role-based-access-control/deny-assignments) or cleanup for these
   resources.
 - Deny-assignments don't support tags.
+- Deployment stacks don't support the Tags API, so `az tag update` and `Update-AzTag` return
+  `HttpMethodIsNotSupported` for a stack. To change a stack's tags, update the stack. For more
+  information, see [Tag deployment stacks](./deployment-stacks-best-practices.md#tag-deployment-stacks).
 - Deny-assignments aren't supported at the management group scope. However, they're supported in a
   management group stack when the deployment is pointed at the subscription scope.
 - When a deployment stack manages a resource group, the deny settings on the resource group don't

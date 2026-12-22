@@ -62,15 +62,17 @@ resource <symbolic-name> '<full-type-name>@<api-version>' = {
 
 ## Use decorators
 
-Write decorators in the format `@expression` and place them above resource declarations. The following table shows the available decorators for resources.
+Write decorators in the format `@expression` and place them above resource declarations. The following table shows the generally available decorators for resources. The **Without the decorator** column describes the default behavior, so you can tell which behaviors you must opt into.
 
-| Decorator | Argument | Description |
-| --------- | ----------- | ------- |
-| [batchSize](./bicep-import.md#export-variables-types-and-functions) | none | Set up instances to deploy sequentially. |
-| [description](#description) | string | Provide descriptions for the resource. |
-| [nullIfNotFound](#nullifnotfound) | none | If the resource doesn't exist, the resource symbol evaluates to `null` rather than causing the deployment to fail. |
-| [onlyIfNotExists](#onlyifnotexists) | none | Deploy the resource only if it doesn't already exist in the target scope. |
-| [retryOn](#retryon) | array of strings, int (optional) | Retry the resource deployment when one of the listed error codes is returned. |
+| Decorator | Argument | Applies to | Without the decorator | With the decorator |
+| --------- | -------- | ---------- | --------------------- | ------------------ |
+| [batchSize](#batchsize) | int | Resources declared with a `for` expression | All instances deploy in parallel. | Instances deploy in serial batches of the specified size. |
+| [description](#description) | string | Any resource declaration | No description. | Adds a description to the resource. |
+| [nullIfNotFound](#nullifnotfound) | none | `existing` resources only | The deployment fails if the resource doesn't exist when the deployment evaluates a reference to it. | The resource symbol evaluates to `null` if the resource doesn't exist. |
+| [onlyIfNotExists](#onlyifnotexists) | none | Resources that the file deploys | Resource Manager creates the resource or updates the existing resource. | Resource Manager creates the resource only if it doesn't exist and leaves an existing resource unchanged. |
+| [retryOn](#retryon) | array of error-code strings; optional int | Resources that the file deploys | The deployment doesn't add retries for specific error codes. | The deployment retries the resource when it returns a listed error code. |
+
+Module declarations support only `batchSize` and `description`. For the decorators available on other elements, see [Decorators](./file.md#decorators). For the Bicep versions that support each decorator, see [Bicep feature availability and version requirements](./feature-availability.md#feature-matrix).
 
 Decorators are in the [sys namespace](bicep-functions.md#namespaces-for-functions). If you need to differentiate a decorator from another item with the same name, preface the decorator with `sys`. For example, if your Bicep file includes a parameter named `description`, you must add the sys namespace when using the **description** decorator.
 
@@ -104,9 +106,9 @@ You can use Markdown-formatted text for the description text.
 
 ### nullIfNotFound
 
-Starting with Bicep version 0.48.1, apply the `@nullIfNotFound()` decorator to existing resource declarations. When you reference an existing resource in Bicep (by using the [existing](./existing-resource.md) keyword), ARM deployment fails if that resource isn't found at deployment time. By applying `@nullIfNotFound()`, if the resource doesn't exist, the resource symbol evaluates to `null` instead of causing a deployment failure.
+Starting with Bicep version 0.48.1, you can apply the `@nullIfNotFound()` decorator to [existing](./existing-resource.md) resource declarations. By default, a deployment fails if it evaluates a reference to an existing resource that isn't found. If you use `@nullIfNotFound()`, the resource symbol evaluates to `null` instead. Applying the decorator to a resource that the file deploys causes error [BCP445](./bicep-core-diagnostics.md#BCP445).
 
-Bicep calculates the `id`, `name`, `type`, and `apiVersion` properties from the declaration, so they aren't `null` even when the resource doesn't exist. Compare the resource itself to `null` before you use those properties, and use [safe dereference](./operator-safe-dereference.md) to read runtime properties.
+Bicep calculates the `id`, `name`, `type`, and `apiVersion` properties from the declaration without checking whether the resource exists. Safe dereference doesn't help for these properties: `centralWorkspace.?id ?? ''` compiles to the static resource ID, so it returns the ID even when the workspace doesn't exist. Use an explicit `null` check, as in the following `workspaceId` output. To read runtime properties, use [safe dereference](./operator-safe-dereference.md) with a fallback value.
 
 ```bicep
 @nullIfNotFound()
@@ -125,7 +127,9 @@ For a worked example and the failures that `@nullIfNotFound()` doesn't handle, s
 
 By default, when a Bicep deployment runs, Azure Resource Manager (ARM) creates the resource if it doesn't exist or updates it if it does. If an existing resource has properties that differ from your template, ARM might attempt to update it - or fail if updates aren't permitted.
 
-Starting with Bicep version v0.38.3, the `@onlyIfNotExists()` decorator instructs ARM to create the resource only if it doesn't already exist. If ARM finds a resource with the resource ID, it skips creation and leaves the existing resource unchanged.
+Starting with Bicep version 0.38.3, the `@onlyIfNotExists()` decorator instructs ARM to create the resource only if it doesn't already exist. If ARM finds a resource with the resource ID, it skips creation and leaves the existing resource unchanged. The deployment doesn't correct differences between the existing resource and your declaration.
+
+Use `@onlyIfNotExists()` on resources that the file deploys. To reference a resource that might not exist without creating it, use an `existing` declaration with [`@nullIfNotFound()`](#nullifnotfound).
 
 ```bicep
 @onlyIfNotExists()

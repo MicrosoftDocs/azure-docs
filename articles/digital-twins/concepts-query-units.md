@@ -2,8 +2,8 @@
 title: Query Units in Azure Digital Twins
 titleSuffix: Azure Digital Twins
 description: Learn about the billing concept of Query Units in Azure Digital Twins
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 04/11/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

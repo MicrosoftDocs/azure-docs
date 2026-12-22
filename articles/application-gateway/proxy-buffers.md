@@ -2,11 +2,11 @@
 title: Configure Request and Response Buffers
 description: Learn how to configure Request and Response buffers for your Azure Application Gateway.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 09/25/2024
-ms.author: mbender
+ms.author: diberry
 #Customer intent: As a user, I want to know how can I disable/enable proxy buffers.
 # Customer intent: As a system administrator, I want to configure request and response buffering settings on my application gateway, so that I can optimize performance based on client interaction and backend processing capabilities.
 ---

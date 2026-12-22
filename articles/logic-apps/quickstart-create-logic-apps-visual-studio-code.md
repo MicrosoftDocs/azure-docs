@@ -20,7 +20,7 @@ ms.custom:
 
 As an integration developer, you often need to automate business processes across SaaS apps, enterprise systems, and data sources without managing infrastructure. You also need a code-first way to build workflows so you can version definitions, make updates, and review changes efficiently.
 
-This quickstart shows how to create and manage Consumption workflows in multitenant Azure Logic Apps by using the local, code-first tools in Visual Studio Code. Consumption workflows provide a serverless integration model for event-driven and scheduled workflows, so you can connect services and automate processes while paying only for the actions that run.
+This quickstart shows how to create and manage Consumption workflows in multitenant Azure Logic Apps by using the local, code-first tools in Visual Studio Code. Consumption workflows provide a serverless integration model for event-driven and scheduled workflows. You pay for trigger and action executions based on the operation type and connector pricing. Polling triggers can incur charges even when they don't start a workflow run. Storage and integration account charges can also apply. For more information, see [Azure Logic Apps pricing and billing models](logic-apps-pricing.md).
 
 In Visual Studio Code, you can edit workflow definitions in JavaScript Object Notation (JSON) by using the code editor, use the visual designer when needed, and manage deployed workflows in Azure. You can also work on workflows and integration accounts from any development platform where Visual Studio Code runs, such as Linux, Windows, and macOS.
 
@@ -37,7 +37,7 @@ For more information, see:
 
 - An Azure account and subscription. [Get a free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 
-- Basic knowledge about [logic app workflow definitions](logic-apps-workflow-definition-language.md) and their structure in JSON format.
+- Basic knowledge about [logic app workflow definitions](workflow-definition-language-schema.md) and their structure in JSON format.
 
   The example in this article creates the same logic app workflow as in this [quickstart](quickstart-create-example-consumption-workflow.md) that focuses more on the basic concepts. You can also [learn to create and manage workflows through the Azure CLI](quickstart-logic-apps-azure-cli.md). 
 
@@ -45,7 +45,7 @@ For more information, see:
 
 - Download and install the following tools, if you don't have them already:
 
-  - [Visual Studio Code version 1.25.1 or later](https://code.visualstudio.com/), which is free.
+  - [Visual Studio Code version 1.74.0 or later](https://code.visualstudio.com/), which is free.
 
   - Visual Studio Code extension for Azure Logic Apps (Consumption).
 
@@ -123,7 +123,7 @@ For more information, see:
    
    :::image type="content" source="media/quickstart-create-logic-apps-visual-studio-code/empty-logic-app-workflow-definition.png" alt-text="Screenshot that shows the framework for an empty logic app workflow definition in a JSON file.":::
 
-   You can now start manually authoring your workflow definition in this JSON file. For a technical reference about the structure and syntax of a workflow definition, see [Workflow Definition Language schema for Azure Logic Apps](../logic-apps/logic-apps-workflow-definition-language.md).
+   You can now start manually authoring your workflow definition in this JSON file. For a technical reference about the structure and syntax of a workflow definition, see [Workflow Definition Language schema for Azure Logic Apps](workflow-definition-language-schema.md).
 
    The following sample logic app workflow definition starts with an RSS trigger and an Office 365 Outlook action. Usually, JSON elements appear alphabetically in each section. However, this sample shows these elements roughly in the order that the workflow operations appear in the designer.
 
@@ -188,15 +188,19 @@ For more information, see:
    >
    > To reuse this sample workflow definition, you need an organizational work or school account, for example, @fabrikam.com. Make sure that you replace the fictitious email address with your own email address.
    >
-   > To use a different email connector, such as Outlook.com or Gmail, replace the `Send_an_email_action` action with a similar action available from an [email connector that Azure Logic Apps supports](/connectors/connector-reference/connector-reference-logicapps-connectors).
+   > To use a different email connector, such as Outlook.com or Gmail, replace the `Send_an_email_(V2)` action with a similar action available from an [email connector that Azure Logic Apps supports](/connectors/connector-reference/connector-reference-logicapps-connectors).
    >
    > If you want to use the Gmail connector, only G-Suite business accounts can use this connector without restriction in logic apps. If you have a Gmail consumer account, you can use this connector with only specific Google-approved services, or [create a Google client app to use for authentication with your Gmail connector](/connectors/gmail/#authentication-and-bring-your-own-application). For more information, see [Data security and privacy policies for Google connectors in Azure Logic Apps](../connectors/connectors-google-data-security-privacy-policy.md).
+
+   > [!IMPORTANT]
+   >
+   > This workflow definition references RSS and Office 365 Outlook API connections by using the `$connections` parameter, but the sample doesn't create or configure those connections. Before the workflow can run successfully, create the API connections, authorize Office 365 Outlook, and configure the workflow's `$connections` parameter with the connection details. For more information, see [Connection resource definitions](logic-apps-azure-resource-manager-templates-overview.md#connection-resource-definitions). You can also follow the [Consumption workflow quickstart in the Azure portal](quickstart-create-example-consumption-workflow.md) to create and authorize the same connector connections.
 
 1. When you finish, save the workflow definition. (**File** > **Save** or press Ctrl+S).
 
 1. When you're prompted to upload your logic app workflow definition to your Azure subscription, select **Upload**.
 
-   This step publishes your logic app workflow definition from Visual Studio Code to the [Azure portal](https://portal.azure.com), which makes the workflow live and running in Azure.
+   This step publishes your logic app workflow definition from Visual Studio Code to the [Azure portal](https://portal.azure.com). The workflow can start running after it is enabled, but successful trigger and action executions require the API connections to be configured and authorized.
 
    :::image type="content" source="media/quickstart-create-logic-apps-visual-studio-code/upload-new-logic-app.png" alt-text="Screenshot that shows a dialog box with the Upload button highlighted for uploading a logic app to the Azure portal.":::
 

@@ -2,11 +2,11 @@
 title: 'About user groups and IP address pools for point-to-site User VPN'
 titleSuffix: Azure Virtual WAN
 description: Learn about using user groups to assign IP addresses from specific address pools based on identity or authentication credentials.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 
 ---
 # About user groups and IP address pools for P2S User VPNs

@@ -4,7 +4,7 @@ description: Learn how to deploy the Azure File Sync storage sync service by usi
 author: normesta
 ms.service: azure-file-storage
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/18/2026
 ms.author: normesta
 ms.devlang: azurecli
 ms.custom:
@@ -848,11 +848,11 @@ If you don't have extra storage for initial onboarding and you want to attach to
 
 1. Ensure that data on any of the servers can't change during the onboarding process.
 
-1. Pre-seed Azure file shares with the server data by using any data transfer tool over SMB, such as Robocopy or AzCopy over REST.
+1. Pre-seed Azure file shares with the server data by using Robocopy over SMB.
 
    If you use Robocopy, be sure to mount the Azure file shares by using the storage account access key. Don't use a domain identity.
 
-   If you use AzCopy, be sure to set the appropriate switches to preserve ACL time stamps and attributes.
+   Use Robocopy. AzCopy uses REST and might not preserve full file fidelity. For a comparison of copy tools, see [File-copy tools](../files/storage-files-migration-overview.md#file-copy-tools).
 
 1. Create an Azure File Sync topology with the desired server endpoints pointing to the existing shares.
 

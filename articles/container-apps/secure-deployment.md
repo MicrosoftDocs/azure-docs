@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Container Apps deployment
 description: Learn how to secure Azure Container Apps, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-container-apps
 ms.topic: best-practice
 ms.custom: horz-security

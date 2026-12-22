@@ -1,8 +1,8 @@
 ---
 title: Manage inbound NAT rules for Azure Load Balancer
 description: In this article, you learn how to add and remove and inbound NAT rule using the Azure portal, PowerShell and CLI.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 12/06/2024

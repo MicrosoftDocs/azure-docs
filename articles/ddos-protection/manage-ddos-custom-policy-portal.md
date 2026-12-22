@@ -1,8 +1,8 @@
 ---
 title: Create a DDoS Protection custom policy in the Azure portal
 description: Create and configure an Azure DDoS Protection custom policy in the Azure portal, then associate supported endpoints with Azure CLI or Azure PowerShell.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 ms.topic: how-to
 ms.date: 10/26/2026

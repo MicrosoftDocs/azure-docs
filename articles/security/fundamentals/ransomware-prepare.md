@@ -1,11 +1,11 @@
 ---
 title: Prepare for a ransomware attack
 description: Learn how to prepare for ransomware attacks with Azure-specific security controls, backup planning, and recovery guidance.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ms.date: 05/05/2026
 ---

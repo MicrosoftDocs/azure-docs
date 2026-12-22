@@ -2,11 +2,11 @@
 title: Multi-site hosting with Application Gateway for Containers - Gateway API
 description: Learn how to host multiple sites with Application Gateway for Containers using the Gateway API.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to configure multi-site hosting using Application Gateway for Containers, so that I can manage traffic routing to multiple backend services based on different hostnames within my cluster.
 ---
 

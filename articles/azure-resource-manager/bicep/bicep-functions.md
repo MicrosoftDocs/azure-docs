@@ -2,7 +2,7 @@
 title: Bicep functions overview
 description: Learn about the functions that can be used in a Bicep file to retrieve values, work with strings and numerics, and retrieve deployment information.
 ms.topic: reference
-ms.date: 12/06/2026
+ms.date: 12/14/2026
 ms.custom:
   - devx-track-bicep
   - build-2025
@@ -141,7 +141,7 @@ The following functions are available for working with objects. All of these fun
 
 ## Parameters file functions
 
-The following functions are available to be used in Bicep parameters files. `getSecret` is in the `az` namespace. The other functions are in the `sys` namespace:
+The following functions are specific to Bicep parameters files (`.bicepparam`). `getSecret` is in the `az` namespace, and the other functions are in the `sys` namespace. You can also use supported general `sys` functions in `.bicepparam` files, subject to compile-time evaluation restrictions:
 
 * [externalInput](./bicep-functions-parameters-file.md#externalinput)
 * [getSecret](./bicep-functions-parameters-file.md#getsecret)
@@ -177,9 +177,9 @@ The following functions are available for getting resource values. Most of these
 
 The following functions are available for getting scope values. All of these functions are in the `az` namespace:
 
-* [managementGroup](./bicep-functions-scope.md#managementgroup)
-* [resourceGroup](./bicep-functions-scope.md#resourcegroup) - This can only be used in deployments to a resource group.
-* [subscription](./bicep-functions-scope.md#subscription) - This can only be used in deployments to a resource group or subscription.
+* [managementGroup](./bicep-functions-scope.md#managementgroup) - `managementGroup()` can only be used in deployments to a management group; `managementGroup(identifier)` can be used at any scope to set a scope object.
+* [resourceGroup](./bicep-functions-scope.md#resourcegroup) - `resourceGroup()` can only be used in deployments to a resource group; `resourceGroup(resourceGroupName)` can be used in resource group or subscription deployments; `resourceGroup(subscriptionId, resourceGroupName)` can be used at any scope to set a scope object.
+* [subscription](./bicep-functions-scope.md#subscription) - `subscription()` can only be used in deployments to a resource group or subscription; `subscription(subscriptionId)` can be used at any scope to set a scope object.
 * [tenant](./bicep-functions-scope.md#tenant)
 
 ## String functions
@@ -205,6 +205,7 @@ Bicep provides the following functions for working with strings. All of these fu
 * [lastIndexOf](./bicep-functions-string.md#lastindexof)
 * [length](./bicep-functions-string.md#length)
 * [like](./bicep-functions-string.md#like)
+* [nameof](./bicep-functions-string.md#nameof)
 * [newGuid](./bicep-functions-string.md#newguid)
 * [padLeft](./bicep-functions-string.md#padleft)
 * [parseUri](./bicep-functions-string.md#parseuri)

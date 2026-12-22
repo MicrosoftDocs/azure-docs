@@ -4,8 +4,8 @@ description: This article contains important reference material you need when yo
 ms.date: 10/21/2026
 ms.custom: horz-monitor
 ms.topic: reference
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-ddos-protection
 # Customer intent: As a network administrator, I want to monitor Azure DDoS Protection metrics and logs, so that I can effectively manage traffic and identify potential threats to ensure the security and performance of my network.
 ---

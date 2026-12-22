@@ -3,7 +3,8 @@ title: Questions about Assessments in Azure Catalyst
 description: Get answers to common questions about assessments in Azure Catalyst.
 ms.topic: concept-article
 ms.service: azure-migrate
-ms.date: 05/08/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.reviewer: v-gajeronika
 ms.custom: engagement-fy25
 ms.update-cycle: 365-days
@@ -259,10 +260,12 @@ For example, if an on-premises server has 4 cores and 8 GB of memory at 50% CPU 
 - As-on-premises sizing will recommend an Azure VM SKU that has 4 cores and 8 GB of memory.
 - Performance-based sizing will recommend a VM SKU that has 2 cores and 4 GB of memory because the utilization percentage is considered.
 
-Similarly, disk sizing depends on sizing criteria and storage type:
+Similarly, disk sizing depends on the sizing criteria and the disk types selected in **Target storage disk**:
 
-- If the sizing criteria are "performance-based" and the storage type is automatic, Azure Catalyst takes the IOPS and throughput values of the disk into account when it identifies the target disk type (Standard, Premium, or Ultra Disk).
-- If the sizing criteria are "as on premises" and the storage type is Premium, Azure Catalyst recommends a Premium disk SKU based on the size of the on-premises disk. The same logic is applied to disk sizing when the sizing is as-on-premises and the storage type is Standard, Premium, or Ultra Disk.
+- With **Performance-based** sizing, Azure Catalyst considers disk capacity, IOPS, and throughput when recommending a disk from the selected types: Standard HDD, Standard SSD, Premium, or Ultra Disk.
+- With **As-is on-premises** sizing, Azure Catalyst uses the source disk capacity without performance-based right-sizing. The recommendation is restricted to the selected target disk types.
+
+For the available settings, see [VM assessment properties](vm-assessment-properties.md).
 
 ## Does performance history and utilization affect sizing in an Azure VM assessment?
 

@@ -26,6 +26,8 @@ To get started, choose the experience that matches your goal:
   Azure Functions hosted skills](scenario-hosted-skills.md).
 + To convert supported local coding-agent automation, see
   [Migrate local agent workflows to Azure Functions hosted skills](functions-hosted-skills-migrate.md).
++ To call a hosted skill from your own Python function code, see
+  [Hosted Skill bindings for Python in Azure Functions](functions-hosted-skills-bindings.md).
 
 For the most up-to-date and comprehensive runtime documentation, see [Azure Functions Agents Runtime](https://azure.github.io/azure-functions-agents-runtime/).
 

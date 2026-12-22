@@ -3,11 +3,11 @@ title: What is keyless TLS for Azure Application Gateway and Azure Key Vault Man
 titleSuffix: Azure Application Gateway
 description: Learn the concepts behind keyless TLS for Azure Application Gateway and Azure Key Vault Managed HSM.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: overview
 ms.date: 10/19/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: mvc
 ---
 

@@ -2,11 +2,11 @@
 title: Deploy an Azure Firewall Manager security partner provider
 description: Learn how to deploy an Azure Firewall Manager security partner provider using the Azure portal. 
 services: firewall-manager
-author: duongau
+author: diberry
 ms.service: azure-firewall-manager
 ms.topic: how-to
 ms.date: 11/19/2024
-ms.author: duau
+ms.author: diberry
 ---
 
 # Deploy a security partner provider

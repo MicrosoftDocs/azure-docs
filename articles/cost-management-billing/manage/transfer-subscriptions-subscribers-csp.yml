@@ -3,10 +3,10 @@
 metadata:
   title: Transfer Azure subscriptions between subscribers and Cloud Solution Providers
   description: Learn how you can transfer Azure subscriptions between subscribers and Cloud Solution Providers (CSPs).
-  author: nicholak
+  author: CLodwigDocs
   ms.author: clodwig
   ms.reviewer: clodwig
-  ms.date: 08/17/2026
+  ms.date: 12/08/2026
   ms.service: cost-management-billing
   ms.subservice: billing
   ms.topic: how-to

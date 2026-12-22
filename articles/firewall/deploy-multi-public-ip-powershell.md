@@ -1,8 +1,8 @@
 ---
 title: Deploy Azure Firewall with multiple public IP addresses using PowerShell
 description: Deploy an Azure Firewall with multiple public IP addresses using Azure PowerShell.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 10/14/2026

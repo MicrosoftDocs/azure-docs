@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file for the access permissions step in Azure Digital Twins setup.
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 4/21/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 Azure Digital Twins uses [Microsoft Entra ID](../../active-directory/fundamentals/active-directory-whatis.md) for role-based access control (RBAC). This means that before a user can make data plane calls to your Azure Digital Twins instance, that user needs to be assigned a role with appropriate permissions for it.

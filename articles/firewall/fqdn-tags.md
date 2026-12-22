@@ -1,8 +1,8 @@
 ---
 title: FQDN tags overview for Azure Firewall
 description: An FQDN tag represents a group of fully qualified domain names (FQDNs) associated with well known Microsoft services.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Configure BGP peering between Azure Route Server and NVA'
 description: Learn how to deploy Azure Route Server and configure BGP peering with a network virtual appliance to establish dynamic routing in your virtual network.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: tutorial
 ms.date: 03/03/2026

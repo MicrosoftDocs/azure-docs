@@ -2,14 +2,14 @@
 title: About migrating to an availability zone-enabled ExpressRoute virtual network gateway
 titleSuffix: Azure ExpressRoute
 description: This article explains how to migrate from Standard/HighPerf/UltraPerf SKUs to ErGw1/2/3AZ SKUs.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.custom:
   - ignite-2023
   - build-2025
 ms.topic: concept-article
 ms.date: 09/05/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to migrate my existing ExpressRoute gateway to an Availability Zone-enabled SKU, so that I can enhance the reliability and high availability of my network connections without significant downtime.
 ---
 

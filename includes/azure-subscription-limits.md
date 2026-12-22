@@ -1,11 +1,11 @@
 ---
  title: include file
  description: include file
- author: rothja
+ author: diberry
  ms.service: azure-resource-manager
  ms.topic: include
  ms.date: 05/18/2018
- ms.author: jroth
+ ms.author: diberry
  ms.custom: include file
 ---
 

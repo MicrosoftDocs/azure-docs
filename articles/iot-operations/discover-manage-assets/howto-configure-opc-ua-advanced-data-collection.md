@@ -1,8 +1,8 @@
 ---
 title: Configure advanced OPC UA data collection
 description: Configure cyclic reads, data-change and data-quality filters, dynamic node resolution, key frames, event filters, message metadata, and delivery acknowledgment for the connector for OPC UA.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

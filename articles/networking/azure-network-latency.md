@@ -2,11 +2,11 @@
 title: Azure network round-trip latency statistics
 description: View P50 round-trip latency measurements between Azure regions to help you plan multi-region deployments and select regions that minimize latency.
 services: networking
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network
 ms.topic: concept-article
 ms.date: 07/30/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: references_regions,updatedFY24S2
 ---
 

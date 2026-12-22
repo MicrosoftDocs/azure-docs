@@ -2,8 +2,8 @@
 title: Set up an instance and authentication (portal)
 titleSuffix: Azure Digital Twins
 description: See how to set up an instance of the Azure Digital Twins service using the Azure portal
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 2/12/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

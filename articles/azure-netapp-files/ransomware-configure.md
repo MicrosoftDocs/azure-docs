@@ -40,17 +40,18 @@ Advanced ransomware protection in Azure NetApp Files protects your data by takin
 
 ## Considerations 
 
-* Attack reports are retained for 30 days.  
-* Ransomware threat notifications are sent in the Azure Activity log.  
+* Ransomware threat notifications appear in the Advanced Ransomware blade for volumes with protection enabled. 
 * It’s recommended that you enable no more than 10 volumes per Azure subscription with advanced ransomware protection to mitigate performance issues. If you want to enable more than 10 volumes per Azure subscription, raise an Azure support request. For more information, see [Request limit increase](azure-netapp-files-resource-limits.md#request-limit-increase).
 * It's recommended you increase QoS capacity by 5 to 10 percent due to potential performance impacts of advanced ransomware protection. The scale of the impact can vary based on the configurations across your Azure NetApp Files deployment.
-* Anti-ransomware snapshots and anti-ransomware periodic backups serve different purposes:
+* The advanced ransomware protection service proactively creates snapshots:
+    * Protection snapshots, one or more per detection event
+    * Periodic snapshots, every four hours with four snapshots retained
+* These snapshots serve different purposes:
     * Anti-ransomware snapshots provide rapid recovery points for ransomware events.
     * Anti-ransomware periodic snapshots provide protection against ransomware events and broader data-loss scenarios.
-    * Snapshots reside in the volumes. To protect your volumes against complete loss, offload snapshots to backup by using [Azure NetApp Files backup](backup-introduction.md) or other data protection solutions.
-
-    Depending on configuration, you can use both mechanisms together as part of a layered data protection strategy.
-
+* Snapshots reside in the volumes. To protect your volumes against complete loss, offload snapshots to backup by using [Azure NetApp Files backup](backup-introduction.md) or other data protection solutions. Use both mechanisms together as part of a layered data protection strategy.
+* Detected ransomware events require administrator action to mark the detected event as a threat or a false positive. The service doesn't automatically take action on detections.
+    * Marking an alert as a threat requires additional actions to recover infected data. You can quickly revert the volume to the state it was in when the service took the protection snapshot or a periodic snapshot, or by using the individual file restore from snapshot capability. The administrator should also find the source of the ransomware and eliminate it.  
 * Marking an alert as a false positive helps Advanced Ransomware Protection refine its behavioral profile for the workload and can reduce future false-positive notifications for similar activity patterns.
 * Azure NetApp Files advanced ransomware protection is suited for the following workloads:
     * Images and video
@@ -77,7 +78,7 @@ Advanced ransomware protection in Azure NetApp Files protects your data by takin
 
     :::image type="content" source="./media/ransomware-configure/enable-protection.png" alt-text="Screenshot of enabling ransomware protection." lightbox="./media/ransomware-configure/enable-protection.png":::
 
-1. Click **Yes** to confirm enabling ransomware protection.
+1. Select **Yes** to confirm enabling ransomware protection.
 
     :::image type="content" source="./media/ransomware-configure/confirm-enable-protection.png" alt-text="Screenshot to confirm enabling ransomware protection." lightbox="./media/ransomware-configure/confirm-enable-protection.png":::
 

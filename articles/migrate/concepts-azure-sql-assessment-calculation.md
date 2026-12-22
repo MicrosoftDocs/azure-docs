@@ -3,7 +3,8 @@ title: Azure SQL assessments in Azure Catalyst Discovery and assessment tool
 description: Learn about Azure SQL assessments in Azure Catalyst Discovery and assessment tool
 ms.service: azure-migrate
 ms.topic: concept-article
-ms.date: 09/26/2024
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.reviewer: v-gajeronika
 ms.custom: engagement-fy25
 # Customer intent: As a database administrator, I want to assess the readiness and migration costs of my on-premises SQL Server instances to Azure SQL services, so that I can make informed decisions on the best migration strategy and resources for my organization.
@@ -30,12 +31,16 @@ There are four types of assessments that you can create using the Azure Catalyst
 > [!NOTE]
 > If the number of Azure VM or AVS assessments are incorrect on the Discovery and assessment tool, select the total number of assessments to navigate to all the assessments and recalculate the Azure VM or AVS assessments. The Discovery and assessment tool then shows the correct count for that assessment type. 
 
+### Sizing criteria
+
 An Azure SQL assessment provides two sizing criteria:
 
 **Sizing criteria** | **Details** | **Data**
 --- | --- | ---
 **As on-premises** | Assessments that make recommendations based on the on-premises SQL Server configuration alone | The Azure SQL configuration is based on the on-premises SQL Server configuration, which includes cores allocated, total memory allocated and database sizes.
 **Performance-based** | Assessments that make recommendations based on collected performance data | The Azure SQL configuration is based on performance data of SQL instances and databases, which includes CPU utilization, Memory utilization, IOPS (Data and Log files), throughput, and latency of IO operations.
+
+As-on-premises sizing can be useful when the workload requires a longer observation period than the performance history collected so far. Its recommendations use the allocated configuration rather than observed utilization.
 
 ## How do I assess my on-premises SQL servers?
 
@@ -47,11 +52,13 @@ If you're deploying an Azure Catalyst appliance to discover on-premises servers,
 2.	For your first assessment, create an Azure Catalyst project and add the Azure Catalyst: Discovery and assessment tool to it.
 3.	Deploy a lightweight Azure Catalyst appliance. The appliance continuously discovers on-premises servers and sends configuration and performance data to Azure Catalyst. Deploy the appliance as a VM or a physical server. You don't need to install anything on servers that you want to assess.
 
-After the appliance begins discovery, you can gather servers you want to assess into a group and run an assessment for the group with assessment type **Azure SQL**.
+After the appliance discovers your SQL Server instances, select the SQL workloads from inventory and create an assessment.
 
 Follow our tutorial for assessing [SQL Server instances](tutorial-assess-sql.md) to try out these steps.
 
 ## How does the appliance calculate performance data for SQL instances and databases?
+
+For performance-based sizing, right-sizing uses the available performance data within the selected performance history. When workload-level data isn't available, performance data from the hosting VM is used as a proxy. If no performance data is available, recommendations fall back to as-is on-premises sizing, based on the discovered workload configuration. Incomplete discovery can leave SQL instance readiness marked as **Unknown**. See [Review performance coverage](review-sql-assessment.md#review-performance-coverage) for details about performance data availability.
 
 The appliance collects performance data for compute settings with these steps:
 1. The appliance collects a real-time sample point. For SQL servers, it collects a sample point every 30 seconds.
@@ -69,6 +76,8 @@ The appliance collects performance data for compute settings with these steps:
     - Latency of IO operations
 
 ## What properties are used to create and customize an Azure SQL assessment?
+
+Configure shared target, pricing, and sizing defaults on the **General** tab. On the **Advanced** tab, select **Edit defaults** for SQL to configure workload-specific defaults. For supported per-workload overrides, see [General assessment properties](assessment-properties.md).
 
 The Azure SQL assessment properties include:
 

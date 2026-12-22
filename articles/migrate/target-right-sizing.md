@@ -6,7 +6,8 @@ ms.author: v-gajeronika
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.update-cycle: 1825-days
-ms.date: 04/17/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 # Customer intent: As an IT administrator, I want to evaluate workload sizing using performance-based assessments, so that I can ensure optimal resource allocation on Azure and reduce costs without compromising resilience.
 ---
 
@@ -25,9 +26,11 @@ Azure Catalyst supports two types of target sizing:
 
 For identifying the right-sized Azure target that isn't overprovisioned but still resilient, we recommend creating performance-based assessments. The performance-based assessments use resource utilization data (CPU & memory utilization etc.) and resource configuration data. The appliance collects the required performance data at regular intervals and modeled to perform the assessments.  
 
+Performance-based assessments are supported for all workload types when performance data is available. Azure Catalyst uses the available workload-level performance data. When workload-level data isn't available, it uses performance data from the hosting VM as a proxy. If no performance data is available, recommendations fall back to as-is on-premises sizing, based on the discovered workload configuration. Review [performance coverage](confidence-ratings.md) to see how much performance data is available for sizing.
+
 ### Appliance aggregate and model performance data 
 
-If you use the appliance for discovery, it collects performance data directly from the hypervisor your workloads are hosted on. This is how a typical performance data modeling process looks: 
+For server performance data collected by the appliance, a typical collection and modeling process is:
 
 1. The appliance collects a real-time sample point. 
    - VMware VMs: A sample point is collected every 20 seconds. 
@@ -58,7 +61,7 @@ For example, let us consider an on-premises server with 128 GB disk attached to 
 
 
 > [!Note]
-> Since the appliance does not collect any performance data for web apps, they will be assessed only for As-is on premises sizing. Servers and SQL, MySQL and PostgreSQL databases can be assessed for targets using both performance-based and as-is on premises sizing.  
+> Web app assessments use performance data when available. For details about workload-level data collection and sizing, see [Target right-sizing for web apps](create-web-app-assessment.md#target-right-sizing-for-web-apps).
 
 ## Next steps
 [Review the Azure VM assessment report](review-assessment.md)

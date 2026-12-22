@@ -8,9 +8,8 @@ ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-linux
 ms.date: 02/09/2026
-ms.author: juergent
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 # Customer intent: "As an IT administrator, I want to deploy SAP HANA on Azure virtual machines following the recommended guidelines, so that I can ensure a successful and supported installation with optimal performance."
 ---
 

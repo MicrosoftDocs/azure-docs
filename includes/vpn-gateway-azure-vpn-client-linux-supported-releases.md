@@ -1,6 +1,6 @@
 ---
-ms.author: duau
-author: duongau
+ms.author: diberry
+author: diberry
 ms.date: 02/10/2025
 ms.service: azure-vpn-gateway
 ms.custom: linux-related-content

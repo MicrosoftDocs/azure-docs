@@ -5,7 +5,7 @@ author: AlishaJyoti
 ms.author: alishajyoti
 ms.service: azure
 ms.topic: troubleshooting
-ms.date: 11/17/2026
+ms.date: 12/11/2026
 ---
 
 # Troubleshoot Azure Adaptive Virtual Patching
@@ -43,7 +43,7 @@ Adaptive Virtual Patching is available for preview only in select regions. For t
 
 ### Why can't I add more VMs to my Adaptive Shield?
 
-An Adaptive Shield protects either up to 40 individual VMs or one or more virtual machine scale sets with up to 40 VM instances combined, but not both. A subscription can have up to two shields. To add VMs to a deployed shield, go to **Protected Resources** > **Add resource**.
+An Adaptive Shield protects either up to 20 individual VMs or one or more virtual machine scale sets with up to 20 VM instances combined, but not both. A subscription can have up to two shields. To add VMs to a deployed shield, go to **Protected Resources** > **Add resource**.
 
 ## Protection status
 
@@ -105,6 +105,16 @@ Rollback is available only for completed mitigations that support it. A rolled-b
 ### Why does **Approve** show a **Conflict** message in Auto mode?
 
 This problem is a known issue. In Auto mode, selecting **Approve** can show a **Conflict** message. You don't need to approve anything in Auto mode, because Adaptive Shield applies mitigations automatically.
+
+## Removal and deletion
+
+### Why can't I delete my Adaptive Shield?
+
+You can't delete an Adaptive Shield that still has protected resources. Remove all protected resources from the shield, and then delete it. For steps, see [Remove protection and delete an Adaptive Shield](manage-adaptive-shield.md#remove-protection-and-delete-an-adaptive-shield).
+
+### Does removing a resource roll back its mitigations?
+
+No. Removing a resource doesn't roll back the mitigations applied to it, and it deletes the resource's findings and mitigation history. To undo applied mitigations, [roll them back](manage-adaptive-shield.md#roll-back-mitigations) before you remove the resource.
 
 ## Get help
 

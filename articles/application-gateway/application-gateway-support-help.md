@@ -1,8 +1,8 @@
 ---
 title: Azure Application Gateway support and help options
 description: How to obtain help and support for questions or problems when you create solutions using Azure Application Gateway.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.topic: troubleshooting
 ms.date: 03/03/2026

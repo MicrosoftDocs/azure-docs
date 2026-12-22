@@ -7,7 +7,7 @@ ms.topic: article
 ms.service: azure-government
 ms.custom: references_regions
 recommendations: false
-ms.date: 9/21/2026
+ms.date: 12/17/2026
 ---
 
 # Azure, Dynamics 365, Microsoft 365, and Power Platform services compliance scope
@@ -198,6 +198,8 @@ This article provides a detailed list of Azure, Dynamics 365, Microsoft 365, and
 | [Metrics Advisor](/azure/ai-services/metrics-advisor/) | &#x2705; | &#x2705; |
 | [Microsoft Azure Attestation](/azure/attestation/)| &#x2705; | &#x2705; |
 | [Microsoft Azure portal](https://azure.microsoft.com/features/azure-portal/)| &#x2705; | &#x2705; |
+| [Microsoft Defender Experts for Hunting](/defender-xdr/) | &#x2705; | &#x2705; |
+| [Microsoft Defender Experts for XDR](/defender-xdr/) | &#x2705; | &#x2705; |
 | [Microsoft Defender for Cloud](/azure/defender-for-cloud/) (formerly Azure Security Center) | &#x2705; | &#x2705; |
 | [Microsoft Defender for Cloud Apps](/defender-cloud-apps/) (formerly Microsoft Cloud App Security) | &#x2705; | &#x2705; |
 | [Microsoft Defender for Endpoint](/microsoft-365/security/defender-endpoint/) (formerly Microsoft Defender Advanced Threat Protection) | &#x2705; | &#x2705; |

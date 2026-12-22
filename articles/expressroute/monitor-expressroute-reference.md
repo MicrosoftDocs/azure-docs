@@ -4,8 +4,8 @@ description: This article contains important reference material you need when yo
 ms.date: 03/12/2026
 ms.custom: horz-monitor, subject-monitoring
 ms.topic: reference
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 # Customer intent: "As a network administrator, I want to access monitoring metrics for Azure ExpressRoute, so that I can effectively track performance and identify any issues in my network connections."
 ---

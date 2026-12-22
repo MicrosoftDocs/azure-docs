@@ -3,8 +3,8 @@ title: Azure Policy Regulatory Compliance controls for Azure networking services
 description: Lists Azure Policy Regulatory Compliance controls available for Azure networking services. These built-in policy definitions provide common approaches to managing the compliance of your Azure resources.
 ms.date: 02/06/2024
 ms.topic: sample
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network
 ms.custom: subject-policy-compliancecontrols
 # Customer intent: As a compliance officer, I want to access built-in Azure Policy definitions for networking services so that I can ensure our Azure resources meet regulatory compliance standards efficiently.

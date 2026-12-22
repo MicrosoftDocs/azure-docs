@@ -2,8 +2,8 @@
 title: 'Networking Partners: Azure Networking | Microsoft Docs'
 description: Learn about Azure Networking Managed Service Provider Partner Program and find a list of partners that offer cloud and hybrid networking services.
 services: networking
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 10/14/2025

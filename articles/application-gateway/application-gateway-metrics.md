@@ -3,11 +3,11 @@ title: Azure Monitor metrics for Application Gateway
 description: Monitor Application Gateway performance with Azure Monitor metrics including backend connect time, response latency, and WAF data. Configure alerts and visualize metric trends.
 #customer intent: As a cloud administrator, I want to understand Application Gateway timing metrics so that I can diagnose performance issues between my application gateway and backend servers.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 06/11/2025
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - ai-gen-docs-bap
   - ai-gen-description

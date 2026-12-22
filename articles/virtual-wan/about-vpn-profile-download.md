@@ -2,12 +2,12 @@
 title: 'Azure Virtual WAN: User VPN client profiles'
 description: This helps you work with the client profile file
 services: virtual-wan
-author: duongau
+author: diberry
 
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 02/04/2025
-ms.author: duau
+ms.author: diberry
 
 ---
 # Working with User VPN client profile files

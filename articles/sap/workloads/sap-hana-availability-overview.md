@@ -4,9 +4,8 @@ description: Learn about SAP HANA operations and requirements for Azure native V
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
-manager: patfilot
-author: msjuergent
-ms.author: juergent
+author: dennispadia
+ms.author: depadia
 ms.date: 02/26/2026
 ms.custom: H1Hack27Feb2017
 # Customer intent: As a cloud architect, I want to implement high availability for SAP HANA on Azure VMs so that I can ensure the resilience and uptime of mission-critical databases in my organization.

@@ -1,13 +1,12 @@
 ---
 title: SAP workload configurations with Azure Availability Zones
 description: Learn about high-availability architecture and scenarios for SAP NetWeaver using Azure Availability Zones.
-author: msjuergent
-manager: ericl
+ms.author: depadia
+author: dennispadia
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/10/2026
-ms.author: juergent
 ms.custom:
   - references_regions
   - sfi-image-nochange

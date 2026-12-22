@@ -84,7 +84,7 @@ This section explains how to monitor replicating servers and perform test and fi
       3. Optionally, upgrade the OS during test migration. To perform the upgrade, select **Upgrade available** (only supported for Windows OS, currently in preview). Learn more about [Upgrading Windows OS upgrade](how-to-upgrade-windows.md).
       4. After validation is complete, select the menu on the right of the server, and then select **Clean up test migration** to remove the test VM and associated resources.
 
-1. **Migration**:
+4. **Migration**:
     - Servers that are ready for migration show as **Ready to migrate** under the column **Migration status**.
     - To perform migration for these servers, select **Migrate** in the **Server replication** page.
     - In the **Migrate** page,
@@ -93,20 +93,30 @@ This section explains how to monitor replicating servers and perform test and fi
        3. Choose to shut down virtual machines if you want to perform a planned migration with no data loss.
        4. After configuring the above settings, select **Migrate**.
   
-2. View the status and migration completion time for migrated servers in the **Migration status** column.
+5. View the status and migration completion time for migrated servers in the **Migration status** column.
 
-3. **Optional replication actions**:
+6. **Optional replication actions**:
    The following actions are optional and needed only for specific replication or recovery scenarios. You can access them from the menu for each server.
      - **Pause replication**: Temporarily pauses replication for the server. Use this option to free up replication resources for higher-priority servers. Available only when the server is in **Delta sync**.
      - **Resume replication**: Resumes replication for a server that was previously paused.
      - **Stop replication**: Stops replication for the server when you no longer want to replicate or migrate it.
-     - **Repair replication**: Repairs replication when the server encounters issues that require the replication configuration to be recovered.
+     - **Repair or Resynchronize replication**: Repairs or Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source. 
      - **Complete migration**: Stops replication, and cleans up temporary migration resources after you verify that the migrated Azure VM is working as expected.
-     - **Resynchronize**: Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source.
   
-  >[!NOTE]
-> - **Pause replication**, **Resume replication**, **Complete migration**, and **Repair replication** are only supported for agentless migrations.
-> - **Resynchronize** is only supported for agent-based migrations.
+>[!NOTE]
+> - **Pause replication**, **Resume replication**, and **Complete migration** operations are only supported for VMWare agentless migrations.
+
+7. Update **Compute**, **Network**, and **Disk** settings after initiating replication: You can update the Compute, Network, and Disk settings (OS disk selection and disk name only) of a replicating VM when no replication or migration operations are actively running.
+     - **Delta sync**: Settings can be updated when the VM is in the Delta sync state and no delta synchronization cycle is in progress.
+     - **Initial replication**: If initial replication is queued or in progress, wait for the initial replication cycle to complete before updating the settings.
+     - **Active delta sync**: If a delta synchronization cycle is in progress, wait for the cycle to complete before making changes.
+     - **Migration**: Settings can't be updated once final migration has been initiated. Does not apply to Test Migration.
+       
+    > [!NOTE]
+    > - After initiating final migration, you can't modify the Compute, Network, or Disk settings. To change these settings, stop replication and reinitiate it with the required configuration.
+    > - You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
+    > - Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
+    > - Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.
    
 ## Related content
 

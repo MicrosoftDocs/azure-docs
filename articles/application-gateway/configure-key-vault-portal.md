@@ -3,7 +3,7 @@ title: Configure TLS termination with Key Vault certificates - Portal
 titleSuffix: Azure Application Gateway
 description: Learn how to use an Azure portal to integrate your key vault with your application gateway for TLS/SSL termination certificates. 
 author: gaking
-ms.author: mbender
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to 
 ms.date: 08/04/2026

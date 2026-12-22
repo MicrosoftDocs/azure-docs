@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a tool publisher, I want to plan my tool's requirements and structure before building it so that I can produce a well-designed, efficient containerized tool for Microsoft Discovery.
 ---
@@ -55,15 +55,15 @@ Capture both a **minimum** (what the tool needs to start at all) and a **maximum
 
 ## Step 3: Select a tool type
 
-Microsoft Discovery supports three tool types. Choose the one that best matches your tool's design:
+Choose an authoring pattern that best matches your tool's design: actions, code environments, or both (hybrid). A hybrid tool combines the two authoring surfaces; it isn't a third tool type.
 
-| Tool type | Description | When to use |
+| Authoring pattern | Description | When to use |
 |---|---|---|
 | **Action-based** | Exposes specific, named operations through a command-line entrypoint. Each action has a defined input schema and a command template. | You have a well-defined set of operations with predictable inputs and outputs. Best for proprietary tools or when strict reproducibility is required. |
 | **Code environment** | Provides a runtime environment (for example, Python or R) in which agents can write and execute custom code using the tool's pre-installed libraries. | You want agents to be able to write custom analysis scripts using the tool's scientific libraries. Best for open-ended or exploratory workflows. |
 | **Hybrid** | Combines both actions and a code environment in a single tool definition. | You have some common predefined operations and custom scripting against the same libraries. |
 
-For detailed guidance on choosing between types, see [Create a tool definition](how-to-create-tool-definition.md).
+For detailed guidance on choosing a pattern, see [Create a tool definition](how-to-create-tool-definition.md).
 
 ## Step 4: Plan action scripts (action-based and hybrid tools)
 

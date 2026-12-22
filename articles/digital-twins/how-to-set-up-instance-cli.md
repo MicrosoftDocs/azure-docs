@@ -2,8 +2,8 @@
 title: Set up an instance and authentication (CLI)
 titleSuffix: Azure Digital Twins
 description: See how to set up an instance of the Azure Digital Twins service using the CLI
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 4/21/2025
 ms.topic: how-to
 ms.service: azure-digital-twins
