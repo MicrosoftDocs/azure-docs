@@ -4,7 +4,7 @@ description: Learn how to create a MySQL assessment using Azure Catalyst to eval
 author: ankitsurkar06
 ms.author: ankitsurkar
 ms.topic: tutorial
-ms.date: 02/24/2025
+ms.date: 12/22/2026
 ms.reviewer: v-gajeronika
 ms.custom: mvc, subject-rbac-steps, engagement-fy25, references_regions
 ms.update-cycle: 1095-days
@@ -72,7 +72,7 @@ To create and run a MySQL assessment, follow these steps:
 
 To view an assessment, follow these steps:
 
-1. In **Decide and plan** > **Assessments**, select **Workloads** from the upper-right. Search for the assessment friendly name to locate the assessment.  
+1. In **Plan** > **Assessments**, select **Workloads** from the upper-right. Search for the assessment friendly name to locate the assessment.
    
 1. Select the MySQL assessment which you wish to view.
 1. Review the assessment summary. 

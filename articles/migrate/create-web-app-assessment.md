@@ -4,7 +4,8 @@ description: Learn how to create assessment for web apps in Azure Catalyst
 author: ankitsurkar06
 ms.author: ankitsurkar
 ms.topic: tutorial
-ms.date: 11/22/2026
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.custom: engagement-fy24
@@ -13,7 +14,7 @@ ms.update-cycle: 1095-days
 ---
 # Tutorial: Create web app assessment for modernization 
 
-This article describes how to create a web app assessment for modernization to [Azure Kubernetes Service (AKS)](/azure/aks/intro-kubernetes), [Azure App Service](/azure/app-service/overview), or [Azure Container Apps](/azure/container-apps/overview) by using Azure Catalyst. When you create an assessment for your web apps, you get recommended targets for them and key insights such as app readiness, target right-sizing, and cost to host and run these apps month over month. 
+This article describes how to create a web app assessment by using Azure Catalyst. A single assessment evaluates [Azure Kubernetes Service (AKS)](/azure/aks/intro-kubernetes), [Azure App Service](/azure/app-service/overview), and [Azure Container Apps](/azure/container-apps/overview) together. The assessment provides recommended targets and insights such as app readiness, target right-sizing, and monthly hosting costs.
 
 In this article, you'll learn how to: 
 
@@ -30,9 +31,11 @@ In this article, you'll learn how to:
 
 ## Create a workload assessment for web apps
 
+Use the same assessment workflow for web apps from any supported discovery environment. Select workloads directly from inventory.
+
 To create an assessment, follow these steps:
 
-1. On the Azure Catalyst project **Overview** page, under **Decide and Plan**, select **Assessments**.  
+1. On the Azure Catalyst project **Overview** page, under **Plan**, select **Assessments**.
 
    :::image type="content" source="./media/create-web-app-assessment/create-workload-assessment.png" alt-text="Screenshot shows how to create web app assessment." lightbox="./media/create-web-app-assessment/create-workload-assessment.png" :::
 
@@ -79,7 +82,7 @@ To create an assessment, follow these steps:
    | Discount(%)          | Any subscription-specific discounts you receive on top of the Azure offer. This setting is disabled if Savings option is selected. | Numeric decimal value, Default is 0% |
    | Subscription              | Negotiated subscription ID for cost estimation | Only Negotiated subscription IDs are listed here |
    | Uptime | Time for which you expect the workloads to run |	Days per month and Hours per day |
-   | Sizing criteria	|	Criteria for target Web app right-sizing | - Performance based  (default) – Select this option if you want assessment based on resource utilization (CPU and memory) and configuration data<br> -	As on-premises - Select this option if you want assessment based on configuration data of the on-premises workloads<br> In case of unavailability of performance data, assessment would be generated with As on-premises target sizing. |
+   | Sizing criteria | Criteria for target web app right-sizing | - Performance-based (default) - Uses workload performance and configuration data. When workload-level performance data isn't available, performance data from the hosting VM is used as a proxy.<br> - As on-premises - Uses workload configuration data without performance-based right-sizing. |
    | Performance history |		Duration of performance history to generate assessment of the on-premises workloads | -	1 day (default)<br> - 1 week<br> -	1 month |
    | Percentile utilization |	Percentile value considered for the performance history of the on-premises workloads | - 50th<br> -	90th<br> -	95th (default)<br> - 99th |
    | Comfort factor |	Buffer added on top of utilization to account for scenarios like seasonal spikes in usage, insufficient performance data, likely increase in future usage, etc. As an example, normally, a 16-core VM with 20% utilization results in a 4-core VM. With a comfort factor of 2.0, it results in an 8-core VM as a match. | 	Multiple options. Default is 1. |
@@ -131,6 +134,11 @@ To create an assessment, follow these steps:
 
    :::image type="content" source="./media/create-web-app-assessment/review-and-create.png" alt-text="Screenshot shows how to review and create the assessment." lightbox="./media/create-web-app-assessment/review-and-create.png" :::
 
+9. Open **Plan** > **Assessments** > **Workloads**, and select the assessment to review its results.
+
+> [!NOTE]
+> You can't change the scope of an existing assessment. To assess a different set of workloads, create a new assessment. For changes to assessment defaults or individual workload settings, see [Assessment properties](assessment-properties.md).
+
 ::: moniker range="migrate"
 ## Target right-sizing for Web apps
 
@@ -138,7 +146,7 @@ Azure Catalyst supports two types of target sizing for Web app assessments:
 
 #### Performance-based Sizing
 
-This method provides target size recommendations based on gathered performance data. 
+With performance-based sizing, web app assessments use the available workload-level performance data to recommend target sizes. When web app performance data isn't available, Azure Catalyst uses performance data from the hosting VM as a proxy. If neither source has performance data, recommendations fall back to as-is on-premises sizing. See [Target right-sizing](target-right-sizing.md) for the shared sizing guidance.
 
 - For ASP.NET web apps, performance data is collected for the associated application pools.
     - When multiple web apps run under the same application pool, the percentage of resources allocated to every web app is a linear function of the number of apps in the application pool.
@@ -164,7 +172,7 @@ Besides the values estimated for performance-based and as on-premises sizing, th
 
 ## Next steps 
 
-- Understand the [assessment insights](https://microsoftapc.sharepoint.com/:w:/t/AzureCoreIDC/EQ8jF5QuAeJDqoYwJ8Y_k1IBOH8E2zjyGIChYANVLUxRdw?e=WIsw26) to make data-driven decisions for web app modernization. 
+- [Review a web app assessment](review-web-app-assessment.md) to understand readiness, sizing, and cost recommendations.
 - [Optimize](/virtualization/windowscontainers/manage-docker/optimize-windows-dockerfile?context=%2Fazure%2Faks%2Fcontext%2Faks-context) Windows Dockerfiles. 
 - Review and implement [best practices](/virtualization/windowscontainers/manage-docker/optimize-windows-dockerfile?context=%2Fazure%2Faks%2Fcontext%2Faks-context) to build and manage apps on AKS.
  

@@ -5,7 +5,7 @@ author: ankitsurkar06
 ms.author: ankitsurkar
 ms.service: azure-migrate 
 ms.topic: tutorial
-ms.date: 08/05/2025
+ms.date: 12/22/2026
 ms.custom: engagement-fy24 
 ms.update-cycle: 1095-days
 # Customer intent: Customers want to assess on-premises PostgreSQL workloads using Azure Catalyst to prepare for migration to Azure Database for PostgreSQL flexible server. They aim to evaluate cloud readiness, risks, and costs through configuration-based assessments.
@@ -96,7 +96,7 @@ To run an assessment, follow these steps:
 
     :::image type="content" source="./media/tutorial-assess-postgresql/review-create-assessment.png" alt-text="Screenshot shows users how to create and run the assessment." lightbox="./media/tutorial-assess-postgresql/review-create-assessment.png":::
 
-1. After creating the assessment, go to the **Overview** pane and select **View** all reports, or under **Decide and plan**, and then select **Assessments** to view the report.
+1. After creating the assessment, go to the **Overview** pane and select **View** all reports, or under **Plan**, and then select **Assessments** to view the report.
 
     :::image type="content" source="./media/tutorial-assess-postgresql/assessments.png" alt-text="Screenshot shows users how to decide and plan the assessment." lightbox="./media/tutorial-assess-postgresql/assessments.png":::
 

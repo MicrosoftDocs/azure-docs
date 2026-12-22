@@ -4,7 +4,7 @@ description: Learn how Azure networking works with Azure Catalyst assessments.
 ms.author: v-gajeronika
 ms.service: azure-migrate
 ms.topic: how-to
-ms.date: 08/31/2026
+ms.date: 12/22/2026
 author: habibaum
 ms.custom: engagement-fy25
 # Customer intent: As a cloud migration architect, I want to create a network assessment in Azure Catalyst, so that I can map on-premises VMware and NSX-T resources to Azure networking services.
@@ -55,7 +55,7 @@ Before you create a network assessment, ensure that:
 
 Create a network assessment to evaluate discovered network resources and identify equivalent Azure networking components for migration. To create a network assessment, follow these steps: 
 
-1. In the **Azure Catalyst** portal, go to **Decide and plan** > **Assessments**, and select **Create assessment**.
+1. In the **Azure Catalyst** portal, go to **Plan** > **Assessments**, and select **Create assessment**.
 
     :::image type="content" source="./media/network-assessment/create-network-assessment.png" alt-text="Screenshot shows main panel to Create assessment button in the Assessments section." lightbox="./media/network-assessment/create-network-assessment.png":::
 
@@ -77,7 +77,7 @@ Create a network assessment to evaluate discovered network resources and identif
 
 1. Review the assessment summary and select **Create assessment**. Assessment generation can take longer when firewall-related workloads are present because firewall rule conversion is part of the process.
 
-1. After the assessment is created, view it under **Decide and plan** > **Assessments** > **Workloads**.
+1. After the assessment is created, view it under **Plan** > **Assessments** > **Workloads**.
 
 ## Business case integration
 
