@@ -14,7 +14,7 @@ ms.author: anfdocs
 Before creating a volume in Azure NetApp Files, you must purchase and set up a pool for provisioned capacity. To set up a capacity pool, you must have a NetApp account. Understanding the storage hierarchy helps you set up and manage your Azure NetApp Files resources.
 
 > [!IMPORTANT] 
-> Azure NetApp Files currently doesn't support resource migration between subscriptions.
+> Azure NetApp Files doesn’t support moving resources between subscriptions. Transferring a subscription that contains Azure NetApp Files resources to a different Microsoft Entra tenant also isn’t supported. To move workloads to another tenant, create new Azure NetApp Files resources in a subscription in the target tenant and migrate the data. For options, see [Data migration and protection FAQs](faq-data-migration-protection.md#general-migration-faqs)
 
 ## <a name="conceptual_diagram_of_storage_hierarchy"></a>Conceptual diagram of storage hierarchy 
 The following example shows the relationships of the Azure subscription, NetApp accounts, capacity pools, and volumes.   
