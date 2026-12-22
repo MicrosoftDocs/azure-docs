@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall FTP support
 description: By default, Active FTP is disabled on Azure Firewall. Enable it by using PowerShell, CLI, or an ARM template.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 03/28/2026

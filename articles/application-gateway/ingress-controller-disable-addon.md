@@ -2,11 +2,11 @@
 title: Disable and re-enable Application Gateway Ingress Controller add-on for Azure Kubernetes Service cluster
 description: This article provides information on how to disable and re-enable the AGIC add-on for your AKS cluster.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 02/28/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to enable and disable the Application Gateway Ingress Controller add-on for my AKS cluster, so that I can manage the integration between my applications and the Application Gateway deployment effectively.
 ---
 

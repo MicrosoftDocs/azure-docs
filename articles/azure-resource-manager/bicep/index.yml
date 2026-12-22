@@ -1,7 +1,7 @@
 ### YamlMime:Landing
 
 title: Bicep documentation
-summary: Bicep is a language for declaratively deploying Azure resources. You can use Bicep instead of JSON for developing your Azure Resource Manager templates (ARM templates).
+summary: Bicep is Azure's native infrastructure-as-code language. Use concise, declarative syntax, first-class tooling, AI-assisted authoring, and reusable modules to deploy and manage Azure resources safely and repeatably.
 
 metadata:
   title: Bicep documentation

@@ -2,8 +2,8 @@
 title: 'Quickstart: Create a public load balancer - Azure PowerShell'
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create a load balancer using Azure PowerShell.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.date: 07/07/2026
 ms.topic: quickstart
 ms.service: azure-load-balancer

@@ -2,12 +2,12 @@
 title: 'Quickstart: Create an Azure Firewall with Availability Zones - Resource Manager template'
 description: In this quickstart, you deploy Azure Firewall using a template. The virtual network has one VNet with three subnets. Two Windows Server virtual machines are deployed; a jump box and a server.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: quickstart
 ms.custom: subject-armqs, mode-arm, devx-track-arm-template
 ms.date: 10/09/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to deploy an Azure Firewall using an ARM template, so that I can quickly set up a secure network environment with high availability across multiple zones.
 ---
 

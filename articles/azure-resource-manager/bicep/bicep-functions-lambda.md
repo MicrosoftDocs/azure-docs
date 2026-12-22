@@ -3,18 +3,18 @@ title: Bicep functions - lambda
 description: Describes the lambda functions to use in a Bicep file.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 # Lambda functions for Bicep
 
-This article describes the lambda functions to use in Bicep. [Lambda expressions (or lambda functions)](/dotnet/csharp/language-reference/operators/lambda-expressions) are essentially blocks of code that can be passed as an argument. They can take multiple parameters, but are restricted to a single line of code. In Bicep, lambda expression is in this format:
+This article describes the lambda functions to use in Bicep. [Lambda expressions (or lambda functions)](/dotnet/csharp/language-reference/operators/lambda-expressions) are essentially blocks of code that can be passed as an argument. They can take multiple parameters; the body must be a single expression, which can span multiple lines (for example, a multi-line object or array literal). In Bicep, a lambda expression uses this format:
 
 ```bicep
 <lambda variable> => <expression>
 ```
 
 > [!NOTE]
-> The lambda functions are only supported in [Bicep CLI version 0.10.X or higher](./install.md).
+> The core lambda functions (`filter`, `map`, `reduce`, `sort`) require [Bicep CLI version 0.10.X or higher](./install.md), and `toObject` requires version 0.14.X or higher. Newer additions—such as `groupBy`, `mapValues`, and optional index parameters—require later Bicep CLI versions.
 
 ## Limitations
 
@@ -38,7 +38,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | inputArray |Yes |array |The array to filter.|
-| lambda expression |Yes |expression |The lambda expression is applied to each input array element. If the result is true, the item is included in the output array; otherwise, the item is discarded.|
+| lambda expression |Yes |`(item[, index]) => bool` |The lambda expression applied to each input array element (with an optional zero-based `int` index). Must return a `bool`. If `true`, the item is included in the output array; otherwise, the item is discarded.|
 
 ### Return value
 
@@ -66,7 +66,7 @@ var dogs = [
     interests: ['Butter']
   }
   {
-    name: 'Cira'
+    name: 'Kira'
     age: 8
     interests: ['Rubs']
   }
@@ -99,13 +99,13 @@ The outputs from the preceding example:
 | filteredLoop | Array | [6, 7, 8, 9] |
 | isEven | Array | [0, 2, 4, 6, 8] |
 
-**filterdLoop** shows the numbers in an array that are greater than 5; and **isEven** shows the even numbers in the array.
+**filteredLoop** shows the numbers in an array that are greater than 5; and **isEven** shows the even numbers in the array.
 
 ## groupBy
 
-`groupBy(inputArray, lambda expression)`
+`groupBy(inputArray, keySelector, [valueSelector])`
 
-Creates an object with array values from an array, using a grouping condition.
+Creates an object with array values from an array, using a key-selector lambda expression and an optional value-selector lambda expression. Grouping keys are compared case-insensitively.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -114,20 +114,22 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | inputArray |Yes |array |The array for grouping.|
-| lambda expression |Yes |expression |The lambda expression is applied to each input array element, and group the elements using the grouping condition.|
+| keySelector |Yes |`item => string` |The lambda expression applied to each input array element to compute the grouping key. Must return a `string`. Keys are grouped case-insensitively.|
+| valueSelector |No |`item => any` |An optional lambda expression applied to each input array element to transform the values stored in each group's array. If omitted, the original elements are stored.|
 
 ### Return value
 
-An object.
+An object whose property values are arrays of grouped (and optionally transformed) elements.
 
 ### Examples
 
-The following example shows how to use the `groupBy` function.
+The following example shows how to use the `groupBy` function, both with and without the optional `valueSelector` parameter.
 
 ```bicep
 var inputArray = ['foo', 'bar', 'baz']
 
-output outObject object = groupBy(inputArray, x => substring(x, 0, 1)) 
+output outObject object = groupBy(inputArray, x => substring(x, 0, 1))
+output upperGrouped object = groupBy(inputArray, x => substring(x, 0, 1), x => toUpper(x))
 ```
 
 The output from the preceding example:
@@ -135,8 +137,9 @@ The output from the preceding example:
 | Name | Type | Value |
 | ---- | ---- | ----- |
 | outObject | Object | {"f":["foo"],"b":["bar","baz"]} |
+| upperGrouped | Object | {"f":["FOO"],"b":["BAR","BAZ"]} |
 
-**outObject** shows an object that groups the array elements by their first letters.
+**outObject** groups the array elements by their first letters, and **upperGrouped** also converts each grouped value to uppercase.
 
 ## map
 
@@ -151,7 +154,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | inputArray |Yes |array |The array to map.|
-| lambda expression |Yes |expression |The lambda expression applied to each input array element, in order to generate the output array.|
+| lambda expression |Yes |`(item[, index]) => any` |The lambda expression applied to each input array element (with an optional zero-based `int` index), in order to generate the output array.|
 
 ### Return value
 
@@ -219,7 +222,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | inputObject |Yes |object |The object to map.|
-| lambda expression |Yes |expression |The lambda expression used to map the values.|
+| lambda expression |Yes |`value => any` |The lambda expression applied to each property value of the input object (keys aren't passed to the lambda).|
 
 ### Return value
 
@@ -239,7 +242,7 @@ The output from the preceding example is:
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
-| mapObject | Object | {foo: 'FOO', bar: 'BAR'} |
+| mapObject | Object | {"foo":"FOO","bar":"BAR"} |
 
 **mapObject** creates another object with the values in upper case.
 
@@ -257,7 +260,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 |:--- |:--- |:--- |:--- |
 | inputArray |Yes |array |The array to reduce.|
 | initialValue |Yes |any |Initial value.|
-| lambda expression |Yes |expression |The lambda expression used to aggregate the current value and the next value.|
+| lambda expression |Yes |`(cur, next[, index]) => any` |The lambda expression used to aggregate the accumulated value (`cur`), the next element (`next`), and an optional zero-based `int` index.|
 
 ### Return value
 
@@ -335,7 +338,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | inputArray |Yes |array |The array to sort.|
-| lambda expression |Yes |expression |The lambda expression used to compare two array elements for ordering. If true, the second element will be ordered after the first in the output array.|
+| lambda expression |Yes |`(a, b) => bool` |The lambda expression used to compare two array elements for ordering. Must return a `bool`. If `true`, the second element is ordered after the first in the output array.|
 
 ### Return value
 
@@ -391,8 +394,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | inputArray |Yes |array |The array used for creating an object.|
-| lambda expression |Yes |expression |The lambda expression used to provide the key predicate.|
-| lambda expression |No |expression |The lambda expression used to provide the value predicate.|
+| keySelector |Yes |`item => string` |The lambda expression used to compute each property key. Must return a `string`, and all generated keys must be **case-insensitively unique**; duplicate keys fail at deployment time (or with `BCP338` when evaluated in a `.bicepparam` file) rather than overwriting earlier entries. Use [`groupBy()`](#groupby) when multiple elements share a key.|
+| valueSelector |No |`item => any` |The optional lambda expression used to compute each property value. If omitted, the array element itself is used as the value.|
 
 ### Return value
 

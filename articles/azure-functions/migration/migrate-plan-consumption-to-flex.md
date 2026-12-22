@@ -1236,7 +1236,7 @@ Here are some benchmarks to consider for your structured performance testing:
 | Suggested benchmark | Comment |
 | ----- | ----- |
 | **Cold-start** | Measure the time from first request to the first response after an idle period. |
-| **Throughput** | Measure the maximum requests per second using [load testing tools](/azure/app-testing/load-testing/how-to-optimize-azure-functions) to determine how the app handles concurrent requests. |
+| **Throughput** | Measure the maximum requests per second using [load testing tools](/azure/app-testing/load-testing/how-to-create-load-test-function-app) to determine how the app handles concurrent requests. |
 | **Latency** | Track the `P50`, `P95`, and `P99` response times under various load conditions. You can monitor these metrics in Application Insights. |
 
 Use this Kusto query to review the suggested latency response times in Application Insights:
@@ -1925,7 +1925,7 @@ With your new app running, run the same performance benchmarks that you collecte
 | Suggested benchmark | Comment |
 | ----- | ----- |
 | **Cold-start** | Measure the time from first request to the first response after an idle period. |
-| **Throughput** | Measure the maximum requests per second using [load testing tools](/azure/app-testing/load-testing/how-to-optimize-azure-functions) to determine how the app handles concurrent requests. |
+| **Throughput** | Measure the maximum requests per second using [load testing tools](/azure/app-testing/load-testing/how-to-create-load-test-function-app) to determine how the app handles concurrent requests. |
 | **Latency** | Track the `P50`, `P95`, and `P99` response times under various load conditions. You can monitor these metrics in Application Insights. |
 
 Use this Kusto query to review the suggested latency response times in Application Insights:

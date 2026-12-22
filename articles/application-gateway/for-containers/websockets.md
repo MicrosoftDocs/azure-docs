@@ -2,11 +2,11 @@
 title: WebSocket protocol and Application Gateway for Containers
 description: Learn how the WebSocket protocol is used with Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 01/13/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to implement WebSocket connections using Application Gateway for Containers, so that I can enable real-time data communication for my applications while ensuring efficient network management and health monitoring."
 ---
 

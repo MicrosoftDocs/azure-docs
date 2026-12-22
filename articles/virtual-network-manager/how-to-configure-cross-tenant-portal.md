@@ -1,8 +1,8 @@
 ---
 title: Configure Cross-Tenant Connections in Azure Virtual Network Manager
 description: Learn how to create cross-tenant connections in Azure Virtual Network Manager to manage virtual networks across tenants. Centralize network management and get started today.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to
 ms.date: 07/11/2025

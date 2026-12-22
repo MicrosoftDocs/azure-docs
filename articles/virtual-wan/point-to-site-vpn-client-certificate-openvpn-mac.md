@@ -2,11 +2,11 @@
 title: 'Configure P2S VPN clients - certificate authentication - macOS OpenVPN client'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure the VPN client for Virtual WAN P2S configurations that use certificate authentication. This article applies to macOS OpenVPN client.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 01/30/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure P2S User VPN clients: certificate authentication - OpenVPN client - macOS

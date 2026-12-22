@@ -2,11 +2,11 @@
 title: Overview of key management in Azure
 description: Overview of Azure key management solutions. Compare Azure Key Vault, Managed HSM, Cloud HSM, Payment HSM, and Payment HSM v2 by compliance, pricing, and capabilities.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.topic: article
-ms.date: 11/09/2026
-ms.author: mbaldwin
+ms.date: 12/17/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ms.collection:
   - zerotrust-extra
@@ -38,7 +38,7 @@ Azure Key Vault standard tier is a FIPS 140-2 Level 1 validated multitenant clou
 
 ### Azure Key Vault (premium tier)
 
-Azure Key Vault premium tier is a FIPS 140-3 Level 3 validated, PCI-compliant, multitenant HSM offering. Use it to store asymmetric keys, secrets, and certificates, and to create HSM-protected symmetric keys (oct-HSM/AES) in public preview. It stores keys in a secure hardware boundary by using Marvell LiquidSecurity HSMs. Microsoft manages and operates the underlying HSM. Use keys stored in Azure Key Vault premium tier for encryption at rest and custom applications. Azure Key Vault premium tier also provides a modern API, broad regional deployments, and integrations with Azure services.
+Azure Key Vault premium tier is a FIPS 140-3 Level 3 validated, PCI-compliant, multitenant HSM offering. Use it to store asymmetric keys, secrets, and certificates, and to create HSM-protected symmetric keys (oct-HSM/AES). It stores keys in a secure hardware boundary by using Marvell LiquidSecurity HSMs. Microsoft manages and operates the underlying HSM. Use keys stored in Azure Key Vault premium tier for encryption at rest and custom applications. Azure Key Vault premium tier also provides a modern API, broad regional deployments, and integrations with Azure services. 256-bit AES keys are quantum-resistant. For more information, see [Quantum-resistant, quantum-safe, or post-quantum cryptography](/azure/key-vault/keys/about-keys#quantum-resistant-quantum-safe-or-post-quantum-cryptography).
 
 > [!IMPORTANT]
 > Azure Integrated HSM is a separate Azure infrastructure capability for cryptographic operations in supported virtual machines (VMs). This capability is generally available on supported AMD v7 VM SKUs for Windows Trusted Launch VMs with 8 vCPUs or more and requires customer opt-in. For more information, see [Azure Integrated HSM overview](azure-integrated-hardware-security-module-overview.md).
@@ -50,11 +50,11 @@ If you're an Azure Key Vault premium tier customer looking for key sovereignty, 
 
 ### Azure Key Vault Managed HSM
 
-Azure Key Vault Managed HSM is a FIPS 140-3 Level 3 validated, single-tenant HSM offering that gives you full control of an HSM for encryption at rest, Keyless SSL/TLS offload, [external key management](/azure/key-vault/managed-hsm/external-key-management-overview), and custom applications. External key management supports wrap and unwrap operations only. Azure Key Vault Managed HSM is the only key management solution offering confidential keys. You receive a pool of three HSM partitions that act as one logical, highly available HSM appliance. A service front-end exposes cryptographic functionality through the Key Vault API. Microsoft handles HSM provisioning, patching, maintenance, and hardware failover, but doesn't have access to the keys. The customer owns and controls the security domain, which is the root of trust for the HSM. Loss of the security domain results in permanent, irrecoverable loss of all keys. Azure Key Vault Managed HSM integrates with Azure SQL, Azure Storage, Azure Information Protection, and Customer Key for Microsoft 365. It also supports Keyless TLS with F5 and NGINX. For more information, see [Azure Key Vault Managed HSM overview](/azure/key-vault/managed-hsm/overview).
+Azure Key Vault Managed HSM is a FIPS 140-3 Level 3 validated, single-tenant HSM offering that gives you full control of an HSM for encryption at rest, Keyless TLS offload, [external key management](/azure/key-vault/managed-hsm/external-key-management-overview), and custom applications. External key management supports wrap and unwrap operations only. Azure Key Vault Managed HSM is the only key management solution offering confidential keys. You receive a pool of three HSM partitions that act as one logical, highly available HSM appliance. A service front-end exposes cryptographic functionality through the Key Vault API. Microsoft handles HSM provisioning, patching, maintenance, and hardware failover, but doesn't have access to the keys. The customer owns and controls the security domain, which is the root of trust for the HSM. Loss of the security domain results in permanent, irrecoverable loss of all keys. Azure Key Vault Managed HSM integrates with Azure SQL, Azure Storage, Azure Information Protection, and Customer Key for Microsoft 365. It also supports Keyless TLS with F5 and NGINX. For more information, see [What is Azure Key Vault Managed HSM?](/azure/key-vault/managed-hsm/overview).
 
 ### Azure Cloud HSM
 
-Azure Cloud HSM is a highly available, FIPS 140-3 Level 3 validated single-tenant service that gives you complete administrative authority over your HSMs. Azure Cloud HSM is the successor to Azure Dedicated HSM and provides a secure, customer-owned HSM cluster for storing cryptographic keys and performing cryptographic operations. Microsoft handles high availability, patching, and maintenance of the HSM infrastructure. The service supports various applications, including [PKCS#11](/azure/cloud-hsm/integration-guides), SSL/TLS offloading with Apache, NGINX, and F5 BIG-IP, certificate authority (CA) private key protection, transparent data encryption (TDE), and document and code signing. Azure Cloud HSM supports industry-standard APIs, including PKCS#11, OpenSSL, Java Cryptography Architecture (JCA), Java Cryptography Extension (JCE), Cryptography API: Next Generation (CNG), and key storage provider (KSP). These APIs make Azure Cloud HSM a good option for [migrating applications](/azure/cloud-hsm/onboarding-guide) from on-premises, Azure Dedicated HSM, or AWS CloudHSM. For more information, see [Azure Cloud HSM overview](/azure/cloud-hsm/overview).
+Azure Cloud HSM is a highly available, FIPS 140-3 Level 3 validated single-tenant service that gives you complete administrative authority over your HSMs. Azure Cloud HSM is the successor to Azure Dedicated HSM and provides a secure, customer-owned HSM cluster for storing cryptographic keys and performing cryptographic operations. Microsoft handles high availability, patching, and maintenance of the HSM infrastructure. The service supports various applications, including [PKCS#11](/azure/cloud-hsm/integration-guides), TLS offloading with Apache, NGINX, and F5 BIG-IP, certificate authority (CA) private key protection, transparent data encryption (TDE), and document and code signing. Azure Cloud HSM supports industry-standard APIs, including PKCS#11, OpenSSL, Java Cryptography Architecture (JCA), Java Cryptography Extension (JCE), Cryptography API: Next Generation (CNG), and key storage provider (KSP). These APIs make Azure Cloud HSM a good option for [migrating applications](/azure/cloud-hsm/onboarding-guide) from on-premises, Azure Dedicated HSM, or AWS CloudHSM. For more information, see [What is Azure Cloud HSM?](/azure/cloud-hsm/overview).
 
 ### Azure Payment HSM
 

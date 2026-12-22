@@ -2,11 +2,11 @@
 title: 'Install P2S VPN clients - Using Winget'
 titleSuffix: Azure VPN Gateway
 description: Learn how to install the VPN client for VPN Gateway P2S configurations with WinGet/Windows Package Manager. This article applies to Windows Azure VPN client.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 03/26/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a Windows user configuring a VPN client, I want to install the Azure VPN client using WinGet, so that I can securely connect to my Azure virtual network.
 ---
 

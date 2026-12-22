@@ -2,7 +2,7 @@
 title: IP Groups in Azure Firewall
 description: IP groups allow you to group and manage IP addresses for Azure Firewall rules.
 author: duau
-ms.author: duau
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 10/14/2026

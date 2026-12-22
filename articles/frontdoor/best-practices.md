@@ -6,7 +6,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
-ms.date: 10/19/2026
+ms.date: 12/10/2026
 ---
 
 # Best practices for Azure Front Door
@@ -64,13 +64,13 @@ You can configure Azure Front Door to automatically redirect HTTP requests to us
 
 When Azure Front Door manages your TLS certificates, it reduces your operational costs and helps you avoid costly outages caused by forgetting to renew a certificate. Azure Front Door automatically issues and rotates the managed TLS certificates for most custom domains.
 
-For apex domains, automatic certificate rotation requires domain ownership revalidation. When the domain enters the **Pending revalidation** state, regenerate the DNS TXT token and update the TXT record. For more information, see [Azure Front Door managed TLS certificate rotation](apex-domain.md#azure-front-door-managed-tls-certificate-rotation). To learn how to configure HTTPS, see [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md).
+For managed-certificate renewal conditions, DNS TXT fallback, and expiration monitoring, see [Renew Azure Front Door-managed certificates](domain.md#renew-azure-front-door-managed-certificates). This guidance covers subdomains and apex domains. For initial setup, see [Configure HTTPS for a custom domain](domain.md#configure-https-for-a-custom-domain).
 
 ### Use the latest version for customer-managed certificates
 
 If you decide to use your own TLS certificates, consider setting the Azure Key Vault certificate version to **Latest**. By using **Latest**, you avoid having to reconfigure Azure Front Door to use new versions of your certificate and waiting for the certificate to be deployed throughout Azure Front Door environments.
 
-For more information, see [Select the certificate for Azure Front Door to deploy](standard-premium/how-to-configure-https-custom-domain.md#select-the-certificate-for-azure-front-door-to-deploy).
+For more information, see [Select the certificate for Azure Front Door to deploy](domain.md#select-the-certificate-for-azure-front-door-to-deploy).
 
 ## Domain best practices
 

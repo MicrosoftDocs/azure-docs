@@ -2,11 +2,11 @@
 title: Azure Load Balancer Floating IP configuration
 description: Overview of Azure Load Balancer Floating IP.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 10/28/2025
-ms.author: mbender
+ms.author: diberry
 ms.custom: template-how-to, engagement-fy23
 # Customer intent: As a cloud architect, I want to configure Floating IP on an Azure Load Balancer, so that I can enable port reuse for high availability and manage multiple application instances efficiently.
 ---

@@ -2,7 +2,7 @@
 title: AI Integration Options for Azure Functions
 description: "Compare Azure Functions options for hosted skills, Model Context Protocol (MCP) tools, agentic workflows, Microsoft Foundry agents, and AI frameworks."
 ms.topic: concept-article
-ms.date: 09/18/2026
+ms.date: 12/14/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ms.custom:
@@ -21,7 +21,7 @@ Use the following table to choose an integration based on how work starts and ho
 
 | Option | Best fit | Invocation model | Key considerations |
 | --- | --- | --- | --- |
-| [Azure Functions hosted skills](#azure-functions-hosted-skills) | Add AI reasoning to event-driven workloads by using declarative instructions and tools. | Functions triggers or optional built-in HTTP and MCP endpoints | Preview |
+| [Azure Functions hosted skills](#azure-functions-hosted-skills) | Add AI reasoning to event-driven workloads by using declarative instructions and tools, or call it from existing function code. | Functions triggers, a Hosted Skill binding, or optional built-in HTTP and MCP endpoints | Preview |
 | [Agent bindings for Python](#agent-bindings-for-python) | Add bounded Agent reasoning to a Python function while retaining code-driven control of validation, branching, errors, and outputs. | A standard Functions trigger invokes Python code, which calls an injected Microsoft Agent Framework `Agent` object | Preview; Python only |
 | [Model Context Protocol (MCP) endpoint implementations](#choose-how-to-expose-an-mcp-endpoint) | Expose synchronous, reusable tools to Microsoft Foundry agents and other MCP clients. | Streamable HTTP | Choose among hosted skills, the generally available MCP extension, and preview SDK-based hosting. |
 | [Queue-based Azure Functions tools](#choose-queue-based-azure-functions-tools-for-microsoft-foundry-agent-service) | Run asynchronous background tools for Microsoft Foundry agents. | Azure Queue Storage input and output queues | Foundry-specific; requires a Foundry agent with the standard setup. |
@@ -39,10 +39,13 @@ You don't need to write Python code to define a hosted skill. You define its beh
 
 Use Azure Functions hosted skills when you want to add intelligent behavior to an event-driven application in response to an HTTP request, schedule, message, data change, an event from a [managed connector](functions-connectors-overview.md), or other event. You can also enable an optional [built-in MCP endpoint](functions-hosted-skills-reference.md#built-in-endpoints) that exposes each hosted skill as an AI-powered tool for other applications, agents, or agent harnesses.
 
+You can also call a hosted skill from an existing function app. In Python, use a [Hosted Skill binding](functions-hosted-skills-bindings.md). From other languages, call an HTTP-triggered hosted skill. In both cases, your code decides when to call the hosted skill and what to do with the result.
+
 To get started, see these articles:
 
 + [Overview: Azure Functions hosted skills](functions-hosted-skills.md)
 + [Get started: Build an event-driven AI app with Azure Functions hosted skills](scenario-hosted-skills.md)
++ [Reference: Hosted Skill bindings for Python](functions-hosted-skills-bindings.md)
 + [Reference: Azure Functions hosted skills configuration](functions-hosted-skills-reference.md)
 
 ## Agent bindings for Python

@@ -2,8 +2,8 @@
 #customer intent: As a network architect, I want to control how my Azure workloads reach the internet so that I can ensure predictable IPs, prevent SNAT exhaustion, and enforce security policies.
 title: "Outbound internet access: control egress from Azure"
 description: Control how Azure workloads reach the internet. Compare NAT Gateway, Azure Firewall, and combined egress patterns for predictable, secure outbound access.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

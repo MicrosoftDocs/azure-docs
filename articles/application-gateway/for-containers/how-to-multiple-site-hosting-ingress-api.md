@@ -2,11 +2,11 @@
 title: Multi-site hosting with Application Gateway for Containers - Ingress API
 description: Learn how to host multiple sites with Application Gateway for Containers using the Ingress API.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a DevOps engineer, I want to configure multi-site hosting with Application Gateway for Containers using the Ingress API, so that I can manage and route traffic to multiple applications efficiently on a single port within my Kubernetes cluster.
 ---
 

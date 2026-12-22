@@ -2,12 +2,12 @@
 title: ExpressRoute for Cloud Solution Providers - Azure | Microsoft Docs
 description: This article provides information for Cloud Solution Providers that want to incorporate Azure services and ExpressRoute into their offerings.
 services: expressroute
-author: duongau
+author: diberry
 
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 12/09/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 # ExpressRoute for Cloud Solution Providers (CSP)

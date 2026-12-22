@@ -2,11 +2,11 @@
 title: Application Gateway Ingress Controller annotations
 description: This article provides documentation on the annotations that are specific to the Application Gateway Ingress Controller. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 05/12/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a Kubernetes administrator, I want to configure annotations for the Application Gateway Ingress Controller, so that I can customize features like backend protocols and health probes to optimize traffic management and ensure high availability of my containerized applications.
 ---
 

@@ -7,7 +7,7 @@ ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
 ms.update-cycle: 1095-days
-ms.date: 11/05/2024
+ms.date: 12/22/2026
 # Customer intent: As a migration planner, I want to conduct an application assessment for my workloads, so that I can determine the best migration strategies and prepare for a successful transition to Azure.
 ---
 
@@ -23,7 +23,7 @@ An Azure Catalyst assessment evaluates your on-premises workloads or workloads h
 
 To review an application/cross-workload assessment, follow the steps: 
 
-1. On the Azure Catalyst project **Overview** page, under **Decide and Plan**, select **Assessments**.
+1. On the Azure Catalyst project **Overview** page, under **Plan**, select **Assessments**.
 
    ![Screenshot of Overview page.](./media/review-application-assessment/overview.png)
    

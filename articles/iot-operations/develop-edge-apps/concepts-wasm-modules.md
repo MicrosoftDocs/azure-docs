@@ -1,8 +1,8 @@
 ---
 title: Understand WebAssembly modules and graph definitions for data flow graphs
 description: Understand WebAssembly module architecture, operator types, host APIs, and WIT schemas for Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: concept-article
@@ -59,6 +59,8 @@ To learn how to develop WASM modules with the VS Code extension, see [Build WASM
 
 ## Write operators
 
+The Rust examples use the [WASM graph crate](https://docs.rs/azure_iot_operations_wasm_graph) from the Azure IoT Operations Rust SDK. For the dependencies and build target, see [Build WASM modules for data flows](howto-build-wasm-modules.md).
+
 ### Map operator
 
 A map operator transforms each data item and returns a modified copy. The [quickstart example](howto-build-wasm-modules.md#run-a-graph-application-locally) shows a basic map. Here's a more complex example that uses configuration parameters:
@@ -67,8 +69,8 @@ A map operator transforms each data item and returns a modified copy. The [quick
 
 ```rust
 use std::sync::OnceLock;
-use wasm_graph_sdk::logger::{self, Level};
-use wasm_graph_sdk::macros::map_operator;
+use azure_iot_operations_wasm_graph::logger::{self, Level};
+use azure_iot_operations_wasm_graph::macros::map_operator;
 
 static OUTPUT_UNIT: OnceLock<String> = OnceLock::new();
 
@@ -161,8 +163,8 @@ A filter returns `true` to pass data through or `false` to drop it.
 
 ```rust
 use std::sync::OnceLock;
-use wasm_graph_sdk::macros::filter_operator;
-use wasm_graph_sdk::logger::{self, Level};
+use azure_iot_operations_wasm_graph::macros::filter_operator;
+use azure_iot_operations_wasm_graph::logger::{self, Level};
 
 const DEFAULT_LOWER: f64 = -40.0;
 const DEFAULT_UPPER: f64 = 3422.0;
@@ -255,7 +257,7 @@ A branch routes data to two paths. Return `false` for the first arm, `true` for 
 # [Rust](#tab/rust)
 
 ```rust
-use wasm_graph_sdk::macros::branch_operator;
+use azure_iot_operations_wasm_graph::macros::branch_operator;
 
 fn branch_init(_configuration: ModuleConfiguration) -> bool { true }
 
@@ -366,7 +368,7 @@ Persist data across `process` calls using the distributed state store:
 # [Rust](#tab/rust)
 
 ```rust
-use wasm_graph_sdk::state_store;
+use azure_iot_operations_wasm_graph::state_store;
 
 // Set value (fire-and-forget; state_store returns StateStoreError, not types::Error)
 let options = state_store::SetOptions {
@@ -405,7 +407,7 @@ Structured logging with severity levels:
 # [Rust](#tab/rust)
 
 ```rust
-use wasm_graph_sdk::logger::{self, Level};
+use azure_iot_operations_wasm_graph::logger::{self, Level};
 
 logger::log(Level::Info, "my-operator", "Processing started");
 logger::log(Level::Error, "my-operator", &format!("Error: {}", error));
@@ -427,7 +429,7 @@ OpenTelemetry-compatible metrics:
 # [Rust](#tab/rust)
 
 ```rust
-use wasm_graph_sdk::metrics::{self, CounterValue, HistogramValue, Label};
+use azure_iot_operations_wasm_graph::metrics::{self, CounterValue, HistogramValue, Label};
 
 let labels = vec![Label { key: "module".to_owned(), value: "my-operator".to_owned() }];
 let _ = metrics::add_to_counter("requests_total", CounterValue::U64(1), Some(&labels));
@@ -449,10 +451,10 @@ metrics.record_to_histogram("processing_duration", HistogramValue_F64(duration_m
 
 ### File store (preview)
 
-Read and write whole files backed by cluster storage without granting general filesystem access:
+Read and write whole files backed by cluster storage without granting general filesystem access. This API requires the [preview graph crate and a host with file store support](howto-webassembly-file-store.md):
 
 ```rust
-use wasm_graph_sdk::file_store;
+use azure_iot_operations_wasm_graph::file_store;
 
 let bytes = file_store::get("model-input", "frame-0042.png")?;
 file_store::set("results", "frame-0042.json", &result_bytes)?;
@@ -465,7 +467,7 @@ The graph grants each store a directory on a persistent volume claim and a read-
 Call a request-response service over MQTT and use the reply while processing a message:
 
 ```rust
-use wasm_graph_sdk::command_invoker::{self, CommandRequest, FormatIndicator, SerializedPayload};
+use azure_iot_operations_wasm_graph::command_invoker::{self, CommandRequest, FormatIndicator, SerializedPayload};
 
 let response = command_invoker::invoke(&CommandRequest {
     topic: "services/value/getvalue".to_string(),

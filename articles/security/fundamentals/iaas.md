@@ -2,14 +2,14 @@
 title: Security best practices for IaaS workloads in Azure
 description: Learn security best practices for Azure IaaS workloads, including VM access control, malware protection, updates, monitoring, encryption, and network exposure.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 02c5b7d2-a77f-4e7f-9a1e-40247c57e7e2
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.date: 12/17/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 
@@ -150,30 +150,30 @@ Encrypt your virtual hard disks (VHDs) to help protect your boot volume and data
 
 [!INCLUDE [Azure Disk Encryption retirement notice](~/reusable-content/ce-skilling/azure/includes/security/azure-disk-encryption-retirement.md)]
 
-[Encryption at host](/azure/virtual-machines/disk-encryption) provides end-to-end encryption for your VM data by default, encrypting temporary disks, OS and data disk caches, and data flows to Azure Storage. By default, encryption at host uses platform-managed keys with no extra configuration required. Optionally, you can configure the solution to use customer-managed keys stored in [Azure Key Vault or Azure Key Vault Managed HSM](key-management.md) when you need to control and manage your own disk-encryption keys. The solution ensures that all data on the virtual machine disks are encrypted at rest in Azure Storage.
+[Encryption at host](/azure/virtual-machines/disk-encryption) provides end-to-end encryption for your VM data, encrypting temporary disks, OS and data disk caches, and data flows to Azure Storage. Encryption at host uses platform-managed keys by default. Optionally, you can configure the solution to use customer-managed keys stored in [Azure Key Vault or Azure Key Vault Managed HSM](key-management.md) when you need to control and manage your own disk-encryption keys. The solution ensures that all data on the virtual machine disks is encrypted at rest in Azure Storage.
 
 The following best practices help you use encryption at host:
 
-**Best practice**: Enable encryption at host on VMs by default.
+**Best practice**: Enable encryption at host on your VMs.
 
-**Detail**: Encryption at host is enabled by default for new VMs and provides transparent encryption by using platform-managed keys without requiring extra configuration. If you choose to use customer-managed keys, store them in Azure Key Vault or Azure Key Vault Managed HSM. Encryption at host requires Microsoft Entra authentication for access. For authentication purposes, use either client secret-based authentication or [client certificate-based Microsoft Entra authentication](/entra/identity/authentication/how-to-certificate-based-authentication).
+**Detail**: Encryption at host isn't on by default. After you register the feature for your subscription, enable it on each VM or in your VM templates. Use Azure Policy to audit or require it. Temporary disks use platform-managed keys. Ephemeral OS disks use platform-managed keys unless you configure customer-managed keys. OS and data disk caches use the same key type as their disks.
 
-**Best practice**: When using customer-managed keys, use a key encryption key (KEK) for an extra layer of security for encryption keys.
+**Best practice**: When using customer-managed keys, manage them through a disk encryption set.
 
-**Detail**: When using customer-managed keys, use the [Add-AzKeyVaultKey](/powershell/module/az.keyvault/add-azkeyvaultkey) cmdlet to create a key encryption key in Azure Key Vault or Managed HSM. You can also import a KEK from your on-premises hardware security module (HSM). For more information, see the [Key Vault documentation](/azure/key-vault/keys/hsm-protected-keys). When you specify a key encryption key, encryption at host uses that key to wrap the encryption secrets. Keeping an escrow copy of this key in an on-premises key management HSM offers extra protection against accidental deletion of keys.
+**Detail**: Create your key in Azure Key Vault or Managed HSM, or import it from your on-premises hardware security module (HSM). For more information, see [Import HSM-protected keys to Key Vault](/azure/key-vault/keys/hsm-protected-keys). Then create a disk encryption set that references the key. The disk encryption set uses a managed identity to access the key, and the key wraps the data encryption keys that protect your disks. Managed disks require soft delete and purge protection on the key vault. For Managed HSM, enable purge protection. These settings protect against accidental key deletion. For more information, see [Use the Azure portal to enable server-side encryption with customer-managed keys for managed disks](/azure/virtual-machines/disks-enable-customer-managed-keys-portal).
 
 **Best practice**: Take a [snapshot](/azure/virtual-machines/windows/snapshot-copy-managed-disk) or backup before making encryption configuration changes. Backups provide a recovery option if an unexpected failure happens.
 
 **Detail**: Back up VMs with managed disks regularly. For more information about how to back up and restore encrypted VMs, see the [Azure Backup](../../backup/backup-azure-vms-encryption.md) article.
 
-**Best practice**: When using customer-managed keys, ensure the encryption secrets don't cross regional boundaries by locating your key management service and VMs in the same region.
+**Best practice**: When using customer-managed keys, keep your key management service in the same region as your disks.
 
-**Detail**: When using customer-managed keys, create and use a key vault or managed HSM that's in the same region as the VM to be encrypted.
+**Detail**: When using customer-managed keys, create and use a key vault or managed HSM that's in the same region as the disks and disk encryption set. Customer-managed keys for managed disks require this.
 
 When you apply encryption at host, you can satisfy the following business needs:
 
 - IaaS VMs are secured at rest through industry-standard encryption technology to address organizational security and compliance requirements.
-- IaaS VMs start under customer-controlled keys and policies, and you can audit their usage in your key management service.
+- When you use customer-managed keys, you control the keys and their access policies, and you can audit key usage in your key management service.
 
 ## Restrict direct internet connectivity
 Monitor and restrict VM direct internet connectivity. Attackers constantly scan public cloud IP ranges for open management ports and attempt "easy" attacks like common passwords and known unpatched vulnerabilities. The following table lists best practices to help protect against these attacks:

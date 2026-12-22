@@ -1,8 +1,8 @@
 ---
 title: Configure Cross-Tenant IPAM with Azure Virtual Network Manager
 description: Manage IP addresses across tenants with IPAM pools. Follow this guide to deploy and verify cross-tenant allocations.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: tutorial
 ms.date: 07/29/2026

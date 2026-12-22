@@ -1,8 +1,8 @@
 ---
 title: Assets and Devices
 description: Understand the Azure Device Registry resources that define assets and devices.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 #ms.subservice:
 ms.topic: concept-article

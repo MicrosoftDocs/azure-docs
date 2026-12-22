@@ -2,8 +2,8 @@
 title: 'Upgrade public IP addresses attached to virtual machines in an Availability Set from Basic to Standard'
 titleSuffix: Azure Virtual Network
 description: This article shows you how to upgrade all public IP address attached to a VM in an Availability Set to a standard public IP address
-author: mbender-ms
-ms.author: mbratschun
+author: brianlehr
+ms.author: blehr
 ms.date: 11/20/2025
 ms.service: azure-virtual-network
 ms.subservice: ip-services

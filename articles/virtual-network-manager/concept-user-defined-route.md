@@ -1,8 +1,8 @@
 ---
 title: Automate management of user-defined routes (UDRs) with Azure Virtual Network Manager
 description: Learn to automate and simplifying routing behaviors using user-defined routes management with Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: overview 
 ms.date: 07/29/2026
 ms.service: azure-virtual-network-manager

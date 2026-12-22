@@ -1,10 +1,10 @@
 ---
 title: Include file
 description: Include file
-author: dominicbetts
+author: diberry
 ms.topic: include
 ms.date: 05/12/2026
-ms.author: dobett
+ms.author: diberry
 ms.service: azure-iot-operations
 ai-usage: ai-assisted
 ---

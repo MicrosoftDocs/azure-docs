@@ -3,7 +3,7 @@ title: Linter settings for Bicep config
 description: Describes how to customize configuration values for the Bicep linter
 ms.topic: article
 ms.custom: devx-track-bicep
-ms.date: 06/15/2026
+ms.date: 12/07/2026
 ---
 
 # Add linter settings in the Bicep config file
@@ -158,6 +158,9 @@ The following example shows the rules that you can configure.
           "maxAgeInDays": 730,
           "gracePeriodInDays": 90
         },
+        "use-recent-az-powershell-version": {
+          "level": "warning"
+        },
         "use-recent-module-versions": {
           "level": "off"
         },
@@ -174,7 +177,7 @@ The following example shows the rules that you can configure.
           "level": "warning"
         },
         "use-secure-value-for-secure-inputs": {
-          "level": "error"
+          "level": "warning"
         },
         "use-stable-resource-identifiers": {
           "level": "warning"

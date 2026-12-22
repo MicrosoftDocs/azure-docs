@@ -1,8 +1,8 @@
 ---
 title: Add context to readings
 description: Add calibration context to readings with built-in enrichment in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

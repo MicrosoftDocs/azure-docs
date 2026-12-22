@@ -1,11 +1,11 @@
 ---
 title: Azure Gateway Load Balancer partners
 description: Learn about partners offering their network appliances for use with Azure Gateway Load Balancer.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 01/07/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect, I want to explore partner integrations with Azure Gateway Load Balancer so that I can enhance network security and optimize performance across my cloud infrastructure."
 ---
 

@@ -55,16 +55,75 @@ The Migration and modernization tool runs a lightweight VMware VM appliance that
 - **Script**: [Set up](deploy-appliance-script.md) on a VMware VM or physical machine, using a PowerShell installer script. This method should be used if you can't set up a VM using an OVA template, or if you're in Azure Government.
 
 After creating the appliance, you check that it can connect to Azure Catalyst: Server Assessment, configure it for the first time, and register it with the Azure Catalyst project.
+ 
 
 ## Execute migrations
 
-After setting up the appliance and completing discovery, you can begin replication of VMware VMs to Azure.
+Azure Catalyst supports two ways to run migrations after discovery and planning. You can group applications and workloads into a migration wave and execute their migration together, or start migrations for selected servers without creating a wave.
 
-- You can run up to 500 replications simultaneously.
-- In the portal, you can select up to 10 VMs at once for migration. To migrate more machines, add them to groups in batches of 10.
+### Orchestrate VMware agentless migrations using waves
+
+Use Azure Catalyst to orchestrate VMware agentless migrations through waves. A wave is a logical group of resources that you want to migrate together. It brings together migration steps, dependencies, automation, and approval decisions to help coordinate migration activities across applications, workloads, and teams. For each wave, Azure Catalyst automatically generates an execution plan based on the resources, target Azure services, and migration methods you configure in the wave. The execution plan defines the sequence of migration activities for that wave. You can review and customize the plan, configure the required inputs, and start execution when you're ready. For more information, see:
+
+ - [Overview of wave migrations](wave-migrations-overview.md).
+ - [How wave migrations work](wave-migrations.md).
+ - [Configure and customize waves](configure-customize-wave.md).
+
+Follow these steps to configure and orchestrate VMware agentless migrations to Azure VMs.
+
+1. Configure workload settings
+    - In your Azure Catalyst project, go to **Execute** > **Waves**.
+    - Open the wave containing the VMware servers you want to migrate and select **Overview**.
+    - Select **Configure settings** > **Configure workload settings**.
+    - Select **Export file** to download a ZIP file containing:
+        - A CSV file with the current workload settings.
+        - A README file with instructions for updating the settings.
+    - Extract the ZIP file and open the CSV file. Follow the README instructions to configure the target service and migration method for the VMware servers.
+        - For VMware agentless migration to Azure VMs, specify the following values:
+        
+		| Setting | Value |
+        |---|---|
+        | **Target Service** | `Azure VM` |
+        | **Migration method** | `ServerMigrationAgentless` |
+
+   > [!IMPORTANT]
+   > Preserve the original CSV file structure, including column names and formatting.
+
+    - Save the updated file in CSV format.
+
+2. Validate and save workload settings
+
+    - Return to **Configure workload settings** and select **Browse** to upload the updated CSV file.
+    - Select **Validate file** to validate the workload settings.
+    - If validation fails, download the errors file, correct the reported issues in the CSV, and upload the corrected file for validation again.
+    - After validation succeeds, select **Save settings** to save the configuration.
+
+3. Generate and review the execution plan
+
+    - Open the **Execution plan** tab for the wave.
+    - Azure Catalyst automatically generates the initial execution plan once all workloads in the wave have a target Azure service and migration method configured.
+    - Review the generated execution plan, including the migration steps, dependencies, and required inputs.
+    - Customize the execution plan and configure the required input parameters for each step.
+    - For detailed instructions on configuring the required input parameters for each VMware agentless migration step, see [VMware VM agentless rehost](azure-catalyst-virtual-machine-rehost-agentless-2-1.md).
+
+   > [!IMPORTANT]
+   > If you modify the target Azure service or migration method after generating the execution plan, regenerate the plan before customizing its steps or configuring inputs.
+
+4. Start wave execution
+
+    - Verify that you configured the execution plan and required input parameters.
+    - Start the **execution run** for the wave.
+    - Azure Catalyst orchestrates the migration steps defined in the execution plan, including VMware agentless migration for servers configured with the `ServerMigrationAgentless` method.
+
+
+### Execute direct VMware agentless migrations
+
+For servers, you can also directly execute migrations without waves.
 
 > [!Note]
-> Azure Catalyst doesn't support agentless migration of VMware VMs with VMDK containing non-ASCII characters.
+> - Azure Catalyst doesn't support agentless migration of VMware VMs with VMDK containing non-ASCII characters.
+> - You can run up to 500 replications simultaneously.
+> - In the portal, you can select up to 10 VMs at once for migration. To migrate more machines, add them to groups in batches of 10.
 
 Enable replication as follows:
 
@@ -165,7 +224,9 @@ Enable replication as follows:
     - After initial replication finishes, delta replication begins. The process periodically replicates incremental changes to the source disks to the replica disks in Azure and the server is ready for migration in delta replication. 
 
 ## Track and migrate replicating servers
-This section explains how to track replicating servers and perform test and final migrations.
+To track overall migration progress, including wave migrations, see [Track wave migrations](track-wave-migrations.md).
+
+You can also track server replication specific information as follows:
 
 1. In Azure Catalyst project, go to **Manage** > **Server replication**.
 2. The following columns show the replication and migration status of your servers for which you initiated replication:
@@ -203,14 +264,23 @@ After validation is complete, select the menu on the right of the server, and th
      - **Pause replication**: Temporarily pauses replication for the server. Use this option to free up replication resources for higher-priority servers. Available only when the server is in **Delta sync**.
      - **Resume replication**: Resumes replication for a server that was previously paused.
      - **Stop replication**: Stops replication for the server when you no longer want to replicate or migrate it.
-     - **Repair replication**: Repairs replication when the server encounters issues that require the replication configuration to be recovered.
+     - **Repair replication**: Repairs or Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source. 
      - **Complete migration**: Stops replication, and cleans up temporary migration resources after you verify that the migrated Azure VM is working as expected.  
 
-
+     - **Repair replication**: Repairs or Resynchronizes the server when replication needs to be re-established to bring the replica back in sync with the source.
+     - **Complete migration**: Stops replication, and cleans up temporary migration resources after you verify that the migrated Azure VM is working as expected.
+       
+7. Update **Compute**, **Network**, and **Disk** settings after initiating replication: You can update the Compute, Network, and Disk settings (OS disk selection and disk name only) of a replicating VM when no replication or migration operations are actively running.
+     - **Delta sync**: Settings can be updated when the VM is in the Delta sync state and no delta synchronization cycle is in progress.
+     - **Initial replication**: If initial replication is queued or in progress, wait for the initial replication cycle to complete before updating the settings.
+     - **Active delta sync**: If a delta synchronization cycle is in progress, wait for the cycle to complete before making changes.
+     - **Migration**: Settings can't be updated once final migration has been initiated. Does not apply to Test Migration.
+       
     > [!NOTE]
-    > You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
-    >- Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
-    >- Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.hs.
+    > - After initiating final migration, you can't modify the Compute, Network, or Disk settings. To change these settings, stop replication and reinitiate it with the required configuration.
+    > - You can now register your servers running SQL Server with SQL VM RP to take advantage of automated patching, automated backup, and simplified license management by using SQL IaaS Agent Extension.
+    > - Select the servers replicating under **Manage** >**Server replication** page. In Compute and Network settings, select checkbox associated with register with SQL IaaS extension.
+    > - Select Azure Hybrid Benefit for SQL Server if you have SQL Server instances that are covered by active Software Assurance or SQL Server subscriptions and you want to apply the benefit to the machines you're migrating.
 
 
 ## Monitor and expedite migrations to remediate slow or stuck replications

@@ -1,8 +1,8 @@
 ---
 title: Metrics for Akri and connectors
 description: Available observability metrics for Akri and connectors to monitor the health and performance of your solution.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-akri
 ms.topic: reference

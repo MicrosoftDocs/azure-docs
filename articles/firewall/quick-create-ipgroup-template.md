@@ -6,7 +6,7 @@ author: duau
 ms.service: azure-firewall
 ms.topic: quickstart
 ms.date: 12/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - subject-armqs
   - mode-arm

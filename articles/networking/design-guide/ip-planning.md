@@ -1,8 +1,8 @@
 ---
 title: IP address planning for Azure virtual networks
 description: Plan your IP address allocation for Azure virtual networks. Learn about private address spaces, public IPs, subnet sizing, and IPv6 dual-stack support.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 11/24/2026
 ms.topic: concept-article

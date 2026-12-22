@@ -1,12 +1,12 @@
 ---
 title: Azure Firewall Premium in the Azure portal
 description: Learn about Azure Firewall Premium in the Azure portal.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 services: firewall
 ms.topic: how-to
 ms.date: 12/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a security administrator, I want to implement Azure Firewall Premium for my organization's network, so that I can enhance our security posture with advanced features like TLS inspection, IDPS, and URL filtering for regulated environments."
 ---

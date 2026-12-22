@@ -1,8 +1,8 @@
 ---
 title: Deploy custom WASM data flow transforms
 description: Learn how to build and deploy custom WebAssembly (WASM) transforms in Azure IoT Operations data flow graphs to process edge data beyond the built-in transforms.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

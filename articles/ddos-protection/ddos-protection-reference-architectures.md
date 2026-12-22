@@ -2,11 +2,11 @@
 title: Azure DDoS Protection reference architectures
 description: Learn Azure DDoS protection reference architectures.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: concept-article
 ms.date: 10/29/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: fasttrack-edit, linux-related-content
 # Customer intent: "As a network architect, I want to understand Azure DDoS Protection reference architectures, so that I can effectively design resilient and secure cloud applications against DDoS attacks."
 ---

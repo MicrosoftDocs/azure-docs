@@ -4,7 +4,7 @@ description: Understand Azure Load Balancer's key components and configurations 
 ms.service: azure-load-balancer
 ms.topic: concept-article
 ms.date: 08/04/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a cloud architect, I want to understand the components of Azure Load Balancer, so that I can configure it effectively to manage traffic distribution and ensure high availability for my applications."
 ---

@@ -1,8 +1,8 @@
 ---
 title: Upgrade versions
 description: Upgrade an Azure IoT Operations instance using the Azure portal or CLI.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.custom: devx-track-azurecli

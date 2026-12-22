@@ -4,7 +4,7 @@ description: Learn how to transfer Azure subscriptions from an MCA-Online billin
 author: CLodwigDocs
 ms.author: clodwig
 ms.reviewer: sakulkar
-ms.date: 10/13/2026
+ms.date: 12/08/2026
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: how-to

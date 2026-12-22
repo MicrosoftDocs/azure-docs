@@ -8,6 +8,8 @@ ms.topic: reference
 
 # Customer-managed keys for Azure Fluid Relay encryption
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 You can use your own encryption key to protect the data in your Azure Fluid Relay resource. When you specify a customer-managed key (CMK), that key is used to protect and control access to the key that encrypts your data. CMK offers greater flexibility to manage access controls.
 
 You must use one of the following Azure key stores to store your CMK:

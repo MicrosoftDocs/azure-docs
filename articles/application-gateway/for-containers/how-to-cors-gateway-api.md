@@ -2,11 +2,11 @@
 title: Configure CORS for Azure Application Gateway for Containers - Gateway API
 description: Learn how to configure Cross-Origin Resource Sharing (CORS) in Gateway API for Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 06/24/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud engineer, I want to enable Cross-Origin Resource Sharing (CORS) in Application Gateway for Containers, so that browsers can safely make cross-origin requests to my backend services without me modifying my application code.
 ---
 

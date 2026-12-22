@@ -3,8 +3,8 @@ title: Monitoring data reference for Azure Application Gateway
 description: This article contains important reference material you need when you monitor Azure Application Gateway.
 ms.date: 08/28/2026
 ms.topic: reference
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-application-gateway
 ms.custom:
   - horz-monitor

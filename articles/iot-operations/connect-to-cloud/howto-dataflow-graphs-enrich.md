@@ -1,8 +1,8 @@
 ---
 title: Enrich data flow graphs with datasets
 description: Enrich incoming messages in Azure IoT Operations data flow graphs with datasets read from the state store, so transform rules can reference contextual fields.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

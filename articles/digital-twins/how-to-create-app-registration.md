@@ -2,8 +2,8 @@
 title: Create an app registration with Azure Digital Twins access
 titleSuffix: Azure Digital Twins
 description: Create a Microsoft Entra app registration that can access Azure Digital Twins resources.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 03/10/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

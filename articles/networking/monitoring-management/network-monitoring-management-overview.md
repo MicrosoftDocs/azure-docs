@@ -5,8 +5,8 @@ description: Learn about network monitoring and management in Azure, and the ser
 ms.service: azure-network-watcher
 ms.topic: overview
 ms.date: 07/20/2026
-ms.author: mbender
-author: mbender-ms
+ms.author: diberry
+author: diberry
 ms.reviewer: halkazwini
 ms.custom: portfolio-consolidation-2025
 #customer intent: As a network administrator, I want to understand the network monitoring and management services available in Azure so that I can choose the right solution for my scenario.

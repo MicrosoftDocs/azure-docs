@@ -3,11 +3,11 @@ title: Certificates required to allow backend servers
 titleSuffix: Azure Application Gateway
 description: This article provides examples of how a TLS/SSL certificate can be converted to authentication certificate and trusted root certificate that are required to allow backend instances in Azure Application Gateway
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 06/27/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network administrator, I want to export authentication and trusted root certificates from backend certificates, so that I can configure Azure Application Gateway for end-to-end TLS encryption and ensure secure communication between backend servers."
 ---

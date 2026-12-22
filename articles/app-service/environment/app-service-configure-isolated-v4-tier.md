@@ -33,7 +33,7 @@ To scale up an app to Isolated v4:
 The Isolated v4 tier is available in App Service Environment v3. It supports Windows code apps, Linux code apps, Linux custom containers, and Windows containers.
 
 > [!NOTE]
-> Windows containers don't support large SKUs (`I4V4` and larger, and the memory-optimized `I1mV4`–`I5mV4` SKUs) in some regions. This behavior matches Isolated v2.
+> Windows containers don't support large SKUs (`I4V4` and larger) or memory-optimized SKUs (`I1mV4`–`I5mV4`) in some regions. For Isolated v2 restrictions, see [App Service Environment pricing tiers](overview.md#pricing-tiers).
 
 Isolated v4 and its SKUs are available in select Azure regions. Microsoft continually adds availability to other regions. To check regional availability for a specific Isolated v4 offering, run the following Azure CLI command in [Azure Cloud Shell](../../cloud-shell/overview.md). Substitute *I1V4* with the desired SKU:
 

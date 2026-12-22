@@ -7,7 +7,7 @@ ms.date: 12/07/2026
 ms.topic: tutorial
 ms.service: cost-management-billing
 ms.subservice: azure-hybrid-benefit
-ms.reviewer: primittal
+ms.reviewer: benshy
 #customer intent: As a billing administrator, I want to learn how to assign SQL Server licenses in Azure using centrally managed Azure Hybrid Benefit.
 ---
 

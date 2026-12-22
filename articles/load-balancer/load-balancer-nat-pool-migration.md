@@ -2,12 +2,12 @@
 title: Migrate from Inbound NAT rules version 1 to version 2 
 description: Learn how to migrate Azure Load balancer from inbound NAT rules version 1 to version 2.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 01/28/2025
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 # Customer intent: As a cloud architect, I want to migrate inbound NAT rules from version 1 to version 2 for multiple VMs or VMSS in Azure Load Balancer, so that I can ensure compliance with the upcoming retirement timeline and leverage improved deployment efficiency and optimized updates for my backend infrastructure.
 ---
 

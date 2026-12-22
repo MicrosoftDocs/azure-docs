@@ -1,8 +1,8 @@
 ---
 title: Configure the connector for OPC UA
 description: Configure OPC UA devices, assets, datasets, data points, events, and advanced data collection for Azure IoT Operations.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

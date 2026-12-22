@@ -3,7 +3,7 @@ title: Performance and scalability checklist for Table storage
 titleSuffix: Azure Storage
 description: A checklist of proven practices for use with Table storage in developing high-performance applications.
 services: storage
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.service: azure-table-storage
 ms.topic: overview

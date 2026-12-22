@@ -1,11 +1,11 @@
 ---
 title: Azure Firewall Policy Analytics
 description: Learn how Azure Firewall Policy Analytics provides insights and centralized visibility to help you optimize firewall rules and policies.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 11/04/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As an IT administrator managing network security, I want to utilize Policy Analytics for Azure Firewall, so that I can optimize and automate firewall rules and policies, reducing the risks of misconfiguration and enhancing the security posture of the organization."
 ---
 

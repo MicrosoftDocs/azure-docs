@@ -1,8 +1,8 @@
 ---
 title: Deploy IPAM pools and static CIDRs with Azure Virtual Network Manager - Bicep
 description: Deploy IPAM pools and static CIDRs with Azure Virtual Network Manager using Bicep. Create non-overlapping address spaces and associate existing virtual networks in minutes.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: quickstart
 ms.date: 07/29/2026

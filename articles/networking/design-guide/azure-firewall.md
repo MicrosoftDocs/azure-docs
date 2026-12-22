@@ -1,8 +1,8 @@
 ---
 title: Azure Firewall and traffic inspection
 description: Design your network security with Azure Firewall. Compare Basic, Standard, and Premium tiers for centralized traffic inspection and threat protection.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

@@ -3,7 +3,7 @@ title: Deploy Microsoft Discovery across Azure regions
 description: Learn how to deploy Microsoft Discovery control-plane resources in a supported home region and managed compute and infrastructure resources in another Azure region.
 author: anzaman
 ms.author: alzam
-ms.date: 11/17/2026
+ms.date: 12/14/2026
 ms.topic: how-to
 ms.service: azure
 ---
@@ -13,6 +13,9 @@ ms.service: azure
 In this article, you deploy Microsoft Discovery across two Azure regions. You create Discovery control-plane resources in a supported Discovery home region and deploy the associated compute, networking, and storage resources in a target region.
 
 This configuration can help you use capacity and quota in another region, place compute closer to users or data, and help meet regional compliance or data residency requirements.
+
+> [!IMPORTANT]
+> The target region sets where the managed resources and the data that they store at rest are located. It doesn't set where Foundry processes prompts and responses. Discovery creates model deployments with the `GlobalStandard` deployment type by default, which can process prompts and responses in any Azure geography where the model is deployed. If you have data-residency requirements, see [Model deployment types and data residency](concept-model-deployment-data-residency.md) before you deploy.
 
 ## Prerequisites
 
@@ -133,7 +136,7 @@ In a cross-region deployment, bulk customer data moves directly between authoriz
 - Tools write generated output files back to customer storage.
 - Discovery Studio receives summarized results and explicitly requested, size-limited data previews. It doesn't receive raw bulk customer data.
 - The home-region control plane handles authorization context, resource metadata, provisioning, and operation status. It doesn't transport or persist bulk customer data payloads.
-- Foundry and supporting workspace runtime resources run in the effective target region.
+- Foundry and supporting workspace runtime resources are located in the effective target region. The model deployment type, not the region, determines where Foundry processes prompts and responses. See [Model deployment types and data residency](concept-model-deployment-data-residency.md).
 
 :::image type="content" source="./media/how-to-deploy-across-regions/data-flow.png" alt-text="Diagram that shows customer data flowing between authorized storage and compute resources in the target region while the home-region control plane handles authorization and metadata." lightbox="./media/how-to-deploy-across-regions/data-flow.png":::
 

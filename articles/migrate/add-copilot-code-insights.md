@@ -6,7 +6,7 @@ author: sudesai
 ms.author: sudesai
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
-ms.date: 10/23/2025
+ms.date: 12/22/2026
 ms.update-cycle: 180-days
 ms.custom: engagement-fy24
 # Customer intent: As a cloud administrator, I want to add code insights by using GitHub Copilot modernization so that I can improve assessments.
@@ -63,7 +63,7 @@ For detailed installation steps, see the Modernize CLI [instructions](/azure/dev
 
     - On the Azure Catalyst **Overview** page, under **Explore Applications**, select **Applications**.
     - On the Azure Catalyst **Overview** page, under **Explore inventory**, select **Web apps**.
-    - On the Azure Catalyst **Overview** page, under **Decide and Plan**, select **Assessments**. Choose the relevant application assessment or web app assessment.
+    - On the Azure Catalyst **Overview** page, under **Plan**, select **Assessments**. Choose the relevant application assessment or web app assessment.
 
 1. Select the applications or web apps for which you want to add code insights. Then select **Add code insights** > **GitHub Copilot modernization**.
 
@@ -162,7 +162,7 @@ You can generate a code assessment report by using the GitHub Copilot modernizat
 
     - On the Azure Catalyst **Overview** page, under **Explore inventory**, select **Web apps**.
     - On the Azure Catalyst **Overview** page, under **Explore Applications**, select **Applications**.
-    - On the Azure Catalyst **Overview** page, under **Decide and Plan**, select **Assessments**. Choose the application assessment or web app assessment.
+    - On the Azure Catalyst **Overview** page, under **Plan**, select **Assessments**. Choose the application assessment or web app assessment.
 
 1. Select the applications or web apps for which you want to add code insights. Then select **Add code insights** > **GitHub Copilot modernization**.
 
@@ -288,7 +288,7 @@ Collect the following GitHub app details and private key, and create a GitHub co
 
     - On the Azure Catalyst **Overview** page, under **Explore inventory**, select **Web apps**.
     - On the Azure Catalyst **Overview** page, under **Explore Applications**, select **Applications**.
-    - On the Azure Catalyst **Overview** page, under **Decide and Plan**, select **Assessments**. Choose the application assessment or web app assessment.
+    - On the Azure Catalyst **Overview** page, under **Plan**, select **Assessments**. Choose the application assessment or web app assessment.
 1. Under **Add code insights**, select **Using GitHub Copilot assessment**.
 
     :::image type="content" source="./media/add-copilot-code-insights/github-copilot-assessment.png" alt-text="Screenshot that shows how to add code insights by using a GitHub copilot assessment." lightbox="./media/add-copilot-code-insights/github-copilot-assessment.png":::

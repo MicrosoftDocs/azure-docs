@@ -1,8 +1,8 @@
 ---
 title: What is Azure Firewall?
 description: Azure Firewall is a cloud-native, intelligent network firewall security service that offers top-tier threat protection for your Azure cloud workloads.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: overview
 ms.custom: mvc, references_regions

@@ -2,10 +2,10 @@
 title: Inline L7 DDoS Protection with Gateway Load Balancer and partner NVAs
 description: Learn how to create and enable inline L7 DDoS Protection with Gateway Load Balancer and Partner NVAs
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: how-to
-ms.author: duau
+ms.author: diberry
 ms.date: 03/17/2026
 # Customer intent: As a network security engineer, I want to implement inline L7 DDoS protection using a Gateway Load Balancer and partner NVAs, so that I can ensure real-time traffic inspection and minimize latency for sensitive workloads against DDoS attacks.
 ---

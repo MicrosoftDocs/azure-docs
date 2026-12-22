@@ -1,8 +1,8 @@
 ---
 title: 'Quickstart: Create and modify an ExpressRoute circuit using Azure PowerShell'
 description: This quickstart shows you how to create, provision, verify, update, delete, and deprovision an ExpressRoute circuit.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.date: 03/16/2026
 ms.topic: quickstart
 ms.service: azure-expressroute

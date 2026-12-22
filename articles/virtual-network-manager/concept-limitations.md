@@ -1,8 +1,8 @@
 ---
 title: Limitations with Azure Virtual Network Manager
 description: Learn about current limitations when you're using Azure Virtual Network Manager to manage virtual networks.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 09/16/2026

@@ -27,6 +27,8 @@ The syntax for exporting functionality for use in other Bicep files is:
 
 ## Import variables, types, and functions
 
+Imports are resolved when the Bicep file is compiled. The imported declarations are copied into the importing template, and any expressions they contain, such as `resourceGroup().location`, are evaluated in the importing deployment. For more information, see [When Bicep values are evaluated](./evaluation-phases.md).
+
 The syntax for importing functionality from another Bicep file is:
 
 ```bicep

@@ -2,11 +2,11 @@
 title: 'Configure peering for ExpressRoute circuit - Azure portal'
 description: This guide shows you how to create and provision ExpressRoute private and Microsoft peering using the Azure portal.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 06/23/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ---
 

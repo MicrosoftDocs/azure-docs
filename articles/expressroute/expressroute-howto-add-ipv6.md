@@ -7,7 +7,7 @@ ms.service: azure-expressroute
 ms.custom: devx-track-azurecli, devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 09/05/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Add IPv6 support for private peering

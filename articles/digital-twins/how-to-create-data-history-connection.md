@@ -2,8 +2,8 @@
 title: Create a data history connection
 titleSuffix: Azure Digital Twins
 description: See how to set up a data history connection for historizing Azure Digital Twins updates into Azure Data Explorer.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 03/07/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

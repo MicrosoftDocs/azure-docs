@@ -2,7 +2,7 @@
 title: "include file"
 description: "include file"
 services: storage
-author: pauljewellmsft
+author: diberry
 ms.service: azure-storage
 ms.topic: "include"
 ms.date: 07/08/2025

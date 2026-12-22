@@ -2,12 +2,12 @@
 title: 'Verify a gateway connection'
 titleSuffix: Azure VPN Gateway
 description: Learn how to verify a virtual network VPN Gateway connection.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.custom: devx-track-azurecli
 ms.topic: how-to
 ms.date: 03/31/2025
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to verify the VPN gateway connection, so that I can ensure secure and reliable communication between my networks.
 ---
 # Verify a connection for VPN Gateway

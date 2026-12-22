@@ -2,11 +2,11 @@
 title: Path, header, and query string routing with Application Gateway for Containers - Gateway API
 description: Learn how to configure Application Gateway for Containers with support with path, header, and query string routing.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
 ms.date: 11/05/2024
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud operator, I want to configure path, header, and query string routing for my application using Gateway API, so that I can manage traffic and direct requests to the appropriate backend services efficiently."
 ---
 

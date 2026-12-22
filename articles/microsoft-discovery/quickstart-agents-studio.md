@@ -5,7 +5,7 @@ author: surajmb
 ms.author: surmb
 ms.service: azure
 ms.topic: quickstart
-ms.date: 10/01/2026
+ms.date: 12/04/2026
 ms.custom:
   - template-quickstart
 
@@ -70,7 +70,7 @@ In this example, create a basic Chemistry Agent that answers questions about che
 1. Under **Model**, select the model deployment created in the [previous tutorial](./quickstart-infrastructure.md#6-create-chat-model-deployment).
 
    > [!NOTE]
-   > The following parameters are currently unsupported with reasoning models: `temperature`, `top_p`. To learn more about reasoning models, see [Azure OpenAI reasoning models](/azure/foundry/openai/how-to/reasoning#not-supported).
+   > The following parameters are currently unsupported with reasoning models: `temperature`, `top_p`. To learn more about reasoning models, see [Azure OpenAI reasoning models](/azure/foundry/openai/how-to/reasoning#unsupported-parameters).
 
 1. Enter the agent **Instructions**. For example:
    ```

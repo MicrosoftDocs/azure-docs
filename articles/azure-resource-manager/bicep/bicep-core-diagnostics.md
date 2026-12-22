@@ -7,7 +7,7 @@ ms.custom:
   - devx-track-bicep
   - devx-track-arm-template
   - build-2025
-ms.date: 12/06/2026
+ms.date: 12/07/2026
 ---
 
 # Bicep core diagnostics
@@ -424,8 +424,14 @@ You can suppress Bicep diagnostic codes by using `disable-next-line` and `disabl
 | <a id='BCP449' />BCP449 | Error | The 'brfs' module reference scheme is for internal use only. Use a 'br/:' reference with a configured 'mapToFilePath' alias instead. |
 | <a id='BCP450' />BCP450 | Error | Configuration file isn't found. Feature `<feature-name>` requires a configuration file. |
 | <a id='BCP451' />BCP451 | Error | The OCI artifact module alias `<alias-name>` has an invalid `mapToFilePath` path `<path>`: `<reason>` |
+| <a id='BCP452' />BCP452 | Error | The imported symbol `<symbol-name>` can't be used in a `.bicepparam` file because it depends on deployment-context functions: `<function-names>`. Imported declarations can only use functions that can be evaluated while building the parameters file. |
+| <a id='BCP453' />BCP453 | Error | The `extends` value in the Bicep configuration file `<config-file>` must be a relative path. Absolute paths aren't allowed. |
+| <a id='BCP454' />BCP454 | Error | A cycle was detected in the Bicep configuration `extends` chain starting from `<config-file>`: `<cycle>`. |
+| <a id='BCP455' />BCP455 | Error | The Bicep configuration `extends` chain starting from `<config-file>` exceeds the maximum allowed depth of 64. |
 | <a id='BCP456' />[BCP456](./diagnostics/bcp456.md) | Error in CLI; Warning in language server | The installed Bicep CLI version `<running-version>` doesn't satisfy the version constraint `<constraint>` specified by the `bicep.version` property in the Bicep configuration `<config-file>`. |
 | <a id='BCP457' />[BCP457](./diagnostics/bcp457.md) | Warning | The installed Bicep CLI version `<running-version>` couldn't be parsed, so the `bicep.version` constraint `<constraint>` specified by the Bicep configuration `<config-file>` couldn't be checked. |
+| <a id='BCP458' />BCP458 | Error | The cloud profile `<profile-name>` selected by the Bicep configuration file `<config-file>` isn't trusted. Use a built-in cloud profile or approve the exact custom profile through the `BICEP_TRUSTED_CLOUDS` environment variable. |
+| <a id='BCP459' />BCP459 | Warning | The `BICEP_TRUSTED_CLOUDS` environment variable is invalid and custom cloud trust entries were ignored: `<parsing-error>` |
 
 ## Next steps
 

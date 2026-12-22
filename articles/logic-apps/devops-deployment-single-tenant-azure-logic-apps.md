@@ -7,7 +7,7 @@ ms.reviewers: estfan, azla
 ms.topic: concept-article
 ms.update-cycle: 365-days
 ai-usage: ai-assisted
-ms.date: 05/12/2026
+ms.date: 11/13/2026
 # Customer intent: As an automation and integration developer who works with Azure Logic Apps, I want to learn about DevOps deployment support for Standard logic app workflows.
 ---
 
@@ -134,6 +134,44 @@ The following example shows how the service provider connection for an Azure Ser
    <...>
 }
 ```
+
+<a name="escape-literal-connection-parameter-values"></a>
+
+#### Escape literal connection parameter values
+
+In Standard logic apps, the runtime evaluates string values in **connections.json**, under `serviceProviderConnections.<connection-name>.parameterValues`, using [Workflow Definition Language expression rules](workflow-definition-language-schema.md#expressions). These rules also apply to values that you enter in the designer when it tests a built-in connection, including passwords and other secrets. A value that starts with `@` or contains `@{` can be interpreted as an expression rather than literal text.
+
+To use a literal value instead of an expression, follow these rules:
+
+- If the value starts with `@`, add one `@` at the beginning. The leading `@@` makes the entire remaining value literal, including any later `@{` sequences. Don't add extra escape characters to those later sequences.
+- If the value doesn't start with `@` but contains `@{`, replace each literal `@{` with `@@{`.
+
+The following examples use placeholder values:
+
+| Literal value required by the connection | Value to enter in the designer or directly in `parameterValues` |
+| --- | --- |
+| `@sample!` | `@@sample!` |
+| `sample@{text}` | `sample@@{text}` |
+| `@sample@{!xyz` | `@@sample@{!xyz` |
+| `sample@example` | `sample@example` |
+
+For example, entering `@@sample@{!xyz` produces the literal value `@sample@{!xyz`. The runtime doesn't parse the later `@{` as an expression, even though the sequence has no closing brace. Entering `@@sample@@{!xyz` instead produces `@sample@@{!xyz`, which is a different value.
+
+These rules describe service provider connection parameters, not managed connector connection fields. Don't escape intentional expressions, such as `@appsetting('sftp_password')`.
+
+##### Values stored in app settings
+
+For connection parameters stored in app settings, the designer saves the unescaped literal value in the app setting and writes an `appsetting()` reference in **connections.json**. The escaped value is used only for the connection test. For example:
+
+```json
+"parameterValues": {
+   "password": "@appsetting('sftp_password')"
+}
+```
+
+The runtime evaluates the `@appsetting('sftp_password')` reference, but doesn't evaluate the returned string again as a workflow expression. If you edit the app setting directly, store the original literal value, such as `@sample@{!xyz`, without adding workflow expression escape characters. The same rule applies to app setting values in the `Values` object in **local.settings.json**.
+
+For sensitive values, follow the authentication and secret-storage recommendations in [Service provider connections](#service-provider-connections) rather than storing secrets directly in **connections.json**.
 
 <a name="managed-connections"></a>
 

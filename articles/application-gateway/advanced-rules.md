@@ -2,10 +2,10 @@
 title: Advanced routing rules on Azure Application Gateway - Preview
 description: Learn about the components and concepts of the Advanced Rules Engine feature in Azure Application Gateway.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.date: 10/28/2026
-ms.author: mbender
+ms.author: diberry
 ms.topic: concept-article
 # Customer intent: "As a cloud architect, I want to configure advanced rule on an application gateway, so that I can manage traffic based on HTTP request attributes."
 ---

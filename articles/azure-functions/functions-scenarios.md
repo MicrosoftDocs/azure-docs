@@ -9,7 +9,7 @@ ms.custom:
   - build-2025
 ms.collection:
   - ce-skilling-ai-copilot
-ms.date: 09/09/2026
+ms.date: 12/14/2026
 ms.update-cycle: 180-days
 zone_pivot_groups: programming-languages-set-functions
 ---
@@ -187,10 +187,13 @@ Some business events require reasoning before your application can decide what t
 
 For example, a hosted skill can classify an incoming complaint and route it to the appropriate queue. For more complex work, a dynamic workflow can create a durable, multistep plan that runs tasks in parallel, waits for external conditions, and resumes after worker restarts.
 
+You can also add a hosted skill to one step of an existing function app. Your code keeps control of the workflow and calls the hosted skill only when that step needs reasoning.
+
 :::image type="content" source="media/functions-scenarios/ai-reasoning-business-events.png" alt-text="Diagram showing events, messages, and schedules starting a hosted skill on Azure Functions, which uses a Foundry model and can call tools, APIs, connectors, and actions." lightbox="media/functions-scenarios/ai-reasoning-business-events-expanded.png":::
 
 + [Quickstart: Build an event-driven AI app with Azure Functions hosted skills](scenario-hosted-skills.md)
 + [How-to: Create and run dynamic workflows with Azure Functions hosted skills](functions-hosted-skills-dynamic-workflows-how-to.md)
++ [Reference: Hosted Skill bindings for Python](functions-hosted-skills-bindings.md)
 + [Sample: Event-driven hosted skills app](https://github.com/Azure-Samples/functions-quickstart-serverless-agents-azd)
 + [Sample: Workflow incident triage](https://github.com/Azure/azure-functions-agents-runtime/tree/main/samples/workflow-incident-triage)
 + [Overview: Azure Functions hosted skills](functions-hosted-skills.md)

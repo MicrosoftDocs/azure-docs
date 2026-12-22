@@ -2,14 +2,14 @@
 title: Azure data security and encryption best practices
 description: Learn best practices for Azure data security and encryption, including data at rest, data in transit, key management, and data classification.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 17ba67ad-e5cd-4a8f-b435-5218df753ca4
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.date: 12/18/2026
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---
@@ -56,27 +56,31 @@ Most Azure services, such as Azure Storage and Azure SQL Database, encrypt data 
 
 - **Use encryption to help mitigate risks related to unauthorized data access**: Encrypt your services before you write sensitive data to them.
 
-- **Understand key rotation behavior**: When you rotate a key encryption key (KEK), the service re-wraps the data encryption keys (DEKs) with the new key version. The underlying data itself isn't re-encrypted. Both old and new key versions must remain enabled until re-wrapping is complete. For more information, see [Configure key auto-rotation in Azure Key Vault](/azure/key-vault/keys/how-to-configure-key-rotation).
+- **Understand key rotation behavior**: When you rotate a key encryption key (KEK) in Azure Key Vault or Azure Key Vault Managed HSM, the key store creates a new key version, and the service re-wraps the data encryption keys (DEKs) with that version. The underlying data itself isn't re-encrypted. Keep older key versions enabled until re-wrapping is complete and no backups or replicas depend on them. For more information, see [Configure cryptographic key auto-rotation in Azure Key Vault](/azure/key-vault/keys/how-to-configure-key-rotation) and [Configure key autorotation in Azure Key Vault Managed HSM](/azure/key-vault/managed-hsm/key-rotation).
 
-- **Respond to suspected key compromise by rotating first**: If you suspect a customer-managed key is compromised, rotate to a new key and reconfigure dependent services before disabling or deleting the old key. Disabling or deleting a key immediately takes dependent services offline but doesn't re-encrypt any data encryption keys. The keys remain at risk of decryption by the compromised key encryption key. For the full incident response procedure, see [Backup security considerations](/azure/key-vault/general/backup#security-considerations).
+- **Respond to suspected key compromise by replacing the key before disabling it**: If you suspect a customer-managed key is compromised, revoke unneeded access to the vault, create a new key (not a new version of the compromised key) in a separate vault with tightly restricted access, and reconfigure dependent services before disabling or deleting the old key. Disabling or deleting a key immediately takes dependent services offline but doesn't re-encrypt any data encryption keys. The keys remain at risk of decryption by the compromised key encryption key. For more information, see [Security considerations](/azure/key-vault/general/backup#security-considerations).
 
-- **Use RSA-OAEP-256 for key wrapping**: Microsoft recommends RSA-OAEP-256 as the wrapping algorithm for customer-managed keys. RSA-OAEP without the `-256` suffix uses SHA-1 and is legacy.
+- **Plan key availability for recovery**: Backing up or replicating encrypted data doesn't ensure that you can decrypt it elsewhere. Make sure the keys that protect your data and backups are available in each region where you restore or fail over, and test recovery. For more information, see [Manage encryption keys across Azure regions](/azure/architecture/security/multiregion-keys).
+
+- **Use RSA-OAEP-256 for key wrapping**: Microsoft recommends RSA-OAEP-256 as the wrapping algorithm for customer-managed keys. RSA-OAEP without the `-256` suffix uses SHA-1 and is legacy. RSA-OAEP-256 is a classical algorithm, not a post-quantum migration path. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
 
 Organizations that don't enforce data encryption are more exposed to data-confidentiality problems. Companies also must prove that they are diligent and using correct security controls to enhance their data security to comply with industry regulations.
 
 ## Protect data in transit
 
-Make protecting data in transit an essential part of your data protection strategy. Because data moves back and forth from many locations, use SSL/TLS protocols to exchange data across different locations. In some circumstances, you might want to isolate the entire communication channel between your on-premises and cloud infrastructures by using a VPN.
+Make protecting data in transit an essential part of your data protection strategy. Because data moves back and forth from many locations, use TLS protocols to exchange data across different locations. In some circumstances, you might want to isolate the entire communication channel between your on-premises and cloud infrastructures by using a VPN.
 
 For data moving between your on-premises infrastructure and Azure, consider appropriate safeguards such as HTTPS or VPN. When sending encrypted traffic between an Azure virtual network and an on-premises location over the public internet, use [Azure VPN Gateway](../../vpn-gateway/vpn-gateway-about-vpngateways.md).
 
-The following best practices apply to Azure VPN Gateway, SSL/TLS, and HTTPS.
+The following best practices apply to Azure VPN Gateway, TLS, and HTTPS.
+
+- **Use TLS 1.3 where supported**: Use TLS 1.2 or later, and enable TLS 1.3 where clients and services support it. Don't use TLS 1.1 or earlier. Hybrid post-quantum key exchange requires TLS 1.3, but setting TLS 1.3 as the minimum doesn't make hybrid key exchange mandatory. TLS 1.3 clients that support only classical key exchange can still connect unless a service's key exchange policy excludes classical methods. For more information, see [TLS encryption](encryption-overview.md#tls-encryption) and [Implement TLS 1.3 with hybrid post-quantum key exchange](/security/saf/foundations/tls-1-3).
 
 - **Secure access from multiple workstations located on-premises to an Azure virtual network**: Use [site-to-site VPN](../../vpn-gateway/tutorial-site-to-site-portal.md).
 
 - **Secure access from an individual workstation located on-premises to an Azure virtual network**: Use [point-to-site VPN](../../vpn-gateway/vpn-gateway-howto-point-to-site-classic-azure-portal.md).
 
-- **Move larger data sets over a dedicated high-speed WAN link**: Use [ExpressRoute](../../expressroute/expressroute-introduction.md). If you use ExpressRoute, you can also encrypt the data at the application level by using SSL/TLS or other protocols for extra protection.
+- **Move larger data sets over a dedicated high-speed WAN link**: Use [ExpressRoute](../../expressroute/expressroute-introduction.md). If you use ExpressRoute, you can also encrypt the data at the application level by using TLS or other protocols for extra protection.
 
 - **Interact with Azure Storage through the Azure portal**: All transactions use HTTPS. You can also use [Storage REST API](/rest/api/storageservices/) over HTTPS to interact with [Azure Storage](../../storage/common/storage-introduction.md).
 

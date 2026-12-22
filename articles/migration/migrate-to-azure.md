@@ -114,6 +114,7 @@ Use the following tools to support migration tasks regardless of your source pla
 | Tool | Purpose |
 |------|---------|
 | [Azure Catalyst](/azure/migrate/migrate-services-overview) | Discover and assess migration assets, including infrastructure, applications, and data components. |
+| [Terraform](/azure/developer/terraform/overview) | Keep your Terraform workflow by defining Azure resources in a separate configuration with its own state. Moving [Terraform state to Azure Storage](/azure/developer/terraform/store-state-in-azure-storage) doesn't migrate your resources or data. |
 | Well-Architected Review assessment of the source platform | Review and measure the business goals of your architecture on the source platform. This assessment from your source cloud provider helps you set a baseline for your expectations on Azure. |
 | [Azure Well-Architected Review assessment](/assessments/azure-architecture-review/) | Evaluate your architecture decisions to identify regressions from the source baseline and explore optimization opportunities. |
 

@@ -41,6 +41,8 @@ To verify you've installed the extension, open any file with the `.bicep` file e
 
 If you get an error during installation, see [Troubleshoot Bicep installation](installation-troubleshoot.md).
 
+The extension includes its own Bicep language server, so its version can differ from the Bicep CLI that Azure CLI, Azure PowerShell, or your pipelines use. To compare versions and check feature requirements, see [Bicep feature availability and version requirements](./feature-availability.md).
+
 You can deploy your Bicep files directly from the Visual Studio Code editor. For more information, see [Deploy Bicep files with Visual Studio Code](deploy-vscode.md).
 
 ### Configure Bicep extension

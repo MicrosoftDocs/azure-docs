@@ -3,7 +3,7 @@ title: Bicep functions - CIDR
 description: Describes the functions to use in a Bicep file to manipulate IP addresses and create IP address ranges.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 
 # CIDR functions for Bicep
@@ -26,7 +26,16 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-An object that contains various properties of the address range.
+An object that contains the following properties of the address range:
+
+| Property | Type | Description |
+|:-|:-|:-|
+| network | string | The network address of the CIDR range. |
+| netmask | string | The subnet mask of the CIDR range. |
+| broadcast | string | The broadcast address of the CIDR range. **IPv4 only**—this property isn't returned for IPv6 ranges, so accessing `.broadcast` on an IPv6 result fails at deployment time (or with `BCP338` when evaluated in a `.bicepparam` file). |
+| firstUsable | string | The first usable host address in the range. |
+| lastUsable | string | The last usable host address in the range. |
+| cidr | int | The CIDR prefix length. |
 
 ### Examples
 
@@ -80,8 +89,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:-|:-|:-|:-|
 | network | Yes | string | String containing an IP address range to convert in CIDR notation. |
-| newCIDR | Yes | int | An integer representing the CIDR to be used to subnet. This value should be equal or larger than the CIDR value in the `network` parameter. |
-| subnetIndex | Yes | int | Index of the desired subnet IP address range to return. |
+| newCIDR | Yes | int | An integer representing the CIDR to be used to subnet. This value must be greater than or equal to the CIDR value in the `network` parameter, and within the valid prefix range for the address family (up to `32` for IPv4 or `128` for IPv6). |
+| subnetIndex | Yes | int | Zero-based, non-negative index of the desired subnet IP address range to return. Must be between `0` and `2^(newCIDR - originalCIDR) - 1`; negative or out-of-range indexes fail evaluation. |
 
 ### Return value
 
@@ -117,10 +126,10 @@ The preceding example returns the following array:
 
 ```json
 [
-  "fdad:3236:5555::/52"
-  "fdad:3236:5555:1000::/52"
-  "fdad:3236:5555:2000::/52"
-  "fdad:3236:5555:3000::/52"
+  "fdad:3236:5555::/52",
+  "fdad:3236:5555:1000::/52",
+  "fdad:3236:5555:2000::/52",
+  "fdad:3236:5555:3000::/52",
   "fdad:3236:5555:4000::/52"
 ]
 ```
@@ -145,7 +154,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 |:-|:-|:-|:-|
 | network | Yes | string | String containing an IP network to convert. The provided string must be in the correct networking format. |
-| hostIndex | Yes | int | The index determines the host IP address to be returned. If you use the value `0`, it gives you the first usable IP address for a non-Azure network. However, if you use `3`, it provides you with the first usable IP address for an Azure subnet.|
+| hostIndex | Yes | int | The zero-based, non-negative index of the host IP address to return. Use `0` for the first usable IP address on a non-Azure network, or `3` for the first usable IP address in an Azure subnet. For IPv4, valid indexes range from `0` to `2^(32 - cidr) - 3` (excluding the network and broadcast addresses); IPv4 `/31` and `/32` ranges have no usable host addresses and fail for `hostIndex` `0`. Don't use negative indexes (they aren't supported for indexing from the end of the range). |
 
 ### Return value
 
@@ -163,10 +172,10 @@ The preceding example returns the following array:
 
 ```json
 [
-  "10.144.3.1"
-  "10.144.3.2"
-  "10.144.3.3"
-  "10.144.3.4"
+  "10.144.3.1",
+  "10.144.3.2",
+  "10.144.3.3",
+  "10.144.3.4",
   "10.144.3.5"
 ]
 ```
@@ -181,10 +190,10 @@ The preceding example returns the following array:
 
 ```json
 [
-  "fdad:3236:5555:3000::1"
-  "fdad:3236:5555:3000::2"
-  "fdad:3236:5555:3000::3"
-  "fdad:3236:5555:3000::4"
+  "fdad:3236:5555:3000::1",
+  "fdad:3236:5555:3000::2",
+  "fdad:3236:5555:3000::3",
+  "fdad:3236:5555:3000::4",
   "fdad:3236:5555:3000::5"
 ]
 ```

@@ -1,11 +1,11 @@
 ---
 title: Azure Firewall preview features
 description: Learn about Azure Firewall preview features that are publicly available for deployment and testing.
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 11/04/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As a network administrator, I want to explore and test Azure Firewall preview features, so that I can enhance our security configurations and monitor health more effectively before they reach general availability."
 ---
 

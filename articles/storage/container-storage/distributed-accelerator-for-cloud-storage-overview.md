@@ -132,6 +132,7 @@ Use another Azure storage option when your workload needs capabilities outside t
 ## Next steps
 
 - [Get started with distributed accelerator for cloud storage on AKS](distributed-accelerator-for-cloud-storage-quickstart.md).
+- [Compare Azure VM specifications for DACS cache servers](https://github.com/Azure-Samples/azure-container-storage-samples/blob/main/dacs/azure_vm_configs/AGENT.md).
 - [Use distributed accelerator for cloud storage with BlobFuse2](use-distributed-accelerator-for-cloud-storage-blobfuse2.md).
 - [Use distributed accelerator for cloud storage with the Python client](use-distributed-accelerator-for-cloud-storage-python.md).
 - [Manage distributed accelerator for cloud storage](manage-distributed-accelerator-for-cloud-storage.md).

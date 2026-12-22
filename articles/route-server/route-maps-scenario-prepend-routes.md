@@ -1,8 +1,8 @@
 ---
 title: Prepend routes by using route maps for Azure Route Server
 description: Learn how to use route maps for Azure Route Server to prepend ASNs to the AS path of BGP routes and influence downstream path selection.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ai-usage: ai-assisted

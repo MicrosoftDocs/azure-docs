@@ -4,8 +4,8 @@ description: Start here to learn how to monitor Azure Load Balancer by using Azu
 ms.date: 08/21/2024
 ms.custom: horz-monitor, template-how-to, subject-monitoring, engagement-fy23, devx-track-azurecli, devx-track-azurepowershell
 ms.topic: concept-article
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 # Customer intent: As a cloud administrator, I want to monitor the performance and health of my Azure Load Balancer, so that I can ensure efficient traffic distribution and troubleshoot potential issues promptly.
 ---

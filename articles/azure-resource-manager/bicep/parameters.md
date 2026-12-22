@@ -5,7 +5,7 @@ ms.topic: how-to
 ms.custom:
   - devx-track-bicep
   - build-2025
-ms.date: 08/10/2026
+ms.date: 12/02/2026
 ---
 
 # Parameters in Bicep
@@ -207,11 +207,15 @@ See [Elevate error level](./user-defined-data-types.md#elevate-error-level).
 
 ### Secure parameters
 
-You can mark string or object parameters as secure. When a parameter is decorated with `@secure()`, Azure Resource Manager treats the parameter value as sensitive, preventing it from being logged or displayed in deployment history, Azure portal, or command-line outputs.
+You can mark string or object parameters as secure. When you decorate a parameter with `@secure()`, Azure Resource Manager doesn't store its value in deployment history or display it as a parameter value in the Azure portal, Azure CLI, or Azure PowerShell.
+
+This protection doesn't encrypt secrets in Bicep source files, parameters files, or generated build artifacts. It also doesn't automatically protect every use of a parameter: scripts, applications, and resource providers can still expose it in logs, outputs, or non-secure resource properties. Passing secret-related linter rules isn't proof of end-to-end secret safety. Protect the secret's source and generated files, and review each consumer.
 
 Redaction applies to the secure value itself. It doesn't apply to a value that a Bicep file transforms or derives from the secure value, such as a reversed string, substring, re-encoded value, or concatenated value. Avoid placing secrets in expressions that transform them when the result might appear in an error message.
 
-Secure parameters reduce the risk of exposing secrets, but they don't make every value derived from a secret safe to disclose. Don't include secrets in resource names, error-prone configuration strings, outputs, tags, or other values that might be returned by a resource provider. When you troubleshoot a failed deployment, treat error messages as potentially sensitive and review them before sharing them.
+Debug output bypasses this protection. Server-side [debug logging](../troubleshooting/enable-debug-logging.md) stores request and response content, including secure values, in deployment history. Only enable it in non-production environments. Client-side debug flags such as the Azure CLI's `--debug` print secure values in plain text to your console or job log. See [Client-side debug output](../troubleshooting/enable-debug-logging.md#client-side-debug-output).
+
+Secure parameters reduce the risk of exposing secrets, but they don't make every value derived from a secret safe to disclose. Don't include secrets in resource names, error-prone configuration strings, ordinary outputs, tags, or other values that might be returned by a resource provider. For the separate protection required when returning a secret to a parent deployment, see [Secure outputs](outputs.md#secure-outputs). When you troubleshoot a failed deployment, treat error messages as potentially sensitive and review them before sharing them.
 
 ```bicep
 @secure()

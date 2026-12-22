@@ -170,7 +170,7 @@
           href: reference-rest-api-mqtt.md
         - name: Cross-protocol communication
           href: reference-mqtt-cross-protocol-communication.md
-- name: Chat (Preview)
+- name: Chat
   expanded: false
   items:
     - name: Overview

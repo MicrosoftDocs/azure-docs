@@ -1,14 +1,13 @@
 ---
 title: 'Azure storage types for SAP workload'
 description: Planning Azure storage types for SAP workloads
-author: msjuergent
-manager: bburns
+ms.author: depadia
+author: dennispadia
 ms.assetid: d7c59cc1-b2d0-4d90-9126-628f9c7a5538
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.date: 07/09/2026
-ms.author: juergent
 ms.custom: H1Hack27Feb2017
 # Customer intent: As an IT planner for SAP workloads, I want to evaluate different Azure storage types, so that I can select the best options for performance, resiliency, and cost-effectiveness in supporting my SAP applications.
 ---

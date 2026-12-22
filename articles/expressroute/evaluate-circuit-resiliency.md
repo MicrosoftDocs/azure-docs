@@ -1,11 +1,11 @@
 ---
 title: Evaluate the resiliency of multi-site redundant ExpressRoute circuits
 description: This article shows you how to evaluate the resiliency of your ExpressRoute circuit deployment by manually testing the failover of your ExpressRoute circuits.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/12/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - ai-usage
   - sfi-image-nochange

@@ -1,8 +1,8 @@
 ---
 title: Edit device templates in your Azure IoT Central application
 description: Iteratively update your device templates without impacting your live connected devices by using versioned device templates.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/06/2025
 ms.topic: how-to
 ms.service: azure-iot-central

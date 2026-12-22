@@ -12,7 +12,9 @@ The Bicep linter checks Bicep files for syntax errors and best practice violatio
 
 ## Linter requirements
 
-The linter is integrated into the Bicep CLI and the Bicep extension for Visual Studio Code. To use it, you must have [Bicep CLI version 0.4 or later](https://github.com/Azure/bicep/releases/tag/v0.4.1).
+The linter is integrated into the Bicep CLI and the Bicep extension for Visual Studio Code. To use it, you must have [Bicep CLI version 0.4.1 or later](https://github.com/Azure/bicep/releases/tag/v0.4.1).
+
+The Bicep extension includes its own copy of the compiler, so its linter results can differ from the results of a separately installed Bicep CLI. Individual rules can require later versions. To check which versions are in use, see [Bicep feature availability and version requirements](./feature-availability.md#check-effective-versions).
 
 ## Default rules
 
@@ -102,6 +104,8 @@ The following screenshot shows the linter in the command line. The output from t
 :::image type="content" source="./media/linter/bicep-linter-command-line.png" alt-text="Bicep linter usage in command line.":::
 
 You can integrate these checks as a part of your CI/CD pipelines. You can use a GitHub action to attempt a bicep build. Errors fail the pipelines.
+
+Warnings don't fail the build. Set rules that must block deployment to `error` in your [linter configuration](./bicep-config-linter.md). Compilation and linting don't check live resource state or establish deployment safety. For CI/CD steps that add snapshot checks, what-if review, and deployment, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md).
 
 ## Silencing false positives
 

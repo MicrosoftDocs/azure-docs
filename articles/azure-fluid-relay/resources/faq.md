@@ -8,6 +8,8 @@ ms.topic: reference
 
 # Azure Fluid Relay FAQ
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 The following are frequently asked questions about Azure Fluid Relay
 
 ## When will Azure Fluid Relay be Generally Available?

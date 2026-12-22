@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file describing how to set up an Event Grid endpoint and route
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 7/21/2021
-ms.author: baanders
+ms.author: diberry
 ---
 
 ### Create the Event Grid topic

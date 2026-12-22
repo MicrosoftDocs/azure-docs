@@ -2,11 +2,11 @@
 title: 'Azure ExpressRoute: NAT requirements for circuits'
 description: This page provides detailed requirements for configuring and managing NAT for ExpressRoute circuits.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # ExpressRoute NAT requirements

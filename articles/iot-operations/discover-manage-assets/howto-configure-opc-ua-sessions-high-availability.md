@@ -1,8 +1,8 @@
 ---
 title: Configure OPC UA sessions and high availability
 description: Configure shared sessions and high availability for endpoints that use the connector for OPC UA, and plan capacity and failover behavior.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

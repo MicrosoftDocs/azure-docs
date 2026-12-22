@@ -290,6 +290,8 @@ Use multiple parameters files to cover meaningful configurations, such as a cond
 
 Pin the CLI version to keep comparisons consistent. When upgrading Bicep, review any generated snapshot changes separately from infrastructure changes where practical.
 
+For CI/CD steps that combine snapshot checks with linting, what-if review, and deployment, see [Validate Bicep changes and gate deployments](./validation-deployment-gates.md).
+
 ## Understand the limitations
 
 - **No live resource data.** Expressions that depend on runtime state, such as `reference()` or `listKeys()`, can't be fully evaluated locally. Providing context doesn't supply those resource properties.

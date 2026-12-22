@@ -2,8 +2,8 @@
 title: Azure Route Server support for ExpressRoute and Azure VPN
 titleSuffix: Azure Route Server
 description: Learn how Azure Route Server enables route exchange between network virtual appliances, Azure ExpressRoute gateways, and Azure VPN gateways to create integrated hybrid network topologies.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: concept-article
 ms.date: 09/17/2025

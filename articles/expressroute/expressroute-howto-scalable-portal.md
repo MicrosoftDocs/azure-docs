@@ -5,7 +5,7 @@ author: mekaylamoore
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 11/06/2025
-ms.author: duau
+ms.author: diberry
 ---
 # Configure a scalable ExpressRoute gateway
 

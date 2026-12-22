@@ -6,7 +6,7 @@ author: duau
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 02/05/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - build-2025

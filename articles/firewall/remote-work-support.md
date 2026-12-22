@@ -2,11 +2,11 @@
 title: Azure Firewall remote work support
 description: This article shows how Azure Firewall can support your remote work force requirements.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 12/31/2025
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As an IT manager, I want to implement Azure Firewall for our remote workforce, so that I can ensure secure access and protect our Virtual Desktop Infrastructure from potential threats."
 ---
 

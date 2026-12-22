@@ -3,12 +3,12 @@ title: Best practices for PaaS apps by using App Service
 titleSuffix: Azure App Service
 description: "Learn about Azure App Service security best practices for securing your PaaS web and mobile applications."
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: best-practice
 ms.date: 12/03/2025
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 # Best practices for securing PaaS web and mobile applications by using Azure App Service

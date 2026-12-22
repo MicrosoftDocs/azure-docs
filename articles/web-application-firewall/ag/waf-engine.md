@@ -2,8 +2,8 @@
 title: WAF engine on Azure Application Gateway
 titleSuffix: Azure Web Application Firewall
 description: In this article, you learn about the Azure Web Application Firewall (WAF) engine and its new features.
-author: johndowns
-ms.author: jodowns
+author: diberry
+ms.author: diberry
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
 ms.date: 03/06/2025

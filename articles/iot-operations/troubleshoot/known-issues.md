@@ -1,8 +1,8 @@
 ---
 title: Known Issues 
 description: Known issues for Model Context Protocol (MCP), the MQTT broker, connector for OPC UA, OPC PLC simulator, data flows, and operations experience web UI.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: troubleshooting-known-issue
 ms.custom: sfi-ropc-nochange

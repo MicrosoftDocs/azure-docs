@@ -2,12 +2,12 @@
 title: Introduction to Azure security
 description: Learn about Azure security services, controls, and guidance for protecting cloud workloads across compute, network, storage, and identity.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 08/03/2026
-ms.author: mbaldwin
+ms.date: 12/17/2026
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---
@@ -354,7 +354,7 @@ A centralized web application firewall (WAF) simplifies security management and 
 - **Global load balancing**: Distribute traffic across multiple backends in different regions.
 - **Integrated Web Application Firewall**: Protect against common web vulnerabilities and attacks.
 - **DDoS protection**: Built-in protection against distributed denial-of-service attacks.
-- **SSL/TLS offload**: Centralized certificate management and traffic encryption.
+- **TLS offload**: Centralized certificate management and traffic encryption.
 - **URL-based routing**: Route traffic to different backends based on URL patterns.
 
 Front Door combines content delivery, application acceleration, and security into a single service.

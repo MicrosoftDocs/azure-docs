@@ -3,12 +3,29 @@ title: Bicep functions - scopes
 description: Describes the functions to use in a Bicep file to retrieve values about deployment scopes.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 06/26/2026
+ms.date: 12/14/2026
 ---
 
 # Scope functions for Bicep
 
 This article describes the Bicep functions for getting scope values.
+
+## Scope function overload availability
+
+Which scope function overloads are available depends on the `targetScope` of the Bicep file:
+
+| Call | Available deployment target scopes |
+| --- | --- |
+| `managementGroup()` | Management group |
+| `managementGroup(identifier)` | Resource group, subscription, management group, tenant |
+| `resourceGroup()` | Resource group |
+| `resourceGroup(resourceGroupName)` | Resource group, subscription |
+| `resourceGroup(subscriptionId, resourceGroupName)` | Resource group, subscription, management group, tenant |
+| `subscription()` | Resource group, subscription |
+| `subscription(subscriptionId)` | Resource group, subscription, management group, tenant |
+| `tenant()` | Resource group, subscription, management group, tenant |
+
+Overload availability determines whether a scope object can be constructed in the file; whether a module or extension resource can actually be deployed to that scope also depends on the allowed parent-to-child deployment scope combinations.
 
 ## managementGroup
 
@@ -43,9 +60,11 @@ An object used for setting the `scope` property on a [module](modules.md#set-mod
 The following example sets the scope for a module to a management group.
 
 ```bicep
+targetScope = 'managementGroup'
+
 param managementGroupIdentifier string
 
-module  'mgModule.bicep' = {
+module mg 'mgModule.bicep' = {
   name: 'deployToMG'
   scope: managementGroup(managementGroupIdentifier)
 }
@@ -130,9 +149,9 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 The resourceGroup function has two distinct uses. One usage is for setting the scope on a [module](modules.md#set-module-scope) or [extension resource type](scope-extension-resources.md). The other usage is for getting details about the current resource group. The placement of the function determines its usage. When used to set the `scope` property, it returns a scope object.
 
-`resourceGroup()` can be used for either setting scope or getting details about the resource group.
+`resourceGroup()` can be used for either setting scope or getting details about the resource group, and is available only when `targetScope` is `resourceGroup`.
 
-`resourceGroup(resourceGroupName)` and `resourceGroup(subscriptionId, resourceGroupName)` can only be used for setting scope.
+`resourceGroup(resourceGroupName)` and `resourceGroup(subscriptionId, resourceGroupName)` can only be used for setting scope. `resourceGroup(resourceGroupName)` is available in `resourceGroup` and `subscription` deployments; `resourceGroup(subscriptionId, resourceGroupName)` is available in all four Azure deployment scopes.
 
 ### Parameters
 
@@ -221,9 +240,9 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 The subscription function has two distinct uses. One usage is for setting the scope on a [module](modules.md#set-module-scope) or [extension resource type](scope-extension-resources.md). The other usage is for getting details about the current subscription. The placement of the function determines its usage. When used to set the `scope` property, it returns a scope object.
 
-`subscription(subscriptionId)` can only be used for setting scope.
+`subscription(subscriptionId)` can only be used for setting scope, and is available in all four Azure deployment scopes.
 
-`subscription()` can be used for setting scope or getting details about the subscription.
+`subscription()` can be used for setting scope or getting details about the subscription, and is available only in `resourceGroup` and `subscription` deployments.
 
 ### Parameters
 

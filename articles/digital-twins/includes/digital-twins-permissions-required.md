@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file describing elevated permissions needed for some management steps
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/13/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 >[!NOTE]

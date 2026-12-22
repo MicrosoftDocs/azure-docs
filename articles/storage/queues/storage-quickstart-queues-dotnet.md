@@ -1,7 +1,7 @@
 ---
 title: "Quickstart: Azure Queue Storage client library - .NET"
 description: Learn how to use the Azure Queue Storage client library for .NET to create a queue and add messages to the queue. Next, you learn how to read and delete messages from the queue. You also learn how to delete a queue.
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.date: 06/29/2023
 ms.topic: quickstart

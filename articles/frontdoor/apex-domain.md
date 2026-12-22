@@ -5,7 +5,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: concept-article
-ms.date: 03/31/2024
+ms.date: 12/10/2026
 ---
 
 # Apex domains in Azure Front Door
@@ -48,12 +48,11 @@ For example, suppose you want to use the apex domain `contoso.com` with Azure Fr
 
 ## Azure Front Door-managed TLS certificate rotation
 
-When you use an Azure Front Door-managed certificate, Azure Front Door attempts to automatically rotate (renew) the certificate. Before it does so, Azure Front Door checks whether the DNS CNAME record is still pointed to the Azure Front Door endpoint. Apex domains don't have a CNAME record pointing to an Azure Front Door endpoint, so the autorotation for managed certificate fails until the domain ownership is revalidated.
+This section describes renewal of existing managed certificates. It doesn't change the DNS TXT validation requirements when you first add an apex domain.
 
-Select the **Pending revalidation** link and then select the **Regenerate** button to regenerate the TXT token. After that, add the TXT token to the DNS provider settings.
+Azure Front Door Standard and Premium support automatic renewal of managed TLS certificates for apex domains by using HTTP file-token validation when traffic reaches Front Door. When automatic validation succeeds, you don't need to update a DNS TXT record for that renewal.
 
-> [!NOTE]
-> Azure Front Door's DNS TXT records for domain name validation need to be updated when the certificate is renewed. When you see the *Pending revalidation* domain validation state, ensure that you generate a new TXT record and update your DNS server.
+If automatic validation doesn't complete, use DNS TXT revalidation. For renewal timing, validation conditions, and the revalidation procedure, see [Renew Azure Front Door-managed certificates](domain.md#renew-azure-front-door-managed-certificates). For expiration reports and alerts, see [Monitor certificate expiration](domain.md#monitor-certificate-expiration).
 
 ## Next steps
 

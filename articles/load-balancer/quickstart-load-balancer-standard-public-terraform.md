@@ -3,12 +3,12 @@ title: 'Quickstart: Create a public load balancer - Terraform'
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create a load balancer by using Terraform.
 services: load-balancer
-author: mbender-ms
+author: diberry
 manager: kumudD
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 07/07/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-terraform
 #Customer intent: I want to create a load balancer by using Terraform so that I can load balance internet traffic to VMs.
 # Customer intent: As a cloud infrastructure developer, I want to create a public load balancer using Terraform, so that I can efficiently distribute internet traffic to my virtual machines.

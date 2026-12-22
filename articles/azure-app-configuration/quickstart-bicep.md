@@ -95,7 +95,7 @@ You can also use the Azure portal to list the resources:
 1. Sign in to the Azure portal.
 1. In the search box, enter *App Configuration*, then select **App Configuration** from the list.
 1. Select the newly created App Configuration resource.
-1. Under **Operations**, select **Configuration explorer**.
+1. Under **Configuration management**, select **Configuration explorer**.
 1. Verify that two key-values exist.
 
 ## Clean up resources

@@ -3,7 +3,7 @@ title: Bicep functions - files
 description: Describes the functions to use in a Bicep file to load content from a file.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 07/09/2026
+ms.date: 12/14/2026
 ---
 
 # File functions for Bicep
@@ -14,7 +14,7 @@ This article describes the Bicep functions for loading content from external fil
 
 `loadDirectoryFileInfo(directoryPath, [searchPattern])`
 
-Loads basic information about a directory's files as a Bicep object. The function loads files during compilation, not at runtime.
+Loads basic information about a directory's files as an array of objects. The function loads files during compilation, not at runtime.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -22,12 +22,12 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 |   Parameter   | Required |  Type  |                                                                      Description                                                                      |
 | :------------ | :------- | :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| directoryPath | Yes      | string | The path is relative to the Bicep file invoking this function. You can use variables if they're compile-time constants, but you can't use parameters. |
-| searchPattern | No       | string | The search pattern to use when loading files. This pattern can include wildcards.                                                                     |
+| directoryPath | Yes      | string | The path is relative to the Bicep file invoking this function. Must be resolvable at compile time (compile-time constant variables are supported; parameters aren't). |
+| searchPattern | No       | string | An optional glob pattern to filter the loaded files. Must be resolvable at compile time. Supports `*` (any number of characters) and `?` (any single character) wildcards. If omitted, all files in the directory are returned. |
 
 ### Return value
 
-An array of objects, each representing a file in the directory. Each object contains the following properties:
+An array of objects, each representing a file in the directory, deterministically ordered alphabetically by `relativePath`. Each object contains the following properties:
 
 |   Property   |  Type  |                Description                 |
 | :----------- | :----- | :----------------------------------------- |
@@ -63,11 +63,11 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required |  Type  |                                                Description                                                 |
 | :-------- | :------- | :----- | :--------------------------------------------------------------------------------------------------------- |
-| filePath  | Yes      | string | The path to the file to load. The path is relative to the deployed Bicep file. It can't include variables. |
+| filePath  | Yes      | string | The path to the file to load, relative to the Bicep file. Must be resolvable at compile time (compile-time constant variables are supported; parameters and runtime expressions aren't). |
 
 ### Remarks
 
-Use this function when you have binary content you want to include in deployment. Rather than manually encoding the file to a base64 string and adding it to your Bicep file, load the file by using this function. The file is loaded when the Bicep file is compiled to a JSON template. You can't use variables in the file path because the compiler doesn't resolve them when compiling to the template. During deployment, the JSON template contains the contents of the file as a hard-coded string.
+Use this function when you have binary content you want to include in deployment. Rather than manually encoding the file to a base64 string and adding it to your Bicep file, load the file by using this function. The file is loaded when the Bicep file is compiled to a JSON template. The file path must be resolvable at compile time, so you can use string literals or compile-time constant variables, but not parameters or runtime expressions. During deployment, the JSON template contains the contents of the file as a hard-coded string.
 
 This function requires [Bicep CLI version 0.4.X or higher](./install.md).
 
@@ -124,7 +124,8 @@ var scriptArgs = {
 // Builds a string of the form '-ArgA ValA -ArgB ValB'
 var argumentString = join(map(items(scriptArgs), i => '-${i.key} ${i.value}'), ' ')
 
-var commandToExecute = 'powershell.exe -ExecutionPolicy Unrestricted -Command "iex \\"& { $([System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String(\'${base64(scriptContent)}\'))) } ${argumentString}\\""'
+// Uses doubled quotes ("") for invocation through Windows cmd.exe (as used by Custom Script Extension)
+var commandToExecute = 'powershell.exe -ExecutionPolicy Unrestricted -Command "iex ""& { $([System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String(\'${base64(scriptContent)}\'))) } ${argumentString}"""'
 ```
 
 > [!NOTE]
@@ -136,7 +137,7 @@ var commandToExecute = 'powershell.exe -ExecutionPolicy Unrestricted -Command "i
 
 `loadJsonContent(filePath, [jsonPath], [encoding])`
 
-Loads the specified JSON file as an Any object.
+Loads the specified JSON file (or a selected JSONPath token) as a typed Bicep value.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -144,15 +145,15 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required |  Type  |                                                               Description                                                               |
 | :-------- | :------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| filePath  | Yes      | string | The path to the file to load. The path is relative to the deployed Bicep file. It can't include variables.                              |
-| jsonPath  | No       | string | JSONPath expression to specify that only part of the file is loaded.                                                                    |
-| encoding  | No       | string | The file encoding. The default value is `utf-8`. The available options are: `iso-8859-1`, `us-ascii`, `utf-16`, `utf-16BE`, or `utf-8`. |
+| filePath  | Yes      | string | The path to the file to load, relative to the Bicep file. Must be resolvable at compile time (compile-time constant variables are supported; parameters and runtime expressions aren't). |
+| jsonPath  | No       | string | JSONPath expression to specify that only part of the file is loaded. Must be resolvable at compile time. |
+| encoding  | No       | string | The file encoding. Must be resolvable at compile time. The default value is `utf-8`. The available options are: `iso-8859-1`, `us-ascii`, `utf-16`, `utf-16BE`, or `utf-8`. |
 
 ### Remarks
 
-Use this function when you have JSON content or minified JSON content that you store in a separate file. Instead of duplicating the JSON content in your Bicep file, use this function to load the content. You can load a part of a JSON file by specifying a JSON path. The Bicep compiler loads the file when it compiles the Bicep file to the JSON template. You can't include variables in the file path because the compiler can't resolve them when compiling to the template. During deployment, the JSON template contains the contents of the file as a hard-coded string.
+Use this function when you have JSON content or minified JSON content that you store in a separate file. Instead of duplicating the JSON content in your Bicep file, use this function to load the content. You can load a part of a JSON file by specifying a JSON path. The Bicep compiler loads the file when it compiles the Bicep file to the JSON template. All arguments (`filePath`, `jsonPath`, and `encoding`) must be resolvable at compile time, so you can use string literals or compile-time constant variables, but not parameters or runtime expressions. In the compiled JSON template, Bicep embeds the parsed content directly as native JSON values (objects, arrays, or primitives) in an intermediate variable.
 
-In VS Code, IntelliSense is available for the properties of the loaded object. For example, you can create a file with values to share across many Bicep files. An example is shown in this article.
+In VS Code, IntelliSense and compile-time type checking are available for the loaded value's inferred type. For example, you can create a file with values to share across many Bicep files. An example is shown in this article.
 
 This function requires [Bicep CLI version 0.7.X or higher](./install.md).
 
@@ -160,7 +161,7 @@ The maximum allowed size of the file is **1,048,576 characters**, including line
 
 ### Return value
 
-The contents of the file as an Any object.
+The parsed contents of the file (or the token selected by `jsonPath`) as a typed Bicep value—which can be an object, array, string, integer, boolean, or `null`.
 
 ### Examples
 
@@ -207,7 +208,7 @@ You can reuse the file of values in other Bicep files that deploy a network secu
 
 `loadYamlContent(filePath, [pathFilter], [encoding])`
 
-Loads the specified YAML file as an Any object.
+Loads the specified YAML file (or a selected JSONPath token) as a typed Bicep value.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -215,15 +216,15 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter  | Required |  Type  |                                                               Description                                                               |
 | :--------- | :------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| filePath   | Yes      | string | The path to the file to load. The path is relative to the deployed Bicep file. It can't include variables.                              |
-| pathFilter | No       | string | The path filter is a JSONPath expression to specify that only part of the file is loaded.                                               |
-| encoding   | No       | string | The file encoding. The default value is `utf-8`. The available options are: `iso-8859-1`, `us-ascii`, `utf-16`, `utf-16BE`, or `utf-8`. |
+| filePath   | Yes      | string | The path to the file to load, relative to the Bicep file. Must be resolvable at compile time (compile-time constant variables are supported; parameters and runtime expressions aren't). |
+| pathFilter | No       | string | The path filter is a JSONPath expression to specify that only part of the file is loaded. Must be resolvable at compile time. |
+| encoding   | No       | string | The file encoding. Must be resolvable at compile time. The default value is `utf-8`. The available options are: `iso-8859-1`, `us-ascii`, `utf-16`, `utf-16BE`, or `utf-8`. |
 
 ### Remarks
 
-Use this function when you have YAML content or minified YAML content that you store in a separate file. Instead of duplicating the YAML content in your Bicep file, use this function to load the content. You can load a part of a YAML file by specifying a path filter. The Bicep compiler loads the file when it compiles the Bicep file to the YAML template. You can't include variables in the file path because the compiler can't resolve them when compiling to the template. During deployment, the YAML template contains the contents of the file as a hard-coded string.
+Use this function when you have YAML content or minified YAML content that you store in a separate file. Instead of duplicating the YAML content in your Bicep file, use this function to load the content. You can load a part of a YAML file by specifying a path filter. The Bicep compiler loads the file when it compiles the Bicep file to the JSON template. All arguments (`filePath`, `pathFilter`, and `encoding`) must be resolvable at compile time, so you can use string literals or compile-time constant variables, but not parameters or runtime expressions. In the compiled JSON template, Bicep embeds the parsed content directly as native JSON values (objects, arrays, or primitives) in an intermediate variable.
 
-In VS Code, IntelliSense is available for the properties of the loaded object. For example, you can create a file with values to share across many Bicep files. An example is shown in this article.
+In VS Code, IntelliSense and compile-time type checking are available for the loaded value's inferred type. For example, you can create a file with values to share across many Bicep files. An example is shown in this article.
 
 This function requires [Bicep CLI version 0.16.X or higher](./install.md).
 
@@ -231,7 +232,7 @@ The maximum allowed size of the file is **1,048,576 characters**, including line
 
 ### Return value
 
-The contents of the file as an Any object.
+The parsed contents of the file (or the token selected by `pathFilter`) as a typed Bicep value—which can be an object, array, string, integer, boolean, or `null`.
 
 ### Examples
 
@@ -284,12 +285,12 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required |  Type  |                                                               Description                                                               |
 | :-------- | :------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| filePath  | Yes      | string | The path to the file to load. The path is relative to the deployed Bicep file. It can't contain variables.                              |
-| encoding  | No       | string | The file encoding. The default value is `utf-8`. The available options are: `iso-8859-1`, `us-ascii`, `utf-16`, `utf-16BE`, or `utf-8`. |
+| filePath  | Yes      | string | The path to the file to load, relative to the Bicep file. Must be resolvable at compile time (compile-time constant variables are supported; parameters and runtime expressions aren't). |
+| encoding  | No       | string | The file encoding. Must be resolvable at compile time. The default value is `utf-8`. The available options are: `iso-8859-1`, `us-ascii`, `utf-16`, `utf-16BE`, or `utf-8`. |
 
 ### Remarks
 
-Use this function when you have content that is stored in a separate file. You can load the content rather than duplicating it in your Bicep file. For example, you can load a deployment script from a file. The file is loaded when the Bicep file is compiled to the JSON template. You can't include any variables in the file path because they aren't resolved when compiling to the template. During deployment, the JSON template contains the contents of the file as a hard-coded string.
+Use this function when you have content that is stored in a separate file. You can load the content rather than duplicating it in your Bicep file. For example, you can load a deployment script from a file. The file is loaded when the Bicep file is compiled to the JSON template. Both `filePath` and `encoding` must be resolvable at compile time, so you can use string literals or compile-time constant variables, but not parameters or runtime expressions. During deployment, the JSON template contains the contents of the file as a hard-coded string.
 
 To load JSON files, use the [`loadJsonContent()`](#loadjsoncontent) function.
 

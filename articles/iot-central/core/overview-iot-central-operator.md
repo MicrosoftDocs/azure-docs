@@ -1,8 +1,8 @@
 ---
 title: Azure IoT Central device management guide
 description: This guide describes how to manage the IoT devices connected to your IoT Central application at scale. 
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: how-to
 ms.service: azure-iot-central

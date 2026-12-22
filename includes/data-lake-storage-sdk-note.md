@@ -2,7 +2,7 @@
 title: include file
 description: include file
 ms.service: azure-data-lake-storage
-author: pauljewellmsft
+author: diberry
 ms.author: pauljewell
 ms.topic: include
 ms.date: 04/05/2024

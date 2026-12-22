@@ -2,11 +2,11 @@
 title: Test reachability of Azure Public Load Balancer frontends with ping and traceroute
 description: Learn how to test Azure Public Load Balancer frontend IPv4 and IPv6 addresses for reachability from an Azure VM or an external device. Supports ping and traceroute.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 06/26/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom: template-how-to
 # Customer intent: As a network engineer, I want to test the reachability of Azure Public Load Balancer frontends using ping and traceroute, so that I can troubleshoot inbound connectivity issues to my Azure resources effectively.
 ---

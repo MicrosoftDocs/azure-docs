@@ -2,11 +2,11 @@
 title: Azure Application Gateway Backend Settings configuration
 description: This article describes how to configure Azure Application Gateway Backend Settings.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: concept-article
 ms.date: 09/04/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - build-2025
 # Customer intent: "As a cloud architect, I want to configure the Backend Settings for Azure Application Gateway, so that I can manage backend connections and optimize traffic routing based on various protocols and settings."
@@ -198,6 +198,9 @@ This capability establishes direct, one-to-one mapping between frontend and back
 **Troubleshooting 4xx Errors with Dedicated Backend Connections**
 
 When Dedicated Backend Connections is enabled for a backend setting, and the backend application returns 4xx status codes, use the following guidance to diagnose and resolve the issue.
+
+> [!NOTE]
+> Configure your backend to read the full request body before sending a response, including authentication challenges such as 401 Unauthorized. Responding before consuming the full request body can prevent connection reuse and disrupt NTLM authentication, which requires a persistent connection throughout the handshake.
 
 **Verify Service Principal Name (SPN) Configuration**-Authentication mechanisms such as NTLM and Kerberos require correctly registered Service Principal Names. Ensure that SPNs are properly configured and unique in the directory to allow successful authentication. For more information, see the [Kerberos documentation.]( /windows/win32/ad/mutual-authentication-using-kerberos)
 

@@ -2,11 +2,11 @@
 title: 'Quickstart: Create an internal load balancer - Azure PowerShell'
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create an internal load balancer using Azure PowerShell
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 07/23/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-azurepowershell, mode-api, template-quickstart
 #Customer intent: I want to create a load balancer so that I can load balance internal traffic to VMs.
 # Customer intent: "As a cloud engineer, I want to create an internal load balancer using Azure PowerShell, so that I can effectively manage and distribute traffic to my virtual machines."

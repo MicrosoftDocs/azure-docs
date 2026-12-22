@@ -2,8 +2,8 @@
  title: include file
  description: include file
  services: iot-central
- author: dominicbetts
- ms.author: dobett
+ author: diberry
+ ms.author: diberry
  ms.service: azure-iot-central
  ms.topic: include
  ms.date: 11/03/2020

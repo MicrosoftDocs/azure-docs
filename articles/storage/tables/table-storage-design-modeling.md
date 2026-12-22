@@ -3,8 +3,8 @@ title: Modeling relationships in Azure Table storage design
 description: Understand the modeling process when designing your Azure Table storage solution. Read about one-to-many, one-to-one, and inheritance relationships.
 services: storage
 ms.service: azure-table-storage
-author: akashdubey-ms
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.topic: article
 ms.date: 04/23/2018
 ms.custom: sfi-image-nochange

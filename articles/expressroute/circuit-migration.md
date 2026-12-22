@@ -2,11 +2,11 @@
 title: Migrate to a new ExpressRoute circuit
 description: Learn how to migrate your ExpressRoute circuit from one circuit to another with minimum service interruption.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network engineer, I want to migrate my ExpressRoute circuit to a new circuit with minimal service interruption, so that I can maintain continuous production traffic during the transition."
 ---

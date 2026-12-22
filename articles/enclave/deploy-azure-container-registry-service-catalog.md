@@ -6,7 +6,7 @@ author: aserfass-msft
 ms.author: aserfass
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 6/16/2025
+ms.date: 12/16/2026
 ---
 
 # Deploy Azure Container Registry (ACR) from the service catalog into a workload
@@ -28,40 +28,37 @@ Azure Enclave is a cloud networking service that provides organizations with hig
 This quickstart assumes a basic understanding of networking and Azure Enclave concepts. For more information, see [Best practices of Azure Enclave](./best-practices.md).
 
 - You need an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/free/).
+- You need a service catalog that includes the Azure Container Registry template. For steps, see [Create a service catalog resource from the Azure portal](./create-service-catalog-portal.md).
 
 - You need a [community](./what-community.md), [enclave](./what-enclave.md), [workload](./what-workload.md), and at least one [workload resource group](./what-workload.md#workload-resource-group) and permissions to create resources inside the workload resource group.
 
-- Enable `Advanced` [maintenance mode](./maintenance-mode.md) for your enclave so you can add the Private Link resources to your enclave managed resource group.
+- Enable the required [maintenance mode](./maintenance-mode.md) (for example, `General` mode) for your enclave.
 
 ## Prerequisites
-There are guardrail requirements on the enclaves to ensure enclave resources are using Customer-Managed Keys (CMK) encryption. This requires a key and identity to access the key to be accessible in the enclave. Create the CMK (optional Key Vault) and Managed Identity in the [Common Dependencies service catalog template](./deploy-common-dependencies-service-catalog.md)
+- If you don't already have one, create a service catalog resource before deploying service templates. You only need to create the catalog resource once, and then you can reuse it for subsequent service deployments. For setup steps, see [Create a service catalog resource](./create-service-catalog-portal.md).
 
-1. Subnet for Private Endpoints: You had the option to create subnets during enclave creation or you can [create new subnets](./create-new-enclave-subnet.md) after enclave creation. The private endpoint subnet should have no [subnet delegation](/azure/virtual-network/subnet-delegation-overview) for the private endpoints to work properly.
+- Subnet for private endpoints: Use subnets you created during enclave creation, or [create new subnets](./create-new-enclave-subnet.md). The private endpoint subnet must not have [subnet delegation](/azure/virtual-network/subnet-delegation-overview).
 
 > [!NOTE]
 > 
 > You can't resize a subnet once resources are deployed inside the subnet.
 
-1. Quickly create these [Private DNS Zones](./deploy-private-dns-zones-service-catalog.md) based on what you create next:
-    - `Key Vault` required when creating a Key Vault from this template or the more customizable [Key Vault template](./deploy-key-vault-service-catalog.md).
-    - `Storage File`, `Storage Queue`, `Storage Blob`, and `Storage Table` are required when making a Storage Account from this template or the more customizable [Storage Account template](./deploy-storage-account-service-catalog.md).
-    - `Container registery` which is required to access the container registry privately.
-1. A Key Vault, Customer Managed Key (CMK), and Managed Identity are required for this template. Create a Key Vault, CMK, and Managed Identity in the [Common Dependencies service catalog quickstart](./deploy-common-dependencies-service-catalog.md) or create your own.
-    - These resources should be created inside a [workload resource group](./create-workload-portal.md#add-workload-resource-groups).
-    - After creating the User Managed Identity, ensure it has access to the CMK key
-        - Assign the `Key Vault Crypto Service Encryption User` RBAC role to the managed identity scoped to the key vault with [these instructions](./create-user-managed-identity.md#assign-a-role-to-the-managed-identity). By using this role, you can assign the managed identity to another resource, like a Virtual Machine. The Virtual Machine can encrypt the operating system disk by using the CMK in the key vault without having permissions to do other operations on the key vault following least privilege.
+The deployment form includes private DNS registration and optional CMK choices. You can create or select the supported key, Key Vault, and managed identity resources in the form. If you choose manual DNS registration, have the required zone available or create it with the [Private DNS Zones template](./deploy-private-dns-zones-service-catalog.md).
 
 ## Deploy the template
 
 1. Navigate to the workload for the intended deployment.
-1. Select `Add Service` button.
-1. Select the `Azure Container Registry` service template from the [service catalog list](./list-service-catalog-templates.md) dropdown, confirm the version you need (default: `latest`), and select `Next`.
+1. Select `+Add an Azure service`. In `Service catalog`, select your service catalog from the [service catalog list](./list-service-catalog-templates.md); in `Template spec`, select `Mission Platform V2 - Common - Container Registry`. The `Version` defaults to the most recently published version, displayed as its version number rather than `latest`.
+1. After the policy check finishes, select **Next** if it's available.
 
-![Screenshot showing the Azure Container Registry template selected from the service catalog list.](./media/service-catalog-list-azure-container-registry.png)
 
-1. Go through each tab and enter all the required parameters. Under the encryption tab, you need to use the CMK Key and User-assigned Identity names and resource group created in the [Prerequisites](#prerequisites).
-1. Adjust any of the prepopulated parameters as needed.
-1. Select `Review + Create` then `Create`.
+1. If prompted, select `Yes, I trust the authors`.
+1. Select the subscription, enclave, workload, and workload resource group. The enclave selection populates the workload and workload resource groups. Confirm that the displayed maintenance mode is `General` or `Advanced`.
+1. Enter `Azure Container Registry Name`.
+1. Confirm the `Subnet`. Select a resource group for `Private DNS Zone RG`.
+1. For CMK encryption, select **CMK Managed Identity**, **CMK Key Vault**, and **CMK - Key Name**. Use **Create New** options when you need to create those resources.
+1. Review the remaining parameters and customize them as needed. Keep the default values for a first deployment if no customization is required.
+1. Select `Review + Create`. If validation passes, select `Create`.
 
 It can take a few minutes to finish all resource creation. Wait for the deployment to be successfully completed before you take any actions within your deployed resources.
 

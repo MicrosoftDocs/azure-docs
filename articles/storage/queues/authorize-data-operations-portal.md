@@ -2,7 +2,7 @@
 title: Choose how to authorize access to queue data in the Azure portal
 titleSuffix: Azure Storage
 description: When you access queue data using the Azure portal, the portal makes requests to Azure Storage under the covers. These requests to Azure Storage can be authenticated and authorized using either your Microsoft Entra account or the storage account access key.
-author: pauljewellmsft
+author: diberry
 services: storage
 ms.author: pauljewell
 ms.reviewer: ozguns

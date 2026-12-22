@@ -57,7 +57,7 @@ If you purchase Azure indirectly through one of our channel partners, you must g
 
 ## Introduction of new Azure services
 
-We're continually enhancing Azure and periodically add new services that are priced separately from existing services. Some preview services are automatically available, while others require customer action in the [Azure Account portal](https://account.windowsazure.com/PreviewFeatures).
+We're continually enhancing Azure and periodically add new services that are priced separately from existing services. Some preview services are automatically available, while others require customer action in the Azure Account portal.
 
 Some services start out with promotional pricing in effect when first introduced which might be increased at a future date.
 

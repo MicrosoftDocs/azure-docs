@@ -3,7 +3,6 @@ title: Disaster Recovery recommendation for SAP workload
 description: Recommendation of DR strategy for each layer of SAP workload
 services: virtual-machines-linux,virtual-network,storage
 author: dennispadia
-manager: rdeltcheva
 ms.author: depadia
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads

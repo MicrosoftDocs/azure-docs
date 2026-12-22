@@ -1,8 +1,8 @@
 ---
 title: Include file
 description: Include file
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot
 ms.topic: include
 ms.date: 1/10/2025

@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file describing how to validate Azure Digital Twins models
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/03/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 After creating a model, we recommend that you validate your models offline before uploading them to your Azure Digital Twins instance.

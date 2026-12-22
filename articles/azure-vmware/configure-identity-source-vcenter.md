@@ -111,7 +111,7 @@ If you need multiple certificates, upload each one individually and generate an 
 > Remember to copy all SAS URL strings. The strings aren't accessible after you leave the page.
 
 > [!TIP]
-> An alternative method to consolidate certificates involves storing all the certificate chains in one file, as detailed in a [VMware knowledge base article](https://knowledge.broadcom.com/external/article?legacyId=2041378). Then, generate a single SAS URL for the file that contains all the certificates.
+> An alternative method to consolidate certificates involves storing all the certificate chains in one file, as detailed in a [VMware knowledge base article](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-authentication/vsphere-authentication-with-vcenter-single-sign-on/configuring-vcenter-single-sign-on/add-a-vcenter-single-sign-on-identity-source/active-directory-ldap-server-identity-source-settings.html). Then, generate a single SAS URL for the file that contains all the certificates.
 
 ## Set up NSX-T DNS for Windows Server Active Directory domain resolution
 

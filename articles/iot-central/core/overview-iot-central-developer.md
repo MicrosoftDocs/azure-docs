@@ -1,8 +1,8 @@
 ---
 title: Device connectivity guide
 description: This guide describes how IoT devices connect to and communicate with your IoT Central application. The article describes telemetry, properties, and commands.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/21/2024
 ms.topic: concept-article
 ms.service: azure-iot-central

@@ -3,7 +3,7 @@ title: Bicep functions - deployment
 description: Describes the functions to use in a Bicep file to retrieve deployment information.
 ms.topic: reference
 ms.custom: devx-track-bicep
-ms.date: 01/06/2026
+ms.date: 12/14/2026
 ---
 
 # Deployment functions for Bicep
@@ -67,33 +67,36 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-Bicep files are sometimes compiled to [languageVersion 2.0](../templates/syntax.md#languageversion-20) ARM templates. Therefore, Bicep type checking considers the `deployment()` function to return only the subset of properties as would be returned in a languageVersion 2.0 ARM template. For more information, see [deployment() function for languageVersion 2.0](../templates/template-functions-deployment.md#deployment ).
+Bicep files are sometimes compiled to [languageVersion 2.0](../templates/syntax.md#languageversion-20) ARM templates. Therefore, Bicep type checking exposes the following properties on the `deployment()` return object:
+
+- `name`: The name of the deployment.
+- `location`: The deployment location. Available only for subscription, management group, and tenant deployments—**not** for resource group deployments.
+- `properties.template.contentVersion`: The template's `contentVersion`.
+- `properties.template.metadata`: Available when the Bicep file contains `metadata` declarations.
+- `properties.templateLink`: An object with `id` and `uri` properties when deploying a linked template or template spec.
+
+For more information, see [deployment() function for languageVersion 2.0](../templates/template-functions-deployment.md#deployment).
 
 ### Example
 
-The following example returns the deployment object:
+The following example returns the deployment object for a resource group deployment:
 
 ```bicep
 output deploymentOutput object = deployment()
 ```
 
-The preceding example returns the following object:
+The preceding example returns an object similar to the following (note that `location` isn't present on resource group deployments):
 
 ```json
 {
   "name": "deploymentOutput",
-  "location": "",
   "properties": {
     "template": {
       "contentVersion": "1.0.0.0",
       "metadata": {
-        "_EXPERIMENTAL_WARNING": "This template uses ARM features that are experimental. Experimental features should be enabled for testing purposes only, as there are no guarantees about the quality or stability of these features. Do not enable these settings for any production usage, or your production environment may be subject to breaking.",
-        "_EXPERIMENTAL_FEATURES_ENABLED": [
-          "Asserts"
-        ],
         "_generator": {
           "name": "bicep",
-          "version": "0.39.26.7824",
+          "version": "0.49.2.45890",
           "templateHash": "10348958332696598785"
         }
       }

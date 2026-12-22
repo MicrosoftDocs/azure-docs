@@ -1,8 +1,8 @@
 ---
 title: 'Removing Azure Virtual Network Manager components checklist'
 description: This article is a checklist for deleting components within Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 07/29/2026

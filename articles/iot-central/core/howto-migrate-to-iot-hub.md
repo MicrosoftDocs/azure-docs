@@ -1,8 +1,8 @@
 ---
 title: Migrate devices from Azure IoT Central to Azure IoT Hub
 description: Describes how to use the migration tool to migrate devices that currently connect to an Azure IoT Central application to an Azure IoT hub.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/25/2026
 ms.topic: how-to
 ms.service: azure-iot-central

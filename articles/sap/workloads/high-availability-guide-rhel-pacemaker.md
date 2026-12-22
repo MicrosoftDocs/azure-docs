@@ -3,7 +3,6 @@ title: Set up Pacemaker on RHEL in Azure | Microsoft Docs
 description: Learn how to set up Pacemaker on Red Hat Enterprise Linux (RHEL) in Azure.
 services: virtual-machines-windows,virtual-network,storage
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.topic: article
 ms.tgt_pltfrm: vm-linux

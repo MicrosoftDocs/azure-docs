@@ -1,8 +1,8 @@
 ---
 title: Configure a cross-tenant connection in Azure Virtual Network Manager Preview - CLI
 description: Learn how to connect Azure subscriptions in Azure Virtual Network Manager by using cross-tenant connections for the management of virtual networks across subscriptions.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to 
 ms.date: 07/29/2026

@@ -2,11 +2,11 @@
 title: 'Generate & export certificates for P2S: MakeCert'
 titleSuffix: Azure VPN Gateway
 description: Learn how to create a self-signed root certificate, export a public key, and generate client certificates using MakeCert.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 02/13/2025
-ms.author: duau
+ms.author: diberry
 
 # Customer intent: "As a network administrator, I want to generate and export client certificates using MakeCert, so that I can establish secure Point-to-Site connections for remote access."
 ---

@@ -5,7 +5,8 @@ author: rashi-ms
 ms.author: v-gajeronika
 ms.topic: tutorial
 ms.service: azure-migrate
-ms.date: 03/26/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.custom:
   - engagement-fy25
   - sfi-image-nochange
@@ -36,19 +37,15 @@ You can create an Azure SQL assessment with sizing criteria as **Performance-bas
 
 Run an assessment as follows:
 
-1. In **Servers, databases and web apps**, select **Assess and migrate servers**.
-    
-    :::image type="content" source="./media/tutorial-assess-sql/assess-migrate-inline.png" alt-text="Screenshot of Overview page for Azure Migrate." lightbox="./media/tutorial-assess-sql/assess-migrate-expanded.png":::
+Use the same workload-based assessment flow regardless of the source environment. For the shared SQL tutorial, see [Assess SQL instances for migration to Azure SQL](tutorial-assess-sql.md).
 
-1. In **Azure Catalyst: Discovery and assessment**, select **Assess** and choose the assessment type as **Azure SQL**.
-    
-    :::image type="content" source="./media/tutorial-assess-sql/assess-inline.png" alt-text="Screenshot of Dropdown to choose assessment type as Azure SQL." lightbox="./media/tutorial-assess-sql/assess-expanded.png":::
-    
-1. In **Assess servers**, the assessment type is pre-selected as **Azure SQL** and the discovery source is defaulted to **Servers discovered from Azure Catalyst appliance**.
+1. In your Azure Catalyst project, open **Plan** > **Assessments** > **Create assessment**.
+1. Enter a name, select **Add workloads**, and select the discovered SQL Server instances to assess.
+1. Review the workload scope, and select **Next**.
+1. On the **General** tab, configure the target, pricing, and sizing defaults. See [General assessment properties](assessment-properties.md).
+1. On the **Advanced** tab, select **Edit defaults** for SQL to review target-specific settings.
 
-1. Select **Edit** to review the assessment settings.
-     :::image type="content" source="./media/tutorial-assess-sql/assess-servers-sql-inline.png" alt-text="Screenshot of Edit button from where assessment settings can be customized." lightbox="./media/tutorial-assess-sql/assess-servers-sql-expanded.png":::
-1. In **Assessment settings**, set the necessary values or retain the default values:
+   The following reference describes SQL settings across the general and workload-specific configuration:
 
    **Section** | **Setting** | **Details**
    | --- | --- | ---
@@ -81,28 +78,19 @@ Run an assessment as follows:
    High availability and disaster recovery properties | **Async commit mode intent** | Defaulted to Disaster recovery. <br/><br/> Select **Disaster recovery** if you're using asynchronous commit availability mode to enable higher durability for the data without affecting performance. In the event of failover, data that hasn't yet been replicated might be lost. <br/><br/> Select **High availability** if you're using asynchronous commit data availability mode to improve availability and scale out read traffic. This setting allows assessment to leverage built-in high availability features in Azure SQL Databases, Azure SQL Managed Instances, and Azure Virtual Machines to provide higher availability and scale out.
 
 1. Select **Save** if you made changes.
-8. In **Assess Servers**, select **Next**.
-9.  In **Select servers to assess** > **Assessment name** > specify a name for the assessment.
-10. In **Select or create a group** > select **Create New** and specify a group name.
+1. Continue to **Review + create assessment**, review the scope and settings, and select **Create assessment**.
+1. Open **Plan** > **Assessments** > **Workloads**, and select the assessment.
 
-     :::image type="content" source="./media/tutorial-assess-sql/assessment-add-servers-inline.png" alt-text="Screenshot of Location of New group button." lightbox="./media/tutorial-assess-sql/assessment-add-servers-expanded.png":::
-
-11. Select the appliance and select the servers you want to add to the group and select **Next**.
-12. In **Review + create assessment**, review the assessment details, and select **Create Assessment** to create the group and run the assessment.
-13. After the assessment is created, go to **Servers, databases and web apps** > **Azure Catalyst: Discovery and assessment**, select the number next to Azure SQL assessment. If you do not see the number populated, select **Refresh** to get the latest updates.
-
-     :::image type="content" source="./media/tutorial-assess-sql/assessment-sql-navigation.png" alt-text="Screenshot of Navigation to created assessment.":::
-
-15. Select the assessment name, which you wish to view.
+You can't change an existing assessment's scope. To assess a different set of workloads, create a new assessment.
 
 > [!NOTE]
-> As Azure SQL assessments are performance-based assessments, we recommend that you wait at least a day after starting discovery before you create an assessment. This provides time to collect performance data with higher confidence. If your discovery is still in progress, the readiness of your SQL instances will be marked as **Unknown**. Ideally, after you start discovery, **wait for the performance duration you specify (day/week/month)** to create or recalculate the assessment for a high-confidence rating.
+> For performance-based sizing, allow discovery to collect data for the performance history you selected before creating or recalculating the assessment. Incomplete discovery can leave SQL instance readiness marked as **Unknown**.
 
 ## Review an assessment
 
 **To view an assessment**:
 
-1. In **Servers, databases and web apps** > **Azure Catalyst: Discovery and assessment**, select the number next to Azure SQL assessment.
+1. Open **Plan** > **Assessments** > **Workloads**.
 2. Select the assessment name, which you wish to view. As an example(estimations and costs, for example, only):
       
       :::image type="content" source="./media/tutorial-assess-sql/assessment-sql-summary-inline.png" alt-text="Screenshot of Overview of SQL assessment." lightbox="./media/tutorial-assess-sql/assessment-sql-summary-expanded.png":::
@@ -183,7 +171,7 @@ You can review readiness reports for different migration strategies:
 ### Review cost estimates
 The assessment summary shows the estimated monthly compute and storage costs for Azure SQL configurations corresponding to the recommended SQL Server on Azure VM and/or Azure SQL Managed Instances and/or Azure SQL Database deployment type.
 
-1. Review the monthly total costs. Costs are aggregated for all SQL instances in the assessed group.
+1. Review the monthly total costs. Costs are aggregated for all SQL instances in the assessment scope.
     - Cost estimates are based on the recommended Azure SQL configuration for an instance/server/database.
     - Estimated total(compute and storage) monthly costs are displayed. As an example:
     

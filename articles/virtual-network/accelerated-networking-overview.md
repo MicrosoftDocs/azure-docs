@@ -81,6 +81,7 @@ The following versions of Windows support Accelerated Networking for all interfa
 | **Oracle Linux UEK R8** | UEK 8/U1 (6.12.0-100.28.2) | UEK8/U1 |
 | **Rocky Linux 9.6** | 5.14 | kernel-5.14.0-570.52.1.el9_6 |
 | **Rocky Linux 10.0** | 6.12 | kernel-6.12.0-108.el10 |
+| **Red Hat Enterprise Linux 8.10** | 4.18 | kernel-4.18.0-553.200.1.el8_10 |
 | **Red Hat Enterprise Linux 9.6** | 5.14 | kernel-5.14.0-570.52.1.el9_6 |
 | **Red Hat Enterprise Linux 10.0** | 6.12 | kernel-6.12.0-108.el10 |
 | **SUSE Linux Enterprise Server 15 SP5** | 5.14 | 5.14.21-150500.55.121.2  |

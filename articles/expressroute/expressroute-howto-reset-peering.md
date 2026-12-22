@@ -1,12 +1,12 @@
 ---
 title: 'Azure ExpressRoute: Reset circuit peering using Azure PowerShell'
 description: Learn how to enable and disable peerings for an Azure ExpressRoute circuit using Azure PowerShell.
-author:  duongau
+author:  diberry
 ms.service: azure-expressroute
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Reset ExpressRoute circuit peerings using Azure PowerShell

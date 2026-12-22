@@ -3,7 +3,6 @@ title: Set up Pacemaker on SUSE Linux Enterprise Server (SLES) in Azure | Micros
 description: This article discusses how to set up Pacemaker on SUSE Linux Enterprise Server in Azure.
 services: virtual-machines-windows,virtual-network,storage
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article

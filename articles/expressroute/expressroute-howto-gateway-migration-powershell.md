@@ -3,11 +3,11 @@ title: Migrate to an availability zone-enabled ExpressRoute virtual network gate
 titleSuffix: Azure ExpressRoute
 description: Learn how to migrate from Standard, HighPerformance, or UltraPerformance SKUs to availability zone-enabled SKUs (ErGw1Az, ErGw2Az, ErGw3Az) using PowerShell.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 11/06/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 # Migrate to an availability zone-enabled ExpressRoute virtual network gateway using PowerShell

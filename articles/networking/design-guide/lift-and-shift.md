@@ -2,8 +2,8 @@
 #customer intent: As a network engineer, I want a sequenced reading path for lift-and-shift migrations so that I can design my Azure network correctly from the start.
 title: Azure Networking Design Guide - Lift and shift
 description: A guided reading path through the Azure Networking Design Guide for customers migrating on-premises workloads to Azure IaaS without re-architecting.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network
 ms.topic: concept-article

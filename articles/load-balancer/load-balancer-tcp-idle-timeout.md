@@ -3,12 +3,12 @@ title: Configure load balancer TCP reset and idle timeout
 titleSuffix: Azure Load Balancer
 description: In this article, learn how to configure Azure Load Balancer TCP idle timeout and reset.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 08/05/2026
 ai-usage: ai-assisted
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - template-how-to
   - sfi-image-nochange

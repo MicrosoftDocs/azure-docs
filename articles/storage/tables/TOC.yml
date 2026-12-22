@@ -77,7 +77,7 @@
   - name: Performance, scaling, and cost optimization
     items:
     - name: Performance and scalability checklist
-      href: storage-performance-checklist.md
+      href: ../blobs/storage-designing-for-best-practices-blob.md
     - name: Design scalable and performant tables
       href: table-storage-design.md
   - name: Guidelines for table design
@@ -249,7 +249,7 @@
   - name: Scalability and performance targets
     items:
     - name: Table storage
-      href: scalability-targets.md
+      href: ../common/scalability-targets-standard-account.md
     - name: Standard storage accounts
       href: ../common/scalability-targets-standard-account.md?toc=/azure/storage/tables/toc.json
     - name: Storage resource provider

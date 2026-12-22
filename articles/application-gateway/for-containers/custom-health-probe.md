@@ -2,11 +2,11 @@
 title: Custom health probe for Azure Application Gateway for Containers
 description: Learn how to configure a custom health probe for Azure Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 11/24/2026
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud administrator, I want to configure a custom health probe for my application gateway, so that I can efficiently monitor the health of backend services and ensure optimal traffic distribution."
 ---
 

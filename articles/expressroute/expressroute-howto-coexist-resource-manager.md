@@ -2,12 +2,12 @@
 title: Configure ExpressRoute and S2S VPN coexisting connections with Azure PowerShell
 description: Configure ExpressRoute and a site-to-site VPN connection that can coexist for the Resource Manager model using Azure PowerShell.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ---
 
 # Configure ExpressRoute and site-to-site coexisting connections using PowerShell

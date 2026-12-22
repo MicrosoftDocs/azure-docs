@@ -3,11 +3,11 @@ title: 'Tutorial: Configure keyless TLS termination with Azure Key Vault Managed
 titleSuffix: Azure Application Gateway
 description: Learn how to configure Azure Application Gateway to use an Azure Key Vault Managed HSM-backed certificate for keyless TLS termination.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: tutorial
 ms.date: 10/19/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: mvc, devx-track-azurecli
 ---
 

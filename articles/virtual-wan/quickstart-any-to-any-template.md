@@ -2,11 +2,11 @@
 title: 'Quickstart: Create an any-to-any configuration using an ARM template'
 titleSuffix: Azure Virtual WAN
 description: Learn how to create an any-to-any configuration using an Azure Resource Manager template (ARM template).
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: quickstart
 ms.date: 03/27/2025
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - subject-armqs
   - mode-arm

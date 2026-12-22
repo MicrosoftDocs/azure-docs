@@ -2,7 +2,7 @@
 title: Bicep functions - string
 description: Describes the functions to use in a Bicep file to work with strings.
 ms.topic: reference
-ms.date: 06/03/2026
+ms.date: 12/14/2026
 ms.custom:
   - devx-track-bicep
   - sfi-ropc-nochange
@@ -58,7 +58,7 @@ The output from the preceding example with the default values is:
 
 `base64ToJson(base64Value)`
 
-Converts a base64 representation to a JSON object.
+Converts a base64 representation to a JSON value (object, array, string, integer, boolean, or `null`).
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -66,11 +66,11 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
-| base64Value | Yes | string | The base64 representation to convert to a JSON object. |
+| base64Value | Yes | string | The base64 representation to convert to a JSON value. |
 
 ### Return value
 
-A JSON object.
+A JSON value of type `any` (object, array, string, integer, boolean, or `null`).
 
 ### Examples
 
@@ -143,7 +143,7 @@ The output from the preceding example with the default values is:
 
 ## buildUri
 
-`buildUri(uriComponent)`
+`buildUri(components)`
 
 Constructs a URI by combining the provided scheme, host, port, path, and query component object into a single URI string. To parse a URI, see [parseUri](#parseuri).
 
@@ -153,11 +153,17 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
-| scheme | Yes | String | The protocol of the URI (e.g., `http`, `https`, `ftp`). |
-| host | Yes | String | The domain or hostname (e.g., `example.com`). |
-| port | No | Int or Null | The port number (e.g., `443`). If not specified, defaults to `null`, which means the default port for the scheme is used. |
-| path | Yes | String | The path component (e.g., `/path/to/resource`). |
-| query | No | String | The query string, including the leading `?` if present (e.g., `?key=value`). Defaults to an empty string if not provided. |
+| components | Yes | object | An object containing the URI components described in the following table. |
+
+The `components` object supports these properties:
+
+| Property | Required | Type | Description |
+| --- | --- | --- | --- |
+| scheme | Yes | string | The protocol of the URI (for example, `http`, `https`, `ftp`). |
+| host | Yes | string | The domain or hostname (for example, `example.com`). |
+| port | No | int | The port number (for example, `443`). Omit this property to use the default port for the scheme (passing a literal `null` fails type checking with `BCP036`). |
+| path | No | string | The path component (for example, `/path/to/resource`). Defaults to `/` if omitted. |
+| query | No | string | The query string, with or without a leading `?` (for example, `?key=value`). Defaults to an empty string if omitted. |
 
 ### Return Value
 
@@ -176,7 +182,7 @@ param uriComponents object = {
   query: '?st=2025-05-09'
 }
 
-output constructedUri string = buildUri((uriComponents))
+output constructedUri string = buildUri(uriComponents)
 ```
 
 The output from the preceding example is:
@@ -188,11 +194,11 @@ The output from the preceding example is:
 The following example shows how to use `parseUri` to extract components from an existing URI, modify them, and then use `buildUri` to reconstruct a new URI:
 
 ```bicep
-param uriComponents object = parseUri('https://mystorage.blob.core.windows.net:8080/templates/nestedTemplate.json?st=2025-05-09')
-param newQuery string = 'st-2025-06-19'
+var uriComponents = parseUri('https://mystorage.blob.core.windows.net:8080/templates/nestedTemplate.json?st=2025-05-09')
+param newQuery string = '?st=2025-06-19'
 
-var updatedUriComponents object = { 
-  scheme: uriComponents.schema
+var updatedUriComponents = {
+  scheme: uriComponents.scheme
   host: uriComponents.host
   port: uriComponents.port
   path: uriComponents.path
@@ -207,13 +213,13 @@ The output from the preceding example is:
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
-| reconstrcutedUri | String | `https://mystorage.blob.core.windows.net/newdata/newfile.json?newParam=value` |
+| reconstructedUri | String | `https://mystorage.blob.core.windows.net:8080/templates/nestedTemplate.json?st=2025-06-19` |
 
 ## concat
 
-`concat(arg1, arg2, arg3, ...)`
+`concat(arg1, [arg2], [arg3], ...)`
 
-Combines multiple string values and returns the concatenated string, or combines multiple arrays and returns the concatenated array. To improve readability, use [string interpolation](./data-types.md#strings) instead of the `concat()` function. However, in some cases such as string replacement in [multi-line strings](../bicep/data-types.md#multi-line-strings), you may need to fall back on using the `concat()` function or the [`replace()` function](#replace).
+Combines multiple string, integer, or boolean values and returns the concatenated string, or combines multiple arrays and returns the concatenated array. To improve readability, use [string interpolation](./data-types.md#strings) instead of the `concat()` function.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -221,10 +227,10 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
-| arg1 | Yes | string or array | The first string or array for concatenation. |
-| more arguments | No | string or array | More strings or arrays in sequential order for concatenation. |
+| arg1 | Yes | string, int, bool, or array | The first value for concatenation. |
+| more arguments | No | string, int, bool, or array | More values in sequential order for concatenation. |
 
-This function can take any number of arguments, and can accept either strings or arrays for the parameters. However, you can't provide both arrays and strings for parameters. Strings are only concatenated with other strings.
+This function can take any number of arguments. You can concatenate any combination of `string`, `int`, and `bool` values (non-string primitives are converted to their string representation, such as `True` for `true`), or you can concatenate `array` values. You can't mix arrays with string/int/bool arguments.
 
 ### Return value
 
@@ -248,14 +254,16 @@ The outputs from the preceding example with the default value are:
 | concatOutput | String | prefixAnd5yj4yjf5mbg72 |
 | interpolationOutput | String | prefixAnd5yj4yjf5mbg72 |
 
-Interpolation is not currently supported in multi-line strings. The following example shows a comparison between using interpolation and using the `concat()` function.
+Plain multi-line strings (`'''`) are literal and don't evaluate `${...}` expressions. In Bicep CLI 0.40.2 or later, you can prefix a multi-line string with `$` (`$'''`) to enable interpolation; see [Multi-line strings](./data-types.md#multi-line-strings). The following example compares `concat()`, a plain literal multi-line string, and an interpolated multi-line string:
 
 ```bicep
 var blocked = 'BLOCKED'
 
 output concatOutput string = concat('''interpolation
 is ''', blocked)
-output interpolationOutput string = '''interpolation
+output literalMultiLineOutput string = '''interpolation
+is ${blocked}'''
+output interpolatedMultiLineOutput string = $'''interpolation
 is ${blocked}'''
 ```
 
@@ -264,7 +272,8 @@ The output from the preceding example with the default values is:
 | Name | Type | Value |
 | ---- | ---- | ----- |
 | concatOutput | String | interpolation\nis BLOCKED |
-| interpolationOutput | String | interpolation\nis ${blocked} |
+| literalMultiLineOutput | String | interpolation\nis ${blocked} |
+| interpolatedMultiLineOutput | String | interpolation\nis BLOCKED |
 
 ## contains
 
@@ -279,7 +288,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | container | Yes | array, object, or string | The value that contains the value to find. |
-| itemToFind | Yes | string or int | The value to find. |
+| itemToFind | Yes | any (for array) or string (for object or string) | The value to find. For arrays, any type is supported (exact match for primitives, case-sensitive for strings, deep comparison for arrays and objects). For objects and strings, `itemToFind` must be a `string`. |
 
 ### Return value
 
@@ -325,9 +334,9 @@ The output from the preceding example with the default values is:
 
 ## dataUri
 
-`dataUri(stringToConvert)`
+`dataUri(valueToConvert)`
 
-Converts a value to a data URI.
+Converts a value to a data URI. Strings are encoded with the `text/plain` media type; non-string values (such as objects or arrays) are JSON-serialized and encoded with the `application/json` media type.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -335,7 +344,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
-| stringToConvert | Yes | string | The value to convert to a data URI. |
+| valueToConvert | Yes | any | The value to convert to a data URI. |
 
 ### Return value
 
@@ -409,7 +418,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
-| itemToTest | Yes | array, object, or string | The value to check if it's empty or null. |
+| itemToTest | Yes | array, object, string, or null | The value to check if it's empty or null. |
 
 ### Return value
 
@@ -499,7 +508,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-A string of the first character, or the type (string, int, array, or object) of the first element in an array.
+A string containing the first character of the string (or `''` if the string is empty), or the first element of the array (of any type, or `null` if the array is empty).
 
 ### Examples
 
@@ -525,7 +534,7 @@ The output from the preceding example with the default values is:
 
 ## format
 
-`format(formatString, arg1, arg2, ...)`
+`format(formatString, [arg1], [arg2], ...)`
 
 Creates a formatted string from input values.
 
@@ -536,8 +545,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | formatString | Yes | string | The composite format string. |
-| arg1 | Yes | string, integer, or boolean | The value to include in the formatted string. |
-| additional arguments | No | string, integer, or boolean | Additional values to include in the formatted string. |
+| additional arguments | No | any | Zero or more values of any type (including strings, integers, booleans, arrays, and objects) to include in the formatted string. |
 
 ### Remarks
 
@@ -674,7 +682,7 @@ The output from the preceding example with the default values is:
 
 `join(inputArray, delimiter)`
 
-Joins a string array into a single string, separated using a delimiter.
+Joins an array of strings, integers, or booleans into a single string, separated using a delimiter.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -682,8 +690,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
-| inputArray | Yes | An array of string. | An array of strings to join. |
-| delimiter | Yes | The delimiter to use for splitting the string. |
+| inputArray | Yes | array of string, int, or bool | An array of strings, integers, or booleans to join. Non-string primitives are converted to their string representation (for example, `True` for `true`). |
+| delimiter | Yes | string | The delimiter to use for joining the elements. |
 
 ### Return value
 
@@ -727,7 +735,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 `last(arg1)`
 
-Returns last character of the string, or the last element of the array.
+Returns the last character of the string, or the last element of the array. If an empty string is given, the function returns an empty string (`''`). If an empty array is given, the function returns `null`.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -739,7 +747,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-A string of the last character, or the type (string, int, array, or object) of the last element in an array.
+A string containing the last character of the string (or `''` if the string is empty), or the last element of the array (of any type, or `null` if the array is empty).
 
 ### Examples
 
@@ -899,6 +907,64 @@ The output from the preceding example is:
 | exactMatch | Boolean | true |
 | noMatch | Boolean | false |
 
+## nameof
+
+`nameof(symbol)`
+
+Returns the name of a declared symbol or property as a string literal. Evaluation occurs during compilation, not at runtime.
+
+Namespace: [sys](bicep-functions.md#namespaces-for-functions).
+
+### Parameters
+
+| Parameter | Required | Type | Description |
+| --- | --- | --- | --- |
+| symbol | Yes | any | A declared symbol (parameter, variable, resource, child resource, or module) or a property access expression (using `.property` or a string-literal indexer `['property']`). |
+
+### Return value
+
+A compile-time string literal containing the identifier name of the symbol or property.
+
+### Remarks
+
+- For a resource or module, `nameof()` returns its **symbolic name** in Bicep, not its deployed Azure `.name` property.
+- For a property access expression such as `obj.nested.prop` or `obj['1prop-x']`, `nameof()` returns the final property name (`'prop'` or `'1prop-x'`).
+- Unnamed expressions—such as literal values, function calls, dynamic indexers (`obj[key]`), or numeric array indexes (`arr[0]`)—aren't supported and fail compilation with [`BCP408`](./bicep-core-diagnostics.md#BCP408).
+- Because `nameof()` is evaluated at compile time, it emits a plain string literal in the generated ARM template and can be used in both `.bicep` and `.bicepparam` files.
+
+### Examples
+
+The following example shows how to use `nameof` with parameters, variables, object properties, and resources:
+
+```bicep
+param environmentName string = 'prod'
+
+var settings = {
+  retentionDays: 30
+  '1prop-x': 'value'
+}
+
+resource myStorage 'Microsoft.Storage/storageAccounts@2025-06-01' existing = {
+  name: 'mystorageaccount'
+}
+
+output paramName string = nameof(environmentName)
+output varName string = nameof(settings)
+output propName string = nameof(settings.retentionDays)
+output indexedPropName string = nameof(settings['1prop-x'])
+output resourceSymbolName string = nameof(myStorage)
+```
+
+The output from the preceding example is:
+
+| Name | Type | Value |
+| ---- | ---- | ----- |
+| paramName | String | `environmentName` |
+| varName | String | `settings` |
+| propName | String | `retentionDays` |
+| indexedPropName | String | `1prop-x` |
+| resourceSymbolName | String | `myStorage` |
+
 ## newGuid
 
 `newGuid()`
@@ -971,7 +1037,7 @@ The output from the preceding example varies for each deployment but will be sim
 
 ## padLeft
 
-`padLeft(valueToPad, totalLength, paddingCharacter)`
+`padLeft(valueToPad, totalLength, [paddingCharacter])`
 
 Returns a right-aligned string by adding characters to the left until reaching the total specified length.
 
@@ -983,7 +1049,7 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | --- | --- | --- | --- |
 | valueToPad | Yes | string or int | The value to right-align. |
 | totalLength | Yes | int | The total number of characters in the returned string. |
-| paddingCharacter | No | single character | The character to use for left-padding until the total length is reached. The default value is a space. |
+| paddingCharacter | No | string | A single character to use for left-padding until the total length is reached. The default value is a space. Providing an empty string or a multi-character string fails at deployment time (or with `BCP338` in a `.bicepparam` file), and triggers compiler warning `BCP234` for compile-time literals. |
 
 If the original string is longer than the number of characters to pad, no characters are added.
 
@@ -1027,11 +1093,11 @@ An object containing the parsed URI components with the following properties:
 
 | Property | Type | Description |
 | --- | --- | --- |
-| scheme | String | The protocol of the URI (e.g., `http`, `https`, `ftp`). |
-| host | String | The domain or hostname (e.g., `example.com`). |
-| port | Int or null | The port number (e.g., `443`), or `null` if not specified. |
-| path | String | The path component (e.g., `/path/to/resource`). |
-| query | String | The query string, including the leading `?` (e.g., `?key=value`), or empty string if not present. |
+| scheme | string | The protocol of the URI (for example, `http`, `https`, `ftp`). |
+| host | string | The domain or hostname (for example, `example.com`). |
+| port | int or null | The port number (for example, `8080`), or `null` if no port is specified or if the port is the default port for the scheme (such as `:443` for `https`). |
+| path | string (optional) | The path component (for example, `/path/to/resource`). Omitted from the returned object when the URI has no path; use the [safe-dereference operator (`.?`)](./operator-safe-dereference.md) with a fallback (for example, `parsedUri.?path ?? ''`). |
+| query | string (optional) | The query string, including the leading `?` (for example, `?key=value`). Omitted from the returned object when the URI has no query; use `.?query ?? ''` to avoid a missing-property error at deployment time (or `BCP338` when evaluated in a `.bicepparam` file). |
 
 For complete details, the URI is parsed as specified in [RFC 3986, section 3](https://tools.ietf.org/html/rfc3986#section-3).
 
@@ -1255,7 +1321,7 @@ The output from the preceding example with the default values is:
 
 Converts the specified value to a string.
 Strings are returned as-is. Other types are converted to their equivalent JSON representation.
-If you need to convert a string to JSON, i.e. quote/escape it, you can use `substring(string([value]), 1, length(string([value]) - 2)`.
+If you need to convert a string to JSON, i.e. quote/escape it, you can use `substring(string([value]), 1, length(string([value])) - 2)`.
 
 Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 
@@ -1306,7 +1372,7 @@ The output from the preceding example with the default values is:
 
 ## substring
 
-`substring(stringToParse, startIndex, length)`
+`substring(stringToParse, startIndex, [length])`
 
 Returns a substring that starts at the specified character position and contains the specified number of characters.
 
@@ -1317,8 +1383,8 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | Parameter | Required | Type | Description |
 | --- | --- | --- | --- |
 | stringToParse | Yes | string | The original string from which the substring is extracted. |
-| startIndex | No | int | The zero-based starting character position for the substring. |
-| length | No | int | The number of characters for the substring. Must refer to a location within the string. Must be zero or greater. If omitted, the remainder of the string from the start position will be returned.|
+| startIndex | Yes | int | The zero-based starting character position for the substring. Must be zero or greater and within the valid boundary of `stringToParse`. |
+| length | No | int | The number of characters for the substring. Must refer to a location within the string. Must be zero or greater. If omitted, the remainder of the string from the start position is returned. |
 
 ### Return value
 
@@ -1581,24 +1647,22 @@ Namespace: [sys](bicep-functions.md#namespaces-for-functions).
 | baseUri | Yes | string | The base uri string. Take care to observe the behavior regarding the handling of the trailing slash ('/'), as described following this table.  |
 | relativeUri | Yes | string | The relative uri string to add to the base uri string. |
 
-- If `baseUri` ends with a trailing slash, the result is simply `baseUri` followed by `relativeUri`. If `relativeUri` also begins with a leading slash, the trailing slash and the leading slash will be combined into one.
+- If `relativeUri` begins with a leading slash (`/`), it is treated as a root-relative path and replaces the entire path component of `baseUri` (keeping only the scheme and authority/host of `baseUri`).
 
-- If `baseUri` does not end in a trailing slash one of two things
-  happens.
+- If `relativeUri` doesn't begin with a leading slash:
 
-   - If `baseUri` has no slashes at all (aside from the "//" near
-     the front) the result is simply `baseUri` followed by `relativeUri`.
+  - If `baseUri` ends with a trailing slash, the result is `baseUri` followed by `relativeUri`.
 
-   - If `baseUri` has some slashes, but doesn't end with a slash,
-     everything from the last slash onward is removed from `baseUri`
-     and the result is `baseUri` followed by `relativeUri`.
+  - If `baseUri` doesn't end with a trailing slash and has no path slashes (aside from the `//` after the scheme), the result is `baseUri` followed by `/` and `relativeUri`.
+
+  - If `baseUri` has path slashes and doesn't end with a slash, everything after the last slash is removed from `baseUri` before appending `relativeUri`.
 
 Here are some examples:
 
 ```
 uri('http://contoso.org/firstpath', 'myscript.sh') -> http://contoso.org/myscript.sh
 uri('http://contoso.org/firstpath/', 'myscript.sh') -> http://contoso.org/firstpath/myscript.sh
-uri('http://contoso.org/firstpath/', '/myscript.sh') -> http://contoso.org/firstpath/myscript.sh
+uri('http://contoso.org/firstpath/', '/myscript.sh') -> http://contoso.org/myscript.sh
 uri('http://contoso.org/firstpath/azuredeploy.json', 'myscript.sh') -> http://contoso.org/firstpath/myscript.sh
 uri('http://contoso.org/firstpath/azuredeploy.json/', 'myscript.sh') -> http://contoso.org/firstpath/azuredeploy.json/myscript.sh
 ```

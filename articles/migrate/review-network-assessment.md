@@ -4,7 +4,7 @@ description: Learn how to review Azure networking with Azure Catalyst assessment
 ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: how-to
-ms.date: 08/31/2026
+ms.date: 12/22/2026
 author: ankitsurkar06
 ms.custom: engagement-fy25
 # Customer intent: As a cloud migration architect, I want to create a network assessment in Azure Catalyst, so that I can map on-premises VMware and NSX-T resources to Azure networking services.
@@ -23,7 +23,7 @@ After the assessment is generated, review the results to understand the recommen
  
 To review a network assessment, follow these steps:
  
-1. In your Azure Catalyst project, select **Assessments** under **Decide and plan**.
+1. In your Azure Catalyst project, select **Assessments** under **Plan**.
  
     :::image type="content" source="./media/network-assessment/create-network-assessment.png" alt-text="Screenshot shows main panel to Create assessment button in the Assessments section." lightbox="./media/network-assessment/create-network-assessment.png":::
  
@@ -49,7 +49,7 @@ The assessment overview page provides a summary of the recommended Azure network
  
 In the **Lift and shift** tab, review the target count and application cost. The overall target count includes network targets, and the application cost includes network cost.
  
-In your Azure Catalyst project, select **Assessments** under **Decide and plan**.
+In your Azure Catalyst project, select **Assessments** under **Plan**.
  
 For assessments that include multiple applications, the total assessment cost counts shared component costs only once. Individual application costs can still include their share of the shared component costs.
  
@@ -59,7 +59,7 @@ For assessments that include multiple applications, the total assessment cost co
  
 On the application summary page, review the following network-related information:
  
-In your Azure Catalyst project, select **Assessments** under **Decide and plan**.
+In your Azure Catalyst project, select **Assessments** under **Plan**.
  
  :::image type="content" source="./media/review-network-assessment/application-summary.png" alt-text="Screenshot shows application summary of the assessment." lightbox="./media/review-network-assessment/application-summary.png":::
  

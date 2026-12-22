@@ -1,8 +1,8 @@
 ---
 title: Transform data inside Azure IoT Central
 description: IoT devices send data in various formats that you might need to transform. This article describes how to transform data in an IoT Central before exporting it.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.service: azure-iot-central

@@ -3,11 +3,11 @@ title: Internal redirection using PowerShell
 titleSuffix: Azure Application Gateway
 description: Learn how to create an application gateway that redirects internal web traffic to the appropriate backend pool of servers using Azure PowerShell.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 09/28/2020
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 # Customer intent: As a network administrator, I want to configure an application gateway for internal redirection using PowerShell, so that I can ensure efficient traffic management across multiple backend pools based on domain requests.
 ---

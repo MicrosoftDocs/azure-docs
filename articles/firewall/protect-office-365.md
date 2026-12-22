@@ -1,7 +1,7 @@
 ---
 title: Use Azure Firewall to protect Microsoft 365
 description: Learn how to use Azure Firewall to protect Microsoft 365
-author: duongau
+author: diberry
 ms.author: yuvalpery
 ms.service: azure-firewall
 ms.topic: how-to

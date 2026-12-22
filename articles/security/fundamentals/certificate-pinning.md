@@ -5,9 +5,9 @@ description: Learn why static certificate pinning is no longer recommended for p
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: concept-article
-ms.date: 08/26/2026
-author: msmbaldwin
-ms.author: mbaldwin
+ms.date: 12/18/2026
+author: diberry
+ms.author: diberry
 manager: femila
 ms.reviewer: quentinb
 ai-usage: ai-assisted
@@ -34,7 +34,7 @@ While certificate pinning was once a best practice, the security landscape evolv
 The primary concern isn't that certificate pinning is ineffective. Rather, in the public Web PKI it often introduces more operational risk than security benefit.
 
 - **Operational risk:** You must rotate certificates and CAs regularly for security and compliance. Static pinning makes these changes difficult, leading to service outages when you update or replace certificates.
-- **Lack of agility:** The public Web PKI evolves continuously. The ecosystem might introduce new roots, intermediates, certificate profiles, and trust requirements as part of normal operation. Pinned applications can fail if they aren't updated in step with these changes.
+- **Lack of agility:** The public Web PKI evolves continuously. The ecosystem might introduce new roots, intermediates, certificate profiles, and trust requirements as part of normal operation. Pinned applications can fail if they aren't updated in step with these changes, including future moves to certificate hierarchies that use quantum-resistant or hybrid signature algorithms.
 - **Complexity and maintenance:** Managing and updating pins across distributed applications is error-prone and difficult to scale. Failure to update pins promptly can result in service disruption.
 - **Industry consensus:** Major cloud providers and security standards bodies now recommend against static pinning for publicly trusted certificates except in rare, highly controlled scenarios.
 
@@ -63,7 +63,7 @@ In these scenarios, the organization owns the associated operational risk and ca
 
 - **Service outages:** Pinned applications can fail when certificates are rotated, revoked, replaced, or migrated to new issuing hierarchies.
 - **Maintenance burden:** Keeping pins current requires continuous monitoring and rapid updates.
-- **Reduced agility:** Static pinning can delay or block security improvements, certificate authority migrations, and ecosystem-driven trust changes.
+- **Reduced agility:** Static pinning can delay or block security improvements, certificate authority migrations, and ecosystem-driven trust changes. This risk includes migrations to certificate hierarchies that use quantum-resistant or hybrid signature algorithms. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
 - **Limited security benefit:** Public cloud services might use shared certificate authorities. Pinning to a public CA doesn't guarantee exclusivity and might not provide the expected security benefit.
 
 ## Related content

@@ -1,7 +1,7 @@
 ---
 title: "Tutorial: Self-enforce MFA through Azure Policy"
 description: Learn how to gather audit events or enforce MFA enforcement on your environment
-ms.date: 11/18/2026
+ms.date: 12/07/2026
 ms.topic: how-to
 author: nehakulkarni
 ms.author: nehakulkarni
@@ -93,26 +93,92 @@ You can enable enforcement by updating the 'Effect' of the policy assignment.
 ## Audit Mode
 Discover audit events in your activity log when this policy assignment is applied in audit mode. Each event represents a resource create, update or delete that was performed by a user who did not authenticate with MFA.
 
-You can view activity Log events in Azure portal and other supported clients. Here's a sample query that can be used in CLI:
+You can view Activity Log events in the Azure portal and other supported clients. The following samples return the audit events for the MFA policy assignments.
 
-```bash
-az monitor activity-log list \
-  --query "[?operationName.value=='Microsoft.Authorization/policies/audit/action'].{ResourceId: resourceId, Policies: properties.policies}" \
-  --output json | \
-jq -r '"ResourceName\tResourceId\tPolicyDefinitionDisplayName", (.[] as $event | ($event.Policies | fromjson[] | "\($event.ResourceId | split("/") | last)\t\($event.ResourceId)\t\(.policyDefinitionDisplayName)"))' | \
-column -t -s $'\t'
-```
+### Query Activity Logs in a Log Analytics workspace (recommended)
 
-You can also use the Azure portal to pull log events. Here's a sample query:
+This query requires a diagnostic setting that sends your Activity Log, including policy audit events, to a Log Analytics workspace. You can also send Activity Log events to other destinations, such as a storage account or event hub. For more information, see [Export activity log](/azure/azure-monitor/fundamentals/activity-log#export-activity-log).
 
 ```kusto
 AzureActivity
-| where CategoryValue == "Policy"
+| where TimeGenerated >= ago(14d)
+| where CategoryValue =~ "Policy"
+| where OperationNameValue =~ "Microsoft.Authorization/policies/audit/action"
 | extend p = parse_json(Properties)
-| extend policies = parse_json(tostring(p.policies))
-| mv-expand policies
-| where tostring(policies.policyDefinitionId) == "/providers/Microsoft.Authorization/policyDefinitions/4e6c27d5-a6ee-49cf-b2b4-d8fe90fa2b8b"
-| project TimeGenerated, ResourceId, OperationNameValue, PolicyDefinitionId = tostring(policies.policyDefinitionId), PolicyAssignmentId = tostring(policies.policyAssignmentId)
+| mv-expand policy = parse_json(tostring(p.policies))
+| extend PolicyAssignmentId = tostring(policy.policyAssignmentId)
+| where PolicyAssignmentId endswith "/sys.mfa-write"
+    or PolicyAssignmentId endswith "/sys.mfa-delete"
+| project
+    TimeGenerated,
+    Caller,
+    SubscriptionId,
+    ResourceId,
+    PolicyAssignmentId,
+    PolicyDefinitionId = tostring(policy.policyDefinitionId),
+    CorrelationId
+| order by TimeGenerated desc
+```
+
+### Query audit events for a subscription with Azure CLI
+
+The following PowerShell script uses Azure CLI to get audit events from the Activity Log of a single subscription for the last 14 days. Replace `<subID>` with your subscription ID. If the script reaches the event limit, query a shorter time window.
+
+```powershell
+$ErrorActionPreference = "Stop"
+$maxEvents = 10000
+
+$json = az monitor activity-log list `
+    --subscription "<subID>" `
+    --offset 14d `
+    --max-events $maxEvents `
+    --output json
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to retrieve Activity Log events."
+}
+
+$events = @($json | ConvertFrom-Json -ErrorAction Stop)
+
+if ($events.Count -ge $maxEvents) {
+    throw "Event limit reached. Query shorter time windows to avoid incomplete results."
+}
+
+$results = @(
+    foreach ($event in $events) {
+        if ($event.operationName.value -ne "Microsoft.Authorization/policies/audit/action") {
+            continue
+        }
+
+        $policies = $event.properties.policies
+        if ($policies -is [string]) {
+            $policies = $policies | ConvertFrom-Json -ErrorAction Stop
+        }
+
+        foreach ($policy in $policies) {
+            if ($policy.policyAssignmentId -like "*sys.mfa*") {
+                [pscustomobject]@{
+                    TimeUtc            = $event.eventTimestamp
+                    Caller             = $event.caller
+                    ResourceId         = $event.resourceId
+                    PolicyName         = $policy.policyDefinitionDisplayName
+                    PolicyDefinitionId = $policy.policyDefinitionId
+                    PolicyAssignmentId = $policy.policyAssignmentId
+                    CorrelationId      = $event.correlationId
+                    EventDataId        = $event.eventDataId
+                }
+            }
+        }
+    }
+)
+
+$results |
+    Sort-Object TimeUtc -Descending |
+    Format-List TimeUtc, Caller, ResourceId, PolicyName,
+                PolicyDefinitionId, PolicyAssignmentId,
+                CorrelationId, EventDataId
+
+Write-Host "Matching event-policy records: $($results.Count)"
 ```
 
   > [!NOTE]

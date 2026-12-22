@@ -8,6 +8,8 @@ ms.service: fluid-framework
 
 # Help and support options for Azure Fluid Relay
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 If you have an issue or question involving Azure Fluid Relay, the following options are available:
 
 > [!IMPORTANT]

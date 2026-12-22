@@ -1,8 +1,8 @@
 ---
 title: 'How to block network traffic with Azure Virtual Network Manager - Azure portal'
 description: Learn how to block network traffic using security rules in Azure Virtual Network Manager with the Azure portal.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to
 ms.date: 07/29/2026

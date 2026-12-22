@@ -2,8 +2,8 @@
 title: "Troubleshoot known issues"
 titleSuffix: Azure Digital Twins
 description: Get help recognizing and mitigating known issues with Azure Digital Twins.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: troubleshooting
 ms.service: azure-digital-twins
 ms.date: 04/17/2025

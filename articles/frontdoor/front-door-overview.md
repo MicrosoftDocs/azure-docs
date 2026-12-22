@@ -44,7 +44,7 @@ Scale out and improve the performance of your applications and content by using 
 
 * Accelerate application performance by using the Azure Front Door [unicast](front-door-traffic-acceleration.md#select-the-front-door-edge-location-for-the-request-unicast) network and [split TCP](front-door-traffic-acceleration.md#connect-to-the-front-door-edge-location-split-tcp) connections.
 
-* Terminate SSL offload at the edge and use integrated [certificate management](standard-premium/how-to-configure-https-custom-domain.md).
+* Terminate SSL offload at the edge and use integrated [certificate management](domain.md#https-for-custom-domains).
 
 * Natively support end-to-end IPv6 connectivity and the HTTP/2 protocol.
 
