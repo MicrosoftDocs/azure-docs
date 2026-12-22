@@ -86,10 +86,31 @@ You can declare union types inline, and a member can be a reference to another l
 
 #### Mixed-type unions
 
-The member types don't need to be the same kind of literal. A union can combine string, integer, Boolean, object, and `null` literals.
+Every union must reduce to a single ARM type, such as `string`, `int`, `bool`, `object`, or `array`. A `null` member doesn't count toward this rule; it makes the type nullable. A union whose members have different types produces [BCP294](./diagnostics/bcp294.md) unless the union is the element type of an array. An array is a single ARM type, so its elements can be any of the listed literals.
+
+| Location | Example | Result |
+| --- | --- | --- |
+| Type alias | `type t = 'fizz' \| 42` | BCP294 |
+| Object property | `type o = { p: 'fizz' \| 42 }` | BCP294 |
+| Parameter | `param p 'fizz' \| 42` | BCP294 |
+| Output | `output o 'fizz' \| 42 = 42` | BCP294 |
+| Array element | `type t = ('fizz' \| 42 \| { an: 'object' } \| null)[]` | Valid |
+| Array-typed property | `type o = { p: ('fizz' \| 42)[] }` | Valid |
+| Array parameter or output | `param p ('fizz' \| 42 \| null)[] = ['fizz', null]` | Valid. A value such as `['buzz']` is rejected. |
+| One type plus `null` | `param p 'a' \| 'b' \| null` | Valid. The parameter is a nullable string. |
+| Object literals | `param p { foo: 'bar' } \| { fizz: 'buzz' }` | Valid. All members are objects. |
+| Nonliteral members | `type t = string \| int` | BCP294. Members must be literals unless you use a [tagged union](#tagged-union-data-type). |
+
+The following declaration causes a BCP294 error, because its members don't reduce to a single ARM type:
 
 ```bicep
 type mixedType = 'fizz' | 42 | { an: 'object' } | null
+```
+
+The same union is valid as the element type of an array:
+
+```bicep
+type mixedTypeArray = ('fizz' | 42 | { an: 'object' } | null)[]
 ```
 
 > [!NOTE]

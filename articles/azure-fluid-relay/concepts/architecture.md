@@ -9,6 +9,8 @@ fluid.url: https://fluidframework.com/docs/build/overview/
 
 # Overview of Azure Fluid Relay architecture
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 There are three primary concepts to understand when building an application with Fluid.
 
 - Service

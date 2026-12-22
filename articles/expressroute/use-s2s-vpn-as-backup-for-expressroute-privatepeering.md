@@ -1,12 +1,12 @@
 ---
 title: 'Using S2S VPN as a backup for Azure ExpressRoute Private Peering | Microsoft Docs'
 description: This page provides architectural recommendations for backing up Azure ExpressRoute private peering with S2S VPN.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 03/12/2026
-ms.author: duau 
+ms.author: diberry 
 # Customer intent: "As a network engineer, I want to configure a site-to-site VPN as a backup for ExpressRoute private peering, so that I can ensure high availability and maintain connectivity during network failures."
 ---
 

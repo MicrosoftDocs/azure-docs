@@ -2,11 +2,11 @@
 title: 'Configure ExpressRoute and S2S VPN coexisting connections: Azure portal'
 description: Configure ExpressRoute and a Site-to-Site VPN connection that can coexist for the Resource Manager model using the Azure portal.
 services: expressroute
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 01/31/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network engineer, I want to configure both ExpressRoute and Site-to-Site VPN connections to coexist, so that I can ensure a secure failover path and connect to additional sites as needed."
 ---

@@ -36,7 +36,7 @@ Install the following prerequisites based on your operating system.
 Windows:
 
 - [64-bit Python 3.8.3](https://www.python.org/ftp/python/3.8.3/python-3.8.3-amd64.exe)
-- [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+- [Microsoft C++ Build Tools](/cpp/overview/acquire-msvc)
 - [Linux Subsystem Ubuntu](/windows/wsl/install)
 
 Linux:

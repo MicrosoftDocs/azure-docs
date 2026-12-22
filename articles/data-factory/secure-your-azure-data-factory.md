@@ -1,12 +1,12 @@
 ---
 title: Secure your Azure Data Factory deployment
 description: Learn how to secure Azure Data Factory, with best practices for network security, identity and access management, data protection, logging, governance, and recovery.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-data-factory
 ms.topic: best-practice
 ms.custom: horz-security
-ms.date: 08/13/2026
+ms.date: 12/15/2026
 ai-usage: ai-assisted
 ---
 
@@ -24,7 +24,7 @@ Network security is essential for protecting your Azure Data Factory from unauth
 
 - **Isolate integration runtimes with virtual networks**: Use virtual networks to create isolated network environments for your integration runtimes and data sources, enabling segmentation of workloads based on risk. For more information, see [Join Azure-SSIS integration runtime to a virtual network](join-azure-ssis-integration-runtime-virtual-network.md) and [Join your Azure integration runtime to a managed virtual network](tutorial-managed-virtual-network-migrate.md).
 - **Control traffic flow with network security groups (NSGs)**: For SSIS and self-hosted integration runtimes joined to your virtual network, apply NSGs to control inbound and outbound traffic by using a "deny by default, permit by exception" approach. On an Azure-SSIS integration runtime, port 3389 (RDP) is open by default at the NIC-level NSG for optional Microsoft support troubleshooting. Use a subnet-level NSG to restrict or close it. NSGs don't apply to managed virtual networks. For more information, see [Network security groups](../virtual-network/network-security-groups-overview.md).
-- **Secure self-hosted integration runtime communication with TLS/SSL**: When you deploy multiple self-hosted integration runtime nodes for load balancing and high availability, enable remote access from intranet with TLS/SSL certificates to secure communication between nodes. For more information, see [Enable remote access from intranet with TLS/SSL certificate](tutorial-enable-remote-access-intranet-tls-ssl-certificate.md).
+- **Secure self-hosted integration runtime communication with TLS**: When you deploy multiple self-hosted integration runtime nodes for load balancing and high availability, enable remote access from intranet with TLS certificates to secure communication between nodes. For more information, see [Enable remote access from intranet with TLS/SSL certificate](tutorial-enable-remote-access-intranet-tls-ssl-certificate.md).
 - **Connect privately with Azure Private Link**: Use a private endpoint to connect to Azure Data Factory from your self-hosted integration runtime and Azure resources, preventing exposure to the public internet and reducing attack vectors. For more information, see [Azure Private Link for Data Factory](data-factory-private-link.md).
 - **Restrict outbound access with a managed virtual network**: Provision your Azure integration runtime inside a managed virtual network so that data movement uses managed private endpoints to reach data stores, keeping traffic off the public internet. For more information, see [Managed virtual network and managed private endpoints](managed-virtual-network-private-endpoint.md).
 

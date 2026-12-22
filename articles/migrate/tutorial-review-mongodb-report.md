@@ -5,7 +5,7 @@ author: sandeepsnairms
 ms.author: sandnair
 ms.service: azure-migrate 
 ms.topic: tutorial
-ms.date: 04/28/2026
+ms.date: 12/22/2026
 ms.update-cycle: 365-days
 ms.custom: engagement-fy24 
 # Customer intent: Customers want to assess on-premises MongoDB workloads using Azure Catalyst to prepare for migration to Azure DocumentDB. They aim to evaluate cloud readiness, risks, and costs through configuration-based assessments.
@@ -34,7 +34,7 @@ Before you begin, ensure you’ve reviewed MongoDB workloads and have created a 
 
 To view an assessment, follow these steps:
 
-1. Go to **Assessment**, and then select **View all** reports under **Overview**. Alternatively, under **Decide and plan**, select **Assessments**.
+1. Go to **Assessment**, and then select **View all** reports under **Overview**. Alternatively, under **Plan**, select **Assessments**.
 2. Select the assessment you want to view, for example, azmigrate-demo.
 
     :::image type="content" source="./media/tutorial-review-mongodb-properties/select-assessment.png" alt-text="Screenshot shows how to select the assessment." lightbox="./media/tutorial-review-mongodb-properties/select-assessment.png":::

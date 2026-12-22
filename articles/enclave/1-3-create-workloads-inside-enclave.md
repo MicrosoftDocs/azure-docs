@@ -25,7 +25,7 @@ Complete [Tutorial 1-2: Create enclaves in a community](./1-2-create-enclaves-in
 
 - An Azure account with an active subscription.
 - An Azure Enclave community named `cmt-fabrikam`.
-- An enclave named `Enclave-WebApp`.
+- An enclave named `ve-Enclave-WebApp`.
 - Permissions to create Azure Enclave workload resources and resource groups in the subscription.
 
 ## Create workloads using Azure Enclave

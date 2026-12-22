@@ -1,11 +1,11 @@
 ---
 title: Azure Networking Services and Categories
 description: Learn about Azure networking services, including foundation, load balancing, hybrid connectivity, network security, and container networking.
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network
 ms.topic: concept-article
 ms.date: 07/27/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: sfi-image-nochange
 ai-usage: ai-assisted
 # Customer intent: "As a cloud architect, I want to understand the various Azure networking services, so that I can design and implement a secure, efficient networking infrastructure for my applications and resources in the cloud."

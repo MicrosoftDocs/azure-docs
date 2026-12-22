@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute: Routing requirements'
 description: This page provides detailed requirements for configuring and managing routing for ExpressRoute circuits.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: references_regions
 ---
 

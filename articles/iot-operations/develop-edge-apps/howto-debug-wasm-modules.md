@@ -1,8 +1,8 @@
 ---
 title: Debug WASM modules in VS Code
 description: Learn how to debug WebAssembly (WASM) modules locally by using breakpoints and the integrated debugger in Visual Studio Code.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.date: 03/30/2026
 ms.service: azure-iot-operations

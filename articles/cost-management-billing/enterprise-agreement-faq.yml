@@ -81,7 +81,7 @@ sections:
           
           To change the name:
           
-          1. Sign in to [https://account.windowsazure.com](https://account.windowsazure.com).
+          1. Sign in to `https://account.windowsazure.com`.
           1. Select the subscription list.
           1. Select the subscription you want to edit.
           1. Select the **Manage Subscription** icon.

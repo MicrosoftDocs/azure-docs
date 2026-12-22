@@ -1,8 +1,8 @@
 ---
 title: Configure and manage Azure Route Server
 description: Learn how to configure and manage Azure Route Server using the Azure portal, Azure PowerShell, or Azure CLI.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: how-to
 ms.date: 09/17/2025

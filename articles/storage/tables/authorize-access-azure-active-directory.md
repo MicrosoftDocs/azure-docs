@@ -3,12 +3,12 @@ title: Authorize access to tables using Active Directory
 titleSuffix: Azure Storage
 description: Authorize access to Azure tables using Microsoft Entra ID. Assign Azure roles for access rights. Access data with a Microsoft Entra account.
 services: storage
-author: akashdubey-ms
+author: diberry
 
 ms.service: azure-table-storage
 ms.topic: concept-article
 ms.date: 02/09/2023
-ms.author: akashdubey
+ms.author: diberry
 # Customer intent: "As a cloud administrator, I want to authorize access to Azure table resources using Microsoft Entra ID and Azure RBAC, so that I can manage permissions securely and efficiently for users and applications accessing data."
 ---
 

@@ -2,8 +2,8 @@
 title: Digital twins and the twin graph
 titleSuffix: Azure Digital Twins
 description: Learn about digital twins, and how their relationships form a digital twin graph.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: concept-article
 ms.service: azure-digital-twins

@@ -2,11 +2,11 @@
 title: Enable multiple-namespace support for Application Gateway Ingress Controller
 description: This article provides information on how to enable support for multiple namespaces in a Kubernetes cluster by using the Application Gateway Ingress Controller. 
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 02/28/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As an AKS administrator, I want to enable multiple-namespace support for the Application Gateway Ingress Controller, so that I can efficiently manage ingress resources across different namespaces with appropriate configurations."
 ---
 
@@ -148,7 +148,7 @@ By default, AGIC configures Application Gateway based on annotated ingress withi
     ## Alternatively you can use Service Principal credentials
     # armAuth:
     #    type: servicePrincipal
-    #    secretJSON: <<Generate this value with: "az ad sp create-for-rbac --subscription <subscription-uuid> --role Contributor --sdk-auth | base64 -w0" >>
+    #    secretJSON: <<Generate this value with: "az ad sp create-for-rbac --subscription <subscription-uuid> --role Contributor --json-auth | base64 -w0" >>
     
     ################################################################################
     # Specify if the cluster is Kubernetes RBAC enabled or not

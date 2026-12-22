@@ -2,7 +2,7 @@
 title: Create Azure Application Gateway custom error pages
 description: This article shows you how to create Application Gateway custom error pages. You can use your own branding and layout using a custom error page.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 01/27/2025

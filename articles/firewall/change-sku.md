@@ -2,11 +2,11 @@
 title: 'Change Azure Firewall SKU'
 description: Learn how to upgrade Azure Firewall from Standard to Premium or downgrade from Premium to Standard using the easy SKU change method or manual migration.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

@@ -2,12 +2,12 @@
 title: 'Azure VPN Client versions'
 description: This article shows the Azure VPN Client versions.
 titleSuffix: Azure VPN Gateway
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.custom: linux-related-content
 ms.topic: concept-article
 ms.date: 05/26/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As a network administrator, I want to access the latest versions of the Azure VPN Client, so that I can ensure compatibility and optimize secure connections for our remote users."
 ---
 # Azure VPN Client versions

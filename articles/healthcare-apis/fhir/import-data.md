@@ -5,7 +5,7 @@ author: expekesheth
 ms.service: azure-health-data-services
 ms.subservice: fhir
 ms.topic: how-to
-ms.date: 10/23/2026
+ms.date: 12/17/2026
 ms.author: kesheth
 ---
 
@@ -291,6 +291,7 @@ Solution: Reduce the size of your data or consider Azure API for FHIR, which has
 - The number of files ingested in the FHIR server with same lastUpdated field value upto milliseconds can't exceed 10,000.
 - Import operation isn't supported for SearchParameter resource type.
 - The import operation doesn't support conditional references in resources.
+- A resource that contains two different values for the same URI search parameter that share the same first 256 characters isn't imported. It's reported as an error in the file at `error.url`, and the remaining resources in the file are imported. For more information, see [Long search values](overview-of-search.md#long-search-values).
 
 ## Next steps
 

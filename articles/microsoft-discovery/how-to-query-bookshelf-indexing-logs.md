@@ -5,7 +5,7 @@ author: mukesh-dua
 ms.author: mukeshdua
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 
 #CustomerIntent: As a Discovery platform developer or administrator, I want to query bookshelf indexing logs so that I can track indexing job execution, investigate failures, and diagnose errors in knowledgebase creation.
 ---
@@ -44,7 +44,7 @@ After opening the Logs interface in the supercomputer's MRG Log Analytics worksp
 
 ```kql
 DiscoveryBookshelfLogs_CL
-| take 100
+| top 100 by TimeGenerated desc
 ```
 
 ### Filter by time range

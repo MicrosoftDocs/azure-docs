@@ -2,12 +2,12 @@
 title: Rate limiting for ExpressRoute Direct circuits
 titleSuffix: Azure ExpressRoute
 description: This document provides guidance on how to enable or disable rate limiting for an ExpressRoute Direct circuit.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.custom: ignite-2023, ai-usage
 ms.topic: how-to
 ms.date: 03/12/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network engineer, I want to enable or disable rate limiting for my ExpressRoute Direct circuits, so that I can manage traffic loads and ensure optimal network performance and stability between my on-premises network and Azure.
 ---
 

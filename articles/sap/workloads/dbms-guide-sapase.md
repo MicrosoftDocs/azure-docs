@@ -5,9 +5,8 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.date: 02/17/2026
-ms.author: juergent
-author: msjuergent
-manager: patfilot
+ms.author: radeltch
+author: rdeltcheva
 ms.custom: H1Hack27Feb2017, linux-related-content
 # Customer intent: As a cloud architect, I want to deploy SAP ASE on Azure virtual machines, so that I can optimize performance, cost, and manageability for our enterprise applications while ensuring compatibility with our existing systems.
 ---

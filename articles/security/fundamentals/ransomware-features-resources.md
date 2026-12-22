@@ -1,11 +1,11 @@
 ---
 title: Azure ransomware protection features and resources
 description: Learn about Azure-native security features and resources that help protect, detect, and respond to ransomware attacks.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ms.date: 07/20/2026
 ---

@@ -268,7 +268,7 @@ The full sample source code is available in the [Azure App Configuration GitHub 
     😊 Do you have a name in mind?
     ```
 
-1. In Azure portal, select the App Configuration store instance that you created. From the **Operations** menu, select **Configuration explorer** and select the **ChatApp:ChatCompletion** key. Update the value of the Messages property:
+1. In the Azure portal, select the App Configuration store instance that you created. Under **Configuration management**, select **Configuration explorer** and select the **ChatApp:ChatCompletion** key. Update the value of the Messages property:
     - Role: **system**
     - Content: "You are a pirate and your name is Eddy."
 

@@ -1,11 +1,11 @@
 ---
 title: 'Azure ExpressRoute: Configure S2S VPN over Microsoft peering'
 description: Learn how to set up IPsec/IKE connectivity to Azure over an ExpressRoute Microsoft peering circuit using a site-to-site VPN gateway.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/12/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - FY23 content-maintenance

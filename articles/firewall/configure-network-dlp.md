@@ -1,8 +1,8 @@
 ---
 title: Configure network DLP with Azure Firewall and Microsoft Purview (preview)
 description: Configure Microsoft Purview policies and an Azure Firewall DLP profile to evaluate scoped network traffic before enabling enforcement.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 11/04/2026

@@ -1,8 +1,8 @@
 ---
 title: Azure virtual networks and subnets
 description: Plan your Azure virtual network and subnet design. Learn about VNet scope, subnet sizing, dedicated subnets, and when to use peering.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

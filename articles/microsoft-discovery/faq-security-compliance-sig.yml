@@ -7,7 +7,7 @@ metadata:
   ms.author: yousefi
   ms.service: azure
   ms.topic: faq
-  ms.date: 11/10/2026
+  ms.date: 12/14/2026
   ms.custom: security, compliance
 title: Microsoft Discovery SIG-based security and compliance FAQ
 summary: |
@@ -211,7 +211,7 @@ sections:
     questions:
       - question: Where is my data located, and can I control data residency?
         answer: |
-          Choose resource placement and model deployment type together. [Cross-region deployment](how-to-deploy-across-regions.md) controls workload placement, but Global model deployments can process prompts and responses outside that region. Review [Foundry deployment types](/azure/foundry/foundry-models/concepts/deployment-types) and [Azure data residency](https://azure.microsoft.com/explore/global-infrastructure/data-residency/) before relying on a residency commitment.
+          Resource placement and model deployment type are separate choices. [Cross-region deployment](how-to-deploy-across-regions.md) controls where the managed resources and the data that they store at rest are located. The model deployment type controls where Foundry processes prompts and responses. Discovery uses the Global Standard deployment type by default, which can process prompts and responses in any Azure geography where the model is deployed. Data Zone Standard keeps processing within a Microsoft-defined data zone, such as the EU data zone. You set the deployment type when you create the resource, and you can't change it afterward. For details, see [Model deployment types and data residency](concept-model-deployment-data-residency.md). Review [Foundry deployment types](/azure/foundry/foundry-models/concepts/deployment-types) and [Azure data residency](https://azure.microsoft.com/explore/global-infrastructure/data-residency/) before relying on a residency commitment.
 
       - question: Where can I find Microsoft's privacy and data-handling commitments?
         answer: |

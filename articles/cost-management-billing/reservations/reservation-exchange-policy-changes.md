@@ -2,7 +2,7 @@
 title: Changes to the Azure reservation exchange policy
 description: Learn how changes to the Azure reservation exchange policy might affect you.
 ms.author: benshy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: concept-article

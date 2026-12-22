@@ -2,13 +2,13 @@
 metadata:
   title: Azure Multicloud Interconnect FAQ
   description: Find answers to common questions about Azure Multicloud Interconnect, including supported providers, activation keys, and ExpressRoute.
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   ms.service: azure
   ms.custom: ami-metadata-update
   ms.topic: faq
-  ms.date: 11/16/2026
-  #customer intent: As a cloud architect evaluating cross-cloud connectivity, I want quick answers about supported providers, activation keys, and the ExpressRoute relationship so that I can decide whether Azure Multicloud Interconnect fits my workload.
+  ms.date: 12/13/2026
+  # customer intent: As a cloud architect evaluating cross-cloud connectivity, I want quick answers about supported providers, activation keys, and the ExpressRoute relationship so that I can decide whether Azure Multicloud Interconnect fits my workload.
 
 title: Azure Multicloud Interconnect FAQ
 summary: |
@@ -22,7 +22,7 @@ sections:
         answer: |
           Azure Multicloud Interconnect is a managed network service that provides private connectivity between Azure and a supported cloud service provider. It gives workloads that span more than one cloud a dedicated path that doesn't traverse the public internet.
 
-          For more information, see [What is Azure Multicloud Interconnect Preview?](overview.md).
+          For more information, see [What is Azure Multicloud Interconnect?](overview.md).
 
       - question: |
           How is Azure Multicloud Interconnect different from Azure ExpressRoute?
@@ -41,26 +41,79 @@ sections:
       - question: |
           Which cloud providers are supported?
         answer: |
-          Azure Multicloud Interconnect supports Amazon Web Services (AWS) during preview. Support for other cloud service providers is announced separately.
+          Azure Multicloud Interconnect is generally available with Amazon Web Services (AWS) and in public preview with Google Cloud.
 
-          See [Supported cloud providers](availability-limits.md#supported-cloud-providers).
-
-      - question: |
-          Which Azure regions are available during?
-        answer: |
-          See [Supported regions](availability-limits.md#supported-regions).
+          For current availability, see [Supported cloud providers](availability-limits.md#supported-cloud-providers).
 
       - question: |
-          What bandwidth is supported?
+          Which Azure regions are supported?
         answer: |
-          See [Supported bandwidth by cloud provider](availability-limits.md#supported-cloud-providers).
+          Supported Azure regions and interconnect locations vary by cloud service provider.
+
+          For current availability, see [Supported regions](availability-limits.md#supported-regions).
 
       - question: |
-          Is there a service-level agreement during preview?
+          Which SKUs are supported?
         answer: |
-          No. Azure Multicloud Interconnect doesn't have a service-level agreement during preview.
+          Azure Multicloud Interconnect supports Local and Premium SKUs for generally available connectivity.
 
-          See [Service-level agreement](availability-limits.md#service-level-agreement).
+          - **Local:** Provides connectivity to Azure regions associated with the selected Multicloud Interconnect location.
+          - **Premium:** Provides connectivity to Azure regions globally.
+
+          For more information, see [Supported SKUs](availability-limits.md#supported-skus).
+
+      - question: |
+          What bandwidths are supported?
+        answer: |
+          Azure Multicloud Interconnect supports the following bandwidth options for generally available connectivity:
+
+          - 1 Gbps
+          - 2 Gbps
+          - 5 Gbps
+          - 10 Gbps
+          - 20 Gbps
+          - 50 Gbps
+          - 100 Gbps
+
+          A 500-Mbps option is also available with cloud service providers for which Azure Multicloud Interconnect is generally available.
+
+          Google Cloud public preview supports 1 Gbps.
+
+          Available bandwidths depend on the participating cloud service provider and location.
+
+          For more information, see [Supported cloud providers](availability-limits.md#supported-cloud-providers).
+
+      - question: |
+          Is the 500-Mbps connection available at no cost?
+        answer: |
+          Azure Multicloud Interconnect offers a 500-Mbps connection at no Azure service charge with cloud service providers for which the service is generally available (GA).
+
+          Charges from the participating cloud service provider may apply separately.
+
+          For more information, see [Pricing](availability-limits.md#pricing).
+
+      - question: |
+          How long can I use a 500-Mbps connection?
+        answer: |
+          Connections provisioned at 500 Mbps may be deprovisioned after 90 days. Deprovisioning interrupts connectivity.
+
+          The 500-Mbps connection isn't covered by the Azure Multicloud Interconnect service-level agreement (SLA).
+
+      - question: |
+          Can I upgrade a 500-Mbps circuit to a paid bandwidth option?
+        answer: |
+          No. Upgrading a 500-Mbps circuit to a paid bandwidth option isn't supported.
+
+          To use a paid bandwidth option, create a new Azure Multicloud Interconnect circuit with the required bandwidth.
+
+      - question: |
+          Does Azure Multicloud Interconnect provide an SLA?
+        answer: |
+          Azure Multicloud Interconnect provides a 99.99% monthly uptime service-level agreement (SLA) for eligible generally available connections provisioned at a bandwidth of 1 Gbps or greater.
+
+          Connections provisioned at 500 Mbps aren't eligible for the SLA or service credits. The Azure Multicloud Interconnect SLA doesn't apply to connections in public preview.
+
+          For more information about uptime commitments, eligibility, service credits, exclusions, and applicable terms, see [Service Level Agreements (SLA) for Online Services](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?azure-portal=true).
 
   - name: Activation keys
     questions:
@@ -92,43 +145,161 @@ sections:
       - question: |
           Do I need to configure BGP sessions?
         answer: |
-          No. Azure and the cloud service provider manage the underlying routing configuration, including virtual LANs, point-to-point addressing, and Border Gateway Protocol (BGP) sessions.
+          You don't configure the Border Gateway Protocol (BGP) sessions used for the underlying managed connectivity between Microsoft and the participating cloud service provider.
+
+          You remain responsible for routing within your workload networks and determining which prefixes should be reachable across the interconnect.
+
+      - question: |
+          Do I need to configure route filters?
+        answer: |
+          You don't need to configure route filters for the underlying provider-to-provider BGP sessions managed by Azure Multicloud Interconnect.
+
+          You remain responsible for controlling workload reachability by using the supported routing capabilities in your Azure and cloud-provider networks.
 
       - question: |
           Do I need an ExpressRoute gateway?
         answer: |
-          Yes. Traffic entering Azure over the interconnect uses an ExpressRoute virtual network gateway. That gateway isn't in the outbound path for traffic that originates in Azure.
+          Azure Multicloud Interconnect uses an ExpressRoute virtual network gateway to connect Azure virtual networks.
+
+          You can use an existing compatible gateway or create a new one. You can also connect through an Azure Virtual WAN hub that has an ExpressRoute gateway.
+
+          For more information, see [Supported Azure network connections](availability-limits.md#supported-azure-network-connections).
 
       - question: |
-          Can I connect multiple virtual networks?
+          Can I reuse an existing ExpressRoute virtual network gateway?
         answer: |
-          Yes. An ExpressRoute virtual network gateway provides the entry point for traffic entering one or more Azure virtual networks through an ExpressRoute connection.
+          Yes. You can reuse an existing compatible ExpressRoute virtual network gateway if it has sufficient supported connection and throughput capacity.
+
+          For instructions, see [Connect a virtual network to an ExpressRoute circuit](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager).
 
       - question: |
-          Which networking resources do I still manage?
+          How many virtual network gateway connections are supported?
         answer: |
-          You manage your Azure and provider virtual networks, gateways, connections, and virtual network attachments. You also manage address planning, route intent, firewalls, traffic inspection, access policies, workload encryption, and application-level resilience.
+          Azure Multicloud Interconnect supports up to 10 virtual network gateway connections per interconnect.
+
+          Before adding a connection, verify that the gateway has sufficient connection capacity.
+
+      - question: |
+          How many prefixes can a connection advertise?
+        answer: |
+          Each virtual network gateway connection supports a maximum of 250 prefixes.
+
+          If a connection advertises more than 250 prefixes, the Azure Multicloud Interconnect connection goes down and connectivity is interrupted.
+
+          Before adding a connection, review the routes advertised by the virtual network gateway, including routes from peered virtual networks.
+
+          Summarize routes where possible to reduce the number of advertised prefixes. Also review the routing limits for the participating cloud service provider to ensure connectivity remains within the supported limits on both sides.
+
+          For more information, see [Manage route scale for ExpressRoute virtual network gateways](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-connection-manage-advertised-routes).
+
+      - question: |
+          Can I connect Azure Multicloud Interconnect to Azure Virtual WAN?
+        answer: |
+          Yes. Azure Multicloud Interconnect supports connections to an Azure Virtual WAN hub that has an ExpressRoute gateway.
+
+          Currently, you must use the authorization key workflow to create the association. Direct circuit selection isn't supported for this scenario.
+
+          For instructions, see [Create ExpressRoute associations in Azure Virtual WAN](https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-expressroute-portal).
+
+      - question: |
+          Can I connect multiple Azure virtual networks?
+        answer: |
+          Yes. You can connect multiple Azure virtual networks through supported ExpressRoute virtual network gateway connections.
+
+          Azure Multicloud Interconnect supports up to 10 virtual network gateway connections per interconnect. Each connection must remain within the supported routing limits.
+
+      - question: |
+          Do I need additional routing configuration between Azure and the participating cloud service provider?
+        answer: |
+          Microsoft and the participating cloud service provider manage the underlying inter-provider connectivity.
+
+          You remain responsible for routing between your workload networks.
+
+          Before establishing connectivity:
+
+          - Use nonoverlapping address spaces.
+          - Verify that the required workload prefixes are reachable.
+          - Verify that return traffic uses the intended path.
+          - Keep advertised prefixes within supported routing limits.
+          - Configure network security controls to allow the intended traffic.
+
+      - question: |
+          What networking does Azure Multicloud Interconnect manage?
+        answer: |
+          Microsoft and the participating cloud service provider manage the underlying connectivity between cloud environments, including:
+
+          - Provider-to-provider network connections
+          - Virtual local area network (VLAN) configuration
+          - Point-to-point IP addressing
+          - BGP peering sessions on the managed paths
+          - Connection monitoring, maintenance, and recovery
+
+      - question: |
+          What networking am I responsible for?
+        answer: |
+          You are responsible for configuring and managing your workload networks, including:
+
+          - Azure virtual networks and cloud-provider workload networks
+          - Virtual network gateways and cloud-provider network attachments
+          - Workload IP address spaces and routing
+          - Network security policies, firewalls, and traffic inspection
+          - DNS configuration, application security, and workload availability
+
+          Azure Multicloud Interconnect manages the underlying provider-to-provider connectivity. You manage the networking and security configuration required for your workloads to communicate.
 
   - name: Security and resiliency
     questions:
       - question: |
           Is traffic encrypted?
         answer: |
-          MAC Security (MACsec) is enabled by default on the physical links between Azure and the cloud service provider. You remain responsible for workload-level encryption where your requirements call for it.
+          MAC Security (MACsec) is enabled by default on the physical links between Azure and the participating cloud service provider.
+
+          You remain responsible for workload-level encryption where required by your security and compliance policies.
 
           For more information, see [Link encryption](overview.md#link-encryption).
 
       - question: |
           Who manages resiliency?
         answer: |
-          Azure and the cloud service provider manage the redundant infrastructure and recovery operations. A single logical interconnect is backed by redundant devices and links across physically separate locations. You monitor the logical resource and validate that your workloads meet your own recovery requirements.
+          Microsoft and the participating cloud service provider manage the redundant infrastructure, connection monitoring, maintenance, and recovery of the underlying connectivity.
+
+          You remain responsible for ensuring that your workload networks and applications meet your availability and recovery requirements.
 
           For more information, see [Managed resiliency](overview.md#managed-resiliency).
+
+      - question: |
+          Does a healthy interconnect mean that my applications are reachable?
+        answer: |
+          No. A healthy Azure Multicloud Interconnect resource indicates the status of the managed connectivity.
+
+          End-to-end application connectivity also depends on your gateways, workload routing, network security controls, DNS configuration, and application health.
+
+      - question: |
+          What should I check if my workloads can't communicate?
+        answer: |
+          If workloads can't communicate across Azure Multicloud Interconnect:
+
+          1. Check the interconnect provisioning and connection states.
+          1. Verify the ExpressRoute virtual network gateway or Virtual WAN connection.
+          1. Check the expected workload routes.
+          1. Verify the return route.
+          1. Confirm that advertised routes remain within the supported prefix limits.
+          1. Review the participating cloud service provider's routing limits.
+          1. Check network security controls, DNS, and application connectivity.
+
+      - question: |
+          Who do I contact if my interconnect has a connectivity issue?
+        answer: |
+          If you experience a connectivity issue, first verify the Azure Multicloud Interconnect connection state and your workload network configuration.
+
+          For issues with the managed interconnect infrastructure, contact Microsoft support. Microsoft and the participating cloud service provider coordinate the investigation of the underlying connectivity.
+
+          For issues involving your workload networks in the participating cloud service provider, you might also need to contact that provider.
 
 additionalContent: |
   ## Related content
 
-  - [What is Azure Multicloud Interconnect Preview?](overview.md)
+  - [What is Azure Multicloud Interconnect?](overview.md)
   - [Availability and limits](availability-limits.md)
-  - [Create an Azure Multicloud Interconnect Preview resource](create-interconnect.md)
-  - [Redeem an Azure Multicloud Interconnect Preview activation key](redeem-activation-key.md)
+  - [Create an Azure Multicloud Interconnect resource](create-interconnect.md)
+  - [Redeem an Azure Multicloud Interconnect activation key](redeem-activation-key.md)

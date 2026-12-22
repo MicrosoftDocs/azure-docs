@@ -6,7 +6,6 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: concept-article
 ms.tgt_pltfrm: vm-linux
-manager: juergent
 author: msftrobiro
 ms.author: robiro
 ms.date: 03/09/2026

@@ -5,7 +5,8 @@ author: ankitsurkar06
 ms.reviewer: v-gajeronika
 ms.service: azure-migrate 
 ms.topic: concept-article 
-ms.date: 09/17/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.custom: engagement-fy24 
 ms.update-cycle: 1825-days
 # Customer intent: As a cloud architect, I want to generate an Azure Catalyst assessment report, so that I can evaluate workload readiness, receive sizing recommendations, and estimate migration costs effectively for a successful cloud transition.
@@ -54,11 +55,11 @@ After right-sizing target candidates are selected, and if more than one suitable
 
 ### Performance coverage (performance-based)
 
-Each performance-based Azure VM assessment in Azure Catalyst is associated with a performance coverage. The coverage ranges from 0-100%. The performance coverage helps you estimate the reliability of the size recommendations Azure Catalyst provides.
+Performance-based assessments support all workload types when performance data is available. Azure Catalyst uses workload-level performance data when available and performance data from the hosting VM as a proxy when workload-level data isn't available. Performance coverage is shown as a percentage from 0% to 100%. Right-sizing uses the available performance data within the selected performance history. For more information, see [Performance coverage](confidence-ratings.md).
 
 - The performance coverage is assigned to an assessment. The coverage is based on the availability of data points that are needed to compute the assessment.
 
-- For performance-based sizing, the assessment needs:
+- For performance-based Azure VM sizing, the assessment needs:
 
   - The utilization data for CPU and RAM.
 
@@ -66,7 +67,7 @@ Each performance-based Azure VM assessment in Azure Catalyst is associated with 
 
   - The network I/O to handle performance-based sizing for each network adapter attached to a server.
 
-If any of these utilization numbers isn't available, the size recommendations might be unreliable.
+If no workload-level or hosting VM performance data is available, recommendations fall back to as-is on-premises sizing, based on the discovered workload configuration.
 
 >[!Note]
 >Performance coverage isn't assigned for servers assessed using an imported CSV file. Coverage also isn't applicable for as-is on-premises assessment.
@@ -77,7 +78,7 @@ If any of these utilization numbers isn't available, the size recommendations mi
 
 Here are a few reasons why an assessment could get a low performance coverage:
 
-- You didn't profile your environment for the duration for which you're creating the assessment. For example, if you create the assessment with performance duration set to one day, you must wait at least a day after you start discovery for all the data points to get collected.
+- You didn't profile your environment for the full selected performance history. For example, if the performance history is one day but discovery started only a few hours ago, right-sizing uses the performance data collected during those hours.
 
 - Assessment isn't able to collect the performance data for some or all the servers in the assessment period. For a high performance coverage, ensure that:
 

@@ -2,8 +2,8 @@
 title: Create a VM with a static private IP address using the Azure portal, Azure PowerShell, or Azure CLI
 description: Learn to create a virtual machine with a static private IP address using the Azure portal, Azure PowerShell, or Azure CLI.
 ms.date: 02/24/2026
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: how-to

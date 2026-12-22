@@ -3,12 +3,12 @@ title: Configure DHCPv6 for Linux VMs
 titleSuffix: Azure Load Balancer
 description: In this article, learn how to configure DHCPv6 for Linux VMs.
 services: load-balancer
-author: mbender-ms
+author: diberry
 keywords: ipv6, azure load balancer, dual stack, public ip, native ipv6, mobile, iot
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 09/17/2024
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - template-how-to
   - engagement-fy23

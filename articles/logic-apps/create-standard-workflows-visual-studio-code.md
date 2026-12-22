@@ -16,7 +16,7 @@ ms.custom: devx-track-dotnet
 
 This guide shows how to locally create an example Standard logic app workflow that you can run in single-tenant Azure Logic Apps when you use Visual Studio Code with the **Azure Logic Apps (Standard)** extension.
 
-In this guide, you create a Standard logic app workspace and project, build your workflow, and deploy your project as a Standard logic app resource in Azure where your workflow can run in single-tenant Azure Logic Apps or in App Service Environment v3 (Windows-based App Service plans only). You can also deploy and run your workflow anywhere that Kubernetes can run, such as Azure, Azure Kubernetes Service, on premises, or even other cloud providers, due to the containerized runtime for Azure Logic Apps (Standard).
+In this guide, you create a Standard logic app workspace and project, build your workflow, and deploy your project as a Standard logic app resource in Azure where your workflow can run in single-tenant Azure Logic Apps or in App Service Environment v3 (Windows-based App Service plans only). You can also deploy Standard workflows to supported Azure Arc-enabled Kubernetes clusters by using the hybrid deployment model. For supported environments and prerequisites, see [Hybrid deployment requirements](set-up-standard-workflows-hybrid-deployment-requirements.md).
 
 Here are just some benefits that Standard logic apps provide:
 
@@ -336,7 +336,7 @@ To create your workflow, start your workflow with a trigger, and then initially 
 
       :::image type="content" source="media/create-standard-workflows-visual-studio-code/visual-studio-code-open-external-website.png" alt-text="Screenshot shows prompt for extension to open Microsoft Azure tools.":::
 
-   After Visual Studio Code creates your connection, some connectors show the message that **The connection will be valid for \<n\> days only**. This time limit applies only to the duration while you author your logic app workflow in Visual Studio Code. After deployment, this limit no longer applies because your workflow can authenticate at runtime by using its automatically enabled [system-assigned managed identity](/azure/logic-apps/create-managed-service-identity). This managed identity differs from the authentication credentials or connection string that you use when you create a connection. If you disable this system-assigned managed identity, connections won't work at runtime.
+   After Visual Studio Code creates your connection, some connectors show the message that **The connection will be valid for \<n\> days only**. This time limit applies only while you author your logic app workflow in Visual Studio Code. At runtime, each connector uses the authentication method configured for its connection. Some connectors support managed identity. If a connection uses a managed identity, make sure the identity is enabled and has the required permissions. Other connections use their configured credentials or connection string. For more information, see [Authenticate access with managed identities](authenticate-with-managed-identity.md).
 
 1. In the **Send an email** information pane that opens, on the **Parameters** tab, provide the required information for the action.
 
@@ -411,9 +411,9 @@ For webhook operations in locally running workflows, you need to set up a public
 
 1. From the output, find the following line:
 
-   **`http://<domain>.ngrok.io -> http://localhost:7071`**
+   **`https://<your-ngrok-domain> -> http://localhost:7071`**
 
-1. Copy and save the URL that has this format: **`http://<domain>.ngrok.io`**
+1. Copy and save the HTTPS public forwarding URL shown in the ngrok output.
 
 ###### Set up the forwarding URL in your app settings
 
@@ -443,7 +443,7 @@ For webhook operations in locally running workflows, you need to set up a public
          "FUNCTIONS_WORKER_RUNTIME": "dotnet",
          "FUNCTIONS_V2_COMPATIBILITY_MODE": "true",
          <...>
-         "Workflows.WebhookRedirectHostUri": "http://xxxXXXXxxxXXX.ngrok.io",
+         "Workflows.WebhookRedirectHostUri": "https://<your-ngrok-domain>",
          <...>
       }
    }
@@ -918,8 +918,7 @@ Deployment for the Standard logic app resource requires a hosting plan and prici
       >
       > - If you have an Application Insights resource that you want to use, you can select that resource.
       >
-      > - To create a new Application Insights resource at this time so you can enable diagnostics logging 
-      > and tracing, see [Enable Application Insights during deployment](#enable-application-insights-deployment).
+      > - To configure Application Insights for local workflow runs, see [Configure Application Insights for local development](#configure-application-insights-local-development).
       >
       > For more information about Application Insights, see the following documentation:
       >
@@ -946,21 +945,17 @@ Deployment for the Standard logic app resource requires a hosting plan and prici
 
    Your logic app resource and workflow are now live, enabled, and running in Azure.
 
-<a name="enable-application-insights-deployment"></a>
+<a name="configure-application-insights-local-development"></a>
 
-### Enable Application Insights during deployment
+### Configure Application Insights for local development
 
-To enable diagnostics logging and tracing with Application Insights during deployment for your logic app, follow these steps:
+The Application Insights resource that you select during deployment is associated with your deployed logic app. To send telemetry from local workflow runs to an Application Insights resource, configure the connection string in your project's root **local.settings.json** file. Settings in this file apply only to local development and aren't included when you deploy your project.
 
-1. Select either an existing Application Insights resource or **Create new Application Insights resource**.
+1. In the Azure portal, open your Application Insights resource.
 
-1. In the [Azure portal](https://portal.azure.com), go to your Application Insights resource.
+1. On the resource menu, select **Overview**, and copy the **Connection String** value.
 
-1. On the resource menu, select **Overview**. Find and copy the **Instrumentation Key** value.
-
-1. In Visual Studio Code, in your project's root folder, open the **local.settings.json** file.
-
-   1. In the **`Values`** object, add the **`APPINSIGHTS_INSTRUMENTATIONKEY`** property, and set the value to the instrumentation key, for example:
+1. In Visual Studio Code, in your project's root folder, open the **local.settings.json** file. In the **`Values`** object, add the **`APPLICATIONINSIGHTS_CONNECTION_STRING`** property and set its value to the connection string, for example:
 
       ```json
       {
@@ -968,7 +963,7 @@ To enable diagnostics logging and tracing with Application Insights during deplo
          "Values": {
             "AzureWebJobsStorage": "UseDevelopmentStorage=true",
             "FUNCTIONS_WORKER_RUNTIME": "dotnet",
-            "APPINSIGHTS_INSTRUMENTATIONKEY": <instrumentation-key>
+            "APPLICATIONINSIGHTS_CONNECTION_STRING": "<connection-string>"
          }
       }
       ```

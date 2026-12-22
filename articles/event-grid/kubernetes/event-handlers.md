@@ -6,7 +6,7 @@ ms.author: robece
 ms.subservice: kubernetes
 ms.custom:
   - build-2024
-ms.date: 06/10/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 ---
 
@@ -18,12 +18,6 @@ The way to configure Event Grid to send events to a destination is through the c
 In general, Event Grid on Kubernetes can send events to any destination via **Webhooks**. Webhooks are HTTP(s) endpoints exposed by a service or workload to which Event Grid has access. The webhook can be a workload hosted in the same cluster, in the same network space, on the cloud, on-premises or anywhere that Event Grid can reach.
 
 [!INCLUDE [preview-feature-note.md](../includes/preview-feature-note.md)]
-
-Through Webhooks, Event Grid supports the following destinations **hosted on a Kubernetes cluster**:
-
-* Azure App Service on Kubernetes with Azure Arc.
-* Azure Functions on Kubernetes with Azure Arc.
-* Azure Logic Apps on Kubernetes with Azure Arc.
 
 In addition to Webhooks, Event Grid on Kubernetes can send events to the following destinations **hosted on Azure**:
 

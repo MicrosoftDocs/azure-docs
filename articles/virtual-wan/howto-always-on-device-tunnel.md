@@ -3,12 +3,12 @@ title: 'Configure an Always-On VPN tunnel'
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure Always On VPN device tunnel for Virtual WAN.
 services: virtual-wan
-author: duongau
+author: diberry
 
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 08/24/2023
-ms.author: duau
+ms.author: diberry
 
 ---
 # Configure an Always On VPN device tunnel for Virtual WAN

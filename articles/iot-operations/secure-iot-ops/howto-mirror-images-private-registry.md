@@ -1,8 +1,8 @@
 ---
 title: Mirror Azure IoT Operations deployment images to a private registry
 description: Use the Deployment Image List (DIL) to inventory, scan, and mirror Azure IoT Operations container images into a private registry, and redirect cluster image pulls away from public Microsoft registries.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.topic: how-to
 ms.date: 08/27/2026

@@ -15,7 +15,6 @@ For a step-by-step tutorial that guides you through the process of creating a Bi
 ## Known limitations
 
 * The Bicep language doesn't support the concept of `apiProfile`. This concept maps a single `apiProfile` to a set `apiVersion` for each resource type.
-* User-defined functions aren't supported at this time. An experimental feature is currently accessible. For more information, see [User-defined functions in Bicep](./user-defined-functions.md).
 * Some Bicep features require a corresponding change to the intermediate language (Azure Resource Manager JSON templates). The product team announces these features as available after all the required updates are deployed to global Azure. If you use a different environment such as Azure Stack, there might be a delay in the availability of the feature. The Bicep feature is available only after the intermediate language is also updated in that environment.
 
 ## Bicep format
@@ -304,6 +303,8 @@ output azureUrl string = buildUrl(true, 'microsoft.com', 'azure')
 
 For more information, see [User-defined functions in Bicep](./user-defined-functions.md).
 
+For information about when imports, file functions, parameters, and resource values become available across a Bicep file and its modules, see [When Bicep values are evaluated](./evaluation-phases.md).
+
 ## Decorators
 
 Add one or more decorators to each of the following elements:
@@ -319,10 +320,10 @@ Add one or more decorators to each of the following elements:
 The following table lists the decorators:
 
 | Decorator | Apply to element | Apply to data type | Argument | Description |
-| --------- | ---- | ----------- | ------- |
+| --------- | ---- | ----------- | ------- | ------- |
 | allowed | [param](./parameters.md#allowed-values) | all | array | Use this decorator to make sure the user provides correct values. This decorator is permitted only on `param` statements. To declare that a property must be one of a set of predefined values in a [`type`](./user-defined-data-types.md) or [`output`](./outputs.md) statement, use [union type syntax](./data-types.md#union-types). You can also use union type syntax in `param` statements.|
 | batchSize |[module](./modules.md#batchsize), [resource](./resource-declaration.md#batchsize) | N/A | integer | Set up instances to deploy sequentially. |
-| retryOn | [resource](./resource-declaration.md) | N/A | array, int | Retry a resource deployment when specified error codes are returned. Accepts a list of error code strings and an optional retry count (maximum 10, with exponential back-off). For more information, see [Bicep retryOn](./bicep-retryon.md). |
+| retryOn | [resource](./resource-declaration.md#retryon) | N/A | array, int | Retry a resource deployment when specified error codes are returned. Accepts a list of error code strings and an optional retry count. ARM stops at that count or at its service retry limit, whichever is lower. For more information, see [Handle optional resources and transient failures](./resilient-optional-resources.md#pattern-retry-transient-resource-failures). |
 | description | [func](./user-defined-functions.md#description), [param](./parameters.md#description), [module](./modules.md#description), [output](./outputs.md#description), [resource](./resource-declaration.md#description), [type](./user-defined-data-types.md#description), [var](./variables.md#description) | all | string | Provide descriptions for the elements. Use Markdown-formatted text for the description text. |
 | discriminator | [param](./parameters.md#discriminator), [type](./user-defined-data-types.md#discriminator), [output](./outputs.md#discriminator) | object | string | Use this decorator to ensure that the correct subclass is identified and managed. For more information, see [Custom-tagged union data type](./data-types.md#custom-tagged-union-data-type).|
 | export | [func](./user-defined-functions.md#export), [type](./user-defined-data-types.md#export), [var](./variables.md#export) | all | none| Indicates that another Bicep file can import the element. |
@@ -331,6 +332,8 @@ The following table lists the decorators:
 | metadata | [func](./user-defined-functions.md#metadata), [output](./outputs.md#metadata), [param](./parameters.md#metadata), [type](./user-defined-data-types.md#metadata) | all | object | Custom properties to apply to the elements. Can include a description property that's equivalent to the description decorator. |
 | minLength | [param](./parameters.md#length-constraints), [output](./outputs.md#length-constraints), [type](./user-defined-data-types.md#length-constraints) | array, string | int | The minimum length for string and array elements. The value is inclusive. |
 | minValue | [param](./parameters.md#integer-constraints), [output](./outputs.md#integer-constraints), [type](./user-defined-data-types.md#integer-constraints) | int | int | The minimum value for the integer elements. This value is inclusive. |
+| nullIfNotFound | [existing resource](./resource-declaration.md#nullifnotfound) | N/A | none | Evaluate the resource symbol to `null` when the existing resource isn't found, instead of failing the deployment. |
+| onlyIfNotExists | [resource](./resource-declaration.md#onlyifnotexists) | N/A | none | Create the resource only if it doesn't exist. An existing resource is left unchanged. |
 | sealed | [param](./parameters.md#sealed), [type](./user-defined-data-types.md#sealed), [output](./outputs.md#sealed) | object | none | Elevate [BCP089](./diagnostics/bcp089.md) from a warning to an error when a property name of a user-defined data type is likely a typo. For more information, see [Elevate error level](./user-defined-data-types.md#elevate-error-level). |
 | secure | [param](./parameters.md#secure-parameters), [type](./user-defined-data-types.md#secure-types) | string, object | none | Marks the parameter as secure. The value for a secure parameter isn't saved to the deployment history and isn't logged. For more information, see [Secure strings and objects](data-types.md#secure-strings-and-objects). |
 

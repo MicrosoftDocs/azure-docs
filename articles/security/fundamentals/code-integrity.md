@@ -1,11 +1,11 @@
 ---
 title: Platform code integrity - Azure Security
 description: Learn how Microsoft Azure uses code integrity as an authorization gate to help ensure that only authorized software runs in production.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ms.date: 12/03/2025
 ai-usage: ai-assisted
 ---

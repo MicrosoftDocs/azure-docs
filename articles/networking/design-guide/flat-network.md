@@ -1,8 +1,8 @@
 ---
 title: "Single-workload flat network topology"
 description: Design a simple Azure network for a single workload. Learn when a flat virtual network with multiple subnets is the right topology choice.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/22/2026
 ms.topic: concept-article

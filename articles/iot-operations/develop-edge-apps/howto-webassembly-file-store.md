@@ -1,8 +1,8 @@
 ---
 title: Read and write files from WASM data flow graphs with the file store (preview)
 description: Learn how to read and write files backed by persistent volume claims from WebAssembly modules by using the file store host API in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.topic: how-to
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
@@ -161,23 +161,24 @@ cargo new --lib file-copy
 cd file-copy
 ```
 
-Configure the SDK registry in `.cargo/config.toml` and set `[lib] crate-type = ["cdylib"]` in `Cargo.toml` by following the **Standard tools** tab of [Build WASM modules for data flows](howto-build-wasm-modules.md#create-a-new-graph-with-custom-wasm-modules).
+Use Rust 1.88 or later with the `wasm32-wasip2` target. For setup instructions, see the **Standard tools** tab of [Build WASM modules for data flows](howto-build-wasm-modules.md#prerequisites).
 
-Use `wasm_graph_sdk` 1.7 with these dependencies in your module's `Cargo.toml`:
+In `Cargo.toml`, configure the library and explicitly select the preview version of the graph crate from crates.io. The stable version doesn't include the `file_store` API.
 
 ```toml
-[dependencies]
-wit-bindgen = "0.38"
-wasm_graph_sdk = { version = "~1.7", registry = "aio-wg" }
-```
+[lib]
+crate-type = ["cdylib"]
 
-`~1.7` allows 1.7.x patch updates but not 1.8.
+[dependencies]
+azure_iot_operations_wasm_graph = "=1.7.7-beta1"
+wit-bindgen = "0.41"
+```
 
 Replace `src/lib.rs` with the following code. The map operator reads the file named in the message payload from the `model-input` store, writes a copy to the `results` store, and outputs the name of the copy.
 
 ```rust
-use wasm_graph_sdk::file_store::{self, FileStoreError};
-use wasm_graph_sdk::macros::map_operator;
+use azure_iot_operations_wasm_graph::file_store::{self, FileStoreError};
+use azure_iot_operations_wasm_graph::macros::map_operator;
 
 const INPUT_STORE: &str = "model-input";
 const RESULTS_STORE: &str = "results";

@@ -6,7 +6,8 @@ ms.author: weetok
 ms.subservice: data-flows
 ms.topic: concept-article
 ms.custom: references_regions
-ms.date: 04/27/2026
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Mapping data flows in Azure Data Factory
@@ -14,8 +15,8 @@ ms.date: 04/27/2026
 [!INCLUDE[appliesto-adf-asa-md](includes/appliesto-adf-asa-md.md)]
 
 > [!TIP]
-> - To compare mapping data flow transformations to their Dataflow Gen2 equivalents, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
-> - For data transformations in Microsoft Fabric, see [Dataflow Gen2 overview](/fabric/data-factory/dataflows-gen2-overview).
+> - To run your existing mapping data flows in Microsoft Fabric without rewriting them, see [Mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms), which is generally available, and [Upgrade pipelines that use mapping data flows](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms-upgrade).
+> - To build new mapping data flows in Microsoft Fabric, see [Create a mapping data flow transform in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms#create-a-mapping-data-flow-transform-in-dataflow-gen2).
 
 ## What are mapping data flows?
 

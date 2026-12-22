@@ -15,11 +15,17 @@ Before you configure [Azure NetApp Files advanced ransomware protection](ransomw
 
 ## Considerations 
 
-* Attack reports are retained for 30 days.  
-* Ransomware threat notifications are sent in the Azure Activity log.  
 * It’s recommended that you enable no more than five volumes per Azure region with advanced ransomware protection to mitigate performance issues. 
 * It's recommended you increase QoS capacity by 5 to 10 percent due to potential performance impacts of advanced ransomware protection. The scale of the impact can vary based on the configurations across your Azure NetApp Files deployment.
 * It’s recommended that you enable no more than 10 volumes per Azure subscription with advanced ransomware protection to mitigate performance issues. If you want to enable more than 10 volumes per Azure subscription, raise an Azure support request. For more information, see [Request limit increase](azure-netapp-files-resource-limits.md#request-limit-increase).
+* Administrator monitoring is required to check for detection events for volumes that have advanced ransomware protection enabled.
+* Detection events are shown in the Advanced ransomware protection blade of the volume.
+* When the service detects suspicious volume activity, it creates one or more protection snapshots and a threat report. 
+* Detected events require the administrator to decide whether the detections are one of the following:
+    * Threat: Further action is required. The actions causing the detection need to be neutralized after which the affected files can be restored by reverting the volume to the appropriate protection snapshot or a periodic snapshot. If other files (non-infected files) were modified after the detection, the infected files can also be restored using individual file restore from snapshot. Protection snapshots can't be removed for the next seven days.
+    * False positive: No further action is required. Protection snapshots can be removed after 24 hours after the detection took place, and will otherwise be recycled after 20 days.
+* If no action is taken on a detection event, protection snapshots are recycled after 30 days and can be removed after 20 days.
+* Threat reports are retained for 30 days after which they're automatically recycled. Administrators can archive threat reports for longer retention if desired.
 
 ## Usage guidelines
 
@@ -38,7 +44,5 @@ Before using advanced ransomware protection, there are a few important points an
 * **User access and permissions**: Only subscription owners or contributors with the right Azure role can enable or disable advanced ransomware protection on a volume. 
 
 * **Immutable protection snapshots**: When an advanced ransomware protection snapshot is created, remember that its immutability is a crucial safeguard as the protection snapshots are designed to be read-only, ensuring they cannot be altered or deleted even by privileged accounts. While this locked-down design keeps your backup safe from tampering or further ransomware attempts, it’s still essential to strictly control who can access and restore from these snapshots. Use Azure NetApp Files’ integration with Azure RBAC to restrict snapshot recovery permissions to only a trusted group of administrators.
-
-* **Testing the feature**: It’s a good idea to become familiar with how advanced ransomware protection works by testing it in a nonproduction environment. You might simulate a ransomware-like workload (for example, encrypt a set of test files on a volume) to see how and when an alert is generated and how the snapshot and restore process works. Testing helps validate your operational runbooks for responding to advanced ransomware protection alerts, so in a real incident everyone knows what to do. Keep in mind that the detection algorithms might not trigger on every possible change – they're tuned to catch common ransomware patterns – so avoid trying this in a way that could create false confidence. Microsoft’s internal testing has covered many scenarios, but real-world validation in your environment is valuable too.
 
 By considering these aspects, you can deploy advanced ransomware protection effectively and be prepared to use it when needed. The capability significantly strengthens the resiliency of your Azure NetApp Files volumes against one of the most damaging types of cyberattacks today. With it enabled, you gain a dependable recovery fallback that operates automatically, letting you focus on preventing attacks and running your business – and knowing that if ransomware strikes, Azure NetApp Files advanced ransomware protection has you covered with a rapid, storage-integrated response.

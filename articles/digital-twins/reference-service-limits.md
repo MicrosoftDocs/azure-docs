@@ -2,8 +2,8 @@
 title: Service limits
 titleSuffix: Azure Digital Twins
 description: Chart showing the limits of the Azure Digital Twins service.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 01/27/2025
 ms.topic: reference
 ms.service: azure-digital-twins

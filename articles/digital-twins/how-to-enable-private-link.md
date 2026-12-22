@@ -2,8 +2,8 @@
 title: Enable private access to Azure Digital Twins
 titleSuffix: Azure Digital Twins
 description: Learn how to enable private access to your Azure Digital Twins solutions, using Azure Private Link.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 06/19/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

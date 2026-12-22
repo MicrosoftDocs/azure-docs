@@ -1,11 +1,11 @@
 ---
 title: 'Configure custom alerts to monitor advertised routes - Azure ExpressRoute'
 description: This article shows you how to use Azure Automation and Logic Apps to monitor the number of routes advertised from the ExpressRoute gateway to on-premises networks.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

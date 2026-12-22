@@ -3,8 +3,8 @@ title: Configure IP addresses for an Azure network interface
 description: Learn how to add, change, and remove private and public IP addresses for a network interface.
 services: virtual-network
 ms.date: 12/01/2023
-ms.author: mbender
-author: mbender-ms
+ms.author: blehr
+author: brianlehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: how-to

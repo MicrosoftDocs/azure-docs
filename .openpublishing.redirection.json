@@ -1416,14 +1416,6 @@
       ]
     },
     {
-      "source_path": "articles/migrate/migrate-support-matrix-physical-migration.md",
-      "redirect_url": "/azure/migrate",
-      "redirect_document_id": false,
-      "monikers": [
-        "migrate"
-      ]
-    },
-    {
       "source_path": "articles/azure-functions/durable/durable-task-scheduler/durable-task-scheduler-dedicated-sku.md",
       "redirect_url": "/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler-billing",
       "redirect_document_id": false
@@ -4150,12 +4142,12 @@
     },
     {
       "source_path_from_root": "/articles/azure-functions/create-first-function-arc-custom-container.md",
-      "redirect_url": "/azure/azure-functions/functions-how-to-custom-container?pivots=azure-arc",
+      "redirect_url": "/azure/azure-functions/functions-how-to-custom-container",
       "redirect_document_id": false
     },
     {
       "source_path_from_root": "/articles/azure-functions/create-first-function-arc-cli.md",
-      "redirect_url": "/azure/azure-functions/functions-how-to-custom-container?pivots=azure-arc",
+      "redirect_url": "/azure/azure-functions/functions-how-to-custom-container",
       "redirect_document_id": false
     },
     {
@@ -5561,6 +5553,11 @@
     {
       "source_path_from_root": "/articles/firewall/firewall-diagnostics.md",
       "redirect_url": "/azure/firewall/monitor-firewall",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/articles/firewall/geo-ip-filtering.md",
+      "redirect_url": "/azure/firewall/overview",
       "redirect_document_id": false
     },
     {
@@ -8344,6 +8341,31 @@
       "redirect_document_id": false
     },
     {
+      "source_path": "articles/enclave/deploy-admin-vm-service-catalog.md",
+      "redirect_url": "/azure/enclave/understand-admin-vm",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-express-route-connection-service-catalog.md",
+      "redirect_url": "/azure/enclave/azure-local-integration",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-vpn-connection-service-catalog.md",
+      "redirect_url": "/azure/enclave/azure-local-integration",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/deploy-workload-quickstart-service-catalog.md",
+      "redirect_url": "/azure/enclave/1-4-use-service-catalog-create-azure-resources-workloads",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/enclave/application-deployment-using-remote-app-vm.md",
+      "redirect_url": "/azure/enclave/2-3-deploy-virtual-desktop-workload",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "articles/automation/automation-availability-zones.md",
       "redirect_url": "/azure/reliability/reliability-automation",
       "redirect_document_id": false
@@ -8422,6 +8444,21 @@
     {
       "source_path": "articles/logic-apps/estimate-storage-costs.md",
       "redirect_url": "/azure/logic-apps/plan-manage-costs",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/storage-performance-checklist.md",
+      "redirect_url": "/azure/storage/blobs/storage-designing-for-best-practices-blob",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/storage-performance-blob-partitions.md",
+      "redirect_url": "/azure/storage/blobs/storage-designing-for-best-practices-blob",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/storage/blobs/scalability-targets.md",
+      "redirect_url": "/azure/storage/common/scalability-targets-standard-account",
       "redirect_document_id": false
     }
   ]

@@ -51,6 +51,8 @@
     href: roles-permissions.md
   - name: About route maps
     href: route-maps-about.md
+  -	name: About Integrated NVA 
+    href: about-integrated-network-virtual-appliances.md
 - name: How-to guides
   items:
   - name: Configure and manage Route Server

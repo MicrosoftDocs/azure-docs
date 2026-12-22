@@ -2,11 +2,11 @@
 title: HTTP to HTTPS redirection using PowerShell - Azure Application Gateway
 description: Learn how to create an application gateway with redirected traffic from HTTP to HTTPS using Azure PowerShell.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 10/06/2025
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 # Customer intent: "As a cloud engineer, I want to configure an application gateway to redirect HTTP traffic to HTTPS using PowerShell, so that I can enhance the security of my web applications and ensure secure communication for users."
 ---

@@ -1,12 +1,12 @@
 ---
 title: Azure Resource Manager template samples
 description: Find Azure Resource Manager template samples for some of the common App Service scenarios. Learn how to automate your App Service deployment or management tasks.
-author: tfitzmac
+author: diberry
 tags: azure-service-management
 
 ms.topic: sample
 ms.date: 03/17/2026
-ms.author: tomfitz
+ms.author: diberry
 ms.custom: mvc, fasttrack-edit, devx-track-arm-template
 ms.service: azure-app-service
 ---

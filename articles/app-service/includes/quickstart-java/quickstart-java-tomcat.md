@@ -3,7 +3,7 @@ author: btardif
 ms.service: azure-app-service
 ms.devlang: java
 ms.topic: include
-ms.date: 06/10/2025
+ms.date: 12/13/2026
 ms.author: byvinyal
 ---
 
@@ -19,28 +19,24 @@ If Maven isn't your preferred development tool, check out similar articles for J
 
 - [!INCLUDE [quickstarts-free-trial-note](~/reusable-content/ce-skilling/azure/includes/quickstarts-free-trial-note.md)]
 
-- Run the commands in this quickstart by using Azure Cloud Shell, an interactive shell that you can use through your browser to work with Azure services. To use Cloud Shell:
+- [Java Development Kit (JDK) 21](/java/openjdk/download#openjdk-21), such as the Microsoft Build of OpenJDK.
+- [Apache Maven](https://maven.apache.org/download.cgi) 3.9 or later.
+- [Git](https://git-scm.com/downloads).
+- The [Azure CLI](/cli/azure/install-azure-cli). Sign in to Azure by running `az login`.
 
-  1. Select the following **Launch Cloud Shell** button or go to https://shell.azure.com to open Cloud Shell in your browser.
+## Get the sample app
 
-     :::image type="icon" source="~/reusable-content/ce-skilling/azure/media/cloud-shell/launch-cloud-shell-button.png" alt-text="Button to launch the Azure Cloud Shell." border="false" link="https://shell.azure.com":::
-
-  1. Sign in to Azure if necessary, and make sure you're in the **Bash** environment of Cloud Shell.
-  1. Select **Copy** in a code block, paste the code into Cloud Shell, and run it.
-
-## Create a Java app
-
-Run the following Maven command in Cloud Shell to create a new app named `helloworld`:
+Clone the `tomcat` branch of the [sample app](https://github.com/Azure-Samples/java-docs-spring-hello-world/tree/tomcat), a Spring Boot web app that's packaged as a WAR file for Tomcat:
 
 ```bash
-mvn archetype:generate "-DgroupId=example.demo" "-DartifactId=helloworld" "-DarchetypeArtifactId=maven-archetype-webapp" "-DarchetypeVersion=1.4" "-Dversion=1.0-SNAPSHOT"
+git clone --branch tomcat https://github.com/Azure-Samples/java-docs-spring-hello-world helloworld
 ```
 
 Then change your working directory to the project folder by running `cd helloworld`.
 
 ## Configure the Maven plugin
 
-The App Service deployment process uses your Azure credentials from Cloud Shell automatically. The Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
+The App Service deployment process uses your Azure CLI sign-in automatically. If you aren't signed in to the Azure CLI, the Maven plugin authenticates with OAuth or device sign-in. For more information, see [Authentication](https://github.com/microsoft/azure-maven-plugins/wiki/Authentication).
 
 Run the following Maven command to configure the deployment by setting the App Service operating system, Java version, and Tomcat version.
 
@@ -52,17 +48,17 @@ mvn com.microsoft.azure:azure-webapp-maven-plugin:2.14.1:config
 1. For **Define value for OS**, type **2** for Linux, and then press **Enter**.
 1. For **Define value for javaVersion**, type **1** for Java 21, and then press **Enter**.
 1. For **Define value for webContainer**, type **1** for Tomcat 10.1, and then press **Enter**.
-1. For **Define value for pricingTier**, type **3** for P1V2, and then press **Enter**.
+1. For **Define value for pricingTier**, type the number for **P1v3**, and then press **Enter**.
 1. For **Confirm**, type **Y** and then press **Enter**.
 
 The output should look similar to the following code:
 
 ```bash
 Please confirm webapp properties
-AppName : helloworld-1745408005556
-ResourceGroup : helloworld-1745408005556-rg
+AppName : java-docs-spring-hello-world-1745408005556
+ResourceGroup : java-docs-spring-hello-world-1745408005556-rg
 Region : centralus
-PricingTier : P1V2
+PricingTier : P1v3
 OS : Linux
 Java Version: Java 21
 Web server stack: Tomcat 10.1
@@ -90,8 +86,8 @@ The relevant portion of the *pom.xml* file should look similar to the following 
             <version>x.xx.x</version>
             <configuration>
                 <schemaVersion>v2</schemaVersion>
-                <resourceGroup>helloworld-1745408005556-rg</resourceGroup>
-                <appName>helloworld-1745408005556</appName>
+                <resourceGroup>java-docs-spring-hello-world-1745408005556-rg</resourceGroup>
+                <appName>java-docs-spring-hello-world-1745408005556</appName>
             ...
             </configuration>
         </plugin>
@@ -99,7 +95,7 @@ The relevant portion of the *pom.xml* file should look similar to the following 
 </build>
 ```
 
-The values for `<appName>` and `<resourceGroup>`, `helloworld-1745408005556` and `helloworld-1745408005556-rg` for the demo app, are used later.
+You use the values for `<appName>` and `<resourceGroup>`, `java-docs-spring-hello-world-1745408005556` and `java-docs-spring-hello-world-1745408005556-rg` for the demo app, later.
 
 You can modify the configurations for App Service directly in your *pom.xml* file.
 
@@ -116,18 +112,16 @@ mvn package azure-webapp:deploy
 
 Once you select from a list of available subscriptions, Maven deploys to Azure App Service. When deployment completes, your application is ready.
 
-For this demo, the URL is `http://helloworld-1745408005556.azurewebsites.net`. When you open the URL with your local web browser, you should see the following app:
-
-![Screenshot of Maven Hello World web app running in Azure App Service.](../../media/quickstart-java/java-hello-world-in-browser-azure-app-service.png)
+For this demo, the URL is `http://java-docs-spring-hello-world-1745408005556.azurewebsites.net`. When you open the URL in your web browser, the app displays **Hello World!**.
 
 Congratulations! You deployed a Java app to App Service.
 
 ## Clean up resources
 
-You created the resources for this tutorial in an Azure resource group. If you no longer need them, you can delete the resource group and all its resources by running the following Azure CLI command in Cloud Shell.
+You created the resources for this tutorial in an Azure resource group. If you no longer need them, delete the resource group and all its resources by running the following Azure CLI command.
 
 ```azurecli
-az group delete --name helloworld-1745408005556-rg --yes
+az group delete --name java-docs-spring-hello-world-1745408005556-rg --yes
 ```
 The command might take a while to run.
 

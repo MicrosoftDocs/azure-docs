@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Azure IoT smart-meter monitoring
 description: This tutorial shows you how to deploy and use an application template for monitoring smart meters in Azure IoT Central.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: tutorial
 ms.service: azure-iot-central

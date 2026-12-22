@@ -167,7 +167,7 @@ Add a feature flag called *Beta* to the App Configuration store (created in the 
 
 1. Sign in to the [Azure portal](https://portal.azure.com). Select **All resources**, and select the App Configuration store that you created previously. 
 
-1. Select **Feature manager** and locate the *Beta* feature flag. Enable the flag by selecting the checkbox under **Enabled**.
+1. Under **Feature management**, select **Feature flags** and locate the *Beta* feature flag. Turn on the **Enabled** toggle to enable the flag.
 
 1. Refresh the browser a few times. When the refresh interval time window passes, the page will show with updated content.
 

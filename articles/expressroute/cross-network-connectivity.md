@@ -1,11 +1,11 @@
 ---
 title: 'Azure cross-network connectivity'
 description: This page describes an application scenario for cross network connectivity and solution based on Azure networking features.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: As a network administrator, I want to interconnect the networks of acquired companies using Azure networking features, so that I can ensure seamless communication between on-premises and cloud resources post-merger.
 ---

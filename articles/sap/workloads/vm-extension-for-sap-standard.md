@@ -8,7 +8,6 @@ ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.tgt_pltfrm: vm-linux
-manager: juergent
 author: OliverDoMS
 ms.author: oldoll
 ms.date: 03/12/2026

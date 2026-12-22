@@ -298,7 +298,7 @@ For features, limitations, and examples, see [Evaluate expressions with the Bice
 
 ## decompile
 
-The `decompile` command converts a JSON ARM template to a Bicep file.
+The `decompile` command converts a JSON ARM template to a Bicep file. It's designed for a one-time migration from JSON to Bicep, and fails if the template can't be converted accurately.
 
 ```bicepcli
 bicep decompile [<json-file>] [options]

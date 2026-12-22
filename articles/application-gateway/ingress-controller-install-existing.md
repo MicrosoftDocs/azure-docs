@@ -2,12 +2,12 @@
 title: Create an ingress controller by using an existing Application Gateway deployment
 description: This article provides information on how to deploy the Application Gateway Ingress Controller by using an existing Application Gateway deployment.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.custom: devx-track-arm-template, devx-track-azurecli
 ms.topic: how-to
 ms.date: 04/04/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a cloud architect managing Kubernetes deployments, I want to deploy an ingress controller using an existing Application Gateway, so that I can effectively manage and route traffic to my application services in a secure and scalable manner."
 ---
 
@@ -128,7 +128,7 @@ It's also possible to provide AGIC access to Azure Resource Manager by using a K
 1. Create an Active Directory service principal and encode it with Base64. The Base64 encoding is required for the JSON blob to be saved to Kubernetes.
 
     ```azurecli
-    az ad sp create-for-rbac --role Contributor --sdk-auth | base64 -w0
+    az ad sp create-for-rbac --role Contributor --json-auth | base64 -w0
     ```
 
 2. Add the Base64-encoded JSON blob to the `helm-config.yaml` file. The `helm-config.yaml` file configures AGIC.
@@ -245,7 +245,7 @@ Use [Cloud Shell](https://shell.azure.com/) to install the AGIC Helm package:
     ## Alternatively you can use Service Principal credentials
     # armAuth:
     #    type: servicePrincipal
-    #    secretJSON: <<Generate this value with: "az ad sp create-for-rbac --role Contributor --sdk-auth | base64 -w0" >>
+    #    secretJSON: <<Generate this value with: "az ad sp create-for-rbac --role Contributor --json-auth | base64 -w0" >>
 
     ################################################################################
     # Specify if the cluster is Kubernetes RBAC enabled or not
@@ -281,7 +281,7 @@ Use [Cloud Shell](https://shell.azure.com/) to install the AGIC Helm package:
          --set appgw.subscriptionId=subscription-uuid \
          --set appgw.shared=false \
          --set armAuth.type=servicePrincipal \
-         --set armAuth.secretJSON=$(az ad sp create-for-rbac --role Contributor --sdk-auth | base64 -w0) \
+         --set armAuth.secretJSON=$(az ad sp create-for-rbac --role Contributor --json-auth | base64 -w0) \
          --set rbac.enabled=true \
          --set verbosityLevel=3 \
          --set kubernetes.watchNamespace=default \

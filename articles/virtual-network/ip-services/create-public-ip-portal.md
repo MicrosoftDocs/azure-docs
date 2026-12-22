@@ -2,8 +2,8 @@
 title: 'Quickstart: Create a public IP address - Azure portal'
 titleSuffix: Azure Virtual Network
 description: In this quickstart, you learn how to create a public IP address for a Standard SKU and a Basic SKU. You also learn about routing preferences and tiers.
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.service: azure-virtual-network
 ms.subservice: ip-services
 ms.topic: quickstart

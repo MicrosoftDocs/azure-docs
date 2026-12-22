@@ -1,8 +1,8 @@
 ---
 title: Configure the control plane web application for SAP Deployment Automation Framework
 description: Configure a web app as part of the control plane to help create and deploy SAP workload zones and systems on Azure.
-author: akashdubey-ms
-ms.author: akashdubey
+author: mattmcinnes
+ms.author: mattmcinnes
 ms.reviewer: wsheehan
 ms.date: 04/09/2026
 ms.topic: how-to

@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: Include file for Azure Digital Twins - developer interfaces for managing instance
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 02/27/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 ## Developer interfaces

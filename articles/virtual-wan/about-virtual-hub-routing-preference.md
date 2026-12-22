@@ -2,11 +2,11 @@
 title: 'Virtual WAN virtual hub routing preference'
 titleSuffix: Azure Virtual WAN
 description: Learn about Virtual WAN virtual hub routing preference.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 12/10/2024
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange, references_regions
 ---
 

@@ -2,11 +2,11 @@
 title: What is Azure DDoS Protection custom policy?
 description: Learn how Azure DDoS Protection custom policy lets you set protocol-specific detection thresholds to tune mitigation behavior for your workloads.
 services: ddos-protection
-author: duongau
+author: diberry
 ms.service: azure-ddos-protection
 ms.topic: concept-article
 ms.date: 10/26/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network security administrator, I want to understand Azure DDoS Protection custom policy, so that I can decide when to set protocol-specific detection thresholds instead of relying on adaptive auto-tuning.
 ---
 

@@ -5,7 +5,7 @@ ms.topic: reference
 ms.custom:
   - devx-track-bicep
   - build-2025
-ms.date: 10/26/2026
+ms.date: 12/14/2026
 ---
 
 # Resource functions for Bicep
@@ -21,11 +21,15 @@ The `this` namespace provides functions for runtime resource state discovery wit
 - [`this.exists()`](#exists): Returns a bool value indicating whether the resource currently exists.
 - [`this.existingResource()`](#existingresource): Returns the object representation of the resource if it exists, or null if it does not.
 
+These functions are generally available in Bicep CLI 0.48.1 or later and emit [language version 2.0](../templates/syntax.md#languageversion-20). For version history, see [Bicep feature availability](./feature-availability.md#feature-matrix).
+
+You can only use `this.exists()` and `this.existingResource()` inside a non-`existing` resource body, and only in properties evaluated at runtime (for example, inside `properties`). They can't be used outside a resource body (such as in variables, outputs, or module parameters), inside an `existing` resource declaration, or in deployment-start properties such as `name`.
+
 ## exists
 
 `this.exists()`
 
-Returns a bool value indicating whether the resource currently exists in Azure. This function is evaluated during deployment and is intended for use within resource property assignments to handle conditional logic without requiring separate existing resource declarations.
+Returns a bool value indicating whether the resource currently exists in Azure. This function is evaluated during deployment and is intended for use within resource property assignments to handle conditional logic without requiring separate existing resource declarations. For how `this.exists()` compares with `@onlyIfNotExists()`, see [Create a resource only if it's missing](./resilient-optional-resources.md#pattern-create-a-resource-only-if-its-missing).
 
 Namespace: [this](#the-this-namespace)
 
@@ -49,7 +53,7 @@ resource stg 'Microsoft.Storage/storageAccounts@2026-04-01' = {
 
 `this.existingResource()`
 
-Returns the object representation of the resource if it exists, or `null` if it doesn't. This function pairs with [`this.exists()`](#exists). While `exists()` returns a simple boolean, `existingResource()` returns the actual resource object. You can safely access nested properties by using the [null-forgiving operator (!)](./operator-null-forgiving.md) or the [safe navigation operator(.?)](./operator-safe-dereference.md).
+Returns the object representation of the resource if it exists, or `null` if it doesn't. This function pairs with [`this.exists()`](#exists). While `exists()` returns a simple boolean, `existingResource()` returns the actual resource object. To read nested properties when the resource might not exist, use the [safe-dereference operator (`.?`)](./operator-safe-dereference.md) with a fallback. Use the [null-forgiving operator (`!`)](./operator-null-forgiving.md) only inside a `this.exists()` check, as in the [`exists` example](#exists). The `!` operator removes the compiler warning but adds no runtime check; if the resource doesn't exist, unguarded `this.existingResource()!` access fails the deployment. For more patterns, see [Handle optional resources and transient failures](./resilient-optional-resources.md).
 
 Namespace: [this](#the-this-namespace)
 
@@ -162,6 +166,8 @@ Built-in policy definitions are tenant level resources. For an example of deploy
 
 Returns a deterministic GUID to use as the name of an Azure role assignment, based on the assignment scope, Microsoft Entra principal ID, and role definition ID.
 
+This function requires Bicep CLI version 0.48.1 or later. For other version requirements, see [Bicep feature availability](./feature-availability.md#feature-matrix).
+
 Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 ### Parameters
@@ -256,12 +262,12 @@ For more information, see [Use Bicep to create Azure RBAC resources](scenarios-r
 
 ## getSecret
 
-`keyVaultName.getSecret(secretName)`
+`keyVaultName.getSecret(secretName, [secretVersion])`
 
 Returns a secret from an Azure Key Vault. Use this function to pass a secret to a secure string parameter of a Bicep module.
 
 > [!NOTE]
-> Use the `az.getSecret(subscriptionId, resourceGroupName, keyVaultName, secretName, secretVersion)` function in `.bicepparam` files to retrieve key vault secrets. For more information, see [getSecret](./bicep-functions-parameters-file.md#getsecret).
+> Use the `az.getSecret(subscriptionId, resourceGroupName, keyVaultName, secretName, [secretVersion])` function in `.bicepparam` files to retrieve key vault secrets. For more information, see [getSecret](./bicep-functions-parameters-file.md#getsecret).
 
 You can only use the `getSecret` function from within the `params` section of a module. You can only use it with a `Microsoft.KeyVault/vaults` resource.
 
@@ -270,6 +276,8 @@ module sql './sql.bicep' = {
   name: 'deploySQL'
   params: {
     adminPassword: keyVault.getSecret('vmAdminPassword')
+    // Or pin to a specific secret version:
+    // adminPassword: keyVault.getSecret('vmAdminPassword', '1234567890abcdef1234567890abcdef')
   }
 }
 ```
@@ -278,7 +286,7 @@ You get an error if you attempt to use this function in any other part of the Bi
 
 Use the function only with a module parameter that has the `@secure()` decorator.
 
-The key vault must have `enabledForTemplateDeployment` set to `true`. The user deploying the Bicep file must have access to the secret. For more information, see [Use Azure Key Vault to pass secure parameter value during Bicep deployment](key-vault-parameter.md).
+The key vault must have `enabledForTemplateDeployment` set to `true`. The deployment principal needs the [Azure RBAC](../../role-based-access-control/overview.md) action `Microsoft.KeyVault/vaults/deploy/action` on the vault, in addition to permissions for the deployment and its target resources. This RBAC action authorizes ARM to retrieve the secret; it's distinct from direct secret data-plane access. For more information, see [Key Vault permission boundaries](key-vault-parameter.md#understand-the-permission-boundaries).
 
 A [namespace qualifier](bicep-functions.md#namespaces-for-functions) isn't needed because the function is used with a resource type.
 
@@ -287,6 +295,7 @@ A [namespace qualifier](bicep-functions.md#namespaces-for-functions) isn't neede
 | Parameter | Required | Type | Description |
 |:--- |:--- |:--- |:--- |
 | secretName | Yes | string | The name of the secret stored in a key vault. |
+| secretVersion | No | string | The version of the secret stored in the key vault. If omitted, the latest version of the secret is used. |
 
 ### Return value
 
@@ -342,7 +351,7 @@ module sql './sql.bicep' = {
 
 You can call a list function for any resource type with an operation that starts with `list`. Some common usages are `list`, `listKeys`, `listKeyValue`, and `listSecrets`.
 
-The syntax for this function varies by the name of the list operation. The returned values also vary by operation. Bicep doesn't currently support completions and validation for `list*` functions.
+The syntax for this function varies by the name of the list operation. The returned values also vary by operation. For resource types that model `list*` operations in their type definitions (such as `Microsoft.Storage/storageAccounts`), Bicep provides typed completions and property validation; for operations not modeled in the type definition, Bicep falls back to an untyped wildcard overload.
 
 With [Bicep CLI version 0.4.X or higher](./install.md), you call the list function by using the [accessor operator](operators-access.md#function-accessor). For example, `storageAccount.listKeys()`.
 
@@ -357,9 +366,9 @@ A [namespace qualifier](bicep-functions.md#namespaces-for-functions) isn't neede
 
 ### Valid uses
 
-Use the `list` functions in the properties of a resource definition. Don't use a `list` function that exposes sensitive information in the `outputs` section of a Bicep file. Output values are stored in the deployment history and a malicious user could retrieve them.
+Use the `list` functions in resource properties designed to handle secrets. Don't return sensitive results in ordinary outputs: those values are stored in deployment history and are readable by users with deployment-read access. With Bicep 0.35.1 or later, a module can return a sensitive result through an output marked `@secure()` for its parent to consume. See [Secure outputs](outputs.md#secure-outputs) for supported consumers and retrieval restrictions. Use Key Vault for durable sharing across independent deployments.
 
-When you use a `list` function with an [iterative loop](loops.md), you can use it for `input` because the expression is assigned to the resource property. You can't use it with `count` because the count must be determined before the `list` function is resolved.
+When you use a `list` function with an [iterative `for` loop](loops.md), you can call it inside the loop body for runtime resource properties. You can't use it in the collection or `range()` expression being iterated over, because the loop count must be known at the start of the deployment before the `list` function is resolved.
 
 If you use a `list` function in a resource that is conditionally deployed, the function is evaluated even if the resource isn't deployed. You get an error if the `list` function refers to a resource that doesn't exist. Use the [conditional expression **?:** operator](./operators-logical.md#conditional-expression--) to make sure the function is only evaluated when the resource is being deployed.
 
@@ -386,7 +395,7 @@ The returned object varies by the `list` function you use. For example, the `lis
 }
 ```
 
-Other `list` functions have different return formats. To see the format of a function, include it in the `outputs` section as shown in the example Bicep file.
+Other `list` functions have different return formats. Consult the operation's REST API reference for its response schema. Don't put secret-bearing results in ordinary outputs just to inspect their format.
 
 ### List example
 
@@ -417,19 +426,19 @@ resource dScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
 }
 ```
 
-The next example shows a `list` function that takes a parameter. In this case, the function is `listAccountSas`. Pass an object for the expiry time. The expiry time must be in the future.
+The next fragment shows a `list` function that takes a parameter object—in this case, `listAccountSas`. Pass an object with an expiry time in the future (for example, computed from `utcNow()` using `dateTimeAdd()`):
 
 ```bicep
-param accountSasProperties object {
-  default: {
-    signedServices: 'b'
-    signedPermission: 'r'
-    signedExpiry: '2020-08-20T11:00:00Z'
-    signedResourceTypes: 's'
-  }
+param sasExpiry string = dateTimeAdd(utcNow('u'), 'PT1H')
+param accountSasProperties object = {
+  signedServices: 'b'
+  signedPermission: 'r'
+  signedExpiry: sasExpiry
+  signedResourceTypes: 's'
 }
-...
-sasToken: storageAccount.listAccountSas('2021-04-01', accountSasProperties).accountSasToken
+
+// Inside a resource property that expects a SAS token:
+// sasToken: storageAccount.listAccountSas('2025-06-01', accountSasProperties).accountSasToken
 ```
 
 ### Implementations
@@ -572,13 +581,22 @@ To determine which resource types have a list operation, use the following optio
 
 ## managementGroupResourceId
 
-`managementGroupResourceId(resourceType, resourceName1, [resourceName2], ...)`
+`managementGroupResourceId([managementGroupId], resourceType, resourceName1, [resourceName2], ...)`
 
 Returns the unique identifier for a resource deployed at the management group level.
 
 Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 The `managementGroupResourceId` function is available in Bicep files, but you typically don't need it. Instead, use the symbolic name for the resource and access the `id` property.
+
+### Parameters
+
+| Parameter | Required | Type | Description |
+|:--- |:--- |:--- |:--- |
+| managementGroupId | No | string | The unique identifier of the target management group (not its display name). If omitted, the current deployment's management group is used (valid only in management group deployments). Provide this parameter when referencing a resource in another management group or from another deployment scope. |
+| resourceType | Yes | string | The resource type including the resource provider namespace. |
+| resourceName1 | Yes | string | The name of the resource. |
+| resourceName2, ... | No | string | Additional name segments for child resources. |
 
 The identifier is returned in the following format:
 
@@ -592,13 +610,10 @@ Use this function to get the resource ID for resources that are [deployed to the
 
 ### managementGroupResourceID example
 
-The following template creates and assigns a policy definition. It uses the `managementGroupResourceId` function to get the resource ID for policy definition.
+The following template creates and assigns a policy definition at the current management group scope. It uses the `managementGroupResourceId` function to get the resource ID for the policy definition.
 
 ```bicep
 targetScope = 'managementGroup'
-
-@description('Target Management Group')
-param targetMG string
 
 @description('An array of the allowed locations, all other locations will be denied by the created policy.')
 param allowedLocations array = [
@@ -607,7 +622,6 @@ param allowedLocations array = [
   'australiacentral'
 ]
 
-var mgScope = tenantResourceId('Microsoft.Management/managementGroups', targetMG)
 var policyDefinitionName = 'LocationRestriction'
 
 resource policyDefinition 'Microsoft.Authorization/policyDefinitions@2025-03-01' = {
@@ -633,13 +647,20 @@ resource policyDefinition 'Microsoft.Authorization/policyDefinitions@2025-03-01'
 resource location_lock 'Microsoft.Authorization/policyAssignments@2025-03-01' = {
   name: 'location-lock'
   properties: {
-    scope: mgScope
     policyDefinitionId: managementGroupResourceId('Microsoft.Authorization/policyDefinitions', policyDefinitionName)
   }
   dependsOn: [
     policyDefinition
   ]
 }
+```
+
+To reference a policy definition in a different management group (or from another deployment scope), pass its management group ID as the first argument:
+
+```bicep
+param targetManagementGroupId string
+
+output policyDefId string = managementGroupResourceId(targetManagementGroupId, 'Microsoft.Authorization/policyDefinitions', 'LocationRestriction')
 ```
 
 ## pickZones
@@ -725,13 +746,31 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 `reference(resourceName or resourceIdentifier, [apiVersion], ['Full'])`
 
-Returns an object that represents a resource's runtime state. The output and behavior of the `reference` function depend heavily on how each resource provider (RP) implements its PUT and GET responses. 
+Returns an object that represents a resource's runtime state. The output and behavior of the `reference` function depend heavily on how each resource provider (RP) implements its PUT and GET responses.
 
 Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
-Bicep files provide access to the reference function, although you typically don't need it. Instead, use the symbolic name of the resource. You can only use the reference function within the `properties` object of a resource. You can't use it for top-level properties like `name` or `location`. The same rule generally applies to references that use the symbolic name. However, for properties such as `name`, you can generate a template without using the reference function. You know enough about the resource name to directly emit the name. These are compile-time properties. Bicep validation can identify any incorrect usage of the symbolic name.
+### Parameters
 
-The following example deploys a storage account. The first two outputs give you the same results.
+| Parameter | Required | Type | Description |
+|:--- |:--- |:--- |:--- |
+| resourceName or resourceIdentifier | Yes | string | The name or fully qualified resource ID of the resource. Provide the resource ID (for example, `storageAccount.id`) when referencing a resource outside the current template, when the name is ambiguous, or when passing a runtime resource name in Bicep. |
+| apiVersion | No | string | API version of the specified resource (for example, `'2025-06-01'`). **Required** when referencing a resource that isn't provisioned in the same template or when passing a resource ID. |
+| `'Full'` | No | string | Pass `'Full'` to return the complete resource object (including top-level fields such as `id`, `location`, `identity`, and `properties`). If omitted, only the resource's `properties` object is returned. |
+
+### Return value
+
+An object representing either the resource's `properties` object (by default) or the full resource envelope (when `'Full'` is specified). For more details on ARM `reference()` behavior, see [reference function in ARM templates](../templates/template-functions-resource.md#reference).
+
+### Remarks
+
+Bicep files provide access to the `reference` function, although you typically don't need it. Instead, use the symbolic name of the resource (for example, `storageAccount.properties`).
+
+Because `reference()` is evaluated at runtime, you can use it in runtime contexts such as resource `properties`, outputs, and inlined variables, but **not** in deployment-start properties such as a resource's `name`, `location`, `scope`, or `zones` (or in loop counts). The same rule generally applies to runtime properties accessed through a symbolic name, whereas compile-time/deployment-start properties such as `name`, `id`, `type`, and `apiVersion` can be accessed without emitting `reference()`.
+
+If you reference a conditionally deployed resource, make sure the expression is guarded with a [conditional expression (`?:`)](./operators-logical.md#conditional-expression--) so it's only evaluated when the resource is deployed.
+
+The following example deploys a storage account. The first two outputs return the same `properties` object—notice that `reference()` takes the resource's `id` and `apiVersion` rather than the Bicep symbolic name as a literal string:
 
 ```bicep
 param storageAccountName string = uniqueString(resourceGroup().id)
@@ -747,7 +786,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2025-06-01' = {
 }
 
 output storageObjectSymbolic object = storageAccount.properties
-output storageObjectReference object = reference('storageAccount')
+output storageObjectReference object = reference(storageAccount.id, storageAccount.apiVersion)
 output storageName string = storageAccount.name
 output storageLocation string = storageAccount.location
 ```
@@ -833,7 +872,7 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions).
 
 ### Return value
 
-An object representing the role definition, including `id` and `roleDefinitionId`.
+An object representing the role definition, with `id` (the role definition resource ID) and `roleDefinitionId` properties. Because role names are resolved at deployment time by Azure Resource Manager rather than validated at compile time, verify that the display name uniquely matches an existing role definition in your target scope (or use an explicit role definition GUID with `subscriptionResourceId()` / `tenantResourceId()` when ambiguity is possible).
 
 ### Examples
 
@@ -881,7 +920,7 @@ Use this function to get the resource ID for resources that are [deployed to the
 
 ### subscriptionResourceId example
 
-The following Bicep file assigns a built-in role. You can deploy it to either a resource group or subscription. It uses the `subscriptionResourceId` function to get the resource ID for built-in roles.
+The following Bicep file assigns a built-in role at resource group scope. It uses the `subscriptionResourceId` function to get the resource ID for built-in roles. (To deploy the template at subscription scope instead, add `targetScope = 'subscription'` and replace `resourceGroup().id` with `subscription().id` in the `guid()` call.)
 
 ```bicep
 @description('Principal Id')
@@ -944,7 +983,6 @@ param policyAssignmentName string = guid(policyDefinitionID, resourceGroup().nam
 resource policyAssignment 'Microsoft.Authorization/policyAssignments@2025-03-01' = {
   name: policyAssignmentName
   properties: {
-    scope: subscriptionResourceId('Microsoft.Resources/resourceGroups', resourceGroup().name)
     policyDefinitionId: tenantResourceId('Microsoft.Authorization/policyDefinitions', policyDefinitionID)
   }
 }
@@ -972,11 +1010,10 @@ A string representing the logical availability zone (for example, `1`, `2`, or `
 
 ### Remarks
 
-* The `toLogicalZone` function retrieves the logical zone mapping based on the subscription’s zone configuration in the specified region.
-* Logical zones are standardized identifiers (for example, `1`, `2`, `3`) used in resource configurations to ensure consistent zone assignments across Azure services.
-* Physical zone identifiers are region-specific and might vary between subscriptions. Use the [`toPhysicalZone`](#tophysicalzone) function to reverse this mapping.
+* The `toLogicalZone` function retrieves the logical zone mapping based on the subscription's zone configuration in the specified region.
+* Physical zones represent fixed physical locations in a region, while the mapping from logical zone numbers (`1`, `2`, `3`) to physical zones can differ between subscriptions. Use the [`toPhysicalZone`](#tophysicalzone) function to reverse this mapping.
 * The function requires that the region supports availability zones. For a list of supported regions, see [Azure services that support availability zones](/azure/reliability/availability-zones-service-support).
-* If the physical zone doesn't exist or isn't mapped for the subscription, the function returns an empty string.
+* Because `toLogicalZone` is evaluated at runtime, you can't assign its result directly to a deployment-start property such as a resource's `zones` property in the same Bicep file (`BCP120`). To configure `zones` using a mapped value, evaluate `toLogicalZone` in a parent template and pass the result as a parameter to a child module.
 * This function is useful for aligning physical zone deployments with logical zone configurations in templates, especially for cross-subscription or multi-region scenarios.
 
 ### Examples
@@ -990,20 +1027,18 @@ param physicalZone string = 'westus2-az1'
 output logicalZone string = toLogicalZone(subscriptionId, 'westus2', physicalZone)
 ```
 
-Expected output:
+Illustrative output (assuming physical zone `westus2-az1` maps to logical zone `1` for the subscription):
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
 | logicalZone | String | `1` |
 
-The following example uses `toLogicalZone` to configure a virtual machine with the correct logical zone:
+Because `toLogicalZone` is a runtime function, pass its result into a child module parameter when setting a VM's `zones` property:
 
 ```bicep
-param subscriptionId string = 'aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e'
-param physicalZone string = 'westus2-az1'
-param location string = 'westus2'
-
-var logicalZone = toLogicalZone(subscriptionId, location, physicalZone)
+// vm.bicep
+param location string
+param logicalZone string
 
 resource vm 'Microsoft.Compute/virtualMachines@2025-04-01' = {
   name: 'myVM'
@@ -1013,11 +1048,28 @@ resource vm 'Microsoft.Compute/virtualMachines@2025-04-01' = {
     // VM properties
   }
 }
+```
+
+```bicep
+// main.bicep
+param subscriptionId string = 'aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e'
+param physicalZone string = 'westus2-az1'
+param location string = 'westus2'
+
+var logicalZone = toLogicalZone(subscriptionId, location, physicalZone)
+
+module vmModule './vm.bicep' = {
+  name: 'deployVm'
+  params: {
+    location: location
+    logicalZone: logicalZone
+  }
+}
 
 output logicalZone string = logicalZone
 ```
 
-Expected output:
+Illustrative output (assuming physical zone `westus2-az1` maps to logical zone `1` for the subscription):
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
@@ -1041,11 +1093,11 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions)
 
 ### Return value
 
-An array of logical zone names corresponding to the provided physical zones (for example, `1`, `2`, or `3`). If a physical zone is invalid or not supported, the function returns an empty string (`''`).
+An array of logical zone names corresponding to the provided physical zones (for example, `["1", "2", "3"]`).
 
 ### Remarks
 
-The `toLogicalZones` function maps physical zone names to their logical zone equivalents for a specified Azure subscription and region. This mapping is useful for configuring or querying resources based on logical zones within an Azure region. The function requires a valid subscription ID, a supported Azure location, and an array of physical zone names. If a physical zone is invalid or not available in the specified location, the function might return an empty string for that zone or throw an error, depending on the context.
+The `toLogicalZones` function maps physical zone names to their logical zone equivalents for a specified Azure subscription and region. This mapping is useful for configuring or querying resources based on logical zones within an Azure region. Ensure that `subscriptionId` is valid, `location` supports availability zones, and every element in `physicalZones` is a valid physical zone identifier for that region; invalid inputs can produce unmapped entries or deployment errors depending on the service response.
 
 ### Examples
 
@@ -1058,11 +1110,11 @@ param physicalZones array = ['westus2-az1', 'westus2-az2', 'westus2-az3']
 output logicalZones array = toLogicalZones(subscriptionId, 'westus2', physicalZones)
 ```
 
-Expected output:
+Illustrative output (assuming `westus2-az1`, `westus2-az2`, and `westus2-az3` map to logical zones `1`, `2`, and `3` for the subscription):
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
-| logicalZone | array | ["1","2","3"] |
+| logicalZones | array | ["1","2","3"] |
 
 ## toPhysicalZone
 
@@ -1086,8 +1138,8 @@ A string representing the physical availability zone identifier, such as `westus
 
 ### Remarks
 
-* The `toPhysicalZone` function retrieves the physical zone mapping based on the subscription’s zone configuration in the specified region.
-* Physical zones are data center-specific identifiers that can vary between subscriptions, while logical zones, such as `1`, `2`, `3`, are standardized for resource configurations.
+* The `toPhysicalZone` function retrieves the physical zone mapping based on the subscription's zone configuration in the specified region.
+* Physical zones represent fixed physical locations in a region, while logical zone numbers (`1`, `2`, `3`) are mapped per subscription and can refer to different physical zones across subscriptions.
 * Use the `toLogicalZone` function to reverse this mapping and convert a physical zone to its logical equivalent.
 * The function requires that the region supports availability zones. For a list of supported regions, see [Azure services that support availability zones](/azure/reliability/availability-zones-service-support).
 * If the logical zone doesn't exist or isn't mapped for the subscription, the function returns an empty string.
@@ -1104,7 +1156,7 @@ param logicalZone string = '1'
 output physicalZone string = toPhysicalZone(subscriptionId, 'westus2', logicalZone)
 ```
 
-Expected output (assuming logical zone `1` maps to `westus2-az1`):
+Illustrative output (assuming logical zone `1` maps to `westus2-az1` for the subscription):
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
@@ -1131,7 +1183,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2025-04-01' = {
 output physicalZone string = physicalZone
 ```
 
-Expected output:
+Illustrative output (assuming logical zone `1` maps to `westus2-az1` for the subscription):
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
@@ -1151,15 +1203,15 @@ Namespace: [az](bicep-functions.md#namespaces-for-functions)
 |:--- |:--- |:--- |:--- |
 | subscriptionId | Yes | string | The ID of the Azure subscription, such as `aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e`. |
 | location | Yes | string | The Azure region that supports availability zones, such as `westus2`. |
-| logicalZone | Yes | string[] | The logical availability zones (for example, `1`, `2`, or `3`) to convert to physical zones. |
+| logicalZones | Yes | string[] | The logical availability zones (for example, `['1', '2', '3']`) to convert to physical zones. |
 
 ### Return value
 
-An array of physical zone names (for example, `westus2-az1`, `westus2-az2` ) corresponding to the provided logical zones. If a logical zone is invalid or not supported, the function returns an empty string (`''`).
+An array of physical zone names (for example, `["westus2-az1", "westus2-az2", "westus2-az3"]`) corresponding to the provided logical zones.
 
 ### Remarks
 
-The `toPhysicalZones` function maps logical zone names to their physical zone equivalents for a specified Azure subscription and region. This mapping is useful for deploying or configuring resources in specific physical zones within an Azure region. The function requires a valid subscription ID, a supported Azure location, and an array of logical zone names. If a logical zone is invalid or unavailable in the specified location, the function might return an empty string for that zone or throw an error, depending on the context.
+The `toPhysicalZones` function maps logical zone names to their physical zone equivalents for a specified Azure subscription and region. This mapping is useful for deploying or configuring resources in specific physical zones within an Azure region. Ensure that `subscriptionId` is valid, `location` supports availability zones, and every element in `logicalZones` is a valid logical zone for that region; invalid inputs can produce unmapped entries or deployment errors depending on the service response.
 
 ### Examples
 
@@ -1172,11 +1224,11 @@ param logicalZones array = ['1', '2', '3']
 output physicalZones array = toPhysicalZones(subscriptionId, 'westus2', logicalZones)
 ```
 
-Expected output (assuming logical zone `1` maps to `westus2-az1`, logical zone `1` maps to `westus2-az1`, and logical zone `3` maps to `westus2-az3`):
+Illustrative output (assuming logical zone `1` maps to `westus2-az1`, logical zone `2` maps to `westus2-az2`, and logical zone `3` maps to `westus2-az3` for the subscription):
 
 | Name | Type | Value |
 | ---- | ---- | ----- |
-| physicalZone | array | ["westus2-az1","westus2-az2","westus2-az3"] |
+| physicalZones | array | ["westus2-az1","westus2-az2","westus2-az3"] |
 
 ## Next steps
 

@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file with a note about using the bulk delete API
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 03/04/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 >[!NOTE]

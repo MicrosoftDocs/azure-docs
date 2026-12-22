@@ -4,7 +4,8 @@ description: Learn how to create assessment for Azure SQL in Azure Catalyst
 ms.topic: tutorial
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
-ms.date: 02/06/2025
+ms.date: 12/22/2026
+ai-usage: ai-assisted
 ms.update-cycle: 365-days
 ms.custom: engagement-fy24
 # Customer intent: "As a database administrator, I want to assess my on-premises SQL Server instances for migration to Azure SQL, so that I can evaluate cloud readiness, identify potential risks, and estimate costs before executing the migration."
@@ -28,7 +29,7 @@ In this tutorial, you learn how to:
 ## Prerequisites
 
 - If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/free-trial/) before you begin.
-- Before you follow this tutorial to assess your SQL Server instances for migration to Azure SQL, make sure you've discovered the SQL instances you want to assess using the Azure Catalyst appliance, [follow this tutorial](tutorial-discover-vmware.md).
+- Discover the SQL Server instances you want to assess using the [Azure Catalyst appliance](migrate-appliance.md). The assessment workflow is the same across supported discovery environments.
 - If you want to try out this feature in an existing project, ensure that you have completed the [prerequisites](how-to-discover-sql-existing-project.md) in this article.
 
 ## Decide which sizing criteria to use
@@ -41,20 +42,16 @@ Decide whether you want to run an assessment using sizing criteria based on SQL 
 **Performance-based** | Assess based on collected performance data. | Recommended Azure SQL configuration is based on performance data of SQL Server instances and databases, which includes CPU usage, core counts, database file organization and size, file IOs, and memory usage by each database. You can get optimal recommendations that are right-sized for the SQL workload.
 
 ## Run an assessment
-Run an assessment as follows:
-1. 1. On the **Get started** page > **Servers, databases and web apps**, select **Discover, assess and migrate**.
-    
-    :::image type="content" source="./media/tutorial-assess-sql/assess-migrate-inline.png" alt-text="Screenshot of Overview page for Azure Migrate." lightbox="./media/tutorial-assess-sql/assess-migrate-expanded.png":::
+Select SQL workloads directly from inventory.
 
-1. In **Azure Catalyst: Discovery and assessment**, select **Assess** and choose the assessment type as **Azure SQL**.
-    
-    :::image type="content" source="./media/tutorial-assess-sql/assess-inline.png" alt-text="Screenshot of Dropdown to choose assessment type as Azure SQL." lightbox="./media/tutorial-assess-sql/assess-expanded.png":::
-    
-1. In **Assess servers**, the assessment type is pre-selected as **Azure SQL** and the discovery source is defaulted to **Servers discovered from Azure Catalyst appliance**.
+1. In your Azure Catalyst project, open **Plan** > **Assessments**, and select **Create assessment**.
+1. Enter an assessment name, and select **Add workloads**.
+1. Filter the inventory to find the discovered SQL Server instances you want to assess. Select them and add them to the assessment.
+1. Review the selected workloads, and select **Next**.
+1. On the **General** tab, configure the target region, environment, pricing, savings, and sizing settings. See [General assessment properties](assessment-properties.md).
+1. On the **Advanced** tab, select **Edit defaults** for SQL to review the target-specific sizing, service tier, and availability settings.
 
-1. Select **Edit** to review the assessment settings.
-     :::image type="content" source="./media/tutorial-assess-sql/assess-servers-sql-inline.png" alt-text="Screenshot of Edit button from where assessment settings can be customized." lightbox="./media/tutorial-assess-sql/assess-servers-sql-expanded.png":::
-1. In **Assessment settings**, set the necessary values or retain the default values:
+   The following reference describes SQL settings across the general and workload-specific configuration:
 
    **Section** | **Setting** | **Details**
    | --- | --- | ---
@@ -88,25 +85,17 @@ Run an assessment as follows:
 
 1. Select **Save** if you made changes.
 
-1. In **Assess Servers**, select **Next**.
-1.	In **Select servers to assess** > **Assessment name** > specify a name for the assessment.
-1.	In **Select or create a group** > select **Create New** and specify a group name.
+1. Continue to **Review + create assessment**, verify the settings and workload scope, and select **Create assessment**.
+1. Open **Plan** > **Assessments** > **Workloads**, and select the assessment to review its results.
 
-     :::image type="content" source="./media/tutorial-assess-sql/assessment-add-servers-inline.png" alt-text="Screenshot of Location of New group button." lightbox="./media/tutorial-assess-sql/assessment-add-servers-expanded.png":::
-
-1.	Select the appliance and select the servers you want to add to the group and select **Next**.
-1.	In **Review + create assessment**, review the assessment details, and select **Create Assessment** to create the group and run the assessment.
-1.	After the assessment is created, go to **Servers, databases and web apps** > **Azure Catalyst: Discovery and assessment**, select the number next to Azure SQL assessment. If you do not see the number populated, select **Refresh** to get the latest updates.
-
-     :::image type="content" source="./media/tutorial-assess-sql/assessment-sql-navigation.png" alt-text="Screenshot of Navigation to created assessment.":::
-
-1.	Select the assessment name, which you wish to view.
+To assess a different set of workloads after creation, create a new assessment. You can't change an existing assessment's scope.
 
 > [!NOTE]
-> As Azure SQL assessments are performance-based assessments, we recommend that you wait at least a day after starting discovery before you create an assessment. This provides time to collect performance data with higher confidence. If your discovery is still in progress, the readiness of your SQL instances will be marked as **Unknown**. Ideally, after you start discovery, **wait for the performance duration you specify (day/week/month)** to create or recalculate the assessment for a high-confidence rating. 
+> For performance-based sizing, allow discovery to collect data for the performance history you selected before creating or recalculating the assessment. Incomplete discovery can leave SQL instance readiness marked as **Unknown**.
 
 
 ## Next steps
 
+- [Review a SQL assessment](review-sql-assessment.md).
 - [Learn more](concepts-azure-sql-assessment-calculation.md) about how Azure SQL assessments are calculated.
 - Start migrating SQL instances and databases using [Azure Database Migration Service](/azure/dms/dms-overview).

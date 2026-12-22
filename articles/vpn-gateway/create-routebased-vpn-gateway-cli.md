@@ -2,11 +2,11 @@
 title: Create a virtual network gateway - CLI
 titleSuffix: Azure VPN Gateway
 description: Learn how to create a virtual network gateway for VPN Gateway connections using CLI.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 11/18/2024
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurecli
   - sfi-image-nochange

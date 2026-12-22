@@ -2,8 +2,8 @@
 title: Call the Azure Digital Twins APIs
 titleSuffix: Azure Digital Twins
 description: Learn how to use Visual Studio .http support to make requests to the Azure Digital Twins APIs. This article shows you how to use both the control and data plane APIs.
-ms.author: baanders
-author: baanders
+ms.author: diberry
+author: diberry
 ms.service: azure-digital-twins
 services: digital-twins
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Deliver approved model updates through MQTT
 description: Route approved model updates to a customer-built predictor without treating updates as new observations in data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

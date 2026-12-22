@@ -31,4 +31,12 @@ items:
     expanded: true
     items:
       - name: Azure Connectors SDK
-        href: /dotnet/api/azure.connectors.sdk
+        items:
+          - name: Languages
+            items:
+              - name: .NET
+                href: /dotnet/api/azure.connectors.sdk
+              - name: Python
+                href: /python/api/azure-connectors/azure.connectors?view=azure-python
+              - name: Node.js
+                href: /javascript/api/@azure/connectors/?view=azure-node-latest

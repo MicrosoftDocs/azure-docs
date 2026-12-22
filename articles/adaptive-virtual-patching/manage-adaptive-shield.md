@@ -5,7 +5,7 @@ author: AlishaJyoti
 ms.author: alishajyoti
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/17/2026
+ms.date: 12/11/2026
 ---
 
 # Manage Azure Adaptive Virtual Patching
@@ -32,7 +32,7 @@ The **Protected Resources** page under **Protection** lists every resource the A
 
 To add more VMs to a deployed Adaptive Shield, select **Add resource**. The eligibility checks run first. See [Deploy Azure Adaptive Virtual Patching](deploy-adaptive-shield-portal.md).
 
-To remove a resource from protection, select the resource, and then select **Remove** on the **Protected Resources** page. Removing a resource automatically uninstalls the Neuron extension from it.
+To remove a resource from protection, see [Remove protection and delete an Adaptive Shield](#remove-protection-and-delete-an-adaptive-shield).
 
 ## View findings
 
@@ -105,6 +105,24 @@ A rolled-back mitigation can't be reapplied. The response strategy doesn't chang
 - **Response strategy:** Auto (Prioritize security) or Manual (Prioritize continuity). To change it, go to **Adaptive Shield** > **Settings** > **Configurations**.
 - Switching from Auto to Manual moves queued mitigations to awaiting approval. Switching from Manual to Auto moves awaiting approval mitigations to queued.
 - **Severity threshold:** Set in the Basics step when you create the Adaptive Shield. To change it, go to **Adaptive Shield** > **Settings** > **Configurations**.
+
+## Remove protection and delete an Adaptive Shield
+
+### Remove a resource from protection
+
+Removing a resource doesn't roll back the mitigations applied to it. To undo applied mitigations, [roll them back](#roll-back-mitigations) before you remove the resource. After removal, the resource's findings and mitigation history are deleted, so you can't roll back its mitigations from Adaptive Virtual Patching.
+
+1. In your Adaptive Shield, go to **Protection** > **Protected Resources**.
+1. Select the resource that you want to remove, and then select **Remove**.
+
+Adaptive Virtual Patching automatically uninstalls the Neuron extension from the resource, removes the resource from the list, and deletes its findings and mitigations. No orphaned findings or protection indicators remain.
+
+### Delete an Adaptive Shield
+
+Remove all protected resources first, as described in the previous section. You can't delete an Adaptive Shield that still has protected resources.
+
+1. Go to the Adaptive Shield's **Overview** page.
+1. Select **Delete**.
 
 ## Next steps
 

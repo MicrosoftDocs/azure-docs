@@ -76,7 +76,7 @@ The syntax of the `using` statement:
 - To use template specs:
 
   ```bicep
-  using 'ts:<subscription-id>/<resource-group-name>/<template-spec-name>:<tag>
+  using 'ts:<subscription-id>/<resource-group-name>/<template-spec-name>:<version>'
   ```
 
   For example:

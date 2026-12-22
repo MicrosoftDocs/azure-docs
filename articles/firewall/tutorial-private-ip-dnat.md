@@ -2,11 +2,11 @@
 title: 'Tutorial: Deploy Azure Firewall private IP DNAT for overlapped and nonroutable networks'
 description: Learn how to deploy and configure Azure Firewall private IP DNAT to handle overlapped network scenarios and nonroutable network access using ARM templates.
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: tutorial
 ms.date: 10/13/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: template-tutorial, ai-usage
 ai-usage: ai-assisted
 # Customer intent: As a network administrator, I want to configure Azure Firewall private IP DNAT for overlapped and non-routable network scenarios, so that I can provide secure access to resources in complex network topologies.

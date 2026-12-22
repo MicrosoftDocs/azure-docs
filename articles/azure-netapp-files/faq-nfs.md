@@ -67,7 +67,7 @@ You can specify whether the root account can access the volume or not by using t
 | Setting | Azure NetApp Files behavior | Customer action |
 | - | - | - |
 | `mount-rootonly` | Enabled by default. Mount requests from non-privileged client ports are rejected. | None required. |
-| `nfs-rootonly` | Disabled, consistent with the ONTAP default. Enabling it could disrupt workloads that use high-numbered ephemeral ports for NFS traffic, such as Oracle dNFS and some Kubernetes or container scenarios. | You can't enable `nfs-rootonly` through an Azure NetApp Files control-plane setting. Making it configurable requires a feature request. |
+| `nfs-rootonly` | Disabled, consistent with the ONTAP default. Enabling it could disrupt workloads that use high-numbered ephemeral ports for NFS traffic, such as Oracle dNFS and some Kubernetes or container scenarios. | You can't enable `nfs-rootonly` through an Azure NetApp Files control-plane setting. |
 
 ## Can I use the same file path for multiple volumes?
 

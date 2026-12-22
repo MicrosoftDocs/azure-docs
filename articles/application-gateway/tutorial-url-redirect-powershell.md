@@ -2,10 +2,10 @@
 title: URL path-based redirection using PowerShell - Azure Application Gateway
 description: Learn how to create an application gateway with URL path-based redirected traffic using Azure PowerShell.
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.date: 07/16/2025
-ms.author: mbender
+ms.author: diberry
 ms.topic: how-to 
 ms.custom:
   - devx-track-azurepowershell

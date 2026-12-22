@@ -1,10 +1,10 @@
 ---
  services: vpn-gateway
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 11/20/2023
- ms.author: duau
+ ms.author: diberry
 ---
 
 1. Go to the **Configuration** page for your virtual network gateway.

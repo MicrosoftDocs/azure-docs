@@ -3,12 +3,12 @@
 title: Azure operational security checklist
 description: Review an Azure operational security checklist to help your enterprise assess identity, access, monitoring, storage, and policy considerations.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

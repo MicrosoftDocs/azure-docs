@@ -3,8 +3,8 @@ title: "Common issues seen with Azure Virtual Network Manager"
 ms.reviewer: mbender
 description: Learn how to troubleshoot Azure Virtual Network Manager issues, including resolving configuration delays, connectivity errors, and resource group creation failures.
 #customer intent: As a network engineer, I want to resolve connectivity configuration issues in Azure Virtual Network Manager so that my network group members can communicate effectively.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: how-to
 ms.date: 07/29/2026

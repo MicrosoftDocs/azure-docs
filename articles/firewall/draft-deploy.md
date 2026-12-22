@@ -6,7 +6,7 @@ author: vekannan
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 02/23/2026
-ms.author: duau
+ms.author: diberry
 ---
 
 # Azure Firewall Draft + Deployment

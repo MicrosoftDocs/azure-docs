@@ -8,7 +8,8 @@ ms.topic: troubleshooting
 ms.service: azure-migrate
 ms.update:cycle: 365-days
 ms.reviewer: v-gajeronika
-ms.date: 08/21/2024
+ms.date: 12/21/2026
+ai-usage: ai-assisted
 ms.custom:
   - engagement-fy25
   - sfi-image-nochange
@@ -18,7 +19,7 @@ ms.custom:
 
 # Troubleshoot ongoing server discovery, software inventory, and SQL and web apps discovery
 
-This article helps you troubleshoot issues with ongoing server discovery, software inventory, and discovery of SQL Server instances and databases.
+This article helps you troubleshoot issues with ongoing server discovery, file-share discovery, software inventory, and discovery of SQL Server instances and databases.
 
 ## Discovered servers not showing in the portal
 
@@ -36,6 +37,35 @@ If the preceding step doesn't work and you're discovering VMware servers:
 
 1. Verify that the vCenter account you specified has the permissions set correctly with access to at least one server.
 1. Check on VMware if the vCenter account has access granted at the vCenter VM folder level. Azure Catalyst can't discover servers on VMware. [Learn more](set-discovery-scope.md) about scoping discovery.
+
+## File shares aren't discovered
+
+### Symptoms
+
+A server appears in your Azure Catalyst project, but its SMB shares or NFS exports don't appear in the file-share inventory. You might encounter this issue when testing with local disk folders exposed over SMB on an Azure VM.
+
+### Check the discovery source
+
+File-share discovery supports and validates on-premises, network-accessible shares. Examples include:
+
+- An SMB share, such as `\\fileserver.contoso.com\finance`, hosted on a supported on-premises Windows file server.
+- An NFS export, such as `linuxfileserver.contoso.com:/exports/finance`, hosted on a supported on-premises Linux file server.
+- An SMB or NFS share hosted on a supported on-premises NAS system, such as Dell PowerScale or NetApp ONTAP.
+
+A local disk folder on an Azure VM, such as `D:\TestShare` exposed as `\\azurevm\TestShare`, isn't a supported or validated discovery test configuration. The fact that the VM is discovered or that an SMB client can access the folder doesn't establish support for discovering that share. This limitation doesn't mean that all shares backed by local disks on supported on-premises file servers are unsupported.
+
+### Remediation
+
+1. Confirm that the share is hosted on a supported on-premises file server or NAS system. If you're testing with a locally shared folder on an Azure VM, use a supported on-premises source instead.
+1. Verify that the share is configured as an SMB share or NFS export, rather than only as a local folder. Check the source's supported operating system or NAS platform and the appliance's network connectivity to it.
+1. Verify the discovery credentials and permissions for the hosting server or NAS system. For NAS, confirm that both the credentials and the NAS discovery source are configured. See [Provide credentials and a discovery source for NAS file shares](add-server-credentials.md#provide-credentials-and-a-discovery-source-for-nas-file-shares).
+1. After creating a share or changing its configuration, allow the next discovery cycle to complete and the collected metadata to synchronize with the project. Shares don't necessarily appear immediately after configuration changes. Discovering the host server doesn't mean that share discovery has finished.
+1. Refresh the project's **Explore inventory** > **All inventory** view, or open **Infrastructure** > **File share**, and check for the share.
+1. If the share is still missing after a completed discovery cycle and portal synchronization, review the appliance's discovery status and errors. Resolve any connectivity or permission errors, and check again after a subsequent cycle.
+
+Discovery and portal synchronization time can vary. The server-discovery timings elsewhere in this article aren't a file-share discovery guarantee. Don't use an immediate absence from inventory as the only indication that the appliance is malfunctioning.
+
+If a supported share remains undiscovered, contact Microsoft support with the source platform, share protocol, appliance discovery errors, and the times of the configuration change and subsequent discovery cycle. See [Supported file-share discovery sources](create-file-share-assessment.md#supported-file-share-discovery-sources) before testing again.
 
 ## Server data not updating in the portal
 

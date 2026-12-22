@@ -5,7 +5,7 @@ author: anzaman
 ms.author: alzam
 ms.service: azure
 ms.topic: how-to
-ms.date: 11/18/2026
+ms.date: 12/07/2026
 ms.custom: references_regions
 ---
 
@@ -27,7 +27,7 @@ Before you begin, make sure you have the following:
   - **Kubelet identity** — used at the node level to pull container images. For a pre-created kubelet identity outside the AKS node resource group, AKS requires the cluster control-plane identity to have **Managed Identity Operator** scoped to the kubelet identity, not the reverse. This role permits identity assignment, not inheritance of the cluster identity's resource permissions. See [Pre-created kubelet managed identity](/azure/aks/managed-identity-overview#pre-created-kubelet-managed-identity) and [Discovery identity setup](concept-managed-identities.md#identity-slots-per-resource-type).
 - A **virtual network** with:
   - A **system subnet** for the Supercomputer's managed system node pool.
-  - A **management subnet** delegated to `Microsoft.ContainerService/managedClusters` for the AKS API server.
+  - A separate **management subnet** delegated to `Microsoft.ContainerService/managedClusters` for the AKS API server. This subnet is optional for `LoadBalancer` egress and required for user-defined routing or a private supercomputer.
   - One or more **node pool subnets** for your compute node pools (these must have connectivity to the system subnet).
 - Sufficient **GPU quota** in your subscription for the VM sizes you plan to use (for example, `Standard_NC24ads_A100_v4` requires NCads A100 v4-series quota).
 
@@ -72,6 +72,8 @@ Authorization: Bearer <access-token>
 ```
 
 ### Request body
+
+This example uses `LoadBalancer`, the service default for outbound traffic. It supplies a management subnet, but the management endpoint still has a public IP. If your policy prohibits that IP, configure a [private supercomputer](how-to-configure-supercomputer-network-security.md#private-supercomputer), including its network prerequisites and creation-time tag, before sending the request.
 
 ```json
 {

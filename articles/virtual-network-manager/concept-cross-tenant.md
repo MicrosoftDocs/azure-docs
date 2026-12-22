@@ -1,8 +1,8 @@
 ---
 title: 'Cross-tenant support in Azure Virtual Network Manager'
 description: Learn how cross-tenant support in Azure Virtual Network Manager helps manage virtual networks across multiple tenants. Explore scenarios and benefits.
-author: mbender-ms    
-ms.author: mbender
+author: diberry    
+ms.author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: concept-article
 ms.date: 07/29/2026

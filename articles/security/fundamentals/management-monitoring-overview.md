@@ -2,14 +2,14 @@
 title: Azure security management and monitoring overview
 description: Learn about Azure security management and monitoring capabilities, including Azure Monitor, Azure Policy, Azure Update Manager, and Azure RBAC.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: 5cf2827b-6cd3-434d-9100-d7411f7ed424
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: overview
 ms.date: 07/20/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

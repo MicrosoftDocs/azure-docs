@@ -2,14 +2,14 @@
 title: End-to-end security in Azure
 description: Learn how Azure security architecture organizes protection, detection, and response capabilities across identity, infrastructure, networks, and data.
 services: security
-author: msmbaldwin
+author: diberry
 
 ms.assetid: a5a7f60a-97e2-49b4-a8c5-7c010ff27ef8
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: overview
 ms.date: 05/05/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 
 ---

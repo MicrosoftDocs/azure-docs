@@ -2,11 +2,11 @@
 title: 'Change a gateway to active-active mode'
 titleSuffix: Azure VPN Gateway
 description: Learn how to change a VPN gateway from active-standby to active-active.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 12/05/2024
-ms.author: duau
+ms.author: diberry
 
 # Customer intent: As a network administrator, I want to change a VPN gateway from active-standby to active-active mode, so that I can ensure high availability and improved performance for my network connections.
 ---

@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Service Bus deployment
 description: Learn how to secure Azure Service Bus, with best practices for protecting your messaging namespaces, entities, and data.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-service-bus
 ms.topic: best-practice
 ms.custom: horz-security

@@ -2,14 +2,13 @@
 title: Microsoft Azure certifications for SAP | Microsoft Docs
 description: Updated list of current configurations and certifications of SAP on the Azure platform.
 services: virtual-machines-linux
-author: msjuergent
-manager: bburns
+author: rdeltcheva
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article
 ms.tgt_pltfrm: vm-linux
 ms.date: 02/02/2026
-ms.author: juergent
+ms.author: radeltch
 # Customer intent: As an SAP administrator, I want to access a comprehensive list of supported SAP certifications and configurations on Azure, so that I can ensure compliance and optimize my SAP workloads on the cloud platform.
 ---
 # SAP certifications and configurations on Microsoft Azure

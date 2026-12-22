@@ -5,7 +5,7 @@ ms.topic: article
 ms.custom:
   - devx-track-bicep
   - build-2025
-ms.date: 06/26/2026
+ms.date: 12/02/2026
 ---
 
 # Conditional deployments in Bicep with the if expression
@@ -15,7 +15,7 @@ To optionally deploy a resource or module in Bicep, use the `if` expression. An 
 > [!WARNING]
 > Conditional deployment doesn't cascade to [child resources](child-resource-name-type.md). If you want to conditionally deploy a resource and its child resources, you must apply the same condition to each resource type.
 
-Bicep diagnostic code [BCP318](./diagnostics/bcp318.md) occurs when you try to access a property on a conditional resource that may be null if the resource isn't deployed. To suppress the warning or prevent a runtime exception, use the [null-forgiving operator](./operator-null-forgiving.md) or [safe-dereference operator](./operator-safe-dereference.md). For more information, see [BCP318](./diagnostics/bcp318.md#solutions).
+Bicep diagnostic code [BCP318](./diagnostics/bcp318.md) occurs when you try to access a property on a conditional resource that might be null if the resource isn't deployed. To handle a resource that isn't deployed, use the [safe-dereference operator](./operator-safe-dereference.md) with a fallback, or guard the access with the resource's condition. The [null-forgiving operator](./operator-null-forgiving.md) only suppresses the warning; it doesn't prevent the runtime failure. For worked examples, see [Handle optional resources and transient failures](./resilient-optional-resources.md#pattern-consume-a-conditional-resource).
 
 ## Define condition for deployment
 

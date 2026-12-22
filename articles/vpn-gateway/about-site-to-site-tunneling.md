@@ -2,11 +2,11 @@
 title: 'About forced tunneling for site-to-site'
 description: Learn about forced tunneling methods for VPN Gateway site-to-site connections.
 titleSuffix: Azure VPN Gateway
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: concept-article
 ms.date: 03/31/2025
-ms.author: duau
+ms.author: diberry
 # Customer intent: "As a network administrator, I want to implement forced tunneling for site-to-site VPN connections, so that I can ensure all Internet-bound traffic is inspected and audited for compliance with enterprise security policies."
 ---
 

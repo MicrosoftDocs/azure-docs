@@ -5,8 +5,8 @@ services: iot-central
 ms.service: azure-iot-central
 ms.topic: tutorial
 ms.custom: [iot-storeAnalytics-checkout, iot-p0-scenario]
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 08/07/2025
 
 # Customer intent: Learn how to customize the dashboard in an IoT Central application, and manage devices.

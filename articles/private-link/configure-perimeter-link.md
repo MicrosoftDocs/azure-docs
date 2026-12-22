@@ -2,8 +2,8 @@
 title: Configure a perimeter link between network security perimeters
 titleSuffix: Azure Private Link
 description: Learn how to configure a perimeter link (cross-perimeter connection) between two network security perimeters to enable secure connectivity.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-private-link
 ms.topic: how-to
 ms.date: 07/08/2026

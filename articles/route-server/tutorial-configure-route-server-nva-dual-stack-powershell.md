@@ -1,8 +1,8 @@
 ---
 title: 'Tutorial: Configure dual-stack Azure Route Server with PowerShell'
 description: Deploy dual-stack Azure Route Server with PowerShell, peer with a Linux NVA, and verify IPv4 and IPv6 routes in a preview-enabled subscription.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-route-server
 ms.topic: tutorial
 ms.date: 11/05/2026

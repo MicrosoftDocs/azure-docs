@@ -1,8 +1,8 @@
 ---
 title: Route invalid messages to a dead-letter queue
 description: Route rejected JSON readings with MQTT metadata to a dead-letter consumer for durable storage in Azure IoT Operations data flow graphs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.service: azure-iot-operations
 ms.subservice: azure-data-flows
 ms.topic: how-to

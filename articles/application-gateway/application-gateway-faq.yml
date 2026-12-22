@@ -3,11 +3,11 @@ metadata:
   title: Frequently asked questions about Application Gateway
   description: Find answers to frequently asked questions about Azure Application Gateway.
   services: application-gateway
-  author: mbender-ms
+  author: diberry
   ms.service: azure-application-gateway
   ms.topic: faq
   ms.date: 12/02/2026
-  ms.author: mbender
+  ms.author: diberry
   ms.custom: references_regions, devx-track-azurepowershell
 title: Frequently asked questions about Application Gateway
 summary: |

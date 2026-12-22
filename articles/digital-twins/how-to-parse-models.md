@@ -2,8 +2,8 @@
 title: Parse and validate models
 titleSuffix: Azure Digital Twins
 description: Learn how to use the parser library to parse DTDL models.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 04/11/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

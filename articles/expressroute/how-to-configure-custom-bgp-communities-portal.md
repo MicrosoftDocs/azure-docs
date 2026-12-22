@@ -1,11 +1,11 @@
 ---
 title: 'Configure custom BGP communities for Azure ExpressRoute private peering by using the Azure portal'
 description: Learn how to apply or update BGP community value for a new or an existing virtual network by using the Azure portal.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.topic: how-to
 ms.date: 03/23/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 # Customer intent: "As a network administrator, I want to configure custom BGP community values for my Azure ExpressRoute private peering so that I can optimize routing decisions and manage outbound traffic effectively between Azure and my on-premises network."
 ---

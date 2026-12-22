@@ -2,12 +2,12 @@
 title: AI agent shared responsibility model - Microsoft Azure
 description: Understand the shared responsibility model for AI agents on Azure, covering the orchestration, tool, and memory layers unique to autonomous agents.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 08/26/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

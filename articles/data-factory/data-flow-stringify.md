@@ -5,7 +5,8 @@ author: dcstwh
 ms.author: weetok
 ms.subservice: data-flows
 ms.topic: how-to
-ms.date: 04/27/2026
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Stringify transformation in mapping data flow
@@ -13,7 +14,7 @@ ms.date: 04/27/2026
 [!INCLUDE[appliesto-adf-asa-md](includes/appliesto-adf-asa-md.md)]
 
 > [!TIP]
->  The Stringify transformation isn't currently supported in Dataflow Gen2. For a list of supported transformations and their equivalents, see [A guide to Dataflow Gen2 for mapping data flow users](/fabric/data-factory/guide-to-dataflows-for-mapping-data-flow-users).
+> In Microsoft Fabric, the **Stringify** transformation is available in [mapping data flow (MDF) transforms in Dataflow Gen2](/fabric/data-factory/dataflow-gen2-mapping-data-flows-transforms).
 
 Use the stringify transformation to turn complex data types into strings. Transforming data types to strings can be useful when you need to store or send column data as a single string entity that might originate as a structure, map, or array type.
 

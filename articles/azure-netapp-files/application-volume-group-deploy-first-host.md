@@ -61,10 +61,10 @@ This article describes how to deploy volumes for the first SAP HANA host by usin
 
         Select either **Availability zone** or **Proximity placement group**. 
         When selecting **Availability zone**, you must select the appropriate availability zone in the next field. 
-        * **Availability Zone**: 
-            This option lets you deploy the volumes in the logical availability zone that you specify. Select an availability zone where Azure NetApp Files resources are present. For details, see [Manage availability zone volume placement](manage-availability-zone-volume-placement.md).
-        * **Proximity placement group (PPG)**:  
-            Specifies that the data, log, and shared volumes are to be created close to the VMs. Have at least one **deployed and running** HANA VM in the availability set with the assigned PPG. 
+        * **Availability Zone (Preferred)**: 
+            This is the default and preferred option to let you deploy the volumes in the same logical availability zone as your HANA VMs. Select an availability zone where Azure NetApp Files resources are present. For details, see [Manage availability zone volume placement](manage-availability-zone-volume-placement.md).
+        * **Proximity placement group (use only for very specific deployments)**:  
+            Specifies that the data, log, and shared volumes are to be created close to the VMs. Have at least one **deployed and running** HANA VM in the availability set with the assigned proximity placement group (PPG). 
     * **Network features**: 
 
         Standard network features is the default. The use of Basic network features is no longer supported. 

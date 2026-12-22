@@ -2,8 +2,8 @@
 title: "Troubleshoot performance"
 titleSuffix: Azure Digital Twins
 description: Tips for troubleshooting performance of an Azure Digital Twins instance.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 06/17/2025
 ms.topic: troubleshooting
 ms.service: azure-digital-twins

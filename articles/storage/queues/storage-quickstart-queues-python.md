@@ -2,7 +2,7 @@
 title: 'Quickstart: Azure Queue Storage client library for Python'
 titleSuffix: Azure Storage
 description: Learn how to use the Azure Queue Storage client library for Python to create a queue and add messages to it. Then learn how to read and delete messages from the queue. You also learn how to delete a queue.
-author: pauljewellmsft
+author: diberry
 
 ms.author: pauljewell
 ms.date: 06/29/2023

@@ -3,8 +3,8 @@ title: Dissociate a public IP address from an Azure VM
 titlesuffix: Azure Virtual Network
 description: Learn how to dissociate a public IP address from an Azure virtual machine (VM) using the Azure portal, Azure CLI or Azure PowerShell.
 services: virtual-network
-author: mbender-ms
-ms.author: mbender
+author: brianlehr
+ms.author: blehr
 ms.date: 11/19/2024
 ms.service: azure-virtual-network
 ms.subservice: ip-services

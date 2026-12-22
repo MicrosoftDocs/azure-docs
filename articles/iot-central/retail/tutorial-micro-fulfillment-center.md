@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Azure IoT Micro-fulfillment center"
 description: This tutorial shows you how to deploy and use the micro-fulfillment center application template for Azure IoT Central
-author: dominicbetts
-ms.author: dobett 
+author: diberry
+ms.author: diberry 
 ms.service: azure-iot-central
 ms.topic: tutorial
 ms.date: 08/07/2025

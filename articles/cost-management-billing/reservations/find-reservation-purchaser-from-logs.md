@@ -2,7 +2,7 @@
 title: Find a reservation purchaser from Azure Monitor logs
 description: This article helps find a reservation purchaser with information from Azure Monitor logs.
 author: BenShy
-ms.reviewer: primittal
+ms.reviewer: benshy
 ms.service: cost-management-billing
 ms.subservice: reservations
 ms.topic: troubleshooting

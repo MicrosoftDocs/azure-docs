@@ -2,11 +2,11 @@
 title: Deploy IPv6 dual stack application
 titlesuffix: Azure Load Balancer
 description: This article shows how to deploy an IPv6 dual stack application using Azure Load Balancer in an Azure virtual network. Methods include Azure CLI, PowerShell, and ARM template.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 08/27/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: template-how-to, devx-track-azurecli, devx-track-azurepowershell, devx-track-arm-template
 # Customer intent: "As a cloud administrator, I want to deploy a dual stack (IPv4 + IPv6) application using a load balancer, so that I can ensure my application is accessible over both IP protocols in a Microsoft Azure environment."
 ---

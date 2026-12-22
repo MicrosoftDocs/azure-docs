@@ -155,7 +155,7 @@ Use the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculato
 
 See these in-depth guides to help you predict and forecast costs:
 
-- [Estimating Pricing for Azure Block Blob Deployments](https://azure.github.io/Storage/docs/application-and-user-data/code-samples/estimate-block-blob/)
+- [Estimating Pricing for Azure Block Blob Deployments](https://azure.microsoft.com/pricing/details/storage/blobs/#pricing)
 - [Estimate the cost of using Azure Blob Storage](../blobs/blob-storage-estimate-costs.md)
 - [Estimate the cost of archiving data](../blobs/archive-cost-estimation.md)
 - [Estimate the cost of using AzCopy to transfer blobs](../blobs/azcopy-cost-estimation.md)

@@ -1,12 +1,12 @@
 ---
 title: 'Configure custom BGP communities for Azure ExpressRoute private peering'
 description: Learn how to apply or update BGP community value for a new or an existing virtual network.
-author: duongau
+author: diberry
 ms.service: azure-expressroute
 ms.custom: devx-track-azurepowershell
 ms.topic: how-to
 ms.date: 03/11/2026
-ms.author: duau
+ms.author: diberry
 # Customer intent: As a network administrator, I want to configure custom BGP community values for virtual networks, so that I can better manage routing decisions for traffic between my on-premises infrastructure and Azure through ExpressRoute.
 ---
 

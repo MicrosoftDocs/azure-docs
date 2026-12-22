@@ -6,8 +6,9 @@ ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
-ms.date: 11/05/2025
+ms.date: 12/22/2026
 ms.update-cycle: 365-days
+ai-usage: ai-assisted
 # Customer intent: As a cloud architect, I want to create an application assessment using Azure Catalyst, so that I can evaluate migration strategies, identify optimal targets, and understand the cost and readiness of my application workloads for the cloud transition.
 ---
 
@@ -31,6 +32,16 @@ Before you create a file share assessment, ensure that:
 
 For more information about prerequisites, see [Prerequisites for assessments](assessment-prerequisites.md).
 
+### Supported file-share discovery sources
+
+File-share discovery is intended and validated for supported on-premises, network-accessible shares hosted on file servers or NAS appliances. For example, use an SMB share on a supported on-premises Windows file server, an NFS export on an on-premises Linux file server, or an SMB or NFS share on a supported NAS system.
+
+Local disk folders exposed over SMB on an Azure VM aren't a supported or validated test configuration for file-share discovery. Discovering the Azure VM as a server doesn't establish that shares hosted on it are supported discovery sources. Network accessibility alone doesn't make this configuration supported.
+
+To validate discovery, use a supported on-premises file server or NAS share rather than an Azure VM with a locally shared folder. After configuring the source, allow a discovery cycle and portal synchronization to complete before checking for the share. If it doesn't appear, follow [File shares aren't discovered](troubleshoot-discovery.md#file-shares-arent-discovered).
+
+### Choose a sizing basis
+
 After discovery, decide which sizing basis you want before you start:
 
 Sizing criteria | What it uses | When to choose it
@@ -44,7 +55,7 @@ For more details, see [Performance vs. As-is on-premises assessments](target-rig
 > Where deep-discovery metrics aren't available for a share, Azure Catalyst calculates performance values from predefined formulas rather than from measurement. A performance-based assessment still returns a result in that case, so confirm whether the underlying values were measured or derived before you rely on the sizing.
 
 > [!NOTE]
-> Azure Catalyst doesn’t support file share discovery and TCO assessment on Windows Server 2008 R2. This limitation exists because the operating system lacks the required PowerShell capabilities and system APIs needed to discover file shares and collect assessment data.  
+> Azure Catalyst doesn't support file share discovery and TCO assessment on Windows Server 2008 R2. This limitation exists because the operating system lacks the required PowerShell capabilities and system APIs needed to discover file shares and collect assessment data. Hidden file shares aren't supported and are excluded from file-share discovery.
 
 ## Create an assessment
 
@@ -142,7 +153,7 @@ A notification confirms that creation is in progress. Recommendations typically 
 
 ## View the assessment
 
-1. In the project, select **Decide and plan** > **Assessments** > **Workloads**.
+1. In the project, select **Plan** > **Assessments** > **Workloads**.
 1. Use the workload filter to find the assessment, and then select it.
 
 ## Things to know

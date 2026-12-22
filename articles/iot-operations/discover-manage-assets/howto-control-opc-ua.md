@@ -1,8 +1,8 @@
 ---
 title: Control OPC UA server data
 description: Learn how to read and write data to OPC UA servers in Azure IoT Operations by using datasets, management groups, and sub-path (subtree) actions.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.subservice: azure-opcua-connector
 ms.topic: how-to

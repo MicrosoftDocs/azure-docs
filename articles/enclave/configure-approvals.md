@@ -61,7 +61,7 @@ For example, a resource type might require at least two approvals and require on
 :::image type="content" source="./media/mermaid-community-approvals.png" alt-text="Diagram showing how the community approvals settings affect the creation of enclaves, updates to community endpoints, and changing community maintenance mode." border="True" lightbox="./media/mermaid-community-approvals.png":::
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the above diagram. Use this definition to edit and regenerate the preceding image.
 
 ```mermaid
 ---
@@ -115,7 +115,7 @@ The approvals settings at the community level are the only approvals settings th
 :::image type="content" source="./media/mermaid-enclave-approvals.png" alt-text="Diagram showing how the community and enclave approvals settings effect enclave connection creation or updates, enclave connection update, or changes to maintenance mode." border="True" lightbox="./media/mermaid-enclave-approvals.png":::
 
 <!--
-This is the mermaid definition for the above diagram. Use this to edit and regenerate the image.
+This is the mermaid definition for the above diagram. Use this definition to edit and regenerate the image.
 
 ```mermaid
 ---
@@ -205,6 +205,12 @@ To configure approval settings when you create a community:
    - **Enclave connection creation**: Require approval when creating enclave connections.
    - **Enclave connection updates**: Require approval when modifying enclave connections.
    - **Maintenance mode changes**: Require approval before maintenance mode is changed on an enclave, including toggling it on or off.
+
+   > [!IMPORTANT]
+   > 
+   > If you set the endpoint update mode to `Automatic`, endpoint-triggered connection updates don't create a separate **Enclave connection update** approval request, even when the Approvals configuration **Enclave connection updates** is set to required.
+   > If you want an approval before automatic endpoint-driven connection changes are applied, require approvals on **Community endpoint updates** or **Enclave endpoint updates** so the approval occurs before the endpoint and related connections are updated.
+
 1. Set the `Minimum approvers` value.
 1. Select the users or groups for `Required approvers`.
 1. Review the configuration and create the community.
@@ -223,6 +229,12 @@ To configure approval settings when you create an enclave:
    - **Enclave connection creation**: Require approval when creating enclave connections.
    - **Enclave connection updates**: Require approval when modifying enclave connections.
    - **Maintenance mode changes**: Require approval before maintenance mode is changed on an enclave, including toggling it on or off.
+
+   > [!IMPORTANT]
+   > 
+   > If you set endpoint update mode to `Automatic`, endpoint-triggered connection updates don't create a separate **Enclave connection update** approval request, even when the Approvals configuration **Enclave connection updates** is set to required.
+   > If you want an approval before automatic endpoint-driven connection changes are applied, require approvals on **Enclave endpoint updates** so the approval occurs before the endpoint and related connections are updated.
+
 1. Set the `Minimum approvers` value.
 1. Select the users or groups for `Required approvers`.
 1. Review the configuration and create the enclave.

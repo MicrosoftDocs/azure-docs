@@ -4,8 +4,8 @@ description: Start here to learn how to monitor availability and performance for
 ms.date: 03/26/2025
 ms.custom: horz-monitor
 ms.topic: concept-article
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-virtual-wan
 ---
 

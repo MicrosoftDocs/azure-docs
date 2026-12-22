@@ -1,11 +1,11 @@
 ---
 title: 'Azure Virtual WAN FAQ'
 description: See answers to frequently asked questions about Azure Virtual WAN networks, clients, gateways, devices, partners, and connections.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: faq
 ms.date: 05/27/2026
-ms.author: duau
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - build-2025

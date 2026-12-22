@@ -2,11 +2,11 @@
 title: Deploy & configure Azure Firewall using the Azure portal
 description: In this article, you learn how to deploy and configure Azure Firewall using the Azure portal. 
 services: firewall
-author: duongau
+author: diberry
 ms.service: azure-firewall
 ms.topic: how-to
 ms.date: 02/05/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: mvc
 #Customer intent: As an administrator new to this service, I want to control outbound network access from resources located in an Azure subnet.
 # Customer intent: As a network administrator, I want to deploy and configure a firewall in our Azure environment, so that I can control outbound access from our virtual networks and enhance our overall network security.

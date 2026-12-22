@@ -3,7 +3,6 @@ title: Disaster Recovery overview and infrastructure guidelines for SAP workload
 description: Disaster Recovery planning and consideration for SAP workload
 services: virtual-machines-linux,virtual-network,storage
 author: dennispadia
-manager: rdeltcheva
 ms.author: depadia
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads

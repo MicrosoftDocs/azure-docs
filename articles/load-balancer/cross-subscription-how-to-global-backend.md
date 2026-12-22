@@ -3,11 +3,11 @@ title: Create a global load balancer with cross-subscription backends
 titleSuffix: Azure Load Balancer
 description: Learn how to create a global load balancer with cross-subscription backends by connecting a virtual network in a subscription to a load balancer in a different subscription.
 services: load-balancer
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 08/06/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom: devx-track-azurepowershell
 # Customer intent: As a cloud architect, I want to configure a global load balancer with backends across multiple subscriptions, so that I can optimize traffic management and resource utilization across different Azure environments.
 ---

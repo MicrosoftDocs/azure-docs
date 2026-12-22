@@ -9,8 +9,8 @@ metadata:
   description: Azure networking services provide connectivity to your resources in Azure, deliver and protect applications, and help secure your network. 
   ms.service: azure-virtual-network
   ms.topic: hub-page
-  author: duongau
-  ms.author: duau
+  author: diberry
+  ms.author: diberry
   manager: kumudD
   ms.date: 07/31/2024
   ms.custom: portfolio-consolidation-2025

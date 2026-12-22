@@ -2,12 +2,12 @@
 title: Azure encryption overview
 description: Learn how Azure protects data by using encryption at rest, encryption in transit, and key management with Azure Key Vault.
 services: security
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.date: 09/18/2026
-ms.author: mbaldwin
+ms.date: 12/18/2026
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 
@@ -90,12 +90,23 @@ Whenever Azure customer traffic moves between datacenters over links outside phy
 
 ### TLS encryption
 
-Customers can use [Transport Layer Security (TLS)](https://en.wikipedia.org/wiki/Transport_Layer_Security) to protect data as it travels between Azure services and customer systems. Microsoft datacenters negotiate TLS connections with client systems that connect to Azure services. TLS provides strong authentication, message privacy, and integrity.
+Customers can use [Transport Layer Security (TLS)](https://en.wikipedia.org/wiki/Transport_Layer_Security) to protect data as it travels between Azure services and customer systems. Azure services negotiate TLS connections with client systems that connect to them. TLS provides strong authentication, message privacy, and integrity.
 
 > [!IMPORTANT]
-> Azure is transitioning to require TLS 1.2 or later for all connections to Azure services. Most Azure services completed this transition by August 31, 2025. Ensure your applications use TLS 1.2 or later.
+> Azure is transitioning to require TLS 1.2 or later for all connections to Azure services. Most Azure services completed this transition by August 31, 2025. Ensure your applications use TLS 1.2 or later, and enable TLS 1.3 where supported.
 
 [Perfect Forward Secrecy (PFS)](https://en.wikipedia.org/wiki/Forward_secrecy) protects connections between customers' client systems and Microsoft cloud services by using unique keys for each connection. Connections support RSA-based 2,048-bit key lengths, ECC 256-bit key lengths, SHA-384 message authentication, and AES-256 data encryption.
+
+PFS limits the impact of a later key compromise, but it doesn't protect against quantum-capable attacks on RSA-based or ECC-based key exchange. TLS 1.3 alone doesn't change that, because post-quantum protection depends on the key exchange that the client and service negotiate. Some Azure services support hybrid post-quantum key exchange for TLS 1.3 connections. Hybrid key exchange combines a classical key exchange with ML-KEM, a post-quantum key encapsulation mechanism standardized by the National Institute of Standards and Technology (NIST). Hybrid key exchange methods are TLS supported groups, not cipher suites, so cipher suite settings don't enable or require them. For example:
+
+- **Azure Front Door Standard and Premium** offer hybrid key exchange to compatible clients by default. For custom domains, you can control which key exchange methods Front Door negotiates. If you allow only hybrid methods, clients that don't support hybrid key exchange, including all TLS 1.2 clients, can't connect. For more information, see [TLS key exchange policy in Azure Front Door](../../frontdoor/tls-key-exchange-policy.md).
+- **Azure App Service** automatically negotiates hybrid key exchange with compatible TLS 1.3 clients in public Azure regions. This support includes Azure Functions apps hosted on App Service, but not Azure Functions on Azure Container Apps. You can't configure App Service to require hybrid key exchange. For more information, see [Post-quantum hybrid key exchange](../../app-service/overview-tls.md#post-quantum-hybrid-key-exchange).
+
+These capabilities apply only to client connections to the service. Connections from the service to your origin or backend, including the App Service front-end-to-worker connection when end-to-end TLS is enabled, are separate connections. When they use TLS, they negotiate key exchange independently.
+
+For more information about planning, implementing, and validating hybrid key exchange, see [Use hybrid cryptography for data in transit](/security/saf/foundations/hybrid-cryptography-data-in-transit) and [Implement TLS 1.3 with hybrid post-quantum key exchange](/security/saf/foundations/tls-1-3).
+
+Certificate signatures and TLS key exchange are separate cryptographic dependencies. Hybrid key exchange helps protect session keys, but it doesn't change the algorithm that signs the server's certificate. For more information, see [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
 
 ### Azure Storage transactions
 
@@ -123,6 +134,8 @@ Point-to-site VPNs let individual client computers access an Azure virtual netwo
 
 A site-to-site VPN gateway connection connects your on-premises network to an Azure virtual network over an IPsec/IKE VPN tunnel. For more information, see [Create a site-to-site connection](../../vpn-gateway/tutorial-site-to-site-portal.md).
 
+Azure VPN gateways negotiate IKE and IPsec keys by using classical Diffie-Hellman or elliptic curve Diffie-Hellman groups. Stronger groups improve protection against classical attacks, but they don't resist quantum-capable attacks. For more information, see [About cryptographic requirements and Azure VPN gateways](../../vpn-gateway/vpn-gateway-about-compliance-crypto.md) and [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness).
+
 ## Key management with Key Vault
 
 Encryption depends on proper key protection and management. Azure offers several key management solutions, including Azure Key Vault, Azure Key Vault Managed HSM, Azure Cloud HSM, Azure Payment HSM, and Azure Payment HSM v2 (preview).
@@ -140,3 +153,7 @@ For more information about key management in Azure, see [Key management in Azure
 - [Data encryption at rest](encryption-atrest.md)
 - [Data security and encryption best practices](data-encryption-best-practices.md)
 - [Key management in Azure](key-management.md)
+- [Plan cryptographic agility and post-quantum readiness](/security/saf/foundations/post-quantum-cryptography-readiness)
+- [Use hybrid cryptography for data in transit](/security/saf/foundations/hybrid-cryptography-data-in-transit)
+- [Implement TLS 1.3 with hybrid post-quantum key exchange](/security/saf/foundations/tls-1-3)
+- [AI and post-quantum cryptography](/azure/cloud-adoption-framework/secure/strategy#ai-and-post-quantum-cryptography)

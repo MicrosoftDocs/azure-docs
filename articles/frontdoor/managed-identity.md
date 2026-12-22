@@ -6,7 +6,7 @@ author: dburkhardtmsft
 ms.author: dburkhardt
 ms.service: azure-frontdoor
 ms.topic: how-to
-ms.date: 05/12/2025
+ms.date: 12/10/2026
 ms.custom:
   - build-2025
   - sfi-image-nochange
@@ -18,7 +18,7 @@ ms.custom:
 
 Managed identities provided by Microsoft Entra ID enable your Azure Front Door instance to securely access other Microsoft Entra protected resources, such as Azure Key Vault, without the need to manage credentials. For more information, see [What are managed identities for Azure resources?](../active-directory/managed-identities-azure-resources/overview.md)
 
-After you enable managed identity for Azure Front Door and grant the necessary permissions to your Azure Key Vault, Front Door uses the managed identity to access certificates. Without these permissions, custom certificate autorotation and adding new certificates fail. If you disable managed identity, Azure Front Door falls back to the app registration (service principal) originally configured for your profile. **App registration access to Azure Key Vault retires on September 30, 2027**. Keep managed identity enabled to avoid certificate rotation failures after that date.
+After you enable managed identity for Azure Front Door and grant the necessary permissions to your Azure Key Vault, Front Door uses the managed identity to access certificates. Without these permissions, custom certificate autorotation and adding new certificates fail. Keep the managed identity enabled. For existing profiles that use an app registration (service principal), see the [deprecation and migration guidance](domain.md#register-azure-front-door).
 
 Azure Front Door supports two types of managed identities:
 
@@ -115,4 +115,4 @@ For more information, see [Azure role-based access control (Azure RBAC) vs. acce
 ## Related content
 
 - [End-to-end TLS encryption](end-to-end-tls.md)
-- [Configure HTTPS on an Azure Front Door custom domain](standard-premium/how-to-configure-https-custom-domain.md)
+- [Configure HTTPS with your own certificate](domain.md#use-your-own-certificate)

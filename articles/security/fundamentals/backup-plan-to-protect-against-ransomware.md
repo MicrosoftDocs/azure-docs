@@ -1,11 +1,11 @@
 ---
 title: Azure backup and restore plan to protect against ransomware
 description: Learn what to do before and during a ransomware attack to protect your critical business systems and ensure a rapid recovery of business operations.
-author: msmbaldwin
+author: diberry
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
-ms.author: mbaldwin
+ms.author: diberry
 ms.date: 12/03/2025
 ms.custom: cx-rw
 ai-usage: ai-assisted

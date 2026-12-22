@@ -2,11 +2,11 @@
 title: "Quickstart: Create a public load balancer - Azure CLI"
 titleSuffix: Azure Load Balancer
 description: This quickstart shows how to create a public load balancer using the Azure CLI.
-author: mbender-ms
+author: diberry
 ms.service: azure-load-balancer
 ms.topic: quickstart
 ms.date: 08/27/2026
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - mvc
   - devx-track-azurecli

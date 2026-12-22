@@ -2,11 +2,11 @@
  title: include file
  description: include file
  services: virtual-wan
- author: duongau
+ author: diberry
  ms.service: azure-virtual-wan
  ms.topic: include
  ms.date: 03/27/2025
- ms.author: duau
+ ms.author: diberry
  ms.custom: include file
 ---
 

@@ -1,51 +1,95 @@
 ### YamlMime:FAQ
 metadata:
   title: Bicep frequently asked questions
-  description: Answers to common questions about using Bicep to deploy resources to Azure.
+  description: Answers to common questions about using Bicep to define, deploy, and manage Azure infrastructure as code.
   ms.topic: faq
-  ms.date: 01/21/2022
+  ms.date: 12/07/2026
 
 title: Frequently asked questions for Bicep
 summary: |
-  This article provides answers to common questions about Bicep and how you use it for deploying resources to Azure.
+  This article provides answers to common questions about Bicep and how you use it to define, deploy, and manage resources in Azure.
 
 sections:
-  - name: Intention
+  - name: Why Bicep
     questions:
-      - question: Why create a new language instead of using an existing one?
+      - question: Why should I use Bicep?
         answer: |
-          You can think of Bicep as a revision to the existing Azure Resource Manager template (ARM template) language rather than a new language. The syntax has changed, but the core functionality and runtime remain the same.
+          Bicep is Azure's native infrastructure-as-code language. It gives you:
 
-          Before developing Bicep, we considered using an existing programming language. We decided our target audience would find it easier to learn Bicep rather than getting started with another language.
+          - Concise, readable syntax that's easy to write, review, and maintain.
+          - Day-zero support for every Azure resource type and API version.
+          - A first-class editor experience with IntelliSense, type checking, a linter, and refactoring tools.
+          - AI-assisted authoring through the [Bicep MCP server](./bicep-mcp-server.md).
+          - Reusable [modules](./modules.md), including [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/).
+          - Safe, repeatable deployments with [what-if](./deploy-what-if.md), [snapshots](./snapshots.md), and no state files to manage.
+          - Full lifecycle management with [deployment stacks](./deployment-stacks.md).
 
-      - question: Why not focus your energy on Terraform or other third-party Infrastructure as Code offerings?
+          For more information, see [What is Bicep?](./overview.md).
+
+      - question: Is Bicep ready for production use?
         answer: |
-          Different users prefer different configuration languages and tools. We want to make sure all of these tools provide a great experience on Azure. Bicep is part of that effort.
+          Yes. Bicep is generally available and fully supported through Microsoft Support plans. Bicep has full parity with Azure Resource Manager templates (ARM templates).
 
-          If you're happy using Terraform, there's no reason to switch. Microsoft is committed to making sure Terraform on Azure is the best it can be.
+      - question: Does Bicep cost anything?
+        answer: |
+          No. Bicep and its tooling are free and open source, with no premium tier. You pay only for the Azure resources you deploy.
 
-          For customers who have selected ARM templates, we believe Bicep improves the authoring experience. Bicep also helps with the transition for customers who haven't adopted infrastructure as code.
+      - question: Do I need to manage a state file?
+        answer: |
+          No. Azure is the source of truth for the state of your resources, so there's no state file to store, secure, or lock. Use the [what-if operation](./deploy-what-if.md) to preview changes before you deploy, and use [deployment stacks](./deployment-stacks.md) to manage a group of resources as a unit and automatically detach or delete resources you remove from your Bicep file.
 
-  - name: Availability
+  - name: Getting started
     questions:
-      - question: Is this ready for production use?
+      - question: How do I get started with Bicep?
         answer: |
-          Yes. Starting with version 0.3, Bicep is supported by Microsoft support plans. Bicep has parity with what can be accomplished with ARM Templates. There are no breaking changes that are currently planned, but it's possible we'll need to create breaking changes in the future.
+          [Install the Bicep tools](./install.md), and then complete [Quickstart: Create Bicep files with Visual Studio Code](./quickstart-create-bicep-use-visual-studio-code.md). To learn Bicep step by step, follow the [Fundamentals of Bicep](/training/paths/fundamentals-bicep/) learning path.
 
-      - question: Is Bicep only for Azure?
+      - question: Can I use AI to write Bicep?
         answer: |
-          Currently, we aren't planning for Bicep to extend beyond Azure. We want to fully support Azure and optimize the deployment experience.
+          Yes. The [Bicep MCP server](./bicep-mcp-server.md) gives AI agents, like GitHub Copilot, access to Azure resource type schemas, Bicep best practices, Azure Verified Modules metadata, and compiler diagnostics, so they can generate valid, high-quality Bicep code. Use [snapshots](./snapshots.md) to verify that AI-suggested changes don't unintentionally change your infrastructure. To try it, see [Quickstart: Create Bicep files with Visual Studio Code and Bicep MCP server](./quickstart-create-bicep-use-visual-studio-code-model-context-protocol.md).
 
-          Meeting that goal requires working with some APIs that are outside of Azure. We expect to provide extensibility points for those scenarios.
-
-      - question: Can I use Bicep to deploy to Azure Stack Hub?
+      - question: Can I generate Bicep from resources I already have in Azure?
         answer: |
-          Yes, you can use Bicep for your Azure Stack Hub deployments, but note that Bicep may show types that are not yet available in Azure Stack Hub. You can view a set of examples in the [Azure Stack Hub QuickStart Template GitHub repo](https://github.com/Azure/AzureStack-QuickStart-Templates/tree/master/Bicep).
+          Yes. You can [export Bicep files from the Azure portal](./export-bicep-portal.md) or use the [Insert Resource command in Visual Studio Code](./visual-studio-code.md#insert-resource-command). For a recommended end-to-end workflow, see [Migrate Azure resources and JSON ARM templates to use Bicep](./migrate.md).
 
   - name: ARM templates
     questions:
       - question: What happens to my existing ARM templates?
         answer: |
-          They continue to function exactly as they always have. You don't need to make any changes. We'll continue to support the underlying ARM template JSON language. Bicep files compile to JSON, and that JSON is sent to Azure for deployment.
+          They continue to work exactly as they always have, and you don't need to change them. Bicep files compile to ARM JSON templates, and Azure continues to support the ARM template JSON language.
 
-          When you're ready, you can [decompile the JSON files to Bicep](./decompile.md).
+          When you're ready, you can [decompile your JSON files to Bicep](./decompile.md), or use [Paste JSON as Bicep](./visual-studio-code.md#paste-json-as-bicep-command) in Visual Studio Code.
+
+      - question: Can I convert back and forth between ARM templates and Bicep?
+        answer: |
+          The decompiler is designed for a one-time migration from JSON to Bicep. After you decompile, make future changes in the Bicep file. If you need JSON, [build](./bicep-cli.md#build) it from Bicep.
+
+          The decompiler is also designed for accuracy. If part of a template can't be converted accurately, decompilation fails rather than produce Bicep that might behave differently. For more information, see [Decompile a JSON Azure Resource Manager template to Bicep](./decompile.md).
+
+      - question: Can I use Bicep and ARM templates together?
+        answer: |
+          Yes. A Bicep file can reference ARM JSON templates as [modules](./modules.md), and you can adopt Bicep incrementally. For a side-by-side syntax comparison, see [Comparing JSON and Bicep for templates](./compare-template-syntax.md).
+
+  - name: Availability
+    questions:
+      - question: Is Bicep only for Azure?
+        answer: |
+          Bicep is optimized for Azure, and its core focus is Azure Resource Manager. With [Bicep extensions](./bicep-extension.md), you can also use Bicep to manage resources outside of Resource Manager, such as [Microsoft Graph](https://aka.ms/graphbicep) objects and [Kubernetes](./bicep-kubernetes-extension.md) resources.
+
+      - question: Can I use Bicep to deploy to Azure Stack Hub?
+        answer: |
+          Yes, you can use Bicep for your Azure Stack Hub deployments, but note that Bicep might show types that aren't yet available in Azure Stack Hub. You can view a set of examples in the [Azure Stack Hub QuickStart Template GitHub repo](https://github.com/Azure/AzureStack-QuickStart-Templates/tree/master/Bicep).
+
+  - name: Background
+    questions:
+      - question: Why does Bicep use its own language instead of a general-purpose programming language?
+        answer: |
+          Bicep is an evolution of the ARM template language rather than an entirely new runtime. The syntax is simpler, but the core functionality and deployment engine are the same.
+
+          A purpose-built, declarative language keeps infrastructure code focused on *what* to deploy rather than *how* to deploy it. It's approachable for people without a programming background, and it lets the tooling provide precise type checking and validation for every Azure resource.
+
+      - question: How does Bicep relate to Terraform and other infrastructure-as-code tools?
+        answer: |
+          Different teams prefer different tools, and Microsoft is committed to providing a great experience on Azure for all of them. If you're happy using Terraform, there's no reason to switch.
+
+          Bicep is the Azure-native option. It offers day-zero support for new Azure features, requires no state management, and is free and fully supported by Microsoft.

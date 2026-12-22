@@ -1,8 +1,8 @@
 ---
 title: Network security using private endpoints in IoT Central
 description: Use private endpoints to limit and secure device connectivity to your IoT Central application instead of using public URLs.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: concept-article
 ms.service: azure-iot-central

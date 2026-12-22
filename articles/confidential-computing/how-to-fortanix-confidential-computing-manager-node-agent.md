@@ -68,7 +68,7 @@ For Fortanix support, join the [Fortanix Slack community](https://fortanix.com/c
 
    > [!NOTE]
    > This tutorial covers adding Enclave OS Applications only.
-   - [Learn more](https://support.fortanix.com/hc/en-us/articles/360044746932-Bringing-EDP-Rust-Apps-to-Confidential-Computing-Manager) about bringing EDP Rust Applications to Fortanix Confidential Computing Manager.
+   - [Learn more](https://support.fortanix.com/docs/bringing-edp-rust-apps-to-fortanix-ccm?highlight=bringing-edp-rust-apps-to-confidential-computing-manager) about bringing EDP Rust Applications to Fortanix Confidential Computing Manager.
    - [Learn more](https://support.fortanix.com/hc/en-us/articles/360043527431-User-s-Guide-Add-and-Edit-an-Application#add-aci-application-0-8) about adding an ACI Application to Fortanix Confidential Computing Manager.
 
 1. In this tutorial, we'll use the Fortanix Docker registry for the sample application. Fill in the details from the following information. Use your private docker registry to keep the output image.

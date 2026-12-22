@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Deploy Azure IoT Operations in a layered network with private connectivity"
 description: "Tutorial: Deploy Azure IoT Operations in a Purdue/ISA-95 layered network with private Azure connectivity using ExpressRoute, Private Link, and explicit proxy routing."
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.topic: tutorial
 ms.date: 08/03/2026
 
@@ -38,7 +38,7 @@ In this article, you:
 - [Azure Private Endpoints](/azure/private-link/private-endpoint-overview) for Event Grid, Storage (for Schema Registry), and Key Vault, assigned private IPs and accessible through [ExpressRoute](/azure/expressroute/expressroute-introduction) or equivalent private routing.
 - [Azure Firewall Explicit Proxy](/azure/firewall/explicit-proxy) at Level 4 (ports 8080/8443), reachable from Level 4 over ExpressRoute. All outbound HTTP/HTTPS traffic from Level 4 flows through this proxy.
 - [Azure CLI](/cli/azure/install-azure-cli), [kubectl](https://kubernetes.io/docs/tasks/tools/), and [Docker](https://docs.docker.com/get-docker/) installed on the machine you use to deploy resources and manage Kubernetes clusters.
-- (Optional) Familiarity with the [Purdue Model](https://www.isa.org/isa95/), which defines levels of industrial control systems and is commonly used in manufacturing environments.
+- (Optional) Familiarity with the [Purdue Model](https://www.isa.org/standards/isa-95-series-of-standards), which defines levels of industrial control systems and is commonly used in manufacturing environments.
 
 > [!NOTE]
 > In the validated telemetry flow, only HTTPS (port 8443) is used. In customer environments, Level 4 might route through your own enterprise proxy instead.

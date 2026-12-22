@@ -151,6 +151,8 @@
     href: encryption-customer-managed-keys-support.md
   - name: Double encryption
     href: double-encryption.md
+  - name: Post-quantum readiness
+    href: /security/saf/foundations/post-quantum-cryptography-readiness
   - name: Azure Certificate Authorities
     items: 
     - name: Azure Certificate Authority details
@@ -159,7 +161,7 @@
       href: certificate-pinning.md
     - name: Managed TLS changes
       href: managed-tls-changes.md
-  - name: Disk encryption
+  - name: Data encryption
     items: 
     - name: Best practices
       href: data-encryption-best-practices.md

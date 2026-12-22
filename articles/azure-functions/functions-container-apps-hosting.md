@@ -141,7 +141,7 @@ Keep in mind the following considerations when deploying your function app conta
 + You aren't currently able to use built-in continuous deployment features when hosting on Container Apps. You must instead deploy from source code using either [Azure Pipelines](functions-how-to-azure-devops.md?pivots=v1#deploy-a-container) or [GitHub Actions](https://github.com/Azure/azure-functions-on-container-apps/tree/main/samples/GitHubActions).
 + You currently can't move a Container Apps hosted function app deployment between resource groups or between subscriptions. Instead, you would have to recreate the existing containerized app deployment in a new resource group, subscription, or region. 
 + When using Container Apps, you don't have direct access to the lower-level Kubernetes APIs. 
-+ The `containerapp` extension conflicts with the `appservice-kube` extension in Azure CLI. If you have previously published apps to Azure Arc, run `az extension list` and make sure that `appservice-kube` isn't installed. If it is, you can remove it by running `az extension remove -n appservice-kube`.  
++ If the Azure CLI `containerapp` extension conflicts with the legacy `appservice-kube` extension left over from retired Azure Functions on Azure Arc deployments, use `az extension list` to check whether `appservice-kube` is installed. If you no longer need it, remove it with `az extension remove -n appservice-kube`.
 
 ## Related articles
 

@@ -4,6 +4,8 @@
   items:
   - name: Azure Fluid Relay overview
     href: overview/overview.md
+  - name: Retirement notice
+    href: https://azure.microsoft.com/updates?id=570498
 - name: Quickstarts
   items:
   - name: 'Quickstart: Dice Roller'

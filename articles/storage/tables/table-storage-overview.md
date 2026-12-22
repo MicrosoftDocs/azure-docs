@@ -3,8 +3,8 @@ title: Introduction to Table storage - Object storage in Azure
 description: Store structured data in the cloud using Azure Table storage, a NoSQL data store.
 services: storage
 ms.service: azure-table-storage
-author: akashdubey-ms
-ms.author: akashdubey
+author: diberry
+ms.author: diberry
 ms.topic: overview
 ms.date: 05/27/2021
 # Customer intent: "As a developer, I want to store and retrieve structured NoSQL data in the cloud, so that I can efficiently manage flexible datasets for my applications without the constraints of a traditional database schema."

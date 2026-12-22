@@ -61,12 +61,10 @@
       href: how-to-configure-endpoints.md
     - name: Domains
       items:
-      - name: Domains in Azure Front Door
+      - name: Custom domains and HTTPS
         href: domain.md
       - name: Add a custom domain
         href: standard-premium/how-to-add-custom-domain.md
-      - name: Configure HTTPS on a custom domain
-        href: standard-premium/how-to-configure-https-custom-domain.md
       - name: Apex domains
         href: apex-domain.md
       - name: Add a root or apex domain

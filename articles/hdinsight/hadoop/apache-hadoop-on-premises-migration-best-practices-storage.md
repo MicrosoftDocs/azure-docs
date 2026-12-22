@@ -7,7 +7,7 @@ ms.custom: hdinsightactive
 author: hareshg
 ms.author: hgowrisankar
 ms.reviewer: nijelsf
-ms.date: 07/24/2024
+ms.date: 12/07/2026
 ---
 
 # Migrate on-premises Apache Hadoop clusters to Azure HDInsight
@@ -70,7 +70,7 @@ For more information, see the following articles:
 - [Use Azure Storage with Azure HDInsight clusters](../hdinsight-hadoop-use-blob-storage.md)
 - [Scalability targets for standard storage accounts](../../storage/common/scalability-targets-standard-account.md)
 - [Scalability and performance targets for Blob storage](../../storage/blobs/scalability-targets.md)
-- [Microsoft Azure Storage Performance and Scalability Checklist](../../storage/blobs/storage-performance-checklist.md)
+- [Microsoft Azure Storage Performance and Scalability Checklist](../../storage/blobs/storage-designing-for-best-practices-blob.md)
 - [Monitor, diagnose, and troubleshoot Microsoft Azure Storage](../../storage/common/storage-monitoring-diagnosing-troubleshooting.md)
 - [Monitor a storage account in the Azure portal](../../storage/common/manage-storage-analytics-logs.md)
 

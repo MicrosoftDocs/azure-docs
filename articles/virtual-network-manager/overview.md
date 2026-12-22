@@ -3,11 +3,11 @@ title: "What is Azure Virtual Network Manager?"
 description: Discover how Azure Virtual Network Manager simplifies virtual network management across subscriptions and regions with centralized control and scalability.
 #customer intent: As a network engineer, I want to learn how Azure Virtual Network Manager can simplify virtual network management and provide centralized control of my Azure network and resources.
 services: virtual-network-manager
-author: mbender-ms
+author: diberry
 ms.service: azure-virtual-network-manager
 ms.topic: overview
 ms.date: 07/29/2026
-ms.author: mbender
+ms.author: diberry
 ms.reviewer: mbender
 ms.custom: references_regions
 #Customer intent: As an IT administrator, I want to learn about Azure Virtual Network Manager and what I can use it for.

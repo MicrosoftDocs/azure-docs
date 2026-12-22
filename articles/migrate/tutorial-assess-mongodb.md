@@ -6,7 +6,7 @@ ms.author: sandnair
 ms.service: azure-migrate 
 ms.topic: tutorial
 ms.update-cycle: 365-days
-ms.date:  04/28/2026
+ms.date: 12/22/2026
 ms.custom: engagement-fy24 
 # Customer intent: Customers want to assess on-premises MongoDB workloads using Azure Catalyst to prepare for migration to Azure DocumentDB. They aim to evaluate cloud readiness, risks, and costs through configuration-based assessments.
 ---
@@ -79,7 +79,7 @@ To run an assessment, follow these steps:
 6. On the **Review + create assessment** page, verify the details, and then select **Create**.
 
     :::image type="content" source="./media/tutorial-assess-mongodb/review-create-assessment.png" alt-text="Screenshot shows users how to review and create assessment." lightbox="./media/tutorial-assess-mongodb/review-create-assessment.png":::
-7. After the assessment is created, open **Assessments** (under **Decide and plan**) to view the assessment report.
+7. After the assessment is created, open **Assessments** (under **Plan**) to view the assessment report.
 
     :::image type="content" source="./media/tutorial-assess-mongodb/assessments.png" alt-text="Screenshot shows users how to decide and plan the assessment." lightbox="./media/tutorial-assess-mongodb/assessments.png":::
 8. Select the name of the assessment you want to view.

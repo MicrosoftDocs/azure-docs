@@ -25,6 +25,20 @@ To learn more about what-if, and for hands-on guidance, see [Preview Azure deplo
 
 [!INCLUDE [permissions](../../../includes/template-deploy-permissions.md)]
 
+### Tool versions
+
+What-if capabilities depend on the version of the client tool that you use:
+
+| Capability | Azure CLI | Azure PowerShell (`Az` module) |
+| --- | --- | --- |
+| Run what-if | 2.14.0 or later | 4.2 or later |
+| Show diagnostics when what-if can't analyze part of a deployment | 2.75.0 or later | 13.1.0 or later |
+| Select a validation level (`--validation-level` or `-ValidationLevel`) | 2.76.0 or later | 13.4.0 or later |
+
+Earlier versions still run what-if, but they don't display diagnostics for unanalyzed parts of the deployment. As a result, an incomplete preview can look complete.
+
+To check your installed versions, run `az version` for Azure CLI or `Get-Module -Name Az -ListAvailable` for Azure PowerShell. The Azure PowerShell versions in the preceding table are versions of the `Az` rollup module, not the `Az.Resources` module. If you deploy Bicep files, see [Bicep feature availability and version requirements](../bicep/feature-availability.md).
+
 ## What-if limits
 
 What-if expands nested templates until these limits are reached:
@@ -37,7 +51,7 @@ When one of the limits is reached, the remaining resources' [change type](#chang
 
 ## Install Azure PowerShell module
 
-To use what-if in PowerShell, you must have version **4.2 or later of the Az module**.
+To use what-if in PowerShell, you need version **4.2 or later of the Az module**. For later capabilities, see [Tool versions](#tool-versions).
 
 To install the module, use:
 
@@ -49,7 +63,7 @@ For more information about installing modules, see [Install Azure PowerShell](/p
 
 ## Install Azure CLI module
 
-To use what-if in Azure CLI, you must have Azure CLI 2.14.0 or later. If needed, [install the latest version of Azure CLI](/cli/azure/install-azure-cli).
+To use what-if in Azure CLI, you need Azure CLI 2.14.0 or later. For later capabilities, see [Tool versions](#tool-versions). If needed, [install the latest version of Azure CLI](/cli/azure/install-azure-cli).
 
 ## See results
 
@@ -303,6 +317,8 @@ At the bottom of the output, it shows the tag Owner was deleted. The address pre
 Some of the properties that are listed as deleted won't actually change. Properties can be incorrectly reported as deleted when they aren't in the template, but are automatically set during deployment as default values. This result is considered "noise" in the what-if response. The final deployed resource will have the values set for the properties. As the what-if operation matures, these properties will be filtered out of the result.
 
 ## Programmatically evaluate what-if results
+
+Capturing a result isn't a deployment gate by itself. Review diagnostics, change types, and property-level changes before approving deployment; don't treat an empty change list as proof that all resources were analyzed. For Bicep CI/CD steps in GitHub Actions and Azure DevOps, see [Validate Bicep changes and gate deployments](../bicep/validation-deployment-gates.md).
 
 Now, let's programmatically evaluate the what-if results by setting the command to a variable.
 

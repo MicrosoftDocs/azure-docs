@@ -2,7 +2,6 @@
 title: SAP HANA scale-out with HSR and Pacemaker on SLES | Microsoft Docs
 description: SAP HANA scale-out with HSR and Pacemaker on SLES.
 author: rdeltcheva
-manager: juergent
 ms.service: sap-on-azure
 ms.subservice: sap-vm-workloads
 ms.topic: article

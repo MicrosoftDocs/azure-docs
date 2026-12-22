@@ -3,8 +3,8 @@ title: Manage IoT Central organizations
 description: How to create and manage an organization hierarchy to create multi-tenanted IoT Central applications.
 services: iot-central
 ms.service: azure-iot-central
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/22/2024
 ms.topic: how-to
 ms.custom: sfi-image-nochange

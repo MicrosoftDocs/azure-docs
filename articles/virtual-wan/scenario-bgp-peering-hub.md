@@ -2,11 +2,11 @@
 title: 'About BGP peering with a virtual hub'
 titleSuffix: Azure Virtual WAN
 description: Learn about BGP peering with an Azure Virtual WAN virtual hub.
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 03/26/2025
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 ---

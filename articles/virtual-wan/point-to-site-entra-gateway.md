@@ -3,11 +3,11 @@ title: Configure P2S User VPN for Microsoft Entra ID authentication - Microsoft-
 titleSuffix: Azure Virtual WAN
 description: Learn how to configure Virtual WAN P2S User VPN server settings for Microsoft Entra ID authentication using Microsoft-registered Azure VPN Client.
 services: virtual-wan
-author: duongau
+author: diberry
 ms.service: azure-virtual-wan
 ms.topic: how-to
 ms.date: 05/26/2026
-ms.author: duau
+ms.author: diberry
 
 #Audience ID values are not sensitive data.
 

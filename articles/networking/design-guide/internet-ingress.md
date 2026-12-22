@@ -2,8 +2,8 @@
 title: "Internet ingress: expose your application to the internet"
 titleSuffix: Azure Virtual Network
 description: Choose the right Azure service to reach your app from the internet. Compare Public IP, Load Balancer, Application Gateway, Front Door, and Traffic Manager.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.date: 06/17/2026
 ms.topic: concept-article

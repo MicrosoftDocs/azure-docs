@@ -8,6 +8,8 @@ ms.service: fluid-framework
 
 # How to: Use AzureClient for local testing
 
+[!INCLUDE [retirement-notice](../includes/retirement-notice.md)]
+
 This article walks through the steps to configure **AzureClient** in local mode and use it to test your Fluid application locally.
 
 ## Configure and create an AzureClient

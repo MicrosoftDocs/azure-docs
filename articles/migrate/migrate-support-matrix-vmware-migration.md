@@ -8,7 +8,7 @@ ms.topic: concept-article
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.update-cycle: 1095-days
-ms.date: 05/09/2025
+ms.date: 12/15/2026
 ms.custom: vmware-scenario-422, engagement-fy25
 # Customer intent: As a cloud migration specialist, I want to assess and migrate VMware vSphere VMs to Azure, so that I can leverage cloud capabilities and optimize resource management for our workloads.
 ---
@@ -42,30 +42,67 @@ Review [this article](server-migrate-overview.md) to figure out which method you
 
 This section summarizes requirements for agentless VMware vSphere VM migration to Azure.
 
+Starting with appliance version **6.1.294.2318**, you can use the **HotAdd** approach for agentless migration. **HotAdd** temporarily attaches source VM snapshot disks to the Azure Catalyst appliance and securely replicates their data to Azure.
+
 ### VMware vSphere requirements (agentless)
 
-- [!INCLUDE [vmware-vddk-download](includes/vmware-vddk-download.md)]
 - The VMware vSphere hypervisor requirements are:
 [!INCLUDE [vmware-supported-versions-note](includes/vmware-supported-versions-note.md)]
 - **VMware vCenter Server** - [!INCLUDE [vmware-agentless-migration-supported-versions](includes/vmware-agentless-migration-supported-versions.md)]
 - **VMware vSphere ESXi host** - [!INCLUDE [vmware-agentless-migration-supported-versions](includes/vmware-agentless-migration-supported-versions.md)]
-- **Multiple vCenter Servers** - A single appliance can connect to up to 10 vCenter Servers. Once a vCenter is added to Azure Catalyst appliance using IP or FQDN, it cannot be edited/deleted.
-- **vCenter Server permissions** - The VMware account used to access the vCenter server from the Azure Catalyst appliance must have the following permissions assigned at all required levels - datacenter, cluster, host, VM, and datastore. Ensure permissions are applied at each level to avoid replication errors.
 
-    **Privilege Name in the vSphere Client** | **The purpose for the privilege** | **Required On** | **Privilege Name in the API**
-    --- | --- | --- | --- 
-    **Browse datastore** | Allow browsing of VM log files to troubleshoot snapshot creation and deletion. | Data stores | Datastore.Browse
-    **Low level file operations** | Allow read/write/delete/rename operations in the datastore browser to troubleshoot snapshot creation and deletion. | Data stores | Datastore.FileManagement
-    **Change Configuration** - Toggle disk change tracking | Allow enable or disable change tracking of VM disks to pull changed blocks of data between snapshots. | Virtual machines | VirtualMachine.Config.ChangeTracking
-    **Change Configuration** - Acquire disk lease | Allow disk lease operations for a VM to read the disk using the VMware vSphere Virtual Disk Development Kit (VDDK). | Virtual machines | VirtualMachine.Config.DiskLease
-    **Provisioning** - Allow read-only disk access | Allow read-only disk access: Allow opening a disk on a VM to read the disk using the VDDK. | Virtual machines | VirtualMachine.Provisioning.DiskRandomRead
-    **Provisioning** - Allow disk access | Allow opening a disk on a VM to read the disk using the VDDK. | Virtual machines | VirtualMachine.Provisioning.DiskRandomAccess
-    **Provisioning** - Allow virtual machine download | Allow virtual machine download: Allows read operations on files associated with a VM to download the logs and troubleshoot if failure occurs. | Root host or vCenter Server | VirtualMachine.Provisioning.GetVmFiles
-    **Snapshot management** | Allow creation and management of VM snapshots for replication. | Virtual machines | VirtualMachine.State.*
-    **Guest operations** | Allow Discovery, Software Inventory, and Dependency Mapping on VMs. | Virtual machines | VirtualMachine.GuestOperations.* 
-    **Interaction Power Off** | Allow the VM to be powered off during migration to Azure. | Virtual machines | VirtualMachine.Interact.PowerOff
+#### Enable the appliance to execute migrations
+
+In the appliance configuration manager, turn on the toggle to use this appliance to execute migrations.
+
+The appliance VM and source VMs must be managed by the same vCenter Server. Only one vCenter Server is supported per appliance for HotAdd migration. For discovery and assessment, a single appliance can connect to up to 10 vCenter Servers when the toggle is turned off.
+
+> [!IMPORTANT]
+> When you turn on the toggle, validation succeeds only for the vCenter Server that manages the appliance VM. Validation fails for other configured vCenter Servers. Previously discovered inventory from these invalidated vCenter Servers remains in the project but is no longer continuously updated and becomes stale.
+
+#### Appliance VM settings
+
+- Disable volume automount to prevent Windows from automatically mounting attached source-disk volumes or assigning drive letters.
+- Set the Windows SAN policy to **Offline All** to prevent Windows from automatically bringing HotAdded source disks online.
+- Keep the appliance VM powered on during replication.
+
+#### vCenter settings and permissions
+
+Enable `disk.enableUUID` on the appliance VM so that the appliance can read unique disk identifiers.
+
+Assign the following permissions to the VMware account used to access the vCenter server from the Azure Catalyst appliance at all required levels - datacenter, cluster, host, VM, and datastore. Ensure you apply permissions at each level to avoid replication errors.
+
+**Privilege Name in the vSphere Client** | **The purpose for the privilege** | **Required On** | **Privilege Name in the API**
+--- | --- | --- | ---
+**Browse datastore** | Allow browsing of VM log files to troubleshoot snapshot creation and deletion. | Data stores | Datastore.Browse
+**Low level file operations** | Allow read, write, delete, and rename operations in the datastore browser to troubleshoot snapshot creation and deletion. | Data stores | Datastore.FileManagement
+**Change Configuration** - Toggle disk change tracking | Allow enable or disable change tracking of VM disks to pull changed blocks of data between snapshots. | Virtual machines | VirtualMachine.Config.ChangeTracking
+**Change Configuration** - Acquire disk lease | Allow disk lease operations for a VM to read the disk. | Virtual machines | VirtualMachine.Config.DiskLease
+**Change Configuration** - Add existing disk | Allow temporary attachment of source VM snapshot disks to the appliance VM for HotAdd migration. | Appliance VM | VirtualMachine.Config.AddExistingDisk
+**Change Configuration** - Remove disk | Allow detachment of source VM snapshot disks from the appliance VM after replication. | Appliance VM | VirtualMachine.Config.RemoveDisk
+**Change Configuration** - Add or remove device | Allow device configuration changes on the appliance VM for HotAdd migration. | Appliance VM | VirtualMachine.Config.AddRemoveDevice
+**Provisioning** - Allow read-only disk access | Allow opening a disk on a VM for read-only access. | Virtual machines | VirtualMachine.Provisioning.DiskRandomRead
+**Provisioning** - Allow disk access | Allow opening a disk on a VM to read the disk. | Virtual machines | VirtualMachine.Provisioning.DiskRandomAccess
+**Provisioning** - Allow virtual machine download | Allow virtual machine download: Allows read operations on files associated with a VM to download the logs and troubleshoot if failure occurs. | Root host or vCenter Server | VirtualMachine.Provisioning.GetVmFiles
+**Snapshot management** | Allow creation and management of VM snapshots for replication. | Virtual machines | VirtualMachine.State.*
+**Guest operations** | Allow Discovery, Software Inventory, and Dependency Mapping on VMs. | Virtual machines | VirtualMachine.GuestOperations.*
+**Interaction Power Off** | Allow the VM to be powered off during migration to Azure. | Virtual machines | VirtualMachine.Interact.PowerOff
+
+> [!NOTE]
+> HotAdd migration requires the additional vCenter privileges **Add existing disk**, **Remove disk**, and **Add or remove device** on the appliance VM.
 
 If you are migrating VMs from Azure VMware Solution, you can use the [CloudAdmin account](/azure/azure-vmware/architecture-identity#vcenter-server-access-and-identity) which has the requisite permissions required for querying VMware vCenter.
+
+> [!NOTE]
+> All [agentless migration prerequisites](#vmware-vsphere-requirements-agentless) also apply to the scale-out appliance when using the HotAdd approach to execute migrations.
+
+#### Datastore access
+
+The ESXi host running the appliance VM must have access to every datastore containing the source VMs' disks.
+
+#### Appliance VM controllers
+
+The HotAdd migration approach requires supported SCSI/PVSCSI controllers on the appliance VM. Ensure that enough free SCSI slots are available for temporary attachment of source VM snapshot disks.
 
 ### VM requirements (agentless)
 
@@ -164,7 +201,11 @@ This table summarizes assessment support and limitations for VMware vSphere virt
 
 ### VM requirements (agent-based)
 
-The table summarizes VMware vSphere VM support for VMware vSphere VMs you want to migrate using agent-based migration.
+The following table summarizes support requirements for agent-based migrations of VMware VMs and physical servers. These migrations use a replication appliance and a Mobility service agent installed on each server you want to migrate. 
+
+Learn more:
+  - [VMWare: Agent-based migrations](tutorial-migrate-vmware-agent.md).
+  - [Physical servers: Agent-based migrations](tutorial-migrate-physical-virtual-machines.md).
 
 **Support** | **Details**
 --- | ---

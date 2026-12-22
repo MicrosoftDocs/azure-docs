@@ -1,8 +1,8 @@
 ---
 title: Manage Administrative State in Azure Load Balancer
 description: Learn how to manage the admin state for a backend pool instance in Azure Load Balancer. You can set, update, or remove the admin state using the Azure portal, Azure PowerShell, or Azure CLI.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.service: azure-load-balancer
 ms.topic: how-to
 ms.date: 10/25/2024

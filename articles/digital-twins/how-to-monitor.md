@@ -2,8 +2,8 @@
 title: Monitor your instance
 titleSuffix: Azure Digital Twins
 description: Monitor Azure Digital Twins instances with metrics, alerts, and diagnostics.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.date: 06/19/2025
 ms.topic: how-to
 ms.service: azure-digital-twins

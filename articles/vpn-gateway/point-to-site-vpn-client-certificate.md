@@ -2,11 +2,11 @@
 title: 'Configure a VPN client for P2S certificate authentication connections'
 titleSuffix: Azure VPN Gateway
 description: Learn how to configure a VPN client for point-to-site VPN Gateway connections that use certificate authentication, for Windows, macOS, Linux, and iOS.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 08/19/2026
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 zone_pivot_groups: vpn-client-os
 # Customer intent: As a network administrator, I want to configure a VPN client for point-to-site certificate authentication connections, so that I can securely connect client devices to the virtual network using certificate-based authentication.

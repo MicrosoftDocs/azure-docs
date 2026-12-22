@@ -2,13 +2,13 @@
 title: Protection of customer data in Azure
 description: Learn how Azure protects customer data through data segregation, data redundancy, and data destruction.
 services: security
-author: msmbaldwin
+author: diberry
 ms.assetid: 61e95a87-39c5-48f5-aee6-6f90ddcd336e
 ms.service: security
 ms.subservice: security-fundamentals
 ms.topic: article
 ms.date: 01/12/2026
-ms.author: mbaldwin
+ms.author: diberry
 ai-usage: ai-assisted
 ---
 

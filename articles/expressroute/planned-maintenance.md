@@ -1,8 +1,8 @@
 ---
 title: Planned maintenance guidance for ExpressRoute
 description: Learn how to plan for ExpressRoute maintenance events.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-expressroute
 ms.topic: concept-article
 ms.date: 03/11/2026

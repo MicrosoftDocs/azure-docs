@@ -10,7 +10,7 @@ ms.date:     02/06/2026
 
 # Secure Configuration Guide
 
-FedRAMP Rev 5 mandates the following secure configuration guide requirements for all cloud service providers at [Secure Configuration Guide](https://www.fedramp.gov/2026/providers/rev5/rules/secure-configuration-guide/).
+FedRAMP Rev 5 mandates the following secure configuration guide requirements for all cloud service providers at [Secure Configuration Guide](https://www.fedramp.gov/2026/reference/secure-configuration-guide/).
 
 Azure provides the instructions and guidelines for the customers to meet these requirements. Customers are responsible for ensuring that their services are configured appropriately to meet these requirements.
 

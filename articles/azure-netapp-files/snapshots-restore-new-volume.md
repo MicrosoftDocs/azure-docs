@@ -38,13 +38,11 @@ ms.author: anfdocs
 
 ## Steps
 
-Follow the steps for the appropriate service level. 
-
-# [Flexible, Standard, Premium, and Ultra](#tab/regular)
+Follow the steps for the appropriate service level (Flexible, Standard, Premium, and Ultra). 
 
 1. Navigate to the volume hosting the snapshot you want to restore. Select **Snapshots** from the Volume page to display the snapshot list. 
 
-2. Right-click the snapshot to restore and select **Restore to new volume** from the menu option.  
+2. Right-click the snapshot to restore and select **Restore to new volume** from the menu option. Alternately, you can use create a short-term clone from the snapshot to create a [space-efficient clone](create-short-term-clone.md). 
 
     :::image type="content" source="./media/shared/snapshot-actions.png" alt-text="Screenshot showing the options when right-clicking a snapshot."::: 
 
@@ -93,7 +91,7 @@ Follow the steps for the appropriate service level.
 
     The Volumes page displays the new volume to which the snapshot restores. Refer to the **Originated from** field to see the name of the snapshot used to create the volume. 
 
----
+
 -->
 
 ## Next steps

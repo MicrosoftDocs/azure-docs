@@ -3,12 +3,12 @@ title: 'Secure traffic between Application Gateway and backend pools'
 titleSuffix: Azure Virtual WAN
 description: Learn about Virtual WAN routing scenarios for secure traffic traveling through an application gateway. The application gateway is deployed in a spoke VNet that is connected to a secured Virtual WAN hub.
 services: virtual-wan
-author: duongau
+author: diberry
 
 ms.service: azure-virtual-wan
 ms.topic: concept-article
 ms.date: 10/25/2024
-ms.author: duau
+ms.author: diberry
 ms.custom: sfi-image-nochange
 
 ---

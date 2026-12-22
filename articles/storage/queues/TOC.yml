@@ -90,13 +90,13 @@
     - name: Scalability and performance targets
       items:
       - name: Queue storage
-        href: scalability-targets.md
+        href: ../common/scalability-targets-standard-account.md
       - name: Standard storage accounts
         href: ../common/scalability-targets-standard-account.md?toc=/azure/storage/queues/toc.json
       - name: Storage resource provider
         href: ../common/scalability-targets-resource-provider.md?toc=/azure/storage/queues/toc.json
     - name: Performance and scalability checklist
-      href: storage-performance-checklist.md
+      href: ../blobs/storage-designing-for-best-practices-blob.md
   - name: Monitor and troubleshoot
     items:
     - name: Monitor Queue storage

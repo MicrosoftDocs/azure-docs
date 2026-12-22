@@ -1,8 +1,8 @@
 ---
 title: 'Azure Network Security: Firewall, DDoS, WAF'
 description: Compare Azure Firewall, Azure DDoS Protection, and Azure Web Application Firewall to choose the right network security service for your workload.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ms.topic: concept-article
 ms.date: 08/18/2026

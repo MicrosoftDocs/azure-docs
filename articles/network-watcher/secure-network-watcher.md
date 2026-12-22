@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Network Watcher deployment
 description: Learn how to secure Azure Network Watcher, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-network-watcher
 ms.topic: best-practice
 ms.custom: horz-security

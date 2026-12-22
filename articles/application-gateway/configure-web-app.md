@@ -3,11 +3,11 @@ title: Manage traffic to App Service
 titleSuffix: Azure Application Gateway
 description: This article provides guidance on how to configure Application Gateway with Azure App Service
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 10/06/2025
-ms.author: mbender
+ms.author: diberry
 ms.custom:
   - devx-track-azurepowershell
   - sfi-image-nochange

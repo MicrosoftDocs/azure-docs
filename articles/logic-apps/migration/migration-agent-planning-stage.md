@@ -10,7 +10,7 @@ ms.reviewers: estfan, azla
 ms.topic: concept-article
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
-ms.date: 09/13/2026
+ms.date: 12/14/2026
 # Customer intent: As an enterprise integration developer who works with BizTalk Server, MuleSoft, TIBCO BusinessWorks, or others, I want to learn how the Azure Logic Apps (Standard) Migration Agent in Visual Studio Code generates migration plans or roadmaps during the Planning stage.
 ---
 
@@ -26,7 +26,9 @@ This article explains how the Azure Logic Apps Migration Agent creates a migrati
 
 ## Planning stage actions
 
-In the Azure Logic Apps Migration Agent, after you complete the **Analyze Source Design** activity, the **Plan Logic App Design** activity becomes available. When you select this activity, the `@migration-planner` GitHub Copilot agent generates the following information for each flow group:
+In the Azure Logic Apps Migration Agent, after you complete the **Analyze Source Design** activity, select **Plan Logic App Design**. Before generating workflow definitions, the agent reuses your analysis and saved answers. If you don't explicitly set a deployment model, the agent asks about hosting. It also asks about unresolved choices that materially affect the design, such as which message broker to use or whether to preserve custom code or replace it with native workflow operations. If you cancel, planning pauses and retains the answers you already provided.
+
+The `@migration-planner` GitHub Copilot agent generates one plan for the selected choices, not a complete plan for each alternative. For each flow group, the plan includes:
 
    | Section name | Description |
    |--------------|-------------|
@@ -36,7 +38,7 @@ In the Azure Logic Apps Migration Agent, after you complete the **Analyze Source
    | **Artifact dispositions** | The artifacts that require conversion and their upload destinations. |
    | **Migration gaps** | The features or components that don't have direct equivalents in Standard workflows and the recommended workarounds. For example, a BizTalk custom pipeline component might require a .NET local function in a Standard workflow. <br><br>For more information, see [Migration gaps](#migration-gaps). |
    | **Integration patterns** | The detected patterns in the integration flow. |
-   | **Summary** | A high-level overview about the proposed workflow. |
+   | **Summary** | Key decisions and modernization opportunities. Expand **Planning details** to review assumptions, alternatives, tradeoffs, and rationale. |
 
    The following example shows a sample generated migration plan:
 
@@ -68,6 +70,10 @@ For each identified gap, the plan includes the following information:
 ## Review and adjust the plans
 
 After the migration agent generates the migration plan, carefully review the plan so you understand the roadmap and recommendations. Make any updates necessary for your scenario before you go on to the Conversion stage. The accuracy of your plan greatly affects the quality of the conversion output.
+
+Use **Regenerate Plan** to rerun planning with saved choices, or **Suggest a Change** to request different choices. The Planning view shows the current plan that Conversion uses. Finalized plans are archived, and **Export Report** creates a Word document that includes the current plan and compares saved scenarios when available.
+
+If a downstream action takes a scalar value from a .NET local function, the planner checks that the workflow references a compatible result property rather than passing the entire result object. Resolve any reported contract mismatch before finalizing the plan.
 
 To help you better understand the plan and determine whether you need to make updates, interact with the `@migration-planner` GitHub Copilot agent by using Copilot chat in Visual Studio Code for the following tasks:
    

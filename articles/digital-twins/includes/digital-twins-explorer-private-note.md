@@ -1,10 +1,10 @@
 ---
-author: baanders
+author: diberry
 description: include file stating private endpoint limitation of Azure Digital Twins Explorer
 ms.service: azure-digital-twins
 ms.topic: include
 ms.date: 01/27/2025
-ms.author: baanders
+ms.author: diberry
 ---
 
 >[!IMPORTANT]

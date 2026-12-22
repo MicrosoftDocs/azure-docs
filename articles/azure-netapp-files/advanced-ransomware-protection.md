@@ -27,7 +27,7 @@ Azure NetApp Files advanced ransomware protection directly addresses this challe
 
 * Proactive detection of ransomware behavior on file volumes (not just at the endpoint or network). This means the storage service itself watches for signs of encryption or mass file modifications as data is being written.
 
-* Automatic response in seconds when a threat is suspected, creating an immutable recovery point before ransomware can spread further and issuing an alert to the administrator.
+* The service responds in seconds when a threat is detected, creating an immutable recovery point before ransomware can spread further. 
 
 * Rapid recovery options to restore data from the secure snapshot, preventing extended downtime or data loss without paying a ransom.
 
@@ -54,7 +54,7 @@ The mechanism can be summarized in a few key steps:
 
 * **Automatic snapshot creation**: As soon as a threat is flagged, advanced ransomware protection automatically takes a secure point-in-time snapshot of the volume. This snapshot is essentially an instantaneous, read-only copy of the volume data at the moment in time before ransomware could cause widespread encryption. Advanced ransomware protection snapshots are immutable (locked), meaning they cannot be altered or deleted by an attacker.
 
-* **Alerting and logging**: In parallel with creating the snapshot, the system logs the event and generates an alert. Administrators are notified through Azure’s native monitoring channels (for example, an alert in Azure Monitor or an entry in the Azure NetApp Files Activity log) that a ransomware threat was detected and a protective snapshot was taken. This immediate alert allows your security or operations team to begin investigating the issue right away.
+* **Alerting and logging**: In parallel with creating the snapshot, the system logs the event. Detected threats appear in the volume’s Advanced Ransomware Protection blade and require an admin’s research and decision on whether the threat is a real threat or a false positive. In case of a real threat, data can be restored from a protection snapshot taken by the service or from an earlier snapshot. The service manages protection snapshot retention based on threat status and service policies. Administrators can't reduce the service-defined retention period.
 
 * **Attack report and analysis**: Azure NetApp Files also retains information about suspicious activity (often called a ransomware report). This might include details like which files were being modified abnormally. These details can help in forensic analysis and are typically kept for a period of 30 days for review.
 
@@ -113,9 +113,11 @@ With ransomware attacks on the rise globally, advanced ransomware protection add
 
 ## Next steps 
 
+- [Requirements and considerations for Azure NetApp Files advanced ransomware protection](ransomware-protection-requirements.md)
 - [Configure advanced ransomware protection for Azure NetApp Files volumes](ransomware-configure.md)
 - [Revert a volume using snapshot revert with Azure NetApp Files](snapshots-revert-volume.md)
 - [Restore a snapshot to a new volume using Azure NetApp Files](snapshots-restore-new-volume.md)
 - [Restore individual files in Azure NetApp Files using single-file snapshot restore](snapshots-restore-file-single.md)
+
 
 

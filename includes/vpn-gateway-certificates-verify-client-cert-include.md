@@ -1,9 +1,9 @@
 ---
- author: duongau
+ author: diberry
  ms.service: azure-vpn-gateway
  ms.topic: include
  ms.date: 11/21/2022
- ms.author: duau
+ ms.author: diberry
 ---
 If you have trouble connecting, check the following items:
 

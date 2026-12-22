@@ -1,8 +1,8 @@
 ---
 title: Azure Networking Design Guide - Migrate and modernize
 description: A guided reading path through the Azure Networking Design Guide for customers adopting PaaS services, containers, and managed databases in Azure.
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.reviewer: mbender
 ms.service: azure-virtual-network
 ms.topic: concept-article

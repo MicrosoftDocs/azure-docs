@@ -1,8 +1,8 @@
 ---
 title: Tutorial - Connect a client app to Azure IoT Central
 description: This tutorial shows you how to connect a device running either a C, C#, Java, JavaScript, or Python client app to your Azure IoT Central application.
-author: dominicbetts
-ms.author: dobett
+author: diberry
+ms.author: diberry
 ms.date: 10/14/2024
 ms.topic: tutorial
 ms.service: azure-iot-central

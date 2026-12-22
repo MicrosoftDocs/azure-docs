@@ -2,7 +2,7 @@
 title: Performance and scalability checklist for Queue Storage
 titleSuffix: Azure Storage
 description: A checklist of proven practices for use with Queue Storage in developing high-performance applications.
-author: pauljewellmsft
+author: diberry
 services: storage
 ms.author: pauljewell
 ms.date: 10/10/2019

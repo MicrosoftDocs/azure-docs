@@ -2,11 +2,11 @@
 title: Create an Azure Application Gateway & rewrite HTTP headers
 description: This article provides information on how to create an Azure Application Gateway and rewrite HTTP headers using Azure PowerShell
 services: application-gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway
 ms.topic: how-to
 ms.date: 11/19/2019
-ms.author: mbender 
+ms.author: diberry 
 ms.custom: devx-track-azurepowershell
 # Customer intent: "As an IT administrator, I want to create an Azure Application Gateway with HTTP header rewrite rules using PowerShell, so that I can efficiently manage traffic and enhance web application security and performance."
 ---

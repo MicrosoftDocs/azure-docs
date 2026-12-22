@@ -1,8 +1,8 @@
 ---
 title: Capture ONVIF camera media to Blob Storage
 description: Learn how to deploy ONVIF and media connectors, discover media endpoints from ONVIF cameras, capture snapshots and clips, and store them in Azure Blob Storage.
-author: dominicbetts
-ms.author: dobett
+author: yujinkim-msft
+ms.author: yujinkim
 ms.service: azure-iot-operations
 ms.topic: tutorial
 ms.date: 10/27/2026

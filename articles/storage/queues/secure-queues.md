@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure Queue Storage
 description: Learn how to secure Azure Queue Storage, with best practices specific to queues and messages.
-author: msmbaldwin
-ms.author: mbaldwin
+author: diberry
+ms.author: diberry
 ms.service: azure-queue-storage
 ms.topic: best-practice
 ms.custom: horz-security

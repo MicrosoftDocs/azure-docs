@@ -13,7 +13,7 @@ ms.date: 10/16/2026
 
 Use this guide to plan an Azure Virtual Desktop (AVD) session-host workload and its network connectivity in Azure Enclave. For end-to-end AVD deployment steps, including host pools and session hosts, see [Deploy an Azure Virtual Desktop workload in Azure Enclave](./2-3-deploy-virtual-desktop-workload.md). This article focuses on associating the workload resource group and configuring the enclave network path; it doesn't replace the AVD deployment instructions.
 
-An [Admin VM](./deploy-admin-vm-service-catalog.md) is a virtual machine configured to allow administrators to make changes from within the isolated enclave network. Its reachability to other resources depends on the configured network routes and security controls.
+An admin VM is a virtual machine configured to allow administrators to make changes from within the isolated enclave network. Its reachability to other resources depends on the configured network routes and security controls.
 
 Where Azure Bastion is enabled for an enclave, it can provide secure connections to virtual machines by using private IP addresses. If your organization requires another access pattern, you can configure AVD session hosts as an alternative entry point. AVD connectivity still depends on the routes, network security groups, firewall rules, and Enclave endpoint rules in your design.
 

@@ -1,8 +1,8 @@
 ---
 title: Common use cases for Azure Virtual Network Manager
 description: This article covers common use cases for customers who use Azure Virtual Network Manager.
-author: mbender-ms
-ms.author: mbender
+author: diberry
+ms.author: diberry
 ms.topic: overview 
 ms.date: 07/17/2026
 ms.custom: template-overview

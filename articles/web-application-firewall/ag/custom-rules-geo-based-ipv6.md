@@ -1,22 +1,19 @@
 ---
-title: IPv6 Geo-Based Custom Rules (Preview)
+title: IPv6 Geo-Based Custom Rules
 titleSuffix: Azure Web Application Firewall
-description: Learn about IPv6 geo-based custom rules in Application Gateway WAF, including preview feature registration, dual-stack requirements, and validation behavior.
+description: Learn about IPv6 geo-based custom rules in Application Gateway WAF, including feature registration, dual-stack requirements, and validation behavior.
 author: gunjanj
 ms.author: gunjanj
 ms.service: azure-web-application-firewall
 ms.topic: concept-article
-ms.date: 09/17/2026
+ms.date: 12/17/2026
 
 #customer intent: As a network security engineer, I want to understand how geo-based custom rules apply to IPv6 traffic in Application Gateway WAF, so that I can block or allow traffic based on geographic location for my dual-stack deployments.
 ---
 
-# IPv6 geo-based custom rules for Azure Web Application Firewall (preview)
+# IPv6 geo-based custom rules for Azure Web Application Firewall
 
 **Applies to:** :heavy_check_mark: Application Gateway v2
-
-> [!IMPORTANT]
-> The IPv6 geo-based custom rules feature for Azure Application Gateway Web Application Firewall (WAF) is currently in preview. See the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/) for legal terms that apply to Azure features that are in beta, preview, or otherwise not yet released into general availability.
 
 [Geomatch custom rules](geomatch-custom-rules.md) let you restrict access to your web applications by country or region. The IPv6 geo-based custom rules feature for Azure Application Gateway WAF extends this protection to IPv6 traffic.
 
@@ -74,7 +71,7 @@ To prevent unsupported configurations, the platform blocks the following actions
 > [!NOTE]
 > IPv4-only Application Gateways aren't affected by this validation. Validation applies only when you associate dual-stack Application Gateways that participate in IPv6 traffic evaluation.
 
-These checks remain in effect after you register the feature, which ensures predictable behavior during the preview.
+These checks remain in effect after you register the feature, which ensures predictable behavior.
 
 ## Register the feature
 

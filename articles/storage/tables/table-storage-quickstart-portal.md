@@ -3,9 +3,9 @@ title: Create a table in the Azure portal
 titleSuffix: Azure Storage
 description: Learn how to use the Azure portal to create a new table in Azure Table storage.
 services: storage
-author: akashdubey-ms
+author: diberry
 
-ms.author: akashdubey
+ms.author: diberry
 ms.date: 01/25/2023
 ms.topic: quickstart
 ms.service: azure-table-storage

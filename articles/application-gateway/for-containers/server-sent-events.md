@@ -2,11 +2,11 @@
 title: Server-sent events and Application Gateway for Containers
 description: Learn how server-sent events interact with Azure Application Gateway for Containers.
 services: application gateway
-author: mbender-ms
+author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: concept-article
 ms.date: 05/08/2025
-ms.author: mbender
+ms.author: diberry
 # Customer intent: "As a web application developer, I want to implement server-sent events with Application Gateway for Containers, so that I can enable real-time updates to clients while managing connection timeouts effectively."
 ---
 

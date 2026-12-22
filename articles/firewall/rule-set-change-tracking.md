@@ -3,8 +3,8 @@ title: Track Azure Firewall rule set changes
 description: Learn how to monitor and track changes to Azure Firewall rule collection groups using Azure Resource Graph queries for compliance and auditing.
 ms.date: 10/13/2025
 ms.topic: how-to
-author: duongau
-ms.author: duau
+author: diberry
+ms.author: diberry
 ms.service: azure-firewall
 ai-usage: ai-assisted
 # Customer intent: As a network administrator, I want to track changes to Azure Firewall rule sets so that I can maintain compliance, audit configuration changes, and troubleshoot issues effectively.

@@ -2,11 +2,11 @@
 title: Create a site-to-site VPN connection in IPv4 and IPv6 dual stack
 titleSuffix: Azure VPN Gateway
 description: Learn how to create an active-active site-to-site VPN connection in IPv4 and IPv6 dual stack from your on-premises network to an Azure virtual network.
-author: duongau
+author: diberry
 ms.service: azure-vpn-gateway
 ms.topic: how-to
 ms.date: 08/17/2026
-ms.author: duau
+ms.author: diberry
 zone_pivot_groups: vpn-dual-stack-deployment-method
 ---
 
