@@ -73,6 +73,19 @@ along with recommended workarounds when available.
   leave it out. Set it to `true` to apply deny settings to child scopes. This setting doesn't apply
   to a resource group that the stack manages. For more information, see
   [Protect managed resources](./deployment-stacks.md#protect-managed-resources).
+- **Managed resources aren't listed while a stack deployment is in progress.** While a deployment
+  stack is actively deploying (for example, when `provisioningState` is `deploying`, shown as
+  **Deploying** in the Azure portal), the stack returns an empty `resources` list. If you're
+  updating an existing stack, the previously managed resources also disappear from the stack's
+  `resources` property and from **Overview** > **Resources** in the Azure portal until the
+  deployment finishes. The managed resource list repopulates after the stack deployment finishes,
+  even if the deployment fails. While the stack deployment is running, check individual resource
+  operations on the underlying `Microsoft.Resources/deployments` resource referenced by the stack's
+  `deploymentId` property. In the Azure portal, select **Deployment** from the stack's left menu,
+  or open **Deployments** on the target scope. In Azure CLI or Azure PowerShell, list the
+  [deployment operations](../templates/deployment-history.md) for that deployment. For more
+  information, see
+  [View managed resources in deployment stack](./deployment-stacks.md#view-managed-resources-in-deployment-stack).
 - **A management group-scoped stack can't deploy to another management group.** It can only deploy
   to the management group of the stack itself, or to a child subscription.
 - **`DeleteResourcesAndResourceGroups` value is being removed.** The Azure PowerShell command help

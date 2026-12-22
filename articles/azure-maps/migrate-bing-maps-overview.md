@@ -14,6 +14,9 @@ ms.subservice: general
 
 This article provides the information needed to migrate applications created in Bing Maps for Enterprise to Azure Maps, including links to specific Bing Maps API and SDK migration guides, platform comparisons, and best practices.
 
+> [!NOTE]
+> Bing Maps for Enterprise is scheduled to retire and shut down on June 30, 2028. This retirement includes all interactive map controls for web and desktop, and REST services. These services use a `virtualearth.net` domain.
+
 Covered in this article:
 
 - A list comparing Bing Maps for Enterprise services that are available in Azure Maps.
@@ -40,7 +43,7 @@ The following table provides a high-level summary of Bing Maps for Enterprise fe
 
 | Bing Maps for Enterprise                         | Azure Maps                         |
 |--------------------------------------------------|------------------------------------|
-| [Autosuggest]                                    | [Search: Autocomplete]              |
+| [Autosuggest]                                    | [Search: Geocode Autocomplete]              |
 | [Imagery: Static Maps]                           | [Render: Map Static Image]         |
 | [Imagery: Map Tiles & Metadata]                  | [Render: Map Tile]                 |
 | [Locations: Forward Geocoding (unstructured)]    | [Search: Forward Geocoding]        |
@@ -75,7 +78,7 @@ When migrating to Azure Maps from Bing Maps for Enterprise, the following aspect
 - With Azure Maps, billing (invoicing) happens monthly and doesn't require an annual commitment.
 - Azure Maps has a free monthly allotment of transactions. For more information, see the [Azure Maps pricing].
 - Azure Maps charges for the usage of web control (SDK) based on the number of map tiles loaded, with one Azure Maps transaction being generated for every 15 map tiles loaded.
-- The Azure Maps web control (SDK) uses 512 x 512 pixels map tiles, and typically generates one or less transactions per map load.
+- The Azure Maps web control (SDK) uses 512 x 512 pixels map tiles for road maps, and typically generates one or fewer transactions per map load.
 
 Licensing and billing related resources for Azure Maps:
 
@@ -96,7 +99,18 @@ Here are the suggested high-level migration steps:
 1. Migrate your application code using the Bing Maps for Enterprise to Azure Maps REST API and SDK migration resources.
 1. Test and deploy your new Azure Maps application.
 
-## Create an Azure Maps account
+### Take inventory of your Bing Maps usage
+
+A good starting point is to sign in to the [Bing Maps Account Center] to see what SDKs and services your company uses.
+
+1. Sign in to the [Bing Maps Account Center]. If you don't know the sign-in details or have problems signing in, contact the Microsoft Maps account team at `mpnet@microsoft.com`.
+1. After you sign in, use the navigation at the top to go to `My account > Reports`. 
+1. In the table below the `Usage by Category` chart, you see a list of all REST services and interactive map SDKs in the `API Name` column that your account uses. For more information about the different API names, see the [Understanding Bing Maps Transactions] documentation. This information helps you understand what services to look for in your applications. Next to each API name, you see details about the number of transactions your account generated. Use this information to estimate equivalent Azure Maps usage and costs.
+1. In the `Transaction Summary by Key` section of the report, developers often provide a descriptive name for the application with the key. This information can help you narrow down which applications in your company use Bing Maps. To get a report filtered to a specific key, go to `My account > My Keys`, locate a key to look into, and select the `Usage report` link next to it.
+
+When developers look through codebases, searching for REST services with a domain of `virtualearth.net` can help you find any direct use of the Bing Maps REST services. If your application uses .NET, it might leverage the [BingMapsRESTToolkit], which is a wrapper library around the Bing Maps REST services.
+
+### Create an Azure Maps account
 
 To create an Azure Maps account and get access to the Azure Maps platform, follow these steps:
 
@@ -182,6 +196,7 @@ Developers can get migration support through the [Azure Maps Q&A] or through one
 [Azure subscription]: https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn
 [Azure support options]: https://azure.microsoft.com/support/options/
 [Bing Maps Account Center]: https://www.bingmapsportal.com
+[BingMapsRESTToolkit]: https://www.nuget.org/packages/BingMapsRESTToolkit
 [Calculate a Route]: migrate-calculate-route.md
 [Calculate a Truck Route]: migrate-calculate-truck-route.md
 [Copilot Bing Maps Web SDK to Azure Maps Web SDK migration guide]: migrate-help-using-copilot.md
@@ -218,7 +233,7 @@ Developers can get migration support through the [Azure Maps Q&A] or through one
 [SDS: Geocode Dataflow]: /bingmaps/spatial-data-services/geocode-dataflow-api
 [SDS: Geodata]: /bingmaps/spatial-data-services/geodata-api
 [SDS: Points of Interest Search]: /bingmaps/spatial-data-services/public-data-sources/pointsofinterest
-[Search: Autocomplete]: /rest/api/maps/search/get-geocode-autocomplete
+[Search: Geocode Autocomplete]: /rest/api/maps/search/get-geocode-autocomplete
 [Search: Forward Geocoding Batch]: /rest/api/maps/search/get-geocoding-batch
 [Search: Forward Geocoding]: /rest/api/maps/search/get-geocoding
 [Search: Fuzzy Search (typeahead)]: /rest/api/maps/search/get-search-fuzzy
