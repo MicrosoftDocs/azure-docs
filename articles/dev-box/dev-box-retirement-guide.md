@@ -48,7 +48,7 @@ A range of configurations—including 16-vCPU, 32-vCPU, and GPU-enabled Cloud PC
 
 Plan migration waves based on business priority, readiness, geography, and support capacity. Provision and validate target Cloud PCs before moving users, transfer required data and configuration through approved processes, monitor the cutover, and remove Dev Box resources after successful validation.
 
-To learn how Windows 365 supports developer productivity and represents the recommended path forward from Dev Box, see the [Windows 365 for developers blog](https://aka.ms/w365dev).
+To learn how Windows 365 supports developer productivity and represents the recommended path forward from Dev Box, see the [Windows 365 for developers blog](https://blogs.windows.com/windowsdeveloper/).
 
 ## Common questions about Microsoft Dev Box retirement
 
