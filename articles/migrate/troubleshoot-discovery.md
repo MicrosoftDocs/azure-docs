@@ -46,7 +46,7 @@ A server appears in your Azure Catalyst project, but its SMB shares or NFS expor
 
 ### Check the discovery source
 
-File-share discovery is intended and validated for supported on-premises, network-accessible shares. Examples include:
+File-share discovery supports and validates on-premises, network-accessible shares. Examples include:
 
 - An SMB share, such as `\\fileserver.contoso.com\finance`, hosted on a supported on-premises Windows file server.
 - An NFS export, such as `linuxfileserver.contoso.com:/exports/finance`, hosted on a supported on-premises Linux file server.
