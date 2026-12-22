@@ -30,7 +30,7 @@ Results are organized as migration paths. Each path represents one way to move t
 
 To review a file share assessment, follow these steps: 
 
-1. On the Azure Catalyst project **Overview** page, under **Decide and Plan**, select **Assessments**.
+1. On the Azure Catalyst project **Overview** page, under **Plan**, select **Assessments**.
    :::image type="content" source="./media/review-application-assessment/overview.png" alt-text="The screenshot that shows where the user can select assessments." lightbox="./media/review-application-assessment/overview.png":::
    
 1. Use the **Workloads** filter to search for the assessment, and then select it.

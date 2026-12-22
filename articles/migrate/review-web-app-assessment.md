@@ -4,7 +4,7 @@ description: Learn how to review assessment for web apps in Azure Catalyst
 author: ankitsurkar06
 ms.author: ankitsurkar
 ms.topic: how-to
-ms.date: 11/22/2026
+ms.date: 12/22/2026
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
 ms.update-cycle: 365-days
@@ -35,7 +35,7 @@ In this article, you learn how to:
 
 To view an assessment, follow these steps:
 
-1. On the Azure Catalyst project **Overview** page, under **Decide and Plan**, select **Assessments**. Search for the assessment using the **Workloads** filter and select it.
+1. On the Azure Catalyst project **Overview** page, under **Plan**, select **Assessments**. Search for the assessment using the **Workloads** filter and select it.
 
     :::image type="content" source="./media/review-web-app-assessment/assessment-overview.png" alt-text="Screenshot displays assessment details." lightbox="./media/review-web-app-assessment/assessment-overview.png":::
 
