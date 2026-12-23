@@ -1,20 +1,30 @@
 ---
 title: Install On-Premises Data Gateway
-description: Install the on-premises data gateway so workflows in Azure Logic Apps can use connectors that access on-premises systems and data sources.
+description: Learn when workflows in Azure Logic Apps need the on-premises data gateway, and install the gateway for managed connectors that access on-premises systems.
 services: logic-apps
 ms.suite: integration
 ms.reviewer: mideboer, azla
 ms.topic: how-to
 ms.update-cycle: 1095-days
-ms.date: 03/10/2026
-#Customer intent: As an integration developer who works with Azure Logic Apps, I want my workflows to use connectors that access data in on-premises systems from my workflows. This access requires that I install and set up the on-premises data gateway.
+ms.date: 12/22/2026
+#Customer intent: As an integration developer who works with Azure Logic Apps, I want to know whether my workflows need the on-premises data gateway, and if so, install and set up the gateway so that my workflows can use managed connectors to access data in on-premises systems.
 ---
 
 # Install on-premises data gateway for workflows in Azure Logic Apps
 
 [!INCLUDE [logic-apps-sku-consumption-standard](../../includes/logic-apps-sku-consumption-standard.md)]
 
-Some scenarios require that your workflow connects to an on-premises data source and can use only connectors that provide this access through an on-premises data gateway. The data gateway installation works as a bridge that provides quick data transfer and encryption between on-premises data sources and your workflows in Azure Logic Apps.
+> [!IMPORTANT]
+>
+> **Built-in connectors don't use the on-premises data gateway.** If you're building Standard workflows,
+> including migrations from BizTalk Server, TIBCO, or MuleSoft, don't install the gateway by default.
+> Use [built-in connectors](../connectors/built-in.md) first. These connectors run in the same process as
+> the workflow runtime, connect directly to your systems, and don't incur per-call connector charges.
+>
+> Install the gateway only if you have a Consumption workflow, or if no built-in connector supports the
+> operation or authentication that you need. For more information, see [Do you need the data gateway?](#gateway-required)
+
+Some workflows need *managed* connectors that access on-premises data sources through an on-premises data gateway. The data gateway installation works as a bridge that provides quick data transfer and encryption between on-premises data sources and your workflows in Azure Logic Apps.
 
 To set up this on-premises data gateway, you must complete the following tasks:
 
@@ -23,16 +33,46 @@ To set up this on-premises data gateway, you must complete the following tasks:
 
 When you add a trigger or action to your workflow from a connector that requires the data gateway, you can select the data gateway resource to use with your connection.
 
-In Consumption logic app workflows, you can connect to on-premises data sources using only [connectors that provide access through the on-premises data gateway](../connectors/managed.md#on-premises-connectors). In Standard logic app workflows, you can directly access on-premises resources in Azure virtual networks or use [built-in service provider connectors](/azure/logic-apps/connectors/built-in/reference/) that don't need the data gateway to access your on-premises data source. Instead, you provide information that authenticates your identity and authorizes access to your data source. However, if a built-in service provider connector isn't available for your data source, but a managed connector is available, you must use the on-premises data gateway.
-
-This guide shows how to download, install, and set up your local on-premises data gateway so that you can later create the data gateway resource in the Azure portal. You can also learn more about [how the data gateway works](#how-the-gateway-works) later in this article. For more information about the gateway, see [What is an on-premises gateway](/data-integration/gateway/service-gateway-onprem)? To automate gateway installation and management tasks, see the [Data Gateway PowerShell cmdlets in the PowerShell gallery](https://www.powershellgallery.com/packages/DataGateway/3000.15.15).
+This guide shows how to download, install, and set up your local on-premises data gateway so that you can later create the data gateway resource in the Azure portal. You can also learn more about [how the data gateway works](#how-the-gateway-works) later in this article. For more information about the gateway, see [What is an on-premises gateway](/data-integration/gateway/service-gateway-onprem)? To automate gateway installation and management tasks, see the [Data Gateway PowerShell cmdlets in the PowerShell gallery](https://www.powershellgallery.com/packages/DataGateway).
 
 You can use the same gateway installation with other cloud services, such as Power Automate, Power BI, Power Apps, and Azure Analysis Services. For information about how to use the gateway with these services, see these articles:
 
 * [Microsoft Power Automate on-premises data gateway](/power-automate/gateway-reference)
 * [Microsoft Power BI on-premises data gateway](/power-bi/service-gateway-onprem)
 * [Microsoft Power Apps on-premises data gateway](/powerapps/maker/canvas-apps/gateway-reference)
-* [Azure Analysis Services on-premises data gateway](../analysis-services/analysis-services-gateway.md)
+* [Azure Analysis Services on-premises data gateway](/analysis-services/azure-analysis-services/analysis-services-gateway)
+
+<a name="gateway-required"></a>
+
+## Do you need the data gateway?
+
+The answer depends on your logic app type and the connector that you use:
+
+- **Consumption workflows**: To connect to on-premises data sources, use [managed connectors that provide access through the on-premises data gateway](../connectors/managed.md#on-premises-connectors).
+
+- **Standard workflows**: Use a [built-in connector](/azure/logic-apps/connectors/built-in/reference/) when one meets your requirements. Built-in connectors connect directly to your data source without the gateway. Use a managed connector with the gateway only when no built-in connector supports the operation or authentication that you need.
+
+In the connector gallery, built-in connectors appear under **Built-in**, while managed connectors appear under **Shared**.
+
+The following table shows the recommended starting point for Standard workflows that access common on-premises systems:
+
+| On-premises system | Recommended connector for Standard workflows | Data gateway required? |
+|--------------------|----------------------------------------------|------------------------|
+| File System, IBM DB2, IBM MQ, SAP | Built-in connector for each system | No |
+| SQL Server | **SQL Server** built-in connector. If you must use Windows authentication, use the managed connector. | No, unless you use the managed connector |
+| Oracle Database | **Oracle Database** built-in connector (preview, actions only) or **JDBC** built-in connector (actions only) | No |
+| Other relational databases, such as IBM Informix, MySQL, PostgreSQL, and Teradata | **JDBC** built-in connector (actions only), if a JDBC driver is available for your database. You must upload the driver to your logic app resource. | No, unless you use the managed connector |
+| BizTalk Server, SharePoint Server | Managed connector | Yes |
+
+For the complete list, which includes connectors for FTP, SFTP, RabbitMQ, and mainframe systems, see [Built-in connectors in Azure Logic Apps](../connectors/built-in.md).
+
+### Network access for built-in connectors
+
+Built-in connectors don't need the gateway, but your Standard logic app must have a network path to your on-premises system. Based on where you host your logic app, choose an option:
+
+- **Hosted in Azure**: Set up [virtual network integration](secure-single-tenant-workflow-virtual-network-private-endpoint.md#set-up-outbound-traffic-using-virtual-network-integration) for your logic app. Connect the virtual network to your on-premises network by using [VPN Gateway](../vpn-gateway/vpn-gateway-about-vpngateways.md) or [ExpressRoute](../expressroute/expressroute-introduction.md).
+
+- **Hosted on your own infrastructure**: Use [hybrid deployment](set-up-standard-workflows-hybrid-deployment-requirements.md) to run your workflows in an environment that can reach your on-premises system.
 
 <a name="requirements"></a>
 
@@ -51,11 +91,11 @@ You can use the same gateway installation with other cloud services, such as Pow
 
     To use a [Visual Studio Standard subscription](https://visualstudio.microsoft.com/vs/pricing/) that's associated with a Microsoft account, follow these steps:
 
-    1. [Create a Microsoft Entra tenant](../active-directory/develop/quickstart-create-new-tenant.md), or use the default tenant.
+    1. [Create a Microsoft Entra tenant](/entra/identity-platform/quickstart-create-new-tenant), or use the default tenant.
     1. Add a user with a password to the tenant, and give that user access to your Azure subscription.
     1. Now you can sign in during gateway installation with this username and password.
 
-  * Your Azure account must belong only to a single [Microsoft Entra tenant or directory](../active-directory/fundamentals/active-directory-whatis.md#terminology). You have to use that account when you install and administer the gateway on your local computer.
+  * Your Azure account must belong only to a single [Microsoft Entra tenant or directory](/entra/fundamentals/whatis). You have to use that account when you install and administer the gateway on your local computer.
 
   * When you install the gateway, you sign in with your Azure account, which links your gateway installation to your Azure account and only that account. You can't link the same gateway installation across multiple Azure accounts or Microsoft Entra tenants.
 
@@ -75,7 +115,7 @@ You can use the same gateway installation with other cloud services, such as Pow
 
 * You can link your gateway installation only to a single Azure account.
 
-* The region that you select for your gateway installation is the same location that you must select when you later create the Azure gateway resource for your logic app workflow. By default, this region is the same location as your Microsoft Entra tenant that manages your Azure user account. However, you can change the location during gateway installation or later.
+* The region that you select for your gateway installation is the same location that you must select when you later create the Azure gateway resource for your logic app workflow. If you're registered for Power BI or Microsoft 365, the default region is the region for that service's tenant. Otherwise, the default region might be the Azure region that's closest to you. You can change the location during gateway installation or later.
 
   > [!IMPORTANT]
   >
@@ -89,15 +129,22 @@ You can use the same gateway installation with other cloud services, such as Pow
   > **prod@microsoft.com** username. This solution forces the gateway to use the global multitenant 
   > Azure cloud, but still lets you continue using your Azure Government account.
 
-* Your logic app resource and the Azure gateway resource, which you create after you install the gateway, must use the same Azure subscription. But these resources can exist in different Azure resource groups.
+* Your logic app resource and the Azure gateway resource, which you create after you install the gateway, can exist in different Azure resource groups and different Azure subscriptions. If the subscriptions differ, they must exist in the same Microsoft Entra tenant, and you must have administrator permissions on the gateway.
 
-* If you're updating your gateway installation, uninstall your current gateway first for a cleaner experience.
+* To update your gateway installation, run the latest installer on the computer that has the gateway. You don't have to uninstall your current gateway first. If you have a gateway cluster, update one gateway member at a time. For more information, see [Update an on-premises data gateway](/data-integration/gateway/service-gateway-update).
+
+  > [!IMPORTANT]
+  >
+  > Due to security changes in the Microsoft identity platform, interactive sign-in might fail on gateway
+  > releases earlier than May 2026, except for patched builds of the January through April 2026 releases.
+  > This problem can affect gateway installation, configuration, recovery, updates, and management. For more
+  > information, see [Update your on-premises data gateway to avoid sign-in issues](/data-integration/gateway/service-gateway-update-signin).
 
   As a best practice, make sure that you're using a supported version. Microsoft releases a new update to the on-premises data gateway every month, and currently supports only the last six releases for the on-premises data gateway. If you experience issues with the version that you're using, try [upgrading to the latest version](https://aka.ms/on-premises-data-gateway-installer). Your issue might be resolved in the latest version.
 
 * The gateway has two modes: standard mode and personal mode, which applies only to Power BI. You can't have more than one gateway running in the same mode on the same computer.
 
-* Azure Logic Apps supports read and write operations through the gateway. However, these operations have [limits on their payload size](/data-integration/gateway/service-gateway-onprem#considerations).
+* Azure Logic Apps supports read and write operations through the gateway. However, these operations have [limits on their payload size](/data-integration/gateway/service-gateway-onprem#considerations-and-limitations).
 
 <a name="install-gateway"></a>
 
@@ -139,7 +186,7 @@ You can use the same gateway installation with other cloud services, such as Pow
 
    :::image type="content" source="./media/install-on-premises-data-gateway/gateway-name-recovery-key.png" alt-text="Screenshot shows gateway installer with input boxes for the gateway name, a recovery key, and confirmation of the recovery key.":::
 
-1. Review the region for the gateway cloud service and [Azure Service Bus messaging instance](../service-bus-messaging/service-bus-messaging-overview.md) that your gateway installation uses. By default, this region is the same location as the Microsoft Entra tenant for your Azure account.
+1. Review the region for the gateway cloud service and [Azure Relay](../azure-relay/relay-what-is-it.md) instance that your gateway installation uses. If you're registered for Power BI or Microsoft 365, the default region is the region for that service's tenant. Otherwise, the default region might be the Azure region that's closest to you.
 
    :::image type="content" source="./media/install-on-premises-data-gateway/confirm-gateway-region.png" alt-text="Screenshot of part of the gateway installer window. The gateway cloud service region is highlighted.":::
 
@@ -148,6 +195,12 @@ You can use the same gateway installation with other cloud services, such as Pow
    *Why change the region for your gateway installation?*
 
    For example, to reduce latency, you might change your gateway's region to the same region as your logic app resource and workflow. Or, you might select the region that's closest to your on-premises data source. Your *gateway resource in Azure* and your logic app workflow can have different locations.
+
+   > [!IMPORTANT]
+   >
+   > Changing the gateway region restricts the regions where you can use the gateway. If you also want to
+   > use this gateway with Power BI, keep the default region. Power BI can use the gateway only in your
+   > tenant's default region.
 
    1. Next to the current region, select **Change Region**.
 
@@ -163,13 +216,13 @@ You can use the same gateway installation with other cloud services, such as Pow
 
    :::image type="content" source="./media/install-on-premises-data-gateway/finished-gateway-default-location.png" alt-text="Screenshot shows gateway installer with Close button and green check marks for Power Apps, Power Automate, and Power BI.":::
 
-1. Now [create the Azure resource for your gateway installation](logic-apps-gateway-connection.md).
+1. Now [create the Azure resource for your gateway installation](connect-on-premises-data-sources.md).
 
 <a name="communication-settings"></a>
 
 ## Check or adjust communication settings
 
-The on-premises data gateway depends on [Service Bus messaging](../service-bus-messaging/service-bus-messaging-overview.md) to provide cloud connectivity and to establish the corresponding outbound connections to the gateway's associated Azure region. If your work environment requires that traffic goes through a proxy or firewall to access the internet, this restriction might prevent the on-premises data gateway from connecting to the gateway cloud service and Service Bus messaging. The gateway has several communication settings, which you can adjust.
+The on-premises data gateway uses [Azure Relay](../azure-relay/relay-what-is-it.md) to connect to the cloud and to set up outbound connections to the gateway's Azure region. If your work environment requires a proxy or firewall to access the internet, this requirement might stop the on-premises data gateway from connecting to the gateway cloud service and Azure Relay. You can adjust the gateway's communication settings.
 
 An example scenario is where you use custom connectors that access on-premises resources by using the on-premises data gateway resource in Azure. If you also have a firewall that limits traffic to specific IP addresses, you must set up the gateway installation to allow access for the corresponding managed connector [outbound IP addresses](logic-apps-limits-and-config.md#outbound). *All* logic app workflows in the same region use the same IP address ranges.
 
@@ -187,6 +240,8 @@ To avoid single points of failure for on-premises data access, you can have mult
 * You must already have at least one gateway installation with the same Azure account as the primary gateway. You also need the recovery key for that installation.
 
 * Your primary gateway must be running the gateway update from November 2017 or later.
+
+* A cluster can have up to 10 gateway members. Ensure that all members run the same gateway version. Different versions might cause unexpected failures.
 
 To install another gateway after you set up your primary gateway:
 
@@ -212,7 +267,7 @@ If you must change your gateway's location, move your gateway installation to a 
 > first uninstall the gateway on that computer. This action disconnects the original gateway. If you 
 > remove or delete a gateway cluster for any cloud service, you can't restore that cluster.
 
-1. Run the gateway installer on the computer that has the existing gateway.
+1. Run the gateway installer on the computer where you want to migrate, restore, or take over the gateway.
 
 1. When the installer prompts you, sign in with the same Azure account that you used to install the gateway.
 
@@ -230,13 +285,21 @@ If you must change your gateway's location, move your gateway installation to a 
 
 ## Tenant-level administration
 
-To get visibility into all the on-premises data gateways in a Microsoft Entra tenant, global administrators in that tenant can sign in to the [Power Platform Admin center](https://powerplatform.microsoft.com) as a tenant administrator and select the **Data Gateways** option. For more information, see [Tenant-level administration for the on-premises data gateway](/data-integration/gateway/service-gateway-tenant-level-admin).
+Microsoft Entra Global Administrators and Fabric Administrators can view and manage all the on-premises data gateways in a tenant by following these steps:
+
+1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com).
+
+1. In the navigation pane, select **Manage**. In the **Manage** pane, under **Data**, select **Data (preview)**.
+
+1. In the upper-right corner of the page, turn on **Tenant administration**.
+
+For more information, see [View and manage on-premises data gateways](/power-platform/admin/onpremises-data-gateway-management).
 
 <a name="restart-gateway"></a>
 
 ## Restart gateway
 
-By default, the gateway installation on your local computer runs as a Windows service account named **On-premises data gateway service**. However, the gateway installation uses the **NT SERVICE\PBIEgwService** name for its **Log On As** account credentials and has **Log on as a service** permissions.
+The gateway installation on your local computer runs as a Windows service named **On-premises data gateway service**. By default, this service uses the **NT SERVICE\PBIEgwService** account for its **Log On As** credentials. This account has **Log on as a service** permissions.
 
 > [!NOTE]
 >
@@ -249,11 +312,11 @@ Like any other Windows service, you can start and stop a gateway in various ways
 
 ## How the gateway works
 
-Other developers in your organization can access on-premises data for which they already have authorized access. However, before these developers can connect to your on-premises data source, you must install and set up an on-premises data gateway. Usually, an admin is the person who installs and sets up a gateway. These actions might require **Server Administrator** permissions or special knowledge about your on-premises servers.
+Other developers in your organization can access on-premises data if they already have authorized access. However, before these developers can use managed connectors to connect to your on-premises data source, you must install and set up an on-premises data gateway. Usually, an admin is the person who installs and sets up a gateway. These actions might require **Server Administrator** permissions or special knowledge about your on-premises servers.
 
 The gateway helps facilitate faster and more secure behind-the-scenes communication. This communication flows between a user in the cloud, the gateway cloud service, and your on-premises data source. The gateway cloud service encrypts and stores your data source credentials and gateway details. The service also routes queries and their results between the user, the gateway, and your on-premises data source.
 
-The gateway works with firewalls and uses only outbound connections. All traffic originates as secured outbound traffic from the gateway agent. The gateway sends the data from on-premises sources on encrypted channels through [Service Bus messaging](../service-bus-messaging/service-bus-messaging-overview.md). This service bus creates a channel between the gateway and the calling service, but doesn't store any data. All data that travels through the gateway is encrypted.
+The gateway works with firewalls and uses only outbound connections. All traffic originates as secured outbound traffic from the gateway agent. The gateway sends the data from on-premises sources on encrypted channels through [Azure Relay](../azure-relay/relay-what-is-it.md). Azure Relay creates a channel between the gateway and the calling service, but doesn't store any data. All data that travels through the gateway is encrypted.
 
 :::image type="content" source="./media/install-on-premises-data-gateway/how-on-premises-data-gateway-works-flow-diagram.png" alt-text="Architecture diagram shows an on-premises data gateway and data flow between cloud services and on-premises data sources." border="false":::
 
@@ -265,9 +328,9 @@ These steps describe what happens when you interact with an element that's conne
 
 1. The cloud service creates a query, along with the encrypted credentials for the data source. The service then sends the query and credentials to the gateway queue for processing.
 
-1. The gateway cloud service analyzes the query and pushes the request to Service Bus messaging.
+1. The gateway cloud service analyzes the query and pushes the request to Azure Relay.
 
-1. Service Bus messaging sends the pending requests to the gateway.
+1. Azure Relay sends the pending requests to the gateway when the gateway periodically polls for them.
 
 1. The gateway gets the query, decrypts the credentials, and connects to one or more data sources with those credentials.
 
@@ -283,7 +346,7 @@ A stored credential is used to connect from the gateway to on-premises data sour
 
 ### Microsoft Entra ID
 
-Microsoft cloud services use [Microsoft Entra ID](../active-directory/fundamentals/active-directory-whatis.md) to authenticate users. A Microsoft Entra tenant contains usernames and security groups. Typically, the email address that you use for sign-in is the same as the UPN for your account.
+Microsoft cloud services use [Microsoft Entra ID](/entra/fundamentals/whatis) to authenticate users. A Microsoft Entra tenant contains usernames and security groups. Typically, the email address that you use for sign-in is the same as the UPN for your account.
 
 ### What is my UPN?
 
@@ -319,7 +382,7 @@ Here are ways that you can match your on-premises Active Directory accounts with
 
 ## Next steps
 
-* [Connect to on-premises data from logic app workflows](logic-apps-gateway-connection.md)
+* [Connect to on-premises data from logic app workflows](connect-on-premises-data-sources.md)
 * [Enterprise integration features](logic-apps-enterprise-integration-overview.md)
 * [Managed connectors for Azure Logic Apps](../connectors/managed.md)
 * [Built-in connectors for Azure Logic Apps](../connectors/built-in.md)

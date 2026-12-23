@@ -54,8 +54,20 @@ The **Operations mapping** section describes how each source component maps to a
 |------------------|-----------------------------|----------------|--------------|-------|
 | Receive port (FILE) | **File System** trigger named **When a file is added or modified** | Built-in | Runtime native | Choose the *built-in* version that runs in the same process as the Azure Logic Apps runtime. The *shared* version runs in multitenant Azure. <br><br>For more information, see: <br><br>- [Connect to on-premises file systems from Azure Logic Apps](../../connectors/file-system.md?tabs=standard) <br>- [File System built-in connector reference](/azure/logic-apps/connectors/built-in/reference/filesystem/) |
 | Send port (HTTP) | **HTTP** action | Built-in | Runtime native | For more information, see [Call external HTTP or HTTPS endpoints from Azure Logic Apps](../../connectors/connectors-native-http.md?tabs=standard). |
+| SQL Server adapter or connector | **SQL Server** trigger or action, such as **Execute stored procedure** | Built-in | Runtime native | Doesn't require the on-premises data gateway. For more information, see [Connect to SQL databases from Azure Logic Apps](../../connectors/connectors-create-api-sqlazure.md?tabs=standard). |
+| IBM MQ adapter or connector | **MQ** trigger or action, such as **Receive message** or **Send message** | Built-in | Runtime native | Doesn't require the on-premises data gateway. For more information, see [Connect to IBM MQ from Azure Logic Apps](../../connectors/connectors-create-api-mq.md?tabs=standard). |
+| IBM DB2 adapter or connector | **DB2** action, such as **Execute query** | Built-in | Runtime native | Doesn't require the on-premises data gateway. The connector has no triggers. For more information, see [Connect to IBM DB2 from Azure Logic Apps](../../connectors/connectors-create-api-db2.md?tabs=standard). |
+| SAP adapter or connector | **SAP** trigger or action, such as **[IDoc] Send document to SAP** or **[RFC] Call function in SAP** | Built-in | Runtime native | Doesn't require the on-premises data gateway. For more information, see [Connect to SAP from Azure Logic Apps](../connectors/sap.md?tabs=standard). |
 | Orchestration shape (Transform) | **XML Operations** action named **Transform XML** | Built-in | Runtime native | For more information, see [Transform XML in Azure Logic Apps](../logic-apps-enterprise-integration-transform.md?tabs=standard). |
-| Custom pipeline component | An **Azure Functions** function <br>-or- <br>A .NET local function | Built-in | Custom | Requires code migration. <br><br>For more information, see: <br><br>- [Call Azure Functions from Azure Logic Apps](../call-azure-functions-from-workflows.md?tabs=standard) <br>- [Create and run .NET code from Standard workflows in Azure Logic Apps](../create-run-custom-code-functions.md) |
+| Custom pipeline component | A .NET local function (recommended for workflow-specific code) <br>-or- <br>An **Azure Functions** function (for code that's shared across apps or needs independent scaling, deployment, or versioning) | Built-in | Custom | Requires code migration. Local functions run in your Standard logic app and don't need a separate Azure Functions resource. They don't support BizTalk pipeline components that implement streaming. <br><br>For more information, see: <br><br>- [Create and run .NET code from Standard workflows in Azure Logic Apps](../create-run-custom-code-functions.md) <br>- [Call Azure Functions from Azure Logic Apps](../call-azure-functions-from-workflows.md?tabs=standard) |
+
+> [!IMPORTANT]
+>
+> When you review the plan, check that operations use built-in connectors where available. Built-in connectors
+> don't use the on-premises data gateway, but your logic app must have network access to your on-premises
+> systems. If the plan includes a managed connector or the gateway for a system that has a built-in connector,
+> confirm that you need an operation or authentication type that the built-in connector doesn't support. For
+> more information, see [Do you need the data gateway?](../install-on-premises-data-gateway-workflows.md#gateway-required)
 
 ### Migration gaps
 

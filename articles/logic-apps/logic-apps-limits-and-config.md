@@ -563,13 +563,18 @@ The following tables list the values for the number of artifacts limited to each
 
 ### B2B protocol (AS2, X12, EDIFACT) message size
 
-The following table lists the message size limits that apply to B2B protocols:
+The following table summarizes message size limits for B2B encode and decode operations in Consumption and Standard workflows.
 
 | Name | Multitenant | Single-tenant | Notes |
 |------|-------------|---------------|-------|
-| AS2 | v2 - 100 MB<br>v1 - 25 MB | Unavailable | Applies to decode and encode |
-| X12 | 50 MB | Unavailable | Applies to decode and encode |
-| EDIFACT | 50 MB | Unavailable | Applies to decode and encode |
+| AS2 | v2 - 100 MB<br>v1 - 25 MB | Built-in v2 connector: Message size limit not specified | Applies to decode and encode |
+| X12 | 50 MB | Built-in connector: Can process messages larger than 50 MB in some configurations | Applies to decode and encode. See the note below. |
+| EDIFACT | 50 MB | Built-in connector: 100 MB by default | Applies to decode and encode. For single-tenant, higher compute tiers might support larger payloads. |
+
+> [!NOTE]
+> For X12 in Standard workflows, the effective message size limit depends on the operation, the input and output sizes, and the hosting plan and workflow configuration. Decoding can produce XML substantially larger than the original EDI message. Test with representative messages on your chosen hosting plan.
+>
+> [Chunking](logic-apps-handle-large-messages.md) can help transfer large payloads between actions that support it. Actions that don't support chunking are still subject to their own message size limits.
 
 <a name="configuration"></a>
 <a name="firewall-ip-configuration"></a>

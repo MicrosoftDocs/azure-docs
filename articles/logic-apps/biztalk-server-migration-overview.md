@@ -55,6 +55,8 @@ Logic Apps Standard provides most of the core capabilities needed to modernize B
 > [!IMPORTANT]
 >
 > Use built-in connectors by default. Built-in connectors run in the Standard runtime, don't incur per-call connector charges, and reduce dependency on Azure-hosted connector services. Use a managed connector, custom connector, or external API only when no built-in connector supports your required operations, authentication method, or hosting option. For the current list, see [Built-in connectors in Azure Logic Apps](../connectors/built-in.md).
+>
+> Built-in connectors don't use the on-premises data gateway, so don't include the gateway in your target architecture by default. Instead, plan network access from your Standard logic app to your on-premises systems. For more information, see [Do you need the data gateway?](install-on-premises-data-gateway-workflows.md#gateway-required)
 
 ## Reasons to migrate
 
