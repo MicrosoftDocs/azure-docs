@@ -5,7 +5,7 @@ services: application gateway
 author: diberry
 ms.service: azure-application-gateway-containers
 ms.topic: how-to
-ms.date: 12/22/2026
+ms.date: 12/23/2026
 ms.author: diberry
 # Customer intent: As a cloud architect, I want to deploy and configure WebSocket support with Application Gateway for Containers, so that I can ensure reliable communication between my applications and backend services.
 ---
@@ -36,7 +36,7 @@ WebSocket protocol has no specific implementation with Gateway API for configura
    - One service called `websocket-backend` in the `test-infra` namespace
    - One deployment called `websocket-backend` in the `test-infra` namespace
 
-   The Service exposes port `8082` and forwards traffic to container port `3000`. The `appProtocol: kubernetes.io/ws` setting identifies the backend protocol as WebSocket.
+   The service exposes port `8082` and forwards traffic to container port `3000`. The `appProtocol: kubernetes.io/ws` setting identifies the backend protocol as WebSocket.
 
 ## Deploy the required Gateway API resources
 
