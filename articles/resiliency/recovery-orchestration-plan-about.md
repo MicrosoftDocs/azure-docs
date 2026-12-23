@@ -90,10 +90,54 @@ Add Azure Automation runbooks as prescripts and postscripts. You can also add 
 
 ## Role-based access control
 
-To create and manage a Recovery Plan, you need one of the following roles:
+Recovery Orchestration Plans use two separate sets of permissions:
 
-- Azure Resilience Management Recovery Contributor
-- Azure Resilience Management Recovery Administrator
+- **User permissions** control who can create, manage, and run operations such as failover and reprotect on a recovery plan.
+- **Managed identity permissions** control what the plan's managed identity can do on the service group and on the resources in the plan. The managed identity performs the recovery operations on those resources.
+
+### User roles
+
+The following built-in roles provide different levels of access to Recovery Orchestration Plans for users:
+
+| **Role** | **Description** |
+|---|---|
+| Azure Resilience Management Recovery Administrator | Create, update, and delete recovery plans and run recovery operations. Can also create role assignments allowed by the role's conditions. |
+| Azure Resilience Management Recovery Contributor | Create, update, and delete recovery plans; run plan readiness check and recovery operations such as failover and re-protect; and manage recovery jobs. |
+| Azure Resilience Management Recovery Operator | View recovery plans and run recovery plan actions, such as readiness checks, failover, and reprotect. Doesn't allow creating, updating, or deleting recovery plans. |
+| Azure Resilience Management Recovery Reader | Read-only role to view recovery plans, resources in the plan, and recovery jobs and their status. |
+
+### Managed identity permissions
+
+The recovery orchestration service automatically assigns any missing roles that the recovery plan's managed identity needs on the service group and on the Azure resources included in the recovery plan. The service makes these role assignments when:
+
+- You create or update a recovery plan.
+- You run an on-demand readiness check on a recovery plan.
+
+The service makes these role assignments by using the signed-in user's permissions. For the automatic role assignments to succeed, the signed-in user must have [Owner](/azure/role-based-access-control/built-in-roles/privileged#owner), [User Access Administrator](/azure/role-based-access-control/built-in-roles/privileged#user-access-administrator), or equivalent permissions to grant the required roles at the relevant scopes.
+
+You can also assign the roles to the managed identity directly.
+
+The service assigns the following roles to the plan's managed identity:
+
+| **Scope** | **Roles** |
+|---|---|
+| Each Subscription that has a configured recovery resource | Reader, Service Group Member Relationship Contributor |
+| Recovery plan's service group | Service Group Contributor, Service Group Reader |
+
+The service also assigns the following roles, based on the protection solution for each resource in the plan:
+
+| **Protection solution** | **Scope** | **Roles** |
+|---|---|---|
+| Azure Site Recovery | Recovery Services vault that contains the protected VM | Site Recovery Operator, Reader |
+| Azure Site Recovery | On the Subscription in which Recovery Services Vault exists | Cost Management Contributor |
+| Zone-resilient VM | The individual VM | Virtual Machine Contributor |
+| Zone-resilient VM | The VM's subscription | Reader |
+| Custom runbook (used as Protection solution or in a Group action) | Automation account that contains the runbook | Automation Job Operator |
+
+> [!IMPORTANT]
+> When different users perform update or readiness check operations on the recovery plan, the service adds the roles to the managed identity for any new resources in the service group that the user has access to. This auto-assignment is possible only when the user performing the operation has Owner, User Access Administrator, or equivalent permissions to grant the required roles at the relevant scopes.
+>
+> Any user with Azure Resilience Management Recovery Operator, Azure Resilience Management Recovery Contributor, or Azure Resilience Management Recovery Administrator can run failover on the plan. They can fail over every resource in the plan through the managed identity, including resources that the user can't manage directly.
 
 ## Related content
 
