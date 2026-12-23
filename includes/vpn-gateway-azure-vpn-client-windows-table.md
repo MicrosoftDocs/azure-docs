@@ -8,6 +8,7 @@ ms.topic: include
 
 | Version | Release Date | New in this release |
 |---|---|---|
+| 4.0.11.0 | Dec 2026 | Security improvement: <br> -  Improved security by enforcing server hostname validation, even when certificate pinning is disabled 
 | 4.0.8.0 | Oct 2026 | - Accessibility improvements <br> - Improved UI error messages and toast notifications for scenarios requiring user interaction <br> - Added the ability to disable certificate pinning from the profile <br> - Improved error messages for failed prerequisite test <br> <br> Some bug fixes and reliability improvements: <br> - Improved badge notification behavior by resolving sync issues and clearing the badge when the app is closed <br> - Improved system tray reliability by addressing issues caused by concurrent updates 
 | 4.0.5.0 | Feb 2026 | - Device SSO authentication enabled <br> - Reduced the toast notification frequency for certain user interaction required scenarios
 | 4.0.4.0 | Nov 2025 | - Accessibility Improvements - Narrator improvements, keyboard use improvements, color contrast improvements <br> - UI error messages enhancements <br> <br> Major Bug Fixes <br> - Fixed frequent disconnects occurring due to the Windows Push Notification Service unavailability <br> - Fix for preventing Port Already Open Issue <br>  - Fixed one cause of connection failure due to Key Material sent error 
