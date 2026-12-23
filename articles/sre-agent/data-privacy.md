@@ -16,7 +16,7 @@ This article explains how the SRE Agent handles your data, including where it st
 Azure SRE Agent supports multiple AI model providers for investigations, incident response, and operational automation. Anthropic is one of the available providers and operates as a non-Microsoft provider managed by Microsoft.
 
 > [!IMPORTANT]
-> Global Anthropic inference isn't covered by Microsoft's EU Data Boundary commitments. When you explicitly select **Anthropic (EU data zone)** in a supported region, Claude inference respects Microsoft's EU Data Boundary commitments.
+> When you select **Anthropic (EU data zone)** in a supported region, inference respects Microsoft's EU Data Boundary commitments. Global Anthropic inference isn't covered by these commitments.
 
 ## Data residency
 
