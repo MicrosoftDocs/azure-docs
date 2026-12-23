@@ -145,7 +145,7 @@ SUSE Linux Enterprise Server 15 | 15, SP1, SP2, SP3, SP4, SP5, SP6, SP7. [(Suppo
 SUSE Linux Enterprise Server 16 | [(Supported kernel versions.)](#supported-suse-linux-enterprise-server-16-kernel-versions-for-azure-vms)
 SUSE Linux Enterprise Server 11 | SP3.<br/><br/> Upgrade of replicating machines from SP3 to SP4 isn't supported. If a replicated machine was upgraded, disable replication and re-enable replication after the upgrade.
 SUSE Linux Enterprise Server 11 | SP4.
-Oracle Linux | 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, [7.7](https://support.microsoft.com/help/4531426/update-rollup-42-for-azure-site-recovery), [7.8](https://support.microsoft.com/help/4573888/), [7.9](https://support.microsoft.com/help/4597409), [8.0](https://support.microsoft.com/help/4573888/), [8.1](https://support.microsoft.com/help/4573888/), [8.2](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8), [8.3](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8) (running the Red Hat-compatible kernel or Unbreakable Enterprise Kernel (UEK) Release 3, 4, 5, and 6 (UEK3, UEK4, UEK5, UEK6), [8.4](https://support.microsoft.com/topic/update-rollup-59-for-azure-site-recovery-kb5008707-66a65377-862b-4a4c-9882-fd74bdc7a81e), 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 10.0, 10.1, 10.2, 10.3). <br/><br/>Unbreakable Enterprise Kernel Release 7 (UEK7) is supported from 8.7.<br/><br/>8.1 (running on all UEK kernels and the Red Hat kernel <= 3.10.0-1062.* is supported in [9.35](https://support.microsoft.com/help/4573888/). Support for the rest of the Red Hat kernels is available in [9.36](https://support.microsoft.com/help/4578241/).) <br/><br/> Oracle Linux 9.x and 10.x are supported for the [following kernel versions](#supported-red-hat-linux-kernel-versions-for-oracle-linux-on-azure-vms).
+Oracle Linux | 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, [7.7](https://support.microsoft.com/help/4531426/update-rollup-42-for-azure-site-recovery), [7.8](https://support.microsoft.com/help/4573888/), [7.9](https://support.microsoft.com/help/4597409), [8.0](https://support.microsoft.com/help/4573888/), [8.1](https://support.microsoft.com/help/4573888/), [8.2](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8), [8.3](https://support.microsoft.com/topic/update-rollup-55-for-azure-site-recovery-kb5003408-b19c8190-5f88-43ea-85b1-d9e0cc5ca7e8) (running the Red Hat-compatible kernel or Unbreakable Enterprise Kernel (UEK) Release 3, 4, 5, and 6 (UEK3, UEK4, UEK5, UEK6), [8.4](https://support.microsoft.com/topic/update-rollup-59-for-azure-site-recovery-kb5008707-66a65377-862b-4a4c-9882-fd74bdc7a81e), 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 10.0, 10.1, 10.2, 10.3). <br/><br/> Oracle Linux 9.x and 10.x are supported for the [following kernel versions](#supported-red-hat-linux-kernel-versions-for-oracle-linux-on-azure-vms).<br/><br/>**Unbreakable Enterprise Kernels (UEK)**<br/>Site Recovery supports Oracle Linux `9.*` with any UEK7 and UEK8 kernels and Oracle Linux `10.*` with any UEK8 kernels.
 Rocky Linux | [See supported versions](#supported-rocky-linux-kernel-versions-for-azure-vms).
 Alma Linux | [See supported versions](#supported-alma-linux-kernel-versions-for-azure-vms).
 
@@ -208,12 +208,12 @@ Enabling replication when you create a VM deployment workflow isn't supported fo
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-RHEL 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+RHEL 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
 RHEL 10.0 <br> RHEL 10.1 <br> RHEL 10.2 | 9.68 | Same as before |
 RHEL 10.0 <br> RHEL 10.1 <br> RHEL 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later|
 RHEL 10.0 <br> RHEL 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
 |||
-RHEL 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+RHEL 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 <br> RHEL 9.8 | 9.68 | Same as before |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 <br> RHEL 9.8 | 9.67 | 5.14.0-687.5.1 and later |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 | 9.66 | 5.14.0-611.5.1 and later |
@@ -365,8 +365,8 @@ SUSE Linux Enterprise Server 16 | 9.67| [Supported kernels](https://github.com/A
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-Oracle Linux 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
-Oracle Linux 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+Oracle Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+Oracle Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
 Oracle Linux 10 <br> Oracle Linux 10.1 <br> Oracle Linux 10.2 | 9.68 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later <br> 6.12.0-211.7.1 or later |
 Oracle Linux 10 <br> Oracle Linux 10.1 | 9.67 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later |
 |||
@@ -382,8 +382,8 @@ Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-Rocky Linux 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
-Rocky Linux 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+Rocky Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+Rocky Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 <br> Rocky Linux 10.2 | 9.68 | Same as before |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 <br> Rocky Linux 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
@@ -401,8 +401,8 @@ Rocky Linux 9.0 <br> Rocky Linux 9.1 |9.62 | 5.14.0-70.97.1.el9_0.x86_64 <br> 5.
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-Alma Linux 10.3 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
-Alma Linux 9.9 | 9.69 | [Supported kernels](https://github.com/Azure/Azure-SiteRecovery/blob/main/MobilityAgent/AzureToAzure/SupportedKernels/) |
+Alma Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+Alma Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
 Alma Linux 10.0 <br> Alma Linux 10.1 <br> Alma Linux 10.2 | 9.68 | Same as before |
 Alma Linux 10.0 <br> Alma Linux 10.1 <br> Alma Linux 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later|
 Alma Linux 10.0 <br> Alma Linux 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
