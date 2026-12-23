@@ -51,6 +51,7 @@ Number of AAUs consumed per 1 million tokens:
 | Model | Input | Output | Cache read | Cache write |
 |-------|-------|--------|------------|-------------|
 | Claude Opus 5.5 | 80 AAUs | 400 AAUs | 4 AAUs | 100 AAUs |
+| Claude Sonnet 5.5 | 40 AAUs | 200 AAUs | 2 AAUs | 50 AAUs |
 | Claude Opus 4.6 and 5 | 100 AAUs | 500 AAUs | 10 AAUs | 125 AAUs |
 | GPT-6 Sol and GPT-5.6 Terra | 40 AAUs | 200 AAUs | 4 AAUs | 50 AAUs |
 | GPT 5.3 Codex | 35 AAUs | 280 AAUs | 3.5 AAUs | 0 AAUs |
@@ -66,6 +67,12 @@ Number of AAUs consumed per 1 million tokens:
 - **Only processing time counts.** Time the agent spends waiting for your response isn't billed as active flow.
 - **Active flow resets monthly.** Your AAU consumption counter resets at the beginning of each calendar month.
 - **Set provider at agent level.** Configure the model provider (Anthropic, OpenAI, and others) in your agent's settings. The corresponding model determines your AAU rates.
+
+For current rates, see [Azure SRE Agent pricing](https://azure.microsoft.com/pricing/details/sre-agent/). To configure the EU data zone, see [Model provider selection](model-provider-selection.md#configure-anthropic-inference-in-the-eu).
+
+#### Anthropic EU data zone
+
+With **Anthropic (EU data zone)**, multiply the token-based AAU rates in the table by 1.1 (a 10% increase). For example, 1 million Claude Opus 5.5 input tokens consume 88 AAUs instead of 80. The multiplier doesn't apply to always-on usage.
 
 ## Active flow by task type
 
@@ -149,11 +156,11 @@ Every time your agent performs work, it tracks the LLM tokens consumed across al
 
 ### Does the provider I choose affect my costs?
 
-Set the model provider (Anthropic, OpenAI, and others) at the agent level. It determines which AAU rates apply. Different models have different rates. See the [AAU rates table](#aau-rates-by-model) for current rates.
+Set the model provider (Anthropic, OpenAI, and others) at the agent level. Your model and inference configuration determine which AAU rates apply. Different models have different rates. See the [AAU rates table](#aau-rates-by-model) for details and [Azure SRE Agent pricing](https://azure.microsoft.com/pricing/details/sre-agent/) for current prices.
 
 ### Which model should I choose?
 
-Claude Opus 4.6 has higher AAU rates but typically produces more thorough investigations with fewer reasoning steps. For complex incident investigations and root cause analysis, Opus often reaches a conclusion in fewer tool calls, which can offset the higher per-token rate. GPT models are a good choice for simpler, high-volume tasks like scheduled compliance checks where cost efficiency matters more than depth. You can change your model provider at any time in **Settings** > **General** and compare results.
+Claude Opus 4.6 has higher AAU rates but typically produces more thorough investigations with fewer reasoning steps. For complex incident investigations and root cause analysis, Opus often reaches a conclusion in fewer tool calls, which can offset the higher per-token rate. GPT models are a good choice for simpler, high-volume tasks like scheduled compliance checks where cost efficiency matters more than depth. You can change your model provider at any time in **Settings** > **Basics** > **Model provider** and compare results.
 
 ### Do I get charged when the agent is waiting for me to respond?
 
