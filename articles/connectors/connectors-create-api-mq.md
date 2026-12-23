@@ -93,16 +93,15 @@ For more information, review the [MQ managed connector reference](/connectors/mq
 
 * An Azure account and subscription. If you don't have an Azure subscription, [sign up for a free Azure account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 
-* To connect with an on-premises MQ server, you must [install the on-premises data gateway](../logic-apps/logic-apps-gateway-install.md) on a server within your network. For the MQ connector to work, the server with the on-premises data gateway also must have .NET Framework 4.6 installed.
+* For an on-premises MQ server, the requirements depend on the connector that you use:
 
-  After you install the gateway, you must also create a data gateway resource in Azure. The MQ connector uses this resource to access your MQ server. For more information, review [Set up the data gateway connection](../logic-apps/logic-apps-gateway-connection.md). 
+  * MQ built-in connector (Standard workflows only): You don't need the on-premises data gateway, but your logic app must have network access to your MQ server. Use this connector when it meets your requirements. For more information, see [Do you need the data gateway?](../logic-apps/install-on-premises-data-gateway-workflows.md#gateway-required)
 
-  > [!NOTE]
-  >
-  > You don't need the gateway in the following scenarios:
-  > 
-  > * Your MQ server is publicly available or available in Azure.
-  > * You're going to use the MQ built-in connector, not the managed connector.
+  * MQ managed connector (deprecated and unavailable starting August 2026): You must [install the on-premises data gateway](../logic-apps/install-on-premises-data-gateway-workflows.md) on a server within your network. For the managed connector to work, the server with the on-premises data gateway also must have .NET Framework 4.6 installed.
+
+    After you install the gateway, you must also create a data gateway resource in Azure. The managed connector uses this resource to access your MQ server. For more information, review [Set up the data gateway connection](../logic-apps/connect-on-premises-data-sources.md).
+
+  If your MQ server is publicly available or available in Azure, you don't need the gateway for either connector.
 
 * The logic app resource and workflow where you want to access your MQ server.
 

@@ -223,7 +223,7 @@ When you're satisfied with your migration plan, start the Conversion stage to cr
    | 3 | **Convert Output Schema** | Migrates the *OutputSchema.xsd* file from BizTalk format, which is UTF-16 with BizTalk annotations, to standard XSD, which is UTF-8 without BizTalk annotations. |
    | 4 |**Generate \<*connector-name*\> Connections** | Creates or updates the *connections.json* file that contains the configurations for each required connection. |
    | 5 | **Generate \<*workflow-name*\> Workflow** | Creates the *workflow.json* file that contains the Standard workflow definition in Azure Logic Apps for the logical flow group. |
-   | 6 | **Generate Local Functions (\<*function-names*\>)** | Creates .NET 8 local functions for custom logic in the source code. |
+   | 6 | **Generate Local Functions (\<*function-names*\>)** | Creates .NET 10 local functions for custom logic in the source code. |
    | 7 | **Validate Runtime (func start)** | Validates the logic app project by running `func start` to confirm that all functions and workflows are ready. |
    | 8 | **E2E Testing (Happy Path & Error Path)** | Runs end-to-end tests for the happy path, error path, and field-level validation. |
    | 9 | **Black Box Tests (Optional)** | Runs tests that use external test data that you provide. |
