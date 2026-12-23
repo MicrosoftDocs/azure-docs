@@ -82,7 +82,7 @@ For example, a `Counter` entity function might be used for keeping score in an o
 
 ::: zone pivot="durable-functions"
 
-Don't use `.` or `..` as the entire entity key when reading entity state or signaling an entity with the JavaScript or Python Durable Functions client. You can use periods within a key, such as `order.123`.
+Don't use `.` or `..` as the entire entity name or key when using the JavaScript or Python Durable Functions client. You can use periods within a name or key, such as `order.123`.
 
 ::: zone-end
 
