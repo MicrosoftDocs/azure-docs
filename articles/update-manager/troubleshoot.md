@@ -2,7 +2,7 @@
 title: Troubleshoot Known Issues with Azure Update Manager
 description: This article provides details on known issues and how to troubleshoot any problems with Azure Update Manager.
 ms.service: azure-update-manager
-ms.date: 02/17/2025
+ms.date: 12/22/2026
 ms.topic: troubleshooting-known-issue
 author: diberry
 ms.author: diberry
@@ -202,6 +202,23 @@ If you see an `HRESULT` error code, double-click the exception displayed in red 
 Reviewing the `%Windir%\Windowsupdate.log` file can also help you determine possible causes. For more information about how to read the log, see [Windows Update log files](https://support.microsoft.com/help/902093/how-to-read-the-windowsupdate-log-file).
 
 You can also download and run the [Windows Update troubleshooter](https://support.microsoft.com/help/4027322/windows-update-troubleshooter) to check for any problems with Windows Update on the machine. The troubleshooter works on both Windows clients and Windows Server.
+
+## Auto assessment restart logs Event ID 7034
+
+### Issue
+
+On Azure machines that have both periodic assessment and automatic patching enabled, you might see the following error in the Windows System event log about once every three days:
+
+- **Event ID:** `7034`
+- **Message:** `The AutoAssessmentService terminated unexpectedly`
+
+### Cause
+
+When automatic patching is enabled, Update Manager periodically calls Configure Patching to correct any patching settings that have deviated from the configured settings. This call occurs about once every three days and intentionally restarts `AutoAssessmentService`, which generates the event.
+
+### Resolution
+
+This event has no functional impact on automatic assessment. If it occurs on a machine with both periodic assessment and automatic patching enabled, no action is required; you can ignore the event. If you experience assessment or patching issues, follow the other troubleshooting guidance in this article.
 
 ## You get an internal execution error
 
