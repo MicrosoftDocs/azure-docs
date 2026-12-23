@@ -7,7 +7,7 @@ author: jjdeshay
 ms.assetid: d0a272a9-ed01-4f4c-a0b3-bd5e841bdd77
 ms.service: azure-cloud-services-classic
 ms.topic: concept-article
-ms.date: 12/18/2026
+ms.date: 12/23/2026
 ms.update-cycle: 3650-days
 ms.author: jjdeshay
 ms.custom: compute-evergreen
@@ -27,7 +27,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 | Rel 26-12 | [5143581] | Latest Cumulative Update (LCU), out-of-band | [5.125] | 10-Dec-26 |
 | Rel 26-12 | [5143582] | Latest Cumulative Update (LCU), out-of-band | [6.101] | 10-Dec-26 |
 | Rel 26-12 | [5143584] | Latest Cumulative Update (LCU), out-of-band | [7.71] | 10-Dec-26 |
-| Rel 26-12 | [5137295] | Cumulative Update for .NET Framework 4.8 | [5.125] | 08-Dec-26 |
 | Rel 26-12 | [5137290] | Cumulative Update for .NET Framework 3.5 and 4.7.2 | [6.101] | 08-Dec-26 |
 | Rel 26-12 | [5137287] | Cumulative Update for .NET Framework 3.5 and 4.8 | [7.71] | 08-Dec-26 |
 | Rel 26-12 | [5134638] | Servicing Stack Update (SSU) | [5.125] | 08-Dec-26 |
@@ -37,7 +36,6 @@ The following tables show the Microsoft Security Response Center (MSRC) updates 
 [5143581]: https://support.microsoft.com/help/5143581
 [5143582]: https://support.microsoft.com/help/5143582
 [5143584]: https://support.microsoft.com/help/5143584
-[5137295]: https://support.microsoft.com/help/5137295
 [5137290]: https://support.microsoft.com/help/5137290
 [5137287]: https://support.microsoft.com/help/5137287
 [5134638]: https://support.microsoft.com/help/5134638
