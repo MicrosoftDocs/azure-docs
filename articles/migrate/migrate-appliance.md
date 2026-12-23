@@ -73,7 +73,7 @@ C:\>CertUtil -HashFile C:\Users\administrator\Desktop\AzureMigrateInstaller.zip 
 
     | Algorithm  | Download  | SHA256  | 
     | --- | --- | --- |
-    | VMware- OVA file (12.8 GB)  | [Latest version](https://go.microsoft.com/fwlink/?linkid=2191954)  | 5E94BF55CAC7E209188478734359469A3C9EBC424A9DA191A53FE6425ED6738F   |
+    | VMware- OVA file (12.8 GB)  | [Latest version](https://go.microsoft.com/fwlink/?linkid=2191954)  | 746FC17683D97943D322BECF468FDFF125E9C8204A378EB4BFEB46C2FC5D04A4   |
 
     - Use the VHD file to set up the Hyper-V appliance in Azure public cloud.
 
