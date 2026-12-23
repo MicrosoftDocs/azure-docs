@@ -51,7 +51,7 @@ For processing locations and Microsoft's EU Data Boundary (EUDB) commitments, se
 |----------|-------------|
 | **Azure OpenAI** | Within Azure. For agents deployed in EU and EFTA regions, inference stays within Microsoft's EU Data Boundary. |
 | **OpenAI** (OpenAI Direct) | OpenAI processes eligible requests from [supported European regions](supported-regions.md#model-provider-availability-in-europe) in the EU and EFTA. Inference can occur globally elsewhere. |
-| **Anthropic** | Globally or within Anthropic's EU data zone, not necessarily in the agent's Azure region. |
+| **Anthropic** | Global inference isn't covered by Microsoft's EU Data Boundary commitments. When you select **Anthropic (EU data zone)**, Claude inference respects those commitments and runs within Anthropic's EU data zone, not necessarily in your agent's Azure region. |
 
 ## Configure Anthropic inference in the EU
 
