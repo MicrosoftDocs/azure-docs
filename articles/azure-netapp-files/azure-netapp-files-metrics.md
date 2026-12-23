@@ -332,7 +332,7 @@ Azure NetApp Files provides metrics on allocated storage, actual storage usage, 
 > * Volume replication metrics are currently populated for replication destination volumes and not the source of the replication relationship.
 
 - *Is volume replication status healthy*   
-    The condition of the replication relationship. A healthy state is denoted by `1`. An unhealthy state is denoted by `0`.
+    The condition of the replication relationship. A healthy state is denoted by `1`. An unhealthy state is denoted by `0`. For more information about interpreting healthy and unhealthy replication states, including scenarios where a replication relationship temporarily reports an unhealthy status while a transfer is still in progress, see [Display health and monitor status of replication relationship in Azure NetApp Files](cross-region-replication-display-health-status.md).
 
 - *Is volume replication transferring*    
     Whether the status of the volume replication is transferring. 
@@ -341,7 +341,7 @@ Azure NetApp Files provides metrics on allocated storage, actual storage usage, 
     The delay between when data is written to the source volume and when it’s available on the destination volume.
 
 > [!NOTE]
-> When assessing the health status of the volume replication, consider the volume replication lag time. If the lag time is greater than the replication schedule, the replication volume won't catch up to the source. To resolve this issue, adjust the replication schedule. 
+> When assessing the health status of the volume replication, consider the volume replication lag time. If the lag time is greater than the replication schedule, the replication volume doesn't catch up to the source before the next scheduled update starts. To resolve this issue, adjust the replication schedule. 
 
 - *Volume replication last transfer duration*   
     The time taken for the most recent replication session to transfer all changed data (example: blocks, snapshots) from the source volume to the destination volume. 
