@@ -208,12 +208,12 @@ Enabling replication when you create a VM deployment workflow isn't supported fo
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-RHEL 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+RHEL 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and later |
 RHEL 10.0 <br> RHEL 10.1 <br> RHEL 10.2 | 9.68 | Same as before |
 RHEL 10.0 <br> RHEL 10.1 <br> RHEL 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later|
 RHEL 10.0 <br> RHEL 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
 |||
-RHEL 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
+RHEL 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and later |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 <br> RHEL 9.8 | 9.68 | Same as before |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 <br> RHEL 9.8 | 9.67 | 5.14.0-687.5.1 and later |
 RHEL 9.0 <br> RHEL 9.1 <br> RHEL 9.2 <br> RHEL 9.3 <br> RHEL 9.4 <br> RHEL 9.5 <br> RHEL 9.6 <br>  RHEL 9.7 | 9.66 | 5.14.0-611.5.1 and later |
@@ -366,11 +366,11 @@ SUSE Linux Enterprise Server 16 | 9.67| [Supported kernels](https://github.com/A
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-Oracle Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+Oracle Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and later |
 Oracle Linux 10 <br> Oracle Linux 10.1 <br> Oracle Linux 10.2 | 9.68 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later <br> 6.12.0-211.7.1 or later |
 Oracle Linux 10 <br> Oracle Linux 10.1 | 9.67 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later |
 |||
-Oracle Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
+Oracle Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and later |
 Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9.3 <br> Oracle Linux 9.4 <br> Oracle Linux 9.5 <br> Oracle Linux 9.6 <br> Oracle Linux 9.7 <br> Oracle Linux 9.8 | 9.68 | 5.14.0-687.5.1 and later |
 Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9.3 <br> Oracle Linux 9.4 <br> Oracle Linux 9.5 <br> Oracle Linux 9.6 <br> Oracle Linux 9.7 | 9.67 | 5.14.0-611.5.1 and later |
 Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9.3 <br> Oracle Linux 9.4 <br> Oracle Linux 9.5 <br> Oracle Linux 9.6 | 9.66 | 5.14.0-570.12.1 and later |
@@ -383,12 +383,12 @@ Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-Rocky Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+Rocky Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and later |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 <br> Rocky Linux 10.2 | 9.68 | Same as before |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 <br> Rocky Linux 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later |
 Rocky Linux 10.0 <br> Rocky Linux 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
 |||
-Rocky Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
+Rocky Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and later |
 Rocky Linux 9.0 <br> Rocky Linux 9.1 <br> Rocky Linux 9.2 <br> Rocky Linux 9.3 <br> Rocky Linux 9.4 <br> Rocky Linux 9.5 <br> Rocky linux 9.6 <br> Rocky linux 9.7 <br> Rocky linux 9.8 | 9.68 | Same as before |
 Rocky Linux 9.0 <br> Rocky Linux 9.1 <br> Rocky Linux 9.2 <br> Rocky Linux 9.3 <br> Rocky Linux 9.4 <br> Rocky Linux 9.5 <br> Rocky linux 9.6 <br> Rocky linux 9.7 <br> Rocky linux 9.8 | 9.67 | 5.14.0-687.5.1 and later |
 Rocky Linux 9.0 <br> Rocky Linux 9.1 <br> Rocky Linux 9.2 <br> Rocky Linux 9.3 <br> Rocky Linux 9.4 <br> Rocky Linux 9.5 <br>  Rocky linux 9.6 <br> Rocky linux 9.7 | 9.66 | 5.14.0-611.5.1 and later |
@@ -402,12 +402,12 @@ Rocky Linux 9.0 <br> Rocky Linux 9.1 |9.62 | 5.14.0-70.97.1.el9_0.x86_64 <br> 5.
 
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
-Alma Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
+Alma Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and later |
 Alma Linux 10.0 <br> Alma Linux 10.1 <br> Alma Linux 10.2 | 9.68 | Same as before |
 Alma Linux 10.0 <br> Alma Linux 10.1 <br> Alma Linux 10.2 | 9.67 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later <br> 6.12.0-211.7.1 and later|
 Alma Linux 10.0 <br> Alma Linux 10.1 | 9.66 | 6.12.0-55.9.1 and later <br> 6.12.0-124.8.1 and later |
 |||
-Alma Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
+Alma Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and later |
 Alma Linux 9.0 <br> Alma Linux 9.1 <br> Alma Linux 9.2 <br> Alma Linux 9.3 <br> Alma Linux 9.4 <br> Alma Linux 9.5 <br> Alma Linux 9.6 <br> Alma Linux 9.7 <br> Alma Linux 9.8 | 9.68 | Same as before |
 Alma Linux 9.0 <br> Alma Linux 9.1 <br> Alma Linux 9.2 <br> Alma Linux 9.3 <br> Alma Linux 9.4 <br> Alma Linux 9.5 <br> Alma Linux 9.6 <br> Alma Linux 9.7 <br> Alma Linux 9.8 | 9.67 | 5.14.0-687.5.1 and later |
 Alma Linux 9.0 <br> Alma Linux 9.1 <br> Alma Linux 9.2 <br> Alma Linux 9.3 <br> Alma Linux 9.4 <br> Alma Linux 9.5 <br> Alma Linux 9.6 <br> Alma Linux 9.7 | 9.66 | 5.14.0-611.5.1 and later |
