@@ -39,7 +39,7 @@ You can view replication status on the source volume or the destination volume. 
     ![Replication health status](./media/cross-region-replication-display-health-status/cross-region-replication-health-status.png)
 
 > [!NOTE] 
-> Replication relationship shows health status as *unhealthy* if previous replication jobs aren't complete. This status is a result of larger volumes being transferred with a lower transfer window (for example, a ten-minute transfer time for a larger volume). In this case, the relationship status shows *transferring* and health status shows *unhealthy*.
+> The replication relationship shows health status as *unhealthy* if previous replication jobs aren't complete when a scheduled update starts. This status results from the previously replication update still being in progress. If this status happens, the relationship status shows transferring and health status shows unhealthy, indicating that there wasn't enough time to replicate all changes before the next scheduled updates started. Consider increasing the replication interval if this status happens frequently.
 
 >[!NOTE]
 >When you break the peering relationship, the health status displays as healthy. This is expected. To confirm the broken peering relationship, check that the Mirror state displays broken, and the Relationship status is idle. 

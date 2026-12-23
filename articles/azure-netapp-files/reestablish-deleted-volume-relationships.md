@@ -22,7 +22,7 @@ The re-establish replication operation requires the following conditions:
 * A common replication snapshot exists on both the source and destination volumes. Typically, this snapshot is previously replicated from the source volume.
 * The destination volume is in a clean replication state, meaning that the last replication update completed successfully.
 * If no common replication snapshot exists between the source and destination volumes, the replication relationship can't be re-established. To resume replication, delete the existing destination replication volume and create a new replication relationship, which initiates a new baseline transfer.
-
+* If a backup was taken from a snapshot that exists only on the destination volume, re-establishing the replication deletes that snapshot. The next backup after the operation is a full backup, not an incremental one.
 
 ## Re-establish the relationship
 
