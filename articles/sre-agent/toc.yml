@@ -278,6 +278,8 @@ items:
         href: starter-prompts.md
       - name: Data privacy and residency
         href: data-privacy.md
+      - name: Model provider selection
+        href: model-provider-selection.md
       - name: Pricing and billing
         href: pricing-billing.md
       - name: Create a support request

@@ -16,7 +16,7 @@ This article explains how the SRE Agent handles your data, including where it st
 Azure SRE Agent supports multiple AI model providers for investigations, incident response, and operational automation. Anthropic is one of the available providers and operates as a non-Microsoft provider managed by Microsoft.
 
 > [!IMPORTANT]
-> When you select Anthropic, your data can be processed globally and isn't covered by Microsoft's EU Data Boundary commitments.
+> When you select **Anthropic (EU data zone)** in a supported region, inference respects Microsoft's EU Data Boundary commitments. Global Anthropic inference isn't covered by these commitments.
 
 ## Data residency
 
@@ -27,15 +27,16 @@ Data residency depends on where your selected model provider processes inference
 Azure SRE Agent processes model inference requests according to the selected provider:
 
 - **Azure OpenAI:** For agents deployed in EU and EFTA regions, inference stays within Microsoft's [EU Data Boundary](/privacy/eudb/eu-data-boundary-learn). Outside the boundary, inference can happen globally.
-- **Anthropic:** Inference can happen globally and isn't covered by Microsoft's EU Data Boundary commitments.
+- **Anthropic:** Inference can happen globally. When you [enable the EU data zone](model-provider-selection.md#configure-anthropic-inference-in-the-eu), Anthropic processes requests within its EU data zone, not necessarily in your agent's Azure region. For current rates, see [Azure SRE Agent pricing](https://azure.microsoft.com/pricing/details/sre-agent/).
+- **OpenAI (OpenAI Direct):** For agents deployed in [supported European regions](supported-regions.md#model-provider-availability-in-europe), including UK South and UK West, OpenAI processes eligible inference requests within the EU and EFTA, not in the UK. For agents deployed in other supported regions, inference can occur globally.
 
-The default and available providers vary by region:
+The default provider for new agents varies by region. Available providers depend on your region and subscription.
 
-| Region category | Anthropic | Azure OpenAI |
-| --- | --- | --- |
-| **Commercial regions outside the EU, EFTA, and UK** | Default | Available |
-| **EU, EFTA, and UK** | Available (opt-in) | Default |
-| **Government and sovereign clouds** | Not available | Default |
+| Region category | Default provider |
+| --- | --- |
+| **[Supported European regions](supported-regions.md#model-provider-availability-in-europe)** | OpenAI Direct |
+| **East Asia** | Azure OpenAI |
+| **All other supported public Azure regions** | Anthropic |
 
 ### Stored data
 
@@ -64,20 +65,20 @@ When agent observability is turned on for an agent hosted in Microsoft’s agent
 To check which AI model provider your agent is currently using:
 
 1. Go to the [Azure SRE Agent portal](https://sre.azure.com).
-1. Select your agent, and then go to **Settings**.
-1. Under **AI Model Provider**, view the active provider.
+1. Select your agent, and then go to **Settings** > **Basics**.
+1. Under **Model provider**, view the active provider. **OpenAI** refers to OpenAI Direct, not Azure OpenAI.
 
 ## Enable Anthropic where it's available as an opt-in choice
 
 If Anthropic is available as an opt-in choice for your agent:
 
 1. Go to the [Azure SRE Agent portal](https://sre.azure.com).
-1. Select your agent, and then go to **Settings**.
-1. Under **AI Model Provider**, select **Anthropic**.
+1. Select your agent, and then go to **Settings** > **Basics**.
+1. Under **Model provider**, select **Anthropic (EU data zone)** for EU processing or **Anthropic** for global processing, depending on your region.
 1. Review the data residency notice and confirm.
 
 > [!NOTE]
-> By selecting Anthropic, you acknowledge that your data can be processed globally.
+> By selecting **Anthropic** without the EU data zone, you acknowledge that your data can be processed globally.
 
 ## Data handling
 

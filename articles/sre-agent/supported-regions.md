@@ -34,12 +34,15 @@ The following table lists the Azure regions where you can deploy Azure SRE Agent
 | Japan West | `japanwest` | Asia Pacific |
 | Korea Central | `koreacentral` | Asia Central |
 | North Central US | `northcentralus` | United States |
+| Poland Central | `polandcentral` | Europe |
 | South Africa North | `southafricanorth` | Africa |
 | South India | `southindia` | Asia Pacific |
 | Southeast Asia | `southeastasia` | Asia Pacific |
 | Spain Central | `spaincentral` | Europe |
 | Sweden Central | `swedencentral` | Europe |
+| Switzerland West | `switzerlandwest` | Europe |
 | UK South | `uksouth` | Europe |
+| UK West | `ukwest` | Europe |
 | West Central US | `westcentralus` | United States |
 | West US 2 | `westus2` | United States |
 | West US 3 | `westus3` | United States |
@@ -65,11 +68,22 @@ Use the following recommendations when you choose a region for your agent.
 
 | Scenario | Recommendation |
 |---|---|
-| Data residency requirements | Choose a region in your required geography. |
-| Cross-region resources | Your agent can access resources in any region where you grant permissions. The agent region only determines where the agent compute runs. |
+| Data residency requirements | Choose a region in your required geography and check the [inference location](data-privacy.md#model-inference) for your provider. |
+| Cross-region resources | Your agent can access resources in any region where you grant permissions. The agent region determines where the agent compute runs. |
 
 > [!NOTE]
 >Your agent deploys to a single region in a single subscription. However, with appropriate permissions on its managed identity, the agent can manage resources across any region or subscription in your Azure environment.
+
+### Model provider availability in Europe
+
+OpenAI Direct is the default for new agents in supported European regions, including UK South and UK West. It's also available in other supported public Azure regions except East Asia.
+
+| Agent region | Anthropic EU data zone in the portal | Anthropic EU data zone through the API |
+| --- | --- | --- |
+| France Central, Italy North, Poland Central, Spain Central, Sweden Central, Switzerland West | Yes | Yes |
+| UK South, UK West | No | No |
+
+See [Configure Anthropic inference in the EU](model-provider-selection.md#configure-anthropic-inference-in-the-eu).
 
 ## Frequently asked questions
 

@@ -52,14 +52,14 @@ To define your agent, fill in the fields.
 | **Model provider** | Select an available AI model provider for your agent. | Varies by subscription and region. |
 | **Application Insights** | Create a new instance, or use an existing one. | **Create new** (default) |
 
-After you select a region, the **Model provider** field appears. Your subscription and region load the available providers and default selection. Options might include **Azure OpenAI** and **Anthropic**, depending on the supported models returned for the selected subscription and region.
+After you select a region, the **Model provider** field appears. Your subscription and region determine the available providers and default selection. To use Claude with EU data-zone processing, select **Anthropic (EU data zone)** in a [supported region](supported-regions.md#model-provider-availability-in-europe).
 
 For provider costs and consumption details, see [Pricing and billing](pricing-billing.md).
 
-You can change the provider after creation in your **agent settings**.
+You can change the provider after creation in **Settings** > **Basics** > **Model provider**.
 
 > [!NOTE]
-> In EUDB regions, the wizard labels providers either **Covered by EU Data Boundary commitments** or **Excluded from EU Data Boundary. Data might be processed in the United States.**
+> Review the [model provider options](model-provider-selection.md) and the data residency notice for your selection.
 >
 > See [Data privacy and residency](data-privacy.md#data-residency) for provider data-handling details.
 
