@@ -5,7 +5,7 @@ ms.topic: overview
 ms.author: diberry
 ms.service: azure-site-recovery
 author: diberry
-ms.date: 10/30/2026
+ms.date: 12/12/2026
 ms.custom:
   - engagement-fy23
   - linux-related-content
@@ -25,6 +25,7 @@ For Site Recovery components, we support N-4 versions, where N is the latest rel
 
 **Update** |  **Unified Setup / Configuration server** | **Replication appliance** | **Mobility service agent** | **Site Recovery Provider** | **Recovery Services agent**
 --- | --- | --- | --- | --- | ---
+[Rollup 85](https://support.microsoft.com/en-us/servicing/azure/update/2026/12/update-rollup-85-for-azure-site-recovery) | NA | NA | 9.69.8009.1 (Windows and Linux) | NA | NA
 [Rollup 84](https://support.microsoft.com/en-us/servicing/azure/update/2026/10/update-rollup-84-for-azure-site-recovery) | NA | NA | 9.68.7951.1 (Windows), 9.68.7950.1 (Linux) | NA | NA
 [Rollup 83](https://support.microsoft.com/en-us/topic/update-rollup-83-for-azure-site-recovery-a855fd73-e9f5-4339-adf7-d45b2dc9f4e3) | NA | NA | 9.66.7691.1 | NA | NA
 [Rollup 82](https://support.microsoft.com/en-us/topic/update-rollup-82-for-azure-site-recovery-df7f6773-43a1-4818-a5b1-20c62f60f195) | NA | NA | 9.66.7643.1 | NA | NA
@@ -42,6 +43,20 @@ For Site Recovery components, we support N-4 versions, where N is the latest rel
 
 
 [Learn more](service-updates-how-to.md) about update installation and support.
+
+## Updates (December 2026)
+
+### Update Rollup 85
+
+[Update rollup 85](https://support.microsoft.com/en-us/servicing/azure/update/2026/12/update-rollup-85-for-azure-site-recovery) provides the following updates for Azure-to-Azure disaster recovery:
+
+**Update** | **Details**
+--- | ---
+**Mobility Agent** | Version 9.69.8009.1 for Windows and Linux.
+**Issue fixes and improvements** | Fixed NVMe temporary disk exclusion, Microsoft SQL Server VSS component mode for application consistency, and resynchronization handling when a disk is restored. Fixed replication being blocked on Windows VMs when application consistency tags are partially inserted or when the VM has more than 256 GB of RAM. Added support for multiple NVMe controllers on Windows VMs. Fixed handling of VMGS changes made by writers during the application consistency phase on TVMs.
+**Azure VM disaster recovery** | Added support for Red Hat Enterprise Linux, AlmaLinux, Rocky Linux, and Oracle Linux 9.9 and 10.3. Added kernel support for Debian 13; SUSE Linux Enterprise Server 12, 15, and 16; and Ubuntu 18.04, 20.04, 22.04, 24.04, and 26.04.
+**NVMe support** | Added support for Debian 12, Oracle Linux 8, Red Hat Enterprise Linux 7 and 8, and Ubuntu 18.04 and 20.04.
+**Premium churn support** | Added support for Debian 12, Oracle Linux 8, Red Hat Enterprise Linux 7 and 8, SUSE Linux Enterprise Server 12, and Ubuntu 18.04, 20.04, and 22.04.
 
 ## Updates (October 2026)
 

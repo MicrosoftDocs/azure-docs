@@ -17,7 +17,7 @@ Before you configure [Azure NetApp Files advanced ransomware protection](ransomw
 
 * It’s recommended that you enable no more than five volumes per Azure region with advanced ransomware protection to mitigate performance issues. 
 * It's recommended you increase QoS capacity by 5 to 10 percent due to potential performance impacts of advanced ransomware protection. The scale of the impact can vary based on the configurations across your Azure NetApp Files deployment.
-* It’s recommended that you enable no more than 10 volumes per Azure subscription with advanced ransomware protection to mitigate performance issues. If you want to enable more than 10 volumes per Azure subscription, raise an Azure support request. For more information, see [Request limit increase](azure-netapp-files-resource-limits.md#request-limit-increase).
+* It’s recommended that you enable no more than 100 volumes per Azure subscription with advanced ransomware protection to mitigate performance issues. If you want to enable more than 100 volumes per Azure subscription, raise an Azure support request. For more information, see [Request limit increase](azure-netapp-files-resource-limits.md#request-limit-increase).
 * Administrator monitoring is required to check for detection events for volumes that have advanced ransomware protection enabled.
 * Detection events are shown in the Advanced ransomware protection blade of the volume.
 * When the service detects suspicious volume activity, it creates one or more protection snapshots and a threat report. 
