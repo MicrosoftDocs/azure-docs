@@ -6,23 +6,30 @@ ms.author: leakassab
 ms.service: azure-health-data-services
 ms.subservice: deidentification-service
 ms.topic: concept-article
-ms.date: 10/28/2026
+ms.date: 12/15/2026
 
 #customer intent: As a user of this service, I want to know what languages I can use for de-identification of patient data, so that I can improve privacy.
 ---
 
 # Language support for the Azure Health Data Services de-identification service
 
-The Azure Health Data Services de-identification service supports four languages and six language-locale pairings, so you can protect patient privacy in multilingual clinical text. To tag, redact, or replace unstructured textual data for de-identification, use the languages listed in the following table.
+The Azure Health Data Services de-identification service supports five languages and 13 language-locale pairings, so you can protect patient privacy in multilingual clinical text. To tag, redact, or replace unstructured textual data for de-identification, use the languages listed in the following table.
 
 |Language|Locale        |Language-locale pair|Availability         |
 |:-------|:-------------|:-------------------|:--------------------|
+|English |Canada        |en-CA               |Generally available  |
+|English |Ireland       |en-IE               |Generally available  |
+|English |United Kingdom|en-GB               |Generally available  |
 |English |United States |en-US               |Generally available  |
-|English |United Kingdom|en-GB               |Preview              |
-|French  |Canada        |fr-CA               |Preview              |
-|French  |France        |fr-FR               |Preview              |
-|German  |Germany       |de-DE               |Preview              |
-|Spanish |United States |es-US               |Preview              |
+|French  |Belgium       |fr-BE               |Generally available  |
+|French  |Canada        |fr-CA               |Generally available  |
+|French  |France        |fr-FR               |Generally available  |
+|Spanish |United States |es-US               |Generally available  |
+|German  |Austria       |de-AT               |Generally available  |
+|German  |Germany       |de-DE               |Generally available  |
+|German  |Switzerland   |de-CH               |Generally available  |
+|Dutch   |Belgium       |nl-BE               |Generally available  |
+|Dutch   |Netherlands   |nl-NL               |Generally available  |
 
 The following table provides examples of inputs and outputs you can expect, according to the type of de-identification operation you want to do (such as redaction or surrogation).
 
