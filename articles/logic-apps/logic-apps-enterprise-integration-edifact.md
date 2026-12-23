@@ -8,7 +8,7 @@ ms.author: divswa
 ms.reviewers: estfan, azla
 ms.topic: how-to
 ms.update-cycle: 1095-days
-ms.date: 03/11/2026
+ms.date: 12/22/2026
 ms.custom: sfi-image-nochange
 # Customer intent: As a B2B integration developer who works with Azure Logic Apps, I want to set up message communication between trading partners in enterprise workflows.
 ---
@@ -17,7 +17,9 @@ ms.custom: sfi-image-nochange
 
 To send and receive EDIFACT messages in workflows that you create using Azure Logic Apps, use the **EDIFACT** connector, which provides operations that support and manage EDIFACT communication.
 
-This guide shows how to add the EDIFACT encoding and decoding actions to an existing logic app workflow. When no **EDIFACT** trigger is available, you can any trigger to start your workflow. The examples in this guide use the [Request trigger](../connectors/connectors-native-reqres.md).
+This guide shows how to add the EDIFACT encoding and decoding actions to an existing logic app workflow. The **EDIFACT** built-in connector provides actions, not triggers, so you can use any trigger that works for your scenario to start the workflow. The examples in this guide use the [Request trigger](../connectors/connectors-native-reqres.md).
+
+For new B2B solutions, use Standard workflows and built-in connectors. For EDIFACT, start with the built-in **EDIFACT Encode** and **EDIFACT Decode** actions. If you're migrating from the managed connector, review [Limitations and known issues](#limitations-known-issues) before switching.
 
 ## Connector technical reference
 
@@ -26,7 +28,7 @@ The **EDIFACT** connector has different versions, based on [logic app type and h
 | Logic app | Environment | Connector version |
 |-----------|-------------|-------------------|
 | **Consumption** | Multitenant Azure Logic Apps | **EDIFACT** managed connector (Standard class). The **EDIFACT** connector has only one trigger, but you can use any trigger that works for your scenario. For more information, see the following documentation: <br><br>- [EDIFACT managed connector reference](/connectors/edifact/) <br>- [EDIFACT message limits](logic-apps-limits-and-config.md#b2b-protocol-limits) |
-| **Standard** | Single-tenant Azure Logic Apps and App Service Environment v3 (Windows plans only) | **EDIFACT** built-in connector and **EDIFACT** managed connector. The built-in version differs in the following ways: <br><br>- The built-in version provides only actions, but you can use any trigger that works for your scenario. <br><br>- Accepts a flat file as input versus XML for the managed version. <br><br>- The built-in version can directly access Azure virtual networks. You don't need an on-premises data gateway.<br><br>For more information, see the following documentation: <br><br>- [EDIFACT managed connector reference](/connectors/edifact/) <br>- [EDIFACT built-in connector operations](#edifact-built-in-operations) <br>- [EDIFACT message limits](logic-apps-limits-and-config.md#b2b-protocol-limits) |
+| **Standard** | Single-tenant Azure Logic Apps and App Service Environment v3 (Windows plans only) | **EDIFACT** built-in connector and **EDIFACT** managed connector. The built-in connector provides actions, not triggers. Both connectors encode XML messages to EDIFACT and decode EDIFACT flat files to XML. The built-in connector can directly access Azure virtual networks and doesn't require an on-premises data gateway. For more information, see the following documentation: <br><br>- [EDIFACT managed connector reference](/connectors/edifact/) <br>- [EDIFACT built-in connector operations](#edifact-built-in-operations) <br>- [EDIFACT message limits](logic-apps-limits-and-config.md#b2b-protocol-limits) |
 
 <a name="edifact-built-in-operations"></a>
 
@@ -43,7 +45,7 @@ The **EDIFACT** built-in connector has the following actions, which are similar 
 
 * **EDIFACT** built-in connector
 
-  * This connector's actions currently support payloads up to 100 MB.
+  * The built-in actions support payloads up to 100 MB by default. Higher compute tiers might support larger payloads. For more information, see [B2B message limits](logic-apps-limits-and-config.md#b2b-protocol-limits).
 
   * The **EDIFACT Decode** action currently doesn't include the following capabilities:
 
@@ -53,9 +55,9 @@ The **EDIFACT** built-in connector has the following actions, which are similar 
 
     Otherwise, the **EDIFACT Encode** and **EDIFACT decode** built-in connector actions have capabilities similar to their counterpart **EDIFACT** managed connector actions.
 
-  * This connector's actions currently don't support interchanges with multiple transactions or batched messages.
+  * The built-in connector doesn't support an interchange that contains multiple transactions. It also doesn't provide the managed connector's batch encode operations. This limitation is separate from batching separate messages in a workflow.
 
-  * This connector's actions don't currently emit EDI-specific tracking.
+  * Reliable B2B tracking for Standard workflows is a separate capability that uses a Premium integration account and Azure Data Explorer. For setup and the current protocol support, see [Monitor and track B2B transactions](monitor-track-b2b-transactions-standard.md).
 
 ## Prerequisites
 
@@ -74,12 +76,13 @@ The **EDIFACT** built-in connector has the following actions, which are similar 
     > The **EDIFACT** connector supports only UTF-8 characters. If your output contains 
     > unexpected characters, check that your EDIFACT messages use the UTF-8 character set.
 
-* Based on whether you're working on a Consumption or Standard logic app workflow, your logic app resource might require a link to your integration account:
+* Configure the integration account for your workflow type and connector:
 
-  | Logic app workflow | Link required? |
-  |--------------------|----------------|
-  | Consumption | Connection and [link to integration account](enterprise-integration/create-integration-account.md?tabs=azure-portal%2Cconsumption#link-to-logic-app) are required. You can create the connection when you add the **EDIFACT** operation to your workflow. |
-  | Standard | Connection to integration account required, but no link required. You can create the connection when you add the **EDIFACT** operation to your workflow. |
+  | Logic app workflow and connector | Configuration |
+  |----------------------------------|---------------|
+  | Consumption managed connector | Create a connection and [link the integration account](enterprise-integration/create-integration-account.md?tabs=azure-portal%2Cconsumption#link-account). You can create the connection when you add the **EDIFACT** operation to your workflow. |
+  | Standard built-in connector | [Link the integration account](enterprise-integration/create-integration-account.md?tabs=azure-portal%2Cstandard#link-account) to the Standard logic app resource. No separate connector connection is required. |
+  | Standard managed connector | Create a managed connector connection. An integration account link isn't required. Premium integration accounts support built-in B2B operations, not managed operations. |
 
 * The logic app resource and workflow where you want to use the EDIFACT operations.
 
@@ -89,7 +92,7 @@ The **EDIFACT** built-in connector has the following actions, which are similar 
 
   * [Create an example Standard logic app workflow in single-tenant Azure Logic Apps](create-single-tenant-workflows-azure-portal.md)
 
-* The content to encode or decode. In Consumption workflows, the **EDIFACT** managed connector actions accept an XML message as input. In Standard workflows, the **EDIFACT** built-in connector actions accept a flat file, while the **EDIFACT** managed connector accepts an XML message. 
+* The message content to encode or decode. For **Encode**, provide an XML business document, which the action converts to an EDIFACT message. For **Decode**, provide an EDIFACT flat-file message, which the action converts to XML. This requirement applies to the managed connector in Consumption and Standard workflows and the built-in connector in Standard workflows.
 
 <a name="encode"></a>
 
@@ -149,7 +152,7 @@ The **EDIFACT** managed connector action named **Encode to EDIFACT message** act
    | Property | Required | Description |
    |----------|----------|-------------|
    | **Name of EDIFACT agreement** | Yes | The EDIFACT agreement to use. |
-   | **XML message to encode** | Yes | The XML message to encode. Specifically, the business identifier for the message sender as specified by your EDIFACT agreement. |
+   | **XML message to encode** | Yes | The XML business document to encode as an EDIFACT message. |
    | Other parameters | No | This operation includes the following other parameters: <br><br>- **Data element separator** <br>- **Release indicator** <br>- **Component separator** <br>- **Repetition separator** <br>- **Segment terminator** <br>- **Segment terminator suffix** <br>- **Decimal indicator** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
 
    For example, the payload to encode can be the **Body** content output from the **Request** trigger:
@@ -170,10 +173,10 @@ The **EDIFACT** managed connector action named **Encode to EDIFACT message** act
 
    | Property | Required | Description |
    |----------|----------|-------------|
-   | **Message To Encode** | Yes | The flat file content to encode. Specifically, the business identifier for the message sender as specified by your EDIFACT agreement. |
+   | **Message To Encode** | Yes | The XML business document to encode as an EDIFACT message. |
    | **Advanced parameters** | No | From the list, add any other properties that you want to use. This operation includes the following other parameters: <br><br>- **Sender Identity Receiver Qualifier** <br>- **Sender Identity Receiver Identifier** <br>- **Receiver Identity Receiver Qualifier** <br>- **Receiver Identity Receiver Identifier** <br>- **Name of EDIFACT agreement** |
 
-   For example, the flat file payload to encode can be the **Body** content output from the **Request** trigger:
+   For example, the XML payload to encode can be the **Body** content output from the **Request** trigger:
 
    ![Screenshot shows Standard workflow, action named EDIFACT Encode, and message encoding properties.](./media/logic-apps-enterprise-integration-edifact/edifact-encode-standard.png)
 
@@ -213,7 +216,7 @@ The **EDIFACT** managed connector action named **Encode to EDIFACT message** act
    | Property | Required | Description |
    |----------|----------|-------------|
    | **Name of EDIFACT agreement** | Yes | The EDIFACT agreement to use. |
-   | **XML message to encode** | Yes | The XML message to encode. Specifically, the business identifier for the message sender as specified by your EDIFACT agreement. |
+   | **XML message to encode** | Yes | The XML business document to encode as an EDIFACT message. |
    | Other parameters | No | This operation includes the following other parameters: <br><br>- **Data element separator** <br>- **Release indicator** <br>- **Component separator** <br>- **Repetition separator** <br>- **Segment terminator** <br>- **Segment terminator suffix** <br>- **Decimal indicator** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
 
    For example, the payload to encode can be the **Body** content output from the **Request** trigger:
@@ -234,7 +237,7 @@ The **EDIFACT** managed connector action named **Decode EDIFACT message** action
 
 * Resolve the agreement by matching the sender qualifier and identifier along with the receiver qualifier and identifier.
 
-* Split an interchange into multiple transaction sets when the interchange has more than one transaction, based on the agreement's **Receive Settings**.
+* For the managed connector, split an interchange into multiple transaction sets when it has more than one transaction, based on the agreement's **Receive Settings**. The built-in connector doesn't support interchanges with multiple transactions.
 
 * Disassemble the interchange.
 
@@ -295,8 +298,8 @@ The **EDIFACT** managed connector action named **Decode EDIFACT message** action
 
    | Property | Required | Description |
    |----------|----------|-------------|
-   | **EDIFACT flat file message to decode** | Yes | The XML flat file message to decode. |
-   | Other parameters | No | This operation includes the following other parameters: <br><br>- **Component separator** <br>- **Data element separator** <br>- **Release indicator** <br>- **Repetition separator** <br>- **Segment terminator** <br>- **Segment terminator suffix** <br>- **Decimal indicator** <br>- **Payload character set** <br>- **Segment terminator suffix** <br>- **Preserve Interchange** <br>- **Suspend Interchange On Error** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
+   | **EDIFACT flat file message to decode** | Yes | The EDIFACT flat-file message to convert to XML. |
+   | Other parameters | No | This operation includes the following other parameters: <br><br>- **Component separator** <br>- **Data element separator** <br>- **Release indicator** <br>- **Repetition separator** <br>- **Segment terminator** <br>- **Segment terminator suffix** <br>- **Decimal indicator** <br>- **Payload character set** <br>- **Preserve Interchange** <br>- **Suspend Interchange On Error** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
 
    For example, the payload to decode can be the **Body** content output from the **Request** trigger:
 
@@ -315,7 +318,7 @@ The **EDIFACT** managed connector action named **Decode EDIFACT message** action
    | Property | Required | Description |
    |----------|----------|-------------|
    | **Message To Decode** | Yes | The flat file to decode. |
-   | Other parameters | No | This operation includes the following other parameters: <br><br>- **Component Separator** <br>- **Data Element Separator** <br>- **Release Indicator** <br>- **Repetition Separator** <br>- **Segment Terminator** <br>- **Segment Terminator Suffix** <br>- **Decimal Indicator** <br>- **Payload Character Set** <br>- **Segment Terminator Suffix** <br>- **Preserve Interchange** <br>- **Suspend Interchange On Error** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
+   | Other parameters | No | This operation includes the following other parameters: <br><br>- **Component Separator** <br>- **Data Element Separator** <br>- **Release Indicator** <br>- **Repetition Separator** <br>- **Segment Terminator** <br>- **Segment Terminator Suffix** <br>- **Decimal Indicator** <br>- **Payload Character Set** <br>- **Preserve Interchange** <br>- **Suspend Interchange On Error** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
 
    For example, the payload to decode can be the **Body** content output from the **Request** trigger:
 
@@ -334,7 +337,8 @@ The **EDIFACT** managed connector action named **Decode EDIFACT message** action
    | Property | Required | Description |
    |----------|----------|-------------|
    | **Connection name** | Yes | A name for the connection |
-   | **Integration account** | Yes | From the list of available integration accounts, select the account to use. |
+   | **Integration Account ID** | Yes | The resource ID for your integration account. |
+   | **Integration Account SAS URL** | Yes | The generated callback URL for your integration account, which uses shared access signature (SAS) authentication. To find the resource ID and URL, follow the steps in the Standard managed connector [connection setup](#encode). |
 
    For example:
 
@@ -346,9 +350,8 @@ The **EDIFACT** managed connector action named **Decode EDIFACT message** action
 
    | Property | Required | Description |
    |----------|----------|-------------|
-   | **Name of EDIFACT agreement** | Yes | The EDIFACT agreement to use. |
-   | **EDIFACT flat file message to decode** | Yes | The XML flat file message to decode. |
-   | Other parameters | No | This operation includes the following other parameters: <br><br>- **Component separator** <br>- **Data element separator** <br>- **Release indicator** <br>- **Repetition separator** <br>- **Segment terminator** <br>- **Segment terminator suffix** <br>- **Decimal indicator** <br>- **Payload character set** <br>- **Segment terminator suffix** <br>- **Preserve Interchange** <br>- **Suspend Interchange On Error** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
+   | **EDIFACT flat file message to decode** | Yes | The EDIFACT flat-file message to convert to XML. |
+   | Other parameters | No | This operation includes the following other parameters: <br><br>- **Component separator** <br>- **Data element separator** <br>- **Release indicator** <br>- **Repetition separator** <br>- **Segment terminator** <br>- **Segment terminator suffix** <br>- **Decimal indicator** <br>- **Payload character set** <br>- **Preserve Interchange** <br>- **Suspend Interchange On Error** <br><br>For more information, see [EDIFACT message settings](logic-apps-enterprise-integration-edifact-message-settings.md). |
 
    For example, the payload to decode can be the **Body** content output from the **Request** trigger:
 
@@ -362,7 +365,7 @@ In an EDIFACT document, the [UNH2.5 segment](logic-apps-enterprise-integration-e
 
 `UNH+SSDD1+ORDERS:D:03B:UN:EAN008`
 
-To handle an EDIFACT document or process an EDIFACT message that has a UN2.5 segment, follow these steps:
+To handle an EDIFACT document or process an EDIFACT message that has a UNH2.5 segment, follow these steps:
 
 1. Update or deploy a schema that has the UNH2.5 root node name.
 
@@ -378,7 +381,7 @@ To handle an EDIFACT document or process an EDIFACT message that has a UN2.5 seg
 
      ![Screenshot showing the Azure portal with an EDIFACT agreement's "receiveAgreement" section in the JSON editor, and the "schemaReferences" section is highlighted.](./media/logic-apps-enterprise-integration-edifact/agreement-receive-schema-references.png)
 
-   * In the agreement's `sendAgreement`section, find the `schemaReferences` section, and add the UNH2.5 value.
+   * In the agreement's `sendAgreement` section, find the `schemaReferences` section, and add the UNH2.5 value.
 
      ![Screenshot showing the Azure portal with an EDIFACT agreement's "sendAgreement" section in the JSON editor, and the "schemaReferences" section is highlighted.](./media/logic-apps-enterprise-integration-edifact/agreement-send-schema-references.png)
 

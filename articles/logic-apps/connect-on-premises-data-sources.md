@@ -6,7 +6,7 @@ ms.suite: integration
 ms.reviewers: estfan, mideboer, azla
 ms.topic: how-to
 ms.update-cycle: 1095-days
-ms.date: 03/10/2026
+ms.date: 12/22/2026
 ms.custom: sfi-image-nochange
 #Customer intent: As an integration developer who works with Azure Logic Apps, I want my workflow to use connectors that access on-premises data sources by creating a data gateway resource in the Azure portal.
 ---
@@ -15,7 +15,15 @@ ms.custom: sfi-image-nochange
 
 [!INCLUDE [logic-apps-sku-consumption-standard](../../includes/logic-apps-sku-consumption-standard.md)]
 
-Sometimes your workflow must connect to an on-premises data source and can use only connectors that provide this access through an on-premises data gateway. To set up this on-premises data gateway, complete the following tasks:
+> [!IMPORTANT]
+>
+> **Built-in connectors don't use the on-premises data gateway.** If you're building Standard workflows,
+> including migrations from BizTalk Server, TIBCO, or MuleSoft, use [built-in connectors](../connectors/built-in.md)
+> first. You need the gateway only if you have a Consumption workflow, or if no built-in connector supports the
+> operation or authentication that you need. For more information, see
+> [Do you need the data gateway?](install-on-premises-data-gateway-workflows.md#gateway-required)
+
+Some workflows need *managed* connectors that access on-premises data sources through an on-premises data gateway. To set up this on-premises data gateway, complete the following tasks:
 
 - Install the on-premises data gateway on a local computer.
 
@@ -23,63 +31,80 @@ Sometimes your workflow must connect to an on-premises data source and can use o
 
 When you add a trigger or action to your workflow from a connector that requires the data gateway, you can select the data gateway resource to use with your connection.
 
-- In Consumption logic app workflows, you can connect to on-premises data sources only by using [connectors that provide access through the on-premises data gateway](../connectors/managed.md#on-premises-connectors).
+- In Consumption logic app workflows, connectors access on-premises data sources through the on-premises data gateway. For the available connectors, see [On-premises connectors](../connectors/managed.md#on-premises-connectors). If you expose your on-premises system through an API in Azure API Management, you can also [call that API from your workflow](set-up-security-permissions.md#secure-outbound-requests).
 
-- In Standard logic app workflows, you can directly access on-premises data sources and resources in Azure virtual networks by using [built-in service provider connectors](/azure/logic-apps/connectors/built-in/reference/), which don't require the on-premises data gateway. Instead, you provide information that authenticates your identity and authorizes access to your data source. If a built-in service provider connector isn't available for your data source, but a managed connector is available, you have to use the on-premises data gateway.
+- In Standard logic app workflows, you can directly access on-premises data sources and resources in Azure virtual networks by using [built-in service provider connectors](/azure/logic-apps/connectors/built-in/reference/), which don't require the on-premises data gateway. Instead, you provide information that authenticates your identity and authorizes access to your data source. Your logic app must also have network access to your data source. Use a managed connector with the on-premises data gateway only if no built-in connector meets your requirements.
 
-This guide shows how to create the Azure data gateway resource after you [install the on-premises gateway on your local computer](logic-apps-gateway-install.md).
+This guide shows how to create the Azure data gateway resource after you [install the on-premises gateway on your local computer](install-on-premises-data-gateway-workflows.md).
 
 For more information, see the following documentation:
 
 * [Connectors that can access on-premises data sources](../connectors/managed.md#on-premises-connectors)
-* [How the gateway works](logic-apps-gateway-install.md#gateway-cloud-service)
+* [How the gateway works](install-on-premises-data-gateway-workflows.md#gateway-cloud-service)
 
 For information about how to use a gateway with other services, see the following documentation:
 
 * [Microsoft Power Automate on-premises data gateway](/power-automate/gateway-reference)
 * [Microsoft Power BI on-premises data gateway](/power-bi/service-gateway-onprem)
 * [Microsoft Power Apps on-premises data gateway](/powerapps/maker/canvas-apps/gateway-reference)
-* [Azure Analysis Services on-premises data gateway](../analysis-services/analysis-services-gateway.md)
+* [Azure Analysis Services on-premises data gateway](/analysis-services/azure-analysis-services/analysis-services-gateway)
 
 <a name="supported-connections"></a>
 
 ## Supported data sources
 
-In Azure Logic Apps, the on-premises data gateway supports [on-premises connectors](../connectors/managed.md#on-premises-connectors) for the following data sources:
+In Azure Logic Apps, the on-premises data gateway supports [on-premises connectors](../connectors/managed.md#on-premises-connectors) for the following data sources. For Standard workflows, check the built-in alternative first, which doesn't need the gateway.
 
-* [Apache Impala](/connectors/impala)
-* [BizTalk Server](/connectors/biztalk)
-* [File System](/connectors/filesystem)
-* [HTTP with Microsoft Entra ID](/connectors/webcontents)
-* [IBM DB2](/connectors/db2)
-* [IBM Informix](/connectors/informix)
-* [IBM MQ](/connectors/mq)
-* [MySQL](/connectors/mysql)
-* [Oracle Database](/connectors/oracle)
-* [PostgreSQL](/connectors/postgresql)
-* [SAP](/connectors/sap)
-* [SharePoint Server](/connectors/sharepointonline)
-* [SQL Server](/connectors/sql)
-* [Teradata](/connectors/teradata)
+| Managed connector (uses the gateway) | Built-in alternative for Standard workflows (no gateway) |
+|--------------------------------------|----------------------------------------------------------|
+| [BizTalk Server](/connectors/biztalk) | None |
+| [File System](/connectors/filesystem) | [File System](/azure/logic-apps/connectors/built-in/reference/filesystem/) |
+| [HTTP with Microsoft Entra ID](/connectors/webcontents) | [HTTP](../connectors/connectors-native-http.md) ** |
+| [IBM DB2](/connectors/db2) | [DB2](/azure/logic-apps/connectors/built-in/reference/db2/) |
+| [IBM Informix](/connectors/informix) (preview) | [JDBC](/azure/logic-apps/connectors/built-in/reference/jdbc/) * |
+| [IBM MQ](/connectors/mq) (deprecated and unavailable starting August 2026) | [MQ](/azure/logic-apps/connectors/built-in/reference/mq/) |
+| [MySQL](/connectors/mysql) | [JDBC](/azure/logic-apps/connectors/built-in/reference/jdbc/) * |
+| [Oracle Database](/connectors/oracle) | [Oracle Database (preview)](../connectors/connectors-create-api-oracledatabase.md) or [JDBC](/azure/logic-apps/connectors/built-in/reference/jdbc/) * |
+| [PostgreSQL](/connectors/postgresql) | [JDBC](/azure/logic-apps/connectors/built-in/reference/jdbc/) * |
+| [SAP](/connectors/sap) | [SAP](/azure/logic-apps/connectors/built-in/reference/sap/) |
+| [SharePoint Server](/connectors/sharepointonline) | None |
+| [SQL Server](/connectors/sql) | [SQL Server](/azure/logic-apps/connectors/built-in/reference/sql/) |
+| [Teradata](/connectors/teradata) | [JDBC](/azure/logic-apps/connectors/built-in/reference/jdbc/) * |
+
+\* The JDBC built-in connector provides only actions, not triggers, and requires that you upload a JDBC driver for your database.
+
+\*\* The HTTP built-in connector isn't a direct replacement. The managed connector calls services on behalf of a signed-in user. Before you switch, check that the HTTP built-in connector supports the authentication that your service requires.
+
+Built-in and managed connectors can differ in their operations and authentication types. Before you choose, [compare built-in and managed connectors](../connectors/built-in.md#choose-between-built-in-and-managed-connectors).
 
 You can also create [custom connectors](custom-connector-overview.md) that connect to data sources over HTTP or HTTPS by using REST or SOAP. Although a gateway itself doesn't incur extra costs, the [Azure Logic Apps pricing model](logic-apps-pricing.md) applies to connectors and other Azure Logic Apps operations.
 
 ## Limitations
 
-Azure Logic Apps supports read and write operations through the data gateway, but these operations have [limits on their payload size](/data-integration/gateway/service-gateway-onprem#considerations).
+Azure Logic Apps supports read and write operations through the data gateway, but these operations have [limits on their payload size](/data-integration/gateway/service-gateway-onprem#considerations-and-limitations).
 
 ## Prerequisites
 
-* You already [installed an on-premises data gateway on a local computer](logic-apps-gateway-install.md). This data gateway installation must exist before you can create a data gateway resource that links to this installation. You can install only one data gateway per local computer.
+* You already [installed an on-premises data gateway on a local computer](install-on-premises-data-gateway-workflows.md). This data gateway installation must exist before you can create a data gateway resource that links to this installation. You can install only one standard mode data gateway per local computer.
 
-* You have the [same Azure account and subscription](logic-apps-gateway-install.md#requirements) that you used for your gateway installation. This Azure account must belong only to a single [Microsoft Entra tenant or directory](../active-directory/fundamentals/active-directory-whatis.md#terminology). You have to use the same Azure account and subscription to create your gateway resource in Azure because only the gateway administrator can create the gateway resource in Azure. Service principals currently aren't supported.
+* Some managed connectors require that you install a database client or provider on the computer that has the data gateway installation. For the supported versions and installation steps, see the reference page for your connector:
+
+  | Connector | Required client or provider |
+  |-----------|-----------------------------|
+  | [MySQL](/connectors/mysql) | MySQL Connector/NET |
+  | [Oracle Database](/connectors/oracle) | Oracle Data Access Client (ODAC) |
+  | [PostgreSQL](/connectors/postgresql) | Npgsql ADO.NET provider |
+  | [Teradata](/connectors/teradata) | .NET Data Provider for Teradata |
+
+* You have the [same Azure account](install-on-premises-data-gateway-workflows.md#requirements) that you used for your gateway installation. This Azure account must belong only to a single [Microsoft Entra tenant or directory](/entra/fundamentals/whatis). You have to use the same Azure account to create your gateway resource in Azure because only the gateway administrator can create the gateway resource in Azure. Service principals currently aren't supported.
 
   * When you create a data gateway resource in Azure, you select a data gateway installation to link with your gateway resource and only that gateway resource. Each gateway resource can link to only one gateway installation. You can't select a gateway installation that's already associated with another gateway resource.
 
   * Your logic app resource and gateway resource don't have to exist in the same Azure subscription. In triggers and actions where you use the gateway resource, you can select a different Azure subscription that has a gateway resource, but only if that subscription exists in the same Microsoft Entra tenant or directory as your logic app resource. You also have to have administrator permissions on the gateway, which another administrator can set up for you. For more information, see [Data Gateway: Automation using PowerShell - Part 1](https://community.fabric.microsoft.com/t5/Power-BI-Community-Blog/Data-Gateway-Automation-using-PowerShell-Part-1/ba-p/1117330) and [PowerShell: Data Gateway - Add-DataGatewayClusterUser](/powershell/module/datagateway/add-datagatewayclusteruser).
 
     > [!NOTE]
-    > Currently, you can't share a data gateway resource or installation across multiple subscriptions. 
+    > You can link a data gateway installation to only one data gateway resource, which exists in a single Azure subscription.
+    > You can't link the same installation to more gateway resources in other subscriptions.
     > To submit product feedback, see [Microsoft Azure Feedback Forum](https://feedback.azure.com/d365community/forum/79b1327d-d925-ec11-b6e6-000d3a4f06a4).
 
 <a name="create-gateway-resource"></a>
@@ -105,8 +130,8 @@ After you install the data gateway on a local computer, create the Azure resourc
    | **Subscription** | Select the Azure subscription for the Azure account that you used for the gateway installation. The default subscription is based on the Azure account that you used to sign in. |
    | **Resource group** | Select the [Azure resource group](../azure-resource-manager/management/overview.md) that you want to use. |
    | **Name** | Enter a name for your gateway resource that contains only letters, numbers, hyphens (`-`), underscores (`_`), parentheses (`(`, `)`), or periods (`.`). |
-   | **Region** | Select the same region or location that you selected for the gateway cloud service during [gateway installation](logic-apps-gateway-install.md). Otherwise, your gateway installation doesn't appear in the **Installation Name** list. Your logic app resource location can differ from your gateway resource location. |
-   | **Installation Name** | Select a gateway installation, which appears in the list only when these conditions are met: <p><p>- The gateway installation uses the same region as the gateway resource that you want to create. <br>- The gateway installation isn't linked to another Azure gateway resource. <br>- The gateway installation is linked to the same Azure account that you're using to create the gateway resource. <br>- Your Azure account belongs to a single [Microsoft Entra tenant or directory](../active-directory/fundamentals/active-directory-whatis.md#terminology) and is the same account that you used for the gateway installation. <p><p>For more information, see [Frequently asked questions](#frequently-asked-questions). |
+   | **Region** | Select the same region or location that you selected for the gateway cloud service during [gateway installation](install-on-premises-data-gateway-workflows.md). Otherwise, your gateway installation doesn't appear in the **Installation Name** list. Your logic app resource location can differ from your gateway resource location. |
+   | **Installation Name** | Select a gateway installation, which appears in the list only when these conditions are met: <p><p>- The gateway installation uses the same region as the gateway resource that you want to create. <br>- The gateway installation isn't linked to another Azure gateway resource. <br>- The gateway installation is linked to the same Azure account that you're using to create the gateway resource. <br>- Your Azure account belongs to a single [Microsoft Entra tenant or directory](/entra/fundamentals/whatis) and is the same account that you used for the gateway installation. <p><p>For more information, see [Frequently asked questions](#frequently-asked-questions). |
 
    The following example shows a gateway installation that's in the same region as your gateway resource and is linked to the same Azure account:
 
@@ -178,7 +203,7 @@ To update the settings for a connection that uses the on-premises data gateway, 
    > [!TIP]
    >
    > If your updates don't take effect, try 
-   > [stopping and restarting the gateway Windows service account](logic-apps-gateway-install.md#restart-gateway) 
+   > [stopping and restarting the gateway Windows service](install-on-premises-data-gateway-workflows.md#restart-gateway)
    > for your gateway installation.
 
 To find all API connections associated with your Azure subscription, use one of the following options:
@@ -219,17 +244,15 @@ To create a different gateway resource, link your gateway installation to a diff
 
 * Your Azure account isn't the same account that you used for the gateway installation on your local computer. Check that you signed in to the Azure portal with the same identity that you used for the gateway installation. Only the gateway administrator can create the gateway resource in Azure. Service principals currently aren't supported.
 
-* Your Azure account doesn't belong to only a single [Microsoft Entra tenant or directory](../active-directory/fundamentals/active-directory-whatis.md#terminology). Check that you're using the same Microsoft Entra tenant or directory that you used during gateway installation.
+* Your Azure account doesn't belong to only a single [Microsoft Entra tenant or directory](/entra/fundamentals/whatis). Check that you're using the same Microsoft Entra tenant or directory that you used during gateway installation.
 
 * Your gateway resource and gateway installation don't exist in the same region. Make sure that your gateway installation uses the same region where you want to create the gateway resource in Azure. However, your logic app resource's location can differ from your gateway resource location.
 
-* Your gateway installation is already associated with another gateway resource. Each gateway resource can link to only one gateway installation, which can link to only one Azure account and subscription. So, you can't select a gateway installation that's already associated with another gateway resource. These installations don't appear in the **Installation Name** list.
+* Your gateway installation is already associated with another gateway resource. Each gateway resource can link to only one gateway installation, and each gateway installation can link to only one gateway resource. So, you can't select a gateway installation that's already associated with another gateway resource. These installations don't appear in the **Installation Name** list.
 
   To review your gateway registrations in the Azure portal, find all your Azure resources that have the **On-premises data gateway** resource type across *all* your Azure subscriptions. To unlink a gateway installation from a different gateway resource, see [Delete gateway resource](#delete-gateway-resource).
 
-[!INCLUDE [existing-gateway-location-changed](../../includes/logic-apps-existing-gateway-location-changed.md)]
-
 ## Next steps
 
-* [Secure your logic apps](./logic-apps-securing-a-logic-app.md)
+* [Secure your logic apps](set-up-security-permissions.md)
 * [Common examples and scenarios for logic apps](./logic-apps-examples-and-scenarios.md)

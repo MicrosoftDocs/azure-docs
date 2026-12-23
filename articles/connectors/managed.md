@@ -142,15 +142,18 @@ This section lists only *some* of the popular managed connectors that follow the
 
 ## On-premises connectors
 
-Before you can create a connection to an on-premises system, you must first [download, install, and set up an on-premises data gateway][gateway-doc]. This gateway provides a secure communication channel without having to set up the necessary network infrastructure.
+> [!IMPORTANT]
+>
+> The on-premises data gateway requirement applies only to *managed* connectors. For Standard workflows,
+> use [built-in connectors](built-in.md) first. They connect directly to on-premises systems without the
+> gateway, if your logic app has network access to those systems. For more information, see
+> [Do you need the data gateway?](../logic-apps/install-on-premises-data-gateway-workflows.md#gateway-required)
+
+Before you can use a managed connector to create a connection to an on-premises system, you must first [download, install, and set up an on-premises data gateway][gateway-doc]. This gateway provides a secure communication channel without having to set up the necessary network infrastructure.
 
 For a Consumption workflow, this section lists example [Standard connectors](#standard-connectors) that can access on-premises systems. For the expanded on-premises connectors list, see [Supported data sources](../logic-apps/logic-apps-gateway-connection.md#supported-connections).
 
 :::row:::
-    :::column:::
-        [![Apache Impala][apache-impala-icon]][apache-impala-doc]
-        <br><br>[**Apache Impala**][apache-impala-doc]
-    :::column-end:::
     :::column:::
         [![Biztalk Server icon][biztalk-server-icon]][biztalk-server-doc]
         <br><br>[**Biztalk Server**][biztalk-server-doc]
@@ -262,7 +265,6 @@ For more information, review the following documentation:
 - [Create custom APIs you can call from Azure Logic Apps](../logic-apps/logic-apps-create-api-app.md)
 
 <!--Managed connector icons-->
-[apache-impala-icon]: ./media/apis-list/apache-impala.png
 [appfigures-icon]: ./media/apis-list/appfigures.png
 [asana-icon]: ./media/apis-list/asana.png
 [azure-automation-icon]: ./media/apis-list/azure-automation.png
@@ -341,7 +343,6 @@ For more information, review the following documentation:
 [youtube-icon]: ./media/apis-list/youtube.png
 
 <!--Managed connector doc links-->
-[apache-impala-doc]: /connectors/impala/ "Connect to your Impala database to read data from tables"
 [azure-automation-doc]: /connectors/azureautomation/ "Create and manage automation jobs for your cloud and on-premises infrastructure"
 [azure-blob-storage-doc]: ./connectors-create-api-azureblobstorage.md "Manage files in your blob container with Azure blob storage connector"
 [azure-cosmos-db-doc]: ./connectors-create-api-cosmos-db.md "Connect to Azure Cosmos DB so that you can access and manage Azure Cosmos DB documents"

@@ -102,7 +102,7 @@ For more information, review the [SQL Server managed connector reference](/conne
 
   * Standard workflow:
 
-    You can use the SQL Server built-in connector or managed connector.
+    You can use the SQL Server built-in connector or managed connector. Use the built-in connector when it meets your requirements. The built-in connector doesn't need the on-premises data gateway, but your logic app must have network access to your SQL server. For more information, see [Do you need the data gateway?](../logic-apps/install-on-premises-data-gateway-workflows.md#gateway-required)
 
     * To use Microsoft Entra authentication or managed identity authentication with your logic app, you have to set up your SQL Server to work with these authentication types. For more information, see [Authentication - SQL Server managed connector reference](/connectors/sql/#authentication).
 
@@ -302,15 +302,15 @@ In the connection information box, complete the following steps:
 
 In the connection information box, complete the following steps:
 
-1. For connections to your on-premises SQL server that require the on-premises data gateway, make sure that you've [completed these prerequisites](#multitenant-or-ise).
+1. If you use the SQL Server *managed* connector, which requires the on-premises data gateway, ensure that you [complete these prerequisites](#multitenant-or-ise). The SQL Server *built-in* connector doesn't use the gateway.
 
-   Otherwise, your data gateway resource doesn't appear in the **Connection Gateway** list when you create your connection.
+   Otherwise, for the managed connector, your data gateway resource doesn't appear in the **Connection Gateway** list when you create your connection.
 
 1. For **Authentication Type**, select the authentication that's required and enabled on your SQL Server:
 
    | Authentication | Description |
    |----------------|-------------|
-   | [**SQL Server Authentication**](/sql/relational-databases/security/choose-an-authentication-mode#connecting-through-sql-server-authentication) | Supported with the SQL Server managed connector and SQL Server built-in connector. <br><br>Requires the following items: <br><br>- A data gateway resource that's previously created in Azure for your connection, regardless whether your logic app is in multitenant Azure Logic Apps. <br><br>- A valid user name and strong password that are created and stored in your SQL Server. <br><br>For more information, see [SQL Server Authentication](/sql/relational-databases/security/choose-an-authentication-mode#connecting-through-sql-server-authentication). |
+   | [**SQL Server Authentication**](/sql/relational-databases/security/choose-an-authentication-mode#connecting-through-sql-server-authentication) | Supported with the SQL Server managed connector and SQL Server built-in connector. For the built-in connector, select **Connection string** as the authentication type, and include your credentials in the connection string. <br><br>Requires the following items: <br><br>- *Managed connector only*: A data gateway resource that you previously created in Azure for your connection. The built-in connector doesn't need this resource. <br><br>- A valid user name and strong password that you create and store in your SQL Server. <br><br>For more information, see [SQL Server Authentication](/sql/relational-databases/security/choose-an-authentication-mode#connecting-through-sql-server-authentication). |
    | [**Windows Authentication**](/sql/relational-databases/security/choose-an-authentication-mode#connecting-through-windows-authentication) | Supported with the SQL Server managed connector. <br><br>Requires the following items: <br><br>- A data gateway resource that's previously created in Azure for your connection, regardless whether your logic app is in multitenant Azure Logic Apps. <br><br>- A valid Windows user name and password to confirm your identity through your Windows account. <br><br>For more information, see [Windows Authentication](/sql/relational-databases/security/choose-an-authentication-mode#connecting-through-windows-authentication). |
 
 1. Select or provide the following values for your SQL database:
