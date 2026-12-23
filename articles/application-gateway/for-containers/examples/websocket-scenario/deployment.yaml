@@ -20,11 +20,10 @@ spec:
     spec:
       containers:
         - name: websocket-backend
-          image: trafficcontrollertestimages.azurecr.io/images/websockets-test-backend:latest
-          imagePullPolicy: Always
+          image: registry.k8s.io/gateway-api/conformance/echo-basic:v0.4.0
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: 3000
               protocol: TCP
           resources:
             requests:
@@ -38,9 +37,10 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - port: 8080
-      targetPort: http
+    - name: third-port
+      port: 8082
+      targetPort: 3000
       protocol: TCP
-      name: http-back
+      appProtocol: kubernetes.io/ws
   selector:
     app: websocket-backend

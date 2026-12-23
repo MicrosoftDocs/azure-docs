@@ -13,61 +13,66 @@ ms.custom: model provider, Anthropic, Azure OpenAI, data residency, EUDB
 
 # Model provider selection in Azure SRE Agent
 
-Choose between Azure OpenAI (GPT-5 family) and Anthropic (Claude family) as your agent's AI provider. You can change providers anytime in **Settings** > **General**. There's no downtime, and the change takes effect on the next conversation.
+Choose **OpenAI** (OpenAI Direct), **Azure OpenAI**, or **Anthropic** where available. You can change providers anytime in **Settings** > **Basics** > **Model provider**. There's no downtime, and the change takes effect on the next conversation.
 
 > [!TIP]
-> - Choose between Azure OpenAI (GPT-5 family) and Anthropic (Claude family) as your agent's AI provider.
 > - Your agent automatically selects the best model within your chosen provider. No manual model configuration is needed.
-> - Your default provider depends on the region. Use Anthropic in East US 2 and Australia East, and use Azure OpenAI in Sweden Central and UK South for European Union (EU) data residency.
-> - You can change providers anytime in **Settings** > **General**. There's no downtime, and the change takes effect on the next conversation.
+> - The [default provider for new agents](data-privacy.md#model-inference) depends on your region. Existing agents keep their provider and inference settings unless you change them.
+> - You can change providers anytime in **Settings** > **Basics** > **Model provider**. There's no downtime, and the change takes effect on the next conversation.
 
 ## Available providers
 
 | Provider | Models | Strengths |
 |----------|--------|----------|
-| **Azure OpenAI** | GPT-5 family (for example, GPT-5 and GPT-5.2) | Structured output, function calling, and fast tool execution |
-| **Anthropic** | Claude family (for example, Claude Opus 4.5 and Claude Sonnet 4.6) | Long-context reasoning, code analysis, and built-in web search |
+| **Azure OpenAI** | GPT family | Structured output, function calling, and fast tool execution |
+| **OpenAI** | GPT family | Inference on OpenAI infrastructure |
+| **Anthropic** | Claude family | Long-context reasoning and code analysis |
 
 Available models within each provider might change as new versions are released. Your agent automatically selects the best model within your chosen provider for each task. You select the provider. The agent handles model routing.
 
 ## Change your model provider
 
-1. Go to **Settings** > **General** in the agent portal.
+1. Go to **Settings** > **Basics** in the agent portal.
 1. Scroll to the **Model provider** section.
-1. Select a provider from the **Provider** dropdown list.
+1. Select a provider from the **Provider** dropdown list. For OpenAI Direct, select **OpenAI**.
 1. Select **Save**.
 
 The change takes effect immediately. Your next conversation uses the new provider. No restart is required. Your agent automatically selects the best model within the provider for each task.
 
 ### Pricing
 
-Different models have different Azure Agent Unit (AAU) rates. Select the ℹ icon next to the **Model provider** label to open the pricing page. For the current rates per token type, see [Pricing and billing: AAU rates by model](pricing-billing.md#aau-rates-by-model).
+Different models have different Azure Agent Unit (AAU) rates. Select the ℹ icon next to the **Model provider** label to open the pricing page. For current rates, see [Azure SRE Agent pricing](https://azure.microsoft.com/pricing/details/sre-agent/).
 
 ### Data residency
 
-Organizations with EU data residency requirements should select Azure OpenAI. Anthropic is excluded from EU Data Boundary (EUDB) commitments. For agents deployed in regions covered by the EUDB, the model picker indicates which providers are covered.
+For processing locations and Microsoft's EU Data Boundary (EUDB) commitments, see [Data residency and privacy](data-privacy.md#model-inference).
 
-| Provider | EUDB status |
+| Provider | Where inference runs |
 |----------|-------------|
-| **Azure OpenAI** | Covered by EUDB commitments |
-| **Anthropic** | Excluded from EUDB |
+| **Azure OpenAI** | Within Azure. For agents deployed in EU and EFTA regions, inference stays within Microsoft's EU Data Boundary. |
+| **OpenAI** (OpenAI Direct) | OpenAI processes eligible requests from [supported European regions](supported-regions.md#model-provider-availability-in-europe) in the EU and EFTA. Inference can occur globally elsewhere. |
+| **Anthropic** | When you select **Anthropic (EU data zone)** in a supported region, inference respects Microsoft's EU Data Boundary commitments. Global Anthropic inference isn't covered by these commitments. Inference isn't restricted to the Azure region where you deploy your agent. |
 
-If EU data residency is a requirement for your organization, select **Azure OpenAI**.
+## Configure Anthropic inference in the EU
+
+In [supported regions](supported-regions.md#model-provider-availability-in-europe), select **Anthropic (EU data zone)** during creation or in **Settings** > **Basics** > **Model provider**. The portal offers this option instead of global Anthropic processing for new agents and agents switching from another provider. Existing global Anthropic agents can keep their setting or switch to the EU data zone.
+
+With `api-version=2026-11-01-preview`, set `properties.defaultModel.dataResidency` to `DataZone` for EU processing or `Global` for global processing. Omitting the property defaults to global processing on creation and preserves the setting on update. Changing providers clears the setting. Omit the property for other providers, which reject it even if set to `Global`.
+
+The EU data zone supports Claude Opus 5.5 and Claude Sonnet 5.5. If you pinned a different model through the API, remove or change the pin before enabling the EU data zone to avoid a validation error.
 
 ## What makes this approach different
 
 - **Automatic model routing:** Your agent automatically selects the best model within your chosen provider for each task. Reasoning, code generation, and quick responses each use the optimal model. Manual configuration isn't needed.
-- **Capability unlocks:** Selecting **Anthropic** as your provider automatically enables web search. Your agent can search the internet during investigations without any extra configuration.
 - **No migration required:** Changing providers is a settings change. Existing knowledge, memory, connectors, and scheduled tasks all work with any model provider.
 
 ## Before and after
 
 | Aspect | Before | After |
 |--------|--------|-------|
-| Provider choice | Single default provider | Choose between **Azure OpenAI** and **Anthropic**. |
+| Provider choice | Single default provider | Choose an available model provider for each agent. |
 | Model routing | Fixed model | Agent automatically selects the best model per task. |
-| Web search | Not available | Automatic with **Anthropic** provider. |
-| Switching cost | Doesn't apply | Zero. Change provider in **Settings**, effective immediately. |
+| Switching providers | Not applicable | Change the provider in **Settings**. |
 
 ## Related content
 
