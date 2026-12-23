@@ -367,10 +367,10 @@ SUSE Linux Enterprise Server 16 | 9.67| [Supported kernels](https://github.com/A
 Release | Mobility service version | Red Hat kernel version |
 --- | --- | --- |
 Oracle Linux 10.3 | 9.69 | 6.12.0-264.9.1.el10_3 and above |
-Oracle Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
 Oracle Linux 10 <br> Oracle Linux 10.1 <br> Oracle Linux 10.2 | 9.68 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later <br> 6.12.0-211.7.1 or later |
 Oracle Linux 10 <br> Oracle Linux 10.1 | 9.67 | 6.12.0-55.9.1 or later <br> 6.12.0-124.8.1 or later |
 |||
+Oracle Linux 9.9 | 9.69 | 5.14.0-741.14.1.el9_9.x86_64 and above |
 Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9.3 <br> Oracle Linux 9.4 <br> Oracle Linux 9.5 <br> Oracle Linux 9.6 <br> Oracle Linux 9.7 <br> Oracle Linux 9.8 | 9.68 | 5.14.0-687.5.1 and later |
 Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9.3 <br> Oracle Linux 9.4 <br> Oracle Linux 9.5 <br> Oracle Linux 9.6 <br> Oracle Linux 9.7 | 9.67 | 5.14.0-611.5.1 and later |
 Oracle Linux 9.0 <br> Oracle Linux 9.1 <br> Oracle Linux 9.2 <br> Oracle Linux 9.3 <br> Oracle Linux 9.4 <br> Oracle Linux 9.5 <br> Oracle Linux 9.6 | 9.66 | 5.14.0-570.12.1 and later |
