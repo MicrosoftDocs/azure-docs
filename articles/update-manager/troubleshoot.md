@@ -214,7 +214,7 @@ On Azure machines that have both periodic assessment and automatic patching enab
 
 ### Cause
 
-When automatic patching is enabled, Update Manager periodically calls Configure Patching to correct any patching settings that have deviated from the configured settings. This call occurs about once every three days and intentionally restarts `AutoAssessmentService`, which generates the event.
+When automatic patching is enabled, Update Manager periodically calls Configure Patching to correct any patching settings that deviate from the configured settings. This call occurs about once every three days and intentionally restarts `AutoAssessmentService`, which generates the event.
 
 ### Resolution
 
