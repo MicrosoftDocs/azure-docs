@@ -111,7 +111,7 @@ az stack sub create \
   --name '<deployment-stack-name>' \
   --location '<location>' \
   --template-file '<bicep-file-name>' \
-  --deployment-resource-group' <resource-group-name>' \
+  --deployment-resource-group '<resource-group-name>' \
   --action-on-unmanage 'detachAll' \
   --deny-settings-mode 'none'
 ```
@@ -131,6 +131,7 @@ To create a deployment stack at the management group scope:
 ```azurepowershell
 New-AzManagementGroupDeploymentStack `
   -Name "<deployment-stack-name>" `
+  -ManagementGroupId "<management-group-id>" `
   -Location "<location>" `
   -TemplateFile "<bicep-file-name>" `
   -DeploymentSubscriptionId "<subscription-id>" `
@@ -145,6 +146,7 @@ The `deploymentSubscriptionId` parameter specifies the subscription used to stor
 ```azurecli
 az stack mg create \
   --name '<deployment-stack-name>' \
+  --management-group-id '<management-group-id>' \
   --location '<location>' \
   --template-file '<bicep-file-name>' \
   --deployment-subscription '<subscription-id>' \
@@ -317,6 +319,7 @@ To update a deployment stack at the management group scope:
 ```azurepowershell
 Set-AzManagementGroupDeploymentStack `
   -Name "<deployment-stack-name>" `
+  -ManagementGroupId "<management-group-id>" `
   -Location "<location>" `
   -TemplateFile "<bicep-file-name>" `
   -DeploymentSubscriptionId "<subscription-id>" `
@@ -329,6 +332,7 @@ Set-AzManagementGroupDeploymentStack `
 ```azurecli
 az stack mg create \
   --name '<deployment-stack-name>' \
+  --management-group-id '<management-group-id>' \
   --location '<location>' \
   --template-file '<bicep-file-name>' \
   --deployment-subscription '<subscription-id>' \
@@ -362,15 +366,16 @@ To instruct Azure to delete unmanaged resources, update the stack with the creat
 
 Use the `ActionOnUnmanage` switch to define what happens to resources that are no longer managed after a stack is updated or deleted. Allowed values are:
 
-- `deleteAll`: Use delete rather than detach for managed resources and resource groups.
-- `deleteResources`: Use delete rather than detach for managed resources only.
-- `detachAll`: Detach the managed resources and resource groups.
+- `deleteAll`: Delete managed resources, resource groups, and management groups.
+- `deleteResources`: Delete managed resources. Detach managed resource groups and management groups.
+- `detachAll`: Detach managed resources, resource groups, and management groups.
 
 For example:
 
 ```azurepowershell
 New-AzSubscriptionDeploymentStack `
-  -Name "<deployment-stack-name" `
+  -Name "<deployment-stack-name>" `
+  -Location "<location>" `
   -TemplateFile "<bicep-file-name>" `
   -DenySettingsMode "none" `
   -ActionOnUnmanage "deleteAll" 
@@ -380,19 +385,19 @@ New-AzSubscriptionDeploymentStack `
 
 Use the `action-on-unmanage` switch to define what happens to resources that are no longer managed after a stack is updated or deleted. Allowed values are:
 
-- `deleteAll`: Use delete rather than detach for managed resources and resource groups.
-- `deleteResources`: Use delete rather than detach for managed resources only.
-- `detachAll`: Detach the managed resources and resource groups.
+- `deleteAll`: Delete managed resources, resource groups, and management groups.
+- `deleteResources`: Delete managed resources. Detach managed resource groups and management groups.
+- `detachAll`: Detach managed resources, resource groups, and management groups.
 
 For example:
 
 ```azurecli
-az stack sub create `
-  --name '<deployment-stack-name>' `
-  --location '<location>' `
-  --template-file '<bicep-file-name>' `
-  --action-on-unmanage 'deleteAll' `
-  --deny-settings-mode 'none' 
+az stack sub create \
+  --name '<deployment-stack-name>' \
+  --location '<location>' \
+  --template-file '<bicep-file-name>' \
+  --action-on-unmanage 'deleteAll' \
+  --deny-settings-mode 'none'
 ```
 
 # [Azure portal](#tab/azure-portal)
@@ -458,17 +463,17 @@ After you review and verify the list of resources in the stack, rerun the comman
 
 The `ActionOnUnmanage` switch defines the action to the resources that are no longer managed. The switch has the following values:
 
-- `DeleteAll`: Delete both the resources and the resource groups.
-- `DeleteResources`: Delete only the resources.
-- `DetachAll`: Detach the resources.
+- `DeleteAll`: Delete managed resources, resource groups, and management groups.
+- `DeleteResources`: Delete managed resources. Detach managed resource groups and management groups.
+- `DetachAll`: Detach managed resources, resource groups, and management groups.
 
 # [Azure CLI](#tab/azure-cli)
 
 The `action-on-unmanage` switch defines the action to the resources that are no longer managed. The switch has the following values:
 
-- `delete-all`: Delete both the resources and the resource groups.
-- `delete-resources`: Delete only the resources.
-- `detach-all`: Detach the resources.
+- `deleteAll`: Delete managed resources, resource groups, and management groups.
+- `deleteResources`: Delete managed resources. Detach managed resource groups and management groups.
+- `detachAll`: Detach managed resources, resource groups, and management groups.
 
 # [Azure portal](#tab/azure-portal)
 
@@ -584,7 +589,7 @@ To view managed resources at the resource group scope:
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli
-az stack group list \
+az stack group show \
   --name '<deployment-stack-name>' \
   --resource-group '<resource-group-name>' \
   --output 'json'
@@ -743,8 +748,8 @@ New-AzResourceGroupDeploymentStack `
   -TemplateFile "<bicep-file-name>" `
   -ActionOnUnmanage "detachAll" `
   -DenySettingsMode "denyDelete" `
-  -DenySettingsExcludedAction "Microsoft.Compute/virtualMachines/write Microsoft.StorageAccounts/delete" `
-  -DenySettingsExcludedPrincipal "<object-id>,<object-id>"
+  -DenySettingsExcludedAction "Microsoft.Compute/virtualMachines/write","Microsoft.Storage/storageAccounts/delete" `
+  -DenySettingsExcludedPrincipal "<object-id>","<object-id>"
 ```
 
 # [Azure CLI](#tab/azure-cli)
@@ -756,7 +761,7 @@ az stack group create \
   --template-file '<bicep-file-name>' \
   --action-on-unmanage 'detachAll' \
   --deny-settings-mode 'denyDelete' \
-  --deny-settings-excluded-actions 'Microsoft.Compute/virtualMachines/write Microsoft.StorageAccounts/delete' \
+  --deny-settings-excluded-actions 'Microsoft.Compute/virtualMachines/write Microsoft.Storage/storageAccounts/delete' \
   --deny-settings-excluded-principals '<object-id> <object-id>'
 ```
 
@@ -777,8 +782,8 @@ New-AzSubscriptionDeploymentStack `
   -TemplateFile "<bicep-file-name>" `
   -ActionOnUnmanage "detachAll" `
   -DenySettingsMode "denyDelete" `
-  -DenySettingsExcludedAction "Microsoft.Compute/virtualMachines/write Microsoft.StorageAccounts/delete" `
-  -DenySettingsExcludedPrincipal "<object-id>,<object-id>"
+  -DenySettingsExcludedAction "Microsoft.Compute/virtualMachines/write","Microsoft.Storage/storageAccounts/delete" `
+  -DenySettingsExcludedPrincipal "<object-id>","<object-id>"
 ```
 
 Use the `DeploymentResourceGroupName` parameter to specify the resource group name at which the deployment stack is created. If a scope isn't specified, it uses the scope of the deployment stack.
@@ -792,7 +797,7 @@ az stack sub create \
   --template-file '<bicep-file-name>' \
   --action-on-unmanage 'detachAll' \
   --deny-settings-mode 'denyDelete' \
-  --deny-settings-excluded-actions 'Microsoft.Compute/virtualMachines/write Microsoft.StorageAccounts/delete' \
+  --deny-settings-excluded-actions 'Microsoft.Compute/virtualMachines/write Microsoft.Storage/storageAccounts/delete' \
   --deny-settings-excluded-principals '<object-id> <object-id>'
 ```
 
@@ -804,37 +809,37 @@ This feature isn't implemented.
 
 ---
 
-To apply deny settings at the management group scope:
+To apply deny settings in a management group stack, deploy to a child subscription. Set the Bicep template's `targetScope` to `'subscription'`.
 
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
 New-AzManagementGroupDeploymentStack `
   -Name "<deployment-stack-name>" `
+  -ManagementGroupId "<management-group-id>" `
   -Location "<location>" `
   -TemplateFile "<bicep-file-name>" `
+  -DeploymentSubscriptionId "<subscription-id>" `
   -ActionOnUnmanage "detachAll" `
   -DenySettingsMode "denyDelete" `
-  -DenySettingsExcludedActions "Microsoft.Compute/virtualMachines/write Microsoft.StorageAccounts/delete" `
-  -DenySettingsExcludedPrincipal "<object-id>,<object-id>"
+  -DenySettingsExcludedAction "Microsoft.Compute/virtualMachines/write","Microsoft.Storage/storageAccounts/delete" `
+  -DenySettingsExcludedPrincipal "<object-id>","<object-id>"
 ```
-
-Use the `DeploymentSubscriptionId ` parameter to specify the subscription ID at which the deployment stack is created. If a scope isn't specified, it uses the scope of the deployment stack.
 
 # [Azure CLI](#tab/azure-cli)
 
 ```azurecli
 az stack mg create \
   --name '<deployment-stack-name>' \
+  --management-group-id '<management-group-id>' \
   --location '<location>' \
   --template-file '<bicep-file-name>' \
+  --deployment-subscription '<subscription-id>' \
   --action-on-unmanage 'detachAll' \
   --deny-settings-mode 'denyDelete' \
-  --deny-settings-excluded-actions 'Microsoft.Compute/virtualMachines/write Microsoft.StorageAccounts/delete' \
+  --deny-settings-excluded-actions 'Microsoft.Compute/virtualMachines/write Microsoft.Storage/storageAccounts/delete' \
   --deny-settings-excluded-principals '<object-id> <object-id>'
 ```
-
-Use the `deployment-subscription ` parameter to specify the subscription ID at which the deployment stack is created. If a scope isn't specified, it uses the scope of the deployment stack.
 
 # [Azure portal](#tab/azure-portal)
 
@@ -848,16 +853,16 @@ By default, deployment stacks detach and don't delete unmanaged resources when t
 
 ## Export templates from deployment stacks
 
-You can export the resources from a deployment stack to a JSON output. You can pipe the output to a file.
+Export the template used by the deployment stack. Azure PowerShell returns a template definition object. In Azure CLI, use `--output json` to get JSON output. You can redirect this output to a file.
 
 To export a deployment stack at the resource group scope:
 
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-Save-AzResourceGroupDeploymentStack `
-   -Name "<deployment-stack-name>" `
-   -ResourceGroupName "<resource-group-name>" `
+Save-AzResourceGroupDeploymentStackTemplate `
+  -StackName "<deployment-stack-name>" `
+  -ResourceGroupName "<resource-group-name>"
 ```
 
 # [Azure CLI](#tab/azure-cli)
@@ -879,8 +884,8 @@ To export a deployment stack at the subscription scope:
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-Save-AzSubscriptionDeploymentStack `
-  -name "<deployment-stack-name>"
+Save-AzSubscriptionDeploymentStackTemplate `
+  -StackName "<deployment-stack-name>"
 ```
 
 # [Azure CLI](#tab/azure-cli)
@@ -901,8 +906,8 @@ To export a deployment stack at the management group scope:
 # [Azure PowerShell](#tab/azure-powershell)
 
 ```azurepowershell
-Save-AzManagementGroupDeploymentStack `
-  -Name "<deployment-stack-name>" `
+Save-AzManagementGroupDeploymentStackTemplate `
+  -StackName "<deployment-stack-name>" `
   -ManagementGroupId "<management-group-id>"
 ```
 
