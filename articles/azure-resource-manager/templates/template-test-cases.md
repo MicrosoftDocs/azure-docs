@@ -807,7 +807,7 @@ The following example **passes**.
 
 Test name: **Deployment Resources Must Not Be Debug**
 
-When you define a [nested or linked template](linked-templates.md) with the `Microsoft.Resources/deployments` resource type, you can enable [debugging](/azure/templates/microsoft.resources/deployments#debugsetting-object). Debugging stores request and response content, which can include secrets, in deployment history. Only enable it in non-production environments while you troubleshoot, and never deploy a template with debugging enabled to production. To turn it off, remove the `debugSetting` object or change the `detailLevel` property to `none`. For more information, see [Enable debug logging](../troubleshooting/enable-debug-logging.md).
+When you define a [nested or linked template](linked-templates.md) with the `Microsoft.Resources/deployments` resource type, you can enable [debugging](/azure/templates/microsoft.resources/deployments?pivots=deployment-language-arm-template#debugsetting-1). Debugging stores request and response content, which can include secrets, in deployment history. Only enable it in non-production environments while you troubleshoot, and never deploy a template with debugging enabled to production. To turn it off, remove the `debugSetting` object or change the `detailLevel` property to `none`. For more information, see [Enable debug logging](../troubleshooting/enable-debug-logging.md).
 
 The following example **fails**.
 
@@ -865,7 +865,7 @@ Test name: **Virtual Machines Should Not Be Preview**
 
 Virtual machines shouldn't use preview images. The test checks the `storageProfile` to verify that the `imageReference` doesn't use a string that contains _preview_. And that _preview_ isn't used in the `imageReference` properties `offer`, `sku`, or `version`.
 
-For more information about the `imageReference` property, see [Microsoft.Compute virtualMachines](/azure/templates/microsoft.compute/virtualmachines#imagereference-object) and [Microsoft.Compute virtualMachineScaleSets](/azure/templates/microsoft.compute/virtualmachinescalesets#imagereference-object).
+For more information about the `imageReference` property, see [Microsoft.Compute virtualMachines](/azure/templates/microsoft.compute/virtualmachines?pivots=deployment-language-arm-template#imagereference-1) and [Microsoft.Compute virtualMachineScaleSets](/azure/templates/microsoft.compute/virtualmachinescalesets?pivots=deployment-language-arm-template#imagereference-1).
 
 In Bicep, use [Linter rule - use stable VM image](../bicep/linter-rule-use-stable-vm-image.md).
 
