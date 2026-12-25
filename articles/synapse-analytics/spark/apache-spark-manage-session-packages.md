@@ -280,4 +280,4 @@ sdf_len(sc, 5) %>%
 ## Next steps
 
 - View the default libraries: [Apache Spark version support](apache-spark-version-support.md)
-- Manage the packages outside Synapse Studio portal: [Manage packages through Az commands and REST APIs](apache-spark-manage-packages-outside-ui.md)
+- Manage the packages outside Synapse Studio portal: [Manage packages through Az commands and REST APIs](apache-spark-manage-packages-outside-UI.md)
