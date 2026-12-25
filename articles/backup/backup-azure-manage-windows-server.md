@@ -229,10 +229,10 @@ Resiliency Copilot introduces new capabilities in the pane for Recovery Services
 - [Increase security levels](../business-continuity-center/tutorial-manage-data-using-copilot.md#increase-security-level-of-recovery-service-vault-and-backup-vault) to strengthen protection for backup data and disaster recovery operations.
 - [Analyze job failures](../business-continuity-center/tutorial-manage-data-using-copilot.md#analyze-job-failures-for-recovery-service-vault-and-backup-vault) to gain insights into failures for precise analysis and faster resolution.
 - [Configure protection for unprotected resources](..\business-continuity-center\tutorial-manage-data-using-copilot.md#configure-protection-for-resources-in-recovery-services-vault-and-backup-vault).
-- [Reconfigure backup for data sources in an alternate vault](../business-continuity-center/tutorial-reconfigure-backup-alternate-vault.md).
+- [Reconfigure backup for data sources in an alternate vault](../resiliency/tutorial-reconfigure-backup-alternate-vault.md).
 - [Delete a vault](..\business-continuity-center\tutorial-manage-data-using-copilot.md#delete-recovery-services-vault-and-backup-vault-using-copilot).
 - [Troubleshoot common errors efficiently](../business-continuity-center/tutorial-manage-data-using-copilot.md#troubleshoot-error-codes-for-recovery-service-vaults-and-backup-vaults).
-- [Manage the business continuity and disaster recovery estate by using Copilot (preview)](../business-continuity-center/tutorial-manage-data-using-copilot.md).
+- [Manage the business continuity and disaster recovery estate by using Copilot (preview)](../resiliency/tutorial-manage-data-using-copilot.md).
 
 ## Related content
 

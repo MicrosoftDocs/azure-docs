@@ -80,4 +80,4 @@ Use the following articles to:
 - [Back up an IaaS VM](backup-azure-arm-vms-prepare.md).
 - [Back up an Azure Backup Server](backup-azure-microsoft-azure-backup.md).
 - [Back up a Windows Server](backup-windows-with-mars-agent.md).
-- [Reconfigure backup for datasources in an alternate vault](../business-continuity-center/tutorial-reconfigure-backup-alternate-vault.md).
+- [Reconfigure backup for datasources in an alternate vault](../resiliency/tutorial-reconfigure-backup-alternate-vault.md).
