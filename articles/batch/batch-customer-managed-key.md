@@ -2,7 +2,7 @@
 title: Configure customer-managed keys for your Azure Batch account with Azure Key Vault and Managed Identity
 description: Learn how to encrypt Batch data using customer-managed keys.
 ms.topic: how-to
-ms.date: 01/05/2026
+ms.date: 12/27/2026
 ms.devlang: csharp
 ms.custom: devx-track-azurecli
 # Customer intent: As a cloud solutions architect, I want to configure customer-managed keys for my Azure Batch account using Azure Key Vault and managed identities, so that I can enhance data security and control over the encryption of sensitive information.
@@ -47,7 +47,7 @@ You need this value in order to grant this Batch account access to the Key Vault
 
 ### Azure CLI
 
-When you create a new Batch account, specify `SystemAssigned` for the `--identity` parameter.
+When you create a new Batch account, set the `--mi-system-assigned` parameter to `true`.
 
 ```azurecli-interactive
 resourceGroupName='myResourceGroup'
@@ -56,8 +56,8 @@ accountName='mybatchaccount'
 az batch account create \
     --name $accountName \
     --resource-group $resourceGroupName \
-    --locations regionName='West US 2' \
-    --identity 'SystemAssigned'
+    --location westus2 \
+    --mi-system-assigned true
 ```
 
 After the account is created, you can verify that system-assigned managed identity has been enabled on this account. Be sure to note the `PrincipalId`, as this value is needed to grant this Batch account access to the Key Vault.
@@ -90,6 +90,8 @@ When [creating an Azure Key Vault instance](/azure/key-vault/general/quick-creat
 
 ### Add an access policy to your Azure Key Vault instance
 
+These steps apply to key vaults that use the **Vault access policy** permission model. In a key vault that uses Azure role-based access control (Azure RBAC), access policies have no effect. Instead, assign the [Key Vault Crypto Service Encryption User](/azure/key-vault/general/rbac-guide#azure-built-in-roles-for-key-vault-data-plane-operations) role on the key vault to the managed identity. Azure RBAC is [the default](/azure/key-vault/general/access-control-default) for key vaults that you create in the Azure portal, or with Key Vault API version `2026-02-01` or later.
+
 In the Azure portal, after the Key Vault is created, In the **Access Policy** under **Setting**, add the Batch account access using managed identity. Under **Key Permissions**, select **Get**, **Wrap Key** and **Unwrap Key**.
 
 ![Screenshot showing the Add access policy screen.](./media/batch-customer-managed-key/key-permissions.png)
@@ -121,7 +123,7 @@ In the [Azure portal](https://portal.azure.com/), go to the Batch account page. 
 
 ### Azure CLI
 
-After the Batch account is created with system-assigned managed identity and the access to Key Vault is granted, update the Batch account with the `{Key Identifier}` URL under `keyVaultProperties` parameter. Also set `--encryption-key-source` as `Microsoft.KeyVault`.
+After you create the Batch account with a system-assigned managed identity and grant access to the Key Vault, update the Batch account. Set `--encryption-key-source` to `Microsoft.KeyVault`, and set `--encryption-key-identifier` to the `{Key Identifier}` URL. Always set both parameters: if you omit `--encryption-key-source`, the command can finish without an error and leave the encryption key unchanged.
 
 ```azurecli-interactive
 az batch account set \
@@ -151,7 +153,7 @@ var data = new BatchAccountCreateOrUpdateContent(AzureLocation.EastUS)
     Encryption = new BatchAccountEncryptionConfiguration()
     {
         KeySource = BatchAccountKeySource.MicrosoftKeyVault,
-        KeyIdentifier = new Uri("Your Key Azure Resource Manager Resource ID"),
+        KeyIdentifier = new Uri("Your Key Identifier"),
     },
 
     Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.UserAssigned)
@@ -180,8 +182,11 @@ You can also use Azure CLI to update the version.
 az batch account set \
     --name $accountName \
     --resource-group $resourceGroupName \
+    --encryption-key-source Microsoft.KeyVault \
     --encryption-key-identifier {YourKeyIdentifierWithNewVersion}
 ```
+
+This command sets the account to one specific key version. If the account used a versionless key identifier before, Batch no longer switches to new versions automatically. Before you turn off the old version, [check which key the account uses](#check-the-key-before-you-turn-off-the-old-one).
 
 > [!TIP]
 > You can have your keys automatically rotate by creating a key rotation policy within Key Vault. When specifying a Key Identifier
@@ -189,6 +194,8 @@ az batch account set \
 > see [how to configure key rotation](/azure/key-vault/keys/how-to-configure-key-rotation) in Key Vault.
 
 ## Use a different key for Batch encryption
+
+The managed identity of the Batch account needs access to the new key. If the new key is in a different key vault, first [configure that key vault](#configure-your-azure-key-vault-instance).
 
 To change the key used for Batch encryption, follow these steps:
 
@@ -202,8 +209,25 @@ You can also use Azure CLI to use a different key.
 az batch account set \
     --name $accountName \
     --resource-group $resourceGroupName \
+    --encryption-key-source Microsoft.KeyVault \
     --encryption-key-identifier {YourNewKeyIdentifier}
 ```
+
+## Check the key before you turn off the old one
+
+Keep the old key or key version enabled until the Batch account uses the new one. If Batch loses access to the key that an account uses, the nodes in its pools become unavailable, tasks stop running, and the only operation allowed on the account is deletion. To restore access, turn the old key on again.
+
+To check which key identifier is set for the Batch account, run the following command:
+
+```azurecli-interactive
+az batch account show \
+    --name $accountName \
+    --resource-group $resourceGroupName \
+    --query encryption \
+    --output json
+```
+
+In the output, `keyIdentifier` must match the key URL that you set. This confirms the setting, not that Batch has finished switching to the new key. Azure services can need [from one hour to 24 hours or more](/azure/key-vault/keys/how-to-configure-key-rotation#integration-with-azure-services) to apply a new key version, so don't turn off the old key or key version right away. If `keyIdentifier` has no version, the output doesn't show which version Batch uses.
 
 ## Frequently asked questions
 
