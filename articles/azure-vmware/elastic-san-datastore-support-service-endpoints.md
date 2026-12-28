@@ -5,31 +5,31 @@ ms.topic: how-to
 ms.service: azure-vmware
 author: jobingeorge-microsoft
 ms.author: jobingeorge
-ms.date: 08/07/2026
+ms.date: 12/23/2026
 # Customer intent: "As a cloud or storage administrator, I want to attach elastic SAN with an Azure VMware Solution private cloud using a service endpoint."
 ---
 
 # Elastic SAN datastore support on Azure VMware Solution using service endpoints
 
-
 >[!IMPORTANT]
-> Elastic SAN datastore support on Azure VMware Solution using service endpoints is only available for new datastores being attached to the private cloud and only for a private cloud architecture using AVS Gen 2 currently.
+> Service endpoint connectivity for Azure Elastic SAN datastores is supported across all Azure VMware Solution (AVS) Gen 2 regions for new datastores being attached to a private cloud.
+> Service endpoints are the supported connectivity mechanism for creating new Elastic SAN datastores on AVS Gen 2. Private endpoint connectivity continues to be used for AVS Gen 1 private clouds.
 
 Azure Elastic SAN is a cloud-native storage area network (SAN) solution that provides high-performance, cost-effective block storage for Azure workloads. When you integrate it with Azure VMware Solution (AVS), Elastic SAN can serve as an external datastore. By using this architecture, AVS customers can scale storage capacity independently from compute resources while maintaining enterprise-grade performance and reliability.
 
 This document describes how Azure VMware Solution ESXi hosts connect to Elastic SAN datastores by using **Azure Virtual Network service endpoints**. This approach provides secure, optimized connectivity over the Azure backbone network without traversing the public internet.
 
-## Current approach: Private endpoint connectivity
+## Private endpoint connectivity for AVS Gen 1
 
-Currently, you achieve Elastic SAN connectivity to AVS by using **Azure Private Endpoints**. While Private Endpoints provide secure, private connectivity, they come with associated costs and considerations.
+AVS Gen 1 private clouds use Azure Private Endpoints for Elastic SAN datastore connectivity. For AVS Gen 2 private clouds, new Elastic SAN datastores use service endpoint connectivity instead.
 
-## Private Endpoint architecture
+### Private Endpoint architecture
 
 ESXi Host (vmk0) → Management VNet → Private Endpoint → Elastic SAN
 
 A Private Endpoint creates a private IP address from your VNet's address space and maps it to the Elastic SAN resource, enabling private connectivity.
 
-## Cost example
+### Cost example
 
 For a typical AVS environment with Elastic SAN:
 - Storage throughput: 10 TB/month read + 10 TB/month write = 20 TB/month
@@ -89,9 +89,9 @@ The integration architecture consists of:
 
 -  **ESXi Hosts**: VMware hypervisors running on Azure Fleet hardware
 
--  **vmk0 Interface**: ESXi management kernel port attached to Management VNet
+-  **vmk1 Interface**: ESXi management kernel port attached to Management VNet
 
--  **Service endpoint**: Microsoft.Storage endpoint enabled on vmk0 subnet
+-  **Service endpoint**: `Microsoft.Storage` endpoint enabled on vmk1 subnet
 
 -  **Elastic SAN**: Block storage service with iSCSI targets
 
@@ -100,104 +100,60 @@ The integration architecture consists of:
   > [!NOTE]
   > Service endpoint support for Elastic SAN is available for **Enterprise Train on Fleet (AVS Gen 2)** deployments only. Traditional AVS deployments continue to use Private Endpoints.
 
+## Configure service endpoint connectivity for AVS Gen 2
 
-## Proposed Changes for service endpoint Support
+AVS Gen 2 supports Elastic SAN datastore connectivity through Azure Virtual Network service endpoints. Connectivity is established through the ESXi vmk1 subnet in the customer's virtual network.
 
-### Overview of Required Changes
-
-In AVS Gen 2 architecture, Elastic SAN connectivity will use **service endpoints exclusively** instead of Private Endpoints. Service endpoints are always available on the Management VNet, eliminating the need for Private Endpoint resources and associated data processing charges.
+Customers must configure the required service endpoint on this subnet and allow access from the subnet to the Elastic SAN volume group before attaching the datastore.
 
 ### 2.1 Service endpoint Configuration
 
-**Change**: Enable `Microsoft.Storage` service endpoint on the vmk0 subnet in Management VNet
+#### Configure the service endpoint on the customer virtual network
 
-```
-Management VNet Configuration:
-vmk0 Subnet (100.73.240.0/24):
-Service endpoints:
-    - Microsoft.Storage \# Existing (for backup)
-    - Microsoft.KeyVault \# Existing (for KMS)
-    - Microsoft.Storage.ElasticSan \# NEW - For Elastic SAN iSCSI connectivity
-```
+1. In the Azure portal, navigate to the customer virtual network associated with the AVS Gen 2 private cloud.
+2. Navigate to **Subnets**.
+3. Select the ESXi management vmk1 subnet (`esx-mgmt-vmk1-*`).
+4. Under Service endpoints, add `Microsoft.Storage or Microsoft.Storage.Global`, as applicable.
+   
+    Add `Microsoft.Storage.Global` for new setups. If `Microsoft.Storage` is already configured, the two can't coexist on the same subnet. Elastic SAN [blocks iSCSI from subnets with a Storage service endpoint policy](/azure/storage/elastic-san/elastic-san-networking#storage-service-endpoint-limitations-with-elastic-san), even when the endpoint and Allow rule are correct.
 
-**Rationale**: Service endpoints provide optimized routing from ESXi hosts to Elastic SAN over the Azure backbone without requiring Private Endpoints.
+5. Save the subnet configuration.
+
+> [!IMPORTANT]
+> For AVS Gen 2 Elastic SAN datastore connectivity, configure the service endpoint on the vmk1 subnet in the customer's virtual network, rather than the vmk0 subnet in the Microsoft-managed virtual network.
+
+#### Enable public network access on Elastic SAN
+
+Public network access must be set to Enabled on the Elastic SAN resource to use service endpoint connectivity.
+
+For an existing Elastic SAN resource, update the public network access setting using Azure CLI or Azure PowerShell, as applicable.
+
+Enabling public network access does not remove the need to configure the appropriate network access rules on the Elastic SAN volume group. Access through the service endpoint must be permitted for the relevant customer virtual network subnet.
 
 ### 2.2 Elastic SAN Firewall Configuration
 
-**Change**: Configure Elastic SAN firewall to allow access from Management VNet
+#### Configure network access on the Elastic SAN volume group
 
-```
-Elastic SAN Firewall Rules:
-**Network Access:**
-- Type: Virtual Network Rule
-- VNet: Management VNet (SP Subscription)
-- Subnet: vmk0 Subnet (100.73.240.0/24)
-- Action: Allow
-```
-
-**Rationale**: Service endpoints require the Elastic SAN resource to explicitly allow traffic from the VNet/subnet.
+1. In the Azure portal, navigate to the Elastic SAN resource.
+2. Select the volume group containing the volume that will be attached as an AVS datastore.
+3. Navigate to the network access settings for the volume group.
+4. Add an Allow rule for the `esx-mgmt-vmk1-*` subnet in the customer virtual network.
+5. Save the configuration before attaching the Elastic SAN volume as a datastore.
 
 ### 2.3 ESXi iSCSI Configuration
 
-**Change**: Configure ESXi Software iSCSI initiator to use vmk0 interface and connect to Elastic SAN using public hostname
-
-```
-ESXi iSCSI Configuration:
-- Binding: vmk0 (100.73.240.x)
-- Discovery: Dynamic Discovery / Static Target
-- Target Portal: \<esan-name\>.z\<zone\>.blob.storage.azure.net:3260
-- Target IQN: iqn.2023-01.com.microsoft.azure:\<volume-id\>
-- Authentication: CHAP (if configured)
-```
-
-### Key Changes:
-
-- ESXi connects using Elastic SAN **public hostname** (not Private Endpoint IP)
-- Service endpoint routes traffic directly to Elastic SAN over Azure backbone
-- Hostname format: \<elasticsan-name\>.z\<availability-zone\>.blob.storage.azure.net
-- Port: 3260 (standard iSCSI port)
-
-**Rationale**: Service endpoints resolve Elastic SAN public hostnames and route traffic optimally over Azure backbone, eliminating the need for private IPs from Private Endpoints.
+In AVS Gen 2, Elastic SAN datastore iSCSI connectivity uses the ESXi vmk1 subnet in the customer's virtual network. Traffic is routed to Elastic SAN through the configured service endpoint over the Azure backbone network.
 
 ### 2.4 Datastore API Changes
 
-**Change**: Update datastore provisioning workflow to use service endpoint connectivity exclusively
+#### Attach an Elastic SAN volume as a datastore
 
-**Previous flow**:
+Before attaching an Elastic SAN volume as a datastore to an AVS Gen 2 private cloud, complete the following steps:
 
-1. Customer creates Elastic SAN volume
-1. Customer creates Private Endpoint in Customer VNet
-1. Customer calls AVS API with elasticSanVolume.targetId
-1. AVS makes S2S call to Elastic SAN via Private Endpoint
-1. AVS retrieves iSCSI details (targetIqn, targetPortalEndpoints with Private IP)
-1. AVS configures ESXi iSCSI initiator with Private Endpoint IP
-1. ESXi connects to Elastic SAN via Private Endpoint
-1. Datastore mounted in vCenter
-
-**AVS Gen 2 Flow** (Service endpoint - Default):
-
-1. Customer creates Elastic SAN volume
-1. Customer configures Elastic SAN firewall to allow Management VNet
-1. Customer calls AVS API with elasticSanVolume.targetId
-1. AVS makes S2S call to Elastic SAN (resolves public hostname via service endpoint)
-1. AVS retrieves iSCSI details (targetIqn, targetPortalHostname)
-1. AVS extracts public hostname from targetPortalHostname field
-1. AVS configures ESXi iSCSI initiator with hostname and vmk0 binding
-1. ESXi resolves hostname via DNS and connects via service endpoint (vmk0)
-1. Datastore mounted in vCenter
-
-**Key Changes**:
-
-- **No Private Endpoint creation** required by customer
-- **Hostname-based discovery**: Uses targetPortalHostname instead of targetPortalEndpoints with private IPs
-- **DNS resolution**: ESXi resolves Elastic SAN public hostname to Azure backbone IPs
-- **Service endpoint routing**: Traffic automatically routed over Azure backbone
-
-**API Contract Changes**:
-
-- Input: elasticSanVolume.targetId remains unchanged
-- Processing: Extract hostname from Elastic SAN volume properties instead of private endpoint IP
-- Output: Configure ESXi with hostname-based iSCSI target
+1. Ensure public network access is enabled on the Elastic SAN resource.
+2. Configure the `Microsoft.Storage` or `Microsoft.Storage.Global` service endpoint on the `esx-mgmt-vmk1-*` subnet in the customer virtual network.
+3. Add the subnet as an Allow rule on the Elastic SAN volume group.
+4. Attach the Elastic SAN volume as a datastore to the AVS cluster using the supported datastore attachment workflow.
 
 ### 2.5 Connectivity Path
 
@@ -210,7 +166,9 @@ ESXi iSCSI Configuration:
 
 ### 2.6 Fleet native
 
-Norway East fleet native routes through SE, while other regions route through the private endpoint.
+Service endpoint connectivity for new Elastic SAN datastores is available across all AVS Gen 2 regions.
+
+Private endpoints are not supported for creating new Elastic SAN datastores on AVS Gen 2 private clouds.
 
 ### 2.7 Security Considerations
 
@@ -230,19 +188,18 @@ Norway East fleet native routes through SE, while other regions route through th
 
 - **AVS Gen 2 Exclusive**: Service endpoint approach for Elastic SAN is:
     - **Default and only option** for AVS Gen 2 deployments
-    - Service endpoints always available on vmk0 subnet in Management VNet
+    - Service endpoints always available on vmk1 subnet in the customer's virtual network
     - No Private Endpoint creation required
 
 - **Not Supported**:
     - Traditional AVS (stretched cluster model) - continues using existing approaches
     - Private Endpoint connectivity for Elastic SAN in AVS Gen 2
+    - Private endpoints are not supported for creating new Elastic SAN datastores on AVS Gen 2 private clouds.
 
 - **Technical Requirements**:
     - Elastic SAN firewall must allow Management VNet subnet (100.73.240.0/24)
     - Elastic SAN and AVS must be in same Azure region
-    - DNS resolution required for Elastic SAN public hostnames
-    - vmk0 interface must have access to Azure DNS (100.72.x.x)
-
+    
 - **Hostname Resolution**:
     - Elastic SAN hostname format: `<elasticsan-name>.z<zone>.blob.storage.azure.net`
     - Resolved via Azure Managed DNS in Management VNet
@@ -251,10 +208,11 @@ Norway East fleet native routes through SE, while other regions route through th
 - **Regional Requirements**:
     - Elastic SAN and AVS must be in same Azure region
     - Cross-region connectivity not supported via service endpoints
+    - Service endpoint connectivity for new Elastic SAN datastores is available across all AVS Gen 2 regions.
 
 ## Add an Elastic SAN volume as a datastore
 
-Configure all private endpoints before attaching a volume as a datastore. Adding private endpoints after a volume is attached as a datastore requires detaching the datastore and reconnecting it to the cluster. [Learn more](/azure/azure-vmware/configure-azure-elastic-san#add-an-elastic-san-volume-as-a-datastore).
+[Learn more](/azure/azure-vmware/configure-azure-elastic-san#attach-an-elastic-san-volume-as-a-datastore).
 
 ## Configure an Azure Storage service endpoint
 

@@ -29,7 +29,7 @@ To increase the number of private endpoints, create a new datastore in Elastic S
 1. [Create volume groups and new volumes](elastic-san-create.md#create-volume-groups) in your Elastic SAN.
 1. Review the [recommended number of private endpoints](../../azure-vmware/configure-azure-elastic-san.md#configuration-recommendations) to your volume group for your host type.
 1. [Create the number of private endpoints you need](../../azure-vmware/configure-azure-elastic-san.md#configure-private-endpoint) until your configuration matches the appropriate recommended configuration for your host type.
-1. [Create a new Elastic SAN Datastore](../../azure-vmware/configure-azure-elastic-san.md#add-an-elastic-san-volume-as-a-datastore) on Azure VMware Solution. This is your target datastore.
+1. [Create a new Elastic SAN Datastore](../../azure-vmware/configure-azure-elastic-san.md#attach-an-elastic-san-volume-as-a-datastore) on Azure VMware Solution. This is your target datastore.
 
 ## Migrate VMs and templates to the new datastore
 

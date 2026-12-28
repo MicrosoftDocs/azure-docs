@@ -7,7 +7,7 @@ ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
 ms.update-cycle: 1095-days
-ms.date: 12/22/2026
+ms.date: 12/24/2026
 # Customer intent: As a migration planner, I want to conduct an application assessment for my workloads, so that I can determine the best migration strategies and prepare for a successful transition to Azure.
 ---
 
@@ -64,7 +64,7 @@ Azure Catalyst assessment provides migration strategy recommendations inline wit
 For applications where constituent workloads have different migration strategies, the application-level strategy is determined by the most complex strategy across all its workloads. The hierarchy from most to least complex is: **Refactor > Replatform > Rehost > Retain > Retire**. For example, if one workload requires Refactor and the others require Rehost, the application-level migration strategy is Refactor.
 
 > [!NOTE]
-> Retain and Retire strategies are determined based on reserved tags applied on the servers and all of their workloads. Use the tags `AzM.MigrationIntent:Retain` and `AzM.MigrationIntent:Retire` to mark servers accordingly. It's important to consistently tag all servers and their workloads, as partial retain or retire isn't supported some workloads on a server can't be migrated while others are retained or retired. For more information, see [Assessment prerequisites](assessment-prerequisites.md).
+> Retain and Retire strategies are determined based on reserved tags applied on the servers and all of their workloads. Set `AzM_MigrationIntent` to `Retain` or `Retire` to mark servers accordingly. It's important to consistently tag all servers and their workloads, as partial retain or retire isn't supported some workloads on a server can't be migrated while others are retained or retired. For more information, see [Assessment prerequisites](assessment-prerequisites.md).
 
 :::image type="content" source="./media/review-application-assessment/application-drilldown.png" alt-text="The screenshot that shows where the user can review application level drilldown in the assessment." lightbox="./media/review-application-assessment/application-drilldown.png":::
 
