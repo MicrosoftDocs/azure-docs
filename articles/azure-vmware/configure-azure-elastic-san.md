@@ -5,7 +5,7 @@ ms.topic: how-to
 ms.service: azure-vmware
 author: mattmcinnes 
 ms.author: mattmcinnes
-ms.date: 4/08/2026
+ms.date: 12/23/2026
 ms.custom:
   - references_regions
   - engagement-fy23
@@ -20,8 +20,6 @@ This article explains how to use Azure Elastic SAN as backing storage for Azure 
 Azure Elastic storage area network (SAN) addresses the problem of workload optimization and integration between your large scale databases and performance-intensive mission-critical applications. For more information on Azure Elastic SAN, see [What is Azure Elastic SAN?](../storage/elastic-san/elastic-san-introduction.md)
 
 To accompany the steps in this article, use this [interactive demo](https://regale.cloud/microsoft/play/4092/expand-storage-with-elastic-san#/0/0) as a visual representation of what you need to do to connect Elastic SAN and AVS.
-
-Unless explicitly noted, the following sections apply to both Azure VMware Solution Gen1 and Gen2 private clouds.
 
 ## Prerequisites
 
@@ -117,15 +115,15 @@ Start by providing an IP block for deploying external storage. Go to the **Stora
 - The address block can't overlap any of the following restricted network blocks: 100.72.0.0/15 
 - The address block provided is used to enable multipathing from the ESXi hosts to the target, it can’t be edited or changed. If you do need to change it, submit a support request.
 
-## Add an Elastic SAN volume as a datastore
+## Attach an Elastic SAN volume as a datastore
 
 Configure all private endpoints before attaching a volume as a datastore. Adding private endpoints after a volume is attached as a datastore requires detaching the datastore and reconnecting it to the cluster.
 
 After your SDDC express route connects with the private endpoint for your Elastic SAN volume group, use the following steps to connect the volume to your SDDC: 
 
-1. From the left navigation in your Azure VMware Solution private cloud, select **Storage**, and then select **+ Connect Elastic SAN**.
+1. From the left navigation in your Azure VMware Solution private cloud, select **Storage**, and then select **Storage** > **+ Connect Elastic SAN**.
 1. Select your **Subscription**, **Resource**, **Volume Group**, **Volumes**, and **Client cluster**.
-1. In the section "Rename datastore as per VMware requirements", under **Volume name** > **Data store name**, give names to the Elastic SAN volumes.
+1. In the section **Rename datastore as per VMware requirements**, under **Volume name** > **Data store name**, give names to the Elastic SAN volumes.
    > [!NOTE]
    > When creating virtual disks, use eager zeroed thick provisioning.
    > This provisioning sets up virtual disks where all the space is reserved and cleaned out in advance, so they're ready for fast and secure use.
