@@ -27,7 +27,7 @@ Availability Zone Down faults supported in Resiliency are powered by Azure Chaos
 
 ## Supported resource types and native faults
 
-The following table lists the resource types that support native Zone Down faults:
+Resiliency Manager Drills supports Service Groups containing up to 500 resources. The following table lists the resource types that support native Zone Down faults:
 
 | **Resource type**  | **Fault behavior** |
 | --- | --- |
@@ -40,10 +40,10 @@ The following table lists the resource types that support native Zone Down fault
 | Azure SQL Managed Instance | Triggers forced failover to switch the active zone. |
 | Azure Load Balancer | Disables readiness probes in the selected zone by using admin override. |
 | Azure Cache for Redis | Restarts the primary node of the cache. |
-| App Service | Stops App Service instances in a single zone. |
-| Network Security Group (NSG) | Apply NSG rule to simulate outage for any Azure service. Examples are outages of Application Gateway, Public IP Address, Firewall, NAT Gateway, API Management, Key Vault, HDInsight Clusters, Bastion Hosts, Service Fabric Clusters etc. |
+| Network Security Group (NSG) | Temporarily adds priority 100 deny-all inbound and outbound rules to the selected NSG. Use this fault to test how your application recovers when a network path dedicated to one availability zone becomes unreachable. |
 
-Resiliency Manager Drills supports Service Groups containing up to 500 resources.
+>[!NOTE]
+> Use an NSG block fault to simulate the unavailability of resources pinned to an availability zone by creating a loss of network connectivity to that resource. Make sure to use an NSG associated only with subnets or network interfaces that you intend to isolate. Make sure **priority 100** isn't already in use on the NSG for either direction. The fault uses fixed deny-all rules. You can't limit them by IP address, port, protocol, or direction. This lets you validate that your application fails over to redundant resources in other zones or triggers your recovery plan. 
 
 > [!Tip]
 > For unsupported resource types, use custom scripts powered by Azure Runbooks to define fault logic.
