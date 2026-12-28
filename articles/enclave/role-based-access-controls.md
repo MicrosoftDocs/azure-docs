@@ -6,7 +6,7 @@ ms.author: jadean
 ai-usage: ai-assisted
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 08/19/2026
+ms.date: 12/23/2026
 ---
 
 # Role-based access control (RBAC) in Azure Enclave
@@ -59,6 +59,8 @@ Roles applicable at the enclave level.
 
 ### Workload access
 Azure Enclave doesn't introduce new workload-specific roles. Instead, you use standard Azure RBAC roles (for example, Contributor, Reader, Owner) at the workload resource group level to control access to deployed applications and services.
+
+Permissions to deploy resources in a workload resource group don't grant permission to create the Azure Enclave workload resource itself. If a user only deploys and manages applications, scope their access to the workload resource group. If they also create workloads, evaluate the enclave-level permissions for that separate task. Don't grant broad access to the resource group that contains Azure Enclave resources just to allow application deployment.
 
 ## Isolating access within Azure Enclave
 

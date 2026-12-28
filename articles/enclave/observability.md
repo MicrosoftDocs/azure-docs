@@ -6,13 +6,13 @@ ms.author: jadean
 ms.topic: overview
 ms.service: azure-enclave
 ai-usage: ai-assisted
-ms.date: 8/28/2026
+ms.date: 12/28/2026
 ms.custom: references_region
 ---
 
 # Observability in Azure Enclave
 
-Azure Enclave provides observability features to support monitoring of workloads and network resources across communities and enclaves. This article describes the available logging destinations, how destinations affect diagnostic settings and flow logs, and how to prepare the `NetworkWatcherRG` resource group.
+Azure Enclave provides observability features to support monitoring of workloads and network resources across communities and enclaves. This article describes the available logging destinations, how destinations affect diagnostic settings and flow logs, how to prepare the `NetworkWatcherRG` resource group, and how to use change analysis and resource topology.
 
 The following are enabled by default for Azure Enclave resources:
 - Log Analytics workspace is deployed into the Community Managed Resource Group by default
@@ -75,3 +75,15 @@ You can configure diagnostic settings through the Azure portal, CLI, or Bicep/AR
 ### Configure Network Watcher resource groups
 
 To avoid potential issues with [virtual network flow log](/azure/network-watcher/vnet-flow-logs-overview) creation, ensure you follow the getting started instructions to [configure `NetworkWatcherRG` access](./onboard.md#configure-networkwatcherrg-access).
+
+## Change analysis
+
+Change analysis shows recent changes to a community, enclave, or workload, including when each change happened and who made it. Use it with your logs to find out whether a configuration change is related to a problem. In the resource menu, under **Monitoring**, select **Change analysis**.
+
+For more information, see [Change analysis in Azure Enclave](./change-analysis.md).
+
+## Resource topology
+
+Resource topology is a preview feature that shows your communities, enclaves, workloads, endpoints, and connections as an interactive diagram. Use it to understand how traffic can flow between resources and to download a diagram of your network. To use it, open the Azure portal with a feature flag.
+
+For more information and the portal links, see [Resource topology in Azure Enclave](./resource-topology.md).
