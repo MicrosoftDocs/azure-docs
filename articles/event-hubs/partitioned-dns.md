@@ -25,13 +25,15 @@ The following examples apply to Azure public cloud.
 
 ## DNS provisioning and compatibility
 
-Under the planned transition, existing namespaces retain support for their legacy FQDN until they're deleted. For new namespaces, the service's defaults and any supported DNS feature registration determine which DNS records are created. Dual DNS provisioning creates both legacy and partitioned DNS records; partitioned-only provisioning creates only partitioned DNS records, with no legacy hostname ending in `servicebus.windows.net`.
+Existing namespaces that support the legacy FQDN retain it until you delete them. When you create a namespace, the service uses its default DNS provisioning mode at that time unless a [supported DNS feature override](#register-a-dns-feature-before-creating-a-namespace) applies to your subscription. Dual DNS provisioning creates both legacy and partitioned DNS records. Partitioned-only provisioning creates only the partitioned DNS record, with no legacy hostname ending in `servicebus.windows.net`.
 
 Deleting and recreating a namespace applies the DNS provisioning rules in effect at that time. The recreated namespace can therefore have only a partitioned hostname even if the original namespace supported the legacy FQDN. Use the endpoint returned for the recreated namespace in your deployment and recovery automation.
 
 ## How endpoint discovery works
 
-The DNS records available for a namespace can differ from the endpoint returned by its APIs. A namespace can have both DNS records while its APIs return the legacy endpoint. When the partitioned endpoint format is selected at namespace creation, the namespace API and List Keys connection strings contain the partitioned FQDN. When the legacy endpoint format is selected, those responses contain the legacy FQDN. Before using a returned partitioned endpoint through a private endpoint, complete the [private DNS configuration](#configure-private-dns).
+The service can provision both DNS records without changing the default endpoint format for new namespaces. If the service selects the legacy endpoint format at namespace creation, Namespaces Get returns the legacy `servicebus.windows.net` endpoint and List Keys uses it in the connection strings, even if both DNS names resolve.
+
+When the service selects the partitioned endpoint format at namespace creation, Namespaces Get returns the partitioned FQDN and List Keys includes it in the connection strings. Before using a returned partitioned endpoint through a private endpoint, complete the [private DNS configuration](#configure-private-dns).
 
 ### Namespace endpoint
 
