@@ -6,7 +6,8 @@ ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
 ms.reviewer: v-gajeronika
-ms.date: 12/22/2026
+ms.date: 12/24/2026
+ai-usage: ai-assisted
 ms.update-cycle: 365-days
 # Customer intent: "As a cloud architect, I want to review the assessment of on-premises VMs for Azure migration, so that I can ensure readiness, optimize sizing, and estimate costs effectively before proceeding with migration."
 ---
@@ -127,12 +128,17 @@ The calculation considers the following:
 
 - Operating system 
 - Software assurance 
-- Reserved instances 
+- Reserved instances or Azure Savings Plan
+- Program or offer: Pay-as-you-go, Enterprise Agreement (EA), or Microsoft Customer Agreement (MCA)
+- Environment type: Production or Dev/Test
+- Discount (%), when enabled
 - VM uptime 
 - Location 
 - Currency settings 
 
-The assessment aggregates the cost across all servers to calculate the total monthly Compute cost. 
+Dev/Test is a separate **Environment type**, not an offer. Savings options other than **None** require **Pay-as-you-go** and are available with **Environment type** set to either **Production** or **Dev/Test**. **Discount (%)** is available only with **Pay-as-you-go** and savings options set to **None**; it's disabled for **EA** and **MCA**.
+
+The assessment aggregates the cost across all servers to calculate the total monthly Compute cost.
 
 ## Storage cost 
 
@@ -154,7 +160,7 @@ The cost is calculated using the following logic:
 
 The Ultra Disk VM reservation fee isn't added in the total cost. [Learn more](https://azure.microsoft.com/pricing/details/managed-disks/). 
 
-The assessment calculates the total monthly storage costs by aggregating the storage costs of all servers. Currently, the calculation doesn't consider offers specified in the assessment settings. 
+The assessment calculates the total monthly storage costs by adding together the storage costs of all servers. Disk pricing uses the selected **Program/offer**, including negotiated EA disk prices, and any applicable **Discount (%)**. For the conditions that enable discounts, see [Pricing settings](cost-estimation.md#pricing-settings).
 
 ## Security cost 
 

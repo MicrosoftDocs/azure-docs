@@ -4,7 +4,7 @@ description: FAQs for Troubleshooting assessments in Azure Catalyst.
 ms.topic: troubleshooting
 ms.service: azure-migrate
 ms.reviewer: v-gajeronika
-ms.date: 12/22/2026
+ms.date: 12/24/2026
 ai-usage: ai-assisted
 ms.update-cycle: 365-days
 ms.custom: engagement-fy24
@@ -110,7 +110,9 @@ This result is possible because not all VM sizes that support Ultra Disks are pr
 
 ## Why is my assessment showing a warning that it was created with an invalid offer?
 
-Your assessment was created with an offer that is no longer valid and hence, the **Edit** and **Recalculate** buttons are disabled. You can create a new assessment with any of the valid offers - *Pay as you go*, *Pay as you go Dev/Test*, and *Enterprise Agreement*. You can also use the **Discount(%)** field to specify any custom discount on top of the Azure offer. [Learn more](how-to-create-assessment.md).
+Your assessment was created with an offer that is no longer valid and hence, the **Edit** and **Recalculate** buttons are disabled. Create a new assessment and set **Program/offer** to **Pay-as-you-go**, **Enterprise Agreement (EA)**, or **Microsoft Customer Agreement (MCA)**. Select **Production** or **Dev/Test** separately under **Environment type**; Dev/Test isn't an offer.
+
+**Discount (%)** is available only with **Pay-as-you-go** and savings options set to **None**. It's disabled for **EA** and **MCA**. Disk costs use the selected program or offer, including negotiated EA disk prices, and any applicable discount. See [Pricing settings](cost-estimation.md#pricing-settings) and [Create an assessment](how-to-create-assessment.md).
 
 ## Why is my assessment showing a warning that it was created with a target Azure location that has been deprecated?
 
@@ -118,7 +120,7 @@ Your assessment was created with an Azure region that has been deprecated and he
 
 ## Why is my assessment showing a warning that it was created with an invalid combination of Reserved Instances, VM uptime, and Discount (%)?
 
-When you select **Reserved Instances**, the **Discount (%)** and **VM uptime** properties aren't applicable. As your assessment was created with an invalid combination of these properties, the **Edit** and **Recalculate** buttons are disabled. Create a new assessment. [Learn more](./concepts-assessment-overview.md#how-are-assessments-calculated).
+When you select **Reserved Instances** or **Azure Savings Plan**, **Program/offer** must be **Pay-as-you-go**. Both savings options are available with **Environment type** set to either **Production** or **Dev/Test**. The **Discount (%)** and **VM uptime** properties don't apply with either savings option. Your assessment uses an invalid combination of these properties, so the **Edit** and **Recalculate** buttons are disabled. Create a new assessment with a valid combination. [Learn more](cost-estimation.md#pricing-settings).
 
 ## Why are some of my assessments marked as "to be upgraded to latest assessment version"? 
 

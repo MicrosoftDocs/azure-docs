@@ -5,7 +5,8 @@ author: ankitsurkar06
 ms.author: ankitsurkar
 ms.service: azure-migrate
 ms.topic: concept-article
-ms.date: 09/08/2025
+ms.date: 12/24/2026
+ai-usage: ai-assisted
 ms.reviewer: v-gajeronika
 ms.update-cycle: 1825-days
 # Customer intent: As a cloud administrator, I want to ensure that all prerequisites for Azure Catalyst assessments are met so that I can obtain accurate readiness and sizing evaluations for our workloads before migration.
@@ -38,9 +39,13 @@ If you use the Azure Catalyst appliance for assessment, see the [metadata and 
 
 Make sure that you tag all the servers and workloads correctly for the appropriate target recommendations. Assessment uses special tags to identify the machines and workloads that operate in the dev/test environment and mark the workloads and servers for retention or retirement.
 
-If the workloads and servers operate in the dev/test environment, tag them with `AzM.Environment: Dev`. If this tag is absent on the servers or workloads, they're considered as production workloads by default.
+Use the reserved tag keys `AzM_Environment` and `AzM_MigrationIntent`. Assessments read these keys case-insensitively. The portal tag editor and CSV import reject other tag names that start with `azm`. Dot-form names aren't converted to underscore-form names and, if added through another method, are ignored by assessments.
 
-To retain or retire workloads and servers, tag them with `AzM.MigrationIntent: Retain` or `AzM.MigrationIntent: Retire`. If the tag isn't applied, Azure Catalyst treats the server or workload as a candidate for migration or modernization. Apply the same tag consistently to servers and all associated workloads to ensure accurate recommendations. For example, if Server 1 must be retained, apply the `Retain` tag to the server and all hosted databases.
+For servers and workloads in a dev/test environment, set `AzM_Environment` to `Dev`. When this tag is present, values of `prod` or `production` mean Production; any other value means Dev/Test. Environment values are case-insensitive. If the tag is absent, servers and workloads are considered production workloads by default.
+
+To retain or retire workloads and servers, set `AzM_MigrationIntent` to `Retain` or `Retire`, respectively. If the tag isn't applied, Azure Catalyst treats the server or workload as a candidate for migration or modernization. Apply the same tag consistently to servers and all associated workloads to ensure accurate recommendations. For example, if Server 1 must be retained, set `AzM_MigrationIntent` to `Retain` on the server and all hosted databases.
+
+For portal and CSV instructions, see [Add tags to workloads](how-to-create-manage-tags.md#add-tags-to-workloads).
 
 ## Related content
 
