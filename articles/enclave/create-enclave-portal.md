@@ -6,7 +6,7 @@ ms.author: jadean
 ai-usage: ai-assisted
 ms.service: azure-enclave
 ms.topic: how-to
-ms.date: 09/10/2026
+ms.date: 12/23/2026
 ---
 
 # Create an enclave in the Azure portal
@@ -105,6 +105,8 @@ You can change an enclave's DNS servers without enabling maintenance mode.
 1. Select **Apply**.
 
 Ensure your workloads can reach the custom DNS servers and that the servers can resolve the names your workloads need, including private endpoint names.
+
+Existing virtual machines pick up the new settings after a restart or DHCP lease renewal. Plan this step for a time that minimizes workload disruption. From a representative workload, verify that the expected DNS servers are in use and test resolution for the private endpoints and domain names the workload depends on. If resolution fails after the change, reapply the previous settings and repeat the same checks after the virtual machine picks them up.
 
 ## References
 
