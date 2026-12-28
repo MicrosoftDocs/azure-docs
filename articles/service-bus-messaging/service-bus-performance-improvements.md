@@ -216,9 +216,9 @@ There are some challenges with having a greedy approach, that is, keeping the pr
 
 ## Multiple queues or topics
 
-If a single queue or topic can't handle the expected number of messages, use multiple messaging entities. When using multiple entities, create a dedicated client for each entity, instead of using the same client for all entities.
+If load testing shows that a single queue or topic can't sustain your required throughput, distribute messages across multiple queues or topics. Test the new layout with representative message sizes and, for topics, the number of subscriptions that receive each message. When using multiple entities, create a dedicated client for each entity, instead of using the same client for all entities.
 
-More queues or topics mean that you have more entities to manage at deployment time. From a scalability perspective, there really isn't too much of a difference that you would notice as Service Bus already spreads the load across multiple logs internally, so if you use six queues or topics or two queues or topics won't make a material difference.
+More queues or topics mean that you have more entities to manage at deployment time. If your Premium namespace is already at capacity, consider [distributing the entities across multiple namespaces](#sharding-across-namespaces).
 
 The tier of service you use impacts performance predictability. If you choose **Standard** tier, throughput and latency are best effort over a shared multitenant infrastructure. Other tenants on the same cluster can impact your throughput. If you choose **Premium**, you get resources that give you predictable performance, and your multiple queues or topics get processed out of that resource pool. For more information, see [Pricing tiers](#pricing-tier).
 

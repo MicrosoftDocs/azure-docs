@@ -5,7 +5,7 @@ author: aserfass-msft
 ms.author: aserfass
 ms.service: azure-enclave
 ms.topic: tutorial
-ms.date: 09/23/2026
+ms.date: 12/23/2026
 ai-usage: ai-assisted
 ---
 
@@ -60,10 +60,13 @@ Calculate the total IP space needed for all planned enclaves:
 
 | Deployment Size | Enclave Count | Recommended CIDR | Available IPs |
 |-----------------|---------------|------------------|---------------|
-| **Small** | 1-3 enclaves | /14 | 262,144 |
-| **Medium** | 4-10 enclaves | /12 | 1,048,576 |
-| **Large** | 11-25 enclaves | /11 | 2,097,152 |
-| **Enterprise** | 26+ enclaves | /10 | 4,194,304 |
+| **Tiny** | 1-3 enclaves | /22 | 1,024 |
+| **Small** | 4-10 enclaves | /14 | 262,144 |
+| **Medium** | 11-25 enclaves | /12 | 1,048,576 |
+| **Large** | 26-50 enclaves | /11 | 2,097,152 |
+| **Enterprise** | 51-200 enclaves | /10 | 4,194,304 |
+
+Enclave counts assume `/24` enclaves for Tiny and `/20` or smaller enclaves for the other sizes. A community supports up to 200 enclaves. A Tiny community requires API version `2026-07-01-preview` or a later supported version, and the smaller range applies only to new communities.
 
 > [!TIP]
 > Use the [Azure IP Address Calculator](https://www.subnet-calculator.com/cidr.php) to plan your address space.

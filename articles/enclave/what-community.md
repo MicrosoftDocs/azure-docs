@@ -5,7 +5,7 @@ author: jadean-msft
 ms.author: jadean
 ms.topic: overview
 ms.service: azure-enclave
-ms.date: 07/28/2026
+ms.date: 12/23/2026
 ai-usage: ai-assisted
 ---
 
@@ -26,6 +26,8 @@ Communities include the following primary Azure Enclave managed and Azure Enclav
 ### Community address space
 
 Community managers can add one or more address spaces (prefixes between /8 and /16) to an existing community. This action doesn't require the community to be in maintenance mode, but it does update Azure Firewall rules so connectivity is preserved across all ranges. You can't fully remove address spaces if they're already in use. However, you can replace an existing range by adding a broader address space that fully contains it, preserving allocation continuity and avoiding breaking changes.
+
+To size the initial address space for a new community, including a `/22` Tiny deployment, see [Address space planning](./1-1-create-community.md#address-space-planning).
 
 When you create new enclaves, Azure Enclave uses an IP address management strategy that always allocates the smallest available community address space that can accommodate the requested enclave size. This approach minimizes fragmentation and preserves larger address ranges for future needs, such as large enclave deployments. For example, allocating a smaller enclave into a smaller fitting address space avoids blocking future allocations that would require a larger contiguous range.
 

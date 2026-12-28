@@ -6,7 +6,7 @@ ms.author: jadean
 ms.topic: overview
 ms.service: azure-enclave
 ai-usage: ai-assisted
-ms.date: 08/07/2026
+ms.date: 12/23/2026
 ---
 
 # Understanding DNS in Azure Enclave
@@ -14,6 +14,18 @@ ms.date: 08/07/2026
 New [enclaves](./what-enclave.md) use Azure-provided DNS by default, or you can configure custom DNS servers for them. For instructions, see [Create an enclave in the Azure portal](./create-enclave-portal.md#update-dns-servers).
 
 Workloads and resources created in enclaves follow existing [name resolution for resources in Azure virtual networks](/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances).
+
+## Update DNS servers for an enclave
+
+If you have permission to modify the enclave, you can configure DNS servers on the enclave without enabling maintenance mode. Azure Enclave applies the settings to the enclave virtual network. Update the enclave settings rather than editing the managed virtual network directly.
+
+Use custom DNS servers for scenarios such as joining workloads to an Active Directory domain or resolving private names with [Azure DNS Private Resolver](/azure/dns/dns-private-resolver-overview). Before the change, verify that the workloads can reach the new servers and that the servers can resolve the names the workloads need, including private endpoint names.
+
+The following screenshot shows the DNS server options when you create an enclave.
+
+![Screenshot showing the enclave Network tab in the Azure portal with a choice between Azure-provided DNS and custom DNS servers.](./media/create-enclave-tab-2-network.png)
+
+For the portal procedure and post-change checks, see [Update DNS servers](./create-enclave-portal.md#update-dns-servers).
 
 ## Common Design Patterns
 

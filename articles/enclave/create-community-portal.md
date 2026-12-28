@@ -6,7 +6,7 @@ ms.author: jadean
 ai-usage: ai-assisted
 ms.topic: how-to
 ms.service: azure-enclave
-ms.date: 09/09/2026
+ms.date: 12/23/2026
 ---
 
 # Create a community in the Azure portal
@@ -32,11 +32,11 @@ Sign in to the [Azure portal](https://portal.azure.com).
 
 1. Select the `Create a community` button.
 1. Enter details for your community on the `Basics` tab:
-   - `Subscription`: Select an Azure subscription.
-   - `Resource group`: Create a new resource group or select an existing one.
-   - `Community name`: Enter a community name, such as `My-Community`.
-   - `Region`: Select the Azure region where the community is created.
-   - `Community address space`: Enter the community IP address space, such as `10.0.0.0/16`.
+   - **Subscription**: Select an Azure subscription.
+   - **Resource group**: Create a new resource group or select an existing one.
+   - **Community name**: Enter a community name, such as `My-Community`.
+   - **Region**: Select the Azure region where the community is created.
+   - **Community address space**: Enter the community IP address space, such as `10.0.0.0/16`.
 
    > [!NOTE]
    > `192.168.0.0/16` is reserved as the Azure Enclave managed enclave range. Don't create communities with any address space that overlaps or includes this range, such as `192.0.0.0/8` or `192.128.0.0/9`, because it creates conflicts with Azure Enclave managed enclave management IP ranges.

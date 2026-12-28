@@ -194,6 +194,10 @@
   items:
 #     - name: Monitor your enclaves
 #       href: monitor-your-enclaves.md
+  - name: Change analysis
+    href: change-analysis.md
+  - name: Resource topology
+    href: resource-topology.md
   - name: Maintenance mode
     href: maintenance-mode.md
   # - name: IP Allocation Management
