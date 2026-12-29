@@ -2,7 +2,7 @@
 title: Performance Best Practices
 description: Learn best practices for optimizing Service Bus performance, including resource planning, protocol selection, client reuse, batching, and prefetching.
 ms.topic: best-practice
-ms.date: 10/06/2026
+ms.date: 12/28/2026
 ms.devlang: csharp
 ms.custom:
   - devx-track-dotnet
@@ -81,6 +81,14 @@ Memory usage can rise quickly. To improve receive throughput, Service Bus keeps 
 ### Plan namespace capacity by workload
 
 The maximum entity quota shows how many entities a namespace can hold. It isn't a performance-sizing target. Namespace capacity needs depend on the number of active entities, aggregate and per-entity activity, traffic concentration, message characteristics, and enabled features. Evaluate expected and peak workloads by using representative testing and monitoring instead of sizing namespaces or MUs based on entity count alone.
+
+### Plan for consistent send latency
+
+When consistent send latency matters, use 2 to 3 MB/s as an initial upper bound on the incoming rate for each nonpartitioned queue or topic, or for each partition of a partitioned queue or topic. This range is a starting point for load testing, not a service limit or a latency guarantee. At high incoming rates, sends can build up during a brief storage slowdown, so send latency can stay elevated while the pending sends clear.
+
+Test with representative message sizes, traffic bursts, and enabled features. In Azure Monitor, split [Incoming Bytes and Server Send Latency](monitor-service-bus-reference.md#metrics) by **EntityName** to compare incoming traffic and average service-side send latency for each queue or topic. Divide the one-minute **Incoming Bytes** total by 60 to estimate average bytes per second. The entity metrics don't show individual partitions or short bursts within the minute. Measure send duration in your application as well, and compare a high percentile, such as the 95th percentile, with your latency target.
+
+If you need more aggregate throughput, spread sends across additional queues or topics, or provision new [partitioned resources](service-bus-partitioning.md) to distribute the load. You can't add partitions to an existing queue, topic, or namespace. If you use partition keys or sessions, check whether a small number of keys carry most of the traffic. Messages with the same key go to the same partition, so a low average rate across partitions can hide a heavily loaded partition.
 
 ### Sharding across namespaces
 
