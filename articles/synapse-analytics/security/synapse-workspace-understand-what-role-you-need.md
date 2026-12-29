@@ -128,7 +128,7 @@ All Synapse RBAC permissions/actions shown in the table are prefixed with `Micro
 |ACCESS MANAGEMENT|
 |Review Synapse RBAC role assignments at any scope|Synapse User|read|
 |Assign and remove Synapse RBAC role assignments for users, groups, and service principals| Synapse Administrator at the workspace or at a specific workspace item scope|roleAssignments/write, delete|
-|View dedicated SQL pool data warehouse query details| Azure role assignment that grants access to query details APIs, such as a custom role that includes the _Microsoft.Synapse/workspaces/sqlPools/dataWarehouseQueries/read_ DataAction. | |
+| View dedicated SQL pool query and query-step details | 1. Create or update a custom Azure RBAC role with the following three `DataActions`:<br><br>•`Microsoft.Synapse/workspaces/sqlPools/dataWarehouseQueries/read`<br>•`Microsoft.Synapse/workspaces/sqlPools/dataWarehouseQueries/dataWarehouseQuerySteps/read`<br>•`Microsoft.Synapse/workspaces/sqlPools/dataWarehouseQueries/Steps/read`<br><br>2. Retain the required management-plane permissions to access the Synapse workspace and SQL pool.<br><br>3. Assign the custom role to the appropriate user or security group at the workspace or SQL pool scope.<br><br>4. Allow permissions to propagate, then ask the user to sign out and sign back in.<br><br>5. Verify access by confirming that Query Activity displays both query details and query-step details.<br><br>**Note:** The built-in Azure Reader role alone does not grant the required `DataActions`. | |
 
 ## Related content
 
