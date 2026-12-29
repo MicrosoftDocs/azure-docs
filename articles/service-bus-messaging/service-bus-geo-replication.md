@@ -2,7 +2,7 @@
 title: Azure Service Bus Geo-Replication | Microsoft Docs
 description: How to use geographical regions to promote between regions in Azure Service Bus for metadata and data
 ms.topic: article
-ms.date: 11/02/2026
+ms.date: 12/28/2026
 ms.custom:
   - references_regions
 ---
@@ -77,6 +77,12 @@ There are two replication modes: synchronous and asynchronous. It's important to
 ### Asynchronous replication
 
 When you use asynchronous replication, the primary commits all requests and then sends an acknowledgment to the client. Replication to the secondary regions happens asynchronously. You can configure the maximum acceptable amount of lag time. The lag time is the service side offset between the latest action on the primary and the secondary regions. The service continuously replicates the data and metadata, ensuring the lag remains as small as possible. If the lag for an active secondary grows beyond the user configured maximum replication lag, the primary starts throttling incoming requests.
+
+#### Choose a maximum replication lag
+
+Start with your workload's recovery point objective (RPO): how much recent message data you can afford to lose if you have to force a promotion. Evaluate that objective separately from how quickly your application needs to process messages and how long it can tolerate send failures.
+
+A lower limit reduces the potential window for data loss during a forced promotion, but the primary can start throttling sooner if the secondary falls behind. A higher limit lets the primary keep accepting sends longer, but more data might not reach the secondary before a forced promotion. Review lag during normal and peak traffic, and consider the effect of a temporary replication interruption on both objectives. [Configure replication lag alerts](#configure-replication-lag-alerts) when you enable Geo-Replication so you have time to investigate before lag reaches the limit.
 
 ### Synchronous replication
 
@@ -361,10 +367,21 @@ To monitor replication lag in the Azure portal:
 #### Configure replication lag alerts
 Use `ReplicationLagDuration` for time-based RPO alerts. Choose a threshold in **seconds** that reflects your acceptable lag, and monitor the `EntityName` dimension so an affected entity isn't hidden by an aggregate. Use **Maximum** in a chart to investigate peaks, but avoid a static alert on **Maximum** over a long lookback period when you need a *sustained* breach: even one short peak can keep that window above the threshold. For periodic workloads, compare the duration chart with count and the current lag before treating a peak as an ongoing replication delay. **Average** can hide a brief but significant peak.
 
+For example, if your maximum lag is 60 minutes, you might set an early warning at 900 seconds (15 minutes). Choose the warning threshold and lookback together based on normal peaks, how quickly lag can grow, and how much time your team needs to respond.
+
 To alert on sustained lag with a fixed threshold, create an [Azure Monitor metric alert rule](/azure/azure-monitor/alerts/alerts-create-metric-alert-rule) for `ReplicationLagDuration` with **Static** threshold, **Greater than**, and **Minimum** aggregation over a lookback period such as 10 to 15 minutes. Check every minute and tune both the threshold and lookback period to your workload and RPO. This condition fires when the reported lag stays above the threshold throughout the lookback window, rather than when a single peak occurs. If you also alert on `ReplicationLagCount`, use it as a supporting indicator of persistent replication work, not as a message-loss or time-based RPO threshold.
 
 > [!NOTE]
 > The **Number of violations** and **Evaluation period** options for consecutive breaches apply to *dynamic-threshold* metric alerts. A dynamic threshold adapts to observed behavior; use a static threshold with **Minimum** over the lookback period when you need to enforce a fixed time-based limit.
+
+#### Respond to rising replication lag
+
+Use an [Azure Monitor action group](/azure/azure-monitor/alerts/action-groups) to notify your operations team and collect diagnostics without changing the namespace configuration. Check lag by entity and correlate it with `ServerSendLatency` and `ThrottledRequests` to assess the impact on publishers. Determine whether the primary region is impaired or the secondary region is falling behind.
+
+- **The primary is healthy, but the secondary is falling behind:** If sustained lag is approaching the limit, you can [temporarily raise the limit](#switch-replication-mode) within a preapproved ceiling. This buys time before throttling but doesn't make replication catch up faster. It also increases potential data loss if you force a promotion. If you automate the change, verify that the namespace accepted the new setting and notify your team of the change or any failure. If you [remove the secondary](#delete-secondary-region) to keep the primary serving, you lose geo-redundancy until you add a secondary and it reaches **Ready**.
+- **The primary is impaired:** Follow your disaster recovery runbook and evaluate [planned versus forced promotion](#promotion-flow). Don't trigger promotion based on lag alone. Forced promotion doesn't wait for replication to catch up.
+
+If you temporarily raised the limit, restore the original value only after the secondary is **Ready** and measured lag stays safely below the original limit. Lowering the limit too soon can bring throttling back. Don't treat missing readings or a resolved alert as proof that replication has recovered.
 
 #### View replication lag in Log Analytics
 To use Log Analytics for querying and historical analysis:
