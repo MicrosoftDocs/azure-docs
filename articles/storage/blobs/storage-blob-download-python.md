@@ -89,6 +89,20 @@ The following code example shows how to specify data transfer options when creat
 
 :::code language="python" source="~/azure-storage-snippets/blobs/howto/python/blob-devguide-py/blob_devguide_download.py" id="Snippet_download_blob_transfer_options":::
 
+### Specify data transfer validation on download
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by passing the `validate_content` keyword argument to [download_blob](/python/api/azure-storage-blob/azure.storage.blob.blobclient#azure-storage-blob-blobclient-download-blob). Set `validate_content` to `"crc64"`, or to `"auto"` to allow the library to choose an algorithm. `"auto"` resolves to `"crc64"` as of `azure-storage-blob` version 12.31.0. Transfer validation with CRC64-NVME requires the `ext-checksums` extra, which you can install by using `pip install "azure-storage-blob[ext-checksums]"`. CRC64-NVME validation can't be combined with `decompress=True`.
+
+```python
+def download_blob_transfer_validation(self, blob_service_client: BlobServiceClient, container_name: str, blob_name: str):
+    blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
+    with open(file=os.path.join(r'file_path', 'file_name'), mode="wb") as sample_blob:
+        download_stream = blob_client.download_blob(validate_content="crc64")
+        sample_blob.write(download_stream.readall())
+```
+
 ## Download blobs asynchronously
 
 The Azure Blob Storage client library for Python supports downloading blobs asynchronously. To learn more about project setup requirements, see [Asynchronous programming](storage-blob-python-get-started.md#asynchronous-programming).

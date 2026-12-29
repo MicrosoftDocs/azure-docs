@@ -93,6 +93,25 @@ The following code example shows how to set values for `ParallelTransferOptions`
 
 To learn more about tuning data transfer options, see [Performance tuning for uploads and downloads with Java](storage-blobs-tune-upload-download-java.md).
 
+## Data transfer validation on download
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by calling `setContentValidationAlgorithm` on options classes that implement [ValidatableContent](/java/api/com.azure.storage.common.validatablecontent), such as [BlobDownloadToFileOptions](/java/api/com.azure.storage.blob.options.blobdownloadtofileoptions) or [BlobDownloadStreamOptions](/java/api/com.azure.storage.blob.options.blobdownloadstreamoptions). Set the [ContentValidationAlgorithm](/java/api/com.azure.storage.common.contentvalidationalgorithm) to `CRC64`, or to `AUTO` to allow the library to choose an algorithm. `AUTO` resolves to `CRC64` as of `azure-storage-blob` version 12.36.0.
+
+The following code example shows how to set `ContentValidationAlgorithm` as part of a `BlobDownloadToFileOptions` instance.
+
+```java
+import com.azure.storage.common.ContentValidationAlgorithm;
+
+public void downloadBlobWithTransferValidation(BlobClient blobClient) {
+    BlobDownloadToFileOptions options = new BlobDownloadToFileOptions("<localFilePath>");
+    options.setContentValidationAlgorithm(ContentValidationAlgorithm.CRC64);
+
+    blobClient.downloadToFileWithResponse(options, null, null);
+}
+```
+
 ## Resources
 
 To learn more about how to download blobs using the Azure Blob Storage client library for Java, see the following resources.
