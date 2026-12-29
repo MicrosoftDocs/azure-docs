@@ -282,7 +282,8 @@ Service Bus queue.
             internal static ServiceBusAdministrationClient SBAdminClient;
         
             // Fully qualified Service Bus namespace
-            private const string FullyQualifiedNamespace = "<SERVICE BUS NAMESPACE NAME>.servicebus.windows.net";
+            // Copy the host name from the namespace's Overview page in the Azure portal.
+            private const string FullyQualifiedNamespace = "<NAMESPACE-HOST>";
             
             // The name of your queue.
             internal const string QueueName = "OrdersQueue";
@@ -390,7 +391,8 @@ submissions. This example uses the **Worker Role with Service Bus Queue** Visual
 
     ```csharp
         // Fully qualified Service Bus namespace
-        private const string FullyQualifiedNamespace = "<SERVICE BUS NAMESPACE NAME>.servicebus.windows.net";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        private const string FullyQualifiedNamespace = "<NAMESPACE-HOST>";
 
         // The name of your queue.
         private const string QueueName = "OrdersQueue";

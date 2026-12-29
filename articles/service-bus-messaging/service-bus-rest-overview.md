@@ -14,7 +14,7 @@ Azure Service Bus exposes REST APIs for messaging and resource management. You c
 
 ## Messaging over HTTPS
 
-The [Service Bus runtime REST reference](/rest/api/servicebus/service-bus-runtime-rest) describes operations against a namespace endpoint such as `https://your-namespace.servicebus.windows.net`.
+The [Service Bus runtime REST reference](/rest/api/servicebus/service-bus-runtime-rest) describes operations against your namespace's service endpoint. To find the endpoint and construct request URLs, see [Namespace and entity addresses](service-bus-rest-namespace-access.md#namespace-and-entity-addresses).
 
 The messaging operations include:
 

@@ -139,7 +139,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
     ### [Passwordless (Recommended)](#tab/passwordless)
 
     > [!IMPORTANT]
-    > Replace `NAMESPACENAME` with the name of your Service Bus namespace.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 
     ```java
     static void sendMessage()
@@ -149,7 +149,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
                 .build();
 
         ServiceBusSenderClient senderClient = new ServiceBusClientBuilder()
-                .fullyQualifiedNamespace("NAMESPACENAME.servicebus.windows.net")
+                .fullyQualifiedNamespace("<NAMESPACE-HOST>")
                 .credential(credential)
                 .sender()
                 .queueName(queueName)
@@ -201,7 +201,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
     ### [Passwordless (Recommended)](#tab/passwordless)
 
     > [!IMPORTANT]
-    > Replace `NAMESPACENAME` with the name of your Service Bus namespace.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 
 
     ```java
@@ -212,7 +212,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
                 .build();
 
         ServiceBusSenderClient senderClient = new ServiceBusClientBuilder()
-                .fullyQualifiedNamespace("NAMESPACENAME.servicebus.windows.net")
+                .fullyQualifiedNamespace("<NAMESPACE-HOST>")
                 .credential(credential)
                 .sender()
                 .queueName(queueName)
@@ -315,7 +315,7 @@ In this section, you add code to retrieve messages from the queue.
     ### [Passwordless (Recommended)](#tab/passwordless)
 
     > [!IMPORTANT]
-    > - Replace `NAMESPACENAME` with the name of your Service Bus namespace.
+    > - Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 
     ```java
     // handles received messages
@@ -325,7 +325,7 @@ In this section, you add code to retrieve messages from the queue.
                 .build();
 
         ServiceBusProcessorClient processorClient = new ServiceBusClientBuilder()
-                .fullyQualifiedNamespace("NAMESPACENAME.servicebus.windows.net")
+                .fullyQualifiedNamespace("<NAMESPACE-HOST>")
                 .credential(credential)
                 .processor()
                 .queueName(queueName)

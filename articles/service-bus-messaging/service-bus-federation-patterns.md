@@ -49,7 +49,7 @@ further nested zones, and an SRV record in each.
 
 The SRV records are, following common convention, prefixed with
 `_azure_servicebus._amqp` and hold two endpoint records: One for AMQP-over-TLS on
-port 5671 and one for AMQP-over-WebSockets on port 443, both pointing to the Service Bus endpoint of the namespace corresponding to the zone.
+port 5671 and one for AMQP-over-WebSockets on port 443, both pointing to the Service Bus endpoint of the namespace corresponding to the zone. Use the host name from the namespace's **Overview** page or from `properties.serviceBusEndpoint` in the [Namespaces - Get](/rest/api/servicebus/controlplane/namespaces/get) response as the SRV target. The following examples show legacy hosts. Your namespace might use a [partitioned DNS host](../event-hubs/partitioned-dns.md).
 
 | Zone                 | SRV record
 |----------------------|-------------------------------------------------------------

@@ -64,7 +64,7 @@ To follow this quickstart using passwordless authentication and your own Azure a
 
 To use the passwordless code, you'll need to specify a:
 
-* fully qualified service bus namespace, for example: *\<service-bus-namespace>.servicebus.windows.net*
+* Service Bus namespace host name from the namespace's **Overview** page in the Azure portal.
 * topic name
 * subscription name
 

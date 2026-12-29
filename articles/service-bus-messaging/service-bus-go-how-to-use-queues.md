@@ -56,7 +56,7 @@ In the `main.go` file, create a new function named `GetClient` and add the follo
 
 ```go
 func GetClient() *azservicebus.Client {
-	namespace, ok := os.LookupEnv("AZURE_SERVICEBUS_HOSTNAME") //ex: myservicebus.servicebus.windows.net
+	namespace, ok := os.LookupEnv("AZURE_SERVICEBUS_HOSTNAME")
 	if !ok {
 		panic("AZURE_SERVICEBUS_HOSTNAME environment variable not found")
 	}
@@ -247,7 +247,7 @@ import (
 )
 
 func GetClient() *azservicebus.Client {
-	namespace, ok := os.LookupEnv("AZURE_SERVICEBUS_HOSTNAME") //ex: myservicebus.servicebus.windows.net
+	namespace, ok := os.LookupEnv("AZURE_SERVICEBUS_HOSTNAME")
 	if !ok {
 		panic("AZURE_SERVICEBUS_HOSTNAME environment variable not found")
 	}
@@ -401,7 +401,7 @@ func main() {
 
 ## Run the code
 
-Before you run the code, create an environment variable named `AZURE_SERVICEBUS_HOSTNAME`. Set the environment variable's value to the Service Bus namespace.
+Before you run the code, set `AZURE_SERVICEBUS_HOSTNAME` to the host name from your Service Bus namespace's **Overview** page in the Azure portal.
 
 # [Bash](#tab/bash)
 
