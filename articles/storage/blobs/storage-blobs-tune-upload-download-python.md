@@ -134,6 +134,47 @@ During a download, the Storage client libraries make one download range request 
 #### connection_data_block_size for downloads
 During a download, the `connection_data_block_size` setting can significantly influence download performance. Its impact is highly dependent on your specific environment and hardware configuration. Try starting with a value such as 64KiB and gradually adjusting it to find the optimal balance while monitoring performance and resource usage.
 
+## Transfer validation with CRC64-NVME
+
+In addition to performance tuning with transfer options such as `max_block_size` and `max_chunk_get_size`, you can configure transfer validation to verify data integrity for uploads and downloads. While CRC64-NVME is generally performant to compute, enabling transfer validation may have performance implications that should be considered alongside other tuning decisions.
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by passing the `validate_content` keyword argument to methods such as [upload_blob](/python/api/azure-storage-blob/azure.storage.blob.blobclient#azure-storage-blob-blobclient-upload-blob) or [download_blob](/python/api/azure-storage-blob/azure.storage.blob.blobclient#azure-storage-blob-blobclient-download-blob). Set `validate_content` to `"crc64"`, or to `"auto"` to allow the library to choose an algorithm. `"auto"` resolves to `"crc64"` as of `azure-storage-blob` version 12.31.0. Transfer validation with CRC64-NVME requires the `ext-checksums` extra, which you can install by using `pip install "azure-storage-blob[ext-checksums]"`.
+
+The following code example shows how to pass `validate_content` for an upload.
+
+```python
+def upload_blob_transfer_validation(self, account_url: str, container_name: str, blob_name: str):
+    # Create a BlobClient object
+    blob_client = BlobClient(
+        account_url=account_url,
+        container_name=container_name,
+        blob_name=blob_name,
+        credential=DefaultAzureCredential()
+    )
+
+    with open(file=os.path.join(r'file_path', blob_name), mode="rb") as data:
+        blob_client = blob_client.upload_blob(data=data, overwrite=True, validate_content="crc64")
+```
+
+The following code example shows how to pass `validate_content` for a download.
+
+```python
+def download_blob_transfer_validation(self, account_url: str, container_name: str, blob_name: str):
+    # Create a BlobClient object
+    blob_client = BlobClient(
+        account_url=account_url,
+        container_name=container_name,
+        blob_name=blob_name,
+        credential=DefaultAzureCredential()
+    )
+
+    with open(file=os.path.join(r'file_path', 'file_name'), mode="wb") as sample_blob:
+        download_stream = blob_client.download_blob(validate_content="crc64")
+        sample_blob.write(download_stream.readall())
+```
+
 ## Next steps
 
 - This article is part of the Blob Storage developer guide for Python. See the full list of developer guide articles at [Build your app](storage-blob-python-get-started.md#build-your-app).

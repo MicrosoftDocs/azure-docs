@@ -95,6 +95,29 @@ The following code example shows how to specify data transfer options using the 
 
 To learn more about tuning data transfer options, see [Performance tuning for uploads and downloads with Go](storage-blobs-tune-upload-download-go.md).
 
+### Specify data transfer validation on upload
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by setting the `TransactionalValidation` field on options such as [UploadFileOptions](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blockblob#UploadFileOptions) or [UploadStreamOptions](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blockblob#UploadStreamOptions). To enable CRC64-NVME validation, set the field to [TransferValidationTypeComputeStructuredMessageCRC64](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blob#TransferValidationTypeComputeStructuredMessageCRC64).
+
+```go
+func uploadBlobWithTransferValidation(client *azblob.Client, containerName string, blobName string) {
+	// Open the file for reading
+	file, err := os.OpenFile("path/to/sample/file", os.O_RDONLY, 0)
+	handleError(err)
+
+	defer file.Close()
+
+	// Upload the data to a block blob with CRC64 transfer validation
+	_, err = client.UploadFile(context.TODO(), containerName, blobName, file,
+		&azblob.UploadFileOptions{
+			TransactionalValidation: blob.TransferValidationTypeComputeStructuredMessageCRC64(0), // 0 uses the default segment size
+		})
+	handleError(err)
+}
+```
+
 [!INCLUDE [storage-dev-guide-code-samples-note-go](../../../includes/storage-dev-guides/storage-dev-guide-code-samples-note-go.md)]
 
 ## Resources
