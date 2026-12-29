@@ -27,7 +27,7 @@ Availability Zone Down faults supported in Resiliency are powered by Azure Chaos
 
 ## Supported resource types and native faults
 
-Resiliency Manager Drills supports Service Groups containing up to 500 resources. The following table lists the resource types that support native Zone Down faults:
+Resiliency Manager Drills supports Service Groups containing up to 300 resources. The following table lists the resource types that support native Zone Down faults:
 
 | **Resource type**  | **Fault behavior** |
 | --- | --- |
