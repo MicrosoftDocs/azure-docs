@@ -22,14 +22,12 @@ There are a few API features that are not supported when using AMQP. These unsup
 
 ## Configure connection string to use AMQP 1.0
 
-Append your connection string with `;TransportType=Amqp` to instruct the client to make its connection to Service Bus using AMQP 1.0. For example,
+Copy the connection string for your shared access policy from the Azure portal, or retrieve it with [Namespaces - List Keys](/rest/api/servicebus/controlplane/namespaces/list-keys). Use the returned `Endpoint` value as is. It might use a [partitioned DNS host](../event-hubs/partitioned-dns.md#list-keys-connection-strings).
 
-`Endpoint=sb://[namespace].servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=[SAS key];TransportType=Amqp`
-
-Where `namespace` and `SAS key` are obtained from the [Azure portal] when you create a Service Bus namespace. For more information, see [Create a Service Bus namespace using the Azure portal][Create a Service Bus namespace using the Azure portal].
+Append `;TransportType=Amqp` to the connection string to use AMQP 1.0.
 
 ### AMQP over WebSockets
-To use AMQP over WebSockets, set `TransportType` in the connection string to `AmqpWebSockets`. For example: `Endpoint=sb://[namespace].servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=[SAS key];TransportType=AmqpWebSockets`.
+To use AMQP over WebSockets, append `;TransportType=AmqpWebSockets` instead.
 
 ## Message serialization
 
@@ -98,11 +96,9 @@ Ready to learn more? Visit the following links:
 * [AMQP 1.0 protocol guide]
 * [Migrate from WindowsAzure.ServiceBus to Azure.Messaging.ServiceBus](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/servicebus/Azure.Messaging.ServiceBus/MigrationGuide_WindowsAzureServiceBus.md)
 
-[Create a Service Bus namespace using the Azure portal]: service-bus-create-namespace-portal.md
 [DataContractSerializer]: /dotnet/api/system.runtime.serialization.datacontractserializer
 [BrokeredMessage]: /dotnet/api/microsoft.servicebus.messaging.brokeredmessage
 [Microsoft.ServiceBus.Messaging.MessagingFactory.AcceptMessageSession]: /dotnet/api/microsoft.servicebus.messaging.messagingfactory.acceptmessagesession#Microsoft_ServiceBus_Messaging_MessagingFactory_AcceptMessageSession
 [OperationTimeout]: /dotnet/api/microsoft.servicebus.messaging.messagingfactorysettings.operationtimeout#Microsoft_ServiceBus_Messaging_MessagingFactorySettings_OperationTimeout
-[Azure portal]: https://portal.azure.com
 [Service Bus AMQP overview]: service-bus-amqp-overview.md
 [AMQP 1.0 protocol guide]: service-bus-amqp-protocol-guide.md

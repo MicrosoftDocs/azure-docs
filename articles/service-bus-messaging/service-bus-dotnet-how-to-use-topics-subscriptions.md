@@ -119,7 +119,7 @@ This section shows you how to create a .NET console application to send messages
     1. Sends the batch of messages to the Service Bus topic using the [ServiceBusSender.SendMessagesAsync](/dotnet/api/azure.messaging.servicebus.servicebussender.sendmessagesasync) method.
 
     > [!IMPORTANT]
-    > Update placeholder values (`<NAMESPACE-NAME>` and `<TOPIC-NAME>`) in the code snippet with names of your Service Bus namespace and topic.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal. Replace `<TOPIC-NAME>` with your topic name.
     
     ```csharp
     using System.Threading.Tasks;
@@ -139,9 +139,9 @@ This section shows you how to create a .NET console application to send messages
     // of the application, which is best practice when messages are being published or read
     // regularly.
 
-    //TODO: Replace the "<NAMESPACE-NAME>" and "<TOPIC-NAME>" placeholders.
+    // Copy the namespace host name from its Overview page and enter your topic name.
     client = new ServiceBusClient(
-        "<NAMESPACE-NAME>.servicebus.windows.net",
+        "<NAMESPACE-HOST>",
         new DefaultAzureCredential());
     sender = client.CreateSender("<TOPIC-NAME>");
 
@@ -391,7 +391,7 @@ In this section, you add code to retrieve messages from the subscription.
     * When user presses a key to end the processing, invokes the [StopProcessingAsync](/dotnet/api/azure.messaging.servicebus.servicebusprocessor.stopprocessingasync) on the `ServiceBusProcessor` object. 
     
     > [!IMPORTANT]
-    > Update placeholder values (`<NAMESPACE-NAME>`, `<TOPIC-NAME>`, `<SUBSCRIPTION-NAME>`) in the code snippet with names of your Service Bus namespace, topic, and subscription.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal. Replace `<TOPIC-NAME>` and `<SUBSCRIPTION-NAME>` with your topic and subscription names.
 
     For more information, see code comments.
 
@@ -401,9 +401,9 @@ In this section, you add code to retrieve messages from the subscription.
     // regularly.
     //
     // Create the clients that we'll use for sending and processing messages.
-    // TODO: Replace the <NAMESPACE-NAME> placeholder
+    // Copy the namespace host name from its Overview page in the Azure portal.
     client = new ServiceBusClient(
-        "<NAMESPACE-NAME>.servicebus.windows.net",
+        "<NAMESPACE-HOST>",
         new DefaultAzureCredential());
 
     // create a processor that we can use to process the messages
@@ -532,9 +532,9 @@ In this section, you add code to retrieve messages from the subscription.
     // regularly.
     //
     // Create the clients that we'll use for sending and processing messages.
-    // TODO: Replace the <NAMESPACE-NAME> placeholder
+    // Copy the namespace host name from its Overview page in the Azure portal.
     client = new ServiceBusClient(
-        "<NAMESPACE-NAME>.servicebus.windows.net",
+        "<NAMESPACE-HOST>",
         new DefaultAzureCredential());
 
     // create a processor that we can use to process the messages

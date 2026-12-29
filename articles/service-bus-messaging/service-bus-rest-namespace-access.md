@@ -14,13 +14,13 @@ The Service Bus service endpoint identifies a namespace, and the URL path identi
 
 ## Namespace and entity addresses
 
-In Azure public cloud, a Service Bus entity address has the following format:
+A Service Bus entity address has the following format:
 
 ```text
-https://{serviceNamespace}.servicebus.windows.net/{path}
+https://{namespace-host}/{path}
 ```
 
-Replace `{serviceNamespace}` with your namespace name and `{path}` with the entity path. For example, a queue named `orders` in a namespace named `your-namespace` has the address `https://your-namespace.servicebus.windows.net/orders`. Use the endpoint suffix for your Azure cloud when connecting outside Azure public cloud.
+Replace `{namespace-host}` with the host name from the namespace's **Overview** page in the Azure portal or from `properties.serviceBusEndpoint` in the [Namespaces - Get](/rest/api/servicebus/controlplane/namespaces/get) response. Replace `{path}` with the entity path. For example, if the namespace host is `contoso.z3.servicebus.azure.net`, the address for a queue named `orders` is `https://contoso.z3.servicebus.azure.net/orders`. Use the returned host for your namespace rather than constructing it from the namespace name and a fixed suffix. For more information, see [Partitioned DNS](../event-hubs/partitioned-dns.md).
 
 An entity path can contain multiple segments separated by `/`, such as `test`, `test/test2`, or `test/test2/test3`. The complete path is the entity name. Multiple entities can share the same prefix. For current name-length limits, see [Service Bus quotas](service-bus-quotas.md).
 
@@ -28,9 +28,9 @@ Subscriptions belong to a topic, and rules belong to a subscription:
 
 | Entity | Address |
 | --- | --- |
-| Topic | `https://{serviceNamespace}.servicebus.windows.net/{topic-name}` |
-| Subscription | `https://{serviceNamespace}.servicebus.windows.net/{topic-name}/subscriptions/{subscription-name}` |
-| Rule | `https://{serviceNamespace}.servicebus.windows.net/{topic-name}/subscriptions/{subscription-name}/rules/{rule-name}` |
+| Topic | `https://{namespace-host}/{topic-name}` |
+| Subscription | `https://{namespace-host}/{topic-name}/subscriptions/{subscription-name}` |
+| Rule | `https://{namespace-host}/{topic-name}/subscriptions/{subscription-name}/rules/{rule-name}` |
 
 Use a single name segment for a subscription or rule.
 
