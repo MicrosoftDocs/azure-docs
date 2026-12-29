@@ -110,8 +110,8 @@ Sign in with the Azure CLI command `az login` for your local machine to provide 
     const { ServiceBusClient } = require("@azure/service-bus");
     const { DefaultAzureCredential } = require("@azure/identity");
 
-    // Replace `<SERVICE-BUS-NAMESPACE>` with your namespace
-    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE>.servicebus.windows.net";
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE-HOST>";
 
     // Passwordless credential
     const credential = new DefaultAzureCredential();
@@ -185,7 +185,7 @@ Sign in with the Azure CLI command `az login` for your local machine to provide 
         });
     ```
 
-1. Replace `<SERVICE-BUS-NAMESPACE>` with your Service Bus namespace.
+1. Replace `<SERVICE-BUS-NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 1. Replace `<QUEUE NAME>` with the name of the queue.
 1. To run the code in this file, use this command at a command prompt:
 
@@ -306,8 +306,8 @@ Sign in with the Azure CLI command `az login` for your local machine to provide 
     const { delay, ServiceBusClient, ServiceBusMessage } = require("@azure/service-bus");
     const { DefaultAzureCredential } = require("@azure/identity");
 
-    // Replace `<SERVICE-BUS-NAMESPACE>` with your namespace
-    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE>.servicebus.windows.net";
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE-HOST>";
 
     // Passwordless credential
     const credential = new DefaultAzureCredential();
@@ -351,7 +351,7 @@ Sign in with the Azure CLI command `az login` for your local machine to provide 
      });
     ```
 
-1. Replace `<SERVICE-BUS-NAMESPACE>` with your Service Bus namespace.
+1. Replace `<SERVICE-BUS-NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 1. Replace `<QUEUE NAME>` with the name of the queue.
 1. To run the code in this file, use this command at a command prompt:
 

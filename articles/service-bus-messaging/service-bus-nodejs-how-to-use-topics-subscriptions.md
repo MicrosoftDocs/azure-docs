@@ -107,8 +107,8 @@ You must have signed in with the Azure CLI's `az login` in order for your local 
     const { ServiceBusClient } = require("@azure/service-bus");
     const { DefaultAzureCredential } = require("@azure/identity");
 
-    // Replace `<SERVICE-BUS-NAMESPACE>` with your namespace
-    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE>.servicebus.windows.net";
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE-HOST>";
 
     // Passwordless credential
     const credential = new DefaultAzureCredential();
@@ -180,7 +180,7 @@ You must have signed in with the Azure CLI's `az login` in order for your local 
         process.exit(1);
      });
     ```
-3. Replace `<SERVICE BUS NAMESPACE CONNECTION STRING>` with the connection string to your Service Bus namespace.
+3. Replace `<SERVICE-BUS-NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 1. Replace `<TOPIC NAME>` with the name of the topic.
 1. Then run the command in a command prompt to execute this file.
 
@@ -297,8 +297,8 @@ You must have signed in with the Azure CLI's `az login` in order for your local 
     const { delay, ServiceBusClient, ServiceBusMessage } = require("@azure/service-bus");
     const { DefaultAzureCredential } = require("@azure/identity");
 
-    // Replace `<SERVICE-BUS-NAMESPACE>` with your namespace
-    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE>.servicebus.windows.net";
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    const fullyQualifiedNamespace = "<SERVICE-BUS-NAMESPACE-HOST>";
 
     // Passwordless credential
     const credential = new DefaultAzureCredential();
@@ -342,7 +342,7 @@ You must have signed in with the Azure CLI's `az login` in order for your local 
         process.exit(1);
      });
     ```
-3. Replace `<SERVICE BUS NAMESPACE CONNECTION STRING>` with the connection string to the namespace.
+3. Replace `<SERVICE-BUS-NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 4. Replace `<TOPIC NAME>` with the name of the topic.
 5. Replace `<SUBSCRIPTION NAME>` with the name of the subscription to the topic.
 6. Then run the command in a command prompt to execute this file.

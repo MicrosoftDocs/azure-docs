@@ -234,13 +234,13 @@ In the **Networking** tab:
 3. For **NIC network security group**, select **None**.
 4. For **Load balancing**, select **No**.
 
-Connect to the VM, open the command line, and run the following command:
+Connect to the VM and run the following command. Replace `<namespace-host>` with the host name your client uses, such as the host shown on the namespace's **Overview** page in the Azure portal.
 
 ```console
-nslookup <service-bus-namespace-name>.servicebus.windows.net
+nslookup <namespace-host>
 ```
 
-You should see a result that looks like the following. 
+The address should match the private endpoint's private IP. The following example shows a namespace that uses a legacy host:
 
 ```console
 Non-authoritative answer:
@@ -264,19 +264,19 @@ After you enable a private endpoint, most connectivity issues come down to three
 
 ### DNS resolves to a public IP instead of the private IP
 
-This problem is common. The client must resolve the namespace to the private IP through the `privatelink.servicebus.windows.net` private DNS zone.
+The client must resolve the host it uses to the private endpoint's IP address. Use the private DNS zone that matches the host: `privatelink.servicebus.windows.net` for a legacy host or `privatelink.servicebus.azure.net` for a partitioned host. If clients use both host formats, configure both zones. For details, see [Configure private DNS](../event-hubs/partitioned-dns.md#configure-private-dns).
 
 From a host inside the virtual network, run:
 
 ```console
-nslookup <service-bus-namespace-name>.servicebus.windows.net
+nslookup <namespace-host>
 ```
 
 A correct result returns the `privatelink` alias and a private IP (for example, `10.0.0.4`), as shown in [Validate that the private link connection works](#validate-that-the-private-link-connection-works). If you get a public IP instead:
 
-- Confirm the private DNS zone `privatelink.servicebus.windows.net` exists and is linked to the client's virtual network.
-- Confirm an A record for the namespace points to the private endpoint's private IP.
-- If you use custom DNS servers or an on-premises resolver, confirm the conditional forwarder for `servicebus.windows.net` forwards to Azure DNS (168.63.129.16) so the private zone is honored.
+- Confirm the required private DNS zone is linked to the client's virtual network.
+- Confirm the A record for the host points to the private endpoint's private IP.
+- If you use custom DNS servers or an on-premises resolver, forward queries for `servicebus.windows.net` or `servicebus.azure.net`, as applicable, to a resolver with access to the linked private DNS zone. See [Private endpoint DNS integration](../private-link/private-endpoint-dns-integration.md).
 
 > [!NOTE]
 > Because traffic is blocked at the application layer rather than the TCP layer, `nslookup` or a TCP connection against the public endpoint can still succeed even when public access is disabled. Resolution returning a public IP from inside the virtual network still indicates a DNS misconfiguration.

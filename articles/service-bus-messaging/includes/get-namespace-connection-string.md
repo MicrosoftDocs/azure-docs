@@ -23,4 +23,6 @@ A client can use the connection string to connect to the Service Bus namespace. 
 
     :::image type="content" source="./media/service-bus-create-namespace-portal/connection-string.png" lightbox="./media/service-bus-create-namespace-portal/connection-string.png" alt-text="Screenshot shows an S A S policy called RootManageSharedAccessKey, which includes keys and connection strings.":::
 
-    You can use this page to copy primary key, secondary key, primary connection string, and secondary connection string. 
+    You can use this page to copy the primary or secondary key or connection string.
+
+For automation, use [Namespaces - List Keys](/rest/api/servicebus/controlplane/namespaces/list-keys) to retrieve the connection string. Use the returned string without constructing or replacing its endpoint.

@@ -120,7 +120,7 @@ This section shows you how to create a .NET console application to send messages
     * Sends the batch of messages to the Service Bus queue using the [ServiceBusSender.SendMessagesAsync](/dotnet/api/azure.messaging.servicebus.servicebussender.sendmessagesasync) method.
 
     > [!IMPORTANT]
-    > Update placeholder values (`<NAMESPACE-NAME>` and `<QUEUE-NAME>`) in the code snippet with names of your Service Bus namespace and queue.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal. Replace `<QUEUE-NAME>` with your queue name.
 
 
 
@@ -148,9 +148,9 @@ This section shows you how to create a .NET console application to send messages
     { 
         TransportType = ServiceBusTransportType.AmqpWebSockets
     };
-    //TODO: Replace the "<NAMESPACE-NAME>" and "<QUEUE-NAME>" placeholders.
+    // Copy the namespace host name from its Overview page and enter your queue name.
     client = new ServiceBusClient(
-        "<NAMESPACE-NAME>.servicebus.windows.net",
+        "<NAMESPACE-HOST>",
         new DefaultAzureCredential(),
         clientOptions);
     sender = client.CreateSender("<QUEUE-NAME>");
@@ -397,7 +397,7 @@ In this section, you add code to retrieve messages from the queue.
     * When user presses a key to end the processing, invokes the [StopProcessingAsync](/dotnet/api/azure.messaging.servicebus.servicebusprocessor.stopprocessingasync) on the `ServiceBusProcessor` object.
 
     > [!IMPORTANT]
-    > Update placeholder values (`<NAMESPACE-NAME>` and `<QUEUE-NAME>`) in the code snippet with names of your Service Bus namespace and queue.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal. Replace `<QUEUE-NAME>` with your queue name.
     
     ```csharp
     // The Service Bus client types are safe to cache and use as a singleton for the lifetime
@@ -407,13 +407,13 @@ In this section, you add code to retrieve messages from the queue.
     // Set the transport type to AmqpWebSockets so that the ServiceBusClient uses port 443. 
     // If you use the default AmqpTcp, make sure that ports 5671 and 5672 are open.
 
-    // TODO: Replace the <NAMESPACE-NAME> placeholder
+    // Copy the namespace host name from its Overview page in the Azure portal.
     var clientOptions = new ServiceBusClientOptions()
     {
         TransportType = ServiceBusTransportType.AmqpWebSockets
     };
     client = new ServiceBusClient(
-        "<NAMESPACE-NAME>.servicebus.windows.net",
+        "<NAMESPACE-HOST>",
         new DefaultAzureCredential(),
         clientOptions);
 
@@ -528,12 +528,12 @@ In this section, you add code to retrieve messages from the queue.
     // Set the transport type to AmqpWebSockets so that the ServiceBusClient uses port 443.
     // If you use the default AmqpTcp, make sure that ports 5671 and 5672 are open.
 
-    // TODO: Replace the <NAMESPACE-NAME> and <QUEUE-NAME> placeholders
+    // Copy the namespace host name from its Overview page and enter your queue name.
     var clientOptions = new ServiceBusClientOptions() 
     {
         TransportType = ServiceBusTransportType.AmqpWebSockets
     };
-    client = new ServiceBusClient("<NAMESPACE-NAME>.servicebus.windows.net", 
+    client = new ServiceBusClient("<NAMESPACE-HOST>",
         new DefaultAzureCredential(), clientOptions);
     
     // create a processor that we can use to process the messages

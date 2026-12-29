@@ -135,7 +135,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
     ### [Passwordless (Recommended)](#tab/passwordless)
 
     > [!IMPORTANT]
-    > Replace `NAMESPACENAME` with the name of your Service Bus namespace.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 
     ```java
     static void sendMessage()
@@ -145,7 +145,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
                 .build();
 
         ServiceBusSenderClient senderClient = new ServiceBusClientBuilder()
-                .fullyQualifiedNamespace("NAMESPACENAME.servicebus.windows.net")
+                .fullyQualifiedNamespace("<NAMESPACE-HOST>")
                 .credential(credential)
                 .sender()
                 .topicName(topicName)
@@ -194,7 +194,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
     ### [Passwordless (Recommended)](#tab/passwordless)
 
     > [!IMPORTANT]
-    > Replace `NAMESPACENAME` with the name of your Service Bus namespace.
+    > Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
 
     ```java
     static void sendMessageBatch()
@@ -204,7 +204,7 @@ Update the `pom.xml` file to add a dependency to the Azure Service Bus package.
                 .build();
 
         ServiceBusSenderClient senderClient = new ServiceBusClientBuilder()
-                .fullyQualifiedNamespace("NAMESPACENAME.servicebus.windows.net")
+                .fullyQualifiedNamespace("<NAMESPACE-HOST>")
                 .credential(credential)
                 .sender()
                 .topicName(topicName)
@@ -305,7 +305,7 @@ In this section, you add code to retrieve messages from a subscription to the to
     ### [Passwordless (Recommended)](#tab/passwordless)
 
     > [!IMPORTANT]
-    > - Replace `NAMESPACENAME` with the name of your Service Bus namespace.
+    > - Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal.
     > - Replace `ServiceBusTopicTest` in `ServiceBusTopicTest::processMessage` in the code with the name of your class.
 
     ```java
@@ -317,7 +317,7 @@ In this section, you add code to retrieve messages from a subscription to the to
 
         // Create an instance of the processor through the ServiceBusClientBuilder
         ServiceBusProcessorClient processorClient = new ServiceBusClientBuilder()
-            .fullyQualifiedNamespace("NAMESPACENAME.servicebus.windows.net")
+            .fullyQualifiedNamespace("<NAMESPACE-HOST>")
             .credential(credential)
             .processor()
             .topicName(topicName)
