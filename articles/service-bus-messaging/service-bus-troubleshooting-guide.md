@@ -250,10 +250,10 @@ In order to perform transactions that involve multiple entities, you need to set
 Information about Service Bus quotas can be found [here][ServiceBusQuotas].
 
 ## Connectivity, certificate, or timeout issues
-The following steps help you with troubleshooting connectivity/certificate/timeout issues for all services under *.servicebus.windows.net.
+Use the following steps to troubleshoot Azure Service Bus connectivity, certificate, or timeout issues. Replace `<namespace-host>` in the examples with the host name your application uses. To find the host name, see [Namespace and entity addresses](service-bus-rest-namespace-access.md#namespace-and-entity-addresses).
 
 - If your namespace uses a private endpoint with public access disabled, confirm name resolution before you run the connectivity checks that follow. A port check can succeed against the public endpoint even in that configuration, so resolution to a public IP address from inside the virtual network points to a DNS problem. For details, see [Troubleshoot private endpoint connectivity](private-link-service.md#troubleshoot-private-endpoint-connectivity).
-- Browse to or [wget](https://www.gnu.org/software/wget/) `https://<yournamespace>.servicebus.windows.net/`. It helps with checking whether you have IP filtering or virtual network or certificate chain issues, which are common when using Java SDK.
+- Open `https://<namespace-host>/` in a browser or use [wget](https://www.gnu.org/software/wget/) to check for IP filtering, virtual network, or certificate chain issues.
 
     An example of successful message:
     
@@ -274,25 +274,25 @@ The following steps help you with troubleshooting connectivity/certificate/timeo
 - Check that the firewall allows the ports used by your client: 443 for HTTPS or AMQP over WebSockets, and 5671 and 5672 for AMQP. The following command checks connectivity on port 5671.
 
     ```powershell
-    tnc <yournamespacename>.servicebus.windows.net -port 5671
+    tnc <namespace-host> -port 5671
     ```
 
    On Linux:
 
     ```shell
-    telnet <yournamespacename>.servicebus.windows.net 5671
+    telnet <namespace-host> 5671
     ```
 - When there are intermittent connectivity issues, run the following command to check if there are any dropped packets. This command tries to establish 25 different TCP connections every 1 second with the service. Then, you can check how many of them succeeded/failed and also see TCP connection latency. You can download the `psping` tool from [here](/sysinternals/downloads/psping).
 
     ```shell
-    .\psping.exe -n 25 -i 1 -q <yournamespace>.servicebus.windows.net:5671 -nobanner     
+    .\psping.exe -n 25 -i 1 -q <namespace-host>:5671 -nobanner
     ```
     You can use equivalent commands if you're using other tools such as `tnc`, `ping`, and so on.
 - Obtain a network trace if the previous steps don't help and analyze it using tools such as [Wireshark](https://www.wireshark.org/). Contact [Microsoft Support](https://support.microsoft.com/) if needed.
 - To find the right IP addresses to add to allowlist for your connections, see [What IP addresses do I need to add to allowlist](service-bus-faq.yml#what-ip-addresses-do-i-need-to-add-to-allowlist-).
 
 ### TLS certificate chain and intermediate certificate issues
-Service Bus endpoints (`*.servicebus.windows.net`) present a TLS certificate that chains to a public root certificate authority (CA). Microsoft periodically rotates the TLS certificates and the intermediate CAs in that chain. If your client's trust store is missing an updated intermediate CA, or if your client pins a specific intermediate or leaf certificate, the TLS handshake fails after a rotation even though nothing changed in your application.
+Service Bus endpoints present a TLS certificate that chains to a public root certificate authority (CA). Microsoft periodically rotates the TLS certificates and the intermediate CAs in that chain. If your client's trust store is missing an updated intermediate CA, or if your client pins a specific intermediate or leaf certificate, the TLS handshake fails after a rotation even though nothing changed in your application.
 
 Symptoms include a TLS or SSL handshake failure, a certificate chain validation error such as `unable to get local issuer certificate`, or a connection that worked before a certificate rotation and starts failing afterward.
 

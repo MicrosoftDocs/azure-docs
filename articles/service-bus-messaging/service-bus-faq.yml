@@ -175,6 +175,17 @@ sections:
   - name: Troubleshooting
     questions:
       - question: |
+          What should I do if I accidentally delete a Service Bus namespace?
+        answer: |
+          Deleting a Service Bus namespace removes its queues, topics, and subscriptions. Creating a namespace with the same name doesn't restore the original entities or their messages.
+
+          1. Check the [Azure activity log](/azure/azure-monitor/fundamentals/activity-log) for the subscription or resource group to confirm the deletion. If you need help investigating it, [open an Azure support request](/azure/azure-portal/supportability/how-to-create-azure-support-request) and include the namespace resource ID and the time of deletion.
+          1. Recreate the namespace and its entities. If you have [deployment templates](service-bus-resource-manager-overview.md#service-bus-resource-manager-templates), use them to redeploy your resources. Reapply access and network settings, and verify that your applications can send and receive before resuming traffic.
+          1. If your application retained the data outside Service Bus, use that source to resend the messages you still need.
+
+          To prevent accidental deletion, apply an [Azure **Delete** lock](../azure-resource-manager/management/lock-resources.md) to the replacement namespace.
+
+      - question: |
           Why am I not able to create a namespace after deleting it from another subscription? 
         answer: |
           When you delete a namespace from a subscription, wait for 4 hours before recreating it with the same name in another subscription. Otherwise, you might receive the following error message: `Namespace already exists`. 

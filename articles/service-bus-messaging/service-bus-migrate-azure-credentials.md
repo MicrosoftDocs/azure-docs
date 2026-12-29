@@ -23,6 +23,8 @@ Application requests to Azure Service Bus must be authenticated using either acc
 
 ## Security risks associated with access keys
 
+For the connection-string examples in this section, copy the connection string for your shared access policy from the Azure portal or retrieve it with [Namespaces - List Keys](/rest/api/servicebus/controlplane/namespaces/list-keys). Use the returned string without constructing or replacing its endpoint.
+
 The following code example demonstrates how to connect to Azure Service Bus using a connection string that includes an access key. When you create a Service Bus, Azure generates these keys and connection strings automatically. Many developers gravitate towards this solution because it feels familiar to options they worked with in the past. If your application currently uses connection strings, consider migrating to passwordless connections using the steps described in this document.
 
 ## [.NET](#tab/dotnet)
@@ -83,9 +85,7 @@ const client = new ServiceBusClient("<CONNECTION-STRING>");
 ## [Python](#tab/python)
 
 ```python
-client = ServiceBusClient(
-    fully_qualified_namespace = "<CONNECTION-STRING>"
-)
+client = ServiceBusClient.from_connection_string("<CONNECTION-STRING>")
 ```
 
 ---
@@ -105,6 +105,8 @@ The following steps explain how to migrate an existing application to use passwo
 [!INCLUDE [service-bus-assign-roles-tabbed](../../includes/passwordless/service-bus/service-bus-assign-roles-tabbed.md)]
 
 ### Sign-in and migrate the app code to use passwordless connections
+
+Use the namespace host name in the passwordless examples. Copy it from the namespace's **Overview** page in the Azure portal or extract it from `properties.serviceBusEndpoint` in the [Namespaces - Get](/rest/api/servicebus/controlplane/namespaces/get) response. Don't append a fixed suffix to the namespace name. For more information, see [Partitioned DNS](../event-hubs/partitioned-dns.md).
 
 For local development, make sure you're authenticated with the same Microsoft Entra account you assigned the role to for the Service Bus namespace. You can authenticate via the Azure CLI, Visual Studio, Azure PowerShell, or other tools such as IntelliJ.
 
@@ -129,7 +131,8 @@ Next, update your code to use passwordless connections.
 1. Identify the code that creates a `ServiceBusClient` object to connect to Azure Service Bus. Update your code to match the following example:
 
    ```csharp
-    var serviceBusNamespace = $"{namespace}.servicebus.windows.net";
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    var serviceBusNamespace = "<NAMESPACE-HOST>";
     ServiceBusClient client = new(
         serviceBusNamespace,
         new DefaultAzureCredential());
@@ -160,9 +163,8 @@ Next, update your code to use passwordless connections.
         // handle error
     }
 
-    serviceBusNamespace := fmt.Sprintf(
-        "%s.servicebus.windows.net",
-        namespace)
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    serviceBusNamespace := "<NAMESPACE-HOST>"
     client, err := azservicebus.NewClient(serviceBusNamespace, credential, nil)
 
     if err != nil {
@@ -199,8 +201,8 @@ Next, update your code to use passwordless connections.
        ```java
         DefaultAzureCredential credential = new DefaultAzureCredentialBuilder()
             .build();
-        String serviceBusNamespace = 
-            namespace + ".servicebus.windows.net";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        String serviceBusNamespace = "<NAMESPACE-HOST>";
     
         ConnectionFactory factory = new ServiceBusJmsConnectionFactory(
             credential,
@@ -215,8 +217,8 @@ Next, update your code to use passwordless connections.
         ```java
         DefaultAzureCredential credential = new DefaultAzureCredentialBuilder()
             .build();
-        String serviceBusNamespace = 
-            namespace + ".servicebus.windows.net";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        String serviceBusNamespace = "<NAMESPACE-HOST>";
     
         ServiceBusReceiverClient receiver = new ServiceBusClientBuilder()
             .credential(serviceBusNamespace, credential)
@@ -231,8 +233,8 @@ Next, update your code to use passwordless connections.
         ```java
         DefaultAzureCredential credential = new DefaultAzureCredentialBuilder()
             .build();
-        String serviceBusNamespace = 
-            namespace + ".servicebus.windows.net";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        String serviceBusNamespace = "<NAMESPACE-HOST>";
     
         ServiceBusSenderClient client = new ServiceBusClientBuilder()
             .credential(serviceBusNamespace, credential)
@@ -259,7 +261,8 @@ Next, update your code to use passwordless connections.
 
     ```nodejs
     const credential = new DefaultAzureCredential();
-    const serviceBusNamespace = `${namespace}.servicebus.windows.net`;    
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    const serviceBusNamespace = "<NAMESPACE-HOST>";
 
     const client = new ServiceBusClient(
       serviceBusNamespace,
@@ -285,7 +288,8 @@ Next, update your code to use passwordless connections.
 
     ```python
     credential = DefaultAzureCredential()
-    service_bus_namespace = "%s.servicebus.windows.net" % namespace
+    # Copy the host name from the namespace's Overview page in the Azure portal.
+    service_bus_namespace = "<NAMESPACE-HOST>"
 
     client = ServiceBusClient(
         fully_qualified_namespace = service_bus_namespace,
