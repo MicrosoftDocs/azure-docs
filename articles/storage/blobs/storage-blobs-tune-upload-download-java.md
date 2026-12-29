@@ -133,6 +133,36 @@ blobClient.downloadToFileWithResponse(options, null, null);
 
 During a download, the Storage client libraries split a given download request into multiple subdownloads based on the configuration options defined by `ParallelTransferOptions`. Each subdownload has its own dedicated call to the REST operation. Depending on transfer options, the client libraries manage these REST operations in parallel to complete the full download.
 
+## Transfer validation with CRC64-NVME
+
+In addition to performance tuning with `ParallelTransferOptions`, you can configure transfer validation to verify data integrity for uploads and downloads. While CRC64-NVME is generally performant to compute, enabling transfer validation may have performance implications that should be considered alongside other tuning decisions.
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by calling `setContentValidationAlgorithm` on options classes that implement [ValidatableContent](/java/api/com.azure.storage.common.validatablecontent), such as [BlobUploadFromFileOptions](/java/api/com.azure.storage.blob.options.blobuploadfromfileoptions) or [BlobDownloadToFileOptions](/java/api/com.azure.storage.blob.options.blobdownloadtofileoptions). Set the [ContentValidationAlgorithm](/java/api/com.azure.storage.common.contentvalidationalgorithm) to `CRC64`, or to `AUTO` to allow the library to choose an algorithm. `AUTO` resolves to `CRC64` as of `azure-storage-blob` version 12.36.0.
+
+The following code example shows how to set `ContentValidationAlgorithm` as part of a [BlobUploadFromFileOptions](/java/api/com.azure.storage.blob.options.blobuploadfromfileoptions) instance for an upload.
+
+```java
+import com.azure.storage.common.ContentValidationAlgorithm;
+
+BlobUploadFromFileOptions options = new BlobUploadFromFileOptions("<localFilePath>");
+options.setContentValidationAlgorithm(ContentValidationAlgorithm.CRC64);
+
+Response<BlockBlobItem> blockBlob = blobClient.uploadFromFileWithResponse(options, null, null);
+```
+
+The following code example shows how to set `ContentValidationAlgorithm` as part of a [BlobDownloadToFileOptions](/java/api/com.azure.storage.blob.options.blobdownloadtofileoptions) instance for a download.
+
+```java
+import com.azure.storage.common.ContentValidationAlgorithm;
+
+BlobDownloadToFileOptions options = new BlobDownloadToFileOptions("<localFilePath>");
+options.setContentValidationAlgorithm(ContentValidationAlgorithm.CRC64);
+
+blobClient.downloadToFileWithResponse(options, null, null);
+```
+
 ## Next steps
 
 - This article is part of the Blob Storage developer guide for Java. See the full list of developer guide articles at [Build your app](storage-blob-java-get-started.md#build-your-app).

@@ -96,6 +96,21 @@ The following code example shows how to specify data transfer options when creat
 
 To learn more about tuning data transfer options, see [Performance tuning for uploads and downloads with Python](storage-blobs-tune-upload-download-python.md).
 
+### Specify data transfer validation on upload
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by passing the `validate_content` keyword argument to [upload_blob](/python/api/azure-storage-blob/azure.storage.blob.blobclient#azure-storage-blob-blobclient-upload-blob). Set `validate_content` to `"crc64"`, or to `"auto"` to allow the library to choose an algorithm. `"auto"` resolves to `"crc64"` as of `azure-storage-blob` version 12.31.0. Transfer validation with CRC64-NVME requires the `ext-checksums` extra, which you can install by using `pip install "azure-storage-blob[ext-checksums]"`.
+
+```python
+def upload_blob_transfer_validation(self, blob_service_client: BlobServiceClient, container_name: str, blob_name: str):
+    blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
+
+    # Upload blob with CRC64 transfer validation
+    with open(file=os.path.join(r'file_path', blob_name), mode="rb") as data:
+        blob_client = blob_client.upload_blob(data=data, overwrite=True, validate_content="crc64")
+```
+
 ### Set a blob's access tier on upload
 
 You can set a blob's access tier on upload by passing the `standard_blob_tier` keyword argument to [upload_blob](/python/api/azure-storage-blob/azure.storage.blob.blobclient#azure-storage-blob-blobclient-upload-blob). Azure Storage offers different access tiers so that you can store your blob data in the most cost-effective manner based on how it's being used.

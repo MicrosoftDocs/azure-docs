@@ -95,6 +95,32 @@ The following code example shows how to set values for [ParallelTransferOptions]
 
 To learn more about tuning data transfer options, see [Performance tuning for uploads and downloads with Java](storage-blobs-tune-upload-download-java.md).
 
+### Specify data transfer validation on upload
+
+[!INCLUDE [storage-dev-guide-transfer-validation](../../../includes/storage-dev-guides/storage-dev-guide-transfer-validation.md)]
+
+Transfer validation options are defined at the operation level by calling `setContentValidationAlgorithm` on options classes that implement [ValidatableContent](/java/api/com.azure.storage.common.validatablecontent), such as [BlobUploadFromFileOptions](/java/api/com.azure.storage.blob.options.blobuploadfromfileoptions) or [BlobParallelUploadOptions](/java/api/com.azure.storage.blob.options.blobparalleluploadoptions). Set the [ContentValidationAlgorithm](/java/api/com.azure.storage.common.contentvalidationalgorithm) to `CRC64`, or to `AUTO` to allow the library to choose an algorithm. `AUTO` resolves to `CRC64` as of `azure-storage-blob` version 12.36.0.
+
+The following code example shows how to set `ContentValidationAlgorithm` as part of a [BlobUploadFromFileOptions](/java/api/com.azure.storage.blob.options.blobuploadfromfileoptions) instance.
+
+```java
+import com.azure.storage.common.ContentValidationAlgorithm;
+
+public void uploadBlockBlobWithTransferValidation(BlobContainerClient blobContainerClient, Path filePath) {
+    String fileName = filePath.getFileName().toString();
+    BlobClient blobClient = blobContainerClient.getBlobClient(fileName);
+
+    BlobUploadFromFileOptions options = new BlobUploadFromFileOptions(filePath.toString());
+    options.setContentValidationAlgorithm(ContentValidationAlgorithm.CRC64);
+
+    try {
+        Response<BlockBlobItem> blockBlob = blobClient.uploadFromFileWithResponse(options, null, null);
+    } catch (UncheckedIOException ex) {
+        System.err.printf("Failed to upload from file: %s%n", ex.getMessage());
+    }
+}
+```
+
 ### Upload a block blob with index tags
 
 Blob index tags categorize data in your storage account using key-value tag attributes. These tags are automatically indexed and exposed as a searchable multi-dimensional index to easily find data.
