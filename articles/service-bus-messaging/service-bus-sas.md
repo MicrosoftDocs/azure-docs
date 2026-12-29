@@ -51,7 +51,7 @@ For each authorization policy rule, you decide on three pieces of information:
 
 - **Name**. A unique name within the scope.
 
-- **Scope**. The URI of the resource in question. For a Service Bus namespace, the scope is the fully qualified namespace, such as `https://<yournamespace>.servicebus.windows.net/`.
+- **Scope**. The URI of the resource in question. For namespace scope, use `https://<namespace-host>/` with the [host name of your namespace](service-bus-rest-namespace-access.md#namespace-and-entity-addresses).
 
 - **Rights**. The rights that the policy rule confers. They can be a combination of:
 
@@ -120,14 +120,14 @@ SharedAccessSignature sig=<signature-string>&se=<expiry>&skn=<keyName>&sr=<URL-e
 - `sig`: URL-encoded HMAC-SHA256 signature. The hash computation looks similar to the following pseudocode and returns Base64 of raw binary output.
 
   ```
-  urlencode(base64(hmacsha256(urlencode('https://<yournamespace>.servicebus.windows.net/') + "\n" + '<expiry instant>', '<signing key>')))
+  urlencode(base64(hmacsha256(urlencode('https://<namespace-host>/') + "\n" + '<expiry instant>', '<signing key>')))
   ```
 
 The token contains the non-hashed values so that the recipient can recompute the hash with the same parameters and verify that the issuer is in possession of a valid signing key.
 
-The resource URI is the full URI of the Service Bus resource to which access is claimed. For example: `http://<namespace>.servicebus.windows.net/<entityPath>` or `sb://<namespace>.servicebus.windows.net/<entityPath>`; that is, `http://contoso.servicebus.windows.net/contosoTopics/T1/Subscriptions/S3`. The URI must be [percent encoded](/dotnet/api/system.web.httputility.urlencode).
+The resource URI is the full URI of the Service Bus resource to which access is claimed. Use the namespace host name, for example `https://<namespace-host>/contosoTopics/T1/Subscriptions/S3` or `sb://<namespace-host>/contosoTopics/T1/Subscriptions/S3`. The URI must be [percent encoded](/dotnet/api/system.web.httputility.urlencode).
 
-The shared access authorization rule for signing must be configured on the entity that this URI specifies, or by one of its hierarchical parents. In the previous example, the entity is `http://contoso.servicebus.windows.net/contosoTopics/T1` or `http://contoso.servicebus.windows.net`.
+Configure the shared access authorization rule on the resource or a supported parent. For a subscription, configure the rule on its topic or namespace.
 
 A SAS token scopes access to the resource identified by its `sr` value and to resources below it in the resource hierarchy, subject to the signing rule's scope and rights. Resource scope follows complete path segments separated by `/`. A shared prefix in an entity name doesn't define a parent-child relationship.
 
@@ -135,7 +135,7 @@ For examples of generating a SAS token by using various programming languages, s
 
 ### SAS token resource scope
 
-The following examples use paths within the same namespace. The token's `sr` value contains the URL-encoded form of the full resource URI, such as `sb://<namespace>.servicebus.windows.net/orders_1`, rather than the path alone.
+The following examples use paths within the same namespace. The token's `sr` value contains the URL-encoded form of the full resource URI, such as `sb://<namespace-host>/orders_1`, rather than the path alone.
 
 | Token audience path | Requested resource path | Within the token's resource scope? |
 | --- | --- | --- |
@@ -202,12 +202,12 @@ To use SAS authorization with Service Bus subscriptions, you can use SAS keys co
 
 ### Use the shared access signature at the HTTP level
 
-Now that you know how to create shared access signatures for any entities in Service Bus, you're ready to perform an HTTP `POST` request:
+To send an HTTP `POST` request to an entity, generate a SAS token for `https://<namespace-host>/<yourentity>`. Sign the same encoded resource URI and expiry that you supply in `sr` and `se`, respectively. The `/messages` segment belongs to the request URL, not the entity URI you sign.
 
 ```http
-POST https://<yournamespace>.servicebus.windows.net/<yourentity>/messages
+POST https://<namespace-host>/<yourentity>/messages
 Content-Type: application/json
-Authorization: SharedAccessSignature sr=https%3A%2F%2F<yournamespace>.servicebus.windows.net%2F<yourentity>&sig=<yoursignature from code above>&se=1438205742&skn=KeyName
+Authorization: SharedAccessSignature sr=<encoded-entity-uri>&sig=<encoded-signature>&se=<expiry>&skn=<rule-name>
 ContentType: application/atom+xml;type=entry;charset=utf-8
 ```
 

@@ -28,7 +28,7 @@ Create a shared access policy with Send and Listen permissions. Configure the fo
 
 | Variable | Value |
 | --- | --- |
-| `SB_SAMPLES_NAMESPACE` | Namespace host, such as `example.servicebus.windows.net`. |
+| `SB_SAMPLES_NAMESPACE` | Host name from your namespace's **Overview** page in the Azure portal. |
 | `SB_SAMPLES_SAS_KEY_NAME` | Shared access policy name. |
 | `SB_SAMPLES_SAS_KEY` | Shared access policy key. |
 

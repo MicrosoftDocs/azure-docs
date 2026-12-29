@@ -90,7 +90,7 @@ Here call your Shovel `azure` and choose `AMQP 0.9.1` as the source protocol. In
 
 On the queue side of things, you can use `azure` as the name of your queue. If that queue doesn't exist, RabbitMQ will create it for you. You can also choose the name of a queue that exists already. You can leave the other options as default.
 
-Then on the `destination` side of things, choose `AMQP 1.0` as the protocol. In the `URI` field, enter the connecting string that you got from the previous step. It should look like this:
+For the destination, choose `AMQP 1.0`. In the `URI` field, paste the AMQP connection string from the previous step without changing its host name. The following example shows a legacy host:
 
 ```
 amqps://rabbitmq-shovel:StringOfRandomChars@rabbitmq.servicebus.windows.net:5671/?sasl=plain

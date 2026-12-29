@@ -82,7 +82,8 @@ You can instantiate the connection factory with the following parameters:
 Create the factory as shown in the following example. The token credential and host are required parameters, but the other properties are optional.
 
 ```java
-String host = "<YourNamespaceName>.servicebus.windows.net";
+// Copy the host name from the namespace's Overview page in the Azure portal.
+String host = "<namespace-host>";
 ConnectionFactory factory = new ServiceBusJmsConnectionFactory(tokenCredential, host, null); 
 ```
 
@@ -107,7 +108,8 @@ You can instantiate the connection factory with the following parameters:
 Create the factory as shown in the following example. The token credential and host are required parameters, but the other properties are optional.
 
 ```java
-String host = "<YourNamespaceName>.servicebus.windows.net";
+// Copy the host name from the namespace's Overview page in the Azure portal.
+String host = "<namespace-host>";
 ConnectionFactory factory = new ServiceBusJmsConnectionFactory(tokenCredential, host, null); 
 ```
 

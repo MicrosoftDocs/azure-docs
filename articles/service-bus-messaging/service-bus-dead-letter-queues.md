@@ -120,7 +120,8 @@ To receive a dead-lettered message with the `Azure.Messaging.ServiceBus` .NET li
 using Azure.Identity;
 using Azure.Messaging.ServiceBus;
 
-string fullyQualifiedNamespace = "<NAMESPACE-NAME>.servicebus.windows.net";
+// Copy the host name from the namespace's Overview page in the Azure portal.
+string fullyQualifiedNamespace = "<namespace-host>";
 string queueName = "<QUEUE-NAME>";
 
 // 1. Create the top-level client. Passwordless authentication is recommended.
@@ -174,7 +175,8 @@ When you use the `Azure.Messaging.ServiceBus` .NET library, set `ServiceBusRecei
 using Azure.Identity;
 using Azure.Messaging.ServiceBus;
 
-string fullyQualifiedNamespace = "<NAMESPACE-NAME>.servicebus.windows.net";
+// Copy the host name from the namespace's Overview page in the Azure portal.
+string fullyQualifiedNamespace = "<namespace-host>";
 
 // The source queue that forwards messages. The transfer dead-letter queue
 // lives on this entity, not on the destination.

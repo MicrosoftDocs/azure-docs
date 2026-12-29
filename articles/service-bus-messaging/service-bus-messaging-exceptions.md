@@ -176,12 +176,12 @@ A **SocketException** is thrown in the following cases:
 
 ### Resolution
 
-The **SocketException** errors indicate that the VM hosting the applications is unable to convert the name `<mynamespace>.servicebus.windows.net` to the corresponding IP address.
+These **SocketException** errors indicate that the VM hosting the application can't resolve the namespace host name to an IP address.
 
-Check to see if the following command succeeds in mapping to an IP address.
+Check whether the following command returns an IP address. Replace `<namespace-host>` with the host name your client uses. To find the host name, see [Namespace and entity addresses](service-bus-rest-namespace-access.md#namespace-and-entity-addresses).
 
 ```powershell
-PS C:\> nslookup <mynamespace>.servicebus.windows.net
+nslookup <namespace-host>
 ```
 
 Which should provide an output like:
