@@ -18,7 +18,9 @@ IoT Hub supports data egress to other services through [routing to custom endpoi
 
 To enable the feature, use any method to update the IoT Hub resource properties (a `PUT`) to set the `restrictOutboundNetworkAccess` to `true` while including an `allowedFqdnList` containing Fully Qualified Domain Names (FQDNs) as an array. 
 
-An example showing the JSON representation to use with the [Iot Hub Resource - Create Or Update](/rest/api/iothub/iothubresource/createorupdate) method:
+Use the exact FQDN for each destination. For a custom Event Hubs route, use the [host name assigned to the Event Hubs namespace](../event-hubs/partitioned-dns.md#namespace-endpoint). For the IoT hub's built-in endpoint, use the host name shown for that endpoint in the Azure portal. The example below uses a legacy host for the custom route.
+
+The following example shows the JSON to use with the [IoT Hub Resource - Create Or Update](/rest/api/iothub/iothubresource/createorupdate) method:
 
 ```json
 {
@@ -40,7 +42,7 @@ An example showing the JSON representation to use with the [Iot Hub Resource - C
     }
 }
 ```
-To make the same update using Azure CLI, run
+To make the same update using Azure CLI, replace the example FQDNs with the actual destination hosts and run:
 
 ```azurecli-interactive
 az resource update -n <iothubName> -g <resourceGroupName> --resource-type Microsoft.Devices/IotHubs --set properties.restrictOutboundNetworkAccess=true properties.allowedFqdnList="['my-eventhub.servicebus.windows.net','iothub-ns-built-in-endpoint-2917414-51ea2487eb.servicebus.windows.net']"
