@@ -45,7 +45,7 @@ In this section shows how to write a C app to send events to your event hub. The
     cmake -DCMAKE_INSTALL_PREFIX=/usr ..
     sudo make install
     ```
-5. In your work directory, create a new file called **sender.c** with the following code. Remember to replace the values for your SAS key/name, event hub name, and namespace. You must also substitute a URL-encoded version of the key for the **SendRule** created earlier. You can URL-encode it [here](https://www.w3schools.com/tags/ref_urlencode.asp).
+5. In your work directory, create a file named **sender.c** with the following code. Replace `{namespace-host}` with the host name from the namespace's **Overview** page in the Azure portal. Replace the event hub name and SAS key name placeholders, and use the URL-encoded key for the **SendRule** you created earlier.
 
     ```c
     #include "proton/message.h"
@@ -93,7 +93,8 @@ In this section shows how to write a C app to send events to your event hub. The
     }
 
     int sendMessage(pn_messenger_t * messenger) {
-        char * address = (char *) "amqps://{SAS Key Name}:{SAS key}@{namespace name}.servicebus.windows.net/{event hub name}";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        char * address = (char *) "amqps://{SAS Key Name}:{SAS key}@{namespace-host}/{event hub name}";
         char * msgtext = (char *) "Hello from C!";
 
         pn_message_t * message;

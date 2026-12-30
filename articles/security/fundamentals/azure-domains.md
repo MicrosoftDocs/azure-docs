@@ -46,7 +46,8 @@ For firewall configurations, use the wildcard patterns shown in the **Subdomain*
 | [Azure Media Services](/azure/media-services/latest/azure-media-services-retirement) | `*.origin.mediaservices.windows.net` |
 | [Azure Mobile Apps](https://github.com/Azure/azure-mobile-apps) | `*.azure-mobile.net` |
 | [Azure Queue Storage](/azure/storage/queues/storage-queues-introduction) | `*.queue.core.windows.net` |
-| [Azure Service Bus](../../service-bus-messaging/service-bus-messaging-overview.md) | `*.servicebus.windows.net` |
+| [Azure Service Bus](../../service-bus-messaging/service-bus-messaging-overview.md) | `*.servicebus.windows.net` (legacy), `*.servicebus.azure.net` (partitioned) |
+| [Azure Event Hubs](../../event-hubs/event-hubs-about.md) | `*.servicebus.windows.net` (legacy), `*.eventhubs.azure.net` (partitioned) |
 | [Azure SQL Database](/azure/azure-sql/database/sql-database-paas-overview) | `*.database.windows.net` |
 | [Azure CDN](/azure/cdn/) (migrated to [Azure Front Door](../../frontdoor/index.yml)) | `*.azureedge.net` |
 | [Azure Table Storage](../../storage/tables/table-storage-overview.md) | `*.table.core.windows.net` |

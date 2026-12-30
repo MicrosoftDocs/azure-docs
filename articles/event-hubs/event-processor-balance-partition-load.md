@@ -79,6 +79,11 @@ When the checkpoint marks an event as processed, it adds or updates an entry in 
 
 [!INCLUDE [storage-checkpoint-store-recommendations](./includes/storage-checkpoint-store-recommendations.md)]
 
+### Checkpoints when switching namespace host names
+
+If your checkpoint store keys its records by the fully qualified namespace host name, switching from a legacy host to a [partitioned DNS host](partitioned-dns.md#namespace-endpoint) changes the key used to look up existing records. For example, the .NET `EventProcessorClient` with Azure Blob Storage uses the host name in both checkpoint and partition ownership keys. The existing records remain in storage, but a processor using the new host doesn't find them under the old key. If it finds no checkpoint under the new key, it starts at the configured starting position for that partition.
+
+Before switching, check how your checkpoint store identifies the namespace and plan where each partition should resume. Stop processors that use the old host before starting processors that use the new host for the same consumer group. Otherwise, the two sets of processors can claim ownership independently and process the same partitions. Verify the resume position after the switch.
 
 ## Thread safety and processor instances
 

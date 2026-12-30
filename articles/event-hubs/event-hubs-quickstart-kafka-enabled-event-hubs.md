@@ -73,7 +73,7 @@ Azure Event Hubs supports using Microsoft Entra ID to authorize requests to Even
 1. Restart the VM and sign back in to the VM for which you configured the managed identity. 
 1. Clone the [Azure Event Hubs for Kafka repository](https://github.com/Azure/azure-event-hubs-for-kafka).
 1. Navigate to `azure-event-hubs-for-kafka/tutorials/oauth/java/managedidentity/consumer`.
-1. Switch to the `src/main/resources/` folder, and open `consumer.config`. Replace `namespacename` with the name of your Event Hubs namespace. 
+1. Open `src/main/resources/consumer.config`. This example shows a legacy DNS host. For a namespace that uses this format, replace `NAMESPACENAME.servicebus.windows.net` with the full host name shown on the namespace's **Overview** page in the Azure portal.
 
     ```xml
     bootstrap.servers=NAMESPACENAME.servicebus.windows.net:9093
@@ -92,7 +92,7 @@ Azure Event Hubs supports using Microsoft Entra ID to authorize requests to Even
     mvn exec:java -Dexec.mainClass="TestConsumer"                                    
     ```
 1. Launch another command prompt window, and navigate to `azure-event-hubs-for-kafka/tutorials/oauth/java/managedidentity/producer`.
-1. Switch to the `src/main/resources/` folder, and open `producer.config`. Replace `mynamespace` with the name of your Event Hubs namespace.       
+1. Open `src/main/resources/producer.config` and use the same `bootstrap.servers` value as in `consumer.config`.
 1. Switch back to the **Producer** folder where the `pom.xml` file is, and run the producer code to stream events into Event Hubs:
    
     ```shell
@@ -106,12 +106,14 @@ Azure Event Hubs supports using Microsoft Entra ID to authorize requests to Even
 
 ### [Connection string](#tab/connection-string)
 
+For both configurations, replace `<namespace-host>` with the host name from the `Endpoint` in your [namespace connection string](event-hubs-get-connection-string.md). Use the complete returned connection string as the SASL password.
+
 1. Clone the [Azure Event Hubs for Kafka repository](https://github.com/Azure/azure-event-hubs-for-kafka).
 1. Go to *azure-event-hubs-for-kafka/quickstart/java/consumer*.
 1. Update the configuration details for the consumer in *src/main/resources/consumer.config* as follows:
 
    ```xml
-   bootstrap.servers=NAMESPACENAME.servicebus.windows.net:9093
+   bootstrap.servers=<namespace-host>:9093
    security.protocol=SASL_SSL
    sasl.mechanism=PLAIN
    sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="{YOUR.EVENTHUBS.CONNECTION.STRING}";
@@ -129,7 +131,7 @@ Azure Event Hubs supports using Microsoft Entra ID to authorize requests to Even
 1. Update the configuration details for the producer in *src/main/resources/producer.config* as follows:
 
    ```xml
-   bootstrap.servers=NAMESPACENAME.servicebus.windows.net:9093
+   bootstrap.servers=<namespace-host>:9093
    security.protocol=SASL_SSL
    sasl.mechanism=PLAIN
    sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="{YOUR.EVENTHUBS.CONNECTION.STRING}";

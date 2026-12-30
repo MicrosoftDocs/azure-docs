@@ -145,7 +145,7 @@ Add your user account to the **Schema Registry Reader** role at the namespace le
     const string eventHubName = "EVENTHUBNAME";
     
     // Schema Registry endpoint 
-    const string schemaRegistryEndpoint = "EVENTHUBSNAMESPACENAME.servicebus.windows.net";
+    const string schemaRegistryEndpoint = "<namespace-host>";
     
     // name of the schema group   
     const string schemaGroup = "SCHEMAGROUPNAME";
@@ -182,7 +182,7 @@ Add your user account to the **Schema Registry Reader** role at the namespace le
 
    - `EVENTHUBSNAMESPACECONNECTIONSTRING` - connection string for the Event Hubs namespace
    - `EVENTHUBNAME` - name of the event hub
-   - `EVENTHUBSNAMESPACENAME` - name of the Event Hubs namespace
+   - `<namespace-host>` - host name from the Event Hubs namespace's **Overview** page in the Azure portal
    - `SCHEMAGROUPNAME` - name of the schema group
 
    ```csharp    
@@ -193,7 +193,7 @@ Add your user account to the **Schema Registry Reader** role at the namespace le
    const string eventHubName = "EVENTHUBNAME";
     
    // Schema Registry endpoint 
-   const string schemaRegistryEndpoint = "EVENTHUBSNAMESPACENAME.servicebus.windows.net";
+   const string schemaRegistryEndpoint = "<namespace-host>";
     
    // name of the schema group   
    const string schemaGroup = "SCHEMAGROUPNAME";
@@ -274,7 +274,7 @@ This section shows how to write a .NET Core console application that receives ev
     const string eventHubName = "EVENTHUBNAME";
     
     // Schema Registry endpoint 
-    const string schemaRegistryEndpoint = "EVENTHUBSNAMESPACENAME.servicebus.windows.net";
+    const string schemaRegistryEndpoint = "<namespace-host>";
     
     // name of the schema group   
     const string schemaGroup = "SCHEMAGROUPNAME";
@@ -334,7 +334,7 @@ This section shows how to write a .NET Core console application that receives ev
 
     - `EVENTHUBSNAMESPACECONNECTIONSTRING` - connection string for the Event Hubs namespace
     - `EVENTHUBNAME` - name of the event hub
-    - `EVENTHUBSNAMESPACENAME` - name of the Event Hubs namespace
+    - `<namespace-host>` - host name from the Event Hubs namespace's **Overview** page in the Azure portal
     - `SCHEMAGROUPNAME` - name of the schema group
     - `AZURESTORAGECONNECTIONSTRING` - connection string for the Azure storage account
     - `BLOBCONTAINERNAME` - Name of the blob container
@@ -347,7 +347,7 @@ This section shows how to write a .NET Core console application that receives ev
     const string eventHubName = "EVENTHUBNAME";
     
     // Schema Registry endpoint 
-    const string schemaRegistryEndpoint = "EVENTHUBSNAMESPACENAME.servicebus.windows.net";
+    const string schemaRegistryEndpoint = "<namespace-host>";
     
     // name of the schema group   
     const string schemaGroup = "SCHEMAGROUPNAME";

@@ -65,26 +65,24 @@ For detailed tier comparison, see [Event Hubs pricing](https://azure.microsoft.c
 2. **Create event hubs**: Create one event hub for each Kafka topic you're migrating
 3. **Get connection string**: Follow [Get connection string](event-hubs-get-connection-string.md)
 
-Note your namespace FQDN from the connection string:
+Read your namespace host name from the `Endpoint` in the returned connection string:
 ```
-Endpoint=sb://NAMESPACE.servicebus.windows.net/;SharedAccessKeyName=...
+Endpoint=sb://<namespace-host>/;SharedAccessKeyName=...
 ```
-
-The FQDN is: `NAMESPACE.servicebus.windows.net`
 
 ### Step 2: Update client configuration
 
 Update your Kafka client configuration to connect to Event Hubs. Locate where `bootstrap.servers` is defined in your application and apply these settings:
 
 ```properties
-bootstrap.servers=NAMESPACE.servicebus.windows.net:9093
+bootstrap.servers=<namespace-host>:9093
 security.protocol=SASL_SSL
 sasl.mechanism=PLAIN
 sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="YOUR_CONNECTION_STRING";
 ```
 
 Replace:
-- `NAMESPACE` with your Event Hubs namespace name
+- `<namespace-host>` with the host name from the returned endpoint, without the scheme or trailing slash
 - `YOUR_CONNECTION_STRING` with your full connection string
 
 For framework-specific configuration and recommended settings, see [Apache Kafka client configurations](apache-kafka-configurations.md).

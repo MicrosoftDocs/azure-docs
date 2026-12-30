@@ -476,13 +476,13 @@ The following table shows supported data flow destinations and the private DNS z
 | Destination | Private DNS Zone | Group ID | Port |
 |-------------|-----------------|----------|------|
 | Azure Event Grid (MQTT) | `privatelink.ts.eventgrid.azure.net` | `topicspace` | 8883 |
-| Azure Event Hubs | `privatelink.servicebus.windows.net` | `namespace` | 9093 (Kafka) |
+| Azure Event Hubs | `privatelink.servicebus.windows.net` (legacy), `privatelink.eventhubs.azure.net` (partitioned) | `namespace` | 9093 (Kafka) |
 | Azure Data Explorer | `privatelink.<region>.kusto.windows.net` | `cluster` | 443 |
 | Data Lake Storage Gen2 | `privatelink.blob.core.windows.net` or `privatelink.dfs.core.windows.net` | `blob` or `dfs` | 443 |
 | Microsoft Fabric OneLake | `privatelink.dfs.fabric.microsoft.com` | `onelake` | 443 |
 
 > [!NOTE]
-> - **Event Hubs** uses Kafka protocol port `9093` (not the standard AMQP port `5671`) because Azure IoT Operations data flow connects to Event Hubs via Kafka.
+> - **Event Hubs** uses Kafka protocol port `9093` (not the standard AMQP port `5671`) because Azure IoT Operations data flow connects to Event Hubs via Kafka. Configure the [private DNS zones required by the namespace](../../event-hubs/partitioned-dns.md#discover-the-required-private-dns-zones).
 > - **Data Lake Storage Gen2** supports two group IDs: use `blob` for flat namespace access and `dfs` for hierarchical namespace (HNS-enabled) accounts. Choose the one that matches your storage account configuration.
 
 The steps in the following section use **Azure Event Grid** as the example. The same pattern applies to every destination, substitute the values from the preceding table.

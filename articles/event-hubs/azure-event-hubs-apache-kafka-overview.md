@@ -114,6 +114,8 @@ Azure Event Hubs provides multiple options to authorize access to your secure re
 ### OAuth 2.0
 Event Hubs integrates with Microsoft Entra ID, which provides an **OAuth 2.0** compliant centralized authorization server. By using Microsoft Entra ID, you can use Azure role-based access control (Azure RBAC) to grant fine grained permissions to your client identities. Use this feature with your Kafka clients by specifying **SASL_SSL** for the protocol and  **OAUTHBEARER** for the mechanism. For details about Azure roles and levels for scoping access, see [Authorize access with Microsoft Entra ID](authorize-access-azure-active-directory.md).
 
+The Java configuration below shows a namespace that uses a legacy DNS host.
+
 ```properties
 bootstrap.servers=NAMESPACENAME.servicebus.windows.net:9093
 security.protocol=SASL_SSL
@@ -128,8 +130,10 @@ sasl.login.callback.handler.class=CustomAuthenticateCallbackHandler
 ### Shared Access Signature (SAS)
 Event Hubs also provides **Shared Access Signatures (SAS)** for delegated access to Event Hubs for Kafka resources. Authorizing access using the OAuth 2.0 token-based mechanism provides superior security and ease of use over SAS. The built-in roles can also eliminate the need for ACL-based authorization, which you have to maintain and manage. You can use this feature with your Kafka clients by specifying **SASL_SSL** for the protocol and **PLAIN** for the mechanism.  
 
+Set `<namespace-host>` to the host name from the `Endpoint` in your returned namespace connection string.
+
 ```properties
-bootstrap.servers=NAMESPACENAME.servicebus.windows.net:9093
+bootstrap.servers=<namespace-host>:9093
 security.protocol=SASL_SSL
 sasl.mechanism=PLAIN
 sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="{YOUR.EVENTHUBS.CONNECTION.STRING}";

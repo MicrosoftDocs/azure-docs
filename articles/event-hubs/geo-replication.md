@@ -264,7 +264,7 @@ Private endpoints are regional resources. For high availability, deploy your app
 
 **DNS**
 
-Use one `privatelink.servicebus.windows.net` private DNS zone per region, linked to that region's virtual network only. The A record for the local private endpoint is added automatically when you attach a private DNS zone group. Each region resolves the namespace name to its local endpoint, regardless of which region is primary.
+In each region, link the required private DNS zones to that region's virtual network only. Use `privatelink.servicebus.windows.net` for legacy hosts and `privatelink.eventhubs.azure.net` for partitioned hosts. If clients use both host formats, configure both zones in each region. The A record for the local private endpoint is added automatically when you attach a private DNS zone group. Each region resolves the namespace host to its local endpoint, regardless of which region is primary. For details, see [Configure private DNS](partitioned-dns.md#configure-private-dns).
 
 If you share a single private DNS zone across both virtual networks, only one A record exists and it points to whichever endpoint was attached last. In that case, add [cross-region virtual network peering](/azure/virtual-network/virtual-network-peering-overview) so all clients can reach that endpoint.
 

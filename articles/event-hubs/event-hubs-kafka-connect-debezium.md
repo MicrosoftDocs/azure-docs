@@ -61,7 +61,8 @@ Minimal reconfiguration is necessary when redirecting Kafka Connect throughput f
 > - There are different **limits** on number of event hubs in an Event Hubs namespace depending on the tier (Basic, Standard, Premium, or Dedicated). For these limits, See [Quotas](compare-tiers.md#quotas).
 
 ```properties
-bootstrap.servers={YOUR.EVENTHUBS.FQDN}:9093 # e.g. namespace.servicebus.windows.net:9093
+# Use the host name from the Endpoint in the returned namespace connection string.
+bootstrap.servers={YOUR.EVENTHUBS.FQDN}:9093
 group.id=connect-cluster-group
 
 # connect internal topic names, auto-created if not exists
@@ -186,7 +187,7 @@ Let's introspect the contents of the topic to make sure everything is working as
 Create a file named `kafkacat.conf` with the following contents:
 
 ```
-metadata.broker.list=<enter event hubs namespace>.servicebus.windows.net:9093
+metadata.broker.list=<namespace-host>:9093
 security.protocol=SASL_SSL
 sasl.mechanisms=PLAIN
 sasl.username=$ConnectionString
@@ -194,13 +195,13 @@ sasl.password=<enter event hubs connection string>
 ```
 
 > [!NOTE]
-> Update `metadata.broker.list` and `sasl.password` attributes in `kafkacat.conf` as per Event Hubs information. 
+> Set `sasl.password` to your [returned namespace connection string](event-hubs-get-connection-string.md). Replace `<namespace-host>` with the host name from its `Endpoint` value.
 
 In a different terminal, start a consumer:
 
 ```bash
 export KAFKACAT_CONFIG=kafkacat.conf
-export BROKER=<enter event hubs namespace>.servicebus.windows.net:9093
+export BROKER="<namespace-host>:9093"
 export TOPIC=my-server.public.todos
 
 kafkacat -b $BROKER -t $TOPIC -o beginning
