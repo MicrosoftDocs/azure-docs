@@ -57,6 +57,10 @@ The tools on these sites measure DNS latencies and display the resolved IP addre
 
     This site shows more detailed DNS information including CNAMEs and A records. Make sure you check the 'Colorize output' and 'Stats' under options, and select 'All' under Nameservers.
 
+* [DNS.Tools](https://dns.tools/speed)
+
+    This site measures DNS lookup, connection, and first byte times for a URL from six regions.
+
 ## Next Steps
 
 [About Traffic Manager traffic routing methods](traffic-manager-routing-methods.md)
