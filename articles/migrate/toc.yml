@@ -243,6 +243,12 @@ items:
           href: create-file-share-assessment.md
         - name: Review assessment report
           href: review-file-share-assessment.md
+      - name: Container Assessments
+        items:
+        - name: Create a container assessment
+          href: create-container-assessment.md
+        - name: Review assessment report
+          href: review-container-assessment.md
   - name: Wave planning
     items:
     - name: Overview
@@ -358,9 +364,7 @@ items:
   - name: Discover and assess using Azure Private Link
     href: discover-and-assess-using-private-endpoints.md
   - name: Migrate servers to Azure using Private Link
-    href: migrate-servers-to-azure-using-private-link.md
-  - name: Simplified experience for Azure Catalyst
-    href: simplified-experience-for-azure-migrate.md
+    href: migrate-servers-to-azure-using-private-link.md  
   - name: Discovery
     items:
     - name: Deploy appliance

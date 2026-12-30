@@ -43,6 +43,10 @@ The complexity of attacks (for example, multivector DDoS attacks) and the applic
 
 If your workload needs fixed, protocol-specific detection thresholds instead of adaptive auto-tuning, create a DDoS Protection custom policy. A custom policy lets you set inbound TCP, UDP, and TCP SYN thresholds, in packets per second, for supported public IP endpoints across compute, container, and networking resources. The policy association uses a public IP address or resource-specific IP configuration, depending on the resource and management interface. When you set a custom threshold for a protocol, automatic tuning is disabled for that protocol on the protected endpoint. For supported resources and limitations, see the [custom policy overview](ddos-custom-policy-overview.md).
 
+## Source-based mitigation rules
+
+Use [DDoS custom policy mitigation rules](ddos-custom-policy-overview.md#source-based-mitigation-rules) to drop TCP or UDP traffic from specified source IP ranges or skip source-level mitigations for trusted sources. Destination-level mitigations still apply to permitted sources.
+
 ## DDoS Protection telemetry, monitoring, and alerting
 
 Azure DDoS Protection exposes rich telemetry via [Azure Monitor](/azure/azure-monitor/overview). You can configure alerts for any of the Azure Monitor metrics that DDoS Protection uses. You can integrate logging with Splunk (Azure Event Hubs), Azure Monitor logs, and Azure Storage for advanced analysis via the Azure Monitor Diagnostics interface.
@@ -77,7 +81,7 @@ For more information, see [Manage Azure DDoS Protection using the Azure portal](
 
 ## NAT Gateway StandardV2 protection (preview)
 
-Azure DDoS Protection supports StandardV2 IPv4 and IPv6 public IP addresses associated with NAT Gateway StandardV2. Configure Network Protection on the associated virtual network or IP Protection on an individual public IP address. No NAT gateway-specific DDoS configuration is required. Standard SKU NAT Gateway and custom policies for NAT Gateway aren't supported in this preview.
+Azure DDoS Protection supports StandardV2 IPv4 and IPv6 public IP addresses associated with NAT Gateway StandardV2. Configure Network Protection on the associated virtual network or IP Protection on an individual public IP address. No NAT gateway-specific DDoS configuration is required. Standard SKU NAT Gateway isn't supported. You can associate a custom policy with an eligible individual StandardV2 public IP address.
 
 For subnet, public IP, prefix, and availability requirements, see [DDoS protection for NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md).
 

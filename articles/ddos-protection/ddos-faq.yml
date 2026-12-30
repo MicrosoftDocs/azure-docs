@@ -68,7 +68,7 @@ sections:
 
           To learn about limitations, see [Azure DDoS Protection reference architectures](ddos-protection-reference-architectures.md).
 
-          DDoS Protection for StandardV2 IPv4 and IPv6 public IP addresses attached to NAT Gateway StandardV2 is in preview. Standard SKU NAT Gateway and custom policy for NAT Gateway aren't supported in this preview. For protection models and prerequisites, see [DDoS protection for NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md).
+          DDoS Protection for StandardV2 IPv4 and IPv6 public IP addresses attached to NAT Gateway StandardV2 is in preview. Standard SKU NAT Gateway isn't supported. You can associate a custom policy with an eligible individual StandardV2 public IP address. For protection models and prerequisites, see [DDoS protection for NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md).
 
       - question: |
           Are Classic/RDFE protected resources supported?
@@ -97,12 +97,12 @@ sections:
       - question: |
           Can I manually configure the DDoS policy applied to the VNets/Public IPs?
         answer: |
-          Yes. Use an Azure DDoS Protection custom policy to configure inbound detection thresholds for TCP, UDP, and TCP SYN on supported public IP endpoints. The policy association uses an individual public IP address or a resource-specific IP configuration, not the virtual network resource itself. Protocols without a custom rule continue to use adaptive auto-tuning. For supported resources and limitations, see [What is Azure DDoS Protection custom policy?](ddos-custom-policy-overview.md).
+          Yes. Use an Azure DDoS Protection custom policy to set inbound detection thresholds for TCP, UDP, and TCP SYN, or to configure source-based mitigation rules for TCP and UDP. You can also use both rule types. The policy association uses an individual public IP address or a resource-specific IP configuration, not the virtual network resource itself. Protocols without a custom detection threshold continue to use adaptive auto-tuning. For supported resources and limitations, see [What is Azure DDoS Protection custom policy?](ddos-custom-policy-overview.md).
 
       - question: |
           Can I allowlist/blocklist specific IP addresses?
         answer: |
-          No, unfortunately manual configuration isn't available at this moment.
+          Yes. On supported endpoints, use a [DDoS custom policy](ddos-custom-policy-overview.md#source-based-mitigation-rules) to match source IP addresses or ranges for TCP or UDP traffic. **Deny** drops matching traffic. **Permit** skips source-level mitigations for matching traffic, but destination-level mitigations still apply. For an example, see [Configure source IP rules with Azure PowerShell](manage-ddos-custom-policy-powershell.md#configure-source-ip-rules).
 
       - question: |
           How can I test DDoS Protection?

@@ -79,7 +79,7 @@ NAT64 is a translation feature available exclusively on StandardV2 NAT gateways.
 
 ### DDoS protection (preview)
 
-StandardV2 IPv4 and IPv6 public IP addresses associated with a StandardV2 NAT gateway can use Azure DDoS Network Protection or IP Protection. Custom policies for NAT Gateway aren't supported in this preview. Protection is configured on the associated virtual network or individual public IP, not on the gateway or a public IP prefix. Network Protection inheritance requires the gateway to be associated with a subnet in the protected virtual network.
+StandardV2 IPv4 and IPv6 public IP addresses associated with a StandardV2 NAT gateway can use Azure DDoS Network Protection or IP Protection. You can associate a DDoS custom policy with an eligible individual StandardV2 public IP address. Protection is configured on the associated virtual network or individual public IP, not on the gateway or a public IP prefix. Network Protection inheritance requires the gateway to be associated with a subnet in the protected virtual network.
 
 Public IP prefixes associated with a StandardV2 NAT gateway inherit DDoS Network Protection from the virtual network. Direct IP Protection on a prefix isn't supported; use an eligible individual StandardV2 public IP address instead. Confirm region and cloud availability. For details, see [DDoS protection for NAT Gateway StandardV2](../ddos-protection/ddos-protection-nat-gateway-standardv2.md).
 

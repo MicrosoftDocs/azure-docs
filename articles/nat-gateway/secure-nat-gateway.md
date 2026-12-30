@@ -38,7 +38,7 @@ For related network-layer security guidance, see [Secure your Virtual Network de
 
 ### DDoS protection for StandardV2 (preview)
 
-Use Azure DDoS Protection to protect StandardV2 IPv4 and IPv6 public IP addresses associated with a StandardV2 NAT gateway. Enable Network Protection on the associated virtual network or configure IP Protection directly on an individual public IP address. Custom policies for NAT Gateway aren't supported in this preview. Network Protection inheritance requires a subnet association. Configure protection on the virtual network or public IP, not on the NAT gateway or a public IP prefix.
+Use Azure DDoS Protection to protect StandardV2 IPv4 and IPv6 public IP addresses associated with a StandardV2 NAT gateway. Enable Network Protection on the associated virtual network or configure IP Protection directly on an individual public IP address. You can associate a DDoS custom policy with an eligible individual StandardV2 public IP address. Network Protection inheritance requires a subnet association. Configure protection on the virtual network or public IP, not on the NAT gateway or a public IP prefix.
 
 Public IP prefixes inherit Network Protection from the associated virtual network. Direct IP Protection on a prefix isn't supported.
 

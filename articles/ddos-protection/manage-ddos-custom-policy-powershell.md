@@ -13,7 +13,7 @@ ms.date: 10/13/2026
 
 # Create an Azure DDoS Protection custom policy by using Azure PowerShell
 
-This article describes how to use Azure PowerShell to create an Azure DDoS Protection custom policy and associate it with supported public IP configurations. A custom policy defines protocol-specific detection thresholds that override adaptive auto-tuning. For more information, see [What is Azure DDoS Protection custom policy?](ddos-custom-policy-overview.md)
+This article describes how to use Azure PowerShell to create an Azure DDoS Protection custom policy and associate it with supported public IP configurations. A custom policy can define protocol-specific detection thresholds that override adaptive auto-tuning. For more information, see [What is Azure DDoS Protection custom policy?](ddos-custom-policy-overview.md)
 
 Azure PowerShell and Azure CLI provide different management paths to the same custom-policy capability. For a Standard Load Balancer, this Azure PowerShell example configures the policy on the frontend IP configuration. The [Azure CLI example](manage-ddos-custom-policy-cli.md) uses the load balancer's associated public IP address. Both tools can associate a policy directly with an instance-level public IP address.
 
@@ -57,6 +57,31 @@ $policy = New-AzDdosCustomPolicy `
     -Location "eastus" `
     -DetectionRule @($detectionRule)
 ```
+
+## Configure source IP rules
+
+To create a separate policy with source IP rules, use [New-AzDdosCustomPolicyMitigationRule](/powershell/module/az.network/new-azddoscustompolicymitigationrule). Replace the example IP prefixes with your own before you associate the policy with a resource.
+
+The TCP rule drops traffic from `192.0.2.0/24`. For `198.51.100.10/32`, the rule skips source-level mitigations. Destination-level mitigations still apply.
+
+```azurepowershell-interactive
+$mitigationRule = New-AzDdosCustomPolicyMitigationRule `
+    -Name "tcp-sources" `
+    -TrafficScope Tcp `
+    -DenyIpPrefix "192.0.2.0/24" `
+    -PermitIpPrefix "198.51.100.10/32"
+
+$sourcePolicy = New-AzDdosCustomPolicy `
+    -ResourceGroupName "MyResourceGroup" `
+    -Name "MySourcePolicy" `
+    -Location "eastus" `
+    -MitigationRule $mitigationRule
+
+Get-AzDdosCustomPolicy -ResourceGroupName "MyResourceGroup" -Name $sourcePolicy.Name |
+    Select-Object -ExpandProperty MitigationRules
+```
+
+The remaining examples use `MyCustomPolicy`. To associate `MySourcePolicy` instead, use that name when you retrieve the policy.
 
 ## View the custom policy
 
