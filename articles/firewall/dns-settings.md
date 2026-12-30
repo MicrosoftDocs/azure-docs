@@ -217,6 +217,8 @@ The following is a *nonexhaustive* list of Microsoft-owned domains that should *
 - `cloudapp.azure.com`
 - `monitoring.core.windows.net`
 
+For Service Bus and Event Hubs private endpoints, use the [required private DNS zones](../event-hubs/partitioned-dns.md#configure-private-dns) instead of overriding the public service zones. If you use custom DNS, configure the conditional forwarders described in that guidance. Partitioned endpoints use `servicebus.azure.net` for Service Bus and `eventhubs.azure.net` for Event Hubs.
+
 For example, Azure Firewall management traffic requires access to storage accounts using the domain `blob.core.windows.net`. If you create a Private DNS zone for `*.blob.core.windows.net` and associate it with the firewall's virtual network, you override the default DNS resolution and disrupt essential firewall operations. To avoid this issue, don't override the default domain. Instead, create a Private DNS zone for a unique subdomain, such as `*.<unique-domain-name>.blob.core.windows.net`.
 
 Alternatively, to prevent Private DNS zones from affecting Azure Firewall, deploy the services that require Private DNS zones in a separate virtual network. This way, Private DNS zones are only associated with the service virtual network and don't affect DNS resolution for Azure Firewall.

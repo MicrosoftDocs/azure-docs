@@ -118,7 +118,7 @@ Only the data flow profile pods (for example, `aio-dataflow-<profile>-0`) connec
 
 | Destination | Example FQDN | Port | Protocol |
 |---|---|---|---|
-| Azure Event Hubs (Kafka endpoint) | `<namespace>.servicebus.windows.net` | 9093 | Kafka over TLS |
+| Azure Event Hubs (Kafka endpoint) | `<namespace-host>` from the [assigned Event Hubs endpoint](../../event-hubs/partitioned-dns.md#namespace-endpoint) | 9093 | Kafka over TLS |
 | Other Kafka brokers | `<kafka-broker-host>` | As configured | Kafka |
 | Azure Event Grid MQTT broker | `<namespace>.<region>-1.ts.eventgrid.azure.net` | 8883 | MQTT over TLS |
 | Azure Data Lake Storage | `<account>.blob.core.windows.net` | 443 | HTTPS |
@@ -215,7 +215,7 @@ spec:
 
 ### Allow data flows to send data to Azure Event Hubs
 
-This policy lets the data flow profile pods reach one Event Hubs namespace over the Kafka protocol. FQDN rules in Cilium require the DNS rule from the previous example. Replace the label key and value placeholders with labels that select only the data flow profile pods in your deployment, and replace `<namespace>` with your Event Hubs namespace.
+This policy lets the data flow profile pods reach one Event Hubs namespace over the Kafka protocol. FQDN rules in Cilium require the DNS rule from the previous example. Replace the label key and value placeholders with labels that select only the data flow profile pods in your deployment. Replace `<namespace-host>` with the full host name of the [assigned Event Hubs endpoint](../../event-hubs/partitioned-dns.md#namespace-endpoint), without a scheme or port.
 
 ```yaml
 apiVersion: cilium.io/v2
@@ -229,7 +229,7 @@ spec:
       <dataflow-profile-label-key>: <dataflow-profile-label-value>
   egress:
   - toFQDNs:
-    - matchName: <namespace>.servicebus.windows.net
+    - matchName: <namespace-host>
     toPorts:
     - ports:
       - port: "9093"
