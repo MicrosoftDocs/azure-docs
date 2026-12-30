@@ -225,7 +225,7 @@ For more information about identity-based connections, see [Identity-based conne
 
 1. In your function app, in the menu under **Settings**, select **Environment variables**.
 
-1. To connect your function app to Service Bus using managed identity, select **+ Add** and create a setting named **SERVICEBUS_CONNECTION__fullyQualifiedNamespace**. Set its value to the host name shown on the Service Bus namespace's **Overview** page in the Azure portal. Then select **Apply**.
+1. To connect your function app to Service Bus by using managed identity, select **+ Add** and create a setting named **SERVICEBUS_CONNECTION__fullyQualifiedNamespace**. Set its value to the host name shown on the Service Bus namespace's **Overview** page in the Azure portal. Then select **Apply**.
 
 1. Since you're using an Elastic Premium hosting plan, In the **Environment variables** view, select the **App settings** tab. Verify that the **FUNCTIONS_WORKER_RUNTIME** setting has a value of **dotnet-isolated**. Then select the **Function runtime settings** tab. Set **Runtime Scale Monitoring** to **On**. Then select **Apply**. Runtime-driven scaling allows you to connect non-HTTP trigger functions to services that run inside your virtual network.
 
