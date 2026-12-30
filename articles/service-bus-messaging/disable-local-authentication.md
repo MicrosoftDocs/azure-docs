@@ -197,7 +197,7 @@ After assignment, namespaces that don't comply appear in **Policy** > **Complian
 
 ## Migrate from SAS to Microsoft Entra ID
 
-Before you disable local authentication, update all applications that connect to your Service Bus namespace to use Microsoft Entra ID instead of connection strings or SAS tokens. Follow these steps:
+Before you disable local authentication, update all applications that connect to your Service Bus namespace to use Microsoft Entra ID instead of connection strings or SAS tokens. In the client examples, replace `<namespace-host>` with the host name from the namespace's **Overview** page in the Azure portal. Follow these steps:
 
 ### Step 1: Assign RBAC roles
 
@@ -223,7 +223,7 @@ await using ServiceBusClient client = new("<connection-string>");
 
 // After (Microsoft Entra ID):
 await using ServiceBusClient client = new(
-    "<your-namespace>.servicebus.windows.net",
+    "<namespace-host>",
     new DefaultAzureCredential());
 ```
 
@@ -240,7 +240,7 @@ ServiceBusSenderClient sender = new ServiceBusClientBuilder()
 // After (Microsoft Entra ID):
 TokenCredential credential = new DefaultAzureCredentialBuilder().build();
 ServiceBusSenderClient sender = new ServiceBusClientBuilder()
-    .credential("<your-namespace>.servicebus.windows.net", credential)
+    .credential("<namespace-host>", credential)
     .sender()
     .queueName("<queue-name>")
     .buildClient();
@@ -255,7 +255,7 @@ client = ServiceBusClient.from_connection_string("<connection-string>")
 # After (Microsoft Entra ID):
 from azure.identity import DefaultAzureCredential
 client = ServiceBusClient(
-    fully_qualified_namespace="<your-namespace>.servicebus.windows.net",
+    fully_qualified_namespace="<namespace-host>",
     credential=DefaultAzureCredential())
 ```
 
@@ -268,7 +268,7 @@ const client = new ServiceBusClient("<connection-string>");
 // After (Microsoft Entra ID):
 const { DefaultAzureCredential } = require("@azure/identity");
 const client = new ServiceBusClient(
-    "<your-namespace>.servicebus.windows.net",
+    "<namespace-host>",
     new DefaultAzureCredential());
 ```
 

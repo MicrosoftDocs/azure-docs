@@ -98,7 +98,8 @@ Azure SDKs for .NET, Java, JavaScript, and Python support managed identity authe
 In .NET, the [ServiceBusClient](/dotnet/api/azure.messaging.servicebus.servicebusclient) object is initialized by using a constructor that takes a fully qualified namespace and token credential (`TokenCredential`). `DefaultAzureCredential` derives from `TokenCredential`, which automatically uses the managed identity configured for the app. The token credential automatically handles the flow of the managed identity context to Service Bus and the authorization handshake. It's a simpler model than using a SAS.
 
 ```csharp
-var client = new ServiceBusClient("contoso.servicebus.windows.net", new DefaultAzureCredential());
+// Copy the host name from the namespace's Overview page in the Azure portal.
+var client = new ServiceBusClient("<namespace-host>", new DefaultAzureCredential());
 ```
 
 Send and receive messages as usual by using [ServiceBusSender](/dotnet/api/azure.messaging.servicebus.servicebussender) and [ServiceBusReceiver](/dotnet/api/azure.messaging.servicebus.servicebusreceiver) or [ServiceBusProcessor](/dotnet/api/azure.messaging.servicebus.servicebusprocessor).

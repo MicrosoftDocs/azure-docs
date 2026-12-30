@@ -228,7 +228,8 @@ namespace CreateTopicsAndSubscriptionsWithFilters
         static ServiceBusAdministrationClient adminClient;
 
         // fully qualified namespace for the Service Bus
-        static readonly string fullyQualifiedNamespace = "<YOUR SERVICE BUS NAMESPACE>.servicebus.windows.net";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        static readonly string fullyQualifiedNamespace = "<namespace-host>";
 
         // name of the Service Bus topic
         static readonly string topicName = "topicfiltersampletopic";
@@ -406,7 +407,8 @@ namespace SendAndReceiveMessages
         const string SubscriptionHighPriorityOrders = "HighPriorityRedOrders";
 
         // fully qualified namespace for the Service Bus
-        static string fullyQualifiedNamespace = "<YOUR SERVICE BUS NAMESPACE>.servicebus.windows.net";
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        static string fullyQualifiedNamespace = "<namespace-host>";
 
         // the client that owns the connection and can be used to create senders and receivers
         static ServiceBusClient client;
