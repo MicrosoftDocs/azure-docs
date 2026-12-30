@@ -112,7 +112,7 @@ To configure an application-level data source:
 > [!TIP]
 > Linux Tomcat containers can automatically apply XSLT files by using the following convention for files copied to `/home/site/wwwroot`: If `server.xml.xsl` or `server.xml.xslt` is present, the files are applied to Tomcat's `server.xml`. If `context.xml.xsl` or `context.xml.xslt` is present, the files are applied to Tomcat's `context.xml`.
 
-Adding a shared, server-level data source requires you to edit Tomcat's `server.xml`. Because file changes outside of the `/home` directory are ephemeral, changes to Tomcat's configuration files need to be applied programatically, as follows:
+Adding a shared, server-level data source requires you to edit Tomcat's `server.xml`. Because file changes outside of the `/home` directory are ephemeral, changes to Tomcat's configuration files need to be applied programmatically, as follows:
 
 - Upload a [startup script](./faq-app-service-linux.yml) and set the path to the script in **Settings** > **Configuration**. On the **Stack settings** tab, add the path in the **Startup command** box. You can upload the startup script by using [FTP](deploy-ftp.md).
 
