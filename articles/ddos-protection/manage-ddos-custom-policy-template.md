@@ -13,7 +13,7 @@ ms.date: 10/13/2026
 
 # Create an Azure DDoS Protection custom policy by using an Azure Resource Manager template
 
-This article describes how to use an Azure Resource Manager template to create an Azure DDoS Protection custom policy. A custom policy defines protocol-specific detection thresholds that override adaptive auto-tuning for supported public IP endpoints. For more information, see the [custom policy overview](ddos-custom-policy-overview.md).
+This article describes how to use an Azure Resource Manager template to create an Azure DDoS Protection custom policy. A custom policy can define protocol-specific detection thresholds that override adaptive auto-tuning for supported public IP endpoints. For more information, see the [custom policy overview](ddos-custom-policy-overview.md).
 
 The template in this article demonstrates the Standard Load Balancer frontend IP configuration management path. Custom-policy resource support isn't limited to this example. Association properties depend on the resource and management interface. For public IP association examples, see the [Azure CLI](manage-ddos-custom-policy-cli.md) and [Azure PowerShell](manage-ddos-custom-policy-powershell.md) guides.
 
@@ -101,6 +101,37 @@ To tune more protocols, add more entries to `detectionRules` with a `trafficType
 | `Tcp` | 50,000 | 2,000,000 |
 | `Udp` | 20,000 | 200,000 |
 | `TcpSyn` | 1,000 | 100,000 |
+
+### Add source IP rules
+
+To include source IP rules in the template, use API version `2026-05-01` for `Microsoft.Network/ddosCustomPolicies`. Add the following `mitigationRules` array to the resource's `properties` alongside `detectionRules`. Keep the existing association. The original `2025-07-01` API version doesn't support `mitigationRules`.
+
+This TCP rule drops traffic from `192.0.2.0/24` and skips source-level mitigations for `198.51.100.10/32`. Destination-level mitigations still apply to permitted sources. Replace the example prefixes with your own before deployment.
+
+```json
+{
+  "mitigationRules": [
+    {
+      "name": "tcp-sources",
+      "properties": {
+        "trafficScope": "Tcp",
+        "sourcePolicyOverrides": [
+          {
+            "conditions": { "ipPrefixes": ["192.0.2.0/24"] },
+            "policyAction": { "actionType": "Deny" }
+          },
+          {
+            "conditions": { "ipPrefixes": ["198.51.100.10/32"] },
+            "policyAction": { "actionType": "Permit" }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+For supported properties, see [DDoS mitigation rules](/azure/templates/microsoft.network/2026-05-01/ddoscustompolicies#ddosmitigationrulepropertiesformat).
 
 ## Deploy the template
 
