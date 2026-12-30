@@ -91,7 +91,38 @@ Make sure that you're registered as the owner of your IP address and AS number i
 * [RADB](https://www.radb.net/)
 * [ALTDB](https://altdb.net/)
 
-If your prefixes and AS number aren't assigned to you in the preceding registries, you need to open a support case for manual validation of your prefixes and ASN. Support requires documentation, such as a Letter of Authorization that proves you're allowed to use that prefix.
+If your prefixes and AS number aren't assigned to you in the preceding registries, you need to open a support case for manual validation of your prefixes and ASN. Support requires documentation, such as a Letter of Authorization (LOA) that proves you're allowed to use that prefix.
+
+Use the following LOA template as a reference. Replace the placeholders with your information, and remove the instruction about IP prefixes before submitting the letter.
+
+#### Letter of Authorization template
+
+----
+
+Date: `[DD Month YYYY]`
+
+**Subject: Letter of Authorization (LOA) for IP Prefix Announcements**
+
+To Whom It May Concern,
+
+This letter serves as formal authorization for `[COMPANY NAME]`, operating under ASN `[ASN NUMBER]`, to announce the following IP address prefixes via BGP:
+1. `[IP Prefix]`
+2. `[IP Prefix]` <br>
+   *`(Add or remove IP prefixes as applicable)`*
+
+On behalf of `[LEASING COMPANY NAME]`, the registered owner of the preceding IP address prefixes, I confirm that I am duly authorized to represent the company and issue this Letter of Authorization (LOA).
+
+This authorization is valid from `[Start Date]` through `[End Date]`.
+
+If you have any questions or require further verification, contact me at `[Email Address]` or `[Phone Number]`.
+
+Regards,<br>
+`[Full Name]`<br>
+`[Signature]`<br>
+`[Job Title]`<br>
+`[Leasing Company Name]`
+
+----
 
 You can use a private AS number with Microsoft peering, but it requires manual validation. In addition, Microsoft removes private AS numbers in the AS PATH for the received prefixes. As a result, you can't append private AS numbers in the AS PATH to [influence routing for Microsoft peering](expressroute-optimize-routing.md). Also, AS numbers 64496 through 64511 reserved by IANA for documentation purposes aren't allowed in the path.
 
