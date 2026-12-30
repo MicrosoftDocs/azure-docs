@@ -68,7 +68,7 @@ sections:
 
           To learn about limitations, see [Azure DDoS Protection reference architectures](ddos-protection-reference-architectures.md).
 
-          DDoS Protection for StandardV2 IPv4 and IPv6 public IP addresses attached to NAT Gateway StandardV2 is in preview. Standard SKU NAT Gateway and custom policy for NAT Gateway aren't supported in this preview. For protection models and prerequisites, see [DDoS protection for NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md).
+          DDoS Protection for StandardV2 IPv4 and IPv6 public IP addresses attached to NAT Gateway StandardV2 is in preview. Standard SKU NAT Gateway isn't supported. You can associate a custom policy with an eligible individual StandardV2 public IP address. For protection models and prerequisites, see [DDoS protection for NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md).
 
       - question: |
           Are Classic/RDFE protected resources supported?

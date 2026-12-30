@@ -34,7 +34,7 @@ We recommend the following steps to prepare for the migration:
 
 Before you migrate to a StandardV2 NAT gateway, make sure that your specific scenario is supported. Review the following unsupported scenarios and [known issues](#known-issues) with StandardV2 NAT gateways.
 
-If you plan to use the DDoS Protection preview, use StandardV2 IPv4 or IPv6 public IP addresses or public IP prefixes. Prefixes inherit Network Protection from the associated virtual network; IP Protection requires an eligible individual StandardV2 public IP address. Custom policies for NAT Gateway aren't supported in this DDoS preview. Confirm region and cloud availability separately. For protection requirements, see [DDoS protection for NAT Gateway StandardV2](../ddos-protection/ddos-protection-nat-gateway-standardv2.md).
+If you plan to use the DDoS Protection preview, use StandardV2 IPv4 or IPv6 public IP addresses or public IP prefixes. Prefixes inherit Network Protection from the associated virtual network; IP Protection requires an eligible individual StandardV2 public IP address. You can associate a DDoS custom policy with an eligible individual StandardV2 public IP address. Confirm region and cloud availability separately. For protection requirements, see [DDoS protection for NAT Gateway StandardV2](../ddos-protection/ddos-protection-nat-gateway-standardv2.md).
 
 * You must use StandardV2 public IPs with StandardV2 NAT gateways. Standard public IPs aren't supported.
 

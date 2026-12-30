@@ -68,11 +68,11 @@ The following table describes the customer-facing resource scope and underlying 
 | Azure Firewall | Firewall public endpoint | Associated public IP configuration |
 | Azure Bastion | Bastion public endpoint | Associated public IP configuration |
 | Application Gateway | Application Gateway public endpoint | Public IP address associated with Application Gateway |
+| [NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md) | Public IP address used for outbound connectivity | Individual StandardV2 public IP address associated with the gateway |
 
 Support applies to the resource's eligible public IP configurations, not to every configuration of each resource type. Review the resource's SKU and networking requirements before you associate a policy.
 
-> [!IMPORTANT]
-> NAT Gateway StandardV2 public IP addresses aren't supported in the initial generally available release of custom policy. This exclusion applies to all management interfaces. The separate DDoS Protection preview for [NAT Gateway StandardV2](../nat-gateway/nat-sku.md) doesn't add custom-policy support.
+DDoS Protection for NAT Gateway StandardV2 is in public preview. Associate the custom policy with an eligible individual public IP address, not with the NAT gateway or a public IP prefix.
 
 <a id="preview-scope-and-limitations"></a>
 

@@ -149,7 +149,7 @@ For more information about hub-and-spoke topology, see [Hub-spoke network topolo
 
 ## NAT Gateway StandardV2 (preview)
 
-Azure DDoS Protection can protect StandardV2 IPv4 and IPv6 public IP addresses used by Azure NAT Gateway StandardV2. Configure protection on the associated virtual network or individual public IP, not on the NAT gateway. Standard SKU NAT Gateway and custom policies for NAT Gateway aren't supported in this preview.
+Azure DDoS Protection can protect StandardV2 IPv4 and IPv6 public IP addresses used by Azure NAT Gateway StandardV2. Configure protection on the associated virtual network or individual public IP, not on the NAT gateway. Standard SKU NAT Gateway isn't supported. You can associate a custom policy with an eligible individual StandardV2 public IP address.
 
 For the architecture diagram, protection models, subnet and public IP prerequisites, monitoring, and migration guidance, see [Azure DDoS Protection for NAT Gateway StandardV2 (preview)](ddos-protection-nat-gateway-standardv2.md).
 

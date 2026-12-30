@@ -20,7 +20,7 @@ Standard SKU NAT Gateway doesn't support this capability.
 
 ## What's new
 
-The public preview adds DDoS Network Protection and IP Protection support for NAT Gateway StandardV2 deployments that use StandardV2 IPv4 or IPv6 public IP addresses. DDoS custom policies aren't supported in this preview.
+The public preview adds DDoS Network Protection and IP Protection support for NAT Gateway StandardV2 deployments that use StandardV2 IPv4 or IPv6 public IP addresses. You can associate a [DDoS custom policy](ddos-custom-policy-overview.md) with an eligible individual StandardV2 public IP address.
 
 ## Why use DDoS protection
 
@@ -40,7 +40,7 @@ Use a StandardV2 NAT gateway with StandardV2 public IP addresses or public IP pr
 | StandardV2 IPv6 public IP address | Supported |
 | DDoS Network Protection | Supported |
 | DDoS IP Protection | Supported |
-| DDoS custom policy | Not supported |
+| DDoS custom policy | Supported on eligible individual StandardV2 public IP addresses, not on public IP prefixes. |
 | Public IP prefixes | Supported through DDoS Network Protection inherited from the virtual network. Direct DDoS IP Protection on the prefix isn't supported. |
 
 Review [NAT Gateway SKU limitations](../nat-gateway/nat-sku.md#known-limitations). Government-cloud portal availability follows a separate rollout; don't assume that public-cloud portal availability establishes Government-cloud portal support.
@@ -103,7 +103,7 @@ Continue to use [NAT Gateway metrics](../nat-gateway/nat-metrics.md) to monitor 
 
 ### Custom detection thresholds
 
-DDoS custom policies aren't supported for NAT Gateway StandardV2 public IP addresses in this release. This exclusion applies to all management interfaces. Use Network Protection or IP Protection without a custom-policy association.
+To set custom detection thresholds, associate a [DDoS custom policy](ddos-custom-policy-overview.md#supported-resources) with an eligible StandardV2 public IP address used by the NAT gateway. You can set thresholds for TCP, UDP, and TCP SYN traffic.
 
 ### Public IP prefixes
 
@@ -124,7 +124,7 @@ When migrating from Standard NAT Gateway, deploy a StandardV2 gateway and confir
 - The gateway and public IP SKUs meet the prerequisites.
 - StandardV2 public IP addresses or public IP prefixes are available.
 - The selected Network Protection or IP Protection model applies to the resulting configuration.
-- Diagnostics and alerts are configured on the appropriate resource. Don't associate a DDoS custom policy with the NAT gateway's public IP addresses.
+- Diagnostics and alerts are configured on the appropriate resource. If you use a custom policy, verify its association with each eligible public IP address after migration.
 - Outbound connectivity and the protection state are validated after migration.
 
 For NAT gateway migration steps and connection-impact guidance, see [Migrate Azure NAT Gateway from Standard to StandardV2](../nat-gateway/nat-gateway-v2-migrate.md). Don't assume that the gateway SKU can be upgraded in place or that an existing public IP can always be retained.
@@ -149,7 +149,7 @@ No. Use the existing supported DDoS configuration workflows for the virtual netw
 
 ### Can I configure a custom policy on a public IP prefix?
 
-No. Custom policy isn't supported for NAT Gateway StandardV2 in this release, and the prefix resource doesn't expose the individual public IP's custom-policy association.
+No. You can associate a custom policy with an eligible individual StandardV2 public IP address, but not with a public IP prefix.
 
 ## Related content
 

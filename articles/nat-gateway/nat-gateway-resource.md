@@ -220,7 +220,7 @@ A StandardV2 NAT gateway can process up to 10 million packets per second. A Stan
 
 * Azure NAT Gateway doesn't support public IP addresses with a routing configuration type of **Internet**. To see a list of Azure services that do support the **Internet** routing configuration on public IPs, see [Supported services for routing over the public internet](/azure/virtual-network/ip-services/routing-preference-overview#supported-services).
 
-* Standard SKU NAT Gateway doesn't support public IP addresses with DDoS protection enabled. DDoS Protection for StandardV2 IPv4 and IPv6 public IP addresses associated with NAT Gateway StandardV2 is in preview. Custom policies for NAT Gateway aren't supported in this DDoS preview. For protection models and prerequisites, see [DDoS protection for NAT Gateway StandardV2](../ddos-protection/ddos-protection-nat-gateway-standardv2.md).
+* Standard SKU NAT Gateway doesn't support public IP addresses with DDoS protection enabled. DDoS Protection for StandardV2 IPv4 and IPv6 public IP addresses associated with NAT Gateway StandardV2 is in preview. You can associate a DDoS custom policy with an eligible individual StandardV2 public IP address. For protection models and prerequisites, see [DDoS protection for NAT Gateway StandardV2](../ddos-protection/ddos-protection-nat-gateway-standardv2.md).
   
 * Azure NAT Gateway isn't supported in a secured virtual hub network (vWAN) architecture.
 

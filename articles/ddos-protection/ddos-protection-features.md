@@ -81,7 +81,7 @@ For more information, see [Manage Azure DDoS Protection using the Azure portal](
 
 ## NAT Gateway StandardV2 protection (preview)
 
-Azure DDoS Protection supports StandardV2 IPv4 and IPv6 public IP addresses associated with NAT Gateway StandardV2. Configure Network Protection on the associated virtual network or IP Protection on an individual public IP address. No NAT gateway-specific DDoS configuration is required. Standard SKU NAT Gateway and custom policies for NAT Gateway aren't supported in this preview.
+Azure DDoS Protection supports StandardV2 IPv4 and IPv6 public IP addresses associated with NAT Gateway StandardV2. Configure Network Protection on the associated virtual network or IP Protection on an individual public IP address. No NAT gateway-specific DDoS configuration is required. Standard SKU NAT Gateway isn't supported. You can associate a custom policy with an eligible individual StandardV2 public IP address.
 
 For subnet, public IP, prefix, and availability requirements, see [DDoS protection for NAT Gateway StandardV2](ddos-protection-nat-gateway-standardv2.md).
 
