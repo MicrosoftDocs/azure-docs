@@ -20,6 +20,8 @@ Service Bus emits the following event types:
 
 ## Example event
 
+The `requestUri` in the event contains the Service Bus namespace host name. The examples show legacy hosts. Read the value from the event instead of constructing it from the namespace name and a fixed suffix. For more information about host names, see [Partitioned DNS](/azure/event-hubs/partitioned-dns).
+
 # [Event Grid event schema](#tab/event-grid-event-schema)
 
 ### Active messages available with no listeners

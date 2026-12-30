@@ -17,7 +17,7 @@ If you can't use Geo-Disaster Recovery or Geo-Replication to meet your requireme
 
 ## Replication types
 
-To achieve resilience against disasters with the Service Bus Standard tier, you can use **active** or  **passive** replication. If a queue or topic must remain available during a datacenter outage, create the same entity in each namespace. The entities can share the same name because they exist in separate namespaces. For example, you can reach a primary queue under **contosoPrimary.servicebus.windows.net/myQueue**, while you can reach its secondary counterpart under **contosoSecondary.servicebus.windows.net/myQueue**.
+To achieve resilience against disasters with the Service Bus Standard tier, you can use **active** or **passive** replication. If a queue or topic must remain available during a datacenter outage, create the same entity in each namespace. The entities can share the same name because they exist in separate namespaces. For example, a queue named `myQueue` is available at `<primary-namespace-host>/myQueue` in the primary namespace and `<secondary-namespace-host>/myQueue` in the secondary namespace. Use the [assigned host name](service-bus-rest-namespace-access.md#namespace-and-entity-addresses) for each namespace.
 
 >[!NOTE]
 > The **active replication** and **passive replication** setup are general purpose concepts and not specific features of Service Bus. 
