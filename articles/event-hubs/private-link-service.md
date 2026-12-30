@@ -170,31 +170,13 @@ $privateEndpoint = New-AzPrivateEndpoint -ResourceGroupName $rgName  `
 
 ```
 
-### Configure the private DNS Zone
-Create a private DNS zone for Event Hubs domain and create an association link with the virtual network:
+### Configure the private DNS zone
 
-```azurepowershell-interactive
-$zone = New-AzPrivateDnsZone -ResourceGroupName $rgName `
-                            -Name "privatelink.servicebus.windows.net" 
- 
-$link  = New-AzPrivateDnsVirtualNetworkLink -ResourceGroupName $rgName `
-                                            -ZoneName "privatelink.servicebus.windows.net" `
-                                            -Name "mylink" `
-                                            -VirtualNetworkId $virtualNetwork.Id  
- 
-$networkInterface = Get-AzResource -ResourceId $privateEndpoint.NetworkInterfaces[0].Id -ApiVersion "2019-04-01" 
- 
-foreach ($ipconfig in $networkInterface.properties.ipConfigurations) { 
-    foreach ($fqdn in $ipconfig.properties.privateLinkConnectionProperties.fqdns) { 
-        Write-Host "$($ipconfig.properties.privateIPAddress) $($fqdn)"  
-        $recordName = $fqdn.split('.',2)[0] 
-        $dnsZone = $fqdn.split('.',2)[1] 
-        New-AzPrivateDnsRecordSet -Name $recordName -RecordType A -ZoneName "privatelink.servicebus.windows.net"  `
-                                -ResourceGroupName $rgName -Ttl 600 `
-                                -PrivateDnsRecords (New-AzPrivateDnsRecordConfig -IPv4Address $ipconfig.properties.privateIPAddress)  
-    } 
-}
-```
+Check the namespace's [required private DNS zones](partitioned-dns.md#discover-the-required-private-dns-zones). Event Hubs uses `privatelink.servicebus.windows.net` for legacy hosts and `privatelink.eventhubs.azure.net` for partitioned hosts. If your clients use both host formats, configure both zones.
+
+Use the [Azure PowerShell DNS zone example](../private-link/create-private-endpoint-powershell.md#configure-the-private-dns-zone) to create and link each required Event Hubs zone, substituting the Event Hubs zone name for the App Service zone in the example. Run `New-AzPrivateDnsZoneConfig` once per zone, using that zone's resource ID and a distinct configuration name.
+
+A private endpoint supports one DNS zone group. Pass all the zone configurations together in `-PrivateDnsZoneConfig` when you run `New-AzPrivateDnsZoneGroup`. If the group already exists, use `Get-AzPrivateDnsZoneGroup` to read its `PrivateDnsZoneConfigs`. Add only missing zones, then pass the complete list, including existing configurations, to `Set-AzPrivateDnsZoneGroup`. Verify the generated records against the private endpoint's DNS configuration.
 
 ## Manage private endpoints using Azure portal
 
@@ -252,13 +234,13 @@ In the **Networking** tab:
 3. For **NIC network security group**, select **None**.
 4. For **Load balancing**, select **No**.
 
-Connect to the VM, open the command line, and run the following command:
+Connect to the VM and run the following command. Replace `<namespace-host>` with the host name your client uses.
 
 ```console
-nslookup <event-hubs-namespace-name>.servicebus.windows.net
+nslookup <namespace-host>
 ```
 
-You should see a result that looks like the following. 
+Verify that the address matches the private endpoint's private IP. The following example shows a legacy host:
 
 ```console
 Non-authoritative answer:

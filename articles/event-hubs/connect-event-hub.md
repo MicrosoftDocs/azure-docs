@@ -35,15 +35,18 @@ The following example shows you how to connect to an event hub using a name and 
 
 ```csharp
 //use the constructor that takes AzureNamedKeyCredential parameter
-producerClient = new EventHubProducerClient("<NAMESPACENAME>.servicebus.windows.net", "EVENTHUBNAME", new AzureNamedKeyCredential("SASPOLICYNAME", "KEYVALUE"));
+// Copy the host name from the namespace's Overview page in the Azure portal.
+producerClient = new EventHubProducerClient("<namespace-host>", "EVENTHUBNAME", new AzureNamedKeyCredential("SASPOLICYNAME", "KEYVALUE"));
 ```
 
 ## Connect using a SAS token
 The following example shows you how to connect to an event hub using a SAS token that's generated using a SAS policy. 
 
 ```csharp
-var token = createToken("NAMESPACENAME.servicebus.windows.net", "SASPOLICYNAME", "KEYVALUE");
-producerClient = new EventHubProducerClient("NAMESPACENAME.servicebus.windows.net", "EVENTHUBNAME", new AzureSasCredential(token));
+// Copy the host name from the namespace's Overview page in the Azure portal.
+var namespaceHost = "<namespace-host>";
+var token = createToken(namespaceHost, "SASPOLICYNAME", "KEYVALUE");
+producerClient = new EventHubProducerClient(namespaceHost, "EVENTHUBNAME", new AzureSasCredential(token));
 ```
 
 Here's the sample code for generating a token using a SAS policy and key value:
@@ -71,7 +74,8 @@ private static string createToken(string resourceUri, string keyName, string key
 
 ```csharp
 var clientSecretCredential = new ClientSecretCredential("TENANTID", "CLIENTID", "CLIENTSECRET");
-producerClient = new EventHubProducerClient("NAMESPACENAME.servicebus.windows.net", "EVENTHUBNAME", clientSecretCredential);
+// Copy the host name from the namespace's Overview page in the Azure portal.
+producerClient = new EventHubProducerClient("<namespace-host>", "EVENTHUBNAME", clientSecretCredential);
 ```
 
 ## Next steps

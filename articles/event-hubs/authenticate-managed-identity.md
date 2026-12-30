@@ -54,21 +54,21 @@ To immediately revoke access after you remove the identity from the role, restar
 
 ## Client SDK support
 
-The Azure SDK client libraries acquire the managed identity token for you through [`DefaultAzureCredential`](/dotnet/api/azure.identity.defaultazurecredential), which automatically detects the managed identity available in the hosting environment. You pass the credential to `EventHubProducerClient` to send events and to `EventHubConsumerClient` to receive events, without providing a connection string or key.
+The Azure SDK client libraries acquire the managed identity token for you through [`DefaultAzureCredential`](/dotnet/api/azure.identity.defaultazurecredential), which automatically detects the managed identity available in the hosting environment. You pass the credential to `EventHubProducerClient` to send events and to `EventHubConsumerClient` to receive events, without providing a connection string or key. Replace `<namespace-host>` with the host name from the namespace's **Overview** page in the Azure portal.
 
 ```csharp
 var credential = new DefaultAzureCredential();
 
 // Send events with a managed identity.
 var producerClient = new EventHubProducerClient(
-    "<namespace>.servicebus.windows.net",
+    "<namespace-host>",
     "<event-hub-name>",
     credential);
 
 // Receive events with a managed identity.
 var consumerClient = new EventHubConsumerClient(
     EventHubConsumerClient.DefaultConsumerGroupName,
-    "<namespace>.servicebus.windows.net",
+    "<namespace-host>",
     "<event-hub-name>",
     credential);
 ```

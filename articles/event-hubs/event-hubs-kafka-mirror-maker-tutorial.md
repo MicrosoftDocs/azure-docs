@@ -90,7 +90,7 @@ client.id=mirror_maker_consumer
 
 #### Producer configuration
 
-Now update the producer configuration file `mirror-eventhub.config`, which tells MirrorMaker to send the duplicated (or "mirrored") data to the Event Hubs service. Specifically, change `bootstrap.servers` and `sasl.jaas.config` to point to your Event Hubs Kafka endpoint. The Event Hubs service requires secure (SASL) communication, which is achieved by setting the last three properties in the following configuration: 
+Update `bootstrap.servers` and `sasl.jaas.config` in `mirror-eventhub.config`. Use the host name from the `Endpoint` in the returned namespace connection string for `{YOUR.EVENTHUBS.FQDN}` and use the complete connection string as the SASL password.
 
 ##### mirror-eventhub.config
 

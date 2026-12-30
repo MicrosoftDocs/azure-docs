@@ -79,7 +79,7 @@ For more information, see [Configure private endpoints](private-link-service.md)
 ### Troubleshoot network-related problems
 To troubleshoot network-related problems with Event Hubs, follow these steps: 
 
-Browse to or use [wget](https://www.gnu.org/software/wget/) to access `https://<yournamespacename>.servicebus.windows.net/`. This step helps you check whether you have IP filtering, virtual network, or certificate chain problems (most common when using Java SDK).
+Replace `<namespace-host>` with the host name your client uses. Open `https://<namespace-host>/` in a browser or use [wget](https://www.gnu.org/software/wget/) to check for IP filtering, virtual network, or certificate chain issues.
 
 An example of **successful message**:
 
@@ -110,7 +110,7 @@ For information about client SDKs, see the [Azure Event Hubs - Client SDKs](sdks
 When there are intermittent connectivity problems, run the following command to check if there are any dropped packets. This command tries to establish 25 different TCP connections every 1 second with the service. Then, you can check how many of them succeeded or failed and also see TCP connection latency. You can download the `psping` tool from [here](/sysinternals/downloads/psping).
 
 ```shell
-.\psping.exe -n 25 -i 1 -q <yournamespacename>.servicebus.windows.net:5671 -nobanner     
+.\psping.exe -n 25 -i 1 -q <namespace-host>:5671 -nobanner
 ```
 You can use equivalent commands if you're using other tools such as `tnc`, `ping`, and so on. 
 

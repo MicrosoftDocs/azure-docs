@@ -63,7 +63,7 @@ In this section, create a Python script to send events to the event hub that you
 
     In the code, use real values to replace the following placeholders:
 
-    * `EVENT_HUB_FULLY_QUALIFIED_NAMESPACE` - You see the fully qualified name on the **Overview** page of the namespace. It should be in the format: `<NAMESPACENAME>.servicebus.windows.net`.
+    * `EVENT_HUB_FULLY_QUALIFIED_NAMESPACE` - Copy the host name from the namespace's **Overview** page in the Azure portal.
     * `EVENT_HUB_NAME` - Name of the event hub. 
 
     ```python
@@ -211,7 +211,7 @@ In this section, you create a Python script to receive events from your event hu
 
     * `BLOB_STORAGE_ACCOUNT_URL` - Use the format: `https://<YOURSTORAGEACCOUNTNAME>.blob.core.windows.net/`
     * `BLOB_CONTAINER_NAME` - Name of the blob container in the Azure storage account.
-    * `EVENT_HUB_FULLY_QUALIFIED_NAMESPACE`  - View the fully qualified name on the **Overview** page of the namespace. Use the format: `<NAMESPACENAME>.servicebus.windows.net`.
+    * `EVENT_HUB_FULLY_QUALIFIED_NAMESPACE` - Copy the host name from the namespace's **Overview** page in the Azure portal.
     * `EVENT_HUB_NAME` - Name of the event hub.
 
     ```python
