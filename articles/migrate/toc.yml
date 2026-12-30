@@ -243,6 +243,12 @@ items:
           href: create-file-share-assessment.md
         - name: Review assessment report
           href: review-file-share-assessment.md
+      - name: Container Assessments
+        items:
+        - name: Create a container assessment
+          href: create-container-assessment.md
+        - name: Review assessment report
+          href: review-container-assessment.md
   - name: Wave planning
     items:
     - name: Overview

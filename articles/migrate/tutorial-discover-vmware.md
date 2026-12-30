@@ -7,7 +7,8 @@ ms.manager: abhemraj
 ms.reviewer: v-gajeronika
 ms.topic: tutorial
 ms.update-cycle: 365-days
-ms.date: 05/12/2025
+ms.date: 12/28/2026
+ai-usage: ai-assisted
 ms.service: azure-migrate
 ms.custom: vmware-scenario-422, mvc, subject-rbac-steps, engagement-fy24
 # Customer intent: "As a VMware administrator, I want to utilize the discovery and assessment tool to identify on-premises servers and their dependencies in my VMware environment, so that I can facilitate a seamless migration to the cloud."
@@ -346,6 +347,127 @@ If validation fails, you can select a **Failed** status to see the validation er
 
 
 :::image type="content" source="./media/tutorial-discover-vmware/add-server-credentials-multiple.png" alt-text="Screenshot that shows providing and validating multiple credentials.":::
+
+### Add container credentials
+
+Choose the discovery method for your container orchestrator. Grant read-only access where possible. Missing optional permissions can reduce inventory detail.
+
+#### Choose a discovery method
+
+| Discovery method | Credentials and prerequisites |
+|---|---|
+| **Direct kubeconfig discovery** | An uploaded kubeconfig with supported embedded credentials. The appliance running `kubectl` must reach the API server endpoint specified in that kubeconfig over HTTPS. |
+| **Linux guest discovery** | Linux guest credentials. For Kubernetes and OpenShift API discovery, the guest needs `kubectl` or `oc`, a usable kubeconfig, and connectivity to the API server endpoint specified in that guest's kubeconfig. Runtime access supports Docker Swarm and standalone discovery. Guest-based Tanzu/TKG discovery follows the standalone workflow, not TKG workload-cluster inventory discovery. |
+| **vCenter-assisted TKG discovery** | Separate access to vCenter, the Supervisor, and the target TKG workload cluster. Use this workflow or direct kubeconfig discovery for TKG cluster inventory. |
+
+#### Add kubeconfig credentials for direct discovery
+
+1. Under **Manage Credentials** in **Config Manager**, go to **Step 1: Provide infra credentials**.
+1. Select **Add credentials**.
+1. Set **Source type** to **Kubernetes Cluster**.
+1. Enter a **Friendly name** for the credentials.
+1. Under **Kubeconfig file**, select **Browse** and choose the kubeconfig YAML file.
+1. Select **Save**, or select **Add more** to add another credential.
+
+Install `kubectl` on the appliance machine and ensure it's available on the default system `PATH` used by the discovery process. Discovery checks for a bundled executable before falling back to `PATH`.
+
+The uploaded kubeconfig must specify an API server endpoint that the appliance can reach over HTTPS. Direct discovery requires supported embedded credentials: an inline token or an embedded client certificate and key.
+
+Direct discovery doesn't support kubeconfigs that depend on:
+
+- `exec` authentication plugins.
+- `auth-provider` authentication plugins.
+- `cmd-path` or `cmd-args` command-based authentication settings.
+
+Kubeconfigs for AKS with Microsoft Entra ID, EKS, GKE, and OpenShift SSO can depend on these authentication mechanisms. Such kubeconfigs aren't supported for direct discovery in that form.
+
+> [!NOTE]
+> The save-time validation checks node access only. Confirm that the discovery identity can also list workloads and run `kubectl cluster-info`. Successful credential validation doesn't confirm access to every resource needed for inventory collection.
+
+#### Add Linux guest credentials
+
+1. Under **Manage Credentials** in **Config Manager**, go to **Step 3: Provide server credentials to perform guest discovery of installed software, file shares, dependencies and workloads.**
+1. Select **Add credentials**.
+1. Set **Credentials type** to **Container cluster or Standalone Container (Password based)**.
+1. Enter a **Friendly name**, **Username**, and **Password**.
+1. Select **Save**, or select **Add more** to add another credential.
+
+For Kubernetes and OpenShift cluster API discovery, make `kubectl`, or `oc` for OpenShift, and a usable kubeconfig available on the Linux guest. Ensure that the guest can reach the API server endpoint specified in that kubeconfig.
+
+Kubernetes API discovery through a guest uses **the kubeconfig on that guest**, not a kubeconfig separately uploaded for direct discovery.
+
+> [!NOTE]
+> In Tanzu/TKG environments, the current Linux guest discovery workflow treats discovery as standalone discovery. It doesn't collect TKG workload-cluster inventory. For TKG cluster inventory, use direct kubeconfig discovery or the vCenter/Supervisor workflow.
+
+Local container-runtime discovery might also require access to the Docker, containerd, or CRI-O socket. Use root or non-interactive `sudo` only where required for protected files or runtime access.
+
+#### Kubernetes, OpenShift, and TKG permissions
+
+##### Direct kubeconfig discovery
+
+The discovery identity needs the following Kubernetes API permissions.
+
+| Permission level | Kubernetes and TKG | OpenShift |
+|---|---|---|
+| **Required for core discovery** | List nodes, namespaces, deployments, statefulsets, daemonsets, jobs, and cronjobs across the cluster. Read API discovery and version endpoints. List services in `kube-system`, as used by `kubectl cluster-info`. | The same workload, node, API discovery/version, and `kube-system` service permissions. For project inventory, allow `list` access to `projects.project.openshift.io`. Verify access with `oc get projects` or `kubectl get projects`. |
+| **Recommended for fuller inventory** | List pods, services, ingresses, network policies, storage classes, persistent volumes and claims, custom resource definitions, autoscalers, disruption budgets, CSI drivers, admission webhooks, and Gateway API routes, where available. | The same permissions, plus list deployment configs, routes, build configs, cluster operators, and security context constraints. Read cluster version and infrastructure objects. |
+| **Optional** | Read the `kube-system` namespace, the `kubeadm-config` ConfigMap in `kube-system`, and `/metrics`. For performance data, list pods, ReplicaSets, and `metrics.k8s.io` nodes and pods; the Metrics API must be available. **TKG only:** list `clusterclasses.cluster.x-k8s.io` and `packageinstalls.packaging.carvel.dev` across namespaces, where available. | The same shared reads, without the TKG-only permissions. |
+
+Use a cluster-wide read-only role for inventory collection across all namespaces. Don't grant `cluster-admin` for discovery.
+
+> [!NOTE]
+> Secret access isn't required for core discovery and shouldn't be granted by default. If explicitly approved, it enables Helm and Secret-type metadata collection. Kubernetes returns Secret data with the object, so this permission can expose sensitive values—not just metadata.
+
+##### Linux guest discovery permissions
+
+These permissions apply to Kubernetes and OpenShift API discovery through a Linux guest. They don't describe TKG workload-cluster inventory discovery.
+
+For detailed cluster enrichment, grant `get` access to the `kube-system` namespace.
+
+Other Kubernetes API reads, such as listing nodes and workloads, are best-effort. If access is denied, the corresponding inventory details might be missing.
+
+For OpenShift, optionally grant permission to:
+
+- Read `networks.config.openshift.io/cluster`.
+- List `apirequestcounts.apiserver.openshift.io`.
+
+> [!NOTE]
+> Linux guest login, Kubernetes API permissions, and container-runtime access are separate permission layers. Logging in to the guest doesn't grant Kubernetes API access; that access depends on the identity in the guest's kubeconfig and its Kubernetes RBAC permissions. Corresponding API inventory details might be incomplete or unavailable if requests are denied or the API server is unreachable.
+
+#### TKG: vCenter and Supervisor access
+
+The vCenter-assisted TKG workflow has three separate permission layers.
+
+| Permission layer | Required access and considerations |
+|---|---|
+| **vCenter** | Use the documented read-only discovery account. Broadcom specifies `System.Read` for listing Supervisor-enabled clusters and reading their cluster details. Scope access to the target vCenter clusters. |
+| **Supervisor** | The account must sign in, list workload clusters across namespaces, and get each target `<cluster>-kubeconfig` Secret in its vSphere Namespace. Validate these operations against the Supervisor APIs. |
+| **Workload cluster** | The generated kubeconfig is administrative and must be protected accordingly. Alternatively, supply a separately provisioned read-only workload-cluster kubeconfig for container discovery. |
+
+> [!NOTE]
+> The minimum built-in vSphere Namespace role required for the Supervisor operations isn't confirmed. Don't assume that **Namespaces View**, **Namespaces Query Operator**, or **Namespaces Edit** is sufficient based on the role name alone.
+
+Broadcom documents that **Can Edit** can grant `cluster-admin` on TKG clusters in that namespace. This access is broader than discovery requires. Don't grant Edit or Owner solely for discovery without validating the required Supervisor access on the supported vSphere versions.
+
+#### Docker Swarm and standalone containers
+
+Use Linux guest discovery and provide access to the relevant container runtime. Linux login alone might not provide runtime access. Depending on the runtime and host configuration, discovery might require root, non-interactive `sudo`, or access to the runtime socket.
+
+For Docker Swarm:
+
+- Include at least one reachable **manager** for cluster-wide node, service, and stack inventory.
+- A worker alone provides only local data.
+- The discovery account must be able to run Docker commands through root, non-interactive `sudo`, or Docker socket access, commonly through the `docker` group.
+- No kubeconfig or Swarm-specific vCenter role is needed.
+
+For standalone container instances:
+
+- Provide Linux guest credentials for the machine hosting the containers.
+- Provide access to the local container runtime where required.
+- No container cluster orchestration layer is required.
+
+> [!NOTE]
+> Docker socket access on a rootful host is effectively root access. Treat it as privileged access and grant it only to an approved discovery identity.
 
 ### Start discovery
 
