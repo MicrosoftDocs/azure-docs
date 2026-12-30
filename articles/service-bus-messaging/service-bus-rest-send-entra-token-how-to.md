@@ -53,7 +53,7 @@ Request the token for `https://servicebus.azure.net/.default`, rather than for t
 ## 3. Send a message to the queue
 
 1. Create another Postman request and select **POST**.
-1. Enter `https://<namespace-name>.servicebus.windows.net/<queue-name>/messages`. Replace the placeholders with your namespace and queue names, for example `https://your-namespace.servicebus.windows.net/orders/messages`.
+1. Enter `https://<namespace-host>/<queue-name>/messages`. Replace `<namespace-host>` with the [host name of your namespace](service-bus-rest-namespace-access.md#namespace-and-entity-addresses) and `<queue-name>` with your queue name.
 1. On the **Headers** tab, add the following values:
 
    | Key | Value |
@@ -70,7 +70,7 @@ Request the token for `https://servicebus.azure.net/.default`, rather than for t
 The equivalent HTTP request has the following shape:
 
 ```http
-POST https://your-namespace.servicebus.windows.net/orders/messages HTTP/1.1
+POST https://<namespace-host>/orders/messages HTTP/1.1
 Authorization: Bearer <access-token>
 Content-Type: text/plain; charset=utf-8
 
