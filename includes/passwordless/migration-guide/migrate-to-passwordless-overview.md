@@ -14,8 +14,10 @@ The following code example demonstrates how to connect to Service Bus using pass
 
 A .NET application can pass an instance of `DefaultAzureCredential` into the constructor of a service client class. `DefaultAzureCredential` will automatically discover the credentials that are available in that environment.
 
+Replace `<NAMESPACE-HOST>` with the host name from your namespace's **Overview** page in the Azure portal or extract it from `properties.serviceBusEndpoint` in the [Namespaces - Get](/rest/api/servicebus/controlplane/namespaces/get) response. Use only the host name, without the scheme, port, or path.
+
 ```csharp
 client = new ServiceBusClient(
-    "<NAMESPACE-NAME>.servicebus.windows.net",
+    "<NAMESPACE-HOST>",
     new DefaultAzureCredential());
 ```
