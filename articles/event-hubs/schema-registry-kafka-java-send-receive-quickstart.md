@@ -99,11 +99,11 @@ To update the Kafka Producer configuration, navigate to *azure-schema-registry-f
 
 1. Update the configuration of the Kafka application in *src/main/resources/app.properties* by following [Kafka Quickstart guide for Event Hubs](event-hubs-quickstart-kafka-enabled-event-hubs.md). 
 
-1. Update the configuration details for the producer in *src/main/resources/app.properties* using schema registry related configuration and Microsoft Entra application that you created above as follows:
+1. Update *src/main/resources/app.properties* with the schema registry and Microsoft Entra application details. Replace `<namespace-host>` with the host name from the namespace's **Overview** page in the Azure portal.
 
    ```xml
    schema.group=contoso-sg
-   schema.registry.url=https://<NAMESPACENAME>.servicebus.windows.net
+   schema.registry.url=https://<namespace-host>
 
     tenant.id=<>
     client.id=<>

@@ -29,7 +29,7 @@ SAS is a claim-based authorization mechanism that uses simple tokens. When you u
 ## Shared access authorization policies
 Each Event Hubs namespace and each Event Hubs entity (an event hub or a Kafka topic) has a shared access authorization policy made up of rules. The policy at the namespace level applies to all entities inside the namespace, irrespective of their individual policy configuration.
 
-For each authorization policy rule, you decide on three pieces of information: name, scope, and rights. The name is a unique name in that scope. The scope is the URI of the resource in question. For an Event Hubs namespace, the scope is the fully qualified domain name (FQDN), such as `https://<yournamespace>.servicebus.windows.net/`.
+For each authorization policy rule, you decide on three pieces of information: name, scope, and rights. The name is unique in that scope. The scope is the URI of the resource. For namespace scope, use `https://<namespace-host>/` with the [assigned namespace host name](partitioned-dns.md#namespace-endpoint).
 
 The rights provided by the policy rule can be a combination of:
 

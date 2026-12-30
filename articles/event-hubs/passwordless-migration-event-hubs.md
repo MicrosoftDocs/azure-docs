@@ -63,7 +63,7 @@ The Azure Identity client library, for each of the following ecosystems, provide
 
     ```csharp
     DefaultAzureCredential credential = new();
-    var eventHubNamespace = $"https://{namespace}.servicebus.windows.net";
+    var eventHubNamespace = "<namespace-host>";
 
     // Event Hubs producer
     EventHubProducerClient producerClient = new(
@@ -100,9 +100,7 @@ The Azure Identity client library, for each of the following ecosystems, provide
 
     ```go
     credential, err := azidentity.NewDefaultAzureCredential(nil)
-    eventHubNamespace := fmt.Sprintf(
-        "https://%s.servicebus.windows.net",
-        namespace)
+    eventHubNamespace := "<namespace-host>"
 
     if err != nil {
         // handle error
@@ -149,7 +147,7 @@ The Azure Identity client library, for each of the following ecosystems, provide
     ```java
     DefaultAzureCredential credential = new DefaultAzureCredentialBuilder()
         .build();
-    String eventHubNamespace = "https://" + namespace + ".servicebus.windows.net";
+    String eventHubNamespace = "<namespace-host>";
 
     // Event Hubs producer
     EventHubProducerClient producerClient = new EventHubClientBuilder()
@@ -194,7 +192,7 @@ The Azure Identity client library, for each of the following ecosystems, provide
 
     ```nodejs
     const credential = new DefaultAzureCredential();
-    const eventHubNamespace = `https://${namespace}.servicebus.windows.net`;
+    const eventHubNamespace = "<namespace-host>";
 
     // Event Hubs producer    
     const producerClient = new EventHubProducerClient(
@@ -229,7 +227,7 @@ The Azure Identity client library, for each of the following ecosystems, provide
 
     ```python
     credential = DefaultAzureCredential()
-    event_hub_namespace = "https://%s.servicebus.windows.net" % namespace
+    event_hub_namespace = "<namespace-host>"
 
     # Event Hubs producer
     producer_client = EventHubProducerClient(
@@ -250,9 +248,7 @@ The Azure Identity client library, for each of the following ecosystems, provide
 
 ---
 
-4. Make sure to update the event hubs namespace in the URI of your `EventHubProducerClient` or `EventProcessorClient` objects. You can find the namespace name on the overview page of the Azure portal.
-
-    :::image type="content" source="media/event-hubs-passwordless/event-hubs-namespace.png" alt-text="Screenshot showing how to find the namespace name.":::
+4. Replace `<namespace-host>` with the host name from your namespace's **Overview** page in the Azure portal, or extract the host name from `properties.serviceBusEndpoint` in the [Namespaces - Get](/rest/api/eventhub/namespaces/get) response. Use only the host name, without the scheme, port, or path.
 
 ### Run the app locally
 

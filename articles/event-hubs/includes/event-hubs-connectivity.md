@@ -57,14 +57,14 @@ When you're working with Azure, sometimes you have to allow specific IP address 
 
 Also, verify that the IP address for your namespace is allowed. To find the right IP addresses to allow for your connections, follow these steps:
 
-1. Run the following command from a command prompt: 
+1. Run the following command from a command prompt. Replace `<namespace-host>` with the host name your client uses.
 
     ```
-    nslookup <YourNamespaceName>.servicebus.windows.net
+    nslookup <namespace-host>
     ```
 2. Note down the IP address returned in `Non-authoritative answer`. 
 
-If your namespace is **zone redundant**, the name in the **non-authoritative answer** section has a suffix of `-s1`, `-s2`, or `-s3` that identifies the availability zone instance. Run `nslookup` again for the other two suffixes (for example, `<yournamespace>-s2.servicebus.windows.net`) to get the IP addresses of the remaining availability zone instances.
+For a legacy host, if the DNS response identifies the availability zone instance with `-s1`, `-s2`, or `-s3`, run `nslookup` for the other two zone names to get their IP addresses. Don't derive zone names for partitioned hosts from this legacy pattern.
 
 > [!NOTE]
 > The IP address returned by the `nslookup` command isn't a static IP address. However, it remains constant until the underlying deployment is deleted or moved to a different cluster.

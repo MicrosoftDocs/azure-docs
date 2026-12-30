@@ -81,7 +81,7 @@ further nested zones, and an SRV record in each.
 
 The SRV records are, following common convention, prefixed with
 `_azure_eventhubs._amqp` and hold two endpoint records: One for AMQP-over-TLS on
-port 5671 and one for AMQP-over-WebSockets on port 443, both pointing to the Event Hubs endpoint of the namespace corresponding to the zone.
+port 5671 and one for AMQP-over-WebSockets on port 443, both pointing to the Event Hubs endpoint of the namespace corresponding to the zone. Use the [assigned namespace host name](partitioned-dns.md#namespace-endpoint) as the SRV target. The examples show legacy hosts.
 
 | Zone                   | SRV record                                                                                                                                                            |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

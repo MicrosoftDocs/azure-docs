@@ -233,7 +233,7 @@ Azure Government uses different endpoints than global Azure. Where Azure IoT Ope
 | Azure Key Vault | `*.vault.azure.net` | `*.vault.usgovcloudapi.net` | Secret sync |
 | Azure Blob Storage | `*.blob.core.windows.net` | `*.blob.core.usgovcloudapi.net` | Schema registry storage |
 | Azure Data Lake Storage Gen2 | `*.dfs.core.windows.net` | `*.dfs.core.usgovcloudapi.net` | Data flow endpoints |
-| Azure Event Hubs (Kafka) | `*.servicebus.windows.net` | `*.servicebus.usgovcloudapi.net` | Data flow endpoints |
+| Azure Event Hubs (Kafka) | `*.servicebus.windows.net` (legacy), `*.eventhubs.azure.net` (partitioned) | `*.servicebus.usgovcloudapi.net` | Data flow endpoints |
 | Azure Event Grid MQTT broker | `*.eventgrid.azure.net` | `*.eventgrid.azure.us` | Data flow endpoints |
 | Azure Data Explorer | `*.kusto.windows.net` | `*.kusto.usgovcloudapi.net` | Data flow endpoints |
 | Microsoft Fabric OneLake | `onelake.dfs.fabric.microsoft.com` | `onelake.dfs.fabric.microsoft.us` | Data flow endpoints |

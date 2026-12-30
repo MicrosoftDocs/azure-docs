@@ -63,7 +63,7 @@ In this section, you create a JavaScript application that sends events to an eve
 
     In the code, use real values to replace the following placeholders:
 
-    - `EVENT HUBS NAMESPACE NAME`
+    - `EVENT HUBS NAMESPACE HOST`: Copy the host name from your namespace's **Overview** page in the Azure portal.
     - `EVENT HUB NAME`
 
     ```javascript
@@ -71,8 +71,7 @@ In this section, you create a JavaScript application that sends events to an eve
     const { DefaultAzureCredential } = require("@azure/identity");
     
     // Event hubs 
-    const eventHubsResourceName = "EVENT HUBS NAMESPACE NAME";
-    const fullyQualifiedNamespace = `${eventHubsResourceName}.servicebus.windows.net`; 
+    const fullyQualifiedNamespace = "EVENT HUBS NAMESPACE HOST";
     const eventHubName = "EVENT HUB NAME";
     
     // Azure Identity - passwordless authentication
@@ -237,7 +236,7 @@ npm install @azure/eventhubs-checkpointstore-blob
 
     In the code, use real values to replace the following placeholders:
 
-    - `EVENT HUBS NAMESPACE NAME`
+    - `EVENT HUBS NAMESPACE HOST`: Copy the host name from your namespace's **Overview** page in the Azure portal.
     - `EVENT HUB NAME`
     - `STORAGE ACCOUNT NAME`
     - `STORAGE CONTAINER NAME`
@@ -249,8 +248,7 @@ npm install @azure/eventhubs-checkpointstore-blob
     const { BlobCheckpointStore } = require("@azure/eventhubs-checkpointstore-blob");
     
     // Event hubs 
-    const eventHubsResourceName = "EVENT HUBS NAMESPACE NAME";
-    const fullyQualifiedNamespace = `${eventHubsResourceName}.servicebus.windows.net`; 
+    const fullyQualifiedNamespace = "EVENT HUBS NAMESPACE HOST";
     const eventHubName = "EVENT HUB NAME";
     const consumerGroup = "$Default"; // name of the default consumer group
     

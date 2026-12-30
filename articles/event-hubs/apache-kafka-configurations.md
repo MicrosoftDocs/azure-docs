@@ -32,10 +32,10 @@ The tables in this article list configurations that **differ from standard Kafka
 
 ### Required connection settings
 
-All Kafka clients connecting to Event Hubs require these authentication settings:
+For SAS authentication, use the [returned namespace connection string](event-hubs-get-connection-string.md). Set `<namespace-host>` to the host name from its `Endpoint` value:
 
 ```properties
-bootstrap.servers=<your-namespace>.servicebus.windows.net:9093
+bootstrap.servers=<namespace-host>:9093
 security.protocol=SASL_SSL
 sasl.mechanism=PLAIN
 sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<your-connection-string>";

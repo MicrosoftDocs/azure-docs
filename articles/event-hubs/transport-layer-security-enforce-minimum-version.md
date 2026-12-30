@@ -50,7 +50,7 @@ When a client sends a request to an Event Hubs namespace, the client establishes
 Here're a few important points to consider:
 
 - A network trace would show the successful establishment of a TCP connection and successful TLS negotiation, before a 401 is returned if the TLS version used is less than the minimum TLS version configured.
-- Penetration or endpoint scanning on `yournamespace.servicebus.windows.net` will indicate the support for TLS 1.0, TLS 1.1, and TLS 1.2, as the service continues to support all these protocols. The minimum TLS version, enforced at the namespace level, indicates what the lowest TLS version the namespace will support.
+- Endpoint scanning on the host name from the namespace's **Overview** page in the Azure portal can report the TLS versions the service supports. The minimum TLS version setting determines the lowest version your namespace accepts.
 ## Next steps
 
 See the following documentation for more information.
