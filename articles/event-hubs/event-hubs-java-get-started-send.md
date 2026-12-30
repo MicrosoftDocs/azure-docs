@@ -79,7 +79,7 @@ First, create a new **Maven** project for a console/shell application in your fa
 Add a class named `Sender`, and add the following code to the class:
 
 > [!IMPORTANT]
-> - Update `<NAMESPACE NAME>` with the name of your Event Hubs namespace.
+> - Replace `<NAMESPACE HOST>` with the host name from the namespace's **Overview** page in the Azure portal.
 > - Update `<EVENT HUB NAME>` with the name of your event hub. 
 
 ```java
@@ -93,9 +93,8 @@ import com.azure.identity.*;
 
 public class SenderAAD {
 
-    // replace <NAMESPACE NAME> with the name of your Event Hubs namespace.
-    // Example: private static final String namespaceName = "contosons.servicebus.windows.net";
-    private static final String namespaceName = "<NAMESPACE NAME>.servicebus.windows.net";
+    // Copy the host name from the namespace's Overview page in the Azure portal.
+    private static final String namespaceName = "<NAMESPACE HOST>";
 
     // Replace <EVENT HUB NAME> with the name of your event hub. 
     // Example: private static final String eventHubName = "ordersehub";
@@ -317,11 +316,11 @@ Add the following dependencies in the pom.xml file.
 
     > [!IMPORTANT]
     > Replace the placeholders with the correct values.
-    > - `<NAMESPACE NAME>` with the name of your Event Hubs namespace.
+    > - `<NAMESPACE HOST>` with the host name from the namespace's **Overview** page in the Azure portal.
     > - `<EVENT HUB NAME>` with the name of your event hub in the namespace.
 
     ```java
-    private static final String namespaceName = "<NAMESPACE NAME>.servicebus.windows.net";
+    private static final String namespaceName = "<NAMESPACE HOST>";
     private static final String eventHubName = "<EVENT HUB NAME>";
     ```
 3. Add the following `main` method to the class.

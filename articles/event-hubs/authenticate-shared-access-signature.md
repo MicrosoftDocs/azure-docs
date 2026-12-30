@@ -57,16 +57,16 @@ Any client that has access to the name of an authorization rule and one of its s
 The signature-string is the HMAC-SHA256 hash computed over the resource URI (scope as described in the previous section) and the string representation of the token expiry instant, separated by a line feed (LF). Key the hash with one of the authorization rule's signing keys. The hash computation returns a 256-bit/32-byte hash value. 
 
 ```
-HMAC-SHA256(signingKey, 'https://<yournamespace>.servicebus.windows.net/' + '\n' + 1438205742)
+HMAC-SHA256(signingKey, 'https://<namespace-host>/' + '\n' + 1438205742)
 ```
 
 The token contains the nonhashed values so the recipient can recompute the hash with the same parameters and verify that the issuer has a valid signing key.
 
-The resource URI is the full URI of the Service Bus resource to which access is claimed. For example, `http://<namespace>.servicebus.windows.net/<entityPath>` or `sb://<namespace>.servicebus.windows.net/<entityPath>`, such as `http://contoso.servicebus.windows.net/eh1`.
+The resource URI is the full URI of the Event Hubs resource to which access is claimed. Use the [assigned namespace host name](partitioned-dns.md#namespace-endpoint), for example `https://<namespace-host>/eh1` or `sb://<namespace-host>/eh1`.
 
 Percent-encode the URI.
 
-Configure the SAS rule used for signing on the entity specified by this URI or by one of its hierarchical parents. For example, `http://contoso.servicebus.windows.net/eh1` or `http://contoso.servicebus.windows.net` in the previous example.
+Configure the SAS rule used for signing on the event hub or its namespace. In the previous example, the event hub is `eh1`.
 
 A SAS token is valid for all resources prefixed with the `<resourceURI>` used in the signature-string.
 
@@ -97,7 +97,8 @@ function createSharedAccessToken(uri, saName, saKey) {
 To use a policy name and a key value to connect to an event hub, use the `EventHubProducerClient` constructor that takes the `AzureNamedKeyCredential` parameter.
 
 ```javascript
-const producer = new EventHubProducerClient("NAMESPACE NAME.servicebus.windows.net", eventHubName, new AzureNamedKeyCredential("POLICYNAME", "KEYVALUE"));
+// Copy the host name from the namespace's Overview page in the Azure portal.
+const producer = new EventHubProducerClient("<namespace-host>", eventHubName, new AzureNamedKeyCredential("POLICYNAME", "KEYVALUE"));
 ```
 
 Add a reference to `AzureNamedKeyCredential`.
@@ -109,8 +110,10 @@ const { AzureNamedKeyCredential } = require("@azure/core-auth");
 To use a SAS token that you generate by using the code, use the `EventHubProducerClient` constructor that takes the `AzureSASCredential` parameter.
 
 ```javascript
-var token = createSharedAccessToken("https://NAMESPACENAME.servicebus.windows.net", "POLICYNAME", "KEYVALUE");
-const producer = new EventHubProducerClient("NAMESPACENAME.servicebus.windows.net", eventHubName, new AzureSASCredential(token));
+// Copy the host name from the namespace's Overview page in the Azure portal.
+const namespaceHost = "<namespace-host>";
+var token = createSharedAccessToken(`https://${namespaceHost}`, "POLICYNAME", "KEYVALUE");
+const producer = new EventHubProducerClient(namespaceHost, eventHubName, new AzureSASCredential(token));
 ```
 
 Add a reference to `AzureSASCredential`.
@@ -208,7 +211,8 @@ private static string createToken(string resourceUri, string keyName, string key
 
 ```azurepowershell-interactive
 [Reflection.Assembly]::LoadWithPartialName("System.Web")| out-null
-$URI="myNamespace.servicebus.windows.net/myEventHub/"
+# Copy the host name from the namespace's Overview page in the Azure portal.
+$URI="<namespace-host>/myEventHub/"
 $Access_Policy_Name="RootManageSharedAccessKey"
 $Access_Policy_Key="myPrimaryKey"
 #Token expires now+300

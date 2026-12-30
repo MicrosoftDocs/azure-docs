@@ -87,7 +87,8 @@ Create a .NET console application that sends events to your event hub. When the 
     var credential = new DefaultAzureCredential();
 
     var producerClient = new EventHubProducerClient(
-        "<namespace>.servicebus.windows.net",
+        // Copy the host name from the namespace's Overview page in the Azure portal.
+        "<namespace-host>",
         "<event-hub-name>",
         credential);
 

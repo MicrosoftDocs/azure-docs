@@ -88,9 +88,9 @@ Apache Kafka distribution comes with `connect-mirror-maker.sh` script that is bu
     #source.sasl.jaas.config=<replace sasl jaas config of your Kafka cluster>;
    ```
 
-1. Specify connection information for destination, which is the Event Hubs namespace that you created. 
+1. Specify the Event Hubs destination. Replace `<namespace-host>` with the host name from the `Endpoint` in the [returned namespace connection string](event-hubs-get-connection-string.md).
    ```config
-    destination.bootstrap.servers = <your-enventhubs-namespace>.servicebus.windows.net:9093
+    destination.bootstrap.servers = <namespace-host>:9093
     destination.security.protocol=SASL_SSL
     destination.sasl.mechanism=PLAIN
     destination.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username='$ConnectionString' password='<Your Event Hubs namespace connection string.>';

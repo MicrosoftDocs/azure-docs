@@ -41,10 +41,10 @@ When you create an Event Hubs namespace, the Kafka endpoint for the namespace is
 
 1. Clone the [Azure Event Hubs for Kafka repository](https://github.com/Azure/azure-event-hubs-for-kafka) to your machine.
 2. Navigate to the folder: `azure-event-hubs-for-kafka/quickstart/java/producer`. 
-4. Update the configuration details for the producer in `src/main/resources/producer.config`. Specify the **name** and **connection string** for the **event hub namespace**. 
+4. Update `src/main/resources/producer.config` with the [returned namespace connection string](event-hubs-get-connection-string.md). Replace `<namespace-host>` with the host name from its `Endpoint` value.
 
     ```xml
-    bootstrap.servers={EVENT HUB NAMESPACE}.servicebus.windows.net:9093
+    bootstrap.servers=<namespace-host>:9093
     security.protocol=SASL_SSL
     sasl.mechanism=PLAIN
     sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="{CONNECTION STRING for EVENT HUB NAMESPACE}";

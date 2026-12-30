@@ -83,7 +83,7 @@ This section shows you how to create a .NET Core console application to send eve
 
 ## [Passwordless (Recommended)](#tab/passwordless)
 
-1. Replace the existing code in the `Program.cs` file with the following sample code. Then, replace `<EVENT_HUB_NAMESPACE>` and `<HUB_NAME>` placeholder values for the `EventHubProducerClient` parameters with the names of your Event Hubs namespace and the event hub. For example: `"spehubns0309.servicebus.windows.net"` and `"spehub"`.
+1. Replace the existing code in the `Program.cs` file with the following sample code. Replace `<EVENT_HUB_NAMESPACE>` with the host name from the namespace's **Overview** page in the Azure portal. Replace `<HUB_NAME>` with the event hub name.
 
     Here are the important steps from the code:
 
@@ -105,9 +105,9 @@ This section shows you how to create a .NET Core console application to send eve
     
     // The Event Hubs client types are safe to cache and use as a singleton for the lifetime
     // of the application, which is best practice when events are being published or read regularly.
-    // TODO: Replace the <EVENT_HUB_NAMESPACE> and <HUB_NAME> placeholder values
+    // Copy the namespace host name from its Overview page and enter the event hub name.
     EventHubProducerClient producerClient = new EventHubProducerClient(
-        "<EVENT_HUB_NAMESPACE>.servicebus.windows.net",
+        "<EVENT_HUB_NAMESPACE>",
         "<HUB_NAME>",
         new DefaultAzureCredential());
     
@@ -274,7 +274,7 @@ Replace the contents of **Program.cs** with the following code:
 
 ## [Passwordless (Recommended)](#tab/passwordless)
 
-1. Replace the existing code in the `Program.cs` file with the following sample code. Then, replace the `<STORAGE_ACCOUNT_NAME>` and `<BLOB_CONTAINER_NAME>` placeholder values for the `BlobContainerClient` URI. Replace the `<EVENT_HUB_NAMESPACE>` and `<HUB_NAME>` placeholder values for the `EventProcessorClient` as well.
+1. Replace the existing code in the `Program.cs` file with the following sample code. Replace `<STORAGE_ACCOUNT_NAME>` and `<BLOB_CONTAINER_NAME>` in the `BlobContainerClient` URI. For `EventProcessorClient`, replace `<EVENT_HUB_NAMESPACE>` with the host name from the namespace's **Overview** page in the Azure portal and `<HUB_NAME>` with the event hub name.
 
     Here are the important steps from the code:
     
@@ -299,11 +299,11 @@ Replace the contents of **Program.cs** with the following code:
         new DefaultAzureCredential());
     
     // Create an event processor client to process events in the event hub
-    // TODO: Replace the <EVENT_HUBS_NAMESPACE> and <HUB_NAME> placeholder values
+    // Copy the namespace host name from its Overview page and enter the event hub name.
     var processor = new EventProcessorClient(
         storageClient,
         EventHubConsumerClient.DefaultConsumerGroupName,
-        "<EVENT_HUB_NAMESPACE>.servicebus.windows.net",
+        "<EVENT_HUB_NAMESPACE>",
         "<HUB_NAME>",
         new DefaultAzureCredential());
     

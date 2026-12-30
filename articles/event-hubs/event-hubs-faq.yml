@@ -84,7 +84,7 @@ sections:
       - question: |
           What configuration changes need to be done for my existing application to talk to Event Hubs?
         answer: |
-          To connect to an event hub, you need to update the Kafka client configs. It's done by creating an Event Hubs namespace and obtaining the [connection string](event-hubs-get-connection-string.md). Change the bootstrap.servers to point the Event Hubs FQDN and the port to 9093. Update the sasl.jaas.config to direct the Kafka client to your Event Hubs endpoint (which is the connection string you've obtained), with correct authentication as shown here:
+          To connect with SAS authentication, get the [namespace connection string](event-hubs-get-connection-string.md). Set `bootstrap.servers` to the host name from the connection string's `Endpoint` value and port 9093. Use the complete returned connection string as the SASL password:
           
           ```properties
           bootstrap.servers={YOUR.EVENTHUBS.FQDN}:9093
@@ -94,7 +94,7 @@ sections:
           sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="{YOUR.EVENTHUBS.CONNECTION.STRING}";
           ```
           
-          Example:
+          Example with a legacy namespace host:
           
           ```properties
           bootstrap.servers=dummynamespace.servicebus.windows.net:9093

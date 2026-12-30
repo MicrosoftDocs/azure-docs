@@ -40,7 +40,7 @@ cd azure-event-hubs-for-kafka/tutorials/connect
 Minimal reconfiguration is necessary when redirecting Kafka Connect throughput from Kafka to Event Hubs. The following `connect-distributed.properties` sample illustrates how to configure Connect to authenticate and communicate with the Kafka endpoint on Event Hubs:
 
 ```properties
-# e.g. namespace.servicebus.windows.net:9093
+# Use the host name from the Endpoint in the returned namespace connection string.
 bootstrap.servers={YOUR.EVENTHUBS.FQDN}:9093
 group.id=connect-cluster-group
 

@@ -57,7 +57,7 @@ Using the provided Akka Streams producer example, send messages to the Event Hub
 
 #### Producer application.conf
 
-Update the `bootstrap.servers` and `sasl.jaas.config` values in `producer/src/main/resources/application.conf` to direct the producer to the Event Hubs Kafka endpoint with the correct authentication.
+Update `bootstrap.servers` and `sasl.jaas.config` in `producer/src/main/resources/application.conf`. For both producer and consumer configurations, use the host name from the `Endpoint` in the returned namespace connection string for `{YOUR.EVENTHUBS.FQDN}` and use the complete connection string as the SASL password.
 
 ```xml
 akka.kafka.producer {

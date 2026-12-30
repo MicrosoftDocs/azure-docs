@@ -66,7 +66,7 @@ A **producer** (or publisher) is any application that sends events to an event h
 Publisher policies enable granular control when you have many independent publishers. Each publisher uses a unique identifier:
 
 ```http
-//<my namespace>.servicebus.windows.net/<event hub name>/publishers/<my publisher name>
+//<namespace-host>/<event hub name>/publishers/<my publisher name>
 ```
 
 The publisher name must match the SAS token used for authentication. When using publisher policies, the **PartitionKey** must match the publisher name.
@@ -90,8 +90,8 @@ A **consumer group** is an independent view of the event stream. Multiple consum
 | Multiple applications | Create separate consumer groups for each application (analytics, archival, alerting) |
 
 ```http
-//<my namespace>.servicebus.windows.net/<event hub name>/<Consumer Group #1>
-//<my namespace>.servicebus.windows.net/<event hub name>/<Consumer Group #2>
+//<namespace-host>/<event hub name>/<Consumer Group #1>
+//<namespace-host>/<event hub name>/<Consumer Group #2>
 ```
 
 :::image type="content" source="./media/event-hubs-about/event_hubs_architecture.png" alt-text="Diagram showing multiple consumer groups reading from the same event hub.":::

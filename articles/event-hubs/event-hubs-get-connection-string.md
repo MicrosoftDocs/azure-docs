@@ -17,23 +17,23 @@ To communicate with an event hub in a namespace, you need a connection string fo
 
 The connection string for a namespace has the following components embedded within it:
 
-* Fully qualified domain name of the Event Hubs namespace you created (it includes the Event Hubs namespace name followed by `servicebus.windows.net`)
+* Host name assigned to the Event Hubs namespace. The host can use either the legacy or [partitioned DNS format](partitioned-dns.md#namespace-endpoint).
 * Name of the shared access key 
 * Value of the shared access key
 
 The connection string for a namespace looks like:
 
 ```bash
-Endpoint=sb://<NamespaceName>.servicebus.windows.net/;SharedAccessKeyName=<KeyName>;SharedAccessKey=<KeyValue>
+Endpoint=sb://<namespace-host>/;SharedAccessKeyName=<KeyName>;SharedAccessKey=<KeyValue>
 ```
 
 The connection string for an event hub has an extra component in it, that is, `EntityPath=<EventHubName>`. 
 
 ```bash
-Endpoint=sb://<NamespaceName>.servicebus.windows.net/;SharedAccessKeyName=<KeyName>;SharedAccessKey=<KeyValue>;EntityPath=<EventHubName>
+Endpoint=sb://<namespace-host>/;SharedAccessKeyName=<KeyName>;SharedAccessKey=<KeyValue>;EntityPath=<EventHubName>
 ```
 
-This article shows you how to get a connection string to a namespace or a specific event hub by using the Azure portal, PowerShell, or CLI. 
+Copy the connection string without constructing or replacing its `Endpoint` value. For automation, use [Namespaces - List Keys](/rest/api/eventhub/namespaces/list-keys) for a namespace policy or [Event Hubs - List Keys](/rest/api/eventhub/event-hubs/list-keys) for an event hub policy. The following sections show how to retrieve connection strings by using the Azure portal, PowerShell, or Azure CLI.
 
 ## Prerequisites
 
