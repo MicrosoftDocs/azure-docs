@@ -5,7 +5,7 @@ author: shubhamJain1992
 ms.author: shuj
 ms.service: azure-migrate
 ms.topic: concept-article
-ms.date: 11/02/2026
+ms.date: 12/02/2026
 ms.update-cycle: 365-days
 monikerRange: migrate
 # Customer intent: As a migration lead, I want answers to common wave planning questions so that I can review recommendations, update proposed assignments, and commit waves with confidence.
@@ -51,13 +51,13 @@ Select **Regenerate** to reset proposed waves by using the latest project inform
 
 ### Why can't the engine satisfy every planning condition?
 
-Conditions can conflict, or the data needed to evaluate them might be missing. The engine seeks to satisfy as many applicable conditions as possible, giving precedence to higher-priority conditions. For example, keeping application components together takes precedence over separating environments.
+Conditions can conflict, or the data needed to evaluate them might be missing. The engine seeks to satisfy as many applicable conditions as possible, giving precedence to conditions listed earlier in the configuration file. For example, under the default configuration, keeping application components together takes precedence over separating environments.
 
-Review the plan reasoning and recommendations for the tradeoffs. See the ordered [Planning conditions](wave-plan-overview.md#planning-conditions).
+Review the plan reasoning and recommendations for the tradeoffs. The **Appendix** shows how configured conditions were applied and whether they were fulfilled or partially fulfilled. See [Wave plan configurations](wave-plan-overview.md#wave-plan-configurations).
 
-### Can I change the target number of workloads per wave?
+### Can I change the workload range per wave?
 
-No. Automatically generated waves have a fixed target of 50 workloads per wave. The actual size can differ to account for dependencies and planning conditions, but you can't configure the target.
+Yes. The default range is **15-50 workloads per wave**. You can update the wave plan properties in the configuration file to use any range that meets your migration requirements. The actual size can differ to account for dependencies and planning conditions. See [Configure the wave plan](how-to-configure-wave-plan.md#configure-the-wave-plan).
 
 ### Why aren't all communicating servers grouped together?
 
@@ -89,27 +89,33 @@ For assignment changes, see [Edit the wave plan](how-to-configure-wave-plan.md#e
 
 ## Configuration and download
 
+### How do I customize planning conditions?
+
+Export the Markdown configuration file from **Configure wave plan**, then add, modify, remove, or reorder conditions. Earlier conditions have higher priority. Import and validate the updated file, review how the conditions were interpreted, then save the configuration to regenerate proposed waves. Committed waves remain unchanged.
+
+For the complete procedure, see [Configure the wave plan](how-to-configure-wave-plan.md#configure-the-wave-plan).
+
 ### How do I edit proposed wave assignments?
 
 Export the inventory-to-wave mapping CSV file from **Configure waves** and update only the **Wave name** column. Preserve workload rows, identifiers, other inventory values, and column headers. Import and validate the mapping file, then save the configuration.
 
 For the complete procedure and editing rules, see [Edit the wave plan](how-to-configure-wave-plan.md#edit-the-wave-plan).
 
-### What happens if validation fails?
+### What happens if inventory mapping validation fails?
 
 The existing plan remains unchanged. Download the error file, correct the mapping file, and import and validate it again. Keep the **Configure waves** pane open while processing. Save the configuration only after validation succeeds.
 
-See [Import and validate the mapping](how-to-configure-wave-plan.md#step-3-import-and-validate-the-mapping).
+See [Edit the wave plan](how-to-configure-wave-plan.md#edit-the-wave-plan) for the import and validation steps.
 
 ### How is saving configurations different from selecting Regenerate?
 
-Saving configurations preserves your imported proposed assignments and reassesses risks. Selecting **Regenerate** resets the proposal by using the latest project information and overwrites imported edits. Neither action changes committed assignments.
+Saving an inventory-to-wave mapping CSV file preserves your imported proposed assignments and reassesses risks. Saving a Markdown configuration file with updated planning properties or conditions regenerates proposed waves. Selecting **Regenerate** also resets the proposal by using the latest project information and overwrites imported assignment edits. Committed assignments remain unchanged in all three cases.
 
-After saving, review the resulting assignments, sequence, dependencies, and risks. Successful file validation doesn't replace this review. See [Save the configuration](how-to-configure-wave-plan.md#step-4-save-the-configuration).
+After saving, review the resulting assignments, sequence, dependencies, and risks. Successful file validation doesn't replace this review. See [Edit the wave plan](how-to-configure-wave-plan.md#edit-the-wave-plan) for the steps to save the mapping.
 
 ### Can I change a committed wave through the configuration file?
 
-No. Configuration imports apply only to proposed waves. Use **Wave status** in the mapping file to identify committed waves; changes to their assignments aren't applied during import.
+No. Updating planning properties or conditions doesn't change committed wave assignments. Inventory-to-wave mapping imports also apply only to proposed waves. Use **Wave status** in the mapping file to identify committed waves; changes to their assignments aren't applied during import.
 
 ### What can I download for stakeholder review?
 

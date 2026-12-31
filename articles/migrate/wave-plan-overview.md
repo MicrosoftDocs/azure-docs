@@ -5,7 +5,7 @@ author: shubhamJain1992
 ms.author: shuj
 ms.service: azure-migrate
 ms.topic: concept-article
-ms.date: 11/02/2026
+ms.date: 12/02/2026
 ms.update-cycle: 365-days
 monikerRange: migrate
 # Customer intent: As a migration lead, I want to understand the recommended wave plan and its reasoning so that I can review and configure proposed waves before committing them.
@@ -31,6 +31,7 @@ Azure Catalyst automatically generates wave plans using discovery data, applicat
 - **Application-centric grouping and sequence.** Use dependency-aware grouping to account for relationships across application components. Plan simpler applications before more complex ones, subject to dependencies and business requirements, to reduce risk.
 - **Explainable plans for review and reporting.** Review grouping and sequence rationale, dependencies, and risks. Download the AI-friendly Markdown (.md) reports for offline review and stakeholder approval. AI tools can use the reports to support review and suggest updates.
 - **Configurable wave assignments.** Review proposed assignments with application teams and update them through the inventory-to-wave mapping CSV file to reflect business requirements.
+- **Configurable planning properties and conditions.** Customize the workload range per wave and the conditions used to group, sequence, or assign applications and workloads.
 - **Iterative planning.** Regenerate recommendations as migration and modernization proceed so the proposal reflects the latest project state.
 
 ## Understand the wave plan
@@ -74,6 +75,60 @@ Workload counts reflect the assessment scope represented in the wave plan. Appli
 
 Application cost estimates separate workload costs from peripheral costs. Peripherals are Azure resources that accompany the migrating workloads. Peripheral costs apply when the application is fully covered by the plan. The wave's cost explanation describes the assessment-based estimate.
 
+## Wave plan configurations
+
+You can configure wave plan properties and planning conditions to adapt the generated plan to your organization's migration requirements. For the procedure, see [Configure the wave plan](how-to-configure-wave-plan.md#configure-the-wave-plan).
+
+### Wave plan properties
+
+The default target range is **15-50 workloads per wave**. You can change this range in the wave plan configuration file to meet your migration requirements. Actual wave sizes can differ to accommodate dependencies and planning conditions.
+
+### Default conditions
+
+The planning engine applies the following conditions by default, in priority order:
+
+| Priority | Condition | Purpose |
+|---|---|---|
+| 1 | **Keep application components together** | Group the workloads of an application so that its tiers migrate as a unit. |
+| 2 | **Migrate development and test before production** | Migrate lower-risk environments before production workloads so that you can validate the migration approach first. |
+| 3 | **Separate production from development and test** | Place environments with different migration and rollback requirements in separate waves. |
+| 4 | **Move high-criticality applications later** | Migrate less critical applications before business-critical applications so that you can establish the migration approach first. |
+| 5 | **Move high-complexity applications later** | Migrate simpler workloads before complex applications. |
+
+### Supported configurations
+
+Use the following condition types to group applications and workloads, define their migration order, assign them to waves, or limit each wave to one value of a selected property.
+
+| Condition | Use it to |
+|---|---|
+| **Group** | Keep specified applications or workloads together in the same wave. |
+| **Sequence** | Place specified applications or workloads before other applications or workloads. |
+| **Associate** | Place specified applications or workloads in a specific wave. |
+| **Homogeneity** | Keep only one value of a selected property within each wave. For example, keep workloads with different migration strategies in separate waves. |
+
+Conditions can identify applications and workloads by using the following properties.
+
+| Property | Details |
+|---|---|
+| **Tags** | Customer-defined information associated with a workload or application, such as department, business unit, or location. Example condition: Migrate workloads with the Department tag set to Finance before workloads with the Department tag set to Marketing. |
+| **Workload name** | The name of a workload. Example condition: Assign the workload named Payroll-Web-01 to the fifth wave. |
+| **Application name** | The name of the application. Example condition: Assign the application named InfraApp to the first wave. |
+| **Environment** (`Production`, `DevTest`, `Unknown`) | The environment in which the workload operates. Example condition: Migrate DevTest workloads before Production workloads. |
+| **Entity type** (`Server`, `Database`, `WebApp`, `Container`, `FileShare`, `Unknown`) | The type of workload being migrated. Example condition: Keep all FileShare workloads together in the same wave. |
+| **Migration strategy** (`Rehost`, `Replatform`) | The planned migration strategy. Example condition: Use only one migration strategy per wave. |
+| **Target** | The recommended Azure target for the workload. Example condition: Keep workloads with different recommended targets in separate waves. |
+| **Readiness status** (`Ready`, `NotSuitable`, `Suitable`, `ConditionallySuitable`, `ReadinessUnknown`, `SuitableWithWarnings`, `Unknown`) | The assessed migration readiness of a workload. Example condition: Migrate Ready workloads before ConditionallySuitable workloads. |
+| **Support status** (`Mainstream`, `Extended`, `OutOfSupport`, `Unknown`) | The support status of the workload's software or platform. Example condition: Migrate OutOfSupport workloads before Mainstream workloads. |
+| **OS type** (`Windows`, `Linux`, `Unknown`) | The operating system family of a workload. Example condition: Keep all Linux workloads together in the same wave. |
+| **App type** (`Custom`, `Packaged`) | The application classification: Custom or Packaged. Packaged applications are commercial off-the-shelf (COTS) applications. Example condition: Migrate Custom applications before Packaged applications. |
+| **Complexity** (`Low`, `Medium`, `High`) | The assessed migration complexity. Example condition: Migrate Low complexity applications before High complexity applications. |
+
+Conditions are evaluated in the order in which they appear in the configuration file. Earlier conditions have higher priority. When conditions conflict, the engine optimizes the plan according to this priority, but might not fully satisfy every condition. Review the wave plan **Appendix** to understand how the configured conditions were applied and whether they were fulfilled or partially fulfilled.
+
+Tags let you include planning information that isn't otherwise represented by supported application and workload properties, such as business unit, department, migration priority, or location. For example, if workloads have a **Department** tag with the value **Finance**, add a **Group** condition: "Keep workloads tagged with Department = Finance together in the same wave." You can combine this condition with **Sequence** conditions to reflect your required migration order.
+
+To add or modify conditions, see [Configure the wave plan](how-to-configure-wave-plan.md#configure-the-wave-plan).
+
 ## Wave planning engine overview
 
 The wave planning engine uses your assessment and discovery data to create an optimized set of migration waves. The process is **deterministic**: the same inputs and planning configuration produce the same recommendations.
@@ -90,27 +145,9 @@ The engine combines workload inventory, assessment results, dependency data, and
 | **Dependency mapping** | Network connections between source and destination servers, including connection direction and available process and port information. For example, significant two-way dependencies identified after noise filtering and thresholding help determine which workloads should migrate together. |
 | **Application mapping and properties** | Workload-to-application mappings, application workload counts, business criticality, and complexity. For example, criticality helps sequence less critical applications before business-critical applications. |
 | **Business metadata** | Workload environment classifications, such as development, test, and production, captured through inventory tags. For example, environment classifications help separate production from nonproduction workloads and place development and test workloads earlier. |
-| **Existing wave assignments** | Committed wave membership and proposed assignments supplied through an imported mapping file. For example, saving a configuration preserves imported proposed assignments and reassesses risks without changing committed waves. |
+| **Existing wave assignments** | Committed wave membership and proposed assignments supplied through an imported mapping file. For example, saving an inventory-to-wave mapping preserves imported proposed assignments and reassesses risks without changing committed waves. |
 
 For details about importing assignments and resetting proposed waves, see [Configure a wave plan](how-to-configure-wave-plan.md).
-
-### Planning conditions
-
-Planning conditions capture technical dependencies, business constraints, and operational requirements. The engine evaluates applicable conditions in the priority order shown in the following table. When conditions conflict, higher-priority conditions take precedence.
-
-| Priority | Condition | Purpose |
-|---|---|---|
-| 1 | **Keep strongly dependent workloads together** | Workloads with strong two-way dependencies stay in the same wave to reduce connection and latency issues. |
-| 2 | **Keep application components together** | Group the workloads of an application so that its tiers can migrate as a unit. |
-| 3 | **Respect dependency order** | Place a dependency target in the same wave or an earlier wave than the application that requires it. |
-| 4 | **Migrate development and test before production** | Migrate lower-risk environments before production workloads so that you can validate the migration approach first. |
-| 5 | **Separate production from development and test** | Place environments with different migration and rollback requirements in separate waves. |
-| 6 | **Move high-criticality applications later** | Migrate less critical applications before business-critical applications so that you can establish the migration approach first. |
-| 7 | **Move high-complexity applications later** | Migrate simpler workloads before complex applications. |
-
-Automatically generated waves have a fixed target size of **50 workloads per wave**. The actual size can differ to account for dependencies and planning conditions. You can't override this target.
-
-The engine might not satisfy every condition when requirements conflict or data is missing. The reasoning, dependencies, and risks and recommendations in the plan and individual wave reports explain these cases.
 
 ### The planning algorithm
 
@@ -132,15 +169,15 @@ The engine prioritizes workload groups using lifecycle and support status, size 
 
 #### Phase 4: Apply planning conditions
 
-The engine uses constraint optimization to find a grouping and sequence that satisfy as many applicable [planning conditions](#planning-conditions) as possible. It uses the CP-SAT algorithm and gives precedence to conditions in the table's priority order.
+The engine uses constraint optimization to find a grouping and sequence that satisfy as many applicable planning conditions as possible. For supported conditions and properties, see [Wave plan configurations](#wave-plan-configurations). It uses the CP-SAT algorithm and gives precedence to conditions in configuration-file order.
 
-The algorithm can adjust proposed wave membership and ordering to reconcile dependencies, application boundaries, environment separation, and application risk. For example, if keeping application components together conflicts with separating environments, the higher-priority application grouping condition takes precedence.
+The algorithm can adjust proposed wave membership and ordering to reconcile dependencies, application boundaries, environment separation, and application risk. For example, under the default configuration, if keeping application components together conflicts with separating environments, the higher-priority application grouping condition takes precedence.
 
 Constraint optimization doesn't guarantee that every condition can be met. Conflicting requirements or missing data can leave conditions unsatisfied. The plan reasoning explains these tradeoffs, and the risks and recommendations identify issues for review before commitment.
 
 #### Phase 5: Validate and optimize
 
-The engine validates and optimizes the proposed waves to reduce cross-wave dependencies, account for required ordering, and work toward the target size of the wave. Dependencies and planning conditions can result in larger or smaller waves. It checks for unsatisfied conditions, dependency issues, and data gaps, and provides recommendations for review before commitment.
+The engine validates and optimizes the proposed waves to reduce cross-wave dependencies, account for required ordering, and work toward the configured workload range per wave. Dependencies and planning conditions can result in larger or smaller waves. The engine checks for unsatisfied conditions, dependency issues, and data gaps, and provides recommendations for review before commitment.
 
 **Committed wave assignments remain unchanged.** The remaining workloads are assigned to proposed waves, with dependencies on committed waves taken into account.
 
