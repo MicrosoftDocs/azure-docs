@@ -29,7 +29,7 @@ TLS 1.3 is available as a minimum TLS version in the Azure portal.
 
 ## Create a template to configure the minimum TLS version
 
-To configure the minimum TLS version for an Event Hubs namespace with a template, create a template with the `MinimumTlsVersion` property set to 1.2 or 1.3. When you create an Event Hubs namespace with an Azure Resource Manager template, the `MinimumTlsVersion` property is set to 1.2 by default, unless you explicitly set it to another version.
+Set `minimumTlsVersion` to `1.2` or `1.3` in new templates. With API version `2026-01-01`, the setting defaults to `1.2` on creation. For compatibility, this API version also accepts `1.0` and `1.1` in existing templates and normalizes those values to `1.2`.
 
 > [!NOTE]
 > Namespaces created using an api-version prior to 2022-01-01-preview will have 1.0 as the value for `MinimumTlsVersion`. This behavior was the prior default, and is still there for backwards compatibility.
@@ -74,7 +74,7 @@ The following steps describe how to create a template in the Azure portal.
         },
         "resources": [{
             "type": "Microsoft.EventHub/namespaces",
-            "apiVersion": "2024-01-01",
+            "apiVersion": "2026-01-01",
             "name": "[parameters('eventHubNamespaceName')]",
             "location": "[parameters('location')]",
             "sku": {
