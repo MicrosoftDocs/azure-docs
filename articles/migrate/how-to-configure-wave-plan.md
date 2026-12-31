@@ -5,7 +5,7 @@ author: shubhamJain1992
 ms.author: shuj
 ms.service: azure-migrate
 ms.topic: how-to
-ms.date: 11/02/2026
+ms.date: 12/02/2026
 ms.update-cycle: 365-days
 monikerRange: migrate
 # Customer intent: As a migration lead, I want to review and configure proposed wave assignments so that I can commit waves that meet my migration requirements.
@@ -13,7 +13,7 @@ monikerRange: migrate
 
 # Configure a wave plan in Azure Catalyst (preview)
 
-Use Azure Catalyst in the Azure portal to generate, review, and configure a recommended wave plan. This article guides you through reviewing the grouping and sequence, updating proposed wave assignments to meet your requirements, and downloading the plan for offline review and stakeholder approval. After approval, commit waves for execution.
+Use Azure Catalyst in the Azure portal to generate, review, and configure a recommended wave plan. This article guides you through reviewing the grouping and sequence, customizing planning properties and conditions, updating proposed wave assignments, and downloading the plan for offline review and stakeholder approval. After approval, commit waves for execution.
 
 A wave plan is a recommendation for the assessment and migration path you select. Review the recommendations and make any required changes before committing waves. Migration execution and tracking take place separately after commitment.
 
@@ -70,54 +70,92 @@ Regenerate the wave plan when the assessment is updated, new inventory or depend
 > [!NOTE]
 > Selecting **Regenerate** overwrites edits to the proposed wave plan, including assignments you previously imported. Download the current plan or export the inventory-to-wave mapping CSV file first if you need to retain reviewed assignments. Committed waves remain unchanged.
 
+## Configure the wave plan
+
+You can configure a wave plan by customizing its properties and planning conditions. Properties include the workload range per wave. Conditions control how applications and workloads are grouped, sequenced, or assigned to waves by using properties such as tags, environment, and workload name. For supported condition types and properties, see [Wave plan configurations](wave-plan-overview.md#wave-plan-configurations).
+
+The wave planning engine evaluates conditions in configuration-file order, with earlier conditions receiving higher priority. When conditions can't all be fully satisfied, the engine optimizes the plan according to this priority. For more information, see [the planning algorithm](wave-plan-overview.md#the-planning-algorithm).
+
+1. **Export the configuration file.**
+
+   1. Open the **Configure wave plan** pane and select **Export file**.
+   1. Save the Markdown (.md) file containing the current wave plan settings and conditions.
+
+   You can also review the conditions used for the current plan in its **Appendix**.
+
+1. **Customize the configuration file.**
+
+   1. Open the exported configuration file.
+   1. Update the wave plan properties as needed. For example, change the default range of **15-50 workloads per wave** to a range that meets your migration requirements.
+   1. Add, modify, remove, or reorder conditions to reflect your migration requirements.
+   1. Save the updated file in Markdown (.md) format.
+
+   Keep conditions in the required priority order. Earlier conditions have higher priority.
+
+1. **Import and validate the configuration file.**
+
+   1. Under **File source**, select **Browse** and choose the updated file.
+   1. Select **Validate file**.
+   1. Download the validated file to review validation errors and verify how the conditions were interpreted.
+
+   Validation checks syntax and completeness and determines how the settings and conditions are interpreted. If validation reports errors, download the revised configuration file and review the issues, details, and recommendations in its **Action required** section. Edit the condition list directly in the downloaded file to address the issues, then upload the updated file and select **Validate file** again.
+
+1. **Save the planning configuration.**
+
+   1. After validation succeeds, select **Save configurations**.
+   1. Saving the configuration starts regeneration using the updated settings, conditions, and latest planning data. This action overwrites any proposed wave assignments previously imported through a CSV file. Committed waves remain unchanged.
+   1. Select **Refresh** to view the updated recommendations.
+
+   Regeneration can take a few minutes. Applications and workloads in proposed waves are replanned. The **Appendix** shows the conditions applied to the plan and whether each condition was fulfilled or partially fulfilled. Subsequent regenerations continue to use the latest saved configuration.
+
 ## Edit the wave plan
 
 On the **Wave plan** page, select **Configure** to open the **Configure waves** pane. To update proposed wave assignments in bulk, export the inventory-to-wave mapping CSV file, edit the assignments offline, then import, validate, and save the mapping file.
 
-### Step 1: Export the inventory mapping file
+1. **Export the inventory mapping file.**
 
-1. In **Configure waves**, select **Export file**.
-1. Save the mapping file to your computer.
+   1. In **Configure waves**, select **Export file**.
+   1. Save the mapping file to your computer.
 
-Use the mapping file exported from the plan you're configuring. Don't use a file from a different assessment or migration path.
+   Use the mapping file exported from the plan you're configuring. Don't use a file from a different assessment or migration path.
 
-### Step 2: Customize the inventory mapping
+1. **Customize the inventory mapping.**
 
-1. Open the exported mapping file.
-1. Update the **Wave name** column as needed to change proposed wave assignments.
-1. Use the **Wave status** column to distinguish proposed waves from committed waves.
-1. Save the edited mapping file in CSV (.csv) format.
+   1. Open the exported mapping file.
+   1. Update the **Wave name** column as needed to change proposed wave assignments.
+   1. Use the **Wave status** column to distinguish proposed waves from committed waves.
+   1. Save the edited mapping file in CSV (.csv) format.
 
-Use these rules when editing the mapping file:
+   Use these rules when editing the mapping file:
 
-| Item | What to change or preserve |
-|---|---|
-| **Wave name** | Update this column to move a workload to an existing or new proposed wave. Don't leave the value blank. |
-| **Wave status** | Use this column to identify proposed and committed waves. Don't change the status to commit a wave. |
-| **Workload rows** | Assign each workload to one wave. Don't add, remove, or duplicate rows; preserve the assessment scope. |
-| **Inventory columns and file structure** | Keep workload identifiers, other inventory values, and column headers unchanged. |
-| **Application and dependency groupings** | Keep application components and strongly dependent workloads together where possible. Review the dependencies and risks after saving changes. |
+   | Item | What to change or preserve |
+   |---|---|
+   | **Wave name** | Update this column to move a workload to an existing or new proposed wave. Don't leave the value blank. |
+   | **Wave status** | Use this column to identify proposed and committed waves. Don't change the status to commit a wave. |
+   | **Workload rows** | Assign each workload to one wave. Don't add, remove, or duplicate rows; preserve the assessment scope. |
+   | **Inventory columns and file structure** | Keep workload identifiers, other inventory values, and column headers unchanged. |
+   | **Application and dependency groupings** | Keep application components and strongly dependent workloads together where possible. Review the dependencies and risks after saving changes. |
 
-> [!NOTE]
-> Configuration updates apply only to proposed waves. Changes to committed waves in the mapping file aren't applied during import.
+   > [!NOTE]
+   > Configuration updates apply only to proposed waves. Changes to committed waves in the mapping file aren't applied during import.
 
-### Step 3: Import and validate the mapping
+1. **Import and validate the mapping.**
 
-1. In **Configure waves**, under **File source**, select the updated mapping file.
-1. Select **Validate file**.
-1. Keep the pane open while import and validation complete.
-1. Review the validation status and the number of workloads imported.
+   1. In **Configure waves**, under **File source**, select the updated mapping file.
+   1. Select **Validate file**.
+   1. Keep the pane open while import and validation complete.
+   1. Review the validation status and the number of workloads imported.
 
-Validation checks that workloads match the assessment scope and that wave names are valid and not empty. If validation fails, the existing plan remains unchanged. Download the error file, correct the mapping file, and import and validate it again. Save the configuration only after validation succeeds.
+   Validation checks that workloads match the assessment scope and that wave names are valid and not empty. If validation fails, the existing plan remains unchanged. Download the error file, correct the mapping file, and import and validate it again. Save the configuration only after validation succeeds.
 
-### Step 4: Save the configuration
+1. **Save the configuration.**
 
-1. After validation succeeds, select **Save configurations**.
-1. Wait for the imported assignments to be applied and the risks to be reassessed.
-1. Select **Refresh** on the **Wave plan** page after processing completes.
-1. Review the updated assignments, sequence, dependencies, and risks before committing waves.
+   1. After validation succeeds, select **Save configurations**.
+   1. Wait for the imported assignments to be applied and the risks to be reassessed.
+   1. Select **Refresh** on the **Wave plan** page after processing completes.
+   1. Review the updated assignments, sequence, dependencies, and risks before committing waves.
 
-Saving the configuration preserves your imported proposed assignments and reassesses risks. Committed waves remain unchanged. Unlike selecting **Regenerate**, saving doesn't reset the proposed assignments. Validation confirms that the file can be processed. Review the updated dependencies, risks, and recommendations before commitment.
+   Saving the inventory-to-wave mapping preserves your imported proposed assignments and reassesses risks. Committed waves remain unchanged. Unlike selecting **Regenerate**, saving this mapping doesn't reset the proposed assignments. Validation confirms that the file can be processed. Review the updated dependencies, risks, and recommendations before commitment.
 
 ## Download the wave plan
 
