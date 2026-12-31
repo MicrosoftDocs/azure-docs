@@ -15,7 +15,7 @@ Virtual WAN now supports a Microsoft-registered App ID and corresponding Audienc
 
 **Considerations**
 
-[!INCLUDE [Linux retirement](../../../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 * A P2S User VPN gateway can only support one Audience value. It can't support multiple Audience values simultaneously.
 
@@ -25,4 +25,4 @@ Virtual WAN now supports a Microsoft-registered App ID and corresponding Audienc
 
 The following table shows the versions of the Azure VPN Client that are supported for each App ID and the corresponding available Audience values.
 
-[!INCLUDE [About the Microsoft-registered Azure VPN Client](../../../../includes/vpn-gateway-entra-audience-values.md)]
+[!INCLUDE [About the Microsoft-registered Azure VPN Client](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-audience-values.md)]

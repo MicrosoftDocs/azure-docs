@@ -88,7 +88,7 @@ For more information, see [Advertised gateway prefixes overview](/azure/virtual-
 <a name="aggthroughput"></a>
 ### Estimated performance by gateway SKU
 
-[!INCLUDE [expressroute-gateway-performance-include](../../includes/expressroute-gateway-performance-include.md)]
+[!INCLUDE [expressroute-gateway-performance-include](~/reusable-content/ce-skilling/azure/includes/expressroute-gateway-performance-include.md)]
 
 
 ## Auto-assigned public IP

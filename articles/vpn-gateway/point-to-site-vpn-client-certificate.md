@@ -102,7 +102,7 @@ Connect to your virtual network through a point-to-site VPN.
 
 If your point-to-site (P2S) VPN gateway is configured to use OpenVPN and certificate authentication, you can connect to your virtual network using the Azure VPN Client.
 
-[!INCLUDE [Supported Windows versions](../../includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
+[!INCLUDE [Supported Windows versions](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
 
 #### Connection requirements
 
@@ -392,7 +392,7 @@ This section helps you connect to your Azure virtual network (VNet) using VPN Ga
 
 ### Azure VPN Client
 
-[!INCLUDE [Linux retirement](../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 This section helps you connect to your Azure virtual network (VNet) from the Azure VPN Client for Linux using VPN Gateway point-to-site (P2S) **Certificate authentication**. The Azure VPN Client for Linux requires the OpenVPN tunnel type.
 

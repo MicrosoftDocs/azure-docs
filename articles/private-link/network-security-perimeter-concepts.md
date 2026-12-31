@@ -161,7 +161,7 @@ The following limitations are known:
 * Azure Backup isn't supported for Storage Accounts enabled with network security perimeter. Don't associate a storage account with network security perimeter if you enable backups or if you plan to use Azure Backup.
 * Querying workspaces with private link from Advanced hunting isn't supported.
 
-[!INCLUDE [network-security-perimeter-limits](../../includes/network-security-perimeter-limits.md)]
+[!INCLUDE [network-security-perimeter-limits](~/reusable-content/ce-skilling/azure/includes/network-security-perimeter-limits.md)]
 
 ## Next steps
 

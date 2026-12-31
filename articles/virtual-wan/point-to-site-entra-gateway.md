@@ -51,7 +51,7 @@ Verify that you've met the following criteria before beginning your configuratio
 
 From a browser, navigate to the [Azure portal](https://portal.azure.com) and sign in with your Azure account.
 
-[!INCLUDE [Create a virtual WAN](../../includes/virtual-wan-create-vwan-include.md)]
+[!INCLUDE [Create a virtual WAN](~/reusable-content/ce-skilling/azure/includes/virtual-wan-create-vwan-include.md)]
 
 ## <a name="user-config"></a>Create a User VPN configuration
 
@@ -82,7 +82,7 @@ Next, create the virtual hub. The steps in this section create an empty virtual 
 
 For demonstration purposes, we'll create an empty hub first, then add the P2S gateway in the next section. But, you can choose to incorporate the P2S gateway settings from the next section at the same time you configure the hub.
 
-[!INCLUDE [Create an empty hub](../../includes/virtual-wan-hub-basics.md)]
+[!INCLUDE [Create an empty hub](~/reusable-content/ce-skilling/azure/includes/virtual-wan-hub-basics.md)]
 
 After configuring the settings, click **Review + create** to validate, then **Create** the hub. It can take up to 30 minutes to create a hub.
 

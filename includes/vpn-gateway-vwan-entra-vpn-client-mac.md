@@ -27,7 +27,7 @@ Locate and unzip the VPN client profile configuration package and open the **Azu
 
 ## <a name="modify"></a>Modify profile configuration files
 
-[!INCLUDE [custom audience steps](vpn-gateway-entra-vpn-client-custom.md)]
+[!INCLUDE [custom audience steps](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-vpn-client-custom.md)]
 
 ## Import VPN client profile configuration files
 

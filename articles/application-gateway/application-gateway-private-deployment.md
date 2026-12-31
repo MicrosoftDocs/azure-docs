@@ -61,23 +61,23 @@ Use the following steps to register the private Application Gateway deployment f
 1. Sign in to the [Azure portal](https://portal.azure.com/).
 2. In the search box, enter _subscriptions_ and select **Subscriptions**.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/search.png" alt-text="Screenshot of Azure portal search.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/search.png" alt-text="Screenshot of Azure portal search.":::
 
 3. Select the link for your subscription's name.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/subscriptions.png" alt-text="Screenshot of selecting the Azure subscription.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/subscriptions.png" alt-text="Screenshot of selecting the Azure subscription.":::
 
 4. From the left menu, under **Settings** select **Preview features**.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/preview-features-menu.png" alt-text="Screenshot of the Azure features menu.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/preview-features-menu.png" alt-text="Screenshot of the Azure features menu.":::
 
 5. You see a list of available features and your current registration status.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/preview-features-list.png" alt-text="Screenshot of the Azure portal list of preview features.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/preview-features-list.png" alt-text="Screenshot of the Azure portal list of preview features.":::
 
 6. From **Preview features** type into the filter box **EnableApplicationGatewayNetworkIsolation**, check the feature, and click **Register**.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/filter.png" alt-text="Screenshot of the Azure portal filter preview features.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/filter.png" alt-text="Screenshot of the Azure portal filter preview features.":::
 
 # [Azure PowerShell](#tab/powershell)
 
@@ -125,23 +125,23 @@ To opt out of the private Application Gateway deployment feature through the por
 1. Sign in to the [Azure portal](https://portal.azure.com/).
 2. In the search box, enter _subscriptions_ and select **Subscriptions**.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/search.png" alt-text="Screenshot of Azure portal search.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/search.png" alt-text="Screenshot of Azure portal search.":::
 
 3. Select the link for your subscription's name.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/subscriptions.png" alt-text="Screenshot of selecting Azure subscription.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/subscriptions.png" alt-text="Screenshot of selecting Azure subscription.":::
 
 4. From the left menu, under **Settings** select **Preview features**.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/preview-features-menu.png" alt-text="Screenshot of the Azure features menu.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/preview-features-menu.png" alt-text="Screenshot of the Azure features menu.":::
 
 5. You see a list of available features and your current registration status.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/preview-features-list.png" alt-text="Screenshot of the Azure portal list of features.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/preview-features-list.png" alt-text="Screenshot of the Azure portal list of features.":::
 
 6. From **Preview features** type into the filter box **EnableApplicationGatewayNetworkIsolation**, check the feature, and click **Unregister**.
 
-    :::image type="content" source="../azure-resource-manager/management/media/preview-features/filter.png" alt-text="Screenshot of the Azure portal filter features.":::
+    :::image type="content" source="./media/application-gateway-private-deployment/filter.png" alt-text="Screenshot of the Azure portal filter features.":::
 
 # [Azure PowerShell](#tab/powershell)
 

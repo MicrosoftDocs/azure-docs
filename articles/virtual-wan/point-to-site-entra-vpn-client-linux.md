@@ -12,7 +12,7 @@ author: diberry
 
 # Configure Azure VPN Client – Microsoft Entra ID authentication – Linux (Retired)
 
-[!INCLUDE [Linux retirement](../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 This article helps you configure the Azure VPN Client on a Linux computer (Ubuntu) to connect to a virtual network using a Virtual WAN User VPN (point-to-site) and Microsoft Entra ID authentication.
 
@@ -54,7 +54,7 @@ If your P2S gateway configuration was previously configured to use the older, ma
 
 ## Modify VPN profile configuration files
 
-[!INCLUDE [custom audience steps](../../includes/vpn-gateway-entra-vpn-client-custom.md)]
+[!INCLUDE [custom audience steps](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-vpn-client-custom.md)]
 
 ## Import VPN client profile configuration settings
 

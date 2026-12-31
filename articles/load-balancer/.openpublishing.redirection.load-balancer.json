@@ -306,7 +306,7 @@
             "redirect_document_id": false
         },
         {
-            "source_path_from_root": "/articles/load-balancer-windows-powershell-load-balance-multiple-websites-vm.md",
+            "source_path_from_root": "/articles/load-balancer/windows-powershell-load-balance-multiple-websites-vm.md",
             "redirect_url": "/azure/load-balancer/load-balancer-multiple-ip-powershell",
             "redirect_document_id": false
         },

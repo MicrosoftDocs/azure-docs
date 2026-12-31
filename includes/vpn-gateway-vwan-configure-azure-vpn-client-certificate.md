@@ -31,4 +31,4 @@
 1. After the import validates (imports with no errors), select **Save**.
 
 1. In the left pane, locate the **VPN connection**, then select **Connect**.
-1. [!INCLUDE [Azure VPN Client system tray](vpn-gateway-vwan-azure-vpn-client-tray.md)]
+1. [!INCLUDE [Azure VPN Client system tray](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-azure-vpn-client-tray.md)]
