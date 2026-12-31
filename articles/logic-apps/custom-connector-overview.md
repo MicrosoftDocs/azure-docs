@@ -201,7 +201,7 @@ The following example returns the string for the out-of-the-box built-in Azure C
 ```csharp
 public string GetFunctionTriggerType()
 {
-   return "CosmosDBTrigger";
+   return "cosmosDBTrigger";
 }
 ```
 
