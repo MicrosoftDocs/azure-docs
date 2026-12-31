@@ -7,7 +7,7 @@ ms.reviewer: jkinma
 ms.service: cost-management-billing
 ms.subservice: billing
 ms.topic: concept-article
-ms.date: 02/25/2026
+ms.date: 12/31/2026
 ms.author: chbenne
 service.tree.id: 95459a4b-434c-4f83-879b-aa5f509fc7fa
 ---
@@ -53,7 +53,7 @@ We recommend that you use only a single tenant, but you're not restricted from c
 
 You use your Azure subscription to provision and manage Azure resources. You get access to Azure resources because of a trust relationship to a Microsoft Entra ID tenant. You get billed according to your contract with Microsoft (EA or MCA).
 
-Every subscription can only have one billing relationship to one contract. This billing relationship can be moved to a different contract based on certain conditions (for example, in EA/MCA transition scenarios or M&A scenarios). Every contract can manage 5,000 subscriptions by default.
+Every subscription can only have one billing relationship to one contract. This billing relationship can be moved to a different contract based on certain conditions (for example, in EA/MCA transition scenarios or M&A scenarios). EA enrollments support up to 5,000 subscriptions and MCA-E accounts up to 2,000 subscriptions
 
 The billing relationship determines the prices for the consumed resources within the subscription. If you have a subscription that is associated with a contract that uses Azure retail prices, you pay the retail price. If the associated contract has customer specific prices (for example, by signing a MACC with applicable discounts), the resources within this subscription are charged at these prices.
 
