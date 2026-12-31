@@ -99,7 +99,7 @@ Data | WMI class | WMI class property
 Serial number of BIOS | `Msvm_BIOSElement` | `BIOSSerialNumber`
 Server type (Generation 1 or 2) | `Msvm_VirtualSystemSettingData` | `VirtualSystemSubType`
 Server display name | `Msvm_VirtualSystemSettingData` | `ElementName`
-Server version | `Msvm_ProcessorSettingData` | `VirtualQuantity`
+Number of virtual processor cores | `Msvm_ProcessorSettingData` | `VirtualQuantity`
 Memory (bytes) | `Msvm_MemorySettingData` | `VirtualQuantity`
 Maximum memory that the server can consume | `Msvm_MemorySettingData` | `Limit`
 Dynamic memory enabled | `Msvm_MemorySettingData` | `DynamicMemoryEnabled`
