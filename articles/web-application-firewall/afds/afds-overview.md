@@ -22,7 +22,7 @@ A WAF prevents malicious attacks close to the attack sources before they enter y
 
 :::image type="content" source="../media/overview/wafoverview.png" alt-text="Screenshot that shows Azure Web Application Firewall.":::
 
-[!INCLUDE [ddos-waf-recommendation](../../../includes/ddos-waf-recommendation.md)]
+[!INCLUDE [ddos-waf-recommendation](~/reusable-content/ce-skilling/azure/includes/ddos-waf-recommendation.md)]
 
 Azure Front Door has [two tiers](../../frontdoor/standard-premium/overview.md):
 

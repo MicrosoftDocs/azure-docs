@@ -411,7 +411,7 @@ ExpressRoute premium is a collection of the following features:
 
 The following tables show the ExpressRoute limits and the number of VNets and ExpressRoute Global Reach connections per ExpressRoute circuit:
 
-[!INCLUDE [ExpressRoute limits](../../includes/expressroute-limits.md)]
+[!INCLUDE [ExpressRoute limits](~/reusable-content/ce-skilling/azure/includes/expressroute-limits.md)]
 
 ### How do I enable ExpressRoute premium?
 

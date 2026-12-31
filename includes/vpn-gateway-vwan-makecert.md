@@ -25,7 +25,7 @@ The following steps show you how to create a self-signed certificate using MakeC
 
 ## <a name="cer"></a>Export the public key (.cer)
 
-[!INCLUDE [Export public key](vpn-gateway-certificates-export-public-key-include.md)]
+[!INCLUDE [Export public key](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-certificates-export-public-key-include.md)]
 
 The exported.cer file is uploaded to Azure when you configure your P2S gateway.
 

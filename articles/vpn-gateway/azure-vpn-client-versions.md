@@ -18,7 +18,7 @@ This article helps you view each of the versions of the Azure VPN Client. As new
 
 ### Supported Windows Versions
 
-[!INCLUDE [Supported Windows versions](../../includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
+[!INCLUDE [Supported Windows versions](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
 
 ### Release notes and version information
 
@@ -26,7 +26,7 @@ This article helps you view each of the versions of the Azure VPN Client. As new
 
 ## Azure VPN Client - Linux
 
-[!INCLUDE [Linux retirement](../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 ## Azure VPN Client - macOS
 

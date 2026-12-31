@@ -28,7 +28,7 @@ ms.topic: include
 1. Authenticate using your credentials, if prompted.
 
 1. Once connected, the icon turns green and shows  **Connected**.
-1. [!INCLUDE [Azure VPN Client system tray](vpn-gateway-vwan-azure-vpn-client-tray.md)]
+1. [!INCLUDE [Azure VPN Client system tray](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-azure-vpn-client-tray.md)]
 
 ### <a name="export"></a>Export and distribute a client profile
 

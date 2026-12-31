@@ -59,7 +59,7 @@ You can generate the VPN client configuration files by using the Azure portal or
 1. Select **Download VPN client**.
 1. Select the client and fill out any required information. Depending on the configuration, you might need to upload the RADIUS root certificate to the portal. Export the certificate in the required Base-64 encoded X.509 (.CER) format and open it in a text editor, such as Notepad. The section highlighted in blue contains the information that you copy and upload to Azure.
 
-   :::image type="content" source="../../includes/media/vpn-gateway-certificates-export-public-key-include/notepad-file.png" alt-text="Screenshot shows the CER file open in Notepad with the certificate data highlighted." lightbox="../../includes/media/vpn-gateway-certificates-export-public-key-include/notepad-file.png":::
+   :::image type="content" source="~/reusable-content/ce-skilling/azure/includes/media/vpn-gateway-certificates-export-public-key-include/notepad-file.png" alt-text="Screenshot shows the CER file open in Notepad with the certificate data highlighted." lightbox="~/reusable-content/ce-skilling/azure/includes/media/vpn-gateway-certificates-export-public-key-include/notepad-file.png":::
 
    If your file doesn't look similar to the following example, you might not have exported it by using the Base-64 encoded X.509 (.CER) format. Some text editors can introduce unintended background formatting, which can cause problems when you upload certificate text to Azure.
 

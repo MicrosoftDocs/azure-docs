@@ -24,7 +24,7 @@ This article doesn't apply to **custom Audience** value configurations. To modif
 
 The following table shows the available supported Audience values.
 
-[!INCLUDE [Audience values](../../includes/vpn-gateway-entra-audience-values.md)]
+[!INCLUDE [Audience values](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-audience-values.md)]
 
 ## Workflow
 

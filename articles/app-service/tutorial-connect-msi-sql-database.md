@@ -304,7 +304,7 @@ When the new webpage shows your to-do list, your app is connecting to the databa
 
 You can now edit the to-do list.
 
-[!INCLUDE [cli-samples-clean-up](../../includes/cli-samples-clean-up.md)]
+[!INCLUDE [cli-samples-clean-up](~/reusable-content/ce-skilling/azure/includes/cli-samples-clean-up.md)]
 
 ## Related content
 

@@ -80,7 +80,7 @@ Azure Route Server enables several important networking scenarios:
 
 Understanding Azure Route Server limits helps you plan your network architecture:
 
-[!INCLUDE [route server limits](../../includes/route-server-limits.md)]
+[!INCLUDE [route server limits](~/reusable-content/ce-skilling/azure/includes/route-server-limits.md)]
 
 ## Integration with Azure services
 

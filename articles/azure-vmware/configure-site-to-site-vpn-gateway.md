@@ -21,7 +21,7 @@ You must have a public-facing IP address terminating on an on-premises VPN devic
 
 ## Create an Azure Virtual WAN
 
-[!INCLUDE [Create a virtual WAN](../../includes/virtual-wan-create-vwan-include.md)]
+[!INCLUDE [Create a virtual WAN](~/reusable-content/ce-skilling/azure/includes/virtual-wan-create-vwan-include.md)]
 
 ## Create a virtual hub
 
@@ -30,11 +30,11 @@ A virtual hub is a virtual network that is created and used by Azure Virtual WAN
 >[!TIP]
 >You can also [create a gateway in an existing hub](../virtual-wan/virtual-wan-expressroute-portal.md#existinghub).
 
-[!INCLUDE [Create a hub](../../includes/virtual-wan-hub-basics.md)]
+[!INCLUDE [Create a hub](~/reusable-content/ce-skilling/azure/includes/virtual-wan-hub-basics.md)]
 
 ## Create a VPN gateway 
 
-[!INCLUDE [Create a gateway](../../includes/virtual-wan-tutorial-s2s-gateway-include.md)]
+[!INCLUDE [Create a gateway](~/reusable-content/ce-skilling/azure/includes/virtual-wan-tutorial-s2s-gateway-include.md)]
 
 ## Create a site-to-site VPN
 

@@ -31,7 +31,7 @@ Configure your VPN gateway for point-to-site VPN connections that specify Micros
 
 The Azure VPN Client supports Windows FIPS mode by using the [KB4577063](https://support.microsoft.com/help/4577063/windows-10-update-kb4577063) hotfix.
 
-[!INCLUDE [Supported Windows versions](../../includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
+[!INCLUDE [Supported Windows versions](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
 
 ## Windows workflow
 
@@ -57,7 +57,7 @@ After you obtain the VPN client profile configuration package, extract the zip f
 
 ## <a name="modify"></a>Modify Windows profile configuration files
 
-[!INCLUDE [custom audience steps](../../includes/vpn-gateway-entra-vpn-client-custom.md)]
+[!INCLUDE [custom audience steps](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-vpn-client-custom.md)]
 
 ## <a name="import"></a>Configure the Azure VPN Client for Windows and connect
 
@@ -125,7 +125,7 @@ You can configure the Azure VPN Client with optional settings, such as additiona
 
 ::: zone pivot="linux"
 
-[!INCLUDE [Linux retirement](../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 Microsoft Entra ID authentication on Linux was available only through the retired Azure VPN Client for Linux. The supported OpenVPN and strongSwan alternatives don't support Microsoft Entra ID authentication with Azure VPN Gateway P2S connections.
 

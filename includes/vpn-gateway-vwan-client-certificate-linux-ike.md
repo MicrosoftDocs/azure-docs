@@ -36,7 +36,7 @@ For more information about certificates for Linux, see the following articles:
 
 ## Install strongSwan
 
-[!INCLUDE [Install strongSwan](vpn-gateway-strongswan-install-include.md)]
+[!INCLUDE [Install strongSwan](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-strongswan-install-include.md)]
 
 ## View strongSwan VPN client profile configuration files
 

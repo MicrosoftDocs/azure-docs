@@ -49,7 +49,7 @@ Create a virtual WAN. You can use the following example values, or replace with 
 * **Resource group:** testRG
 * **Location:** West US
 
-[!INCLUDE [Create a virtual WAN](../../includes/virtual-wan-create-vwan-include.md)]
+[!INCLUDE [Create a virtual WAN](~/reusable-content/ce-skilling/azure/includes/virtual-wan-create-vwan-include.md)]
 
 ## <a name="hub"></a>3. Create a hub
 
@@ -59,7 +59,7 @@ Create the hub. You can use the following example values, or replace with your o
 * **Name:** westushub
 * **Hub private address space:** 10.0.1.0/24
 
-[!INCLUDE [Create a hub](../../includes/virtual-wan-hub-basics.md)]
+[!INCLUDE [Create a hub](~/reusable-content/ce-skilling/azure/includes/virtual-wan-hub-basics.md)]
 
 ## <a name="route"></a>4. Create and apply a hub route table
 

@@ -265,7 +265,7 @@ No, Azure Route Server doesn't support network security group association to the
 
 Azure Route Server has the following limits (per deployment).
 
-[!INCLUDE [route server limits](../../includes/route-server-limits.md)]
+[!INCLUDE [route server limits](~/reusable-content/ce-skilling/azure/includes/route-server-limits.md)]
 
 To troubleshoot issues with Azure Route Server, including BGP peering, NVA route exchange, and gateway connectivity, see [Troubleshoot Azure Route Server issues](troubleshoot-route-server.md). For information on troubleshooting routing problems in a virtual machine, see [Diagnose an Azure virtual machine routing problem](../virtual-network/diagnose-network-routing-problem.md).
 

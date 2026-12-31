@@ -33,9 +33,9 @@ The instructions in this article help you set up and configure IPsec/IKE policie
 
 The following table lists the supported configurable cryptographic algorithms and key strengths.
 
-[!INCLUDE [Algorithm and keys table](../../includes/vpn-gateway-ipsec-ike-algorithm-include.md)]
+[!INCLUDE [Algorithm and keys table](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-ipsec-ike-algorithm-include.md)]
 
-[!INCLUDE [Important requirements table](../../includes/vpn-gateway-ipsec-ike-requirements-include.md)]
+[!INCLUDE [Important requirements table](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-ipsec-ike-requirements-include.md)]
 
 > [!NOTE]
 > IKEv2 Integrity is used for both Integrity and PRF(pseudo-random function). 
@@ -46,7 +46,7 @@ The following table lists the supported configurable cryptographic algorithms an
 
 The following table lists the corresponding Diffie-Hellman groups supported by the custom policy:
 
-[!INCLUDE [Diffie-Hellman groups](../../includes/vpn-gateway-ipsec-ike-diffie-hellman-include.md)]
+[!INCLUDE [Diffie-Hellman groups](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-ipsec-ike-diffie-hellman-include.md)]
 
 For more information, see [RFC3526](https://tools.ietf.org/html/rfc3526) and [RFC5114](https://tools.ietf.org/html/rfc5114).
 
