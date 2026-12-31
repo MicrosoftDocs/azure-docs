@@ -25,13 +25,13 @@ You can also specify the minimum TLS version for an existing namespace on the **
 :::image type="content" source="./media/transport-layer-security-configure-minimum-version/existing-namespace-tls.png" alt-text="Screenshot showing the page to set the minimum TLS version for an existing namespace.":::
 
 ## Use Azure CLI
-To **create a namespace with the minimum TLS version set to 1.3**, use the [`az servicebus namespace create`](/cli/azure/servicebus/namespace#az-servicebus-namespace-create) command with `--min-tls` set to `1.3`.
+To set the minimum TLS version to 1.3 on an existing namespace, use [`az servicebus namespace update`](/cli/azure/servicebus/namespace#az-servicebus-namespace-update). To require TLS 1.3 at creation, use the ARM template in this article.
 
 ```azurecli-interactive
-az servicebus namespace create \
-    --name mynamespace \
+az servicebus namespace update \
+    --namespace-name mynamespace \
     --resource-group myresourcegroup \
-    --min-tls 1.3
+    --minimum-tls-version 1.3
 ```
 
 ## Use Azure PowerShell
@@ -46,7 +46,7 @@ New-AzServiceBusNamespace `
 
 
 ## Create a template to configure the minimum TLS version
-To configure the minimum TLS version for a Service Bus namespace, set the  `MinimumTlsVersion`  version property to 1.2 or 1.3. When you create a Service Bus namespace by using an Azure Resource Manager template, the `MinimumTlsVersion` property defaults to 1.2 unless you explicitly set it to another version.
+Set `minimumTlsVersion` to `1.2` or `1.3` in new templates. With API version `2026-01-01`, the setting defaults to `1.2` on creation. For compatibility, this API version also accepts `1.0` and `1.1` in existing templates and normalizes those values to `1.2`.
 
 > [!NOTE]
 > If you create a namespace by using an api-version earlier than 2022-01-01-preview, the `MinimumTlsVersion` value is 1.0. This value was the default in earlier versions and remains for backward compatibility.
@@ -74,7 +74,7 @@ param location string = 'westeurope'
 @description('Minimum TLS version')
 param minimumTlsVersion string = '1.2'
 
-resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
+resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2026-01-01' = {
   name: serviceBusNamespaceName
   location: location
   sku: {
@@ -122,7 +122,7 @@ resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
     "resources": [
         {
             "type": "Microsoft.ServiceBus/namespaces",
-            "apiVersion": "2024-01-01",
+            "apiVersion": "2026-01-01",
             "name": "[parameters('serviceBusNamespaceName')]",
             "location": "[parameters('location')]",
             "sku": {
