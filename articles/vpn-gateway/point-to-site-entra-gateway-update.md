@@ -24,7 +24,7 @@ This article helps you migrate from a manually registered Azure VPN Client to th
 
 The following table shows the available supported Audience values.
 
-[!INCLUDE [Audience values](../../includes/vpn-gateway-entra-audience-values.md)]
+[!INCLUDE [Audience values](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-audience-values.md)]
 
 This article doesn't apply to **custom Audience** value configurations. To modify a custom audience app ID, see [Create or modify a custom audience app ID for P2S VPN Microsoft Entra ID authentication](point-to-site-entra-register-custom-app.md#change).
 

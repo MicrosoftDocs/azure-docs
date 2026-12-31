@@ -56,7 +56,7 @@ After you obtain the VPN client profile configuration package, extract the zip f
 
 ## <a name="modify"></a>Modify profile configuration files
 
-[!INCLUDE [custom audience steps](../../includes/vpn-gateway-entra-vpn-client-custom.md)]
+[!INCLUDE [custom audience steps](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-vpn-client-custom.md)]
 
 ## <a name="import"></a>Configure the Azure VPN Client and connect
 

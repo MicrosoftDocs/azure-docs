@@ -11,6 +11,6 @@ ms.custom: include file
 ---
 
 
-[!INCLUDE [cloudshell powershell](./vpn-gateway-cloud-shell-powershell.md)]
+[!INCLUDE [cloudshell powershell](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-cloud-shell-powershell.md)]
 
-[!INCLUDE [powershell locally](./vpn-gateway-powershell-locally.md)]
+[!INCLUDE [powershell locally](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-powershell-locally.md)]

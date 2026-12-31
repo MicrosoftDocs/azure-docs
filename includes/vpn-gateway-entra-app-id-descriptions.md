@@ -15,11 +15,11 @@ VPN Gateway now supports a new Microsoft-registered App ID and corresponding Aud
 * If you want to configure or restrict access to P2S based on users and groups, see [Scenario: Configure P2S VPN access based on users and groups](../articles/vpn-gateway/point-to-site-entra-users-access.md).
 
 **Considerations**
-[!INCLUDE [Linux retirement](../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 * A P2S VPN gateway can only support one Audience value. It can't support multiple Audience values simultaneously.
 
-[!INCLUDE [Supported Windows versions](vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
+[!INCLUDE [Supported Windows versions](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-azure-vpn-client-windows-supported.md)]
 * The latest versions of the Azure VPN Clients for macOS and Windows are backward compatible with P2S gateways configured to use the older Audience values that align with the manually registered app. These clients also support Custom Audience values.
 
 > [!IMPORTANT]
@@ -32,4 +32,4 @@ VPN Gateway now supports a new Microsoft-registered App ID and corresponding Aud
 
 The following table shows the versions of the Azure VPN Client that are supported for each App ID and the corresponding available Audience values.
 
-[!INCLUDE [About the Microsoft-registered Azure VPN Client](vpn-gateway-entra-audience-values.md)]
+[!INCLUDE [About the Microsoft-registered Azure VPN Client](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-entra-audience-values.md)]

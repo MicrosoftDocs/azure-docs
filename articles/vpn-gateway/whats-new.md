@@ -63,7 +63,7 @@ You can also find the latest VPN Gateway updates and subscribe to the RSS feed [
 
 ### <a name="linux"></a>Azure VPN Client - Linux
 
-[!INCLUDE [Linux retirement](../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 ### <a name="macos"></a>Azure VPN Client - macOS
 

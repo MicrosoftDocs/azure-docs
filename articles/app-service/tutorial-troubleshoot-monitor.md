@@ -248,7 +248,7 @@ Converting images should no longer produce the HTTP 500 errors.
 
 :::image type="content" source="media/tutorial-azure-monitor/sample-monitor-app-working.png" alt-text="Screenshot of a PHP app running in Azure App Service.":::
 
-[!INCLUDE [cli-samples-clean-up](../../includes/cli-samples-clean-up.md)]
+[!INCLUDE [cli-samples-clean-up](~/reusable-content/ce-skilling/azure/includes/cli-samples-clean-up.md)]
 
 Delete the diagnostic settings by running the following command:
 

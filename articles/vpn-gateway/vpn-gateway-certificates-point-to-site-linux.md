@@ -22,7 +22,7 @@ For point-to-site connections, each VPN client must have a client certificate in
 
 The following steps help you install strongSwan.
 
-[!INCLUDE [strongSwan Install](../../includes/vpn-gateway-strongswan-install-include.md)]
+[!INCLUDE [strongSwan Install](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-strongswan-install-include.md)]
 
 ## <a name="cli"></a>Linux CLI instructions (strongSwan)
 

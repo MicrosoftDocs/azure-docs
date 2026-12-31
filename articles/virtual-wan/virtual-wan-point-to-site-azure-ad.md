@@ -38,7 +38,7 @@ In this article, you learn how to:
 
 ## Before you begin
 
-[!INCLUDE [Linux retirement](../../includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
+[!INCLUDE [Linux retirement](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-azure-vpn-client-linux-retirement.md)]
 
 Verify that you've met the following criteria before beginning your configuration:
 
@@ -54,7 +54,7 @@ Verify that you've met the following criteria before beginning your configuratio
 
 From a browser, navigate to the [Azure portal](https://portal.azure.com) and sign in with your Azure account.
 
-[!INCLUDE [Create a virtual WAN](../../includes/virtual-wan-create-vwan-include.md)]
+[!INCLUDE [Create a virtual WAN](~/reusable-content/ce-skilling/azure/includes/virtual-wan-create-vwan-include.md)]
 
 ## <a name="user-config"></a>Create a User VPN configuration
 
@@ -90,7 +90,7 @@ A User VPN configuration defines the parameters for connecting remote clients. I
 
 For this exercise, we create an empty virtual hub in this step and, in the next section, you add a P2S gateway to this hub. However, you can combine these steps and create the hub with the P2S gateway settings all at once. The result is the same either way. After configuring the settings, click **Review + create** to validate, then **Create**.
 
-[!INCLUDE [Create an empty hub](../../includes/virtual-wan-hub-basics.md)]
+[!INCLUDE [Create an empty hub](~/reusable-content/ce-skilling/azure/includes/virtual-wan-hub-basics.md)]
 
 ## <a name="hub"></a>Add a P2S gateway to a hub
 

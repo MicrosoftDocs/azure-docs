@@ -40,7 +40,7 @@ Unsupported resources include:
 * PaaS services (multitenant) including Azure App Service Environment for Power Apps.
 * Standard SKU NAT Gateway.
 
-[!INCLUDE [ddos-waf-recommendation](../../includes/ddos-waf-recommendation.md)]
+[!INCLUDE [ddos-waf-recommendation](~/reusable-content/ce-skilling/azure/includes/ddos-waf-recommendation.md)]
 
 ## Virtual machine (Windows/Linux) workloads
 

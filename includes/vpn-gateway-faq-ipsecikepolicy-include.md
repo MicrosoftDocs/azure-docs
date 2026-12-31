@@ -21,9 +21,9 @@ No, you must specify all algorithms and parameters for both IKE (Main Mode) and 
 
 The following table lists the supported cryptographic algorithms and key strengths that you can configure. You must select one option for every field.
 
-[!INCLUDE [Algorithm and keys table](vpn-gateway-ipsec-ike-algorithm-include.md)]
+[!INCLUDE [Algorithm and keys table](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-ipsec-ike-algorithm-include.md)]
 
-[!INCLUDE [Important requirements table](vpn-gateway-ipsec-ike-requirements-include.md)]
+[!INCLUDE [Important requirements table](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-ipsec-ike-requirements-include.md)]
 
 ### How do I troubleshoot a PFS group mismatch?
 
@@ -35,7 +35,7 @@ For more information, see [Connect a VPN gateway to multiple on-premises policy-
 
 The following table lists the corresponding Diffie-Hellman groups that the custom policy supports:
 
-[!INCLUDE [Diffie-Hellman groups](vpn-gateway-ipsec-ike-diffie-hellman-include.md)]
+[!INCLUDE [Diffie-Hellman groups](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-ipsec-ike-diffie-hellman-include.md)]
 
 For more information, refer to [RFC3526](https://tools.ietf.org/html/rfc3526) and [RFC5114](https://tools.ietf.org/html/rfc5114).
 

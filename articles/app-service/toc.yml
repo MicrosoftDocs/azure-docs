@@ -418,7 +418,7 @@ items:
     - name: Scale out with rules
       href: /azure/azure-monitor/autoscale/autoscale-get-started?toc=/azure/app-service/toc.json
     - name: Add CDN
-      href: ../cdn/cdn-add-to-web-app.md?toc=/azure/cdn/toc.json
+      href: /azure/cdn/cdn-add-to-web-app?toc=/azure/cdn/toc.json
     - name: About high density hosting
       href: manage-scale-per-app.md
     - name: About local cache

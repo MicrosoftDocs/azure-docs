@@ -17,7 +17,7 @@ In this quickstart, you learn how to create an Azure Front Door profile using Az
 
 :::image type="content" source="media/quickstart-create-front-door/environment-diagram.png" alt-text="Diagram of Azure Front Door deployment environment using the Azure PowerShell." border="false":::
 
-[!INCLUDE [ddos-waf-recommendation](../../includes/ddos-waf-recommendation.md)]
+[!INCLUDE [ddos-waf-recommendation](~/reusable-content/ce-skilling/azure/includes/ddos-waf-recommendation.md)]
 
 ## Prerequisites
 

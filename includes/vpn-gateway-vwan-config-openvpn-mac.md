@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > Only macOS 13.0 and later supports the OpenVPN protocol.
 
-[!INCLUDE [OpenVPN client version 2.6 not supported](./vpn-gateway-vwan-open-vpn-client-version-unsupported.md)]
+[!INCLUDE [OpenVPN client version 2.6 not supported](~/reusable-content/ce-skilling/azure/includes/vpn-gateway-vwan-open-vpn-client-version-unsupported.md)]
 
 1. Download and install an OpenVPN client, such as [TunnelBlick](https://tunnelblick.net/downloads.html).
 

@@ -448,15 +448,15 @@ The following table applies to v1, v2, Standard, and WAF SKUs unless otherwise s
 
 ### Azure Network Watcher limits
 
-[!INCLUDE [network-watcher-limits](../../../includes/network-watcher-limits.md)]
+[!INCLUDE [network-watcher-limits](~/reusable-content/ce-skilling/azure/includes/network-watcher-limits.md)]
 
 ### Azure Route Server limits
 
-[!INCLUDE [Azure Route Server Limits](../../../includes/route-server-limits.md)]
+[!INCLUDE [Azure Route Server Limits](~/reusable-content/ce-skilling/azure/includes/route-server-limits.md)]
 
 ### Azure ExpressRoute limits
 
-[!INCLUDE [expressroute-limits](../../../includes/expressroute-limits.md)]
+[!INCLUDE [expressroute-limits](~/reusable-content/ce-skilling/azure/includes/expressroute-limits.md)]
 
 ### Azure NAT Gateway limits
 
@@ -478,7 +478,7 @@ Unless stated otherwise, the following limits apply to Azure VPN Gateway resourc
 
 ### Azure Virtual WAN limits
 
-[!INCLUDE [virtual-wan-limits](../../../includes/virtual-wan-limits.md)]
+[!INCLUDE [virtual-wan-limits](~/reusable-content/ce-skilling/azure/includes/virtual-wan-limits.md)]
 
 ## Azure Notification Hubs limits
 
@@ -600,7 +600,7 @@ The maximum allowed Managed Run Commands is currently limited to 25.
 
 ## Network security perimeter limits
 
-[!INCLUDE [network-security-perimeter-limits](../../../includes/network-security-perimeter-limits.md)]
+[!INCLUDE [network-security-perimeter-limits](~/reusable-content/ce-skilling/azure/includes/network-security-perimeter-limits.md)]
 
 ## Next steps
 

@@ -18,7 +18,7 @@ Azure Front Door is an advanced content delivery network (CDN) for the cloud. It
 
 :::image type="content" source="./media/overview/front-door-overview.png" alt-text="Diagram of Azure Front Door routing user traffic to endpoints." lightbox="./media/overview/front-door-overview-expanded.png":::
 
-[!INCLUDE [ddos-waf-recommendation](../../includes/ddos-waf-recommendation.md)]
+[!INCLUDE [ddos-waf-recommendation](~/reusable-content/ce-skilling/azure/includes/ddos-waf-recommendation.md)]
 
 Azure Front Door is one of the services in the category of load-balancing and content delivery services in Azure. Other services in this category include [Azure Load Balancer](../load-balancer/load-balancer-overview.md) and [Azure Application Gateway](../application-gateway/overview.md). Each service has its own unique features and use cases. For more information on this service category, see [What is load balancing and content delivery?](../networking/load-balancer-content-delivery/load-balancing-content-delivery-overview.md)
 
