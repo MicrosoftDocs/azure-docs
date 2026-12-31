@@ -12,15 +12,12 @@ ms.author: egrootenboer
 
 Communication between a client application and an Azure Event Hubs namespace is encrypted using Transport Layer Security (TLS). TLS is a standard cryptographic protocol that ensures privacy and data integrity between clients and services over the Internet. For more information about TLS, see [Transport Layer Security](https://datatracker.ietf.org/wg/tls/about/).
 
-Azure Event Hubs supports choosing a specific TLS version for namespaces. Currently Azure Event Hubs uses TLS 1.2 on public endpoints by default, but TLS 1.0 and TLS 1.1 are still supported for backward compatibility.
+Azure Event Hubs requires TLS 1.2 or later for client traffic. Support for TLS 1.0 and 1.1 ended on October 20, 2025. You can configure a namespace to require TLS 1.3. Requests using TLS below the configured minimum fail.
 
-Azure Event Hubs namespaces permit clients to send and receive data with TLS 1.0 and above. To enforce stricter security measures, you can configure your Event Hubs namespace to require that clients send and receive data with a newer version of TLS. If an Event Hubs namespace requires a minimum version of TLS, then any requests made with an older version will fail.
-
-> [!WARNING]
-> As of 20 October 2025, TLS 1.0 and TLS 1.1 will no longer be supported on Azure Event Hubs. The minimum TLS version will be 1.2 for all Event Hubs deployments.
+The minimum TLS setting in an Azure Resource Manager template is separate from the TLS version a client negotiates. See [Configure the minimum TLS version](transport-layer-security-configure-minimum-version.md#create-a-template-to-configure-the-minimum-tls-version) for API-version behavior.
 
 > [!IMPORTANT]
-> On 31 October 2024, TLS 1.3 will be enabled for AMQP traffic. TLS 1.3 is already enabled for Kafka and HTTPS traffic. Java clients may have a problem with TLS 1.3 due to a dependency on an older version of Proton-J. For more details, read [Java client changes to support TLS 1.3 with Azure Service Bus and Azure Event Hubs](https://techcommunity.microsoft.com/t5/messaging-on-azure-blog/java-client-changes-to-support-tls-1-3-with-azure-service-bus/ba-p/4089355) 
+> TLS 1.3 is enabled for AMQP, Kafka, and HTTPS traffic. Java clients that use an older version of Proton-J might have problems with TLS 1.3. For more information, see [Java client changes to support TLS 1.3 with Azure Service Bus and Azure Event Hubs](https://techcommunity.microsoft.com/t5/messaging-on-azure-blog/java-client-changes-to-support-tls-1-3-with-azure-service-bus/ba-p/4089355).
 
 > [!IMPORTANT]
 > If you are using a service that connects to Azure Event Hubs, make sure that service is using the appropriate version of TLS to send requests to Azure Event Hubs before you set the required minimum version for an Event Hubs namespace.
