@@ -95,6 +95,12 @@ As such, it doesn't have the absolute guarantee that all regions have the data b
 You can change the replication mode after configuring geo-replication. You can switch from synchronous to asynchronous or from asynchronous to synchronous. If you switch from asynchronous to synchronous, the secondary region is configured as synchronous after lag reaches zero. If you're running with a continual lag for whatever reason, you might need to pause your publishers for lag to reach zero and your mode to be able to switch to synchronous. The reasons to enable synchronous replication, instead of asynchronous replication, are tied to the importance of the data, specific business needs, or compliance reasons, rather than availability of your application.
 
 > [!NOTE]
+> If a secondary region falls behind or becomes unavailable, publishing in the primary region can be affected immediately with synchronous replication. With asynchronous replication, Event Hubs can throttle publishers when lag reaches the configured maximum.
+>
+> To keep publishing in a healthy primary region without waiting for the affected secondary to recover, you can [remove that secondary](use-geo-replication.md#remove-a-secondary). Event Hubs deletes the replica and its data in that region. If you remove the last secondary, the namespace continues to operate in the primary region without geo-replication.
+>
+> You can [add a secondary region](use-geo-replication.md#enable-geo-replication-on-an-existing-namespace) later. Even if you add the same region, Event Hubs must replicate the primary region's data to it again.
+>
 > Event Hubs replicates top-level entities (event hubs) synchronously, regardless of the replication mode you configure for event data.
 
 ### Choose a maximum replication lag
