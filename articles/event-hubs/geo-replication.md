@@ -4,7 +4,7 @@ description: Azure Event Hubs geo-replication keeps your streaming data availabl
 ms.topic: concept-article
 author: axisc
 ms.author: aschhabria
-ms.date: 07/10/2026
+ms.date: 01/01/2027
 ms.custom: references_regions
 #customer intent: As an architect or developer, I want to understand how Event Hubs geo-replication works so that I can design applications that remain operational during regional outages.
 ---
@@ -63,7 +63,7 @@ Two replication consistency configurations are available: synchronous and asynch
 
 ### Asynchronous replication
 
-When you use asynchronous replication, the primary commits all requests and then sends an acknowledgment to the client. Replication to the secondary regions happens asynchronously. You can configure the maximum acceptable amount of lag time - the service side offset between the latest action on the primary and the secondary regions. The service continuously replicates the data and metadata, ensuring the lag remains as small as possible. If the lag for an active secondary grows beyond the user configured maximum replication lag, the primary starts throttling incoming requests.
+With asynchronous replication, the primary region commits events and acknowledges them to the producer without waiting for the secondary region. Event Hubs continuously replicates events to the secondary. If the secondary falls behind by the [maximum replication lag](#choose-a-maximum-replication-lag) you configure, Event Hubs can throttle incoming publish requests in the primary region.
 
 ### Synchronous replication
 
@@ -95,8 +95,22 @@ As such, it doesn't have the absolute guarantee that all regions have the data b
 You can change the replication mode after configuring geo-replication. You can switch from synchronous to asynchronous or from asynchronous to synchronous. If you switch from asynchronous to synchronous, the secondary region is configured as synchronous after lag reaches zero. If you're running with a continual lag for whatever reason, you might need to pause your publishers for lag to reach zero and your mode to be able to switch to synchronous. The reasons to enable synchronous replication, instead of asynchronous replication, are tied to the importance of the data, specific business needs, or compliance reasons, rather than availability of your application.
 
 > [!NOTE]
-> If a secondary region lags or becomes unavailable, the application can't replicate to this region and starts throttling once the replication lag is reached. To continue using the namespace in the primary location, remove the afflicted secondary region. If you remove all secondary regions, the namespace continues without geo-replication enabled. You can add other secondary regions at any time. Top-level entities, which are event hubs, are replicated synchronously, regardless of the replication mode configured.
+> If a secondary region falls behind or becomes unavailable, publishing in the primary region can be affected immediately with synchronous replication. With asynchronous replication, Event Hubs can throttle publishers when lag reaches the configured maximum.
 >
+> To keep publishing in a healthy primary region without waiting for the affected secondary to recover, you can [remove that secondary](use-geo-replication.md#remove-a-secondary). Event Hubs deletes the replica and its data in that region. If you remove the last secondary, the namespace continues to operate in the primary region without geo-replication.
+>
+> You can [add a secondary region](use-geo-replication.md#enable-geo-replication-on-an-existing-namespace) later. Even if you add the same region, Event Hubs must replicate the primary region's data to it again.
+>
+> Event Hubs replicates top-level entities (event hubs) synchronously, regardless of the replication mode you configure for event data.
+
+### Choose a maximum replication lag
+
+For asynchronous replication, start with your recovery point objective (RPO). How much recent event data can you afford to lose if you force a promotion before the secondary catches up? Consider separately how long your producers can tolerate throttling or failed publish requests. Replication lag measures how far the secondary is behind the primary, not how far your consumers are behind or how quickly they must process events.
+
+- A **lower limit** reduces the window of potential data loss during a forced promotion, but the primary can start throttling producers sooner.
+- A **higher limit** lets producers keep publishing longer during a replication interruption, but more acknowledged events might be missing from the secondary if you force a promotion.
+
+Review lag during normal and peak traffic and consider how a temporary interruption would affect publishing. [Set the maximum lag](use-geo-replication.md#switch-replication-mode) between 5 minutes and 24 hours. If you can't tolerate losing acknowledged events, consider [synchronous replication](#synchronous-replication) instead.
 
 ## Secondary region selection
 To enable the geo-replication feature, use primary and secondary regions where the feature is enabled. The geo-replication feature depends on being able to replicate published messages from the primary to the secondary regions. If the secondary region is on another continent, this choice has a major impact on replication lag from the primary to the secondary region. If you're using geo-replication for availability reasons, choose secondary regions on the same continent where possible. To get a better understanding of the latency induced by geographic distance, see [Azure network round-trip latency statistics](/azure/networking/azure-network-latency).
@@ -129,7 +143,36 @@ Here are some cases where a promotion of a secondary to primary might be trigger
 Occasionally test failover mechanisms to ensure the business continuity plan is effective and your applications can seamlessly switch to the secondary region when needed.
 
 ## Monitoring data replication
-You can monitor the progress of the replication job by checking the replication lag metric in Application Metrics logs.
+
+When you enable asynchronous geo-replication, [create separate Azure Monitor metric alerts](/azure/azure-monitor/alerts/alerts-create-metric-alert-rule) for early warnings and sustained lag. Use the `ReplicationLagDuration` [namespace metric](/azure/azure-monitor/reference/supported-metrics/microsoft-eventhub-namespaces-metrics), which measures lag in seconds. Split both rules by `EntityName` to evaluate each event hub separately.
+
+Use `ReplicationLagCount` alongside `ReplicationLagDuration` to identify a growing replication backlog. Don't use the count to estimate how many events a forced promotion might lose.
+
+For example, if you set the maximum lag to 60 minutes in the Azure portal, you might configure these rules:
+
+- **Early warning:** Check **Maximum** every minute over a one-minute lookback period. Notify your team when lag is greater than or equal to 900 seconds (15 minutes, or 25% of the limit). A single spike can trigger this alert. Don't use it to change the namespace configuration.
+- **Sustained lag:** Set **Threshold** to **Static**, **Aggregation type** to **Minimum**, **Operator** to **Greater than**, and **Threshold value** to **1800** seconds (30 minutes). Set **Lookback period** to **15 minutes** and **Check every** to **1 minute**. The rule fires only if every reported value in the lookback period exceeds 1,800 seconds.
+
+An event hub can report a high maximum and a minimum of zero in the same minute. The sustained lag rule won't fire in that case, even if the maximum stays high for several minutes. Investigate repeated early warnings even if the sustained lag rule doesn't fire.
+
+Adjust the thresholds and lookback periods to account for normal peaks, how quickly lag can grow, and how much time your team needs to respond. Before you automate a change, verify that measurements are current and complete. Missing readings can make a brief spike look like sustained lag.
+
+### Respond to rising replication lag
+
+Connect your alert rules to an [action group](/azure/azure-monitor/alerts/action-groups) to notify your team and trigger automation, such as an Azure Logic Apps workflow. At the first warning, compare lag with `ThrottledRequests` and check producer logs for increased publish latency or failed sends. Collect diagnostics without changing the namespace configuration.
+
+If lag stays near the limit, check which region is affected:
+
+- **The primary is healthy, but the secondary is falling behind.** You can [temporarily raise the limit](use-geo-replication.md#switch-replication-mode) within a preapproved range. This change can delay throttling but doesn't speed up replication. It increases potential data loss during a forced promotion. If you automate the change, require sustained lag so that a brief spike doesn't trigger it.
+- **The primary is impaired.** Follow your disaster recovery plan. Don't [promote the secondary](use-geo-replication.md#promote-secondary) based on lag alone. A planned promotion waits for replication to catch up. A forced promotion doesn't.
+
+If you raised the limit, restore the original value only after the secondary's replica state is **Ready** and measured lag stays below the original limit. Missing measurements alone don't indicate recovery. After each change, verify the saved setting and notify your team of the outcome.
+
+If you [remove the secondary](use-geo-replication.md#remove-a-secondary) to keep publishing in the primary, Event Hubs deletes the data in that secondary. Removing the last secondary leaves the namespace without geo-replication until you add another secondary and it catches up.
+
+### Check replication lag in Application Metrics logs
+
+You can also check replication lag in Application Metrics logs.
 
 -	Enable Application Metrics logs in your Event Hubs namespace by following [Monitoring Azure Event Hubs - Azure Event Hubs | Microsoft Learn](./monitor-event-hubs.md). 
 -	After enabling Application Metrics logs, produce and consume data from the namespace for a few minutes before you start to see the logs. 
