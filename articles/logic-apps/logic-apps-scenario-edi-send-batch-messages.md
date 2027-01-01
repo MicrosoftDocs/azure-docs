@@ -122,6 +122,9 @@ The batch receiver collects messages until the specified criteria are met to rel
 
 To make sure your batch receiver works as expected, you can add an HTTP action for testing purposes, and send a batched message to the [Request Bin service](https://requestbin.com/).
 
+> [!TIP]
+> You can also create a free test HTTP endpoint with [Hookdeck Inspect](https://inspect.hookdeck.com/), with no sign-up required.
+
 1. Follow these [general steps](add-trigger-action-workflow.md#add-action) to add the **HTTP** action named **HTTP**.
 
 1. On the designer, select the **HTTP** action to open the action information pane. On the **Parameters** tab, provide values for the following parameters:
