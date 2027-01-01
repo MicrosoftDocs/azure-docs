@@ -4,7 +4,7 @@ description: 'This article describes how to use the Azure Event Hubs geo-replica
 ms.topic: article
 author: axisc
 ms.author: aschhabria
-ms.date: 06/10/2024
+ms.date: 01/01/2027
 --- 
 # How to use Geo-replication
  
@@ -43,7 +43,7 @@ This tutorial shows you how to use the Geo-replication with Event Hubs. To learn
 
     :::image type="content" source="./media/use-geo-replication/region-selection.png" alt-text="Screenshot of secondary region and cluster selection in namespace create UI.":::
  
-4. Select asynchronous or synchronous **replication mode** as the replication consistency mode. If you select asynchronous consistency, enter the allowable amount of time the secondary region can lag behind the primary region in minutes.
+4. Select synchronous or asynchronous replication. For asynchronous replication, [choose a maximum replication lag](geo-replication.md#choose-a-maximum-replication-lag) and enter the value in minutes.
  
     :::image type="content" source="./media/use-geo-replication/create-replication-consistency.png" alt-text="Screenshot of replication consistency UI in dedicated namespace create UI.":::  
 5. Then, select **Create** to create the Geo-replicated Event Hubs namespace. The deployment takes a couple of minutes to complete. 
@@ -55,7 +55,7 @@ This tutorial shows you how to use the Geo-replication with Event Hubs. To learn
 
 1. Navigate to your Event Hubs namespace in the Azure portal, and select **Geo-replication** on the left menu.
 2. Select **Add secondary region**, and select a secondary region and the corresponding Event Hubs Dedicated clusters running in that region.
-3. Select asynchronous or synchronous replication mode as the replication consistency mode. If selecting asynchronous consistency, enter the allowable amount of time the secondary region can lag behind the primary region in minutes.
+3. Select synchronous or asynchronous replication. For asynchronous replication, [choose a maximum replication lag](geo-replication.md#choose-a-maximum-replication-lag) and enter the value in minutes.
 
     :::image type="content" source="./media/use-geo-replication/geo-replication-consistency.png" alt-text="Screenshot of replication consistency UI in geo-replication UI."::: 
  
@@ -78,8 +78,16 @@ In the case where your primary region goes down completely, you can still perfor
 
 ## Switch replication mode
 
-To switch between replication modes, or update the maximum replication lag, click on the link under **Replication consistency**, and click the checkbox to enable / disable synchronous replication, or update the value in the textbox to change the asynchronous maximum replication lag.
+To change the replication mode or update the maximum lag for asynchronous replication:
+
+1. In the Azure portal, open your Event Hubs namespace and select **Geo-replication**.
+1. Under **Replication consistency**, select the current setting.
+1. For synchronous replication, select **Synchronous replication**. For asynchronous replication, clear the checkbox and enter the [maximum replication lag](geo-replication.md#choose-a-maximum-replication-lag) in minutes (5 to 1,440).
+1. Select **Save** and verify the setting under **Replication consistency**.
+
 :::image type="content" source="./media/use-geo-replication/update-namespace-geo-replication-configuration.png" alt-text="Screenshot showing how to update the configuration of the Geo-Replication feature." lightbox="./media/use-geo-replication/update-namespace-geo-replication-configuration.png":::
+
+For asynchronous replication, [configure a replication lag alert](geo-replication.md#monitoring-data-replication). The portal setting uses minutes, but the Azure Monitor metric uses seconds.
 
 ## Remove a secondary
 To remove a Geo-replication pairing with a secondary, select **Geo-replication** on the left menu, select the secondary region, and then select **Remove**. At the prompt, enter the word **delete**, and then you can delete the secondary. 
