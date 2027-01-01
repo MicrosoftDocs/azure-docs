@@ -138,11 +138,16 @@ Occasionally test failover mechanisms to ensure the business continuity plan is 
 
 ## Monitoring data replication
 
-When you enable asynchronous geo-replication, [create an Azure Monitor metric alert](/azure/azure-monitor/alerts/alerts-create-metric-alert-rule) on your Event Hubs namespace. Use the `ReplicationLagDuration` [namespace metric](/azure/azure-monitor/reference/supported-metrics/microsoft-eventhub-namespaces-metrics) for time-based alerts. It measures lag in seconds. Select **Maximum** for an early warning and split by `EntityName` to identify affected event hubs.
+When you enable asynchronous geo-replication, [create separate Azure Monitor metric alerts](/azure/azure-monitor/alerts/alerts-create-metric-alert-rule) for early warnings and sustained lag. Use the `ReplicationLagDuration` [namespace metric](/azure/azure-monitor/reference/supported-metrics/microsoft-eventhub-namespaces-metrics), which measures lag in seconds. Split both rules by `EntityName` to evaluate each event hub separately.
 
 Use `ReplicationLagCount` to investigate how many events are waiting for replication. The same number of events can represent different amounts of time as the publishing rate changes.
 
-For example, if you set the maximum lag to 60 minutes in the Azure portal, you might alert at 15 minutes (900 seconds), or 25% of the limit. Adjust the threshold and evaluation window based on normal peaks, how fast lag grows, and how much time your team needs to respond.
+For example, if you set the maximum lag to 60 minutes in the Azure portal, you might configure these rules:
+
+- **Early warning:** Use **Maximum** to notify your team when lag reaches 900 seconds (15 minutes, or 25% of the limit). A single spike can trigger this alert. Don't use it to change the namespace configuration.
+- **Sustained lag:** Set **Threshold** to **Static**, **Aggregation type** to **Minimum**, **Operator** to **Greater than**, and **Threshold value** to **1800** seconds (30 minutes). Set **Lookback period** to **15 minutes** and **Check every** to **1 minute**. The rule fires only if every reported value in the lookback period exceeds 1,800 seconds.
+
+Adjust the thresholds and lookback periods to account for normal peaks, how quickly lag can grow, and how much time your team needs to respond. Before you automate a change, verify that measurements are current and complete. Missing readings can make a brief spike look like sustained lag.
 
 ### Respond to rising replication lag
 
