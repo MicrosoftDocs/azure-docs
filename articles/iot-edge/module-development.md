@@ -33,6 +33,8 @@ Connecting to the local IoT Edge hub from a module involves the same connection 
 
 To use IoT Edge routing over AMQP, you can use the `ModuleClient` from the Azure IoT SDK. Create a `ModuleClient` instance to connect your module to the IoT Edge hub running on the device, similar to how `DeviceClient` instances connect IoT devices to IoT Hub. For more information about the `ModuleClient` class and its communication methods, see the API reference for your preferred SDK language: [C#](/dotnet/api/microsoft.azure.devices.client.moduleclient), [C](https://github.com/Azure/azure-iot-sdk-c/blob/main/iothub_client/inc/iothub_module_client.h), [Python](/python/api/azure-iot-device/azure.iot.device.iothubmoduleclient), [Java](/java/api/com.microsoft.azure.sdk.iot.device.moduleclient), or [Node.js](/javascript/api/azure-iot-device/moduleclient).
 
+Community SDKs cover languages that the Azure IoT SDKs don't. Microsoft doesn't maintain or support them. For Rust, [iotedge-module](https://github.com/jams4code/iotedge-module-rs) connects a module to the IoT Edge hub over MQTT and supports routed messages, module twins, and direct methods.
+
 ### IoT Hub primitives
 
 IoT Hub sees a module instance as similar to a device. A module instance can:
