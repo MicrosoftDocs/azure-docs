@@ -99,9 +99,11 @@ const tokenCredential = new AzureKeyCredential(accessKey);
 const identityClient = new CommunicationIdentityClient(endpoint, tokenCredential)
 ```
 
-If you already set up a Microsoft Entra application, you can [authenticate by using Microsoft Entra ID](../../../identity/service-principal.md).
+If you already set up a Microsoft Entra application, you can [authenticate by using Microsoft Entra ID](../../../identity/service-principal.md). This option also needs the `@azure/identity` package, which you can install with `npm install @azure/identity`.
 
 ```javascript
+const { DefaultAzureCredential } = require("@azure/identity");
+
 const endpoint = process.env["COMMUNICATION_SERVICES_ENDPOINT"];
 const tokenCredential = new DefaultAzureCredential();
 const identityClient = new CommunicationIdentityClient(endpoint, tokenCredential);
